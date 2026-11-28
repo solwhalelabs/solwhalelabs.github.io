@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t">
+<title id="t">A friendly whale sweeping up tiny coins with a broom, with sparkles</title>
+<defs>
+<linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dcff"/><stop offset=".55" stop-color="#f6f2ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
+<linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35f5a8"/><stop offset="1" stop-color="#10d58a"/></linearGradient>
+<linearGradient id="sea1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#7b3fe4"/></linearGradient>
+<linearGradient id="sea2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#4a1fa8"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08f"/><stop offset="1" stop-color="#f5b638"/></linearGradient>
+<linearGradient id="violet" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a77bff"/><stop offset="1" stop-color="#6a2ee0"/></linearGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#3b1d8f" flood-opacity=".18"/></filter>
+</defs>
+<rect width="640" height="400" fill="url(#sky)"/>
+<circle cx="560" cy="40" r="130" fill="#dccbff" opacity=".5"/>
+<circle cx="40" cy="330" r="150" fill="#ece4ff" opacity=".8"/>
+<g transform="translate(-40 32) scale(0.72)">
+<g fill="#9a62ff"><circle cx="262" cy="150" r="11"/><circle cx="236" cy="124" r="9"/><circle cx="288" cy="124" r="9"/><circle cx="262" cy="98" r="7"/></g>
+<path d="M262 196c-2-14-2-24 0-34" stroke="#9a62ff" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g filter="url(#sh)">
+<path d="M120 318c0-74 70-122 168-122 86 0 142 40 162 88l52-44c14-12 34 0 27 18l-22 58 24 60c7 18-12 30-26 18l-57-46c-22 54-84 86-162 86-110 0-166-50-166-116z" fill="url(#body)"/>
+<path d="M134 352c24 50 86 78 156 78 66 0 120-24 148-66-48 20-98 28-150 28-62 0-114-14-154-40z" fill="#d6fdec"/>
+<path d="M276 372c18 34 54 46 78 34-20-8-40-24-50-46z" fill="#0fbf7c"/>
+<circle cx="210" cy="292" r="13" fill="#13111f"/><circle cx="214" cy="287" r="4" fill="#fff"/>
+<ellipse cx="236" cy="322" rx="15" ry="9" fill="#ff6f9f" opacity=".45"/>
+<path d="M172 320q22 20 48 10" fill="none" stroke="#13111f" stroke-width="5" stroke-linecap="round"/>
+</g>
+</g>
+<g filter="url(#sh)"><path d="M572 66l-50 176" stroke="#8a5a2b" stroke-width="12" stroke-linecap="round"/><path d="M496 236l56 16-4 14-56-16z" fill="#5a22c9"/><path d="M492 250l56 16c-2 22-8 40-16 52l-78-22c4-16 18-34 38-46z" fill="url(#gold)"/><path d="M500 262l-26 44M516 266l-18 46M532 270l-10 44" stroke="#e09a1f" stroke-width="4" stroke-linecap="round"/></g>
+<circle cx="420" cy="318" r="9" fill="url(#gold)" stroke="#e8a52c" stroke-width="2"/><circle cx="398" cy="326" r="6" fill="url(#gold)" stroke="#e8a52c" stroke-width="2"/><circle cx="440" cy="330" r="6" fill="url(#gold)" stroke="#e8a52c" stroke-width="2"/><circle cx="376" cy="318" r="5" fill="url(#gold)" stroke="#e8a52c" stroke-width="2"/><circle cx="410" cy="300" r="4" fill="url(#gold)" stroke="#e8a52c" stroke-width="2"/><path d="M392 104C394.88 117.12 394.88 117.12 408 120C394.88 122.88 394.88 122.88 392 136C389.12 122.88 389.12 122.88 376 120C389.12 117.12 389.12 117.12 392 104z" fill="#ffd27a"/>
+<path d="M430 75C431.62 82.38 431.62 82.38 439 84C431.62 85.62 431.62 85.62 430 93C428.38 85.62 428.38 85.62 421 84C428.38 82.38 428.38 82.38 430 75z" fill="#a77bff"/>
+<path d="M600 158C602.16 167.84 602.16 167.84 612 170C602.16 172.16 602.16 172.16 600 182C597.84 172.16 597.84 172.16 588 170C597.84 167.84 597.84 167.84 600 158z" fill="#ffd27a"/>
+<path d="M392 222C393.44 228.56 393.44 228.56 400 230C393.44 231.44 393.44 231.44 392 238C390.56 231.44 390.56 231.44 384 230C390.56 228.56 390.56 228.56 392 222z" fill="#a77bff"/>
+<path d="M540 321C541.62 328.38 541.62 328.38 549 330C541.62 331.62 541.62 331.62 540 339C538.38 331.62 538.38 331.62 531 330C538.38 328.38 538.38 328.38 540 321z" fill="#ffd27a"/>
+<path d="M0 330c60-18 110-18 170 0s110 18 170 0 110-18 170 0 90 14 130 5v65H0z" fill="url(#sea1)" opacity=".5"/>
+<path d="M0 356c70-20 120-20 180 0s120 20 180 0 120-20 180 0 70 13 100 6v58H0z" fill="url(#sea2)"/>
+<g fill="#fff" opacity=".55"><circle cx="110" cy="382" r="3.5"/><circle cx="330" cy="390" r="3"/><circle cx="520" cy="378" r="3.5"/></g>
+</svg>

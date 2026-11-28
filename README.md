@@ -1,6 +1,6 @@
 # SolWhale Labs
 
-Hub site for https://solwhalelabs.github.io/ . Free checkers and paid reports for Solana, from public on-chain data. Not financial advice.
+Hub site for https://solwhalelabs.com/ (also served at https://solwhalelabs.github.io/). Free checkers and paid reports for Solana, from public on-chain data. Not financial advice.
 
 ## Publishing
 
@@ -14,6 +14,10 @@ Donation addresses live only in `assets/donate.js`. They are currently `null` (p
 ## Checkout pause
 
 `assets/site.js` holds `CHECKOUT_PAUSED`. It is currently `true`, so buy and checkout links are hidden and the page shows "Payments paused, back shortly". The static HTML matches that value, so the notice still appears if JavaScript is off. To unpause: set `CHECKOUT_PAUSED` to `false`, then flip the `hidden` attributes on `[data-checkout="open"]` and `[data-checkout="paused"]` so the no-JS HTML stays consistent.
+
+## Illustrations
+
+The card art lives in `assets/illustrations/`. The SVG sources are in `assets/illustrations/src/` and are written by `python3 tools/build-illustrations.py`, which reuses the whale from `assets/hero-whale.svg`. Export them to 1200x750 webp with `CHROME=<path to headless chrome> tools/export-illustrations.sh` (needs Python Pillow). Illustrations only: no text, screenshots or UI in the images.
 
 ## PWA
 

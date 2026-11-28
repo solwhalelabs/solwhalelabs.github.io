@@ -8,4 +8,4 @@
  * CHECKOUT_PAUSED to true and flip those `hidden` attributes to match.
  */
 export const CHECKOUT_PAUSED = false;
-export const CHECKOUT_URL = "https://solwhalelabs.github.io/solwhale-watch-pay/";
+export const CHECKOUT_URL = "/solwhale-watch-pay/";
