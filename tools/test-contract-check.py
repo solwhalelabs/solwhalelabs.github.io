@@ -76,7 +76,7 @@ class ContractCheckPage(unittest.TestCase):
     def test_csp_allows_only_the_order_service_and_rpc(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com;", csp)
-        self.assertIn("script-src 'self';", csp)
+        self.assertIn("script-src 'self' https://challenges.cloudflare.com;", csp)   # Turnstile only
 
     def test_registry_entry(self):
         r = (CC / "registry" / "index.html").read_text()
@@ -119,6 +119,28 @@ class ContractCheckPage(unittest.TestCase):
             self.assertIn('"%s": "%s"' % (name, pre), b)
         for p in ("terms", "process", "report-template", "sample-report", "registry"):
             self.assertTrue((CC / p / "index.html").exists(), p)
+
+    def test_turnstile_wiring(self):
+        csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
+        self.assertIn("script-src 'self' https://challenges.cloudflare.com;", csp)
+        self.assertIn("frame-src https://challenges.cloudflare.com;", csp)
+        for bad in ("unsafe-inline", "unsafe-eval", "*"):
+            self.assertNotIn(bad, csp)
+        # one widget box inside each form that creates an order (request form, quote acceptance form)
+        for form_id, box_id in (("cc-form", "cc-turnstile"), ("cc-quote-form", "cq-turnstile")):
+            form = re.search(r'<form id="' + form_id + r'".*?</form>', self.html, re.S).group(0)
+            self.assertIn('<div class="swl-turnstile" id="' + box_id + '" hidden></div>', form)
+        self.assertLess(self.html.index("/solwhale-watch-pay/assets/turnstile.js"), self.html.index("/contract-check/cc.js"))
+        # the site key is a config placeholder; the browser never handles a secret
+        self.assertEqual(self.cfg["turnstile_sitekey"], "REPLACE_WITH_TURNSTILE_SITEKEY")
+        self.assertNotRegex(self.js + self.html, r"(?i)turnstile_secret|secret\s*[:=]")
+        # token is sent on both order requests; the widget is waited for and mounted
+        self.assertIn("body.turnstile_token = O.turnstileToken(form);", self.js)
+        self.assertIn("turnstile_token: O.turnstileToken(qform)", self.js)
+        self.assertEqual(self.js.count("T.pending("), 2)
+        self.assertIn('T.mount($("cc-turnstile"))', self.js)
+        self.assertIn('T.mount($("cq-turnstile"))', self.js)
+        self.assertNotIn("cf-turnstile-slot", self.html)
 
     def test_usdc_only_checkout(self):
         terms = (CC / "terms" / "index.html").read_text()

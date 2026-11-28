@@ -6,6 +6,7 @@
 (function () {
   "use strict";
   var O = window.SWLOrder;
+  var T = window.SWLTurnstile;   // from turnstile.js; absent or without a site key: no widget
   function $(id) { return document.getElementById(id); }
   var REPO_MAX = 2048, NOTES_MAX = 4000, CONF_MAX = 2000;
   var COMMIT_RE = /\b[0-9a-f]{40}\b/i, ADDR_RE = /\b0x[0-9a-fA-F]{40}\b|\b[1-9A-HJ-NP-Za-km-z]{32,44}\b/;
@@ -86,6 +87,7 @@
     if (!body) { msg(m, "Please fix the marked fields.", "err"); firstInvalid(form); return; }
     body.currency = body.tier === "custom" ? undefined : "USDC";
     body.website = $("cc-website").value;
+    if (T && T.pending(form)) { msg(m, "Please complete the check above the button, then continue.", "err"); return; }
     body.turnstile_token = O.turnstileToken(form);
     var btn = $("cc-submit"); btn.disabled = true; msg(m, "Sending\u2026");
     O.post("/contract-check", body).then(function (r) {
@@ -134,6 +136,7 @@
     $("cq-delivery").textContent = typeof q.d === "string" ? q.d : (Number.isInteger(q.d) ? "Within " + q.d + " days of the clock start" : "As agreed in the quote");
     $("cq-until").textContent = new Date(q.x * 1000).toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
     sec.hidden = false;
+    if (T) T.mount($("cq-turnstile"));   // the check is mounted once the quote form is visible
     var expired = Date.now() / 1000 > q.x;
     if (expired) { $("cq-submit").disabled = true; msg($("cq-msg"), "This quote has expired. Contact support@solwhalelabs.com for a new one.", "err"); }
     $("cc-quote-form").addEventListener("submit", function (ev) {
@@ -141,8 +144,10 @@
       var m = $("cq-msg");
       if (!$("cq-disclaimer").checked) { setErr("cq-disclaimer", "Please tick the box to accept: quick security review; not a full audit; no guarantee that the code is safe."); return; }
       setErr("cq-disclaimer", "");
+      var qform = $("cc-quote-form");
+      if (T && T.pending(qform)) { msg(m, "Please complete the check above the button, then continue.", "err"); return; }
       var btn = $("cq-submit"); btn.disabled = true; msg(m, "Sending\u2026");
-      O.post("/contract-check/accept", { quote: r.code, currency: "USDC", accept_disclaimer: true }).then(function (res) {
+      O.post("/contract-check/accept", { quote: r.code, currency: "USDC", accept_disclaimer: true, turnstile_token: O.turnstileToken(qform) }).then(function (res) {
         if (!res.ok) throw res;
         if (res.body.order_id !== q.o || !res.body.product || res.body.product.usdc !== q.u) { var e = new Error("bad"); e.badAnswer = true; throw e; }
         msg(m, "");
@@ -154,6 +159,7 @@
     sec.scrollIntoView({ block: "start" });
   }
 
+  if (T) T.mount($("cc-turnstile"));
   fetch("config.json", { credentials: "omit" }).then(function (r) { return r.json(); }).then(function (c) { cfg = c; }).catch(function () {});
   showQuote();
 })();
