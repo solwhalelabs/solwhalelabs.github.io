@@ -124,6 +124,8 @@ code { font-family: var(--mono); font-size: .9em; background: var(--code-bg); bo
   .brand { font-size: 1rem; }
   .brand svg { width: 32px; height: 32px; }
   .header-actions .btn { padding: 8px 14px; font-size: var(--fs-sm); }
+  .nav { gap: 0; }
+  .nav a { padding: 8px 8px; font-size: .875rem; }
 }
 
 /* buttons */
