@@ -78,11 +78,8 @@ def watch():
         + sparkle(372, 82, 10) + '<circle cx="600" cy="60" r="26" fill="#ffd27a" opacity=".9"/>\n')
 
 def token():
-    return ("A friendly whale looking through a magnifier at a coin and a shield",
-        '<g filter="url(#sh)"><path d="M520 108l58 22v46c0 40-26 70-58 84-32-14-58-44-58-84v-46z" fill="url(#violet)"/>'
-        '<path d="M520 124l42 16v36c0 30-18 54-42 66z" fill="#ffffff" opacity=".14"/>'
-        '<path d="M496 182l17 17 33-36" fill="none" stroke="#35f5a8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>\n'
-        + coin(430, 226, 52) + magnifier(420, 196, 46) + sparkle(600, 84, 11) + sparkle(392, 108, 8, "#a77bff"))
+    return ("A friendly whale looking through a magnifier at a coin",
+        coin(430, 232, 56) + magnifier(420, 196, 52) + coin(552, 300, 24) + sparkle(600, 84, 11) + sparkle(392, 108, 8, "#a77bff") + sparkle(560, 140, 9))
 
 def health():
     return ("A friendly whale with a stethoscope and a checklist beside a wallet",

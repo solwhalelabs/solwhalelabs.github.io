@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 400" role="img" aria-labelledby="t">
-<title id="t">A friendly whale looking through a magnifier at a coin and a shield</title>
+<title id="t">A friendly whale looking through a magnifier at a coin</title>
 <defs>
 <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e9dcff"/><stop offset=".55" stop-color="#f6f2ff"/><stop offset="1" stop-color="#ffffff"/></linearGradient>
 <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35f5a8"/><stop offset="1" stop-color="#10d58a"/></linearGradient>
@@ -24,11 +24,12 @@
 <path d="M172 320q22 20 48 10" fill="none" stroke="#13111f" stroke-width="5" stroke-linecap="round"/>
 </g>
 </g>
-<g filter="url(#sh)"><path d="M520 108l58 22v46c0 40-26 70-58 84-32-14-58-44-58-84v-46z" fill="url(#violet)"/><path d="M520 124l42 16v36c0 30-18 54-42 66z" fill="#ffffff" opacity=".14"/><path d="M496 182l17 17 33-36" fill="none" stroke="#35f5a8" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></g>
-<g filter="url(#sh)"><ellipse cx="430" cy="232" rx="52" ry="52" fill="#e09a1f"/><circle cx="430" cy="226" r="52" fill="url(#gold)"/><circle cx="430" cy="226" r="37" fill="none" stroke="#e8a52c" stroke-width="5"/><path d="M430 205l18 21-18 21-18-21z" fill="#fff6d8"/></g>
-<g filter="url(#sh)"><path d="M453 229l34 34" stroke="#3b1d8f" stroke-width="16" stroke-linecap="round"/><circle cx="420" cy="196" r="46" fill="#ffffff" fill-opacity=".55" stroke="#7b3fe4" stroke-width="9"/><path d="M397 189a25 25 0 0 1 18 -17" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g filter="url(#sh)"><ellipse cx="430" cy="239" rx="56" ry="56" fill="#e09a1f"/><circle cx="430" cy="232" r="56" fill="url(#gold)"/><circle cx="430" cy="232" r="40" fill="none" stroke="#e8a52c" stroke-width="6"/><path d="M430 210l19 22-19 22-19-22z" fill="#fff6d8"/></g>
+<g filter="url(#sh)"><path d="M457 233l39 39" stroke="#3b1d8f" stroke-width="18" stroke-linecap="round"/><circle cx="420" cy="196" r="52" fill="#ffffff" fill-opacity=".55" stroke="#7b3fe4" stroke-width="10"/><path d="M394 188a29 29 0 0 1 21 -20" stroke="#fff" stroke-width="6" stroke-linecap="round" fill="none"/></g>
+<g filter="url(#sh)"><ellipse cx="552" cy="303" rx="24" ry="24" fill="#e09a1f"/><circle cx="552" cy="300" r="24" fill="url(#gold)"/><circle cx="552" cy="300" r="17" fill="none" stroke="#e8a52c" stroke-width="2"/><path d="M552 290l8 10-8 10-8-10z" fill="#fff6d8"/></g>
 <path d="M600 73C601.98 82.02 601.98 82.02 611 84C601.98 85.98 601.98 85.98 600 95C598.02 85.98 598.02 85.98 589 84C598.02 82.02 598.02 82.02 600 73z" fill="#ffd27a"/>
 <path d="M392 100C393.44 106.56 393.44 106.56 400 108C393.44 109.44 393.44 109.44 392 116C390.56 109.44 390.56 109.44 384 108C390.56 106.56 390.56 106.56 392 100z" fill="#a77bff"/>
+<path d="M560 131C561.62 138.38 561.62 138.38 569 140C561.62 141.62 561.62 141.62 560 149C558.38 141.62 558.38 141.62 551 140C558.38 138.38 558.38 138.38 560 131z" fill="#ffd27a"/>
 <path d="M0 330c60-18 110-18 170 0s110 18 170 0 110-18 170 0 90 14 130 5v65H0z" fill="url(#sea1)" opacity=".5"/>
 <path d="M0 356c70-20 120-20 180 0s120 20 180 0 120-20 180 0 70 13 100 6v58H0z" fill="url(#sea2)"/>
 <g fill="#fff" opacity=".55"><circle cx="110" cy="382" r="3.5"/><circle cx="330" cy="390" r="3"/><circle cx="520" cy="378" r="3.5"/></g>
