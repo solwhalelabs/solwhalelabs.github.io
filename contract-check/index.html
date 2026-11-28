@@ -69,7 +69,7 @@
     <section id="tiers" class="section section-soft" aria-labelledby="tiers-title">
       <div class="wrap">
         <div class="section-head center"><h2 id="tiers-title">Tiers and launch prices</h2>
-          <p>Prices are in USDC. Pay online at checkout in USDC or SOL on Solana, even when your contract is on an EVM chain.</p></div>
+          <p>Prices are in USDC. Pay in USDC on Solana, even when your contract is on an EVM chain.</p></div>
         <div class="grid-3 cc-tiers">
           <article class="card"><div class="card-body"><h3>Quick</h3><p class="cc-price">$49</p><p>1 contract, up to about 300 lines.</p><p class="muted">Report within 48 hours of the clock start.</p></div></article>
           <article class="card"><div class="card-body"><h3>Standard</h3><p class="cc-price">$149</p><p>Up to about 1,000 lines: one repo or module, a few files.</p><p class="muted">Report in 3 to 4 days.</p></div></article>
@@ -104,8 +104,8 @@
               <dt>Valid until</dt><dd id="cq-until"></dd>
             </dl>
             <fieldset class="oc-cur"><legend>Pay with</legend>
-              <label class="oc-chip"><input type="radio" name="cq-currency" value="USDC" checked> USDC</label>
-              <label class="oc-chip"><input type="radio" name="cq-currency" value="SOL"> SOL</label>
+              <p class="oc-pay-note">Pay in USDC</p>
+              <input type="hidden" name="cq-currency" value="USDC">
             </fieldset>
             <p class="muted small">A SOL amount is quoted at checkout and is valid for 15 minutes. The payment session is valid for 24 hours.</p>
             <label class="oc-check"><input type="checkbox" id="cq-disclaimer"> <span>Quick security review; not a full audit; no guarantee that the code is safe.</span></label>
@@ -162,10 +162,10 @@
               <p class="oc-err" id="cc-confirm-err" aria-live="polite"></p>
             </div>
             <fieldset class="oc-cur" id="cc-cur"><legend>Pay with</legend>
-              <label class="oc-chip"><input type="radio" name="currency" value="USDC" checked> USDC</label>
-              <label class="oc-chip"><input type="radio" name="currency" value="SOL"> SOL</label>
+              <p class="oc-pay-note">Pay in USDC</p>
+              <input type="hidden" name="currency" value="USDC">
             </fieldset>
-            <p class="muted small" id="cc-cur-help">Prices are set in USDC. A SOL amount is quoted at checkout and is valid for 15 minutes; the payment session is valid for 24 hours.</p>
+            <p class="muted small" id="cc-cur-help">Pay in USDC on Solana. SOL checkout is not available right now. The payment session is valid for 24 hours.</p>
             <details class="oc-terms-d cc-terms" open>
               <summary>Contract Check refunds and terms</summary>
               <ul id="cc-terms">

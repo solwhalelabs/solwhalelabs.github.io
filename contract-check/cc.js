@@ -84,7 +84,7 @@
     if (!O) { msg(m, "The checkout could not load. Refresh the page and try again.", "err"); return; }
     var body = validate();
     if (!body) { msg(m, "Please fix the marked fields.", "err"); firstInvalid(form); return; }
-    body.currency = body.tier === "custom" ? undefined : radio("currency");
+    body.currency = body.tier === "custom" ? undefined : "USDC";
     body.website = $("cc-website").value;
     body.turnstile_token = O.turnstileToken(form);
     var btn = $("cc-submit"); btn.disabled = true; msg(m, "Sending\u2026");
@@ -142,7 +142,7 @@
       if (!$("cq-disclaimer").checked) { setErr("cq-disclaimer", "Please tick the box to accept: quick security review; not a full audit; no guarantee that the code is safe."); return; }
       setErr("cq-disclaimer", "");
       var btn = $("cq-submit"); btn.disabled = true; msg(m, "Sending\u2026");
-      O.post("/contract-check/accept", { quote: r.code, currency: radio("cq-currency"), accept_disclaimer: true }).then(function (res) {
+      O.post("/contract-check/accept", { quote: r.code, currency: "USDC", accept_disclaimer: true }).then(function (res) {
         if (!res.ok) throw res;
         if (res.body.order_id !== q.o || !res.body.product || res.body.product.usdc !== q.u) { var e = new Error("bad"); e.badAnswer = true; throw e; }
         msg(m, "");

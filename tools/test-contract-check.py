@@ -120,6 +120,18 @@ class ContractCheckPage(unittest.TestCase):
         for p in ("terms", "process", "report-template", "sample-report", "registry"):
             self.assertTrue((CC / p / "index.html").exists(), p)
 
+    def test_usdc_only_checkout(self):
+        terms = (CC / "terms" / "index.html").read_text()
+        process = (CC / "process" / "index.html").read_text()
+        for text in (self.html, terms, process):
+            plain = text.replace("<strong>", "").replace("</strong>", "")
+            self.assertIn("Pay in USDC", plain)
+            self.assertNotIn("USDC or SOL", plain)
+            self.assertNotIn('value="SOL"', text)
+        self.assertIn('currency: "USDC"', self.js)
+        self.assertNotIn('radio("currency")', self.js)
+        self.assertNotIn('radio("cq-currency")', self.js)
+
 
 if __name__ == "__main__":
     sys.exit(unittest.main())
