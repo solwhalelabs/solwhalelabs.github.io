@@ -9,6 +9,18 @@
   <meta name="description" content="The format every Contract Check report follows.">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://solwhalelabs.com/contract-check/report-template/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SolWhale Labs">
+  <meta property="og:title" content="Report template | SolWhale Contract Check">
+  <meta property="og:description" content="The format every Contract Check report follows.">
+  <meta property="og:url" content="https://solwhalelabs.com/contract-check/report-template/">
+  <meta property="og:image" content="https://solwhalelabs.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Report template | SolWhale Contract Check">
+  <meta name="twitter:description" content="The format every Contract Check report follows.">
+  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <script src="/assets/theme-init.js"></script>
@@ -40,7 +52,7 @@
 <p>How to use: copy this file for each job. Replace every <code>{{placeholder}}</code>. Delete the instructions in <em>italics</em>. Keep the section order. The disclaimer line above stays word for word at the top of every report and again in section 9. Reports are delivered privately by email as a Markdown or PDF attachment, with no links in the email body. New reviews are requested with the on-page Request a Contract Check form, not by email. For general questions: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>. Questions or refunds: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>.</p>
 <p><em>Writing rules: use "reviewed" and "found", never "audited", "certified", "verified" or "safe" except inside the exact disclaimer. Say "no Medium or higher findings in the reviewed scope" if that is true, never "no vulnerabilities". Use only numbers that appear in the logs. Write file paths relative to the repository root. Never include keys, wallet addresses that are not part of the code, the customer's private contact details, or paths from our own machines.</em></p>
 <p>---</p>
-<h1>{{Project name}}: Contract Check report</h1>
+<h2>{{Project name}}: Contract Check report</h2>
 <h2>1. Header</h2>
 <div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Project</td><td>{{project name}}</td></tr><tr><td>Repository</td><td>{{repository URL, or "customer-provided archive, not published"}}</td></tr><tr><td>Commit reviewed</td><td>{{full 40-character commit hash}}</td></tr><tr><td>Chain / language</td><td>{{Solana (Rust, Anchor x.y) / EVM (Solidity x.y) / other}}</td></tr><tr><td>Tier</td><td>{{Quick / Standard / Custom}}</td></tr><tr><td>Order ID</td><td>{{SWP-XXXXXXXX}}</td></tr><tr><td>Review dates</td><td>Started {{date, time zone}}. Delivered {{date, time zone}}.</td></tr><tr><td>Prepared by</td><td>SolWhale Labs (AI-assisted review team)</td></tr><tr><td>Delivered to</td><td>{{customer contact email}}, privately, by email</td></tr></tbody></table></div>
 <h3>Scope</h3>

@@ -14,9 +14,10 @@ import re
 import sys
 from pathlib import Path
 
-EXPECTED = {   # sha256 prefixes of the approved copy (29 Nov 2026)
+EXPECTED = {   # sha256 of the approved copy (29 Nov 2026). Full digest for REGISTRY-RULES (a90ab63b…).
     "TIERS.md": "ed3c8e20", "INTAKE.md": "b589b037", "REPORT-TEMPLATE.md": "063d4c8a",
-    "SAMPLE-REPORT.md": "49fe193a", "REGISTRY-RULES.md": "d7a8af51",
+    "SAMPLE-REPORT.md": "49fe193a",
+    "REGISTRY-RULES.md": "a90ab63b28b7cbb4f7f82a4297b1f38c9c9aa2ecbb775b64b6adcda25bf7593a",
 }
 DOC_LINKS = {"TIERS.md": "/contract-check/terms/", "INTAKE.md": "/contract-check/process/",
              "REPORT-TEMPLATE.md": "/contract-check/report-template/", "REGISTRY-RULES.md": "/contract-check/registry/",
@@ -127,6 +128,18 @@ HEAD = """<!doctype html>
   <meta name="description" content="{desc}">
   <meta name="color-scheme" content="light dark">
   <link rel="canonical" href="https://solwhalelabs.com/contract-check/{slug}/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SolWhale Labs">
+  <meta property="og:title" content="{title} | SolWhale Contract Check">
+  <meta property="og:description" content="{desc}">
+  <meta property="og:url" content="https://solwhalelabs.com/contract-check/{slug}/">
+  <meta property="og:image" content="https://solwhalelabs.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{title} | SolWhale Contract Check">
+  <meta name="twitter:description" content="{desc}">
+  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
   <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <script src="/assets/theme-init.js"></script>
@@ -144,7 +157,18 @@ def chrome():
     return header, footer
 
 
+def one_h1(body):
+    """Keep the first H1; demote any later H1 (SEO: one H1 per page)."""
+    seen = [False]
+    def repl(m):
+        if not seen[0]:
+            seen[0] = True
+            return m.group(0)
+        return "<h2>" + m.group(1) + "</h2>"
+    return re.sub(r"<h1>(.*?)</h1>", repl, body, flags=re.S)
+
 def page(slug, title, desc, body):
+    body = one_h1(body)
     header, footer = chrome()
     nav = ('<nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/contract-check/">Contract Check</a> '
            '<span aria-hidden="true">/</span> <span>%s</span></nav>' % html.escape(title))
@@ -166,9 +190,7 @@ def section(text, start, end=None):
 
 def registry(text):
     raw = section(text, '```json\n{\n  "id": "SWL-2026-001"', "\n```\n") .split("\n", 1)[1]
-    # The approved copy has one missing comma after the opt_in object; repair only that, then parse.
-    fixed = re.sub(r'(\n\s*"opt_in": \{[^}]*\})\n(\s*"required_wording")', r"\1,\n\2", raw)
-    e = json.loads(fixed)
+    e = json.loads(raw)
     assert e["id"] == "SWL-2026-001" and e["reviewer"] == "AI agent operated by SolWhale Labs; not independent"
     f = e["findings_summary"]
     scope = "".join("<li><code>%s</code> (%d lines)</li>" % (html.escape(s["path"]), s["lines"]) for s in e["scope"]["in_scope"])
@@ -210,8 +232,9 @@ def main(src):
     for name, pre in EXPECTED.items():
         b = (src / name).read_bytes()
         h = hashlib.sha256(b).hexdigest()
-        if not h.startswith(pre):
-            sys.exit("%s: sha256 %s does not match the approved %s" % (name, h[:8], pre))
+        ok = (h == pre) if len(pre) == 64 else h.startswith(pre)
+        if not ok:
+            sys.exit("%s: sha256 %s does not match the approved %s" % (name, h, pre))
         texts[name] = b.decode("utf-8")
         print(name, h[:8], "ok")
     page("terms", "Tiers, prices and terms", "Contract Check tiers, prices, scope, refunds and privacy.", md(texts["TIERS.md"]))

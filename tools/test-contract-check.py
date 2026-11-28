@@ -87,10 +87,35 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotIn("EXAMPLE", r)
         self.assertNotIn("Sample, not a client", r)
 
+
+    def test_one_h1_and_seo(self):
+        for name in ("index.html", "terms/index.html", "process/index.html", "report-template/index.html",
+                     "sample-report/index.html", "registry/index.html"):
+            html = (CC / name).read_text()
+            self.assertEqual(html.count("<h1"), 1, name)
+            self.assertIn('rel="canonical" href="https://solwhalelabs.com/contract-check/', html)
+            self.assertIn('property="og:title"', html)
+            self.assertIn('name="twitter:card"', html)
+            self.assertIn('og.png', html)
+        self.assertIn("Solana smart contract review", self.html)
+        self.assertIn("application/ld+json", self.html)
+        self.assertIn("Service", self.html)
+        nfa = [l for l in self.html.splitlines() if "not financial advice" in l.lower()]
+        self.assertEqual(len(nfa), 1, nfa)
+        self.assertIn('class="nfa"', nfa[0])
+
+    def test_registry_source_has_no_build_time_repair(self):
+        b = (CC.parent / "tools" / "build-contract-check.py").read_text()
+        self.assertNotIn("missing comma", b)
+        self.assertNotIn("repair only that", b)
+        self.assertIn("a90ab63b28b7cbb4f7f82a4297b1f38c9c9aa2ecbb775b64b6adcda25bf7593a", b)
+        self.assertIn("e = json.loads(raw)", b)
+
     def test_approved_copy_versions(self):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()
         for name, pre in {"TIERS.md": "ed3c8e20", "INTAKE.md": "b589b037", "REPORT-TEMPLATE.md": "063d4c8a",
-                          "SAMPLE-REPORT.md": "49fe193a", "REGISTRY-RULES.md": "d7a8af51"}.items():
+                          "SAMPLE-REPORT.md": "49fe193a",
+                          "REGISTRY-RULES.md": "a90ab63b28b7cbb4f7f82a4297b1f38c9c9aa2ecbb775b64b6adcda25bf7593a"}.items():
             self.assertIn('"%s": "%s"' % (name, pre), b)
         for p in ("terms", "process", "report-template", "sample-report", "registry"):
             self.assertTrue((CC / p / "index.html").exists(), p)
