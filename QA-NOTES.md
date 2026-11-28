@@ -29,3 +29,11 @@ Mobile: FCP 0.8 s, LCP 0.8 s, TBT 0 ms, CLS 0. The reports are `lighthouse-mobil
 ## Known 404s in a local link check
 - `assets/qr-*.svg` are intentionally absent until addresses are set (the `data-src` is never loaded while hidden).
 - The canonical `https://solwhalelabs.github.io/` returns 404 until the repo is published.
+
+## Checkout pause
+- `assets/site.js` exports `CHECKOUT_PAUSED = true`. Buy and checkout links are hidden in the static HTML, and a "Payments paused, back shortly" note is shown in the SolWhale Watch section (and on the Watch tool card). The nav and hero CTAs are plain text: "SolWhale Watch (payments paused)". They are not links.
+- `assets/site-ui.js` only toggles those `[data-checkout]` nodes from the flag. It never connects a wallet.
+- The four listed products and prices are unchanged.
+
+## AutoCall wording
+The AutoCall card no longer says markets are "settled automatically". It says they are designed to settle from the Pyth price by a keeper, and that settlement may be delayed if the keeper is down.

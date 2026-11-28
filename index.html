@@ -33,12 +33,13 @@
       <a class="brand" href="/"><img src="/assets/mark-64.png" width="64" height="64" alt="">SolWhale Labs</a>
       <nav class="nav" aria-label="Primary">
         <a href="#tools">Tools</a>
-        <a href="#pro">Pro</a>
+        <a href="#pro">Watch</a>
         <a id="nav-donate" href="#donate" hidden>Donate</a>
         <a href="#about">About</a>
         <a class="nav-ext" href="https://x.com/sks1578">X</a>
         <a class="nav-ext" href="https://solwhalelabs.hashnode.dev">Hashnode</a>
-        <a class="nav-cta" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Get SolWhale Pro</a>
+        <a class="nav-cta" data-checkout="open" href="https://solwhalelabs.github.io/solwhale-watch-pay/" hidden>Get SolWhale Watch</a>
+        <span class="nav-paused" data-checkout="paused">SolWhale Watch (payments paused)</span>
       </nav>
     </div>
   </header>
@@ -50,7 +51,8 @@
         <p class="lead">Check a token for free, or order a wallet or token report, all from public on-chain data. You never connect a wallet to this site. Not financial advice.</p>
         <p class="actions">
           <a class="btn btn-primary" href="#tools">Try free tools</a>
-          <a class="btn btn-secondary" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Get SolWhale Pro</a>
+          <a class="btn btn-secondary" data-checkout="open" href="https://solwhalelabs.github.io/solwhale-watch-pay/" hidden>Get SolWhale Watch</a>
+          <span class="cta-paused" data-checkout="paused">SolWhale Watch (payments paused)</span>
         </p>
       </div>
       <img class="hero-mark" src="/icons/icon-512.png" width="512" height="512" alt="SolWhale Labs whale mark">
@@ -77,14 +79,15 @@
             <div class="card-body">
               <div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7.5L20 9v11.5H7z"/><path d="M14.5 3.5V9H20"/><path d="M10 13h6M10 17h6"/></svg></span><h3>SolWhale Watch</h3></div>
               <p>Paid one-off wallet and token reports from public Solana data, plus 30-day sampled whale-movement alerts. No wallet connect. Not a full indexer.</p>
-              <a class="try" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Try it<span aria-hidden="true"> &rarr;</span></a>
+              <a class="try" data-checkout="open" href="https://solwhalelabs.github.io/solwhale-watch-pay/" hidden>Try it<span aria-hidden="true"> &rarr;</span></a>
+              <p class="card-paused" data-checkout="paused">Payments paused, back shortly</p>
             </div>
           </article>
           <article class="card">
             <div class="card-shot"><img src="/assets/tools/autocall.webp" width="1200" height="750" alt="Screenshot of the AutoCall devnet demo: one-tap SOL price calls with test tokens only." loading="lazy" decoding="async"></div>
             <div class="card-body">
               <div class="card-head"><span class="icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16V8l8-4 8 4v8l-8 4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg></span><h3>AutoCall</h3><span class="badge">Devnet demo</span></div>
-              <p>Devnet demo, test tokens only: one-tap SOL price calls on Solana devnet, settled automatically from the Pyth price.</p>
+              <p>Devnet demo, test tokens only: one-tap SOL price calls on Solana devnet. Markets are designed to settle from the Pyth price by a keeper; settlement may be delayed if the keeper is down.</p>
               <a class="try" href="https://solwhalelabs.github.io/autocall/">Try it<span aria-hidden="true"> &rarr;</span></a>
             </div>
           </article>
@@ -114,8 +117,9 @@
 
     <section id="pro" aria-labelledby="pro-title">
       <div class="wrap">
-        <h2 id="pro-title">Get SolWhale Pro</h2>
-        <p class="section-lead">Paid reports and alerts are ordered on the SolWhale Watch checkout. It currently lists these products and prices, and this site promises nothing beyond what that page says.</p>
+        <h2 id="pro-title">SolWhale Watch</h2>
+        <p class="section-lead">Paid reports and alerts are ordered on the SolWhale Watch checkout. It lists these products and prices, and this site promises nothing beyond what that page says.</p>
+        <p class="pause-note" data-checkout="paused" role="status">Payments paused, back shortly</p>
         <ul class="price-list">
           <li><span class="name">Wallet intelligence report</span><span class="price">5 USDC</span></li>
           <li><span class="name">Token due-diligence report</span><span class="price">3 USDC</span></li>
@@ -123,7 +127,7 @@
           <li><span class="name">Whale alerts, 30 days</span><span class="price">9 USDC</span></li>
         </ul>
         <p class="fine">Prices are in USDC. The checkout says SOL is accepted at the on-chain SOL/USD rate quoted in your order email, and that quote is valid for 15 minutes. You never connect your wallet. Not financial advice. No profit is promised.</p>
-        <p class="actions"><a class="btn btn-primary" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Open the SolWhale Watch checkout</a></p>
+        <p class="actions" data-checkout="open" hidden><a class="btn btn-primary" href="https://solwhalelabs.github.io/solwhale-watch-pay/">Open the SolWhale Watch checkout</a></p>
       </div>
     </section>
 
@@ -179,12 +183,13 @@
         <a href="https://x.com/sks1578">X</a>
         <a href="https://solwhalelabs.hashnode.dev">Hashnode</a>
         <a href="https://solwhalelabs.github.io/sol-token-check/">sol-token-check</a>
-        <a href="https://solwhalelabs.github.io/solwhale-watch-pay/">SolWhale Watch</a>
+        <a data-checkout="open" href="https://solwhalelabs.github.io/solwhale-watch-pay/" hidden>SolWhale Watch</a>
         <a href="https://solwhalelabs.github.io/autocall/">AutoCall</a>
       </nav>
     </div>
     <div class="wrap"><p class="nfa">Not financial advice.</p></div>
   </footer>
+  <script type="module" src="/assets/site-ui.js"></script>
   <script type="module" src="/assets/donate-ui.js"></script>
   <script src="/assets/sw-register.js" defer></script>
 </body>

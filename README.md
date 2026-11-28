@@ -10,6 +10,11 @@ Public repository named `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHu
 
 Donation addresses live only in `assets/donate.js`. They are currently `null` (placeholders), and while a value is `null` the donate block, its nav link and its QR code are not rendered at all. New addresses need a safety sign-off before they are set. After setting them, run `python3 tools/build-donate-qr.py` from the repo root: it writes `assets/qr-sol.svg` and `assets/qr-evm.svg`, decodes each one and fails on any mismatch, and then add those two files to the `SHELL` list in `sw.js` if you want them cached offline. Donations are optional and unlock nothing. The page never connects a wallet or sends a transaction.
 
+
+## Checkout pause
+
+`assets/site.js` holds `CHECKOUT_PAUSED`. It is currently `true`, so buy and checkout links are hidden and the page shows "Payments paused, back shortly". The static HTML matches that value, so the notice still appears if JavaScript is off. To unpause: set `CHECKOUT_PAUSED` to `false`, then flip the `hidden` attributes on `[data-checkout="open"]` and `[data-checkout="paused"]` so the no-JS HTML stays consistent.
+
 ## PWA
 
 `manifest.webmanifest` and `sw.js` provide an installable app with an offline shell. The service worker caches only the static shell (HTML, CSS, icons, local JS) and never caches wallet data or any RPC or API response. Bump `CACHE` in `sw.js` when the shell changes.
