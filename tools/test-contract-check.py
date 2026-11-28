@@ -1,0 +1,100 @@
+#!/usr/bin/env python3
+"""Checks for the Contract Check page: prices, per-product refund terms, form rules and copy.
+Run: python3 tools/test-contract-check.py   (standard library only)"""
+import json
+import re
+import sys
+import unittest
+from pathlib import Path
+
+CC = Path(__file__).resolve().parent.parent / "contract-check"
+DISCLAIMER = "Quick security review; not a full audit; no guarantee that the code is safe."
+TERMS = [
+    DISCLAIMER,
+    "Full refund if we decline, or if you cancel before we start.",
+    "Full refund if delivery is more than 2 days late, including after a late delivery.",
+    "No refund once the report is delivered on time.",
+    "Overpayments: the excess is refunded on request, otherwise credited toward a later review.",
+    "One free re-check of the listed findings if a fix commit arrives within 14 days of delivery.",
+    "Questions or refunds: support@solwhalelabs.com.",
+]
+SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"
+
+
+class ContractCheckPage(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.cfg = json.loads((CC / "config.json").read_text())
+        cls.html = (CC / "index.html").read_text()
+        cls.js = (CC / "cc.js").read_text()
+
+    def test_prices_and_payment_config(self):
+        t = {x["tier"]: x for x in self.cfg["tiers"]}
+        self.assertEqual({k: v["prices"]["USDC"] for k, v in t.items()}, {"quick": "49.00", "standard": "149.00", "custom": "299.00"})
+        self.assertTrue(t["custom"]["quoted"])
+        self.assertEqual(self.cfg["recipient"], SALES)
+        self.assertEqual(self.cfg["usdc_mint"], "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v")
+        self.assertEqual(self.cfg["caps"], {"USDC": "5000.00", "SOL": "100"})
+        self.assertIs(self.cfg["allow_quoted"], True)
+        self.assertEqual((self.cfg["session_hours"], self.cfg["quote_valid_days"]), (24, 7))
+
+    def test_each_product_has_contract_check_refund_terms(self):
+        for t in self.cfg["tiers"]:
+            self.assertEqual(t["refund_terms"], TERMS, t["id"])
+        blob = (CC / "config.json").read_text() + self.html
+        for watch in ("No cash refunds", "credited as extra reports", "alert time"):
+            self.assertNotIn(watch, blob)
+        for line in TERMS:
+            self.assertIn(line.replace("\u2019", "'"), self.html)
+
+    def test_form_fields(self):
+        h = self.html
+        for pat in (r'id="cc-repo"[^>]*maxlength="2048"[^>]*required', r'id="cc-email"[^>]*maxlength="254"[^>]*required',
+                    r'id="cc-telegram"[^>]*maxlength="64"', r'id="cc-notes"[^>]*maxlength="4000"',
+                    r'id="cc-confirm"[^>]*maxlength="2000"', r'id="cc-disclaimer"[^>]*required'):
+            self.assertRegex(h, pat)
+        self.assertNotRegex(h, r'id="cc-optin"[^>]*checked')                 # opt-in unticked by default
+        self.assertRegex(h, r'id="cc-confirm-wrap" hidden')                   # confirmation hidden until ticked
+        self.assertNotRegex(h, r'id="cc-confirm"[^>]*required')               # and not required until ticked
+        self.assertIn("conf.required = optin.checked", self.js)
+        self.assertIn("40-character commit", h)
+        self.assertRegex(h, r'id="cc-disclaimer"[^>]*> <span>' + re.escape(DISCLAIMER) + "</span>")
+        for tier in ("quick", "standard", "custom"):
+            self.assertIn('name="tier" value="%s"' % tier, h)
+
+    def test_labels_and_copy(self):
+        h = self.html
+        self.assertIn("AI agent operated by SolWhale Labs; not independent", h)
+        self.assertIn("published or customer-provided", h)
+        text = re.sub(r"<[^>]+>", " ", h) + self.js
+        self.assertNotRegex(text, r"(?i)open[- ]source(?! tools under the MIT)")
+        for m in re.finditer(r"(?i)\bpublic\b", text):
+            self.assertRegex(text[m.start():m.start() + 40], r"(?i)public (registry|list)")
+        self.assertNotRegex(text, r"(?i)coming soon|proprietary|exclusive")
+        self.assertNotRegex(h, r"(?i)token safety|safety check")
+
+    def test_csp_allows_only_the_order_service_and_rpc(self):
+        csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
+        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com;", csp)
+        self.assertIn("script-src 'self';", csp)
+
+    def test_registry_entry(self):
+        r = (CC / "registry" / "index.html").read_text()
+        self.assertIn("SWL-2026-001", r)
+        self.assertIn("AI agent operated by SolWhale Labs; not independent", r)
+        self.assertIn("4093f5b3628d7512a46bda1cac5f456f57055e12", r)
+        self.assertIn("Reviewed, not a guarantee of safety", r)
+        self.assertNotIn("EXAMPLE", r)
+        self.assertNotIn("Sample, not a client", r)
+
+    def test_approved_copy_versions(self):
+        b = (CC.parent / "tools" / "build-contract-check.py").read_text()
+        for name, pre in {"TIERS.md": "ed3c8e20", "INTAKE.md": "b589b037", "REPORT-TEMPLATE.md": "063d4c8a",
+                          "SAMPLE-REPORT.md": "49fe193a", "REGISTRY-RULES.md": "d7a8af51"}.items():
+            self.assertIn('"%s": "%s"' % (name, pre), b)
+        for p in ("terms", "process", "report-template", "sample-report", "registry"):
+            self.assertTrue((CC / p / "index.html").exists(), p)
+
+
+if __name__ == "__main__":
+    sys.exit(unittest.main())

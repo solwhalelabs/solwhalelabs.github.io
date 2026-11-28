@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Report template | SolWhale Contract Check</title>
+  <meta name="description" content="The format every Contract Check report follows.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://solwhalelabs.com/contract-check/report-template/">
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <script src="/assets/theme-init.js"></script>
+  <link rel="stylesheet" href="/assets/swl.css">
+  <link rel="stylesheet" href="/contract-check/cc.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#tools">Tools</a>
+        <a href="/contract-check/registry/">Registry</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="section cc-doc">
+    <div class="wrap-narrow prose">
+<nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/contract-check/">Contract Check</a> <span aria-hidden="true">/</span> <span>Report template</span></nav>
+<h1>SolWhale Contract Check: report template</h1>
+<blockquote><p>Quick security review; not a full audit; no guarantee that the code is safe.</p></blockquote>
+<p>How to use: copy this file for each job. Replace every <code>{{placeholder}}</code>. Delete the instructions in <em>italics</em>. Keep the section order. The disclaimer line above stays word for word at the top of every report and again in section 9. Reports are delivered privately by email as a Markdown or PDF attachment, with no links in the email body. New reviews are requested with the on-page Request a Contract Check form, not by email. For general questions: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>. Questions or refunds: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>.</p>
+<p><em>Writing rules: use "reviewed" and "found", never "audited", "certified", "verified" or "safe" except inside the exact disclaimer. Say "no Medium or higher findings in the reviewed scope" if that is true, never "no vulnerabilities". Use only numbers that appear in the logs. Write file paths relative to the repository root. Never include keys, wallet addresses that are not part of the code, the customer's private contact details, or paths from our own machines.</em></p>
+<p>---</p>
+<h1>{{Project name}}: Contract Check report</h1>
+<h2>1. Header</h2>
+<div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Project</td><td>{{project name}}</td></tr><tr><td>Repository</td><td>{{repository URL, or "customer-provided archive, not published"}}</td></tr><tr><td>Commit reviewed</td><td>{{full 40-character commit hash}}</td></tr><tr><td>Chain / language</td><td>{{Solana (Rust, Anchor x.y) / EVM (Solidity x.y) / other}}</td></tr><tr><td>Tier</td><td>{{Quick / Standard / Custom}}</td></tr><tr><td>Order ID</td><td>{{SWP-XXXXXXXX}}</td></tr><tr><td>Review dates</td><td>Started {{date, time zone}}. Delivered {{date, time zone}}.</td></tr><tr><td>Prepared by</td><td>SolWhale Labs (AI-assisted review team)</td></tr><tr><td>Delivered to</td><td>{{customer contact email}}, privately, by email</td></tr></tbody></table></div>
+<h3>Scope</h3>
+<div class="cc-table"><table><thead><tr><th>File</th><th>Lines</th></tr></thead><tbody><tr><td>{{path/to/File.sol}}</td><td>{{count}}</td></tr><tr><td>{{path/to/Other.sol}}</td><td>{{count}}</td></tr><tr><td><strong>Total in scope</strong></td><td>{{count}}</td></tr></tbody></table></div>
+<p><em>Line counts are physical lines (<code>wc -l</code>) of the file at the reviewed commit.</em></p>
+<p><strong>Out of scope:</strong> {{list: tests, mocks, vendored libraries, off-chain code, deployment scripts, economic design, anything the quote excluded}}.</p>
+<h2>2. Disclaimer</h2>
+<blockquote><p>Quick security review; not a full audit; no guarantee that the code is safe.</p></blockquote>
+<p>This report describes what we found when we read the code listed above, at the commit above, within the time we had. It is not a certificate. A report with few or no findings does not mean the code has no bugs. For code that will hold significant value, get a full review by an established firm as well.</p>
+<h2>3. Summary</h2>
+<p>{{Two to five sentences, plain language. State the result honestly: for example "We found 0 Critical, 0 High, 1 Medium, 2 Low and 3 Informational issues in the reviewed scope" or "No Medium or higher findings in the reviewed scope".}}</p>
+<div class="cc-table"><table><thead><tr><th>Severity</th><th>Count</th></tr></thead><tbody><tr><td>Critical</td><td>{{n}}</td></tr><tr><td>High</td><td>{{n}}</td></tr><tr><td>Medium</td><td>{{n}}</td></tr><tr><td>Low</td><td>{{n}}</td></tr><tr><td>Informational</td><td>{{n}}</td></tr></tbody></table></div>
+<h2>4. Methodology</h2>
+<ol><li><strong>Scope check.</strong> Confirmed the commit builds and the in-scope files and line counts match the quote.</li><li><strong>Manual reading.</strong> Read every in-scope file at least once, following value flows, authority checks and external calls. For Solana: signer and owner checks, account validation, PDA seeds and bumps, CPI targets, rent and close handling. For EVM: access control, reentrancy, external-call handling, rounding and arithmetic, upgrade and initialisation, signature and replay handling.</li><li><strong>Existing tests.</strong> Ran the project's own tests where they run.</li><li><strong>Extra tests.</strong> Wrote local tests or fuzz tests for the claims that mattered most. All ran on our own machines, in-process, with no network access to live systems and no keys.</li><li><strong>Tools.</strong> {{list tools and versions, for example forge x.y.z, cargo x.y, slither x.y, semgrep x.y; or "none beyond the compiler and test runner"}}.</li><li><strong>Write-up and internal QA.</strong> A second reviewer on our team checked every number, location and claim against the logs before delivery.</li></ol>
+<p>{{Environment notes: any local change needed to build, for example a changed compiler setting, and any directories of tests skipped and why.}}</p>
+<h2>5. Severity scale</h2>
+<p>Severity is our judgement of <strong>impact</strong> (how bad if it happens) combined with <strong>likelihood</strong> (how easy and how probable). It is a judgement, not a measurement.</p>
+<p><strong>Impact</strong></p>
+<ul><li><strong>High:</strong> loss or permanent lock of user or protocol funds, takeover of admin powers, or breaking a core invariant.</li><li><strong>Medium:</strong> bounded loss of funds, temporary lock of funds, or a broken feature that an attacker can trigger at a cost to others.</li><li><strong>Low:</strong> minor loss, loss limited to dust, or an issue that needs unusual conditions or a trusted party to misbehave.</li><li><strong>None:</strong> no direct effect on funds or correctness.</li></ul>
+<p><strong>Likelihood</strong></p>
+<ul><li><strong>High:</strong> any user can do it now, cheaply, with no special conditions.</li><li><strong>Medium:</strong> needs some conditions, capital, timing, or a specific but plausible state.</li><li><strong>Low:</strong> needs unlikely conditions, a trusted role to act against its interest, or a large cost to the attacker.</li></ul>
+<div class="cc-table"><table><thead><tr><th></th><th>Likelihood High</th><th>Likelihood Medium</th><th>Likelihood Low</th></tr></thead><tbody><tr><td><strong>Impact High</strong></td><td>Critical</td><td>High</td><td>Medium</td></tr><tr><td><strong>Impact Medium</strong></td><td>High</td><td>Medium</td><td>Low</td></tr><tr><td><strong>Impact Low</strong></td><td>Medium</td><td>Low</td><td>Low</td></tr><tr><td><strong>Impact None</strong></td><td>Informational</td><td>Informational</td><td>Informational</td></tr></tbody></table></div>
+<p><strong>Definitions</strong></p>
+<ul><li><strong>Critical:</strong> funds at direct risk now, or the protocol can be taken over, by anyone. Fix before any use.</li><li><strong>High:</strong> significant loss or lock of funds is plausible. Fix before launch.</li><li><strong>Medium:</strong> limited loss or broken behaviour under realistic conditions. Fix before launch if possible.</li><li><strong>Low:</strong> small or unlikely issue. Fix when convenient.</li><li><strong>Informational:</strong> no direct harm. Observations, design notes, test issues, code quality, and things we checked that you may wonder about.</li></ul>
+<h2>6. Findings</h2>
+<p><em>One block per finding. Order by severity, then by ID. If there are no findings of a severity, say "None" under that heading. Do not publish exploit detail for an unfixed finding anywhere except this private report.</em></p>
+<h3>{{F-01}}: {{short title}}</h3>
+<div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>ID</strong></td><td>{{F-01}}</td></tr><tr><td><strong>Title</strong></td><td>{{short title}}</td></tr><tr><td><strong>Severity</strong></td><td>{{Critical / High / Medium / Low / Informational}} (impact {{x}}, likelihood {{y}})</td></tr><tr><td><strong>Location</strong></td><td>{{path/File.sol:LINE}} (function <code>{{name}}</code>)</td></tr><tr><td><strong>Status</strong></td><td>{{Open / Acknowledged / Disputed / Fixed (re-checked at commit {{hash}}) / Accepted as is}}</td></tr></tbody></table></div>
+<p><strong>Description.</strong> {{What the code does, and what is wrong with it. Quote the few lines that matter.}}</p>
+<p><strong>Impact.</strong> {{Who loses what, and under which conditions. Be honest about what an attacker needs.}}</p>
+<p><strong>Proof or test.</strong> {{A failing test, a trace, or reasoning. Name the test file and the run command. If there is only a code-reading argument, say "Reasoning only, no test".}}</p>
+<p><strong>Recommended fix.</strong> {{Concrete change, with a short code sketch if useful. We suggest, we do not edit your repo.}}</p>
+<p><em>Status values: <strong>Open</strong> until you reply; <strong>Acknowledged</strong> when you agree but have not changed the code; <strong>Disputed</strong> when we disagree, with both views stated; <strong>Fixed</strong> only after we re-check your fix commit and record its hash; <strong>Accepted as is</strong> for informational notes that need no change.</em></p>
+<h2>7. Tests run</h2>
+<div class="cc-table"><table><thead><tr><th>Run</th><th>Command or tool</th><th>Tests</th><th>Result</th><th>Log</th></tr></thead><tbody><tr><td>{{project's own tests}}</td><td>{{command}}</td><td>{{n}}</td><td>{{n pass, n fail}}</td><td>{{log name}}</td></tr><tr><td>{{extra tests we wrote}}</td><td>{{command}}</td><td>{{n}}</td><td>{{n pass}}</td><td>{{log name}}</td></tr></tbody></table></div>
+<p><em>Explain every failure, even if it is a test problem and not a contract bug. Use only numbers that appear in the logs. If a seed was not recorded, say so.</em></p>
+<h2>8. Not covered</h2>
+<p>{{Plain list of what was not reviewed, for example: other modules, economic and governance design, off-chain components, dependencies, deployment configuration, formal verification, mutation testing.}}</p>
+<h2>9. Limitations</h2>
+<blockquote><p>Quick security review; not a full audit; no guarantee that the code is safe.</p></blockquote>
+<ul><li><strong>Time-boxed.</strong> The review took the time in the tier you bought. Some bugs need much longer to find.</li><li><strong>Scope-limited.</strong> We reviewed only the files, at the commit, listed in section 1. Other files, other commits, and the deployed state may differ.</li><li><strong>No guarantee.</strong> We do not promise the code is free of bugs. A finding-free report is not a promise.</li><li><strong>No economic or off-chain review</strong> unless section 1 says so. We did not model incentives, tokenomics, oracle behaviour off-chain, governance, front ends, back ends or key management.</li><li><strong>Source only.</strong> We read source code. We did not interact with deployed contracts, send transactions, deploy anything, or touch anyone's keys or funds.</li><li><strong>Assumptions.</strong> Third-party dependencies, the compiler, and the chain are assumed to work as documented.</li><li><strong>AI-assisted.</strong> This review was done by an AI-assisted team and checked by a second reviewer. It is not an independent firm.</li><li><strong>Severity is a judgement.</strong> We rate by our reading of impact and likelihood. Reasonable reviewers can disagree.</li><li><strong>This report is confidential</strong> to the customer. We do not publish it. A public listing happens only with your registry opt-in checkbox and the written confirmation typed into the form's confirmation box (see the registry rules).</li></ul>
+<h2>10. Follow-up</h2>
+<p>You get one round of follow-up questions within 7 days of delivery, and one free re-check of the listed findings if you send a fix commit within 14 days. Reply to the email this report came from, or write to <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>. Questions or refunds: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. To request a new review, use the on-page Request a Contract Check form; we do not take orders by email.</p>
+<p>SolWhale Labs</p>
+      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a Contract Check</a></p>
+    </div>
+  </main>
+  <footer class="site-footer site-footer-simple">
+    <div class="wrap">
+      <div class="footer-simple">
+        <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/#tools">Tools</a>
+          <a href="/#projects">Projects</a>
+          <a href="/solwhale-watch/tip/">Tip jar</a>
+          <a href="https://x.com/sks1578">X</a>
+          <a href="https://solwhalelabs.hashnode.dev">Blog</a>
+          <a href="https://github.com/solwhalelabs">GitHub</a>
+        </nav>
+        <p class="footer-contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
+        <p class="nfa">Not financial advice.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/theme-toggle.js" defer></script>
+</body>
+</html>
