@@ -2,7 +2,7 @@
  * It never caches wallet data, RPC responses or any cross-origin request.
  * The cache name is versioned: bump it when the shell changes.
  */
-const CACHE = "solwhale-hub-shell-v7";
+const CACHE = "solwhale-hub-shell-v8";
 const SHELL = [
   "/", "/offline.html", "/404.html", "/style.css", "/manifest.webmanifest",
   "/favicon.png", "/apple-touch-icon.png",
@@ -11,7 +11,8 @@ const SHELL = [
   "/assets/donate.js", "/assets/donate-ui.js", "/assets/sw-register.js",
   "/assets/qr-sol.svg", "/assets/qr-evm.svg",
   "/assets/site.js", "/assets/site-ui.js",
-  "/assets/theme-init.js", "/assets/theme-toggle.js"
+  "/assets/theme-init.js", "/assets/theme-toggle.js",
+  "/assets/swl.css"
 ];
 
 self.addEventListener("install", (event) => {

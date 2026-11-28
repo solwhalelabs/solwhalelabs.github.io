@@ -1,6 +1,6 @@
 # SolWhale Labs
 
-Hub site for https://solwhalelabs.com/ (also served at https://solwhalelabs.github.io/). Free checkers and paid reports for Solana, from public on-chain data. Not financial advice.
+Hub site for https://solwhalelabs.com/ (also served at https://solwhalelabs.github.io/). Free checkers and paid reports for Solana, from on-chain data. Not financial advice.
 
 ## Publishing
 

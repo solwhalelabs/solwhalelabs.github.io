@@ -1,7 +1,7 @@
 {
   "name": "SolWhale Labs",
   "short_name": "SolWhale",
-  "description": "Free checkers and paid reports for Solana, from public on-chain data.",
+  "description": "Free checkers and paid reports for Solana, from on-chain data.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

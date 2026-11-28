@@ -133,7 +133,7 @@ def projects():
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, fn in (("whale-watch", watch), ("token-risk-check", token), ("wallet-health-check", health),
+    for name, fn in (("whale-watch", watch), ("token-check", token), ("wallet-health-check", health),
                      ("dust-sweeper", sweeper), ("contract-check", contract), ("projects", projects)):
         title, props = fn()
         svg = HEAD.format(title=title) + WHALE.format(**W) + props + SEA
