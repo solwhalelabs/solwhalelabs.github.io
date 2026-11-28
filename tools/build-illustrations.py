@@ -131,10 +131,39 @@ def projects():
         + '<g fill="#d9c6ff" opacity=".9"><circle cx="520" cy="168" r="7"/><circle cx="506" cy="182" r="5"/><circle cx="530" cy="186" r="4"/></g>'
         + sparkle(388, 96, 10) + sparkle(612, 210, 9, "#a77bff") + sparkle(470, 70, 7))
 
+def sealbook():
+    return ("A friendly whale beside a document with a wax seal and a fingerprint",
+        '<g filter="url(#sh)"><rect x="430" y="76" width="150" height="196" rx="14" fill="#fff"/>'
+        '<rect x="450" y="100" width="70" height="10" rx="5" fill="#e6e0f7"/>'
+        '<rect x="450" y="122" width="110" height="8" rx="4" fill="#efeaf9"/><rect x="450" y="140" width="96" height="8" rx="4" fill="#efeaf9"/><rect x="450" y="158" width="104" height="8" rx="4" fill="#efeaf9"/>'
+        '<path d="M452 214c10-18 28-18 38 0M458 224c8-12 20-12 28 0M466 234c5-6 11-6 16 0" fill="none" stroke="#c9b3ff" stroke-width="5" stroke-linecap="round"/></g>\n'
+        '<g filter="url(#sh)"><path d="M530 246l-14 40 22-10 12 18 8-42z" fill="#ff6f9f"/><path d="M548 246l8 40 12-18 22 10-14-40z" fill="#e5488a"/>'
+        '<circle cx="548" cy="238" r="34" fill="url(#violet)"/><circle cx="548" cy="238" r="24" fill="none" stroke="#d9c6ff" stroke-width="4"/>'
+        '<path d="M536 238l9 9 17-19" fill="none" stroke="#35f5a8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></g>\n'
+        + sparkle(404, 96, 10) + sparkle(606, 84, 9, "#a77bff") + coin(392, 270, 22))
+
+def tabtally():
+    rows = "".join(f'<rect x="452" y="{y}" width="{w}" height="9" rx="4.5" fill="#e6e0f7"/><rect x="540" y="{y}" width="30" height="9" rx="4.5" fill="#d3f7e7"/>' for y, w in ((118, 62), (140, 48), (162, 70)))
+    return ("A friendly whale beside a bill with three coins to split it",
+        '<g filter="url(#sh)"><path d="M436 70h144v208l-12-10-12 10-12-10-12 10-12-10-12 10-12-10-12 10-12-10-12 10-12-10z" fill="#fff"/>'
+        '<rect x="452" y="90" width="64" height="10" rx="5" fill="#c9b3ff"/>' + rows +
+        '<path d="M452 192h118" stroke="#e6e0f7" stroke-width="3" stroke-dasharray="6 6"/>'
+        '<rect x="452" y="206" width="52" height="14" rx="7" fill="#a77bff"/><rect x="520" y="204" width="50" height="18" rx="9" fill="url(#gold)"/></g>\n'
+        + coin(398, 226, 26) + coin(380, 290, 20) + coin(604, 280, 22) + sparkle(404, 100, 9, "#a77bff") + sparkle(608, 90, 10))
+
+def tip():
+    return ("A friendly whale beside a jar of coins with a heart",
+        '<g filter="url(#sh)"><path d="M446 110h120l10 16v128c0 18-10 28-28 28H464c-18 0-28-10-28-28V126z" fill="#fff" fill-opacity=".7" stroke="#b996ff" stroke-width="6"/>'
+        '<rect x="440" y="94" width="132" height="22" rx="11" fill="#d9c6ff"/>'
+        '<g fill="url(#gold)" stroke="#e8a52c" stroke-width="2"><circle cx="478" cy="252" r="16"/><circle cx="514" cy="256" r="16"/><circle cx="550" cy="250" r="16"/><circle cx="496" cy="226" r="16"/><circle cx="532" cy="228" r="16"/></g>'
+        '<path d="M506 196c-18-12-30-22-30-34 0-12 10-18 19-18 6 0 10 3 11 8 1-5 5-8 11-8 9 0 19 6 19 18 0 12-12 22-30 34z" fill="#ff6f9f"/></g>\n'
+        + sparkle(410, 110, 10) + sparkle(600, 80, 11, "#a77bff") + coin(402, 290, 20))
+
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     for name, fn in (("whale-watch", watch), ("token-check", token), ("wallet-health-check", health),
-                     ("dust-sweeper", sweeper), ("contract-check", contract), ("projects", projects)):
+                     ("dust-sweeper", sweeper), ("contract-check", contract), ("projects", projects),
+                     ("sealbook", sealbook), ("tabtally", tabtally), ("tip-jar", tip)):
         title, props = fn()
         svg = HEAD.format(title=title) + WHALE.format(**W) + props + SEA
         (OUT / f"{name}.svg").write_text(svg, encoding="utf-8")
