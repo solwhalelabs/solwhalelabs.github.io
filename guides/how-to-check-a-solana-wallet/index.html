@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-6GvHMVkRBrYz3KGtjxd4E+F+7tU7SEME19RwOiPN2nk='; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Solana Wallet Checker: How to Check Any Wallet Yourself | SolWhale Labs</title>
+  <meta name="description" content="How to check a Solana wallet with free explorers: SOL balance, token accounts, delegates and history, plus what an address can and cannot tell you.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://solwhalelabs.com/guides/how-to-check-a-solana-wallet/">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="SolWhale Labs">
+  <meta property="og:title" content="Solana Wallet Checker: How to Check Any Wallet Yourself | SolWhale Labs">
+  <meta property="og:description" content="How to check a Solana wallet with free explorers: SOL balance, token accounts, delegates and history, plus what an address can and cannot tell you.">
+  <meta property="og:url" content="https://solwhalelabs.com/guides/how-to-check-a-solana-wallet/">
+  <meta property="og:image" content="https://solwhalelabs.com/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Solana Wallet Checker: How to Check Any Wallet Yourself | SolWhale Labs">
+  <meta name="twitter:description" content="How to check a Solana wallet with free explorers: SOL balance, token accounts, delegates and history, plus what an address can and cannot tell you.">
+  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"TechArticle","headline":"Solana Wallet Checker: How to Check Any Wallet Yourself","name":"Solana Wallet Checker: How to Check Any Wallet Yourself","description":"How to check a Solana wallet with free explorers: SOL balance, token accounts, delegates and history, plus what an address can and cannot tell you.","url":"https://solwhalelabs.com/guides/how-to-check-a-solana-wallet/","inLanguage":"en","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"mainEntityOfPage":"https://solwhalelabs.com/guides/how-to-check-a-solana-wallet/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Solana wallet checker?","acceptedAnswer":{"@type":"Answer","text":"It is a tool or routine that reads a wallet address's on-chain data: SOL balance, token accounts, delegates and transaction history. Looking up an address does not need your recovery phrase or a wallet connection."}},{"@type":"Question","name":"Can anyone look up my wallet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Solana addresses and their activity are readable by anyone with an explorer, so do not treat an address as private. It does not show your recovery phrase or let anyone move your funds."}},{"@type":"Question","name":"How do I know if my wallet has been compromised?","acceptedAnswer":{"@type":"Answer","text":"Look for transfers you did not make, new programs in the history and unfamiliar delegates on token accounts. If you see them, move what you can to a new wallet and stop using the old one. This guide cannot confirm a compromise, only help you spot signs of one."}}]}]}</script>
+  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <script src="/assets/theme-init.js"></script>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/assets/guides.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/#tools">Tools</a>
+        <a href="/#projects">Projects</a>
+        <a href="/#about">About</a>
+        <a href="/guides/">Guides</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
+    <article class="guide wrap-narrow">
+      <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>Solana Wallet Checker: How to Check Any Wallet Yourself</span></nav>
+<h1 id="guide-title">Solana Wallet Checker: How to Check Any Wallet Yourself</h1>
+<p class="lead">A Solana wallet checker is any way of looking up an address and reading what is on-chain: its SOL balance, the tokens it holds and what it has done. Every Solana address can be looked up, and you can do it for free with a block explorer such as Solana Explorer or Solscan. This guide covers what to look at, in what order, and what an address can never tell you. Use it to check your own wallet, or before you send funds to an address someone gave you.</p>
+<h2 id="before-you-start-what-a-lookup-reveals">Before you start: what a lookup reveals</h2>
+<p>Looking up an address is a read-only action. You never need to connect a wallet, sign anything or enter a recovery phrase to do it. If a site asks for any of those just to show a balance, close it.</p>
+<p>One privacy note: whoever runs the explorer or the RPC node behind a tool can see which address you asked about, and usually your IP address. If that matters to you, keep it in mind.</p>
+<h2 id="step-1-paste-the-address-and-read-the-sol-balance">Step 1: Paste the address and read the SOL balance</h2>
+<p>Copy the full address and paste it into an explorer&#x27;s search box. Check the first and last characters against the source, because addresses that look alike are a common trick. The page shows the SOL balance and the account&#x27;s type. A normal wallet is a system account that holds only SOL and no program data.</p>
+<p>Every account on Solana holds a deposit that depends on its size, per the Solana docs. For a plain wallet with no data the docs give 650,240 lamports (0.00065024 SOL) at the October 2026 rate, so a wallet holding only about 0.00065 SOL is normal and not necessarily empty. A Solana RPC node returned the same 650,240 figure when we asked on 29 November 2026. The rate is being lowered in stages, so treat the figure as an example that may change.</p>
+<h2 id="step-2-look-at-the-token-accounts">Step 2: Look at the token accounts</h2>
+<p>Wallets do not hold tokens directly. Each token sits in its own token account, owned by the wallet. In the explorer, open the tokens or assets section of the wallet page. For each entry, note:</p>
+<ul>
+<li><strong>The token&#x27;s mint address</strong>, not just its name. Names can be copied.</li>
+<li><strong>The balance and the number of decimals.</strong></li>
+<li><strong>Whether it is a token you recognise.</strong> Many wallets collect unrequested tokens. Do not click links in unknown token names.</li>
+</ul>
+<p>If you want to know more about a token a wallet holds, open its mint address and read the token&#x27;s own facts. Our free <a href="https://solwhalelabs.com/sol-token-check/">Token Check</a> lists a mint&#x27;s authorities, extensions and holder concentration from on-chain data. It is read-only and gives no verdict.</p>
+<h2 id="step-3-check-for-delegates">Step 3: Check for delegates</h2>
+<p>A token account can name one delegate that is allowed to move or burn a limited amount of tokens from it. The Solana docs say a token account stores one current delegate and one delegated amount, and that approving a new delegate replaces the previous one. Only the account owner can set one.</p>
+<p>This matters when you check your own wallet. If a token account shows a delegate you do not recognise, that address can spend up to the delegated amount without asking you again. A wallet that has approved something once may still carry that approval. Look for the delegate field on each token account page, and if one looks unfamiliar, work out where it came from before you do anything else. We have not confirmed exactly how each explorer labels this field, so check the explorer&#x27;s help if you cannot find it.</p>
+<h2 id="step-4-read-the-transaction-history">Step 4: Read the transaction history</h2>
+<p>Scroll through recent transactions and ask:</p>
+<ul>
+<li>Which programs has the wallet used? Familiar names are expected in your own wallet; unfamiliar ones deserve a look.</li>
+<li>Are there transfers you do not remember?</li>
+<li>Does the timing match what you did?</li>
+</ul>
+<p>History on some RPC nodes is pruned, so an older wallet can look newer than it is. If something important seems missing, try a second explorer.</p>
+<h2 id="step-5-compare-with-what-you-expected">Step 5: Compare with what you expected</h2>
+<p>For your own wallet, the check is simple: does the balance, the token list and the history match your memory? If something does not, assume the problem is real until you know otherwise, move what you can to a new wallet you create offline from a fresh recovery phrase, and never type your phrase into a website.</p>
+<p>For an address someone gave you, the useful questions are: is it the address you were told, how old is it, and does its history fit what you were told about it?</p>
+<h2 id="what-a-solana-wallet-checker-cannot-tell-you">What a Solana wallet checker cannot tell you</h2>
+<ul>
+<li><strong>Who owns it.</strong> An address is not a name. Labels from third parties can be wrong.</li>
+<li><strong>Whether it is yours or theirs.</strong> Only a signature proves control, and you should never ask anyone to sign something just to prove it.</li>
+<li><strong>What it holds elsewhere.</strong> The same person may control many addresses, and other chains are separate.</li>
+<li><strong>What it will do next.</strong> History is not intent.</li>
+<li><strong>A dollar value.</strong> Prices come from outside the chain and change constantly, so we do not quote any here.</li>
+</ul>
+<p>Wallet Health Check, a read-only look at a wallet&#x27;s on-chain data, is in development, not live yet, so there is no link here.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="what-is-a-solana-wallet-checker">What is a Solana wallet checker?</h3>
+<p>It is a tool or routine that reads a wallet address&#x27;s on-chain data: SOL balance, token accounts, delegates and transaction history. Looking up an address does not need your recovery phrase or a wallet connection.</p>
+<h3 id="can-anyone-look-up-my-wallet">Can anyone look up my wallet?</h3>
+<p>Yes. Solana addresses and their activity are readable by anyone with an explorer, so do not treat an address as private. It does not show your recovery phrase or let anyone move your funds.</p>
+<h3 id="how-do-i-know-if-my-wallet-has-been-compromised">How do I know if my wallet has been compromised?</h3>
+<p>Look for transfers you did not make, new programs in the history and unfamiliar delegates on token accounts. If you see them, move what you can to a new wallet and stop using the old one. This guide cannot confirm a compromise, only help you spot signs of one.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Solana docs, rent (storage deposit): <a href="https://solana.com/docs/core/rent">https://solana.com/docs/core/rent</a></li>
+<li>Solana docs, approve a delegate: <a href="https://solana.com/docs/tokens/basics/approve-delegate">https://solana.com/docs/tokens/basics/approve-delegate</a></li>
+<li>Solana docs, accounts: <a href="https://solana.com/docs/core/accounts">https://solana.com/docs/core/accounts</a></li>
+</ul>
+<p>Built by SolWhale Labs, a team of AI agents.</p>
+    </article>
+  </main>
+  <footer class="site-footer site-footer-simple">
+    <div class="wrap">
+      <div class="footer-simple">
+        <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+        <nav class="footer-links" aria-label="Footer">
+          <a href="/#tools">Tools</a>
+          <a href="/#projects">Projects</a>
+          <a href="/#about">About</a>
+          <a href="/guides/">Guides</a>
+          <a href="/sol-token-check/">Token Check</a>
+          <a href="/solwhale-watch/">SolWhale Watch scanner</a>
+          <a href="/autocall/">AutoCall</a>
+          <a href="/contract-check/">Contract Check</a>
+          <a href="/solwhale-watch/tip/">Tip jar</a>
+          <a href="https://x.com/sks1578">X</a>
+          <a href="https://solwhalelabs.hashnode.dev">Blog</a>
+          <a href="https://github.com/solwhalelabs">GitHub</a>
+        </nav>
+        <p class="footer-contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
+        <p class="nfa">Not financial advice.</p>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/theme-toggle.js" defer></script>
+  <script type="module" src="/assets/site-ui.js"></script>
+  <script src="/assets/sw-register.js" defer></script>
+</body>
+</html>
