@@ -2,7 +2,7 @@
  * It never caches wallet data, RPC responses or any cross-origin request.
  * The cache name is versioned: bump it when the shell changes.
  */
-const CACHE = "solwhale-hub-shell-v6";
+const CACHE = "solwhale-hub-shell-v7";
 const SHELL = [
   "/", "/offline.html", "/404.html", "/style.css", "/manifest.webmanifest",
   "/favicon.png", "/apple-touch-icon.png",
