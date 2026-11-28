@@ -107,7 +107,7 @@
               <p class="oc-pay-note">Pay in USDC</p>
               <input type="hidden" name="cq-currency" value="USDC">
             </fieldset>
-            <p class="muted small">A SOL amount is quoted at checkout and is valid for 15 minutes. The payment session is valid for 24 hours.</p>
+            <p class="muted small">The payment session is valid for 24 hours.</p>
             <label class="oc-check"><input type="checkbox" id="cq-disclaimer"> <span>Quick security review; not a full audit; no guarantee that the code is safe.</span></label>
             <p class="oc-err" id="cq-disclaimer-err" aria-live="polite"></p>
             <button type="submit" class="btn btn-primary btn-big" id="cq-submit">Accept quote and pay</button>
@@ -218,7 +218,6 @@
                   <dt>To (Sales address)</dt><dd><code id="wp-o-to"></code></dd>
                   <dt>Reference</dt><dd><code id="wp-o-ref"></code></dd>
                 </dl>
-                <p id="wp-o-solnote" class="muted small" hidden>A SOL amount is valid for 15 minutes. If it is older, start a new order or pay the USDC price instead.</p>
               </div>
             </li>
             <li>

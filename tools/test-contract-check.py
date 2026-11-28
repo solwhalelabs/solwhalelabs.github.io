@@ -128,6 +128,8 @@ class ContractCheckPage(unittest.TestCase):
             self.assertIn("Pay in USDC", plain)
             self.assertNotIn("USDC or SOL", plain)
             self.assertNotIn('value="SOL"', text)
+        self.assertNotIn("A SOL amount", self.html)
+        self.assertNotIn("wp-o-solnote", self.html)
         self.assertIn('currency: "USDC"', self.js)
         self.assertNotIn('radio("currency")', self.js)
         self.assertNotIn('radio("cq-currency")', self.js)
