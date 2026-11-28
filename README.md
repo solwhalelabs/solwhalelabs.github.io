@@ -1,0 +1,17 @@
+# SolWhale Labs
+
+Hub site for https://solwhalelabs.github.io/ . Free checkers and paid reports for Solana, from public on-chain data. Not financial advice.
+
+## Publishing
+
+Public repository named `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHub Pages: branch `main`, folder `/`. Normal fast-forward pushes only.
+
+## Donate block
+
+Donation addresses live only in `assets/donate.js`. They are currently `null` (placeholders), and while a value is `null` the donate block, its nav link and its QR code are not rendered at all. New addresses need a safety sign-off before they are set. After setting them, run `python3 tools/build-donate-qr.py` from the repo root: it writes `assets/qr-sol.svg` and `assets/qr-evm.svg`, decodes each one and fails on any mismatch, and then add those two files to the `SHELL` list in `sw.js` if you want them cached offline. Donations are optional and unlock nothing. The page never connects a wallet or sends a transaction.
+
+## PWA
+
+`manifest.webmanifest` and `sw.js` provide an installable app with an offline shell. The service worker caches only the static shell (HTML, CSS, icons, local JS) and never caches wallet data or any RPC or API response. Bump `CACHE` in `sw.js` when the shell changes.
+
+See `QA-NOTES.md` for test results.
