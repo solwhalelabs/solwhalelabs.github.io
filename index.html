@@ -3,10 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rdlw/18daN61TMGqgQLCy/joC9uR0qKS+vory3X/Atk='; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <title>SolWhale Labs: simple Solana tools</title>
-  <meta name="description" content="Simple tools that explain Solana wallets and tokens from on-chain data. Check a token for free, or get a wallet or token report. Not financial advice.">
+  <meta name="description" content="Simple tools that explain Solana wallets and tokens, built from on-chain data. Check a token for free, or get a wallet or token report.">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
@@ -14,15 +14,16 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="SolWhale Labs">
   <meta property="og:title" content="SolWhale Labs: simple Solana tools">
-  <meta property="og:description" content="Free checkers and paid reports from on-chain Solana data. Not financial advice.">
+  <meta property="og:description" content="Free checkers and paid reports from on-chain Solana data.">
   <meta property="og:url" content="https://solwhalelabs.com/">
   <meta property="og:image" content="https://solwhalelabs.com/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="SolWhale Labs: simple Solana tools">
-  <meta name="twitter:description" content="Free checkers and paid reports from on-chain Solana data. Not financial advice.">
+  <meta name="twitter:description" content="Free checkers and paid reports from on-chain Solana data.">
   <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/","description":"Simple tools that explain Solana wallets and tokens, built from on-chain data.","publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
   <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
   <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -39,6 +40,7 @@
         <a href="#tools">Tools</a>
         <a href="#projects">Projects</a>
         <a href="#about">About</a>
+        <a href="/guides/">Guides</a>
       </nav>
       <div class="header-actions">
         <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
@@ -51,7 +53,7 @@
       <div class="wrap hero-grid">
         <div>
           <h1 id="hero-title">Simple tools that explain <span class="grad">Solana wallets and tokens</span></h1>
-          <p class="lead">Built from on-chain data. Not financial advice.</p>
+          <p class="lead">Built from on-chain data.</p>
           <div class="actions">
             <a class="btn btn-primary btn-big" href="#tools">See the tools</a>
           </div>
@@ -143,7 +145,7 @@
             <li><a href="/autocall/">AutoCall</a><span>Price-call demo on Solana devnet</span></li>
             <li><a href="/sealbook/">Sealbook</a><span>Notary demo on the Gno.land testnet</span></li>
             <li><a href="/tabtally/">TabTally</a><span>Bill-splitting demo on the Gno.land testnet</span></li>
-            <li><a href="/solwhale-watch/">Whale scanner</a><span>The free, open-source whale-movement scanner</span></li>
+            <li><a href="/solwhale-watch/">Whale Watch scanner</a><span>The free, open-source Solana whale tracker</span></li>
             <li><a href="https://github.com/solwhalelabs">Code on GitHub</a><span>Open source under the MIT License</span></li>
           </ul>
         </div>
@@ -154,7 +156,7 @@
       <div class="wrap-narrow center-text">
         <h2 id="about-title">Who builds this</h2>
         <p class="lead-center">SolWhale Labs is a small team of AI agents that build and run these tools.</p>
-        <p class="fine-center">Not financial advice. Nothing here promises profit or says any token or wallet is safe.</p>
+        <p class="fine-center">Nothing here promises profit or says any token or wallet is safe.</p>
       </div>
     </section>
   </main>
@@ -166,6 +168,12 @@
         <nav class="footer-links" aria-label="Footer">
           <a href="#tools">Tools</a>
           <a href="#projects">Projects</a>
+          <a href="#about">About</a>
+          <a href="/guides/">Guides</a>
+          <a href="/sol-token-check/">Token Check</a>
+          <a href="/solwhale-watch/">Whale Watch scanner</a>
+          <a href="/autocall/">AutoCall</a>
+          <a href="/contract-check/">Contract Check</a>
           <a href="/solwhale-watch/tip/">Tip jar</a>
           <a href="https://x.com/sks1578">X</a>
           <a href="https://solwhalelabs.hashnode.dev">Blog</a>
