@@ -8,13 +8,12 @@ import unittest
 from pathlib import Path
 
 CC = Path(__file__).resolve().parent.parent / "contract-check"
-# Phase A wording: the exact AI-review line, and refund requests reviewed case by case.
-DISCLAIMER = "I accept the Contract Check terms: a quick security review, not a full audit."
+# Phase A wording: the exact AI-review line and the approved refund wording.
+DISCLAIMER = "I accept the Contract Check terms: Written by our AI review system, not an independent audit firm."
 TERMS = [
     "Written by our AI review system, not an independent audit firm.",
-    "A quick security review of the code you name, not a full audit.",
     "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-    "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+    "Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
     "Overpayments are handled the same way: email support@solwhalelabs.com.",
 ]
 SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"

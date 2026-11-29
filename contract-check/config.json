@@ -10,7 +10,7 @@
     "USDC": "5000.00",
     "SOL": "100"
   },
-  "disclaimer": "I accept the Contract Check terms: a quick security review, not a full audit.",
+  "disclaimer": "I accept the Contract Check terms: Written by our AI review system, not an independent audit firm.",
   "session_hours": 24,
   "quote_valid_days": 7,
   "tiers": [
@@ -24,9 +24,8 @@
       },
       "refund_terms": [
         "Written by our AI review system, not an independent audit firm.",
-        "A quick security review of the code you name, not a full audit.",
         "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-        "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+        "Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
         "Overpayments are handled the same way: email support@solwhalelabs.com."
       ]
     },
@@ -40,9 +39,8 @@
       },
       "refund_terms": [
         "Written by our AI review system, not an independent audit firm.",
-        "A quick security review of the code you name, not a full audit.",
         "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-        "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+        "Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
         "Overpayments are handled the same way: email support@solwhalelabs.com."
       ]
     },
@@ -56,9 +54,8 @@
       },
       "refund_terms": [
         "Written by our AI review system, not an independent audit firm.",
-        "A quick security review of the code you name, not a full audit.",
         "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-        "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+        "Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
         "Overpayments are handled the same way: email support@solwhalelabs.com."
       ],
       "quoted": true,
