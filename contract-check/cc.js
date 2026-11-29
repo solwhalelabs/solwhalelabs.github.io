@@ -57,7 +57,7 @@
     ok = setErr("cc-repo", validRepo(repo) ? "" : "Enter a https repository URL, an EVM address (0x plus 40 hex characters) or a Solana address.") && ok;
     var tier = radio("tier");
     var te = $("cc-tier-err"); te.textContent = tier ? "" : "Choose Quick, Standard or Custom."; ok = !!tier && ok;
-    ok = setErr("cc-email", email.length <= 254 && O.EMAIL_RE.test(email) ? "" : "Enter a valid email address. The private report is sent there.") && ok;
+    ok = setErr("cc-email", email.length <= 254 && O.EMAIL_RE.test(email) ? "" : "Enter a valid email address. The report is sent there.") && ok;
     ok = setErr("cc-telegram", !tg || (tg.length <= 64 && /^@?[A-Za-z0-9_]{1,63}$/.test(tg)) ? "" : "Use letters, numbers and underscores, with or without @ (max 64).") && ok;
     ok = setErr("cc-notes", notes.length <= NOTES_MAX ? "" : "Notes can be up to 4000 characters.") && ok;
     if (optin.checked) {
@@ -65,17 +65,17 @@
       if (!c) e = "You ticked the registry box: type your written confirmation, or untick the box.";
       else if (c.length > CONF_MAX) e = "The confirmation can be up to 2000 characters.";
       else if (!(c.indexOf(repo) >= 0 || COMMIT_RE.test(c) || ADDR_RE.test(c)) || !/registry/i.test(c) || c.length < 30)
-        e = "The confirmation must name the project, the exact commit or address, and agree to a public registry entry.";
+        e = "The confirmation must name the project, the exact commit or address, and agree to a registry entry on our site.";
       ok = setErr("cc-confirm", e) && ok;
     }
-    ok = setErr("cc-disclaimer", $("cc-disclaimer").checked ? "" : "Please tick the box to accept: quick security review; not a full audit; no guarantee that the code is safe.") && ok;
+    ok = setErr("cc-disclaimer", $("cc-disclaimer").checked ? "" : "Please tick the box to accept the Contract Check terms.") && ok;
     return ok ? { repo_or_address: repo, tier: tier, contact_email: email, telegram_handle: tg || null, notes: notes.trim() || null,
       registry_opt_in: optin.checked, registry_opt_in_confirmation: optin.checked ? c : undefined, accept_disclaimer: true } : null;
   }
   function firstInvalid(form) { var i = form.querySelector('[aria-invalid="true"]'); if (i) i.focus(); }
   function nextText(email) {
     return "We confirm the payment once it is final on-chain and matched to your request, then email \u201cstarted\u201d to " + email +
-      ". The delivery clock starts then. Your private report is emailed to that address. This page does not need to stay open.";
+      ". The delivery clock starts then. Your report is emailed to that address. This page does not need to stay open.";
   }
 
   var form = $("cc-form");
@@ -142,7 +142,7 @@
     $("cc-quote-form").addEventListener("submit", function (ev) {
       ev.preventDefault();
       var m = $("cq-msg");
-      if (!$("cq-disclaimer").checked) { setErr("cq-disclaimer", "Please tick the box to accept: quick security review; not a full audit; no guarantee that the code is safe."); return; }
+      if (!$("cq-disclaimer").checked) { setErr("cq-disclaimer", "Please tick the box to accept the Contract Check terms."); return; }
       setErr("cq-disclaimer", "");
       var qform = $("cc-quote-form");
       if (T && T.pending(qform)) { msg(m, "Please complete the check above the button, then continue.", "err"); return; }

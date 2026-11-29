@@ -27,7 +27,7 @@ class SecurityReviewsPage(unittest.TestCase):
         self.assertIn('id="hero-title">Security reviews</h1>', self.html)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/security-reviews/">', self.html)
         self.assertEqual(len(re.findall(r"not financial advice", self.html, re.I)), 1)
-        self.assertIn('<p class="nfa">Not financial advice.</p>', self.html)
+        self.assertIn("Not financial advice.", self.html[self.html.find('<footer class="site-footer"'):])
 
     def test_page_name_has_no_safe_or_audit(self):
         title = re.search(r"<title>(.*?)</title>", self.html).group(1)
@@ -80,9 +80,8 @@ class SecurityReviewsPage(unittest.TestCase):
     def test_cc_link_and_sitemap(self):
         self.assertIn('href="/security-reviews/"', CC.read_text())
         self.assertIn("https://solwhalelabs.com/security-reviews/", SITEMAP.read_text())
-        # Not added to the primary nav (keeps the mobile nav fitting).
-        nav = re.search(r'<nav class="nav".*?</nav>', self.html, re.S).group(0)
-        self.assertNotIn("/security-reviews/", nav)
+        # Phase A: in the shared nav, but switched off with the one-line hidden toggle.
+        self.assertIn('<li hidden><a class="nav-link" href="/security-reviews/">', self.html)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

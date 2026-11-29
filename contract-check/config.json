@@ -10,7 +10,7 @@
     "USDC": "5000.00",
     "SOL": "100"
   },
-  "disclaimer": "Quick security review; not a full audit; no guarantee that the code is safe.",
+  "disclaimer": "I accept the Contract Check terms: a quick security review, not a full audit.",
   "session_hours": 24,
   "quote_valid_days": 7,
   "tiers": [
@@ -23,13 +23,11 @@
         "USDC": "49.00"
       },
       "refund_terms": [
-        "Quick security review; not a full audit; no guarantee that the code is safe.",
-        "Full refund if we decline, or if you cancel before we start.",
-        "Full refund if delivery is more than 2 days late, including after a late delivery.",
-        "No refund once the report is delivered on time.",
-        "Overpayments: the excess is refunded on request, otherwise credited toward a later review.",
-        "One free re-check of the listed findings if a fix commit arrives within 14 days of delivery.",
-        "Questions or refunds: support@solwhalelabs.com."
+        "Written by our AI review system, not an independent audit firm.",
+        "A quick security review of the code you name, not a full audit.",
+        "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
+        "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+        "Overpayments are handled the same way: email support@solwhalelabs.com."
       ]
     },
     {
@@ -41,13 +39,11 @@
         "USDC": "149.00"
       },
       "refund_terms": [
-        "Quick security review; not a full audit; no guarantee that the code is safe.",
-        "Full refund if we decline, or if you cancel before we start.",
-        "Full refund if delivery is more than 2 days late, including after a late delivery.",
-        "No refund once the report is delivered on time.",
-        "Overpayments: the excess is refunded on request, otherwise credited toward a later review.",
-        "One free re-check of the listed findings if a fix commit arrives within 14 days of delivery.",
-        "Questions or refunds: support@solwhalelabs.com."
+        "Written by our AI review system, not an independent audit firm.",
+        "A quick security review of the code you name, not a full audit.",
+        "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
+        "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+        "Overpayments are handled the same way: email support@solwhalelabs.com."
       ]
     },
     {
@@ -59,13 +55,11 @@
         "USDC": "299.00"
       },
       "refund_terms": [
-        "Quick security review; not a full audit; no guarantee that the code is safe.",
-        "Full refund if we decline, or if you cancel before we start.",
-        "Full refund if delivery is more than 2 days late, including after a late delivery.",
-        "No refund once the report is delivered on time.",
-        "Overpayments: the excess is refunded on request, otherwise credited toward a later review.",
-        "One free re-check of the listed findings if a fix commit arrives within 14 days of delivery.",
-        "Questions or refunds: support@solwhalelabs.com."
+        "Written by our AI review system, not an independent audit firm.",
+        "A quick security review of the code you name, not a full audit.",
+        "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
+        "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+        "Overpayments are handled the same way: email support@solwhalelabs.com."
       ],
       "quoted": true,
       "price_from": true

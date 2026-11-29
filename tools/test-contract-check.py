@@ -8,15 +8,14 @@ import unittest
 from pathlib import Path
 
 CC = Path(__file__).resolve().parent.parent / "contract-check"
-DISCLAIMER = "Quick security review; not a full audit; no guarantee that the code is safe."
+# Phase A wording: the exact AI-review line, and refund requests reviewed case by case.
+DISCLAIMER = "I accept the Contract Check terms: a quick security review, not a full audit."
 TERMS = [
-    DISCLAIMER,
-    "Full refund if we decline, or if you cancel before we start.",
-    "Full refund if delivery is more than 2 days late, including after a late delivery.",
-    "No refund once the report is delivered on time.",
-    "Overpayments: the excess is refunded on request, otherwise credited toward a later review.",
-    "One free re-check of the listed findings if a fix commit arrives within 14 days of delivery.",
-    "Questions or refunds: support@solwhalelabs.com.",
+    "Written by our AI review system, not an independent audit firm.",
+    "A quick security review of the code you name, not a full audit.",
+    "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
+    "Refund requests go to support@solwhalelabs.com. Each one is reviewed case by case.",
+    "Overpayments are handled the same way: email support@solwhalelabs.com.",
 ]
 SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"
 
@@ -89,7 +88,8 @@ class ContractCheckPage(unittest.TestCase):
 
 
     def test_one_h1_and_seo(self):
-        for name in ("index.html", "terms/index.html", "process/index.html", "report-template/index.html",
+        # Phase A: /contract-check/terms/ is a redirect stub to /terms/#contract-check.
+        for name in ("index.html", "process/index.html", "report-template/index.html",
                      "sample-report/index.html", "registry/index.html"):
             html = (CC / name).read_text()
             self.assertEqual(html.count("<h1"), 1, name)
@@ -102,7 +102,7 @@ class ContractCheckPage(unittest.TestCase):
         self.assertIn("Service", self.html)
         nfa = [l for l in self.html.splitlines() if "not financial advice" in l.lower()]
         self.assertEqual(len(nfa), 1, nfa)
-        self.assertIn('class="nfa"', nfa[0])
+        self.assertIn("Solana on-chain data, read via Solana RPC.", nfa[0])  # the shared footer line
 
     def test_registry_source_has_no_build_time_repair(self):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()
@@ -143,11 +143,11 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotIn("cf-turnstile-slot", self.html)
 
     def test_usdc_only_checkout(self):
-        terms = (CC / "terms" / "index.html").read_text()
+        terms = (CC.parent / "terms" / "index.html").read_text()
         process = (CC / "process" / "index.html").read_text()
         for text in (self.html, terms, process):
             plain = text.replace("<strong>", "").replace("</strong>", "")
-            self.assertIn("Pay in USDC", plain)
+            self.assertTrue("Pay in USDC" in plain or "paid in USDC on Solana" in plain)
             self.assertNotIn("USDC or SOL", plain)
             self.assertNotIn('value="SOL"', text)
         self.assertNotIn("A SOL amount", self.html)
@@ -159,7 +159,7 @@ class ContractCheckPage(unittest.TestCase):
     def test_homepage_usdc_only(self):
         home = (CC.parent / "index.html").read_text()
         self.assertNotIn("USDC or SOL", home)
-        self.assertIn("A plain USDC transfer on Solana that you approve yourself.", home)
+        self.assertIn("plain USDC transfer on Solana", home)
 
 
 if __name__ == "__main__":

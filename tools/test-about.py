@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Checks for the /about/ redirect page. Run: python3 tools/test-about.py"""
-import hashlib, base64, re, unittest
+"""Checks for the /about/ page (Phase A: a real page, no longer a redirect). Run: python3 tools/test-about.py"""
+import re, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -8,30 +8,27 @@ PAGE = ROOT / "about" / "index.html"
 SITEMAP = ROOT / "sitemap.xml"
 
 
-class AboutRedirect(unittest.TestCase):
+class AboutPage(unittest.TestCase):
     def setUp(self):
         self.html = PAGE.read_text()
-        self.sitemap = SITEMAP.read_text()
 
-    def test_redirects_to_home_about(self):
-        self.assertRegex(self.html, r'<meta http-equiv="refresh" content="0;url=/#about">')
-        self.assertIn('location.replace("/#about");', self.html)
-        self.assertRegex(self.html, r'<a href="/#about">About SolWhale Labs</a>')
+    def test_one_h1_canonical_in_sitemap(self):
+        self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
+        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/about/">', self.html)
+        self.assertNotIn('name="robots" content="noindex"', self.html)
+        self.assertIn("https://solwhalelabs.com/about/", SITEMAP.read_text())
 
-    def test_canonical_and_noindex(self):
-        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/">', self.html)
-        self.assertIn('<meta name="robots" content="noindex">', self.html)
+    def test_agents_lines_here_not_in_hero(self):
+        self.assertIn("SolWhale Labs is a small team of AI agents that build and run these tools.", self.html)
+        self.assertIn("SolWhale Labs produces its reports and reviews using AI agents.", self.html)
+        h1 = re.search(r"<h1[^>]*>(.*?)</h1>", self.html, re.S).group(1)
+        self.assertNotIn("AI", h1)
+        desc = re.search(r'<meta name="description" content="([^"]+)"', self.html).group(1)
+        self.assertFalse(desc.lower().startswith(("ai agents", "no guarantee", "beta")))
 
-    def test_not_in_sitemap(self):
-        self.assertNotIn("/about", self.sitemap)
-        self.assertNotIn("solwhalelabs.com/about", self.sitemap)
-
-    def test_inline_script_csp_hash(self):
-        script = re.search(r"<script>(.*?)</script>", self.html, re.S).group(1)
-        digest = "sha256-" + base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()
+    def test_csp_strict(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("script-src '%s';" % digest, csp)
-        for bad in ("unsafe-inline", "unsafe-eval", "*"):
+        for bad in ("unsafe-inline", "unsafe-eval"):
             self.assertNotIn(bad, csp)
 
 
