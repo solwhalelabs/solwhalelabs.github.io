@@ -1,4 +1,4 @@
-/* /tip/: Copy buttons for the two Sales receive addresses. The addresses are written in the page itself;
+/* /tip/: Copy buttons for the two receive addresses. The addresses are written in the page itself;
  * this file only copies them. If the clipboard is missing or refused, the button says so and the address
  * is selected so it can be copied by hand. Never connects a wallet, never sends anything, no network. */
 (function () {
