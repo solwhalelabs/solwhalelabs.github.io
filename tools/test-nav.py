@@ -185,11 +185,13 @@ class PhonePass(unittest.TestCase):
             self.assertIn(a, about)
         # H1
         # r4 CONTENT-AUDIT P1-6: one delivery line, no doubling up.
-        self.assertIn("Usually within 12 hours, by email. Guaranteed within 24 hours", HOME)
-        self.assertIn("Usually within 12 hours, by email. Guaranteed within 24 hours", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("Usually within 12 hours, by email. If it takes over 24 hours, we deliver it or credit you.", HOME)
+        self.assertIn("Usually within 12 hours, by email. If it takes over 24 hours, we deliver it or credit you.", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
         terms = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Token reports can take up to about 12 hours.", terms)
         self.assertNotIn("within about 12 hours", HOME + terms)
+        # r4 Safety F1: no "guaranteed"; the line restates the refund policy (deliver it or credit you).
+        self.assertNotIn("uarantee", HOME + (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
 
     def test_how_we_work_links_map_to_their_labels(self):
         # r4 CONTENT-AUDIT P1-7: four sentences, two link (GitHub, refunds); the registry moved out of this list.
@@ -201,7 +203,7 @@ class PhonePass(unittest.TestCase):
             "Pay in USDC with Solana Pay. One transfer, approved in your wallet.": None,
             "No token approvals, ever.": None,
             "Open source under MIT. Read the code on GitHub.": "https://github.com/solwhalelabs",
-            "Reports by email, guaranteed within 24 hours.": "/refunds/",
+            "Reports by email, within 24 hours or a credit.": "/refunds/",
         }
         seen = {}
         for it in items:

@@ -6,7 +6,7 @@ internal, private, beta (in copy), "in development".
 Checked: .html .xml .txt .json .webmanifest .js .css .svg .md files that the site publishes.
 Code identifiers such as PublicKey or public_api do not match because the check uses whole words.
 Exclusions are listed in ALLOW below with a reason; keep that list short.
-Second tier (customer copy only): safe, safety, profit, audit, insider, verified, beta, mainnet-beta.
+Second tier (customer copy only): safe, safety, profit, guarantee (all forms), audit, insider, verified, beta, mainnet-beta.
 These are checked in the text a visitor reads: visible HTML text plus meta/alt/title/aria-label/
 placeholder values, and the customer-facing strings in config.json (product and tier descriptions,
 refund and delivery text). Code, element ids and the config "cluster" value are not copy.
@@ -32,9 +32,14 @@ SKIP_PATHS = [
 ]
 
 
-COPY_WORDS = re.compile(r"\b(safe|safety|safely|profits?|profitable|audit(?:s|ed|ing|ors?)?|insider|verified|unverified|beta|mainnet-beta)\b", re.I)
+COPY_WORDS = re.compile(r"\b(safe|safety|safely|profits?|profitable|guarantee\w*|audit(?:s|ed|ing|ors?)?|insider|verified|unverified|beta|mainnet-beta)\b", re.I)
 # The exact Contract Check line is required wording; its 'audit' is not a claim. Removed before the copy tier runs.
 COPY_EXEMPT = ["Written by our AI review system, not an independent audit firm."]
+# Exact sentences allowed on one page only (same list as build-contract-check.py EXEMPT_COPY_BY_SLUG):
+# a registry removal rule that says the client must not claim a guarantee; it is not a claim by us.
+COPY_EXEMPT_BY_PATH = {
+    "contract-check/registry/index.html": ("The client states or implies that SolWhale Labs guarantees, insures or certifies anything.",),
+}
 COPY_KEYS = {"name", "summary", "description", "refund_policy", "refund_terms", "delivery_instructions", "disclaimer", "note", "notes"}
 
 
@@ -62,7 +67,7 @@ def copy_hits(rel, src):
     out = []
     if rel.endswith(".html"):
         text = re.sub(r"\s+", " ", visible_text(src))
-        for ex in COPY_EXEMPT:
+        for ex in COPY_EXEMPT + list(COPY_EXEMPT_BY_PATH.get(rel.replace("\\", "/").lstrip("./"), ())):
             text = text.replace(ex, " ")
         for m in COPY_WORDS.finditer(text):
             out.append("%s: copy word '%s' in: ...%s..." % (rel, m.group(0), text[max(0, m.start() - 60):m.end() + 40].strip()))
