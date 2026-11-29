@@ -9,10 +9,10 @@ PAGE = ROOT / "work" / "index.html"
 GH = "https://github.com/solwhalelabs/"
 # Checked 30 Nov 2026 against api.github.com/users/solwhalelabs/repos: public, not archived, not forks.
 LISTED = ["sol-token-check", "solwhale-watch", "solana-pay-verify", "solwhale-watch-pay", "solwhale-order-worker",
-          "solwhalelabs.github.io", "pm-pyth-resolver", "lowwater-refill", "sealbook", "tabtally"]
-# Left out on purpose: forks, the profile README, the AutoCall demo (direct URL only), solwhale-pro (history clean-up
-# first), and contest pieces whose READMEs name a person or describe how they were made.
-LEFT_OUT = ["autocall", "solwhale-pro", "autocall-old-private", "Awesome-Blockchain-Analytics", "awesome-solana-oss",
+          "solwhalelabs.github.io", "autocall", "pm-pyth-resolver", "lowwater-refill", "sealbook", "tabtally"]
+# Left out on purpose: forks, the profile README, solwhale-pro (its README still states the old refund and alert
+# wording), her-hack-astron-8 (README describes how it was made, against the brand rules), and the image/creator repos.
+LEFT_OUT = ["solwhale-pro", "autocall-old-private", "Awesome-Blockchain-Analytics", "awesome-solana-oss",
             "awesome-web3", "her-hack-astron-8", "news-image-20261127", "creator-entries"]
 BANNED = re.compile(r"\b(free|public|internal|proprietary|private|exclusive|insider|coming soon|safe|safety|verified|"
                     r"score|profits?|guarantee[ds]?|beta|bots?|AI agents?|awarded|pending|winners?|payouts?)\b", re.I)
@@ -76,7 +76,7 @@ class WorkPage(unittest.TestCase):
             self.assertTrue(p.exists() or h.startswith("/sol-token-check/") or h.startswith("/solwhale-watch-pay/"), h)
 
     def test_groups_and_copy(self):
-        for gid in ("tools-and-templates", "grants-and-ecosystem", "security-reviews"):
+        for gid in ("open-source", "hackathon-and-grant-work", "security-reviews", "contract-reviews"):
             self.assertIn('id="%s"' % gid, self.main)
         text = visible(self.main)
         m = BANNED.search(text)
@@ -85,6 +85,15 @@ class WorkPage(unittest.TestCase):
             self.assertNotIn(bad.lower(), self.html.lower(), bad)
         self.assertIn('href="/how-we-built-it/"', self.main)
         self.assertIn('href="/contract-check/registry/"', self.main)
+        self.assertIn('href="/contract-check/sample-report/"', self.main)
+        self.assertIn('href="/request/"', self.main)
+        self.assertIn("15 repositories open on GitHub, with 173 commits, as of 30 Nov 2026.", text)
+        self.assertIn("We have filed 2 grant applications", text)
+        rows = re.findall(r"<li><strong>[^<]+</strong> <span class=\"muted\">\(\d+ Nov 2026\)</span><br>Scope: ", self.main)
+        self.assertEqual(len(rows), 6)
+        self.assertEqual(text.count("Result: no reportable issues in scope."), 6)
+        self.assertNotIn("Informal", text)
+        self.assertNotIn("No findings filed", text)
 
 
 if __name__ == "__main__":

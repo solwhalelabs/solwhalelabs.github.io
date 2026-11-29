@@ -862,7 +862,7 @@ def topics():
         html="".join([
             "<p>In these pages, a whale is simply an address that holds or moves a large amount of SOL or of a token. There is no official threshold. You find these addresses by reading large holders and large transfers on an %s, or in a written report that is built from the same kind of on-chain data.</p>" % A("/learn/explorers/", "explorer"),
             "<p>A large transfer is a record of something that already happened. It does not tell you that the price must move, and it does not tell you why the tokens moved. The receiving account may be an exchange, a pool, a vault, a new wallet of the same person, or someone else entirely. Labeling a transfer as “buying” or “selling” is a story you add; the chain shows a movement between accounts.</p>",
-            "<p>SolWhale Labs wallet reports and whale-alert email digests are built from Solana on-chain data, read via Solana RPC. Digests are a sample of recent finalized blocks, not a complete or real-time feed. A wallet report’s net SOL figure is not gains. For a manual walk-through, see %s.</p>" % A("/guides/how-to-read-solana-whale-moves/", "how to read whale moves yourself"),
+            "<p>SolWhale Labs wallet reports and whale-alert email digests are built from Solana on-chain data, read via Solana RPC. Digests come from a daily scan of a window of recent finalized blocks, not a complete or real-time feed. A wallet report’s net SOL figure is not gains. For a manual walk-through, see %s.</p>" % A("/guides/how-to-read-solana-whale-moves/", "how to read whale moves yourself"),
         ]),
         sources=[
             ("Solana docs, RPC", "https://solana.com/docs/rpc"),
@@ -881,9 +881,9 @@ def topics():
                  answer=1,
                  explain="Account type matters. Many large destinations are programs or custodial addresses."),
             dict(q="What is a SolWhale Labs whale-alert digest?",
-                 choices=["A complete, real-time feed of every block", "A sample of recent finalized blocks, built from on-chain data", "A list of price targets"],
+                 choices=["A complete, real-time feed of every block", "A daily scan of a window of recent finalized blocks, built from on-chain data", "A list of price targets"],
                  answer=1,
-                 explain="Digests are a sample of recent finalized blocks, not a complete or real-time feed."),
+                 explain="Digests come from a daily scan of a window of recent finalized blocks, not a complete or real-time feed."),
         ],
     ))
 
@@ -1306,8 +1306,7 @@ def index_main(all_topics):
         )
     lead = (
         "Short explainers for people who use SolWhale Labs tools: wallets, tokens, "
-        "on-chain facts and common traps. Each topic ends with a quick check. "
-        "Nothing here is a recommendation to buy or sell."
+        "on-chain facts and common traps. Each topic ends with a quick check."
     )
     return """    <section class="page-hero">
       <div class="wrap">

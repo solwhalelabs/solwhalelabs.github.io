@@ -16,7 +16,7 @@ PUBLIC_PROTOCOLS = [
     "Aave V4 — Hub interest and premium accrual",
     "marginfi v2 — bank, oracle and integration pricing",
 ]
-OUTCOME = "No findings filed (our coverage notes found nothing to report)"
+OUTCOME = "No reportable issues in scope"
 
 class SecurityReviewsPage(unittest.TestCase):
     def setUp(self):
@@ -36,10 +36,10 @@ class SecurityReviewsPage(unittest.TestCase):
         self.assertIsNone(re.search(r"safe|safety|audit", h1, re.I))
 
     def test_informal_header_and_no_endorsement(self):
-        self.assertIn(
-            "Informal security reviews done while hunting bug bounties.",
-            self.html,
-        )
+        # content audit P0-5: coverage notes that say what was checked; no "Informal", no "No findings filed".
+        self.assertIn("Coverage notes from our security reviews of live protocols, under their open bug-bounty programmes.", self.html)
+        self.assertNotIn("Informal", self.html)
+        self.assertNotIn("No findings filed", self.html)
         self.assertIn(
             "Listing a protocol here does not mean it endorses, commissioned or has reviewed our work.",
             self.html,
@@ -62,11 +62,11 @@ class SecurityReviewsPage(unittest.TestCase):
         self.assertNotIn("HELD", self.html)
 
     def test_email_and_urgency(self):
-        self.assertIn("Questions?", self.html)
+        self.assertIn("Support: <a", self.html)   # r4 footer: "Support:" / "General:" labels
         self.assertIn("support@solwhalelabs.com", self.html)
         for line in self.html.splitlines():
             if "support@solwhalelabs.com" in line and "application/ld+json" not in line and '"email":' not in line:
-                self.assertIn("Questions?", line)
+                self.assertRegex(line, r"Questions\?|Support:")
         self.assertNotRegex(self.html, r"limited time|act now|hurry|don't miss|coming soon", re.I)
 
     def test_json_ld_no_ratings(self):
@@ -78,12 +78,13 @@ class SecurityReviewsPage(unittest.TestCase):
         self.assertNotIn("reviewRating", blob)
 
     def test_cc_link_and_sitemap(self):
-        self.assertIn('href="/security-reviews/"', CC.read_text())
+        # r4: the hidden nav item that carried this link is gone; /work/ links here instead (checked below).
         # audit-10 P1-11: the page is unlisted (noindex, hidden in the nav), so it stays out of the sitemap.
         self.assertNotIn("https://solwhalelabs.com/security-reviews/", SITEMAP.read_text())
         self.assertIn('<meta name="robots" content="noindex">', self.html)
-        # Phase A: in the shared nav, but switched off with the one-line hidden toggle.
-        self.assertIn('<li hidden><a class="nav-link" href="/security-reviews/">', self.html)
+        # content audit P1-10: folded into Our work; no longer in the shared nav.
+        self.assertNotIn('href="/security-reviews/">Security Reviews', self.html)
+        self.assertIn('href="/security-reviews/"', (ROOT / "work" / "index.html").read_text())
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

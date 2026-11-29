@@ -27,7 +27,7 @@
     b.textContent = cluster === "devnet" ? "Devnet mode: reads and transactions use Solana devnet (api.devnet.solana.com). Devnet SOL has no value."
       : "Local test mode: reads and transactions use a local test validator.";
     $("ds-proxy").hidden = true; $("ds-scan-how").hidden = true;
-    $("ds-privacy").textContent = cluster === "devnet" ? "Lookups go from your browser to Solana's devnet RPC." : "Lookups go to the local test validator.";
+    $("ds-privacy").textContent = cluster === "devnet" ? "Quick scans, test-runs and sends go from your browser to Solana's devnet RPC." : "Lookups go to the local test validator.";
   }
 
   // ---- scan ----
@@ -38,8 +38,8 @@
     var ep; try { ep = endpoint(); } catch (e) { state.busy = false; status(e.message, "err"); return; }
     state.ep = ep;
     $("ds-proxy").hidden = !ep.scanProxy;
-    $("ds-privacy").textContent = ep.custom ? "Lookups go from your browser to the RPC URL you entered (" + ep.label + ")."
-      : cluster === "mainnet" ? "Lookups go from your browser to PublicNode's Solana RPC." : $("ds-privacy").textContent;
+    $("ds-privacy").textContent = ep.custom ? "Quick scans, test-runs and sends go from your browser to the RPC URL you entered (" + ep.label + ")."
+      : cluster === "mainnet" ? "Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC." : $("ds-privacy").textContent;
     status("Reading token accounts for " + short(owner) + "\u2026");
     R.scan(R.makeRpc(ep), owner, { onStep: function (s) {
       if (s === "partial") status("Checking common tokens and recent activity for " + short(owner) + "\u2026");
@@ -70,7 +70,7 @@
     ["empty", "Empty accounts", "No tokens left. Closing returns the rent to your wallet with no service fee."],
     ["wsol", "Wrapped SOL", "Closing unwraps the whole balance back to plain SOL in your wallet. No service fee."],
     ["dust", "Small leftover balances", "Worth $1 or less. Tick each one you want to burn and close. Service fee: 1% of the rent returned."],
-    ["balance", "Other balances", "Tokens worth more than $1, and widely traded tokens this page has no price for, can't be burned here. For the rest the value is unknown, so they may be worth something: tick only what you want to burn, one by one."],
+    ["balance", "Other balances", "Tokens worth more than $1, and well-known tokens we have no price for, are protected and can't be burned here. For the other tokens below we can't find a price, so they might be worth something. Only tick the ones you're sure you don't want."],
     ["nft", "NFTs", "Shown for completeness. This tool never burns NFTs."],
     ["blocked", "Can't be closed here", "Each row says why."]
   ];
@@ -205,14 +205,14 @@
     if (!burnConfirmed()) return;
     state.busy = true; $("ds-check").disabled = true;
     var r = rpc();
-    status("Simulating transactions\u2026");
+    status("Test-running transactions\u2026");
     r.call("getBalance", [C.SALES_SOL, { commitment: "confirmed" }]).then(function (b) { state.salesSnap = BigInt(b.value); }, function () { state.salesSnap = state.scan.salesLamports; })
       .then(function () { return buildAll(r); })
       .then(function (txs) {
         state.built = txs;
         return txs.reduce(function (p, tx) { return p.then(function () { return R.simulate(r, tx.message, state.owner).then(function (s) { tx.sim = s; }); }); }, Promise.resolve());
       })
-      .then(function () { renderSim(); status(""); }, function (e) { status("Could not build or simulate: " + (e && e.message ? e.message : e), "err"); })
+      .then(function () { renderSim(); status(""); }, function (e) { status("Could not build or test-run: " + (e && e.message ? e.message : e), "err"); })
       .then(function () { state.busy = false; $("ds-check").disabled = false; });
   }
   function renderSim() {
@@ -225,10 +225,10 @@
       li.appendChild(el("span", null, "You get " + sol(tx.fee.net) + " back, " + (tx.fee.fee > 0n ? "service fee " + sol(tx.fee.fee) : "service fee: none") + "."));
       if (tx.sim.err) {
         ok = false;
-        li.appendChild(el("span", "ds-inline-err", "Simulation failed: " + JSON.stringify(tx.sim.err)));
+        li.appendChild(el("span", "ds-inline-err", "Test-run failed: " + JSON.stringify(tx.sim.err)));
         var logs = el("pre", "ds-logs", tx.sim.logs.slice(-6).join("\n")); li.appendChild(logs);
       } else {
-        li.appendChild(el("span", "ds-ok", "Simulation OK" + (tx.sim.ownerDelta !== null ? ": your wallet " + (tx.sim.ownerDelta >= 0n ? "+" : "") + sol(tx.sim.ownerDelta) + " after the network fee" : "") +
+        li.appendChild(el("span", "ds-ok", "Test-run OK" + (tx.sim.ownerDelta !== null ? ": your wallet " + (tx.sim.ownerDelta >= 0n ? "+" : "") + sol(tx.sim.ownerDelta) + " after the network fee" : "") +
           (tx.sim.unitsConsumed ? " \u00b7 " + tx.sim.unitsConsumed + " compute units" : "") + "."));
       }
       list.appendChild(li);

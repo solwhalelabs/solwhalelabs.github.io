@@ -31,20 +31,35 @@ class HowWeBuiltItPage(unittest.TestCase):
     def test_about_links_here(self):
         self.assertIn('href="/how-we-built-it/"', ABOUT.read_text())
 
-    def test_our_systems_seven_public_names(self):
-        self.assertIn('id="our-systems"', self.html)
-        names = [
-            "Engineering",
-            "Review",
-            "Marketing",
-            "Treasury",
-            "Grants",
-            "Contests",
-            "Security research",
-        ]
-        for name in names:
-            self.assertIn("<h3>%s</h3>" % name, self.html)
-        self.assertEqual(len(re.findall(r"<article class=\"card\"", self.html)), 7)
+    def test_organised_by_what_we_ship(self):
+        # CEO r3 + content audit P0-1: one card per product, each with its own numbers and roadmap lines.
+        self.assertIn('id="what-we-ship"', self.html)
+        names = ["Dust Sweeper", "Token Check", "SolWhale reports", "Contract Check", "SolWhale Terminal and Post checker",
+                 "Learning Hub", "Grants and ecosystem work", "Contests and hackathons", "Security research"]
+        cards = re.findall(r'<article class="card" id="[^"]+">(.*?)</article>', self.html, re.S)
+        self.assertEqual([re.search(r"<h3>(.*?)</h3>", c).group(1) for c in cards], names)
+        nums, roads = [], []
+        for c in cards:
+            self.assertIn("<h4>In numbers</h4>", c)
+            self.assertIn("<h4>Roadmap</h4>", c)
+            n = c.split("<h4>In numbers</h4>")[1].split("<h4>Roadmap</h4>")[0]
+            r = c.split("<h4>Roadmap</h4>")[1]
+            nums += re.findall(r"<li>(.*?)</li>", n)
+            roads += re.findall(r"<li>(.*?)</li>", r)
+            self.assertTrue(re.search(r"<li>(Now|Next|Later): ", r), c[:60])
+        self.assertEqual(len(nums), len(set(nums)), "a number line is repeated")
+        self.assertEqual(len(roads), len(set(roads)), "a roadmap line is repeated")
+        v = self.visible
+        for line in ("28 lessons, each with a quick check", "5 in-depth guides", "2 grant applications filed", "5 entries submitted",
+                     "6 protocol reviews"):
+            self.assertEqual(v.count(line), 1, line)
+        for gone in ("does not own", "6 Learning Hub guides", "3 quizzes", "10 GitHub repositories", "more guides",
+                     "Each card is a function", "Next: SolWhale Terminal"):
+            self.assertNotIn(gone, v, gone)
+        self.assertIn('href="/work/"', self.html)
+        self.assertIn('href="/how-we-built-it/"', (ROOT / "work" / "index.html").read_text())
+        # no duplicate content with /work/: the repo totals live there only
+        self.assertNotIn("173 commits", v)
 
     def test_no_agent_names_or_bots_in_copy(self):
         # Public copy must not use role aliases or 'bots'.
@@ -62,21 +77,6 @@ class HowWeBuiltItPage(unittest.TestCase):
         # audit-10 P1-4: the AI review line lives on the Contract Check form and in Terms only.
         self.assertEqual(self.html.count("AI review system"), 0)
         self.assertIn('class="fine">Questions about this page:', self.html)
-
-    def test_fix_copy_rules(self):
-        self.assertIn("11 directory listings submitted", self.html)
-        self.assertNotIn("12 directory listings", self.html)
-        self.assertNotIn("Wallet Health Check", self.html)
-        main = self.html.split("<main", 1)[1].split("</main>", 1)[0]
-        self.assertNotIn("Dust Sweeper", main)  # the shared menu and footer link to the live Dust Sweeper
-        self.assertIn('href="/roadmap/"', self.html)
-        self.assertNotIn("team ledger", self.html)
-        self.assertNotIn("payout addresses", self.html)
-        self.assertNotIn("checks wallet activity", self.html)
-        self.assertIn("Checks pages and copy before release", self.html)
-        self.assertIn("shipping the Learning Hub on this site", self.html)
-        now = re.search(r"<li>Now: (.*?)</li>", self.html).group(1)
-        self.assertNotIn("Learning Hub", now)
 
     def test_csp_strict(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)

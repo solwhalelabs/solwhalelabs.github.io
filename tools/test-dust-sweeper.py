@@ -77,12 +77,14 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(re.sub(r"\s+", "", main[main.index(tech.group(0)) + len(tech.group(0)):]), "</div></section>")   # very bottom
         t = tech.group(1)
         self.assertIn("<summary>Technical details</summary>", t)
-        for s_ in ("Solana on-chain data, read via Solana RPC.", "Lookups go from your browser to PublicNode's Solana RPC.",
-                   "your wallet address goes through our server (api.solwhalelabs.com) to a Solana RPC provider", "We don't store your address.",
+        for s_ in ("Solana on-chain data, read via Solana RPC.", "Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC.",
+                   "your wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider", "We don't store or log your address.",
                    "Quick scan (only if our server doesn't answer):", "Your own RPC URL:", "Before you sign:"):
             self.assertIn(s_, visible(t), s_)
         self.assertNotIn("PublicNode", visible(main.replace(tech.group(0), "")))
-        self.assertEqual(body.count("Lookups go from your browser to PublicNode's Solana RPC."), 1)
+        self.assertEqual(body.count("Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC."), 1)
+        # content audit P0-6: the full-scan line comes before the browser line, so the two never read as a contradiction
+        self.assertLess(t.index('id="ds-proxy"'), t.index('id="ds-privacy"'))
         # S7b: one method paragraph, method line first (now inside Technical details)
         fine = re.search(r'<p class="fine ds-method-all">(.*?)</p>', t, re.S).group(1)
         self.assertTrue(fine.startswith('<span id="ds-method">Solana on-chain data, read via Solana RPC.</span>'))
@@ -93,7 +95,7 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         self.assertIn("Keep 100% of your reclaimed SOL", body)
-        self.assertIn("about 0.0015 SOL as rent, more on older accounts", body)   # S6
+        self.assertIn("got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.", body)   # S6, content audit P1-11
         self.assertNotIn("0.002 SOL", body)
         self.assertIn("Burned tokens are gone for good", body)
         self.assertIn("I understand the tokens listed above will be burned and destroyed.", body)   # F1

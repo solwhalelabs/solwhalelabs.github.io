@@ -13,16 +13,17 @@ HEADER = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
 FOOTER = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
 HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 
+# r4 (CONTENT-AUDIT P1-9, P1-10): report anchors, the scanner moved to Our work, the registry to Resources,
+# "Learn" group renamed "Resources" with Guides added.
 GROUPS = {
-    "Products": [("SolWhale Token Report", "/reports/"), ("Wallet report", "/reports/"),
+    "Products": [("Token report", "/reports/#token"), ("Wallet report", "/reports/#wallet"),
                  ("Contract Check", "/contract-check/")],
-    "Tools": [("Token Check", "/sol-token-check/"), ("SolWhale Terminal", "/terminal/"),
-              ("Crypto post checker", "/post-checker/"),
-              ("SolWhale Watch scanner", "https://github.com/solwhalelabs/solwhale-watch"),
-              ("Contract Check registry", "/contract-check/registry/")],
-    "Learn": [("Learn hub", "/learn/")],
-    "Company": [("About", "/about/"), ("How we built it", "/how-we-built-it/"), ("Roadmap", "/roadmap/")],
+    "Tools": [("Dust Sweeper", "/dust-sweeper/"), ("Token Check", "/sol-token-check/"), ("SolWhale Terminal", "/terminal/"),
+              ("Crypto post checker", "/post-checker/"), ("All tools", "/tools/"), ("Request a tool", "/request/")],
+    "Resources": [("Learn", "/learn/"), ("Guides", "/guides/"), ("Contract Check registry", "/contract-check/registry/")],
+    "Company": [("About", "/about/"), ("Our work", "/work/"), ("How we built it", "/how-we-built-it/"), ("Roadmap", "/roadmap/")],
 }
+TOOL_CARDS = GROUPS["Tools"][:4]   # the home Tools section shows the four tools, not the menu's extra links
 
 
 def group_panels(html):
@@ -36,7 +37,7 @@ def group_panels(html):
 
 class Header(unittest.TestCase):
     def test_four_groups_in_order(self):
-        self.assertEqual(list(group_panels(HEADER)), ["Products", "Tools", "Learn", "Company"])
+        self.assertEqual(list(group_panels(HEADER)), ["Products", "Tools", "Resources", "Company"])
 
     def test_each_link_in_its_group(self):
         panels = group_panels(HEADER)
@@ -59,9 +60,10 @@ class Header(unittest.TestCase):
 
 
 class Footer(unittest.TestCase):
-    def test_guides_removed(self):
-        self.assertNotIn('href="/guides/"', FOOTER)
-        self.assertNotIn(">Guides<", FOOTER)
+    def test_guides_listed_once(self):
+        # r4 CONTENT-AUDIT P1-10: Guides were in neither menu nor footer; now under Resources in both.
+        self.assertEqual(FOOTER.count('href="/guides/"'), 1)
+        self.assertIn('<li><a href="/guides/">Guides</a></li>', FOOTER)
 
     def test_no_duplicate_links(self):
         hrefs = re.findall(r'href="([^"]+)"', FOOTER)
@@ -84,7 +86,7 @@ class HomeTools(unittest.TestCase):
                          HOME.index("<section", hero_end))
 
     def test_tool_cards(self):
-        for label, href in GROUPS["Tools"]:
+        for label, href in TOOL_CARDS:
             self.assertRegex(self.sec, r'<a class="x-card" href="%s"[^>]*><h3>%s</h3>' %
                              (re.escape(href), re.escape(label)))
 
@@ -96,8 +98,8 @@ class HomeTools(unittest.TestCase):
         self.assertNotIn("x-card-price", self.sec)
         self.assertNotIn('id="products-title"', HOME)
         offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('aria-labelledby="how-title"')]
-        for label, price in [("SolWhale Token Report", "3<small>USDC</small>"), ("Wallet report", "5<small>USDC</small>"),
-                             ("Contract Check", "from 49<small>USDC</small>")]:
+        for label, price in [("Token report", "3<small>USDC</small>"), ("Wallet report", "5<small>USDC</small>"),
+                             ("Contract Check", "49<small>USDC for Quick</small>")]:   # r4 P1-6: fixed prices, no "from"
             self.assertRegex(offers, r'<h3>%s</h3>\s*<p class="price">%s</p>' % (re.escape(label), re.escape(price)))
             self.assertEqual(HOME.count("<h3>%s</h3>" % label), 1, label)
         self.assertNotIn("AI review system", self.sec)   # audit-10 P1-4
@@ -166,7 +168,7 @@ class PhonePass(unittest.TestCase):
         self.assertLess(trust, HOME.index('class="x-cta"'))
         self.assertGreater(trust, HOME.index('aria-labelledby="how-title"'))
         strip = HOME[trust:HOME.index('class="x-cta"')]
-        for href in ('/contract-check/registry/', 'https://github.com/solwhalelabs', '/refunds/'):
+        for href in ('https://github.com/solwhalelabs', '/refunds/'):   # r4 P1-7: registry moved out of How we work
             self.assertIn('href="%s"' % href, strip)
         # L3: no separate Fixed prices section; the All prices note sits under the report cards
         self.assertNotIn("Fixed prices.", HOME)
@@ -182,25 +184,24 @@ class PhonePass(unittest.TestCase):
         for a in ('<a href="/sol-token-check/"><strong>Token Check</strong></a>', '<a href="/reports/"><strong>SolWhale reports</strong></a>', '<a href="/contract-check/"><strong>Contract Check</strong></a>'):
             self.assertIn(a, about)
         # H1
-        self.assertIn("By email, up to about 12 hours.", HOME)
-        self.assertIn("By email, up to about 12 hours.", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
+        # r4 CONTENT-AUDIT P1-6: one delivery line, no doubling up.
+        self.assertIn("Usually within 12 hours, by email. Guaranteed within 24 hours", HOME)
+        self.assertIn("Usually within 12 hours, by email. Guaranteed within 24 hours", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
         terms = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Token reports can take up to about 12 hours.", terms)
         self.assertNotIn("within about 12 hours", HOME + terms)
 
     def test_how_we_work_links_map_to_their_labels(self):
-        # T3: exactly three items link, each to its own target; the other three are plain; <a> tags balance.
+        # r4 CONTENT-AUDIT P1-7: four sentences, two link (GitHub, refunds); the registry moved out of this list.
         ul = re.search(r'<ul class="x-trust-grid">(.*?)</ul>', HOME, re.S).group(1)
         self.assertEqual(ul.count("<a "), ul.count("</a>"))
         items = re.findall(r"<li>(.*?)</li>", ul, re.S)
-        self.assertEqual(len(items), 6)
+        self.assertEqual(len(items), 4)
         expected = {
-            "Solana Pay USDC checkout": None,
-            "No token approvals": None,
-            "Contract Check registry": "/contract-check/registry/",
-            "Open source (MIT)": "https://github.com/solwhalelabs",
-            "Reports by email": None,
-            "Reports delivered in 24 hours or credited": "/refunds/",
+            "Pay in USDC with Solana Pay. One transfer, approved in your wallet.": None,
+            "No token approvals, ever.": None,
+            "Open source under MIT. Read the code on GitHub.": "https://github.com/solwhalelabs",
+            "Reports by email, guaranteed within 24 hours.": "/refunds/",
         }
         seen = {}
         for it in items:
@@ -246,7 +247,7 @@ class PhonePass(unittest.TestCase):
 
     def test_service_worker_rules(self):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-30-r16"'):
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-30-r17"'):
             self.assertIn(s, sw)
 
 

@@ -108,7 +108,7 @@ class EcoPages(unittest.TestCase):
             self.assertIn('rel="noopener noreferrer"', h)
         self.assertIn("Raydium AMM v4", h)
         self.assertIn("do not read", h)
-        self.assertIn("Sold SolWhale Token Reports do not run this check", h)
+        self.assertIn("Our token reports don&rsquo;t run this check", h)
         self.assertIn("/sources/", h)
         self.assertIn("/roadmap/", h)
 
@@ -133,14 +133,14 @@ class EcoPages(unittest.TestCase):
     def test_roadmap_now_vs_next(self):
         h = self.html["roadmap"]
         # Relaunch 30 Nov: Learn and SolWhale Terminal ship live, so both sit under Now and neither under Next.
-        parts = re.split(r"<h2>(Now|Next|Later)</h2>", h)
+        parts = re.split(r"<h2[^>]*>(Now|Next|Later)</h2>", h)
         # parts: [pre, 'Now', now_body, 'Next', next_body, 'Later', later_body]
         self.assertEqual(parts[1:6:2], ["Now", "Next", "Later"])
         now, next_, later = parts[2], parts[4], parts[6]
         self.assertIn("Token Check", now)
         self.assertIn("SolWhale reports", now)
         self.assertIn("Contract Check", now)
-        self.assertIn("Guides", now)
+        self.assertIn("guides", now)   # r4: "Learn and guides."
         self.assertIn('<a href="/learn/">', now)
         self.assertNotIn("learning hub", next_.lower())
         self.assertIn("SolWhale Terminal", now)
@@ -154,7 +154,7 @@ class EcoPages(unittest.TestCase):
         self.assertIn("Wallet Health Check", next_)
         self.assertNotIn("AI review system", h)   # audit-10 P1-4: once on the Contract Check form and once in Terms only
         self.assertIn("These are directions, not dated commitments", h)
-        self.assertIn("The code behind Token Check and the scanner is open source", h)
+        self.assertIn("The code behind our tools is open source", h)   # r4: roadmap rewritten product-first
         self.assertNotIn("our reports and the scanner is open source", h)
 
 

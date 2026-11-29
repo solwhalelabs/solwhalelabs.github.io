@@ -19,7 +19,8 @@ class AboutPage(unittest.TestCase):
         self.assertIn("https://solwhalelabs.com/about/", SITEMAP.read_text())
 
     def test_agents_lines_here_not_in_hero(self):
-        self.assertIn("SolWhale Labs builds and runs these tools.", self.html)
+        # r4 CONTENT-AUDIT P1-3: the "builds and runs" line became a plain "Who we are" paragraph.
+        self.assertIn("We&rsquo;re a small, independent team building open-source Solana tools.", self.html)
         self.assertNotIn("AI agents", self.html)
         # audit-10 P1-4: the AI review line is stated once on the Contract Check form and once in Terms only.
         self.assertNotIn("AI review system", self.html)

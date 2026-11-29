@@ -8,7 +8,7 @@
  *  - everything else (checkout scripts, /sol-token-check/, /solwhale-watch-pay/, other hosts): untouched.
  * Installing skips waiting, activating claims open pages and deletes every older cache.
  */
-const CACHE = "swl-2026-11-30-r16";
+const CACHE = "swl-2026-11-30-r17";
 
 self.addEventListener("install", () => self.skipWaiting());
 

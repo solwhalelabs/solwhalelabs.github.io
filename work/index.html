@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Our work | SolWhale Labs</title>
-<meta name="description" content="SolWhale Labs on GitHub: Token Check, the SolWhale Watch scanner, Solana Pay verification, grant and ecosystem builds, and our security reviews.">
+<meta name="description" content="What SolWhale Labs has built and reviewed: open-source Solana tools, hackathon and grant work, security and contract reviews, with the code on GitHub.">
 <link rel="canonical" href="https://solwhalelabs.com/work/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Our work | SolWhale Labs">
-<meta property="og:description" content="SolWhale Labs on GitHub: Token Check, the SolWhale Watch scanner, Solana Pay verification, grant and ecosystem builds, and our security reviews.">
+<meta property="og:description" content="What SolWhale Labs has built and reviewed: open-source Solana tools, hackathon and grant work, security and contract reviews, with the code on GitHub.">
 <meta property="og:url" content="https://solwhalelabs.com/work/">
 <meta property="og:image" content="https://solwhalelabs.com/og-work.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@sks1578">
 <meta name="twitter:creator" content="@sks1578">
 <meta name="twitter:title" content="Our work | SolWhale Labs">
-<meta name="twitter:description" content="SolWhale Labs on GitHub: Token Check, the SolWhale Watch scanner, Solana Pay verification, grant and ecosystem builds, and our security reviews.">
+<meta name="twitter:description" content="What SolWhale Labs has built and reviewed: open-source Solana tools, hackathon and grant work, security and contract reviews, with the code on GitHub.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og-work.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: our work, built in the open.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -99,104 +98,120 @@
   <div class="wrap">
     <span class="kicker">Our work</span>
     <h1>Built in the open</h1>
-    <p class="lead">Our tools, the code behind them, and the reviews we have written. Every repository below is open on GitHub under solwhalelabs, so you can read it, run it and check our claims.</p>
+    <p class="lead">Everything we&rsquo;ve built and reviewed, with the code to back it. 15 repositories open on GitHub, with 173 commits, as of 30 Nov 2026.</p>
     <p class="actions hero-actions"><a class="btn btn-primary" href="https://github.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs on GitHub</a> <a class="btn btn-outline" href="/how-we-built-it/">How each product works</a></p>
   </div>
 </section>
-<section class="section" id="tools-and-templates" aria-labelledby="tools-h">
+<section class="section" id="open-source" aria-labelledby="oss-h">
   <div class="wrap">
-    <h2 id="tools-h">Tools and templates</h2>
+    <h2 id="oss-h">Open source</h2>
     <p class="muted">The code behind what you use on this site.</p>
     <div class="tool-grid work-grid">
       <article class="offer" id="repo-sol-token-check">
         <h3>Token Check</h3>
-        <p>Reads a Solana token's on-chain data and lists facts and flags: who can mint or freeze it, Token-2022 extensions, metadata, holder concentration and age. Runs in your browser or on the command line.</p>
-        <ul class="work-tags"><li><span>Python and JavaScript</span></li><li><span>MIT License</span></li></ul>
+        <p>Reads a Solana token&rsquo;s on-chain data and lists facts and flags: who can mint or freeze it, Token-2022 extensions, metadata, holder concentration and age. Runs in your browser or on the command line.</p>
+        <ul class="work-tags"><li>Python and JavaScript</li><li>MIT License</li></ul>
         <p class="actions"><a class="btn btn-primary" href="/sol-token-check/">Check a token</a> <a class="btn btn-outline" href="https://github.com/solwhalelabs/sol-token-check" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-solwhale-watch">
         <h3>SolWhale Watch scanner</h3>
-        <p>Samples recent finalized Solana blocks for large SOL and token transfers and writes a feed, a summary and an HTML report. You run it on your own machine.</p>
-        <ul class="work-tags"><li><span>Python</span></li><li><span>MIT License</span></li></ul>
+        <p>The scanner behind our whale alerts. It scans recent Solana blocks for large SOL and stablecoin transfers and writes a feed, a summary and an HTML report. Run it on your own machine; it never signs or sends anything.</p>
+        <ul class="work-tags"><li>Python 3.9 or newer, no extra packages</li><li>MIT License</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-solana-pay-verify">
         <h3>solana-pay-verify</h3>
         <p>A read-only Python library and command-line tool that builds Solana Pay requests and checks on-chain that a payment for an order has landed. It never holds a key.</p>
-        <ul class="work-tags"><li><span>Python, standard library only</span></li></ul>
+        <ul class="work-tags"><li>Python, standard library only</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/solana-pay-verify" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-solwhale-watch-pay">
         <h3>SolWhale Watch checkout</h3>
-        <p>Payment verification and the static sales page behind our written reports: a plain USDC transfer, matched to the order by reference or memo.</p>
-        <ul class="work-tags"><li><span>Python</span></li></ul>
+        <p>Payment verification and the sales page behind our written reports: one plain USDC transfer, matched to its order by reference.</p>
+        <ul class="work-tags"><li>Python and JavaScript</li></ul>
         <p class="actions"><a class="btn btn-primary" href="/solwhale-watch-pay/">Order a report</a> <a class="btn btn-outline" href="https://github.com/solwhalelabs/solwhale-watch-pay" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-solwhale-order-worker">
         <h3>Order service</h3>
-        <p>The Cloudflare Worker behind our checkout. It checks each order against a fixed price list and makes the order ID and payment reference, so the browser never sets an amount.</p>
-        <ul class="work-tags"><li><span>JavaScript</span></li></ul>
+        <p>The Cloudflare Worker behind our checkout. It checks each order against a fixed price list and creates the order ID and payment reference, so the browser never sets an amount.</p>
+        <ul class="work-tags"><li>JavaScript</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/solwhale-order-worker" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-solwhalelabs-github-io">
         <h3>This website</h3>
         <p>The source of solwhalelabs.com: every page, tool and test you can see here.</p>
-        <ul class="work-tags"><li><span>HTML, CSS, JavaScript</span></li></ul>
+        <ul class="work-tags"><li>HTML, CSS, JavaScript</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/solwhalelabs.github.io" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
     </div>
   </div>
 </section>
-<section class="section" id="grants-and-ecosystem" aria-labelledby="eco-h">
+<section class="section" id="hackathon-and-grant-work" aria-labelledby="hack-h">
   <div class="wrap">
-    <h2 id="eco-h">Grants and ecosystem work</h2>
-    <p class="muted">Projects we built for grant programmes and for other ecosystems. Testnet and local builds are marked as such.</p>
+    <h2 id="hack-h">Hackathon and grant work</h2>
+    <p class="muted">Projects we built for hackathons and grant programmes, with the code on GitHub. Testnet and local builds are marked as such. We have filed 2 grant applications for our open-source work.</p>
     <div class="tool-grid work-grid">
+      <article class="offer" id="repo-autocall">
+        <h3>AutoCall</h3>
+        <p>A prediction-market app on Solana devnet: short-dated SOL price markets, settled by an automated keeper from Pyth. Our entry for the Solana Perps and Prediction Markets hackathon (1&ndash;8 Dec 2026). Test tokens only.</p>
+        <ul class="work-tags"><li>TypeScript</li><li>Solana devnet</li></ul>
+        <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/autocall" rel="noopener noreferrer">View on GitHub</a></p>
+      </article>
       <article class="offer" id="repo-pm-pyth-resolver">
         <h3>pm-pyth-resolver</h3>
-        <p>A Solana program that settles &ldquo;price above strike at expiry&rdquo; markets from a Pyth price account and records the evidence it used. Built as grant work; first milestone runs on a local validator.</p>
-        <ul class="work-tags"><li><span>Rust</span></li><li><span>Solana</span></li></ul>
+        <p>A Solana program design that settles &ldquo;price above strike at expiry&rdquo; markets from a Pyth price update and records the evidence it used. Milestone 1 runs on a local validator.</p>
+        <ul class="work-tags"><li>TypeScript</li><li>Solana</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/pm-pyth-resolver" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-lowwater-refill">
         <h3>LowWater Refill</h3>
-        <p>A Reactive Network loop that tops up an operating balance when it runs low, with no one watching. Run end to end on testnets.</p>
-        <ul class="work-tags"><li><span>Solidity</span></li><li><span>Reactive Network</span></li></ul>
+        <p>A Reactive Network loop that tops up an operating balance when it runs low, with no one watching. Built for the Reactive Network buildathon and run end to end on testnets.</p>
+        <ul class="work-tags"><li>Solidity</li><li>Reactive Network</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/lowwater-refill" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-sealbook">
         <h3>Sealbook</h3>
-        <p>An on-chain notary for Gno.land: seal a file's fingerprint, vouch for an address or a file, and withdraw the claim later. Live on a Gno.land testnet.</p>
-        <ul class="work-tags"><li><span>Gno</span></li><li><span>Gno.land</span></li></ul>
+        <p>An on-chain notary for Gno.land: seal a file&rsquo;s fingerprint, vouch for an address or a file, and withdraw the claim later. Live on a Gno.land testnet.</p>
+        <ul class="work-tags"><li>Gno</li><li>Gno.land</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/sealbook" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
       <article class="offer" id="repo-tabtally">
         <h3>TabTally</h3>
-        <p>Split a bill on-chain and settle up in GNOT. A Gno.land realm that works out who owes whom. Live on a Gno.land testnet.</p>
-        <ul class="work-tags"><li><span>Gno</span></li><li><span>Gno.land</span></li></ul>
+        <p>Split a bill on-chain and settle up in GNOT. A Gno.land realm built for a Gno.land hackathon, live on a Gno.land testnet.</p>
+        <ul class="work-tags"><li>Gno</li><li>Gno.land</li></ul>
         <p class="actions"><a class="btn btn-outline" href="https://github.com/solwhalelabs/tabtally" rel="noopener noreferrer">View on GitHub</a></p>
       </article>
     </div>
   </div>
 </section>
 <section class="section" id="security-reviews" aria-labelledby="sec-h">
-  <div class="wrap">
+  <div class="wrap prose">
     <h2 id="sec-h">Security reviews</h2>
+    <p>Coverage notes from our reviews of live protocol code under open bug-bounty programmes: what we checked, and the result. Listing a protocol here does not mean it endorses or commissioned our work.</p>
+    <ul class="work-reviews">
+        <li><strong>Aave V4: tokenization vault</strong> <span class="muted">(28 Nov 2026)</span><br>Scope: The ERC-4626 vault that holds one Hub asset position, and the Hub deposit and withdraw paths it uses. Result: no reportable issues in scope.</li>
+        <li><strong>Aave V4: position managers</strong> <span class="muted">(28 Nov 2026)</span><br>Scope: Contracts that let a user delegate supply, withdraw, borrow and repay, including signed permissions. Result: no reportable issues in scope.</li>
+        <li><strong>marginfi v2: liquidation tagging</strong> <span class="muted">(28 Nov 2026)</span><br>Scope: Liquidation tagging in classic and receivership liquidation, including the time-based premium cap. Result: no reportable issues in scope.</li>
+        <li><strong>Aave V4: liquidation</strong> <span class="muted">(29 Nov 2026)</span><br>Scope: Liquidation logic, and the bonus and fee math on the spoke and Hub path. Result: no reportable issues in scope.</li>
+        <li><strong>Aave V4: Hub interest and premium accrual</strong> <span class="muted">(29 Nov 2026)</span><br>Scope: Interest accrual, risk-premium accounting, fee accrual and share conversion math. Result: no reportable issues in scope.</li>
+        <li><strong>marginfi v2: bank, oracle and integration pricing</strong> <span class="muted">(29 Nov 2026)</span><br>Scope: Bank share and interest math, Pyth and Switchboard oracle handling, health checks and collateral pricing for integrated venues. Result: no reportable issues in scope.</li>
+    </ul>
+    <p><a href="/security-reviews/">Disclosure policy for each review</a></p>
+  </div>
+</section>
+<section class="section" id="contract-reviews" aria-labelledby="cr-h">
+  <div class="wrap">
+    <h2 id="cr-h">Contract reviews</h2>
     <div class="tool-grid work-grid">
       <article class="offer" id="review-registry">
         <h3>Contract Check registry</h3>
-        <p>Code we have reviewed, listed only with the owner&rsquo;s opt-in, with the exact commit, the scope and the status of each finding. The first entry is a review of our own checkout code.</p>
+        <p>Code we have reviewed, listed only when the owner asks, with the exact commit, the scope and the status of each finding. The first entry is a review of our own checkout code.</p>
         <p class="actions"><a class="btn btn-primary" href="/contract-check/registry/">Open the registry</a></p>
       </article>
       <article class="offer" id="review-sample">
-        <h3>Sample contract review</h3>
-        <p>A full sample report in the format every Contract Check follows: findings with location, impact and a suggested fix.</p>
+        <h3>Sample review: Aave V4</h3>
+        <p>We reviewed Aave V4&rsquo;s published code on our own initiative, in the same format every Contract Check follows. Aave did not request or endorse this review.</p>
         <p class="actions"><a class="btn btn-outline" href="/contract-check/sample-report/">Read the sample</a></p>
-      </article>
-      <article class="offer" id="review-bounties">
-        <h3>Bug-bounty coverage notes</h3>
-        <p>Reviews of published DeFi code that we carried out under bug-bounty programmes, with the scope, the outcome and each programme&rsquo;s disclosure policy.</p>
-        <p class="actions"><a class="btn btn-outline" href="/security-reviews/">See the reviews</a></p>
       </article>
     </div>
   </div>
@@ -204,6 +219,7 @@
 <section class="section">
   <div class="wrap prose">
     <div class="next-step"><p>Want to know how each product works and what comes next?</p><a class="btn btn-primary" href="/how-we-built-it/">How we built it</a></div>
+    <div class="next-step" id="request"><p>Missing a tool you need? Tell us what to build next.</p><a class="btn btn-outline" href="/request/">Request a tool</a></div>
     <div class="next-step" id="support"><p>Use our tools or code? Back them with a tip in SOL or on EVM networks.</p><a class="btn btn-outline" href="/tip/">Support our open-source work</a></div>
   </div>
 </section>
@@ -218,8 +234,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -229,20 +245,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -255,7 +273,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -272,11 +290,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

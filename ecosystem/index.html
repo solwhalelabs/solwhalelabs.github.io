@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -150,7 +149,7 @@
       <article class="card">
         <div class="card-body">
           <h3>Metaplex Token Metadata</h3>
-          <p>Token Check reads Metaplex metadata when it is present, including whether the metadata can still be changed and whether an update authority remains. Sold SolWhale Token Reports do not run this check; they list it as not checked.</p>
+          <p>Token Check reads Metaplex metadata when it is present, including whether the metadata can still be changed and whether an update authority remains. Our token reports don&rsquo;t run this check; they list it as not checked.</p>
           <a class="card-link" href="https://www.metaplex.com" rel="noopener noreferrer">metaplex.com</a>
         </div>
       </article>
@@ -174,7 +173,7 @@
       <article class="card">
         <div class="card-body">
           <h3>Orca</h3>
-          <p>A Solana exchange whose pools our reports do not read. Tokens that trade only on Orca will show no market in a SolWhale Token Report.</p>
+          <p>A Solana exchange whose pools our reports do not read. Tokens that trade only on Orca will show no market in a token report.</p>
           <a class="card-link" href="https://www.orca.so" rel="noopener noreferrer">orca.so</a>
         </div>
       </article>
@@ -262,8 +261,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -273,20 +272,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -299,7 +300,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -316,11 +317,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

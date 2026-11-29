@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]},{"@type":"WebPage","name":"Security reviews","url":"https://solwhalelabs.com/security-reviews/","description":"Informal security reviews done while hunting bug bounties, with links to each disclosure policy.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]},{"@type":"WebPage","name":"Security reviews","url":"https://solwhalelabs.com/security-reviews/","description":"Coverage notes from security reviews of live protocols under their open bug-bounty programmes, with links to each disclosure policy.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,8 +44,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -57,19 +57,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -80,8 +81,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -100,8 +99,7 @@
     <section class="page-hero">
       <div class="wrap">
         <h1 id="hero-title">Security reviews</h1>
-        <p class="lead">Security reviews of published DeFi code that we carried out during bug bounty programmes. Each row shows the scope, the outcome and how findings are disclosed.</p>
-        <p>Informal security reviews done while hunting bug bounties.</p>
+        <p class="lead">Coverage notes from our security reviews of live protocols, under their open bug-bounty programmes. Each row states what we checked, the result, and how findings are disclosed.</p>
         <p>Listing a protocol here does not mean it endorses, commissioned or has reviewed our work.</p>
         <p>These reviews were done by SolWhale Labs. Dates are calendar dates in Asia/Nicosia. Aave V4 source is source-available under a Business Source License.</p>
       </div>
@@ -111,14 +109,14 @@
       <div class="wrap">
         <div class="table-scroll">
           <table class="reviews-table stack"><caption class="sr-only">Security reviews</caption>
-            <thead><tr><th scope="col">Protocol</th><th scope="col">Date</th><th scope="col">Scope summary</th><th scope="col">Outcome</th><th scope="col">Disclosure policy</th></tr></thead>
+            <thead><tr><th scope="col">Protocol</th><th scope="col">Date</th><th scope="col">Scope summary</th><th scope="col">Result</th><th scope="col">Disclosure policy</th></tr></thead>
             <tbody>
-                            <tr><td data-label="Protocol">Aave V4 — tokenization vault</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available ERC-4626 vault spoke that holds one Hub asset position, and the Hub deposit and withdraw paths it uses (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Outcome">No findings filed (our coverage notes found nothing to report)</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
-              <tr><td data-label="Protocol">Aave V4 — position managers</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available position-manager contracts that let a user delegate supply, withdraw, borrow and repay, including signed permissions (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Outcome">No findings filed (our coverage notes found nothing to report)</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
-              <tr><td data-label="Protocol">marginfi v2 — liquidation tagging</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Liquidation tagging and its use in classic and receivership liquidation, including the time-based premium cap</td><td data-label="Outcome">No findings filed (our coverage notes found nothing to report)</td><td data-label="Disclosure policy"><a href="https://github.com/0dotxyz/marginfi-v2/blob/main/SECURITY.md">marginfi-v2 security policy</a></td></tr>
-              <tr><td data-label="Protocol">Aave V4 — liquidation</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available liquidation logic and bonus and fee math on the spoke and Hub path (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Outcome">No findings filed (our coverage notes found nothing to report)</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
-              <tr><td data-label="Protocol">Aave V4 — Hub interest and premium accrual</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available Hub interest accrual, risk-premium accounting, fee accrual and share conversion math (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Outcome">No findings filed (our coverage notes found nothing to report)</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
-              <tr><td data-label="Protocol">marginfi v2 — bank, oracle and integration pricing</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Bank share and interest math, Pyth and Switchboard oracle handling, health checks, and the collateral pricing paths for integrated venues (Kamino, JupLend, Solend, staked SOL, Marinade, PT and Scope), including emode and circuit-breaker logic</td><td data-label="Outcome">No findings filed (our coverage notes found nothing to report)</td><td data-label="Disclosure policy"><a href="https://github.com/0dotxyz/marginfi-v2/blob/main/SECURITY.md">marginfi-v2 security policy</a></td></tr>
+                            <tr><td data-label="Protocol">Aave V4 — tokenization vault</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available ERC-4626 vault spoke that holds one Hub asset position, and the Hub deposit and withdraw paths it uses (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
+              <tr><td data-label="Protocol">Aave V4 — position managers</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available position-manager contracts that let a user delegate supply, withdraw, borrow and repay, including signed permissions (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
+              <tr><td data-label="Protocol">marginfi v2 — liquidation tagging</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Liquidation tagging and its use in classic and receivership liquidation, including the time-based premium cap</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://github.com/0dotxyz/marginfi-v2/blob/main/SECURITY.md">marginfi-v2 security policy</a></td></tr>
+              <tr><td data-label="Protocol">Aave V4 — liquidation</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available liquidation logic and bonus and fee math on the spoke and Hub path (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
+              <tr><td data-label="Protocol">Aave V4 — Hub interest and premium accrual</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available Hub interest accrual, risk-premium accounting, fee accrual and share conversion math (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
+              <tr><td data-label="Protocol">marginfi v2 — bank, oracle and integration pricing</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Bank share and interest math, Pyth and Switchboard oracle handling, health checks, and the collateral pricing paths for integrated venues (Kamino, JupLend, Solend, staked SOL, Marinade, PT and Scope), including emode and circuit-breaker logic</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://github.com/0dotxyz/marginfi-v2/blob/main/SECURITY.md">marginfi-v2 security policy</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -137,8 +135,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -148,20 +146,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -174,7 +174,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -191,11 +191,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

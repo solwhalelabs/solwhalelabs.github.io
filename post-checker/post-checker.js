@@ -261,7 +261,7 @@
           results.push({
             item: it,
             label: LABELS.CANT,
-            reason: "This version checks Solana data only. Non-Solana addresses are marked Can't verify."
+            reason: "The checker reads Solana data only. Non-Solana addresses are marked Can't verify."
           });
           continue;
         }
@@ -388,7 +388,7 @@
         results.push({
           item: { kind: "note", value: "Further items in this post" },
           label: LABELS.CANT,
-          reason: "This version looks up at most " + MAX_ITEMS + " items. The remaining items were not checked."
+          reason: "The checker looks up at most " + MAX_ITEMS + " items. The remaining items were not checked."
         });
       }
 

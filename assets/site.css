@@ -1387,4 +1387,30 @@ a.swl-reviewed:focus-visible, .cc-wording a.swl-reviewed:focus-visible { outline
 .tip-label { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
 .tip-addr { display: block; width: 100%; box-sizing: border-box; font-size: .95rem; line-height: 1.5; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; overflow-wrap: anywhere; word-break: break-all; user-select: all; }
 .tip-card .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+/* content audit r4: four trust lines with a sentence each; four tool cards (2 x 2 on wide screens) */
+@media (min-width: 861px) { .x-trust-grid { grid-template-columns: repeat(4, 1fr); } }
+.x-trust-grid li span { font-weight: 500; }
+@media (min-width: 861px) { .x-tools .x-tool-cards { grid-template-columns: repeat(2, 1fr); } }
 
+/* r4: "See the registry" next to the Reviewed-by badge (CONTENT-AUDIT P0-7) */
+a.swl-see-registry { color: var(--link); text-decoration: underline; text-underline-offset: .2em; white-space: nowrap; display: inline-flex; align-items: center; min-height: 44px; }
+a.swl-see-registry:hover { text-decoration-thickness: 2px; }
+.cc-sections li { margin-bottom: .4em; }
+.cc-sample-note { margin-top: 1.5rem; }
+/* r4: Request a tool (/request/) and the requests board (/requests/) */
+.rq-choice { border: 0; padding: 0; margin: 0 0 1rem; }
+.rq-choice legend { font-weight: 600; margin-bottom: .4rem; }
+.rq-choice .oc-check { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
+.rq-steps { list-style: none; padding: 0; margin: 0 0 1rem; display: grid; gap: .6rem; grid-template-columns: 1fr; counter-reset: rq; }
+.rq-steps li { border: 1px solid var(--line, #e5e7eb); border-radius: 12px; padding: .7rem .9rem; }
+.rq-steps li strong { display: block; }
+@media (min-width: 861px) { .rq-steps { grid-template-columns: repeat(5, 1fr); } }
+.rq-board { display: grid; gap: 1rem; grid-template-columns: 1fr; margin: 1rem 0 1.5rem; }
+@media (min-width: 861px) { .rq-board { grid-template-columns: repeat(2, 1fr); } }
+.rq-item h3 { margin: .3rem 0 .4rem; }
+.rq-tags { margin: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.rq-status, .rq-cost { display: inline-block; font-size: .85rem; font-weight: 600; padding: .15rem .6rem; border-radius: 999px; border: 1px solid currentColor; }
+.rq-cost { font-weight: 500; opacity: .85; }
+.rq-dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; margin: .5rem 0; font-size: .95rem; }
+.rq-dl dt { font-weight: 600; }
+.rq-dl dd { margin: 0; }

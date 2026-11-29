@@ -50,11 +50,11 @@ class ServicesPage(unittest.TestCase):
         self.assertIn("support@solwhalelabs.com", self.html)
         # audit-10 P1-2: hello@ appears once, in the shared footer's Follow column.
         self.assertEqual(self.html.count("hello@solwhalelabs.com"), 2)   # mailto href + link text
-        self.assertIn('<p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>', self.html)
+        self.assertIn('<p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>', self.html)
         # Visible contact is the Questions? line; JSON-LD may also name the address.
         for line in self.html.splitlines():
             if "support@solwhalelabs.com" in line and "application/ld+json" not in line and '"email":' not in line:
-                self.assertTrue("Questions?" in line or "refund" in line.lower(), line[:120])
+                self.assertTrue("Questions?" in line or "Support:" in line or "refund" in line.lower(), line[:120])
         self.assertNotIn("Whale Watch", self.html.replace("SolWhale Watch", ""))
         self.assertNotRegex(self.html, r"email your order|order email|email to order", re.I)
 

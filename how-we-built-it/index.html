@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>How we built it | SolWhale Labs</title>
-<meta name="description" content="How SolWhale Labs is organised: the systems that build, review and ship our tools, with a countable record of work and the roadmap items each one owns.">
+<meta name="description" content="What SolWhale Labs ships, product by product: what each tool does, its numbers, and what comes next.">
 <link rel="canonical" href="https://solwhalelabs.com/how-we-built-it/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="How we built it | SolWhale Labs">
-<meta property="og:description" content="How SolWhale Labs is organised: the systems that build, review and ship our tools, with a countable record of work and the roadmap items each one owns.">
+<meta property="og:description" content="What SolWhale Labs ships, product by product: what each tool does, its numbers, and what comes next.">
 <meta property="og:url" content="https://solwhalelabs.com/how-we-built-it/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@sks1578">
 <meta name="twitter:creator" content="@sks1578">
 <meta name="twitter:title" content="How we built it | SolWhale Labs">
-<meta name="twitter:description" content="How SolWhale Labs is organised: the systems that build, review and ship our tools, with a countable record of work and the roadmap items each one owns.">
+<meta name="twitter:description" content="What SolWhale Labs ships, product by product: what each tool does, its numbers, and what comes next.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -98,127 +97,157 @@
 <section class="page-hero">
   <div class="wrap">
     <span class="kicker">How we built it</span>
-    <h1>The systems behind our tools</h1>
-    <p class="lead">This page shows how the work is organised, with a countable record for each system and the roadmap items it owns.</p>
+    <h1>What we ship, and what comes next</h1>
+    <p class="lead">SolWhale Labs is a small team building Solana tools in the open. Here is what each product does, what it has shipped, and what it is working on next. Figures as of 30 Nov 2026.</p>
+    <p class="actions hero-actions"><a class="btn btn-primary" href="/work/">See the code on Our work</a> <a class="btn btn-outline" href="/roadmap/">Roadmap</a></p>
   </div>
 </section>
-<section class="section" id="our-systems">
+<section class="section" id="what-we-ship">
   <div class="wrap">
-    <h2>Our systems</h2>
-    <p class="lead">Each card is a function, not a person. Counts are taken from records we can re-run, as of 29 Nov 2026. Where a number could not be checked, it is left out.</p>
+    <h2>What we ship</h2>
+    <p class="lead">Every product change is tested, and every page is read, before it goes live. The code behind each product is on <a href="/work/">Our work</a>.</p>
     <div class="grid grid-3 sys-grid">
 
-      <article class="card" id="engineering">
+      <article class="card" id="dust-sweeper">
         <div class="card-body">
-          <h3>Engineering</h3>
-          <p>Builds Token Check, SolWhale reports, Contract Check delivery, checkout and this site. The code for Token Check, the SolWhale Watch scanner and our checkout is on <a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a> under the MIT License.</p>
+          <h3>Dust Sweeper</h3>
+          <p>Finds the empty token accounts in a wallet and closes them, so the SOL locked in them comes back to you. <a href="/dust-sweeper/">Open the Dust Sweeper</a>.</p>
           <h4>In numbers</h4>
           <ul>
-            <li>10 GitHub repositories of our tools and site</li>
-            <li>188 commits on the default branch of those repositories</li>
+            <li>No fee to close empty accounts; 1% of the returned SOL when you burn and close leftover tokens</li>
+            <li>85 automated checks on the transaction code, run on every change</li>
           </ul>
-          <h4>On the roadmap</h4>
+          <h4>Roadmap</h4>
           <ul>
-            <li>Now: Token Check, SolWhale reports, Contract Check, and the SolWhale Watch scanner</li>
-            <li>Next: SolWhale Terminal, wider pool coverage, search by name or ticker, and shipping the Learning Hub on this site. Other next items are on the <a href="/roadmap/">roadmap</a>.</li>
-            <li>Later: longer report histories, and other chains only when we can read them with the same care we give Solana</li>
+            <li>Now: live, with every transaction test-run before you sign</li>
+            <li>Next: Wallet Health Check, one read-only scan for token approvals, dust and empty accounts</li>
           </ul>
         </div>
       </article>
-
-      <article class="card" id="review">
+      <article class="card" id="token-check">
         <div class="card-body">
-          <h3>Review</h3>
-          <p>Checks pages and copy before release, and records what passed and what had to be fixed.</p>
+          <h3>Token Check</h3>
+          <p>Risk flags for one token, read from the chain in seconds: mint, freeze, metadata, extensions, holders. <a href="/sol-token-check/">Check a token</a>.</p>
           <h4>In numbers</h4>
           <ul>
-            <li>5 written reviews of recent product and site changes</li>
+            <li>7 checks per token, each shown as checked or not checked</li>
+            <li>20 commits in its open-source repository</li>
           </ul>
-          <h4>On the roadmap</h4>
+          <h4>Roadmap</h4>
           <ul>
-            <li>Reviews each roadmap milestone before it is published</li>
+            <li>Now: live in the browser and on the command line</li>
+            <li>Next: search by name or ticker, showing every token that shares a name</li>
           </ul>
         </div>
       </article>
-
-      <article class="card" id="marketing">
+      <article class="card" id="reports">
         <div class="card-body">
-          <h3>Marketing</h3>
-          <p>Writes launch copy and submits product listings for shipped tools and reports.</p>
+          <h3>SolWhale reports</h3>
+          <p>Written reports on a token or a wallet, built from on-chain data and sent by email. <a href="/reports/">See the reports</a>.</p>
           <h4>In numbers</h4>
           <ul>
-            <li>11 directory listings submitted</li>
-            <li>3 pull requests to project lists</li>
+            <li>3 reports: token (3 USDC), wallet (5 USDC) and 30 days of whale alerts (9 USDC)</li>
+            <li>The wallet report covers an address&rsquo;s latest 100 transactions</li>
           </ul>
-          <h4>On the roadmap</h4>
+          <h4>Roadmap</h4>
           <ul>
-            <li>Lists each shipped product in directories and channels once it is ready to list. This system does not own a named Now, Next or Later product milestone.</li>
+            <li>Now: live, delivered by email</li>
+            <li>Next: wider pool coverage (Raydium CPMM, Orca, Meteora)</li>
+            <li>Later: longer report histories</li>
           </ul>
         </div>
       </article>
-
-      <article class="card" id="treasury">
+      <article class="card" id="contract-check">
         <div class="card-body">
-          <h3>Treasury</h3>
-          <p>Tracks payments for paid products, in USDC on Solana only.</p>
-          <h4>On the roadmap</h4>
+          <h3>Contract Check</h3>
+          <p>A written security review of Solana or EVM smart contract code at a fixed price, with each finding&rsquo;s location, impact and a suggested fix. <a href="/contract-check/">Request a Contract Check</a>.</p>
+          <h4>In numbers</h4>
           <ul>
-            <li>Supports paid products by tracking payments. This system does not own a named Now, Next or Later product milestone.</li>
+            <li>3 tiers, from 49 USDC</li>
+            <li>1 listed review in the registry, plus a sample review of Aave V4</li>
+          </ul>
+          <h4>Roadmap</h4>
+          <ul>
+            <li>Now: live, with an opt-in registry of reviewed code</li>
           </ul>
         </div>
       </article>
-
+      <article class="card" id="terminal-post-checker">
+        <div class="card-body">
+          <h3>SolWhale Terminal and Post checker</h3>
+          <p>Plain-English lookups: the Terminal summarises any token or wallet address, and the Post checker checks every address in a whole X or Telegram post at once. <a href="/terminal/">Open the Terminal</a>.</p>
+          <h4>In numbers</h4>
+          <ul>
+            <li>3 kinds of item checked in a post: wallets, token mints and transaction signatures</li>
+          </ul>
+          <h4>Roadmap</h4>
+          <ul>
+            <li>Now: live, with amounts shown for people and short addresses you can copy</li>
+          </ul>
+        </div>
+      </article>
+      <article class="card" id="learning-hub">
+        <div class="card-body">
+          <h3>Learning Hub</h3>
+          <p>Plain explanations of Solana for people using our tools. <a href="/learn/">Start learning</a>.</p>
+          <h4>In numbers</h4>
+          <ul>
+            <li>28 lessons, each with a quick check</li>
+            <li>5 in-depth guides</li>
+          </ul>
+          <h4>Roadmap</h4>
+          <ul>
+            <li>Now: live on this site</li>
+            <li>Next: new guides with worked on-chain examples</li>
+          </ul>
+        </div>
+      </article>
       <article class="card" id="grants">
         <div class="card-body">
-          <h3>Grants</h3>
-          <p>Finds and files grant applications, and writes Learning Hub guides.</p>
+          <h3>Grants and ecosystem work</h3>
+          <p>Applies for ecosystem grants that fund our open-source tools, and builds on other networks. See <a href="/work/#hackathon-and-grant-work">Our work</a>.</p>
           <h4>In numbers</h4>
           <ul>
-            <li>1 grant application filed</li>
-            <li>6 Learning Hub guides written</li>
+            <li>2 grant applications filed</li>
+            <li>3 testnet builds on other networks: Sealbook, TabTally and LowWater Refill</li>
           </ul>
-          <h4>On the roadmap</h4>
+          <h4>Roadmap</h4>
           <ul>
-            <li>Now: Learning Hub guide writing</li>
-            <li>Next: more guides</li>
+            <li>Now: pm-pyth-resolver, a Solana program design for settling price markets from Pyth (milestone 1 on a local validator)</li>
           </ul>
         </div>
       </article>
-
       <article class="card" id="contests">
         <div class="card-body">
-          <h3>Contests</h3>
-          <p>Prepares and submits contest and hackathon entries, and writes Learning Hub guides and quizzes.</p>
+          <h3>Contests and hackathons</h3>
+          <p>Builds hackathon and contest entries, and publishes the code. See <a href="/work/#hackathon-and-grant-work">Our work</a>.</p>
           <h4>In numbers</h4>
           <ul>
-            <li>5 contest entries submitted</li>
-            <li>6 Learning Hub guides and 3 quizzes written</li>
+            <li>5 entries submitted</li>
           </ul>
-          <h4>On the roadmap</h4>
+          <h4>Roadmap</h4>
           <ul>
-            <li>Now: Learning Hub guide and quiz writing</li>
-            <li>Next: more guides</li>
+            <li>Next: AutoCall, our entry for the Solana Perps and Prediction Markets hackathon (1&ndash;8 Dec 2026)</li>
           </ul>
         </div>
       </article>
-
       <article class="card" id="security-research">
         <div class="card-body">
           <h3>Security research</h3>
-          <p>Reviews third-party protocol code under bug-bounty programmes and writes coverage notes. Listings of those reviews are on <a href="/security-reviews/">Security Reviews</a>. These are our own coverage notes, not a commission from the protocol.</p>
+          <p>Reviews live protocol code under open bug-bounty programmes. Each review is listed with its scope on <a href="/work/#security-reviews">Our work</a>.</p>
           <h4>In numbers</h4>
           <ul>
-            <li>6 protocol reviews listed on our Security Reviews page</li>
+            <li>6 protocol reviews, each with its scope and result</li>
           </ul>
-          <h4>On the roadmap</h4>
+          <h4>Roadmap</h4>
           <ul>
-            <li>Keeps the Security Reviews record. This system does not own a named Now, Next or Later product milestone on the product roadmap.</li>
+            <li>Now: coverage notes for Aave V4 and marginfi v2</li>
           </ul>
         </div>
       </article>
 
     </div>
-    <p class="fine">Questions about this page: <a href="/contact/">Contact us</a>. For what we make, see <a href="/about/">About</a>.</p>
+    <p class="fine">Questions about this page: <a href="/contact/">Contact us</a>. Missing a tool? <a href="/request/">Request a tool</a>.</p>
   </div>
 </section>
 </main>
@@ -232,8 +261,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -243,20 +272,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -269,7 +300,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -286,11 +317,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

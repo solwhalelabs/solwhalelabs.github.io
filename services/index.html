@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Prices: SolWhale reports and Contract Check | SolWhale Labs</title>
-<meta name="description" content="SolWhale Token Report 3 USDC, wallet report 5 USDC, 30 days of whale alerts 9 USDC, Contract Check from 49 USDC. Fixed prices, paid in USDC on Solana.">
+<meta name="description" content="Token report 3 USDC, wallet report 5 USDC, 30 days of whale alerts 9 USDC, Contract Check from 49 USDC. Fixed prices, paid in USDC on Solana.">
 <link rel="canonical" href="https://solwhalelabs.com/services/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Prices: SolWhale reports and Contract Check | SolWhale Labs">
-<meta property="og:description" content="SolWhale Token Report 3 USDC, wallet report 5 USDC, 30 days of whale alerts 9 USDC, Contract Check from 49 USDC. Fixed prices, paid in USDC on Solana.">
+<meta property="og:description" content="Token report 3 USDC, wallet report 5 USDC, 30 days of whale alerts 9 USDC, Contract Check from 49 USDC. Fixed prices, paid in USDC on Solana.">
 <meta property="og:url" content="https://solwhalelabs.com/services/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@sks1578">
 <meta name="twitter:creator" content="@sks1578">
 <meta name="twitter:title" content="Prices: SolWhale reports and Contract Check | SolWhale Labs">
-<meta name="twitter:description" content="SolWhale Token Report 3 USDC, wallet report 5 USDC, 30 days of whale alerts 9 USDC, Contract Check from 49 USDC. Fixed prices, paid in USDC on Solana.">
+<meta name="twitter:description" content="Token report 3 USDC, wallet report 5 USDC, 30 days of whale alerts 9 USDC, Contract Check from 49 USDC. Fixed prices, paid in USDC on Solana.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -107,7 +106,7 @@
   <div class="wrap prose-wide">
     <h2 class="h-sub">SolWhale reports</h2>
     <div class="table-scroll"><table class="stack"><thead><tr><th>Product</th><th>Price</th><th>What you get</th></tr></thead><tbody>
-    <tr><td data-label="Product"><strong>SolWhale Token Report</strong></td><td data-label="Price">3 USDC</td><td data-label="What you get">A one-off report on one token mint: authorities, Token-2022 extensions, holders, age, large holder moves.</td></tr>
+    <tr><td data-label="Product"><strong>Token report</strong></td><td data-label="Price">3 USDC</td><td data-label="What you get">A one-off report on one token mint: authorities, Token-2022 extensions, holders, age, large holder moves.</td></tr>
     <tr><td data-label="Product"><strong>Wallet report</strong></td><td data-label="Price">5 USDC</td><td data-label="What you get">A one-off report on one wallet: holdings, recent activity, large movements, counterparties, flows.</td></tr>
     <tr><td data-label="Product"><strong>Whale alerts, 30 days</strong></td><td data-label="Price">9 USDC</td><td data-label="What you get">One email digest a day for 30 days. No auto-renew.</td></tr>
     </tbody></table></div>
@@ -119,9 +118,15 @@
     <tr><td data-label="Tier"><strong>Custom</strong></td><td data-label="Price">from 299 USDC</td><td data-label="Size and delivery">Larger or unusual code. Price and delivery time agreed in a written quote.</td></tr>
     </tbody></table></div>
     <p class="actions"><a class="btn btn-primary" href="/contract-check/#request">Request a Contract Check</a></p>
+    <h2 class="h-sub">Dust Sweeper</h2>
+    <div class="table-scroll"><table class="stack"><thead><tr><th>What you do</th><th>Fee</th><th>What you get</th></tr></thead><tbody>
+    <tr><td data-label="What you do"><strong>Close empty token accounts</strong></td><td data-label="Fee">No fee</td><td data-label="What you get">All of the reclaimed rent comes back to your wallet. You pay only the Solana network fee.</td></tr>
+    <tr><td data-label="What you do"><strong>Burn and close leftover tokens</strong></td><td data-label="Fee">1% of the reclaimed rent</td><td data-label="What you get">The rest of the reclaimed SOL comes back to your wallet.</td></tr>
+    </tbody></table></div>
+    <p class="actions"><a class="btn btn-primary" href="/dust-sweeper/">Scan my wallet</a></p>
     <h2 class="h-sub">Delivery and refunds</h2>
-    <p class="fine"><strong>Contract Check:</strong> If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>, and late payments are handled by hand.</p>
-    <p class="fine"><strong>Reports and alerts:</strong> If your order isn&#x27;t delivered within 24 hours of on-chain confirmation, we deliver it or credit your account. Overpayments are credited as extra reports or alert time. Refund requests are reviewed case by case at <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>, and late payments are handled by hand. See <a href="/refunds/">Refunds</a> and <a href="/terms/">Terms</a>.</p>
+    <p class="fine"><strong>Contract Check:</strong> If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. Paid after your order expired? Send us the transaction ID and we will match it.</p>
+    <p class="fine"><strong>Reports and alerts:</strong> If your report isn&#x27;t delivered within 24 hours of your payment confirming, we deliver it or credit you with an extra report of your choice. Overpayments are credited as extra reports or alert time. Refund requests are reviewed case by case at <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. Paid after your order expired? Send us the transaction ID and we will match it. See <a href="/refunds/">Refunds</a> and <a href="/terms/">Terms</a>.</p>
   </div>
 </section>
 </main>
@@ -135,8 +140,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -146,20 +151,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -172,7 +179,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -189,11 +196,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

@@ -109,5 +109,12 @@ new Function('document','window',src)(document,window);handler();return new Prom
             self.assertIsNone(re.search(bad, text, re.I), bad)
 
 
+class TipGiftLine(unittest.TestCase):
+    def test_tips_are_gifts(self):
+        # CONTENT-AUDIT P0-7: a tip buys nothing.
+        h = (ROOT / "tip" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Tips are gifts: they don&rsquo;t buy a product or a share of anything.", h)
+
+
 if __name__ == "__main__":
     unittest.main()

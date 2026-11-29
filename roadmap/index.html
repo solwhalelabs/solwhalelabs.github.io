@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -100,36 +99,33 @@
     <span class="kicker">Roadmap</span>
     <h1>Make Solana readable</h1>
     <p class="lead">Every token, wallet and program on Solana leaves a record anyone can check. Most people never read it, because the record is hard to read. SolWhale Labs builds tools that turn Solana on-chain data into plain answers, and shows the method behind every answer.</p>
-    <p class="actions hero-actions"><a class="btn btn-primary" href="/tools/">Use the tools that are live</a></p>
   </div>
 </section>
 <section class="section">
   <div class="wrap prose">
-    <p>We build in the open, we state what each tool does not check, and we grow coverage only as fast as we can stand behind it. These are directions, not dated commitments. We update this page as our plans change.</p>
+    <p>We ship in the open and grow coverage only as fast as we can stand behind it. Here&rsquo;s what&rsquo;s live, what&rsquo;s next, and where we&rsquo;re heading.</p>
 
-    <h2>Now</h2>
-    <p>What you can use today.</p>
+    <h2 id="now">Now</h2>
+    <p>Live today. <a href="/tools/">Use the tools that are live</a>.</p>
+    <p><strong>Dust Sweeper.</strong> Connect a wallet, or paste any address, to list its empty token accounts and leftover balances. Closing an empty account returns its SOL with no service fee; burning and closing leftover tokens carries a 1% fee on the SOL those accounts return. Every transaction is test-run before your wallet asks you to sign. <a href="/dust-sweeper/">Open the Dust Sweeper</a>.</p>
     <p><strong>Token Check.</strong> Paste a token address and see who can mint or freeze it, which Token-2022 extensions it uses, how concentrated its largest holders are, and how old it is. No sign-up and no wallet. Checks that cannot run are shown as not checked, never as clear. <a href="/sol-token-check/">Open Token Check</a>.</p>
-    <p><strong>SolWhale reports.</strong> Written reports built from on-chain data and sent by email: a token report with risk flags and a list of what was not checked, and a wallet report on an address's recent activity, with its limits stated in the report. <a href="/reports/">About the reports</a>.</p>
-    <p><strong>Contract Check.</strong> A written review of Solana or EVM smart contract code at a fixed price, with each finding's location, impact and a suggested fix. <a href="/contract-check/">Request a Contract Check</a>.</p>
-    <p><strong>SolWhale Watch on GitHub.</strong> Open-source code, under the MIT License, that samples recent Solana blocks for large SOL and token transfers. You run it yourself. <a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">View the scanner</a>.</p>
-    <p><strong>Guides.</strong> Practical write-ups on checking a Solana token, reading a wallet, whale moves, cleaning leftover token accounts, and what a Contract Check covers. <a href="/guides/">Read the guides</a>.</p>
-    <p><strong>Learn.</strong> Short lessons on wallets, Solana, tokens, DeFi and common scams, each with a short quiz. <a href="/learn/">Start learning</a>.</p>
-    <p><strong>Crypto post checker.</strong> Paste a post to look up the Solana wallets, token mints and transaction signatures it names, each marked on its own. <a href="/post-checker/">Check a post</a>.</p>
-    <p><strong>Dust Sweeper.</strong> Connect a wallet, or paste any address, to list its empty token accounts and leftover balances. Closing an empty account returns its SOL rent with no service fee; burn-and-close of leftover tokens carries a 1% fee on the rent those accounts return. Every transaction is simulated before your wallet asks you to sign. <a href="/dust-sweeper/">Open the Dust Sweeper</a>.</p>
     <p><strong>SolWhale Terminal.</strong> Paste a token or wallet address and read the findings in plain words. It never asks your wallet to sign. Read-only. Nothing is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a>. <a href="/terminal/">Open the Terminal</a>.</p>
+    <p><strong>Crypto post checker.</strong> Paste a whole X or Telegram post and check every wallet, token and transaction it names, each marked on its own. <a href="/post-checker/">Check a post</a>.</p>
+    <p><strong>SolWhale reports.</strong> Written reports built from on-chain data and sent by email: a token report with risk flags and a list of what was not checked, and a wallet report on an address&rsquo;s recent activity. <a href="/reports/">About the reports</a>.</p>
+    <p><strong>Contract Check.</strong> A written review of Solana or EVM smart contract code at a fixed price, with each finding&rsquo;s location, impact and a suggested fix. <a href="/contract-check/">Request a Contract Check</a>.</p>
+    <p><strong>Learn and guides.</strong> 28 short lessons on wallets, Solana, tokens, DeFi and common scams, each with a quick check, and 5 in-depth guides. <a href="/learn/">Start learning</a>.</p>
 
-    <h2>Next</h2>
-    <p>Where we are heading from here.</p>
-    <p><strong>Wider pool coverage.</strong> Our token reports read prices and liquidity from Raydium AMM v4 pools only. Many tokens now trade elsewhere, including Raydium's constant-product (CPMM) pools, Orca and Meteora. Reading those pools is the clearest gap in our reports, and it is where our next work starts.</p>
-    <p><strong>Search by name or ticker.</strong> Token Check starts from a mint address today. We intend to let people search by name or ticker, always showing every token that shares a name, so no one picks a copy by mistake.</p>
-    <p><strong>Wallet Health Check.</strong> A read-only look at a wallet's on-chain data, next to the Dust Sweeper.</p>
-    <p><strong>More guides.</strong> Further topics, each with worked on-chain examples.</p>
+    <h2 id="next">Next</h2>
+    <p>What we are building next, product by product.</p>
+    <p><strong>Wallet Health Check (Dust Sweeper).</strong> One read-only scan that shows token approvals, dust and empty accounts in your wallet, next to the Dust Sweeper.</p>
+    <p><strong>Wider pool coverage (SolWhale reports).</strong> Token reports read prices and liquidity from Raydium AMM v4 pools only. Many tokens now trade elsewhere, including Raydium&rsquo;s constant-product (CPMM) pools, Orca and Meteora. Reading those pools is the clearest gap in our reports.</p>
+    <p><strong>Search by name or ticker (Token Check).</strong> Token Check starts from a mint address today. Next, people can search by name or ticker, always seeing every token that shares a name, so no one picks a copy by mistake.</p>
+    <p><strong>Worked examples (Learn).</strong> New guides that walk through real on-chain examples step by step.</p>
 
-    <h2>Later</h2>
-    <p>Directions we intend to take once the foundations are solid.</p>
-    <p><strong>Deeper history.</strong> Reports today read a recent window of activity. We want longer histories, liquidity changes over time, and checks for whether pool tokens are burned or locked across more pool types.</p>
-    <p><strong>More chains, only when ready.</strong> Contract Check already reviews EVM code. We will add other chains to our on-chain tools only when we can read them with the same care we give Solana.</p>
+    <h2 id="later">Later</h2>
+    <p>Where we are heading once the foundations are solid. These are directions, not dated commitments.</p>
+    <p><strong>Longer report histories (SolWhale reports).</strong> Reports today read a recent window of activity. Later they cover longer histories, liquidity changes over time, and whether pool tokens are burned or locked across more pool types.</p>
+    <p><strong>More chains, only when ready (on-chain tools).</strong> Contract Check already reviews EVM code. Our on-chain tools add other chains only when we can read them with the same care we give Solana.</p>
 
     <h2>What will not change</h2>
     <ul>
@@ -137,10 +133,10 @@
       <li>Our tools never ask for your recovery phrase or for token approvals.</li>
       <li>We give facts and flags, not ratings, verdicts or trading advice.</li>
       <li>Our reports say what they did not check.</li>
-      <li>Our data is Solana on-chain data, read via Solana RPC. The code behind Token Check and the scanner is open source.</li>
+      <li>Our data is Solana on-chain data, read via Solana RPC. The code behind our tools is open source on <a href="/work/">Our work</a>.</li>
     </ul>
-    <p>Questions or ideas: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>.</p>
-    <div class="next-step"><p>See exactly which data each product reads.</p><a class="btn btn-primary" href="/sources/">Data sources</a></div>
+    <div class="next-step"><p>Missing something? Tell us what to build, and follow it on the requests board.</p><a class="btn btn-primary" href="/request/">Request a tool</a> <a class="btn btn-outline" href="/requests/">See the requests board</a></div>
+    <div class="next-step"><p>See how each product works, with its numbers.</p><a class="btn btn-outline" href="/how-we-built-it/">How we built it</a></div>
   </div>
 </section>
 </main>
@@ -155,8 +151,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -166,20 +162,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -192,7 +190,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -209,11 +207,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

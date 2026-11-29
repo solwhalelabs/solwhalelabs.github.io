@@ -44,8 +44,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -57,19 +57,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -80,8 +81,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -100,7 +99,7 @@
   <div class="wrap">
     <span class="kicker">Dust Sweeper</span>
     <h1>Get back the SOL locked in empty token accounts</h1>
-    <p class="lead">Every token account holds about 0.0015 SOL as rent, more on older accounts. Close the ones you no longer use, and that SOL comes back to your wallet.</p>
+    <p class="lead">Every token you&rsquo;ve ever held got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.</p>
     <div class="ds-hero-cta">
       <button class="btn btn-primary btn-big" type="button" id="ds-hero-go">Scan my wallet</button>
       <a class="ds-hero-alt" href="#ds-addr-h">Or check any address</a>
@@ -117,7 +116,7 @@
 
 <section class="section ds-section" id="ds-start" aria-labelledby="ds-start-h">
   <div class="wrap wrap-narrow">
-    <h2 id="ds-start-h">Scan a wallet</h2>
+    <h2 id="ds-start-h">Your scan</h2>
     <p>Connect your wallet to scan and close accounts, or paste any address to see what it could reclaim.</p>
     <div class="ds-card">
       <button class="btn btn-primary btn-big ds-connect" type="button" id="ds-connect">Scan my wallet</button>
@@ -170,7 +169,7 @@
 
 <section class="section ds-section" id="ds-sim" aria-labelledby="ds-sim-h" hidden>
   <div class="wrap wrap-narrow">
-    <h2 id="ds-sim-h">Simulation results</h2>
+    <h2 id="ds-sim-h">Test-run results</h2>
     <p>Each transaction ran against the current chain state. Nothing is signed or sent yet.</p>
     <ol class="ds-txlist" id="ds-simlist"></ol>
     <div class="ds-actions">
@@ -207,17 +206,17 @@
     </ul>
     <div class="next-step">
       <p>Ready to see what your wallet holds?</p>
-      <a class="btn btn-primary" href="#ds-start">Scan a wallet</a>
+      <a class="btn btn-primary" href="#ds-start">Start your scan</a>
     </div>
     <details class="ds-tech" id="ds-tech">
       <summary>Technical details</summary>
-      <p class="fine ds-method-all"><span id="ds-method">Solana on-chain data, read via Solana RPC.</span> <span id="ds-privacy">Lookups go from your browser to PublicNode's Solana RPC.</span></p>
       <ul class="ds-fees ds-where" id="ds-where">
-        <li id="ds-proxy"><strong>Full scan (the default):</strong> your wallet address goes through our server (api.solwhalelabs.com) to a Solana RPC provider, which lists every token account the wallet holds. We don't store your address.</li>
-        <li id="ds-scan-how"><strong>Quick scan (only if our server doesn't answer):</strong> lookups go from your browser to PublicNode's Solana RPC. It checks the widely held tokens and the wallet's recent transactions, so older accounts can be missing, and the result says it was a quick scan.</li>
-        <li><strong>Your own RPC URL:</strong> if you enter one under Advanced, every lookup, the check before signing and the send go from your browser to that URL instead. It is kept in this tab only.</li>
-        <li><strong>Before you sign:</strong> each transaction is simulated, rebuilt with a fresh blockhash, compared and simulated again from your browser through PublicNode's Solana RPC (or your own URL). The signed transaction is sent the same way. Signing happens only in your wallet.</li>
+        <li id="ds-proxy"><strong>Full scan (the default):</strong> your wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for the wallet's token accounts. We don't store or log your address.</li>
+        <li id="ds-scan-how"><strong>Quick scan (only if our server doesn't answer):</strong> straight from your browser. It checks the widely held tokens and the wallet's recent transactions, so older accounts can be missing, and the result says it was a quick scan.</li>
+        <li><strong>Your own RPC URL:</strong> if you enter one under Advanced, every lookup, the test-run before signing and the send go from your browser to that URL instead. It is kept in this tab only.</li>
+        <li><strong>Before you sign:</strong> each transaction is test-run, rebuilt with a fresh blockhash, compared and test-run again from your browser. The signed transaction is sent the same way. Signing happens only in your wallet.</li>
       </ul>
+      <p class="fine ds-method-all"><span id="ds-method">Solana on-chain data, read via Solana RPC.</span> <span id="ds-privacy">Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC.</span></p>
     </details>
   </div>
 </section>
@@ -233,8 +232,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -244,20 +243,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -270,7 +271,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -287,11 +288,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
