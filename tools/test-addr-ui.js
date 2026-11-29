@@ -44,6 +44,7 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
     const p = mk("p"); A.addrNodes(doc, USDC, win).forEach((n) => p.appendChild(n));
     const code = all(p, "CODE")[0], btn = all(p, "BUTTON")[0];
     assert.strictEqual(code.textContent, "EPjF\u2026Dt1v"); assert.strictEqual(code.title, USDC);
+    assert.strictEqual(code.className, "swl-addr");
     assert.strictEqual(btn.textContent, "Copy"); assert.strictEqual(btn.type, "button");
     btn.listeners.click[0](); await tick(); await tick();
     if (mode === "ok") { assert.deepStrictEqual(written, [USDC]); assert.strictEqual(btn.textContent, "Copied"); }
@@ -52,6 +53,7 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
       assert.strictEqual(code.textContent, USDC); assert.strictEqual(code.className, "stc-addr-full");
     }
   }
+  assert.ok(/\.swl-addr \{ white-space: nowrap; \}/.test(fs.readFileSync(path.join(ROOT, "assets", "site.css"), "utf8")));
   assert.ok(/\.stc-addr-full \{ overflow-wrap: anywhere; word-break: break-all; \}/.test(fs.readFileSync(path.join(ROOT, "assets", "site.css"), "utf8")));
 
   // --- Terminal: a mint result with real numbers (USDC-like), then a wallet result ---

@@ -64,7 +64,7 @@
   }
 
   function addrNodes(doc, full, win) {
-    var c = doc.createElement("code"); c.textContent = shortAddr(full); c.title = full;
+    var c = doc.createElement("code"); c.className = "swl-addr"; c.textContent = shortAddr(full); c.title = full;
     var b = doc.createElement("button"); b.className = "linkish swl-copy"; b.type = "button"; b.textContent = "Copy";
     b.setAttribute("aria-label", "Copy full value " + full);
     function failed() { c.textContent = full; c.className = "stc-addr-full"; b.textContent = "Couldn't copy. Select the address instead."; }
