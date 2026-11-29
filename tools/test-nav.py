@@ -73,6 +73,17 @@ class Footer(unittest.TestCase):
     def test_nfa_once(self):
         self.assertEqual(FOOTER.count("Not financial advice."), 1)
 
+    def test_youtube_in_footer_and_contact(self):
+        # r5 (CEO decision 6): the channel URL Marketing sent, exactly; no placeholder.
+        url = "https://www.youtube.com/@solwhalelabs"
+        self.assertIn(f'<li><a href="{url}" rel="noopener noreferrer">YouTube</a></li>', FOOTER)
+        contact = (ROOT / "contact" / "index.html").read_text(encoding="utf-8")
+        self.assertIn(f'<a class="tap" href="{url}" rel="noopener noreferrer">youtube.com/@solwhalelabs</a>', contact)
+        for page in [p for p in ROOT.rglob("*.html") if "youtube" in p.read_text(encoding="utf-8").lower()]:
+            t = page.read_text(encoding="utf-8").lower()
+            self.assertNotIn("youtube.com/channel", t, page)
+            self.assertNotIn("@solwhale\"", t, page)
+
 
 class HomeTools(unittest.TestCase):
     def setUp(self):
