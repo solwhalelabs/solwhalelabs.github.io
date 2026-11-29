@@ -80,7 +80,7 @@ class HomeTools(unittest.TestCase):
         self.sec = m.group(0)
 
     def test_directly_below_hero(self):
-        hero_end = HOME.index("</section>", HOME.index('class="x-hero'))
+        hero_end = HOME.index("</section>", HOME.index('class="x-hero x-tc'))  # Token Check block, below the Dust Sweeper hero
         self.assertEqual(HOME.index('<section class="section x-tools"'),
                          HOME.index("<section", hero_end))
 
@@ -142,7 +142,8 @@ class AuditFixes(unittest.TestCase):
 
 class PhonePass(unittest.TestCase):
     def hero(self):
-        return re.search(r'<section class="x-hero[^"]*".*?</section>', HOME, re.S).group(0)
+        # The Token Check block (second section, after the Dust Sweeper hero).
+        return re.search(r'<section class="x-hero x-tc".*?</section>', HOME, re.S).group(0)
 
     def test_what_we_check_is_in_the_hero(self):
         hero = self.hero()

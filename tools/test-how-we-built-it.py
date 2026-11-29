@@ -66,7 +66,8 @@ class HowWeBuiltItPage(unittest.TestCase):
         self.assertIn("11 directory listings submitted", self.html)
         self.assertNotIn("12 directory listings", self.html)
         self.assertNotIn("Wallet Health Check", self.html)
-        self.assertNotIn("Dust Sweeper", self.html)
+        main = self.html.split("<main", 1)[1].split("</main>", 1)[0]
+        self.assertNotIn("Dust Sweeper", main)  # the shared menu and footer link to the live Dust Sweeper
         self.assertIn('href="/roadmap/"', self.html)
         self.assertNotIn("team ledger", self.html)
         self.assertNotIn("payout addresses", self.html)

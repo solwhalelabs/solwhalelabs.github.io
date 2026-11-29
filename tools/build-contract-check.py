@@ -220,7 +220,6 @@ OLD_PRODUCT_NAMES = (
     "Token Check Plus",
     "Token Lens",
     "Wallet Health Check",
-    "Dust Sweeper",
     "Contract Auditor",
 )
 EXEMPT_COPY = (

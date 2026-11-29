@@ -48,6 +48,7 @@
         <li class="nav-group nav-group-tools">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
           <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
@@ -111,13 +112,14 @@
     <p><strong>Guides.</strong> Practical write-ups on checking a Solana token, reading a wallet, whale moves, cleaning leftover token accounts, and what a Contract Check covers. <a href="/guides/">Read the guides</a>.</p>
     <p><strong>Learn.</strong> Short lessons on wallets, Solana, tokens, DeFi and common scams, each with a short quiz. <a href="/learn/">Start learning</a>.</p>
     <p><strong>Crypto post checker.</strong> Paste a post to look up the Solana wallets, token mints and transaction signatures it names, each marked on its own. <a href="/post-checker/">Check a post</a>.</p>
+    <p><strong>Dust Sweeper.</strong> Connect a wallet, or paste any address, to list its empty token accounts and leftover balances. Closing an empty account returns its SOL rent with no service fee; burn-and-close of leftover tokens carries a 1% fee on the rent those accounts return. Every transaction is simulated before your wallet asks you to sign. <a href="/dust-sweeper/">Open the Dust Sweeper</a>.</p>
     <p><strong>SolWhale Terminal.</strong> Paste a token or wallet address; your browser reads the account through PublicNode's Solana RPC, and the page writes the findings in words. It never asks your wallet to sign. <a href="/terminal/">Open the Terminal</a>.</p>
 
     <h2>Next</h2>
     <p>Where we are heading from here.</p>
     <p><strong>Wider pool coverage.</strong> Our token reports read prices and liquidity from Raydium AMM v4 pools only. Many tokens now trade elsewhere, including Raydium's constant-product (CPMM) pools, Orca and Meteora. Reading those pools is the clearest gap in our reports, and it is where our next work starts.</p>
     <p><strong>Search by name or ticker.</strong> Token Check starts from a mint address today. We intend to let people search by name or ticker, always showing every token that shares a name, so no one picks a copy by mistake.</p>
-    <p><strong>Wallet Health Check and Dust Sweeper.</strong> We are building both: a read-only look at a wallet's on-chain data, and a way to tidy leftover token balances and empty token accounts, returning their storage deposits.</p>
+    <p><strong>Wallet Health Check.</strong> A read-only look at a wallet's on-chain data, next to the Dust Sweeper.</p>
     <p><strong>More guides.</strong> Further topics, each with worked on-chain examples.</p>
 
     <h2>Later</h2>
@@ -158,6 +160,7 @@
     <div class="footer-col">
       <h2>Tools</h2>
       <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
         <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>

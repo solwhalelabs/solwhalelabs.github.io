@@ -33,7 +33,7 @@ assert.ok(home.includes('<script src="/assets/address-check.js"></script>'));
 // One Token Check on the home page: the address box is in the hero; the "what we check" list stays below.
 assert.strictEqual((home.match(/<form\b/g) || []).length, 1, "one form on the home page");
 assert.strictEqual((home.match(/name="mint"/g) || []).length, 1, "one address input");
-const hero = home.match(/<section class="x-hero[^"]*"[\s\S]*?<\/section>/)[0];
+const hero = home.match(/<section class="x-hero x-tc"[\s\S]*?<\/section>/)[0]; // the Token Check block, second after the Dust Sweeper hero
 assert.ok(hero.includes('id="home-mint"') && hero.includes(">Check token</button>"), "address box and Check token button in the hero");
 assert.ok(hero.includes("Check any Solana token"), "hero headline kept");
 assert.ok(!home.includes("Read the facts in seconds"), "second check header removed");

@@ -20,7 +20,7 @@ Repository `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHub Pages: bran
 
 ## Retired pages
 
-GitHub Pages cannot send a server 301, so retired paths (`/autocall/web/`, `/sealbook/`, `/tabtally/` and their demos, `/solwhale-watch/`, `/solwhale-watch/tip/`, `/health-check/`, `/dust-sweeper/`, `/contract-check/terms/`, `/offline.html`) are small stub pages: a 0-second meta refresh, a `location.replace` from `assets/redirect.js`, a canonical link to the new page and `noindex`. They are not in the sitemap, nav or footer.
+GitHub Pages cannot send a server 301, so retired paths (`/autocall/web/`, `/sealbook/`, `/tabtally/` and their demos, `/solwhale-watch/`, `/solwhale-watch/tip/`, `/health-check/`, `/contract-check/terms/`, `/offline.html`) are small stub pages: a 0-second meta refresh, a `location.replace` from `assets/redirect.js`, a canonical link to the new page and `noindex`. They are not in the sitemap, nav or footer.
 
 ## AutoCall demo
 
@@ -30,10 +30,14 @@ The app is a Vite-built page with its own CSS and React inline styles, so `tools
 
 RPC: `https://api.devnet.solana.com` (CORS checked from Origin `https://solwhalelabs.com`). The app Content-Security-Policy `connect-src` allows only that origin, its `wss://` form, this site, and the Spark mUSDC faucet origin used after opt-in.
 
+## Dust Sweeper
+
+`/dust-sweeper/` and the home hero scan module run in the browser only: `assets/dust-sweeper/dust-core.js` (rules, fees, builder, allow-list), `dust-rpc.js` (reads, scan, simulation), `dust-wallet.js` (header wallet bridge), `dust-app.js` (page), `hero-scan.js` (home hero) and `dust-sweeper.css`. Closing empty accounts has no service fee; burn-and-close of dust pays 1% of those accounts' rent to the Sales address in the same transaction. Every transaction is checked against the allow-list and simulated before the wallet prompt.
+
 ## Service worker
 
 `sw.js` is not registered by any page. It stays at `/sw.js` so browsers that kept a worker from an older site version replace it: pages are network-first (cache only when offline), unversioned `/assets/` files are stale-while-revalidate, checkout and the token-check and watch-pay paths pass straight through, and old caches are deleted on activate. Bump `CACHE` when the rules change.
 
 ## Tests
 
-Run every suite with `for t in tools/test-*.py; do python3 "$t" || break; done`, `node tools/test-post-checker-extract.js` and `node tools/test-address-check.js`: Contract Check (page and generator), services, security reviews, about, Learn, How we built it, the ecosystem, sources and roadmap pages, Terminal, the post checker, the grouped menu, footer and home Tools section, and the home page address box.
+Run every suite with `for t in tools/test-*.py; do python3 "$t" || break; done`, `node tools/test-post-checker-extract.js` `node tools/test-address-check.js` and `node tools/test-dust-sweeper.js`: Contract Check (page and generator), services, security reviews, about, Learn, How we built it, the ecosystem, sources and roadmap pages, Terminal, the post checker, the grouped menu, footer and home Tools section, and the home page address box.
