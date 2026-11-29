@@ -194,6 +194,20 @@ class ExtractUnit(unittest.TestCase):
         self.assertIn("extract tests: OK", r.stdout)
 
 
+
+class OneBreadcrumb(unittest.TestCase):
+    """REPORT-r4 P0-1: no page shows two breadcrumbs; Post checker keeps Home / Tools / Crypto post checker."""
+    def test_one_breadcrumb_per_page(self):
+        for p in ROOT.rglob("*.html"):
+            rel = p.relative_to(ROOT).as_posix()
+            if rel.startswith(("_site/", "node_modules/", "autocall/app/")):
+                continue
+            self.assertLessEqual(p.read_text(encoding="utf-8").count('aria-label="Breadcrumb"'), 1, rel)
+        pc = (ROOT / "post-checker" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("guide-crumbs", pc)
+        self.assertIn('<a href="/tools/">Tools</a>', pc.split('class="crumbs"', 1)[1].split("</nav>", 1)[0])
+
+
 if __name__ == "__main__":
     os.chdir(ROOT)
     sys.exit(0 if unittest.main(verbosity=2, exit=False).result.wasSuccessful() else 1)
