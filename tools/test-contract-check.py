@@ -62,7 +62,8 @@ class ContractCheckPage(unittest.TestCase):
 
     def test_labels_and_copy(self):
         h = self.html
-        self.assertIn("AI agent operated by SolWhale Labs; not independent", h)
+        self.assertIn("written by our AI review system", h)
+        self.assertNotIn("not independent", h)
         self.assertIn("published or customer-provided", h)
         text = re.sub(r"<[^>]+>", " ", h) + self.js
         self.assertNotRegex(text, r"(?i)open[- ]source(?! tools under the MIT)")
@@ -73,15 +74,16 @@ class ContractCheckPage(unittest.TestCase):
 
     def test_csp_allows_only_the_order_service_and_rpc(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com;", csp)
+        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)
         self.assertIn("script-src 'self' https://challenges.cloudflare.com;", csp)   # Turnstile only
 
     def test_registry_entry(self):
         r = (CC / "registry" / "index.html").read_text()
         self.assertIn("SWL-2026-001", r)
-        self.assertIn("AI agent operated by SolWhale Labs; not independent", r)
+        self.assertIn("<strong>Reviewer:</strong> Written by our AI review system", r)
         self.assertIn("4093f5b3628d7512a46bda1cac5f456f57055e12", r)
-        self.assertIn("Reviewed, not a guarantee of safety", r)
+        self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', r)
+        self.assertNotIn("guarantee of safety", r)
         self.assertNotIn("EXAMPLE", r)
         self.assertNotIn("Sample, not a client", r)
 

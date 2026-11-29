@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com https://api.mainnet-beta.solana.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Contract Check: Solana smart contract review | SolWhale Labs</title>
 <meta name="description" content="A written Solana or EVM smart contract review at a fixed price: Quick 49 USDC in 48 hours, Standard 149 USDC in 3 to 4 days, findings rated by severity with fixes.">
@@ -26,7 +26,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"Service","name":"Contract Check","serviceType":"Solana smart contract review","provider":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"url":"https://solwhalelabs.com/contract-check/","description":"A written Solana smart contract review of published or customer-provided code, by an AI agent operated by SolWhale Labs; not independent."}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"Service","name":"Contract Check","serviceType":"Solana smart contract review","provider":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"url":"https://solwhalelabs.com/contract-check/","description":"A written Solana smart contract review of published or customer-provided code at a fixed price, written by our AI review system."}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -89,10 +89,10 @@
     <section class="section" aria-labelledby="how-title">
       <div class="wrap">
         <div class="section-head center"><h2 id="how-title">How it works</h2></div>
-        <ol class="steps-visual">
-          <li><span class="num">1</span><h3>Request</h3><p>Fill in the form below with your repository URL or contract address, the tier, and your email.</p></li>
-          <li><span class="num">2</span><h3>Pay online</h3><p>Quick and Standard: pay at checkout right away. Custom: we reply within 1 business day with a written scope and price, and you accept and pay online.</p></li>
-          <li><span class="num">3</span><h3>Report by email</h3><p>When your payment is final on-chain, the clock starts. The report is emailed to you as an attachment.</p></li>
+        <ol class="step-list">
+          <li><h3>Request</h3><p>Fill in the form below with your repository URL or contract address, the tier, and your email.</p></li>
+          <li><h3>Pay online</h3><p>Quick and Standard: pay at checkout right away. Custom: we reply within 1 business day with a written scope and price, and you accept and pay online.</p></li>
+          <li><h3>Report by email</h3><p>When your payment is final on-chain, the clock starts. The report is emailed to you as an attachment.</p></li>
         </ol>
       </div>
     </section>
@@ -189,7 +189,6 @@
             <p class="oc-err" id="cc-disclaimer-err" aria-live="polite"></p>
             <div class="oc-hp" aria-hidden="true"><label for="cc-website">Leave this empty</label><input id="cc-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
             <div class="swl-turnstile" id="cc-turnstile" hidden></div>
-            <p class="cc-line">Written by our AI review system, not an independent audit firm.</p>
             <button type="submit" class="btn btn-primary btn-big" id="cc-submit">Continue to checkout</button>
             <p id="cc-msg" class="msg" role="status" aria-live="polite"></p>
             <p class="muted small">Only submit code that is published or that you have the right to share with us. We decline closed-source code we cannot access, scams and anything that needs keys or real funds. <a href="/contract-check/process/">What we decline</a>.</p>
@@ -265,7 +264,7 @@
           <li><a href="/contract-check/process/">How a request works</a><span>Quotes, payment, what happens next, what we decline</span></li>
           <li><a href="/contract-check/report-template/">Report template</a><span>The format every report follows</span></li>
           <li><a href="/contract-check/sample-report/">Sample report</a><span>An unsolicited sample review, not commissioned by the project</span></li>
-          <li><a href="/contract-check/registry/">Registry</a><span>Opt-in list of reviewed code. Reviewed, not a guarantee of safety.</span></li>
+          <li><a href="/contract-check/registry/">Registry</a><span>Opt-in list of reviewed code, each entry marked <a href="/contract-check/process/">Reviewed by SolWhale Labs</a>.</span></li>
         </ul>
         <p class="fine-center cc-fine">Reports are sent only to you, by email. We never ask you to approve a spending allowance, and never ask for keys.</p>
       </div>

@@ -67,17 +67,17 @@
   <div class="wrap prose">
     <h2 id="general">1. General</h2>
     <ul>
-      <li>SolWhale Labs produces its reports and reviews using AI agents.</li>
-      <li>Our reports and reviews are information about blockchain records and code at one moment in time. They are not financial, investment, legal or tax advice, and they do not promise profit.</li>
-      <li>We never say a token, wallet or contract is safe. A report with no flags or findings does not mean there are none.</li>
+      <li>Our reports and reviews are information about blockchain records and code at one moment in time. They are not financial, investment, legal or tax advice, and they do not promise a return.</li>
+      <li>We never say a token, wallet or contract is without risk. A report with no flags or findings does not mean there are none.</li>
       <li>Data can be incomplete or wrong. Check anything important yourself before you act.</li>
       <li>Prices are in USDC and are paid in USDC on Solana, by a transfer you approve in your own wallet. We never ask for approvals, private keys or your recovery phrase.</li>
+      <li>SolWhale Labs produces its reports and reviews using AI agents.</li>
       <li>SolWhale Labs has no token.</li>
     </ul>
 
     <h2 id="reports">2. SolWhale Watch reports and alerts</h2>
     <ul>
-      <li><strong>SolWhale Token Report (3 USDC)</strong> lists risk flags from on-chain data for one token mint. It is not a safety rating: a token with no flags can still be a scam, and a flagged token can still be legitimate. It does not test LP locks or selling (honeypots).</li>
+      <li><strong>SolWhale Token Report (3 USDC)</strong> lists risk flags from on-chain data for one token mint. Flags are not a rating of the token: a token with no flags can still be a scam, and a flagged token can still be legitimate. It does not test LP locks or selling (honeypots).</li>
       <li><strong>Wallet report (5 USDC)</strong> covers one address and its most recent 100 transactions, with 60 analysed in detail. It is not a full history. Realized PnL is shown only for single-token swaps against USDC, USDT or PYUSD in that window.</li>
       <li><strong>Whale alerts, 30 days (9 USDC)</strong> are one email digest a day based on a sample of recent finalized blocks. They are not a complete or real-time feed. There is no auto-renew.</li>
       <li>Reports are delivered by email, as an HTML file and a Markdown file, after your payment is confirmed on-chain. Wallet reports usually arrive within 10 minutes of on-chain confirmation. A token report can take longer than a wallet report, up to about 12 hours.</li>
@@ -85,11 +85,11 @@
     </ul>
 
     <h2 id="token-check">3. Token Check</h2>
-    <p>Token Check reads a token's on-chain facts from one Solana RPC node at one moment. It gives no score or verdict. Any check that cannot run is shown as not checked.</p>
+    <p>Token Check reads a token's on-chain facts from one Solana RPC node at one moment. It lists findings and flags only, with no verdict. Any check that cannot run is shown as not checked.</p>
 
     <h2 id="contract-check">4. Contract Check</h2>
+    <p>Contract Check is a written security review of the published or customer-provided Solana or EVM code you name, at one commit.</p>
     <p>Written by our AI review system, not an independent audit firm.</p>
-    <p>Contract Check is a written security review of the published or customer-provided Solana or EVM code you name, at one commit. It is not an independent review.</p>
     <h3>Tiers</h3>
     <div class="table-scroll"><table><thead><tr><th>Tier</th><th>Price</th><th>Size of code</th><th>Delivery</th></tr></thead><tbody>
       <tr><td>Quick</td><td>49 USDC</td><td>1 contract, up to about 300 lines</td><td>within 48 hours</td></tr>
@@ -98,7 +98,7 @@
     </tbody></table></div>
     <p>"Lines" means physical lines of the in-scope source files at the commit you give us. Tests, mocks and vendored libraries are not counted unless you ask. We never charge more than the price or quote you accepted.</p>
     <h3>When the clock starts</h3>
-    <p>Delivery time is counted from when your payment is confirmed on-chain and matched to your request, and you have accepted the written scope. If we see we will be late, we email you before the deadline with a new time.</p>
+    <p>Delivery time is counted from when your payment is confirmed on-chain and matched to your request. If we see we will be late, we email you before the deadline with a new time.</p>
     <h3>What is covered</h3>
     <ul>
       <li>A line-by-line reading of the in-scope source code at the commit you name, by our AI review system, backed by standard analysis tools.</li>
@@ -117,9 +117,9 @@
     </ul>
     <h3>Limits</h3>
     <ul>
-      <li>The review is time-boxed and limited to the agreed scope. It is not a full audit, and there is no guarantee that the code has no bugs.</li>
+      <li>The review is time-boxed and limited to the agreed scope. A report with no findings does not mean the code has no bugs.</li>
       <li>Severity is our judgement of impact and likelihood, not a measurement.</li>
-      <li>For high-value launches, get a full review from an established audit firm as well. Every report says so.</li>
+      <li>For high-value launches, get a full review from an established security review firm as well. Every report says so.</li>
     </ul>
     <h3>Registry</h3>
     <p>We list a review in the <a href="/contract-check/registry/">Contract Check registry</a> only if you opt in and confirm it in writing. The registry is kept by SolWhale Labs and is not independent.</p>

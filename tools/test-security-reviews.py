@@ -37,7 +37,7 @@ class SecurityReviewsPage(unittest.TestCase):
 
     def test_informal_header_and_no_endorsement(self):
         self.assertIn(
-            "Informal security reviews done while hunting bug bounties; not audits.",
+            "Informal security reviews done while hunting bug bounties.",
             self.html,
         )
         self.assertIn(
