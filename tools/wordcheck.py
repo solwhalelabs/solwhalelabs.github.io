@@ -10,11 +10,6 @@ Second tier (customer copy only): safe, safety, profit, audit, insider, verified
 These are checked in the text a visitor reads: visible HTML text plus meta/alt/title/aria-label/
 placeholder values, and the customer-facing strings in config.json (product and tier descriptions,
 refund and delivery text). Code, element ids and the config "cluster" value are not copy.
-One extra exemption, applied only in copy_hits: the literal URL
-https://api.mainnet-beta.solana.com is removed from a Content-Security-Policy
-meta tag's connect-src before visible text is checked. It is not exempt in
-visible copy, titles, meta descriptions or alt text, and longer hosts or paths
-that merely start with that URL are not exempt.
 Usage: python3 tools/wordcheck.py [ROOT]
 """
 import html, json, os, re, sys
@@ -41,25 +36,6 @@ COPY_WORDS = re.compile(r"\b(safe|safety|safely|profits?|profitable|audit(?:s|ed
 COPY_EXEMPT = ["Written by our AI review system, not an independent audit firm."]
 COPY_KEYS = {"name", "summary", "description", "refund_policy", "refund_terms", "delivery_instructions", "disclaimer", "note", "notes"}
 
-# Exact official Solana RPC URL, stripped only from a CSP connect-src on a
-# Content-Security-Policy meta tag. Not a general 'mainnet-beta' or 'beta' exemption.
-OFFICIAL_RPC_URL = "https://api.mainnet-beta.solana.com"
-CSP_META = re.compile(r"(?is)<meta\b[^>]*>")
-CSP_EQ = re.compile(r'(?i)http-equiv\s*=\s*"Content-Security-Policy"')
-# The URL as a whole CSP source, not a prefix of a longer host or path.
-OFFICIAL_RPC_TOKEN = re.compile(
-    r"(?<![\w./-])" + re.escape(OFFICIAL_RPC_URL) + r"(?![\w./-])"
-)
-
-
-def strip_official_rpc_from_csp(src):
-    def repl(m):
-        tag = m.group(0)
-        if CSP_EQ.search(tag):
-            return OFFICIAL_RPC_TOKEN.sub("", tag)
-        return tag
-    return CSP_META.sub(repl, src)
-
 
 def visible_text(src):
     """The text a visitor reads in an HTML file: no scripts, styles, comments or tags; keeps meta and alt text."""
@@ -84,7 +60,7 @@ def copy_strings(obj, key=None):
 def copy_hits(rel, src):
     out = []
     if rel.endswith(".html"):
-        text = re.sub(r"\s+", " ", visible_text(strip_official_rpc_from_csp(src)))
+        text = re.sub(r"\s+", " ", visible_text(src))
         for ex in COPY_EXEMPT:
             text = text.replace(ex, " ")
         for m in COPY_WORDS.finditer(text):
