@@ -66,22 +66,31 @@ class DustSweeperPage(unittest.TestCase):
 
     def test_required_lines(self):
         body = visible(self.html)
-        self.assertIn("Solana on-chain data, read via Solana RPC.", body)
-        self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", body)
-        self.assertIn("Full scans go through our server to a Solana RPC provider; your address is not stored.", body)
-        self.assertIn("if that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
-        # CEO hero copy: each scan mode says where the address goes
-        where = visible(re.search(r'<ul class="ds-fees ds-where">(.*?)</ul>', self.html, re.S).group(1))
-        self.assertIn("Full scan (the default): your wallet address goes through our server (api.solwhalelabs.com) to a Solana RPC provider", where)
-        self.assertIn("We don't store your address.", where)
-        self.assertIn("Quick scan (only if our server doesn't answer): lookups go from your browser to PublicNode's Solana RPC.", where)
-        self.assertIn("Your own RPC URL: if you enter one", where)
-        # S7b: one fine-print paragraph, method line first
-        fine = re.search(r'<p class="fine ds-method-all">(.*?)</p>', self.html, re.S).group(1)
+        # audit-10 P0-1: one plain line on the page; the technical detail once, in a closed <details> at the very bottom
+        self.assertEqual(body.count("Read-only. We never store your address, and nothing moves until you approve it in your wallet."), 1)
+        self.assertNotIn("Where your scan goes", body)
+        main = self.html.split("<main", 1)[1].split("</main>", 1)[0]
+        tech = re.search(r'<details class="ds-tech" id="ds-tech">(.*?)</details>', main, re.S)
+        self.assertIsNotNone(tech)
+        self.assertNotRegex(self.html, r'id="ds-tech"[^>]*\bopen\b')
+        self.assertGreater(main.index('id="ds-tech"'), main.index('class="next-step"'))
+        self.assertEqual(re.sub(r"\s+", "", main[main.index(tech.group(0)) + len(tech.group(0)):]), "</div></section>")   # very bottom
+        t = tech.group(1)
+        self.assertIn("<summary>Technical details</summary>", t)
+        for s_ in ("Solana on-chain data, read via Solana RPC.", "Lookups go from your browser to PublicNode's Solana RPC.",
+                   "your wallet address goes through our server (api.solwhalelabs.com) to a Solana RPC provider", "We don't store your address.",
+                   "Quick scan (only if our server doesn't answer):", "Your own RPC URL:", "Before you sign:"):
+            self.assertIn(s_, visible(t), s_)
+        self.assertNotIn("PublicNode", visible(main.replace(tech.group(0), "")))
+        self.assertEqual(body.count("Lookups go from your browser to PublicNode's Solana RPC."), 1)
+        # S7b: one method paragraph, method line first (now inside Technical details)
+        fine = re.search(r'<p class="fine ds-method-all">(.*?)</p>', t, re.S).group(1)
         self.assertTrue(fine.startswith('<span id="ds-method">Solana on-chain data, read via Solana RPC.</span>'))
         for i in ("ds-scan-how", "ds-proxy", "ds-privacy"):
-            self.assertIn('id="%s"' % i, fine)
+            self.assertIn('id="%s"' % i, t)
             self.assertEqual(self.html.count('id="%s"' % i), 1)
+        # the RPC field sits in a closed "Advanced" panel
+        self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         self.assertIn("Keep 100% of your reclaimed SOL", body)
         self.assertIn("about 0.0015 SOL as rent, more on older accounts", body)   # S6
@@ -188,7 +197,7 @@ class DustSweeperPage(unittest.TestCase):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("https:", csp.split("connect-src", 1)[1].split(";", 1)[0])   # covers https://api.solwhalelabs.com
         app = self.js["dust-app.js"]
-        self.assertIn('"Quick scan: our full-scan service "', app)
+        self.assertIn('"Quick scan. " + QUICK_NOTE', app)
         self.assertIn("ds-proxy", app)
 
     def test_json_ld(self):

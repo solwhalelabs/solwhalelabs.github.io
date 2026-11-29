@@ -5,21 +5,21 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https:; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>SolWhale Dust Sweeper | SolWhale Labs</title>
-<meta name="description" content="Close empty Solana token accounts and get their SOL rent back. Keep 100% of the reclaimed SOL from empty accounts. Every transaction is simulated before you sign.">
+<title>Dust Sweeper: Close Empty Solana Accounts | SolWhale Labs</title>
+<meta name="description" content="Close empty Solana token accounts and get the SOL back. No fee on empty accounts, so you keep 100% of it. Every transaction is test-run before you sign.">
 <link rel="canonical" href="https://solwhalelabs.com/dust-sweeper/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="SolWhale Dust Sweeper | SolWhale Labs">
-<meta property="og:description" content="Close empty Solana token accounts and get their SOL rent back. Keep 100% of the reclaimed SOL from empty accounts. Every transaction is simulated before you sign.">
+<meta property="og:title" content="Dust Sweeper: Close Empty Solana Accounts | SolWhale Labs">
+<meta property="og:description" content="Close empty Solana token accounts and get the SOL back. No fee on empty accounts, so you keep 100% of it. Every transaction is test-run before you sign.">
 <meta property="og:url" content="https://solwhalelabs.com/dust-sweeper/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="SolWhale Dust Sweeper | SolWhale Labs">
-<meta name="twitter:description" content="Close empty Solana token accounts and get their SOL rent back. Keep 100% of the reclaimed SOL from empty accounts. Every transaction is simulated before you sign.">
+<meta name="twitter:title" content="Dust Sweeper: Close Empty Solana Accounts | SolWhale Labs">
+<meta name="twitter:description" content="Close empty Solana token accounts and get the SOL back. No fee on empty accounts, so you keep 100% of it. Every transaction is test-run before you sign.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
@@ -27,7 +27,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","applicationCategory":"FinanceApplication","operatingSystem":"Web"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -100,6 +100,7 @@
       <button class="btn btn-primary btn-big" type="button" id="ds-hero-go">Scan my wallet</button>
       <a class="ds-hero-alt" href="#ds-addr-h">Or check any address</a>
     </div>
+    <p class="fine ds-readonly" id="ds-readonly">Read-only. We never store your address, and nothing moves until you approve it in your wallet.</p>
     <ul class="ds-points">
       <li><strong>Keep 100% of your reclaimed SOL</strong> from empty accounts. You pay only the network fee.</li>
       <li>Every transaction is test-run before your wallet asks you to sign.</li>
@@ -124,8 +125,8 @@
       </div>
       <p class="ds-inline-err" id="ds-addr-msg" role="alert" hidden></p>
       <details class="ds-options" id="ds-options">
-        <summary>Use your own RPC URL</summary>
-        <label for="ds-rpc">RPC URL (https)</label>
+        <summary>Advanced</summary>
+        <label for="ds-rpc">Your own RPC URL (https, optional)</label>
         <input id="ds-rpc" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://your-rpc.example">
         <p class="fine">An RPC that lists token accounts gives the complete list. The URL stays in this tab and is not saved.</p>
       </details>
@@ -190,7 +191,7 @@
     <ol class="ds-steps">
       <li><strong>Scan.</strong> The page lists every token account the wallet holds and sorts them into empty accounts, small leftover balances, and anything that can't be closed, with the reason.</li>
       <li><strong>Choose.</strong> Empty accounts start ticked. Accounts that still hold tokens start unticked; each one closes only after a burn you tick yourself and confirm.</li>
-      <li><strong>Check, then sign.</strong> The page builds each transaction in your browser and simulates it. Rent always goes back to your own wallet. Then your wallet asks you to approve.</li>
+      <li><strong>Check, then sign.</strong> The page builds each transaction in your browser and test-runs it. Rent always goes back to your own wallet. Then your wallet asks you to approve.</li>
     </ol>
     <h3>Fees</h3>
     <ul class="ds-fees">
@@ -198,18 +199,20 @@
       <li><strong>Burn and close of leftover tokens: 1%</strong> of the rent those accounts return, sent to SolWhale Labs in the same transaction and shown before you sign.</li>
       <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
     </ul>
-    <h3 id="ds-where-h">Where your scan goes</h3>
-    <ul class="ds-fees ds-where">
-      <li><strong>Full scan (the default):</strong> your wallet address goes through our server (api.solwhalelabs.com) to a Solana RPC provider, which lists every token account the wallet holds. We don't store your address.</li>
-      <li><strong>Quick scan (only if our server doesn't answer):</strong> lookups go from your browser to PublicNode's Solana RPC. It covers widely held tokens and the wallet's recent transactions, and the result is labeled as a quick scan.</li>
-      <li><strong>Your own RPC URL:</strong> if you enter one under 'Use your own RPC URL', every lookup goes from your browser to that URL instead. It is kept in this tab only.</li>
-      <li>The check before signing and the send itself go from your browser to PublicNode's Solana RPC, or to your own RPC URL. Signing happens only in your wallet.</li>
-    </ul>
-    <p class="fine ds-method-all"><span id="ds-method">Solana on-chain data, read via Solana RPC.</span> <span id="ds-scan-how">The full scan asks a Solana RPC provider, through our server, for every token account the wallet holds; if that service doesn't answer, the page runs a quick scan through PublicNode instead, covering widely held tokens and the wallet's recent transactions, and labels the result as a quick scan.</span> <span id="ds-proxy">Full scans go through our server to a Solana RPC provider; your address is not stored.</span> <span id="ds-privacy">Lookups go from your browser to PublicNode's Solana RPC.</span></p>
     <div class="next-step">
       <p>Ready to see what your wallet holds?</p>
       <a class="btn btn-primary" href="#ds-start">Scan a wallet</a>
     </div>
+    <details class="ds-tech" id="ds-tech">
+      <summary>Technical details</summary>
+      <p class="fine ds-method-all"><span id="ds-method">Solana on-chain data, read via Solana RPC.</span> <span id="ds-privacy">Lookups go from your browser to PublicNode's Solana RPC.</span></p>
+      <ul class="ds-fees ds-where" id="ds-where">
+        <li id="ds-proxy"><strong>Full scan (the default):</strong> your wallet address goes through our server (api.solwhalelabs.com) to a Solana RPC provider, which lists every token account the wallet holds. We don't store your address.</li>
+        <li id="ds-scan-how"><strong>Quick scan (only if our server doesn't answer):</strong> lookups go from your browser to PublicNode's Solana RPC. It checks the widely held tokens and the wallet's recent transactions, so older accounts can be missing, and the result says it was a quick scan.</li>
+        <li><strong>Your own RPC URL:</strong> if you enter one under Advanced, every lookup, the check before signing and the send go from your browser to that URL instead. It is kept in this tab only.</li>
+        <li><strong>Before you sign:</strong> each transaction is simulated, rebuilt with a fresh blockhash, compared and simulated again from your browser through PublicNode's Solana RPC (or your own URL). The signed transaction is sent the same way. Signing happens only in your wallet.</li>
+      </ul>
+    </details>
   </div>
 </section>
 </main>

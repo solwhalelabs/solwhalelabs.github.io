@@ -10,7 +10,7 @@
 .ds-page .page-hero + .ds-section { border-top: 0; }
 .ds-section h2 { scroll-margin-top: 5.5rem; }
 .ds-hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1.25rem 0 0; }
-.ds-hero-alt { font-size: var(--fs-sm); color: var(--link); }
+.ds-hero-alt { font-size: var(--fs-sm); color: var(--link); display: inline-flex; align-items: center; min-height: 44px; }
 @media (max-width: 480px) { .ds-hero-cta .btn { width: 100%; justify-content: center; } }
 .ds-section h2 { margin: 0 0 .4rem; font-size: var(--fs-xl); }
 .ds-section h3 { margin: 1.4rem 0 .4rem; font-size: var(--fs-lg); }
@@ -21,7 +21,7 @@
 .ds-or::before, .ds-or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .ds-card .paste-box { margin: 0; }
 .ds-inline-err { margin: 0; color: var(--err); font-size: var(--fs-sm); }
-.ds-options summary { cursor: pointer; font-size: var(--fs-sm); color: var(--link); }
+.ds-options summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--fs-sm); color: var(--link); }
 .ds-options label { display: block; margin: .6rem 0 .25rem; font-size: var(--fs-sm); }
 .ds-options input { width: 100%; box-sizing: border-box; padding: .6rem .7rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; }
 .ds-status { min-height: 1.4em; margin: .75rem 0 0; font-size: var(--fs-sm); color: var(--text-2); }
@@ -81,7 +81,13 @@
 .dsh { display: grid; gap: .9rem; margin-top: 1.25rem; max-width: 34rem; }
 .dsh-row { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; }
 .dsh-cta { justify-content: center; }
-.dsh-alt { font-size: var(--fs-sm); color: var(--link); }
+.dsh-alt { font-size: var(--fs-sm); color: var(--link); display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; }
+.dsh-addr { display: grid; gap: .35rem; }
+.dsh-addr[hidden] { display: none; }
+.dsh-addr-l { font-size: var(--fs-sm); color: var(--text-2); }
+.dsh-addr-line { display: flex; gap: .5rem; }
+.dsh-addr-in { flex: 1; min-width: 0; min-height: 44px; box-sizing: border-box; padding: .6rem .7rem; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; }
+.dsh-addr-go { min-height: 44px; }
 .dsh-out:empty { display: none; }
 .dsh-out { display: grid; gap: .2rem; }
 .dsh-has { padding: .9rem 1rem; border-radius: var(--radius); background: var(--accent-soft); border: 1px solid var(--ok-line); }
@@ -105,3 +111,9 @@
 .ds-burn-amt { font-variant-numeric: tabular-nums; }
 .ds-burn-mint { font-family: var(--mono, ui-monospace, monospace); font-size: var(--fs-sm, .8125rem); opacity: .85; }
 .ds-warn .ds-burn-note { margin: .5rem 0 0; }
+
+/* audit-10: technical detail collapsed at the bottom of /dust-sweeper/ */
+.ds-readonly { margin-top: .75rem; }
+.ds-tech { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: .5rem; }
+.ds-tech summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--fs-sm); color: var(--link); }
+.ds-tech .ds-where { margin-top: .5rem; }

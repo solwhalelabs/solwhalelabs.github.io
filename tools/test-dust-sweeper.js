@@ -531,22 +531,29 @@ ta("proxy lists accounts but a mint read fails: that chunk is read from PublicNo
   const pn = net.log.filter((l) => l.url === PN && l.method === "getMultipleAccounts");
   assert.ok(pn.length > 0); pn.forEach((l) => assert.ok(l.n <= 10));
 });
-t("S7a: quick-scan wording with 0, 1 and many recent transactions", () => {
+t("audit-10 P0-2: coverage notice in plain words; quick scan never claims full, never names PublicNode or RPC", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
-  const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
-  const fn = new Function("R", "state", body + "; return coverageText;")({ COMMON_MINTS: new Array(19) }, {});
-  const q = (h) => fn({ full: false, fallback: true, fallbackReason: "unreachable", historyRead: h });
-  assert.match(q(0), /checked 19 widely held tokens \(no recent transactions were found\) through PublicNode/);
-  assert.ok(!/\b0 most recent/.test(q(0)));
-  assert.match(q(1), /the wallet's 1 most recent transaction through/);
-  assert.match(q(100), /the wallet's 100 most recent transactions through/);
+  const body = app.slice(app.indexOf("var QUICK_NOTE"), app.indexOf("var GROUPS"));
+  const mk = (ep) => new Function("R", "state", body + "; return coverageText;")({ COMMON_MINTS: new Array(19) }, { ep });
+  const fn = mk({ custom: false });
+  for (const h of [0, 1, 100]) assert.strictEqual(fn({ full: false, fallback: true, fallbackReason: "unreachable", historyRead: h }),
+    "Quick scan. We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list.");
+  assert.strictEqual(fn({ full: true, method: "full-proxy" }), "Full scan of every token account in this wallet.");
+  assert.match(mk({ custom: true })({ full: true, method: "full" }), /^Full scan of every token account in this wallet, through the address you entered under Advanced\.$/);
+  assert.match(mk({ custom: true })({ full: false, fallback: false }), /^Quick scan\. /);
+  const all = [fn({ full: false, fallback: true }), fn({ full: true, method: "full-proxy" }), mk({ custom: true })({ full: false })].join(" ");
+  assert.ok(!/PublicNode|\bRPC\b|provider/.test(all), all);
+  assert.ok(!/Full scan/.test(fn({ full: false, fallback: true })));
+  const cov = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
+  assert.ok(/if \(res\.full\) return/.test(cov), "the 'Full scan' wording is only on the res.full branch");
+  assert.ok(cov.indexOf('"Quick scan. " + QUICK_NOTE') > cov.indexOf("if (res.fallback)"));
 });
-ta("app copy: a fallback scan never claims a full scan; full-proxy names our server and an RPC provider", async () => {
+t("audit-10: scan errors and the invalid-address message are plain", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
-  const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
-  assert.ok(/if \(res\.full\) return/.test(body), "the 'Full scan' wording is only on the res.full branch");
-  assert.ok(body.indexOf("Quick scan: our full-scan service") > body.indexOf("if (res.fallback)"));
-  assert.ok(body.includes("through our server from a Solana RPC provider"));
+  assert.ok(app.includes(`"That doesn't look like a Solana wallet address. Check it and try again."`));
+  assert.ok(app.includes(`"The scan didn't finish, so nothing is shown. Try again in a minute."`));
+  assert.ok(!app.includes("Ethereum addresses aren't supported yet"));
+  assert.ok(!app.includes("or add your own RPC URL"));
 });
 
 t("S7c: waiver floor uses the live rent minimum when known (650,240), the 890,880 fallback otherwise", () => {
@@ -635,7 +642,7 @@ ta("app: signAll calls R.recheck before W.signAndSend", async () => {
 });
 
 // Home hero: "Scan my wallet" connects, then scans, in one click; no wallet or a closed/rejected connection gets a plain message.
-function heroHarness(wallet) {
+function heroHarness(wallet, result) {
   const vm = require("vm");
   const mk = (tag) => { const n = { tagName: tag, children: [], attrs: {}, listeners: {}, className: "", href: "", id: "",
     get textContent() { return (this._t || "") + this.children.map((c) => c.textContent).join(" "); },
@@ -648,12 +655,12 @@ function heroHarness(wallet) {
   const W = { anyInstalled: () => wallet.installed, address: () => wallet.addr || null, onChange: (fn) => changeFns.push(fn),
     connect: () => { wallet.connectCalls = (wallet.connectCalls || 0) + 1; return wallet.connect(); } };
   const Rm = { clusterFromSearch: () => "mainnet", endpointFor: () => ({}), makeRpc: () => ({}),
-    scan: (rpc, owner) => { scans.push(owner); return Promise.resolve({ full: true, totals: { emptyCount: 2, emptyRent: 4078560n, dustCount: 0 } }); } };
+    scan: (rpc, owner) => { scans.push(owner); return Promise.resolve(result || { full: true, totals: { emptyCount: 2, emptyRent: 4078560n, dustCount: 0 } }); } };
   const win = { SWLDustCore: C, SWLDustRpc: Rm, SWLDustWallet: W, addEventListener() {} };
   const ctx = { window: win, document: { getElementById: (id) => (id === "swl-hero-scan" ? box : null), createElement: mk }, location: { search: "", hostname: "solwhalelabs.com" }, setTimeout };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8"), ctx);
-  const cta = box.children[0].children[0], alt = box.children[0].children[1], out = box.children[1];
-  return { box, cta, alt, out, scans, changeFns, tick: () => new Promise((r) => setTimeout(r, 0)) };
+  const cta = box.children[0].children[0], alt = box.children[0].children[1], addrRow = box.children[1], out = box.children[2];
+  return { box, cta, alt, addrRow, out, scans, changeFns, tick: () => new Promise((r) => setTimeout(r, 0)) };
 }
 ta("hero: 'Scan my wallet' connects then scans in one click", async () => {
   const w = { installed: true, connect: () => { w.addr = OWNER; return Promise.resolve(OWNER); } };
@@ -684,6 +691,45 @@ ta("hero: no wallet in the browser shows a plain message (the picker still offer
   const w2 = { installed: true, connect: () => Promise.reject(C.DustError("The wallet button is still loading. Try again in a moment.")) };
   const h2 = heroHarness(w2); h2.cta.click(); await h2.tick(); await h2.tick();
   assert.match(h2.out.textContent, /^The wallet button is still loading\. Try again in a moment\./);
+});
+
+ta("hero (audit-10 P1-10): 'Or check any address' opens an inline box and scans the pasted address in place", async () => {
+  const w = { installed: true, connect: () => Promise.reject(new Error("unused")) };
+  const h = heroHarness(w);
+  assert.strictEqual(h.addrRow.hidden, true, "the box starts closed");
+  assert.strictEqual(h.alt.click(), true, "the link is handled in place (href stays as the no-JS fallback)");
+  assert.strictEqual(h.addrRow.hidden, false); assert.strictEqual(h.alt.attrs["aria-expanded"], "true");
+  const inp = h.addrRow.children[1].children[0], go = h.addrRow.children[1].children[1];
+  assert.strictEqual(h.addrRow.children[0].attrs.for, inp.id);
+  inp.value = ""; go.click();
+  assert.strictEqual(h.out.textContent, "Paste a Solana wallet address first."); assert.deepStrictEqual(h.scans, []);
+  inp.value = "0x52908400098527886E0F7030069857D2E4169EE7"; go.click();
+  assert.strictEqual(h.out.textContent, "That doesn't look like a Solana wallet address. Check it and try again.");
+  inp.value = "not-an-address"; go.click();
+  assert.strictEqual(h.out.textContent, "That doesn't look like a Solana wallet address. Check it and try again.");
+  assert.deepStrictEqual(h.scans, []);
+  inp.value = "  " + OWNER + " "; go.click(); await h.tick(); await h.tick();
+  assert.deepStrictEqual(h.scans, [OWNER]); assert.strictEqual(w.connectCalls, undefined, "a pasted address never asks the wallet");
+  assert.match(h.out.textContent, /^This wallet can reclaim 0\.004078 SOL from 2 empty accounts\. Connect that wallet on the sweeper to close them\./);
+  const link = h.out.children[h.out.children.length - 1];
+  assert.strictEqual(link.textContent, "See every account"); assert.strictEqual(link.href, "/dust-sweeper/?addr=" + OWNER);
+  h.changeFns.forEach((fn) => fn(OWNER)); await h.tick();
+  assert.deepStrictEqual(h.scans, [OWNER, OWNER], "connecting that wallet later still scans it as 'You can reclaim'");
+  assert.match(h.out.textContent, /^You can reclaim /);
+});
+ta("hero (audit-10 P0-2): quick-scan note is plain, never names PublicNode or RPC", async () => {
+  const w = { installed: true, connect: () => { w.addr = OWNER; return Promise.resolve(OWNER); } };
+  const h = heroHarness(w, { full: false, fallback: true, totals: { emptyCount: 1, emptyRent: 2039280n, dustCount: 0 } });
+  h.cta.click(); await h.tick(); await h.tick();
+  assert.ok(h.out.textContent.includes("Quick scan. We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list."));
+  assert.ok(!/PublicNode|\bRPC\b|Full scan/.test(h.out.textContent));
+  const src = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/PublicNode|RPC provider|widely held/.test(src));
+});
+ta("hero: rejected connection's 'Check any address' button opens the inline box", async () => {
+  const w = { installed: true, connect: () => Promise.reject(new Error("closed")) };
+  const h = heroHarness(w); h.cta.click(); await h.tick(); await h.tick();
+  assert.strictEqual(h.out.children[1].click(), true); assert.strictEqual(h.addrRow.hidden, false);
 });
 
 (async () => {
