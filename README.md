@@ -32,7 +32,7 @@ RPC: `https://api.devnet.solana.com` (CORS checked from Origin `https://solwhale
 
 ## Service worker
 
-`sw.js` only removes the offline cache of the old site and unregisters itself. Keep it at `/sw.js` for a while so returning browsers pick it up.
+`sw.js` is not registered by any page. It stays at `/sw.js` so browsers that kept a worker from an older site version replace it: pages are network-first (cache only when offline), unversioned `/assets/` files are stale-while-revalidate, checkout and the token-check and watch-pay paths pass straight through, and old caches are deleted on activate. Bump `CACHE` when the rules change.
 
 ## Tests
 
