@@ -56,6 +56,51 @@ t("S2: unknown value with a balance: closable only by its own tick (not pre-sele
   const it = C.classify(acct({ amount: "1500000" }), OWNER, MINT(), null);
   assert.strictEqual(it.group, "balance"); assert.ok(it.closable && !it.preselect && it.needsBurn); assert.strictEqual(it.usd, null);
 });
+// ---------- F2: widely held mints never burn above $1; no price, no burn ----------
+const PYUSD = "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo", JUP = "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN";
+const MSOL = "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So";
+t("F2: PYUSD is a $1 stablecoin; 5,000 PYUSD is refused with 'Worth about $5000.00'", () => {
+  assert.strictEqual(C.USD_STABLES[PYUSD], "PYUSD");
+  assert.strictEqual(R.priceFor(PYUSD, "mainnet", 150), 1);
+  for (const passed of [1, null, 0, 0.0001]) {          // the caller's price is ignored for a stablecoin
+    const it = C.classify(acct({ i: 700, program: T22, mint: PYUSD, amount: "5000000000" }), OWNER, MINT({ symbol: "PYUSD" }), passed);
+    assert.ok(!it.closable, "passed " + passed); assert.strictEqual(it.usd, 5000);
+    assert.match(it.disabledReason, /^Worth about \$5000\.00\. This tool never burns tokens worth more than \$1/);
+  }
+  const dust = C.classify(acct({ i: 701, program: T22, mint: PYUSD, amount: "400000" }), OWNER, MINT({ symbol: "PYUSD" }), null);
+  assert.ok(dust.closable && dust.group === "dust" && dust.usd === 0.4, "0.4 PYUSD is dust");
+});
+t("F2: an unpriced widely held token (JUP) is never burnable, even 0.000001 of it", () => {
+  assert.strictEqual(R.priceFor(JUP, "mainnet", 150), null);
+  for (const amount of ["1", "1000000", "5000000000"]) {
+    const it = C.classify(acct({ i: 702, mint: JUP, amount }), OWNER, MINT({ symbol: "JUP" }), null);
+    assert.ok(!it.closable && it.group === "balance", amount);
+    assert.match(it.disabledReason, /^JUP is a widely traded token and its price couldn't be read, so this tool won't burn it\./);
+  }
+});
+t("F2: mSOL is priced from SOL (x1.5 upper bound): 0.001 mSOL at $150 = up to $0.23 (dust), 1 mSOL refused, no SOL price refused", () => {
+  assert.strictEqual(R.priceFor(MSOL, "mainnet", 150), 225);
+  assert.strictEqual(R.priceFor(MSOL, "mainnet", null), null);
+  assert.strictEqual(R.priceFor(MSOL, "devnet", 150), null);
+  const small = C.classify(acct({ i: 703, mint: MSOL, amount: "1000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), R.priceFor(MSOL, "mainnet", 150));
+  assert.ok(small.closable && small.group === "dust" && small.usdIsCap); assert.ok(Math.abs(small.usd - 0.225) < 1e-9);
+  const big = C.classify(acct({ i: 704, mint: MSOL, amount: "1000000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), R.priceFor(MSOL, "mainnet", 150));
+  assert.ok(!big.closable); assert.match(big.disabledReason, /^Worth up to about \$225\.00\. This tool never burns/);
+  const nop = C.classify(acct({ i: 705, mint: MSOL, amount: "1000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), null);
+  assert.ok(!nop.closable); assert.match(nop.disabledReason, /^mSOL is a widely traded token and its price couldn't be read/);
+});
+t("F2: every entry of the common list is covered: never burnable above $1, never burnable without a price", () => {
+  assert.strictEqual(C.COMMON_MINTS.length, 19); assert.strictEqual(R.COMMON_MINTS, C.COMMON_MINTS);
+  for (const [mint, sym] of C.COMMON_MINTS) {
+    if (mint === C.NATIVE_MINT) continue;
+    const price = R.priceFor(mint, "mainnet", 150);
+    const big = C.classify(acct({ i: 710, mint, amount: "2000000000" }), OWNER, MINT({ symbol: sym }), price);   // 2,000 tokens
+    assert.ok(!big.closable, sym + " 2,000 must be refused");
+    const none = C.classify(acct({ i: 711, mint, amount: "1" }), OWNER, MINT({ symbol: sym }), null);
+    assert.strictEqual(none.closable, !!C.USD_STABLES[mint], sym + " with no price: only a stablecoin dust amount can burn");
+  }
+});
+
 t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));
@@ -248,7 +293,9 @@ t("Sales address is the only fee recipient constant; the old address is nowhere 
   const files = ["dust-core.js", "dust-rpc.js", "dust-wallet.js", "dust-app.js", "hero-scan.js", "dust-sweeper.css"].map((f) => path.join(ROOT, "assets", "dust-sweeper", f)).concat([path.join(ROOT, "dust-sweeper", "index.html")]);
   files.forEach((f) => assert.ok(!fs.readFileSync(f, "utf8").includes(old), f));
   const core = fs.readFileSync(files[0], "utf8");
-  assert.strictEqual((core.match(/[1-9A-HJ-NP-Za-km-z]{43,44}/g) || []).filter((s) => s !== SALES && !/^(Tokenkeg|TokenzQd|ATokenGP|metaqbxx|ComputeBudget|So1111|123456789ABC)/.test(s)).length, 0, "no other hard-coded addresses in the core");
+  // The widely held mint list (price rules only, never an instruction account) is the one allowed exception.
+  const COMMON_SET = new Set(C.COMMON_MINTS.map((m) => m[0]));
+  assert.strictEqual((core.match(/[1-9A-HJ-NP-Za-km-z]{43,44}/g) || []).filter((s) => s !== SALES && !COMMON_SET.has(s) && !/^(Tokenkeg|TokenzQd|ATokenGP|metaqbxx|ComputeBudget|So1111|123456789ABC)/.test(s)).length, 0, "no other hard-coded addresses in the core");
 });
 t("endpoints: PublicNode on mainnet; localnet only on localhost; custom RPC must be https", () => {
   assert.strictEqual(R.endpointFor("mainnet").url, "https://solana-rpc.publicnode.com");
