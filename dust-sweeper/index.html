@@ -3,17 +3,280 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="swl-page" content="redirect">
-<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https:; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="refresh" content="0;url=/tools/">
-<link rel="canonical" href="https://solwhalelabs.com/tools/">
-<title>Tools | SolWhale Labs</title>
+<title>SolWhale Dust Sweeper | SolWhale Labs</title>
+<meta name="description" content="Close empty Solana token accounts and get their SOL rent back. Keep 100% of the reclaimed SOL from empty accounts. Every transaction is simulated before you sign.">
+<link rel="canonical" href="https://solwhalelabs.com/dust-sweeper/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="SolWhale Dust Sweeper | SolWhale Labs">
+<meta property="og:description" content="Close empty Solana token accounts and get their SOL rent back. Keep 100% of the reclaimed SOL from empty accounts. Every transaction is simulated before you sign.">
+<meta property="og:url" content="https://solwhalelabs.com/dust-sweeper/">
+<meta property="og:image" content="https://solwhalelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SolWhale Dust Sweeper | SolWhale Labs">
+<meta name="twitter:description" content="Close empty Solana token accounts and get their SOL rent back. Keep 100% of the reclaimed SOL from empty accounts. Every transaction is simulated before you sign.">
+<meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script src="/assets/redirect.js" data-to="/tools/"></script>
+<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","applicationCategory":"FinanceApplication","operatingSystem":"Web"}]}</script>
 </head>
 <body>
-<main id="main" class="redirect-note"><div class="wrap-narrow"><p>This page has moved to <a href="/tools/">Tools</a>.</p></div></main>
+<a class="skip" href="#main">Skip to content</a>
+<!-- swl:header:start -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-h)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups">
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
+          <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
+            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
+            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
+            <li><a class="nav-link" href="/services/">Prices</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
+          <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
+            <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
+            <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
+            <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
+            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
+            <li><a class="nav-link" href="/autocall/">AutoCall demo (devnet)</a></li>
+            <li><a class="nav-link" href="/tools/">All tools</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
+            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
+            <li><a class="nav-link" href="/sources/">Data sources</a></li>
+            <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
+            <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-company" id="nav-company-btn">Company</button>
+          <ul class="nav-panel" id="nav-company" aria-labelledby="nav-company-btn">
+            <li><a class="nav-link" href="/about/">About</a></li>
+            <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
+            <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
+            <li><a class="nav-link" href="/contact/">Contact</a></li>
+            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
+            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-light nav-sheet-cta" href="/solwhale-watch-pay/">Get a report</a>
+    </nav>
+    <div id="swl-wallet" class="hdr-wallet"></div>
+    <a class="btn btn-light nav-cta" href="/solwhale-watch-pay/">Get a report</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+<script src="/assets/nav.js"></script>
+<script src="/assets/wallet.js" defer></script>
+<!-- swl:header:end -->
+<main id="main" class="ds-page">
+<section class="page-hero ds-hero">
+  <div class="wrap">
+    <span class="kicker">Dust Sweeper</span>
+    <h1>Get back the SOL locked in empty token accounts</h1>
+    <p class="lead">Every token account holds about 0.002 SOL as rent. Close the ones you no longer use, and that SOL comes back to your wallet.</p>
+    <div class="ds-hero-cta">
+      <button class="btn btn-primary btn-big" type="button" id="ds-hero-go">Connect wallet and scan</button>
+      <a class="ds-hero-alt" href="#ds-start-h">Or preview any address</a>
+    </div>
+    <ul class="ds-points">
+      <li><strong>Keep 100% of your reclaimed SOL</strong> from empty accounts. You pay only the network fee.</li>
+      <li>Every transaction is simulated before your wallet asks you to sign.</li>
+      <li>Anything worth more than $1, or of unknown value, starts unticked. You choose what closes.</li>
+    </ul>
+    <p class="ds-cluster" id="ds-cluster" hidden></p>
+  </div>
+</section>
+
+<section class="section ds-section" id="ds-start" aria-labelledby="ds-start-h">
+  <div class="wrap wrap-narrow">
+    <h2 id="ds-start-h">Scan a wallet</h2>
+    <p>Connect your wallet to scan and close accounts, or paste any address to see what it could reclaim.</p>
+    <div class="ds-card">
+      <button class="btn btn-primary btn-big ds-connect" type="button" id="ds-connect">Connect wallet and scan</button>
+      <p class="ds-connected" id="ds-connected" hidden></p>
+      <p class="ds-or"><span>or preview any address</span></p>
+      <div class="paste-box" role="search">
+        <label class="sr-only" for="ds-addr">Solana wallet address</label>
+        <input id="ds-addr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="Paste a Solana wallet address">
+        <button class="btn btn-secondary" type="button" id="ds-preview">Preview</button>
+      </div>
+      <p class="ds-inline-err" id="ds-addr-msg" role="alert" hidden></p>
+      <details class="ds-options" id="ds-options">
+        <summary>Use your own RPC URL</summary>
+        <label for="ds-rpc">RPC URL (https)</label>
+        <input id="ds-rpc" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://your-rpc.example">
+        <p class="fine">An RPC that lists token accounts gives the complete list. The URL stays in this tab and is not saved.</p>
+      </details>
+    </div>
+    <p class="ds-status" id="ds-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section ds-section" id="ds-results" aria-labelledby="ds-results-h" hidden>
+  <div class="wrap wrap-narrow">
+    <h2 id="ds-results-h">What you can reclaim</h2>
+    <div class="ds-figure" id="ds-figure"></div>
+    <p class="fine ds-coverage" id="ds-coverage" hidden></p>
+    <div id="ds-groups"></div>
+    <div class="ds-warn" id="ds-burn-warn" hidden>
+      <p><strong>Burning destroys tokens.</strong> An account that still holds tokens closes in two steps: the tokens are burned, then the account is closed. Burned tokens are gone for good and can't be recovered.</p>
+      <label class="ds-check"><input type="checkbox" id="ds-burn-ok"> <span>I understand the ticked tokens will be burned and destroyed.</span></label>
+    </div>
+  </div>
+</section>
+
+<section class="section ds-section" id="ds-summary" aria-labelledby="ds-summary-h" hidden>
+  <div class="wrap wrap-narrow">
+    <h2 id="ds-summary-h">Review before you sign</h2>
+    <div class="ds-sum" id="ds-sum"></div>
+    <div class="ds-actions">
+      <button class="btn btn-primary btn-big" type="button" id="ds-check">Check transactions</button>
+    </div>
+    <p class="fine">Signing sends each transaction through your own wallet. This page never asks for your seed phrase or secret key.</p>
+  </div>
+</section>
+
+<section class="section ds-section" id="ds-sim" aria-labelledby="ds-sim-h" hidden>
+  <div class="wrap wrap-narrow">
+    <h2 id="ds-sim-h">Simulation results</h2>
+    <p>Each transaction ran against the current chain state. Nothing is signed or sent yet.</p>
+    <ol class="ds-txlist" id="ds-simlist"></ol>
+    <div class="ds-actions">
+      <button class="btn btn-primary btn-big" type="button" id="ds-sign">Sign and close</button>
+    </div>
+    <p class="fine">Your wallet shows each transaction before you approve it.</p>
+  </div>
+</section>
+
+<section class="section ds-section" id="ds-done" aria-labelledby="ds-done-h" hidden>
+  <div class="wrap wrap-narrow">
+    <h2 id="ds-done-h">Accounts closed</h2>
+    <div class="ds-figure" id="ds-done-figure"></div>
+    <ol class="ds-txlist" id="ds-donelist"></ol>
+    <div class="ds-actions">
+      <button class="btn btn-primary" type="button" id="ds-again">Scan again</button>
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft ds-section" id="ds-how" aria-labelledby="ds-how-h">
+  <div class="wrap wrap-narrow">
+    <h2 id="ds-how-h">How it works</h2>
+    <ol class="ds-steps">
+      <li><strong>Scan.</strong> The page reads your token accounts and lists the empty ones, small leftover balances, and anything that can't be closed, with the reason.</li>
+      <li><strong>Choose.</strong> Empty accounts start ticked. Accounts that still hold tokens close only after a burn, and only once you confirm the burn warning.</li>
+      <li><strong>Check, then sign.</strong> The page builds each transaction in your browser and simulates it. Rent always goes back to your own wallet. Then your wallet asks you to approve.</li>
+    </ol>
+    <h3>Fees</h3>
+    <ul class="ds-fees">
+      <li><strong>Empty accounts: no service fee.</strong> Keep 100% of your reclaimed SOL.</li>
+      <li><strong>Burn and close of leftover tokens: 1%</strong> of the rent those accounts return, sent to SolWhale Labs in the same transaction and shown before you sign.</li>
+      <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
+    </ul>
+    <p class="fine" id="ds-method">Solana on-chain data, read via Solana RPC.</p>
+    <p class="fine" id="ds-privacy">Lookups go from your browser to PublicNode's Solana RPC.</p>
+    <div class="next-step">
+      <p>Ready to see what your wallet holds?</p>
+      <a class="btn btn-primary" href="#ds-start">Scan a wallet</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <p>Token reports, wallet reports and smart contract reviews for Solana, paid in USDC. SolWhale Labs has no token.</p>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2>Products</h2>
+      <ul>
+        <li><a href="/reports/">SolWhale Token Report</a></li>
+        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/contract-check/">Contract Check</a></li>
+        <li><a href="/services/">Prices</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="/sol-token-check/">Token Check</a></li>
+        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/autocall/">AutoCall (devnet demo)</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/ecosystem/">Solana ecosystem</a></li>
+        <li><a href="/sources/">Data sources</a></li>
+        <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
+        <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/how-we-built-it/">How we built it</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+    </div>
+    <div class="footer-col">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="https://x.com/sks1578" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+  </div>
+  <div class="footer-art" aria-hidden="true"></div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/dust-sweeper/dust-core.js" defer></script>
+<script src="/assets/dust-sweeper/dust-rpc.js" defer></script>
+<script src="/assets/dust-sweeper/dust-wallet.js" defer></script>
+<script src="/assets/dust-sweeper/dust-app.js" defer></script>
 </body>
 </html>
