@@ -77,9 +77,12 @@ class ContractCheckPage(unittest.TestCase):
         self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)
         self.assertIn("script-src 'self' https://challenges.cloudflare.com;", csp)   # Turnstile only
         # The checkout reads payment status through PublicNode, so the page says so once, as its own line.
-        note = "Payment status is checked from your browser through PublicNode's Solana RPC."
+        note = ("Connected-wallet payments use PublicNode's Solana RPC from your browser to check your balance and payment "
+                "status and, for some wallets, to send the payment. PublicNode can see your IP address.")
         self.assertEqual(self.html.count(note), 1)
         self.assertIn('<p class="muted small" id="cc-rpc-note">' + note + "</p>", self.html)
+        self.assertNotIn("third-party Solana RPC providers", self.html)
+        self.assertNotIn("Payment status is checked from your browser", self.html)
 
     def test_registry_entry(self):
         r = (CC / "registry" / "index.html").read_text()

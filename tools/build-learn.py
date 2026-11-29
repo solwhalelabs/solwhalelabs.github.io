@@ -408,7 +408,7 @@ def topics():
         html="".join([
             "<p>Solana clients talk to the network through a JSON-RPC interface. A wallet, an explorer or a report builder sends a method name and parameters to an RPC endpoint and gets a JSON result. Common methods include getAccountInfo, getTransaction, getSignaturesForAddress and getTokenLargestAccounts.</p>",
             "<p>Not every endpoint behaves the same way. Some prune old transaction history, so a token or wallet can look younger than it is. Some rate-limit or refuse particular methods. The Solana docs note that official keyless endpoints turn getTokenLargestAccounts off and answer with an error, which is why a holder check sometimes comes back as “not checked” instead of a number.</p>",
-            "<p>When a method cannot be run, the honest result is to say so, not to invent a figure. SolWhale Labs tools read %s. If you run the same query on two endpoints and the history differs, prefer the reading that states its limits.</p>" % A("/learn/explorers/", "Solana on-chain data, via Solana RPC"),
+            "<p>When a method cannot be run, the honest result is to say so, not to invent a figure. SolWhale Labs tools use %s. If you run the same query on two endpoints and the history differs, prefer the reading that states its limits.</p>" % A("/learn/explorers/", "Solana on-chain data, read via Solana RPC"),
         ]),
         sources=[
             ("Solana docs, RPC", "https://solana.com/docs/rpc"),
