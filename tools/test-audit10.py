@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LINE = "Written by our AI review system, not an independent audit firm."
 REDDIT = "https://www.reddit.com/user/SolWhaleLabs/"
-SKIP = ("autocall/app/", "_partials/", "dust-sweeper/index.html")   # dust-sweeper/index.html: page owned by the sweeper branch
+SKIP = ("autocall/app/", "_partials/")
 
 
 def pages():
