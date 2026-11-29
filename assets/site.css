@@ -1325,3 +1325,13 @@ main > :first-child { border-top: 0; }
 .page-hero .hero-actions { margin-top: 20px; }
 .page-hero .hero-actions .btn { min-height: 44px; }
 @media (max-width: 760px) { .stc-body { padding-bottom: 32px; } .stc-body > :last-child { margin-bottom: 0; } }
+
+/* ---------- Tool chips bar: directly under the Dust Sweeper hero (GB-39) ---------- */
+.x-chipbar { position: relative; z-index: 1; padding: 0 0 8px; }
+.x-chipbar .x-chips { margin: 0; max-width: 48rem; }
+.x-chipbar + .x-hero.x-tc { border-top: 1px solid var(--line); }
+@media (max-width: 760px) {
+  section.x-hero.x-sweep { padding-top: 40px; padding-bottom: 24px; }
+  .x-chipbar { padding-bottom: 4px; }
+  .x-chipbar + .x-hero.x-tc { padding-top: 40px; }
+}
