@@ -70,6 +70,12 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", body)
         self.assertIn("Full scans go through our server to a Solana RPC provider; your address is not stored.", body)
         self.assertIn("if that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
+        # CEO hero copy: each scan mode says where the address goes
+        where = visible(re.search(r'<ul class="ds-fees ds-where">(.*?)</ul>', self.html, re.S).group(1))
+        self.assertIn("Full scan (the default): your wallet address goes through our server (api.solwhalelabs.com) to a Solana RPC provider", where)
+        self.assertIn("We don't store your address.", where)
+        self.assertIn("Quick scan (only if our server doesn't answer): lookups go from your browser to PublicNode's Solana RPC.", where)
+        self.assertIn("Your own RPC URL: if you enter one", where)
         # S7b: one fine-print paragraph, method line first
         fine = re.search(r'<p class="fine ds-method-all">(.*?)</p>', self.html, re.S).group(1)
         self.assertTrue(fine.startswith('<span id="ds-method">Solana on-chain data, read via Solana RPC.</span>'))
@@ -141,12 +147,30 @@ class DustSweeperPage(unittest.TestCase):
     def test_hero_module_contract(self):
         hero = self.js["hero-scan.js"]
         self.assertIn('getElementById("swl-hero-scan")', hero)
-        self.assertIn('"Connect wallet and scan"', hero)
+        self.assertIn('"Scan my wallet"', hero)
+        self.assertIn('"Or check any address"', hero)
+        self.assertNotIn("Connect wallet and scan", hero)
+        self.assertNotIn("preview any address", hero)
+        self.assertIn("W.connect().then(", hero)        # connect, then scan, in one flow
         self.assertIn('"You can reclaim"', hero)
         self.assertIn("R.scan(", hero)          # same scan code as the page
         for bad in ("signAndSend", "buildTx", "simulate", "classify("):
             self.assertNotIn(bad, hero)
         self.assertNotIn("getTokenAccountsByOwner", hero)
+
+    def test_scan_labels(self):
+        body = visible(self.html)
+        self.assertIn("Scan my wallet", body)
+        self.assertIn("Or check any address", body)
+        self.assertIn("or check any address", body)
+        for bad in ("Connect wallet and scan", "preview any address"):
+            self.assertNotIn(bad, body)
+            self.assertNotIn(bad, " ".join(js_strings(self.js["dust-app.js"])))
+        hero = re.search(r'<section class="[^"]*ds-hero.*?</section>', self.html, re.S)
+        hero_text = visible(hero.group(0)) if hero else ""
+        self.assertTrue(hero_text)
+        for jargon in ("RPC", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat"):
+            self.assertNotIn(jargon, hero_text, jargon)
 
     def test_fee_waived_wording(self):
         app = self.js["dust-app.js"]
