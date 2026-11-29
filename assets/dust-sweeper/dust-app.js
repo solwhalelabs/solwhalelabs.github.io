@@ -147,7 +147,7 @@
     }
     var groups = C.pack(items, state.owner);
     var f = C.feeFor([], null), net = 0n, fee = 0n, gross = 0n, skipped = false;
-    groups.forEach(function (g) { var x = C.feeFor(g, state.scan.salesLamports); net += x.net; fee += x.fee; gross += x.gross; if (x.skipped) skipped = true; });
+    groups.forEach(function (g) { var x = C.feeFor(g, state.scan.salesLamports, state.scan.rentFloor); net += x.net; fee += x.fee; gross += x.gross; if (x.skipped) skipped = true; });
     var line = el("p", "ds-sum-line");
     line.appendChild(document.createTextNode("You get "));
     line.appendChild(el("strong", null, sol(net)));
@@ -177,7 +177,7 @@
   function buildAll(r) {
     var items = selected(), owner = state.owner, sales = state.salesSnap;
     return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales); });
+      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales, state.scan.rentFloor); });
     });
   }
   function checkAll() {
@@ -233,7 +233,7 @@
       return p.then(function () {
         status("Transaction " + (i + 1) + " of " + groups.length + ": approve it in your wallet\u2026");
         return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap);
+          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap, state.scan.rentFloor);
           // Must be the simulated transaction (only the blockhash differs), and must pass a fresh simulation now.
           return R.recheck(r, state.built[i].message, tx.message, owner).then(function () {
             var check = function (m) { C.verifyMessage(m, { owner: owner, items: g, fee: tx.fee.fee, allowComputeBudget: true }); };

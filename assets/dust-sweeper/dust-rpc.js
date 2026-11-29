@@ -257,7 +257,8 @@
       return Promise.all([
         mints.length ? readMints(rpc, mints, list.proxy || null) : Promise.resolve({}),
         cluster === "mainnet" ? solUsd(rpc) : Promise.resolve(null),
-        rpc.call("getBalance", [C.SALES_SOL, { commitment: "confirmed" }]).then(function (r) { return BigInt(r.value); }, function () { return null; })
+        rpc.call("getBalance", [C.SALES_SOL, { commitment: "confirmed" }]).then(function (r) { return BigInt(r.value); }, function () { return null; }),
+        rpc.call("getMinimumBalanceForRentExemption", [0]).then(function (v) { return typeof v === "number" && v > 0 ? BigInt(v) : null; }, function () { return null; })
       ]).then(function (r) {
         var mi = r[0], sol = r[1];
         var items = list.accounts.map(function (a) {
@@ -268,7 +269,7 @@
         items.sort(function (x, y) { return (order[x.group] - order[y.group]) || (x.lamports < y.lamports ? 1 : x.lamports > y.lamports ? -1 : 0); });
         return { owner: owner, items: items, full: list.full, method: list.method, historyRead: list.historyRead || 0,
           fallback: !!list.fallback, fallbackReason: list.fallbackReason || null,
-          salesLamports: r[2], solUsd: sol, totals: totals(items) };
+          salesLamports: r[2], rentFloor: r[3], solUsd: sol, totals: totals(items) };
       });
     });
   }

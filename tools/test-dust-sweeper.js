@@ -358,6 +358,17 @@ ta("app copy: a fallback scan never claims a full scan; full-proxy names our ser
   assert.ok(body.includes("through our server from a Solana RPC provider"));
 });
 
+t("S7c: waiver floor uses the live rent minimum when known (650,240), the 890,880 fallback otherwise", () => {
+  const big = (n) => C.classify(acct({ i: 600 + n, amount: "100000", lamports: 70000000 }), OWNER, MINT(), 1);   // 1% = 700,000
+  const items = [big(1)];
+  assert.strictEqual(C.feeFor(items, 0n, 650240n).fee, 700000n, "above the live floor: charged even if Sales is at 0");
+  assert.strictEqual(C.feeFor(items, 0n, null).skipped, "fee-waived", "unknown floor: conservative fallback waives");
+  assert.strictEqual(C.feeFor(items, 0n).fee, 0n);
+  assert.strictEqual(C.feeFor(items, 5000000n, null).fee, 700000n, "funded Sales: always charged");
+  assert.strictEqual(C.buildTx(items, OWNER, BH, 0n, 650240n).fee.fee, 700000n);
+  assert.strictEqual(C.RENT_EXEMPT_EMPTY_ACCOUNT, 890880n);
+});
+
 // ---- S1: the fresh-blockhash rebuild must be the simulated message, and must pass a fresh simulation ----
 const BH2 = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
 t("sameExceptBlockhash: same group with a new blockhash -> true", () => {

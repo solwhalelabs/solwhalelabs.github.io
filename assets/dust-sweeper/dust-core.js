@@ -25,7 +25,10 @@
   var FEE_BPS_DUST = 100n;      // 1% of the rent returned by burned-and-closed dust accounts
   var FEE_BPS_EMPTY = 0n;       // closing empty accounts: no service fee
   var BPS = 10000n;
-  var RENT_EXEMPT_EMPTY_ACCOUNT = 890880n; // lamports a 0-byte system account needs to exist
+  // Lamports a 0-byte system account needs to exist, used only by the fee-waiver safety net. The page reads the live
+  // value (getMinimumBalanceForRentExemption(0): 650,240 on mainnet on 29 Nov 2026) and passes it in; this older,
+  // higher figure is only the fallback when that read fails, so an unreadable value can only waive more, never fail a tx.
+  var RENT_EXEMPT_EMPTY_ACCOUNT = 890880n;
   var DUST_USD_MAX = 1;          // a balance worth at most $1 counts as dust
   var TX_SIZE_LIMIT = 1232;
   var TX_SIZE_BUDGET = 1100;     // room for a wallet that adds compute-budget instructions
@@ -256,7 +259,7 @@
   // salesLamports: the Sales account's current balance. Safety net: if it is 0 and the fee alone is below the
   // 890,880-lamport account minimum, the transfer would fail the whole transaction, so the fee is waived for it.
   // The page only says "Service fee waived on this transaction."
-  function feeFor(items, salesLamports) {
+  function feeFor(items, salesLamports, rentFloor) {
     var base = 0n, empties = 0n, wsol = 0n;
     items.forEach(function (it) {
       if (it.isNative) wsol += it.lamports;
@@ -265,7 +268,8 @@
     });
     var fee = (base * FEE_BPS_DUST) / BPS + (empties * FEE_BPS_EMPTY) / BPS;
     var skipped = null;
-    if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < RENT_EXEMPT_EMPTY_ACCOUNT) { fee = 0n; skipped = "fee-waived"; }
+    var floor = rentFloor != null ? BigInt(rentFloor) : RENT_EXEMPT_EMPTY_ACCOUNT;
+    if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < floor) { fee = 0n; skipped = "fee-waived"; }
     var gross = base + empties + wsol;
     return { feeBase: base, fee: fee, gross: gross, net: gross - fee, emptyRent: empties, wsolLamports: wsol, skipped: skipped };
   }
@@ -408,11 +412,11 @@
     return groups;
   }
   // Build one unsigned message for a packed group, then check it against the allow-list.
-  function buildTx(group, owner, recentBlockhash, salesLamports) {
+  function buildTx(group, owner, recentBlockhash, salesLamports, rentFloor) {
     if (!isPubkey(owner)) throw DustError("owner is not a Solana address");
     // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction.
     group.forEach(function (it) { if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here")); });
-    var f = feeFor(group, salesLamports);
+    var f = feeFor(group, salesLamports, rentFloor);
     var ixs = instructionsFor(group, owner, f.fee);
     var msg = compileMessage(owner, ixs, recentBlockhash);
     if (1 + 64 + msg.length > TX_SIZE_LIMIT) throw DustError("transaction too large");
