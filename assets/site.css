@@ -739,7 +739,7 @@ a, .btn, .card, .nav-link { transition: color .18s ease, background-color .18s e
 .stc-app .sev { display: inline-block; min-width: 46px; text-align: center; font-size: 12px; font-weight: 700; text-transform: uppercase; border-radius: 4px; padding: 0 6px; color: #fff; background: #33506b; margin-right: 6px; }
 .stc-app .sev.high { background: #b3261e; }
 .stc-app .sev.warn { background: #8a5a00; }
-.stc-app .flag p { margin: 4px 0 0; }
+.stc-app .flag p { margin: 4px 0 0; overflow-wrap: anywhere; }
 .stc-app .id { color: var(--muted); font-size: 12px; }
 .stc-app .nc { font-weight: 700; color: #8a5a00; }
 .stc-app .funnel { background: var(--bg-soft); border-color: var(--line); }
