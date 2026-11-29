@@ -249,7 +249,7 @@ class PhonePass(unittest.TestCase):
 
     def test_service_worker_rules(self):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-30-r17"'):
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-30-r18"'):
             self.assertIn(s, sw)
 
 
