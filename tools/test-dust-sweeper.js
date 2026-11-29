@@ -491,6 +491,30 @@ ta("recheck: fresh simulation error -> rejects with the error, nothing sent", as
   const a = C.buildTx([Dt(1)], OWNER, BH, 5000000n), b = C.buildTx([Dt(1)], OWNER, BH2, 5000000n), r = simRpc({ InstructionError: [0, "InsufficientFunds"] });
   await assert.rejects(R.recheck(r, a.message, b.message, OWNER), /last check before signing failed .*InsufficientFunds.*Nothing was sent/);
 });
+function simRpcRaw(simResult) {
+  const f = async (url, init) => {
+    const b = JSON.parse(init.body);
+    const ok = (result) => ({ ok: true, status: 200, text: async () => JSON.stringify({ jsonrpc: "2.0", id: 1, result }) });
+    if (b.method === "getMultipleAccounts") return ok({ value: [{ lamports: 1000 }, { lamports: 0 }] });
+    if (b.method === "simulateTransaction") return ok(simResult);
+    throw new Error("unexpected " + b.method);
+  };
+  return R.makeRpc({ url: "https://rpc.test", chain: "solana:mainnet", label: "t", cluster: "mainnet" }, f);
+}
+ta("F3: a simulation answer with no value, no err field, an unreadable err or missing accounts fails: 'Nothing was sent.'", async () => {
+  const a = C.buildTx([Dt(1)], OWNER, BH, 5000000n), b = C.buildTx([Dt(1)], OWNER, BH2, 5000000n);
+  const two = [{ lamports: 2000 }, { lamports: 0 }];
+  const bad = [{}, { value: null }, { value: {} }, { value: { logs: [] } }, { value: { err: null } }, { value: { err: null, accounts: [two[0]] } },
+    { value: { accounts: two } }, { value: { err: 0, accounts: two } }, { value: { err: false, accounts: two } }, { value: { err: "", accounts: two } },
+    { value: "ok" }, { value: { err: null, accounts: "x" } }];
+  for (const res of bad) {
+    await assert.rejects(R.recheck(simRpcRaw(res), a.message, b.message, OWNER), /^DustError: The last check before signing could not run \(.*\)\. Nothing was sent\. Try again\.$/, JSON.stringify(res));
+    await assert.rejects(R.simulate(simRpcRaw(res), a.message, OWNER), /simulation result/, "first check too: " + JSON.stringify(res));
+  }
+  const good = await R.recheck(simRpcRaw({ value: { err: null, logs: [], accounts: two } }), a.message, b.message, OWNER);
+  assert.strictEqual(good.err, null); assert.strictEqual(good.ownerDelta, 1000n);
+  await assert.rejects(R.recheck(simRpcRaw({ value: { err: "AccountNotFound", accounts: [null, null] } }), a.message, b.message, OWNER), /failed \("AccountNotFound"\)\. Nothing was sent/);
+});
 ta("app: signAll calls R.recheck before W.signAndSend", async () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   const s = app.slice(app.indexOf("function signAll"));

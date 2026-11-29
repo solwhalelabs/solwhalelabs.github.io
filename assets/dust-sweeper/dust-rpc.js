@@ -276,9 +276,16 @@
     return rpc.call("getMultipleAccounts", [[owner, C.SALES_SOL], { encoding: "base64", commitment: "confirmed" }]).then(function (pre) {
       return rpc.call("simulateTransaction", [C.toBase64(tx), { encoding: "base64", sigVerify: false, replaceRecentBlockhash: true,
         commitment: "confirmed", accounts: { encoding: "base64", addresses: [owner, C.SALES_SOL] } }]).then(function (r) {
-        var v = r.value || {}, before = pre.value.map(function (a) { return a ? BigInt(a.lamports) : 0n; });
-        var after = (v.accounts || []).map(function (a) { return a ? BigInt(a.lamports) : 0n; });
-        return { err: v.err || null, logs: v.logs || [], unitsConsumed: v.unitsConsumed || null,
+        // Only a complete answer counts: a value with an err field (null, or a readable error) and the two account
+        // states asked for. Anything else means the simulation didn't run, which is a failure, never a pass.
+        var v = r && r.value;
+        if (!v || typeof v !== "object" || !("err" in v) || !Array.isArray(v.accounts) || v.accounts.length !== 2)
+          throw C.DustError("the RPC gave no simulation result", "sim-no-result");
+        if (v.err !== null && !(v.err && (typeof v.err === "object" || typeof v.err === "string")))
+          throw C.DustError("the simulation result could not be read", "sim-no-result");
+        var before = pre.value.map(function (a) { return a ? BigInt(a.lamports) : 0n; });
+        var after = v.accounts.map(function (a) { return a ? BigInt(a.lamports) : 0n; });
+        return { err: v.err, logs: v.logs || [], unitsConsumed: v.unitsConsumed || null,
           ownerDelta: after.length ? after[0] - before[0] : null, salesDelta: after.length ? after[1] - before[1] : null };
       });
     });
