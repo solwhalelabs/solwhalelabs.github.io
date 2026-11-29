@@ -1,0 +1,7 @@
+# GitHub Pages (Jekyll) build settings for solwhalelabs.com.
+# Keep build and test files off the public site. /tools/ itself is the Tools page (tools/index.html) and stays.
+exclude:
+  - tools/*.py
+  - tools/test-*.js
+  - tools/__pycache__
+  - README.md

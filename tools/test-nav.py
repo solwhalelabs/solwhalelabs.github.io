@@ -142,15 +142,64 @@ class AuditFixes(unittest.TestCase):
 
 class PhonePass(unittest.TestCase):
     def hero(self):
-        return re.search(r'<section class="x-hero".*?</section>', HOME, re.S).group(0)
+        return re.search(r'<section class="x-hero[^"]*".*?</section>', HOME, re.S).group(0)
 
     def test_what_we_check_is_in_the_hero(self):
         hero = self.hero()
-        self.assertIn('<h2 id="wwc-title">What we check</h2>', hero)
+        self.assertIn('<h2 id="tc-title" class="x-wwc-title">What Token Check reads. <span class="l2">Five questions, answered from the chain.</span></h2>', hero)
         self.assertIn('data-swl-check="home-mint">Check a token</a>', hero)
+        self.assertIn('href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a>', hero)
+        self.assertIn('id="token-check"', hero)
         self.assertEqual(HOME.count('class="x-rows"'), 1)
-        self.assertNotIn('class="section x-tc"', HOME)
-        self.assertNotIn('class="x-trust"', HOME)
+        self.assertEqual(HOME.count('<form'), 1)
+
+    def test_safety_l2_to_l6_and_h1(self):
+        # L2: trust strip sits directly above the final CTA, with a heading and three links
+        trust = HOME.index('class="section x-trust"')
+        self.assertLess(trust, HOME.index('class="x-cta"'))
+        self.assertGreater(trust, HOME.index('aria-labelledby="how-title"'))
+        strip = HOME[trust:HOME.index('class="x-cta"')]
+        for href in ('/contract-check/registry/', 'https://github.com/solwhalelabs', '/refunds/'):
+            self.assertIn('href="%s"' % href, strip)
+        # L3: no separate Fixed prices section; the All prices note sits under the report cards
+        self.assertNotIn("Fixed prices.", HOME)
+        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('aria-labelledby="how-title"')]
+        self.assertIn('<a href="/services/">All prices</a>', offers)
+        # L4
+        how = HOME[HOME.index('aria-labelledby="how-title"'):trust]
+        self.assertIn('href="/reports/">Get a report</a>', how)
+        # L5, L6
+        services = (ROOT / "services" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<h2 class="h-sub">Delivery and refunds</h2>', services)
+        about = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
+        for a in ('<a href="/sol-token-check/"><strong>Token Check</strong></a>', '<a href="/reports/"><strong>SolWhale reports</strong></a>', '<a href="/contract-check/"><strong>Contract Check</strong></a>'):
+            self.assertIn(a, about)
+        # H1
+        self.assertIn("By email, up to about 12 hours.", HOME)
+        self.assertIn("By email, up to about 12 hours.", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
+        terms = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("Token reports can take up to about 12 hours.", terms)
+        self.assertNotIn("within about 12 hours", HOME + terms)
+
+    def test_h2_dev_files_excluded(self):
+        cfg = (ROOT / "_config.yml").read_text(encoding="utf-8")
+        for s in ("tools/*.py", "tools/test-*.js", "tools/__pycache__", "README.md"):
+            self.assertIn("  - " + s, cfg)
+        self.assertNotIn("  - tools\n", cfg)
+        self.assertFalse((ROOT / ".nojekyll").exists())
+
+    def test_no_noindex_in_production_files(self):
+        # C3: only redirect stubs, the 404 page, the unlisted security-reviews page and the framed AutoCall app carry noindex.
+        allowed = {"404.html", "security-reviews/index.html", "autocall/app/index.html"}
+        for f in ROOT.rglob("*.html"):
+            rel = f.relative_to(ROOT).as_posix()
+            if rel.startswith(".git"):
+                continue
+            html = f.read_text(encoding="utf-8")
+            if 'content="redirect"' in html or rel in allowed:
+                continue
+            self.assertNotIn('content="noindex', html, rel)
+        self.assertFalse((ROOT / "_headers").exists())
 
     def test_tool_chips_under_the_check(self):
         hero = self.hero()

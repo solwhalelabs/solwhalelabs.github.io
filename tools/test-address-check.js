@@ -33,10 +33,12 @@ assert.ok(home.includes('<script src="/assets/address-check.js"></script>'));
 // One Token Check on the home page: the address box is in the hero; the "what we check" list stays below.
 assert.strictEqual((home.match(/<form\b/g) || []).length, 1, "one form on the home page");
 assert.strictEqual((home.match(/name="mint"/g) || []).length, 1, "one address input");
-const hero = home.match(/<section class="x-hero"[\s\S]*?<\/section>/)[0];
+const hero = home.match(/<section class="x-hero[^"]*"[\s\S]*?<\/section>/)[0];
 assert.ok(hero.includes('id="home-mint"') && hero.includes(">Check token</button>"), "address box and Check token button in the hero");
 assert.ok(hero.includes("Check any Solana token"), "hero headline kept");
-assert.ok(!home.includes("Read the facts in seconds") && !home.includes('id="tc-title"'), "second check header removed");
+assert.ok(!home.includes("Read the facts in seconds"), "second check header removed");
+assert.strictEqual((home.match(/id="tc-title"/g) || []).length, 1, "What Token Check reads heading once, inside the Token Check block");
+assert.ok(hero.includes('id="tc-title"'), "What Token Check reads card is part of the Token Check block");
 assert.ok(home.includes("Can anyone still mint new tokens?") && home.includes("How old is the token, at least?"), "what-we-check list kept");
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
