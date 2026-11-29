@@ -20,6 +20,7 @@
 .ds-or { margin: .25rem 0 0; display: flex; align-items: center; gap: .6rem; color: var(--muted); font-size: var(--fs-xs); }
 .ds-or::before, .ds-or::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
 .ds-card .paste-box { margin: 0; }
+.ds-card .ds-lookups { margin: 0; }   /* Safety r3 F1: the Where lookups go link sits right under the address box */
 .ds-inline-err { margin: 0; color: var(--err); font-size: var(--fs-sm); }
 .ds-options summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-size: var(--fs-sm); color: var(--link); }
 .ds-options label { display: block; margin: .6rem 0 .25rem; font-size: var(--fs-sm); }
