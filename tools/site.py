@@ -10,7 +10,7 @@ solwhalelabs.github.io, is the single source). Every page carries them between m
 Usage:
     python3 tools/site.py --write [ROOT ...]   inject the partials into every page under ROOT
     python3 tools/site.py --check [ROOT ...]   FAIL if any page's header/footer differs from the source,
-                                              links any stylesheet other than /assets/site.css,
+                                              links any stylesheet other than /assets/site.css (plus PAGE_CSS),
                                               or does not say "Not financial advice" exactly once
 ROOT defaults to this repo. Pass other repo checkouts to check them against this repo's partials.
 Redirect stubs (<meta name="swl-page" content="redirect">) are skipped for the shell rules.
@@ -26,6 +26,10 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 SRC = os.path.dirname(HERE)
 SKIP_DIRS = {".git", "node_modules", "_partials", "vendor", "tests", "test", ".github"}
 CSS_HREF = "/assets/site.css"
+# Page stylesheets allowed after site.css, each with its reason. Keep this list short.
+PAGE_CSS = {
+    "/assets/dust-sweeper/dust-sweeper.css": "Dust Sweeper page and home scan module; kept out of site.css until the relaunch merge",
+}
 
 
 def partial(name, src=SRC):
@@ -85,8 +89,8 @@ def check(root, parts):
                 errs.append("%s: %s differs from _partials/%s.html (run tools/site.py --write)" % (rel, name, name))
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', t)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        if hrefs != [CSS_HREF]:
-            errs.append("%s: stylesheets must be exactly [%s], found %s" % (rel, CSS_HREF, hrefs))
+        if not hrefs or hrefs[0] != CSS_HREF or any(h not in PAGE_CSS for h in hrefs[1:]) or len(set(hrefs)) != len(hrefs):
+            errs.append("%s: stylesheets must be [%s] plus listed page stylesheets, found %s" % (rel, CSS_HREF, hrefs))
         if re.search(r"<style[\s>]", t) or re.search(r'\sstyle="', t):
             errs.append("%s: inline styles are not allowed (one design system)" % rel)
         nfa = len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", t, flags=re.S), re.I))
