@@ -134,6 +134,11 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotIn('radio("currency")', self.js)
         self.assertNotIn('radio("cq-currency")', self.js)
 
+    def test_homepage_usdc_only(self):
+        home = (CC.parent / "index.html").read_text()
+        self.assertNotIn("USDC or SOL", home)
+        self.assertIn("A plain USDC transfer on Solana that you approve yourself.", home)
+
 
 if __name__ == "__main__":
     sys.exit(unittest.main())
