@@ -144,6 +144,7 @@
     var key = C.burnSetKey(items), list = C.burnList(items);
     if (key !== state.burnKey) { state.burnKey = key; state.burnOk = false; state.burnAckKey = null; $("ds-burn-ok").checked = false; }
     $("ds-burn-warn").hidden = !list.length;
+    $("ds-burn-h").textContent = list.length === 1 ? "This token will be burned:" : "These " + list.length + " tokens will be burned:";
     var ul = $("ds-burn-list"); ul.textContent = "";
     list.forEach(function (b) {
       var li = el("li", "ds-burn-item");
