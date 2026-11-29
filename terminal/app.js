@@ -1,8 +1,8 @@
-/* Read-only Solana account lookup. Talks only to Solana's official RPC. Never signs or sends. */
+/* Read-only Solana account lookup. Talks only to PublicNode's Solana RPC. Never signs or sends. */
 (function () {
   "use strict";
 
-  var RPC = "https://api.mainnet-beta.solana.com";
+  var RPC = "https://solana-rpc.publicnode.com";
   var READ_METHODS = {
     getAccountInfo: true,
     getBalance: true,
@@ -135,7 +135,7 @@
     out.hidden = false;
     out.replaceChildren();
     out.appendChild(el("h2", null, "Lookup could not run"));
-    para(out, "Solana's official RPC refused this request from the web page, so no account data was returned. You can still use Token Check or order a written report.");
+    para(out, "The RPC request from the web page was refused, so no account data was returned. You can still use Token Check or order a written report.");
     var p = el("p", null, null);
     p.appendChild(Object.assign(el("a", null, "Open Token Check"), { href: "/sol-token-check/" }));
     p.appendChild(document.createTextNode(" or "));
@@ -161,7 +161,7 @@
       setStatus("That does not look like a Solana address. Paste a base58 address of 32 to 44 characters.");
       return;
     }
-    setStatus("Reading the account from Solana's official RPC…");
+    setStatus("Reading the account…");
     go.disabled = true;
     var account;
     rpc("getAccountInfo", [addr, { encoding: "jsonParsed", commitment: "finalized" }])
@@ -170,14 +170,14 @@
         if (!account) {
           showLines("No account found", [
             "The RPC returned no account at " + shortAddr(addr) + ". The address may be unused, or it may be a new account that has not been funded."
-          ], "Findings are from Solana's official RPC. This is not a rating of the address.");
+          ], "This is not a rating of the address.");
           return;
         }
         var parsed = account.data && account.data.parsed;
         if (parsed && parsed.type === "mint" && (account.owner === TOKEN_PROGRAM || account.owner === TOKEN_2022_PROGRAM)) {
           var lines = mintFindings(addr, parsed, account.owner);
           lines.push("Address: " + addr + ".");
-          showLines("Token mint", lines, "Findings are from Solana's official RPC. They are facts about the mint account, not a rating of the token.");
+          showLines("Token mint", lines, "They are facts about the mint account, not a rating of the token.");
           return;
         }
         var tasks = [
@@ -222,7 +222,7 @@
             lines.push("Recent signatures were not checked.");
           }
           lines.push("Address: " + addr + ".");
-          showLines("Account", lines, "Findings are from Solana's official RPC. They describe this account, not a rating of it.");
+          showLines("Account", lines, "They describe this account, not a rating of it.");
         });
       })
       .catch(function (err) {
@@ -234,7 +234,7 @@
         out.hidden = false;
         out.replaceChildren();
         out.appendChild(el("h2", null, "Lookup could not run"));
-        para(out, "The request to Solana's official RPC did not complete, so no account data is shown. You can try again, or use Token Check or a written report.");
+        para(out, "The request did not complete, so no account data is shown. You can try again, or use Token Check or a written report.");
       })
       .then(function () {
         go.disabled = false;

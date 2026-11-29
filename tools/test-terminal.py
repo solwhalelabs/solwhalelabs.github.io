@@ -7,7 +7,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "terminal" / "index.html"
 APP = ROOT / "terminal" / "app.js"
 SITEMAP = ROOT / "sitemap.xml"
-URL = "https://api.mainnet-beta.solana.com"
+URL = "https://solana-rpc.publicnode.com"
 BANNED = re.compile(
     r"\b(free|public|coming soon|proprietary|insider|exclusive|internal|"
     r"private|in development|safe|safety|safely|profits?|profitable|"
@@ -44,7 +44,7 @@ class TerminalPage(unittest.TestCase):
         foot = self.html[self.html.find('<footer class="site-footer"'):]
         self.assertIn("Not financial advice.", foot)
 
-    def test_csp_official_rpc_only(self):
+    def test_csp_publicnode_only(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertEqual(csp, CSP_OK)
         self.assertNotIn("unsafe-inline", csp)
@@ -66,7 +66,14 @@ class TerminalPage(unittest.TestCase):
             self.assertNotIn(URL, text)
             self.assertIsNone(re.search(r"\bbeta\b", text, re.I), text[:80])
 
+    def test_exact_method_line(self):
+        self.assertIn("Solana on-chain data, read via PublicNode RPC from your browser", self.html)
+        # The official Solana RPC host is not used on this page.
+        self.assertNotIn("api.mainnet-beta.solana.com", self.html)
+        self.assertNotIn("api.mainnet-beta.solana.com", self.js)
+
     def test_copy_rules(self):
+
         body = visible(self.html)
         m = BANNED.search(body)
         self.assertIsNone(m, m and m.group(0))
