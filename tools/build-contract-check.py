@@ -25,6 +25,14 @@ DOC_LINKS = {"TIERS.md": "/contract-check/terms/", "INTAKE.md": "/contract-check
 DOC_TITLES = {"TIERS.md": "the tiers page", "INTAKE.md": "the process page", "REPORT-TEMPLATE.md": "the report template",
               "REGISTRY-RULES.md": "the registry rules", "SAMPLE-REPORT.md": "the sample report"}
 ROOT = Path(__file__).resolve().parent.parent
+# Phase A copy (29 Nov 2026) that replaces older wording in the approved Markdown for the registry entry.
+REVIEWER = "Written by our AI review system"
+ENTRY_DISCLAIMER = "Written by our AI review system, not an independent audit firm"
+OUT_OF_SCOPE_FIX = ("The reviewer is an AI agent that our team operates, not an independent firm.",
+                    "The review was written by our AI review system.")
+# Older wording that must never come back on a page. The build stops instead of writing it.
+RETIRED = ("Reviewed, not a guarantee", "guarantee of safety", "AI agent operated by SolWhale Labs",
+           "AI agent that our team operates", "accepted the scope", "accepted the written scope")
 OUT = ROOT / "contract-check"
 
 
@@ -169,6 +177,9 @@ def one_h1(body):
 
 def page(slug, title, desc, body):
     body = one_h1(body)
+    old = [w for w in RETIRED if w in body]
+    if old:
+        sys.exit("%s: the approved Markdown still has retired wording %s; update the source copy first" % (slug, old))
     header, footer = chrome()
     nav = ('<nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/contract-check/">Contract Check</a> '
            '<span aria-hidden="true">/</span> <span>%s</span></nav>' % html.escape(title))
@@ -206,7 +217,7 @@ def registry(text):
             '<div class="card-top"><span class="badge">%s</span></div>'
             "<h2>%s</h2>"
             '<p class="cc-reviewer"><strong>Reviewer:</strong> %s</p>'
-            '<p class="cc-wording"><strong>Reviewed, not a guarantee of safety.</strong> %s.</p>'
+            '<p class="cc-wording"><strong><a href="/contract-check/process/">Reviewed by SolWhale Labs</a></strong>. %s.</p>'
             '<dl class="cc-dl"><dt>Entry</dt><dd>SWL-2026-001</dd>'
             '<dt>Exact commit</dt><dd><code class="oc-break">%s</code> in <a href="%s">%s</a></dd>'
             "<dt>Date</dt><dd>%s (%s)</dd>"
@@ -217,11 +228,11 @@ def registry(text):
             '<h3>Findings and status</h3><div class="cc-table"><table><thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Note</th></tr></thead><tbody>%s</tbody></table></div>'
             "<p class=\"muted\">This listing covers only commit <code>%s</code>. Later commits were not reviewed.</p>"
             "</div></article>\n"
-            % (html.escape(e["label"]), html.escape(e["project"]), html.escape(e["reviewer"]), html.escape(e["disclaimer"]),
+            % (html.escape(e["label"]), html.escape(e["project"]), html.escape(REVIEWER), html.escape(ENTRY_DISCLAIMER),
                html.escape(e["reference"]["value"]), html.escape(e["reference"]["repo_url"]), "solwhalelabs/solwhale-watch-pay",
                html.escape(e["review_date"]), html.escape(e["review_date_tz"]),
                f["critical"], f["high"], f["medium"], f["low"], f["informational"], html.escape(f["note"]),
-               scope, html.escape(e["scope"]["out_of_scope"]), rows, html.escape(e["reference"]["value"][:7])) +
+               scope, html.escape(e["scope"]["out_of_scope"].replace(*OUT_OF_SCOPE_FIX)), rows, html.escape(e["reference"]["value"][:7])) +
             '<h2>Registry rules</h2>\n' + md(rules, shift=1))
     return body
 
