@@ -347,6 +347,28 @@
           return { pubkey: keys[k], isSigner: k < header.numRequiredSignatures, isWritable: writable(k) }; }), data: ix.data };
       }) };
   }
+  // True only if two messages are identical in everything but recentBlockhash: header, account keys (order and
+  // flags), and every instruction's program, account metas and data bytes. Used before signing to prove the
+  // fresh-blockhash rebuild is the transaction that was simulated and shown.
+  function sameExceptBlockhash(m1, m2) {
+    var a, b;
+    try { a = decodeMessage(m1); b = decodeMessage(m2); } catch (e) { return false; }
+    var h1 = a.header, h2 = b.header;
+    if (h1.numRequiredSignatures !== h2.numRequiredSignatures || h1.numReadonlySigned !== h2.numReadonlySigned ||
+      h1.numReadonlyUnsigned !== h2.numReadonlyUnsigned) return false;
+    if (a.keys.length !== b.keys.length || a.instructions.length !== b.instructions.length) return false;
+    for (var i = 0; i < a.keys.length; i++) if (a.keys[i] !== b.keys[i]) return false;
+    for (var j = 0; j < a.instructions.length; j++) {
+      var x = a.instructions[j], y = b.instructions[j];
+      if (x.programId !== y.programId || x.accounts.length !== y.accounts.length || x.data.length !== y.data.length) return false;
+      for (var k = 0; k < x.accounts.length; k++) {
+        var p = x.accounts[k], q = y.accounts[k];
+        if (p.pubkey !== q.pubkey || p.isSigner !== q.isSigner || p.isWritable !== q.isWritable) return false;
+      }
+      for (var d = 0; d < x.data.length; d++) if (x.data[d] !== y.data[d]) return false;
+    }
+    return true;
+  }
   function serializeUnsigned(msg) { return concat([Uint8Array.of(1), new Uint8Array(64), msg]); }
   function messageFromTx(tx) { var o = { i: 0 }, n = readCompactU16(tx, o); return { message: tx.slice(o.i + 64 * n), signatures: n }; }
 
@@ -457,6 +479,6 @@
     classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, assertFeeRecipient: assertFeeRecipient,
     closeIx: closeIx, burnIx: burnIx, feeIx: feeIx,
     compileMessage: compileMessage, decodeMessage: decodeMessage, serializeUnsigned: serializeUnsigned, messageFromTx: messageFromTx,
-    pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, DustError: DustError
+    pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, sameExceptBlockhash: sameExceptBlockhash, DustError: DustError
   };
 });

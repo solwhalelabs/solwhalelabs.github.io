@@ -324,6 +324,56 @@ ta("app copy: a fallback scan never claims a full scan; full-proxy names Helius 
   assert.ok(body.includes("through our server from Helius's Solana RPC"));
 });
 
+// ---- S1: the fresh-blockhash rebuild must be the simulated message, and must pass a fresh simulation ----
+const BH2 = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
+t("sameExceptBlockhash: same group with a new blockhash -> true", () => {
+  const a = C.buildTx([E(1), Dt(2)], OWNER, BH, 5000000n), b = C.buildTx([E(1), Dt(2)], OWNER, BH2, 5000000n);
+  assert.notDeepStrictEqual(Buffer.from(a.message), Buffer.from(b.message));
+  assert.strictEqual(C.sameExceptBlockhash(a.message, b.message), true);
+});
+t("sameExceptBlockhash: changed burn amount, extra instruction, other fee or other order -> false", () => {
+  const a = C.buildTx([Dt(1), Dt(2)], OWNER, BH, 5000000n);
+  const amt = C.classify(acct({ i: 2, amount: "100001" }), OWNER, MINT(), 1);
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), amt], OWNER, BH2, 5000000n).message), false, "changed amount");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), Dt(2), E(3)], OWNER, BH2, 5000000n).message), false, "extra close");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), Dt(2)], OWNER, BH2, 0n).message), false, "fee waived vs charged");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(2), Dt(1)], OWNER, BH2, 5000000n).message), false, "order");
+  const raw = Uint8Array.from(a.message); raw[raw.length - 1] ^= 1;
+  assert.strictEqual(C.sameExceptBlockhash(a.message, raw), false, "one data byte");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, Uint8Array.of(1, 2, 3)), false, "garbage");
+});
+function simRpc(err) {
+  const calls = [];
+  const f = async (url, init) => {
+    const b = JSON.parse(init.body); calls.push(b.method);
+    const ok = (result) => ({ ok: true, status: 200, text: async () => JSON.stringify({ jsonrpc: "2.0", id: 1, result }) });
+    if (b.method === "getMultipleAccounts") return ok({ value: [{ lamports: 1000 }, { lamports: 0 }] });
+    if (b.method === "simulateTransaction") return ok({ value: { err: err || null, logs: [], accounts: [{ lamports: 2000 }, { lamports: 0 }] } });
+    throw new Error("unexpected " + b.method);
+  };
+  const r = R.makeRpc({ url: "https://rpc.test", chain: "solana:mainnet", label: "t", cluster: "mainnet" }, f); r.calls = calls; return r;
+}
+ta("recheck: match + fresh simulation OK -> resolves (simulates the fresh message)", async () => {
+  const a = C.buildTx([E(1)], OWNER, BH, 5000000n), b = C.buildTx([E(1)], OWNER, BH2, 5000000n), r = simRpc();
+  const s = await R.recheck(r, a.message, b.message, OWNER);
+  assert.strictEqual(s.err, null); assert.ok(r.calls.includes("simulateTransaction"));
+});
+ta("recheck: mismatch -> rejects before any simulation, nothing sent", async () => {
+  const a = C.buildTx([E(1)], OWNER, BH, 5000000n), b = C.buildTx([E(1), E(2)], OWNER, BH2, 5000000n), r = simRpc();
+  await assert.rejects(R.recheck(r, a.message, b.message, OWNER), /changed after the check\. Nothing was sent/);
+  assert.deepStrictEqual(r.calls, []);
+});
+ta("recheck: fresh simulation error -> rejects with the error, nothing sent", async () => {
+  const a = C.buildTx([Dt(1)], OWNER, BH, 5000000n), b = C.buildTx([Dt(1)], OWNER, BH2, 5000000n), r = simRpc({ InstructionError: [0, "InsufficientFunds"] });
+  await assert.rejects(R.recheck(r, a.message, b.message, OWNER), /last check before signing failed .*InsufficientFunds.*Nothing was sent/);
+});
+ta("app: signAll calls R.recheck before W.signAndSend", async () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const s = app.slice(app.indexOf("function signAll"));
+  assert.ok(s.indexOf("R.recheck(r, state.built[i].message, tx.message, owner)") > 0);
+  assert.ok(s.indexOf("R.recheck(") < s.indexOf("W.signAndSend("));
+});
+
 (async () => {
   for (const [name, fn] of asyncChecks) {
     try { await fn(); n++; } catch (e) { console.error("FAIL: " + name); throw e; }

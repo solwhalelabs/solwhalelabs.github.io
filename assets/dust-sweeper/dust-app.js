@@ -232,10 +232,13 @@
         status("Transaction " + (i + 1) + " of " + groups.length + ": approve it in your wallet\u2026");
         return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
           var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap);
-          var check = function (m) { C.verifyMessage(m, { owner: owner, items: g, fee: tx.fee.fee, allowComputeBudget: true }); };
-          return W.signAndSend(tx.message, ep.chain, r, check).then(function (sig) {
-            status("Transaction " + (i + 1) + " sent. Waiting for confirmation\u2026");
-            return R.confirm(r, sig).then(function () { results.push({ sig: sig, tx: tx, ok: true }); });
+          // Must be the simulated transaction (only the blockhash differs), and must pass a fresh simulation now.
+          return R.recheck(r, state.built[i].message, tx.message, owner).then(function () {
+            var check = function (m) { C.verifyMessage(m, { owner: owner, items: g, fee: tx.fee.fee, allowComputeBudget: true }); };
+            return W.signAndSend(tx.message, ep.chain, r, check).then(function (sig) {
+              status("Transaction " + (i + 1) + " sent. Waiting for confirmation\u2026");
+              return R.confirm(r, sig).then(function () { results.push({ sig: sig, tx: tx, ok: true }); });
+            });
           });
         });
       });
