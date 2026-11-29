@@ -26,6 +26,7 @@
     var b = $("ds-cluster"); b.hidden = false;
     b.textContent = cluster === "devnet" ? "Devnet mode: reads and transactions use Solana devnet (api.devnet.solana.com). Devnet SOL has no value."
       : "Local test mode: reads and transactions use a local test validator.";
+    $("ds-proxy").hidden = true; $("ds-scan-how").hidden = true;
     $("ds-privacy").textContent = cluster === "devnet" ? "Lookups go from your browser to Solana's devnet RPC." : "Lookups go to the local test validator.";
   }
 
@@ -35,6 +36,8 @@
     state.busy = true; state.owner = owner; state.mode = mode; state.built = null;
     ["ds-results", "ds-summary", "ds-sim", "ds-done"].forEach(function (id) { show(id, false); });
     var ep; try { ep = endpoint(); } catch (e) { state.busy = false; status(e.message, "err"); return; }
+    state.ep = ep;
+    $("ds-proxy").hidden = !ep.scanProxy;
     $("ds-privacy").textContent = ep.custom ? "Lookups go from your browser to the RPC URL you entered (" + ep.label + ")."
       : cluster === "mainnet" ? "Lookups go from your browser to PublicNode's Solana RPC." : $("ds-privacy").textContent;
     status("Reading token accounts for " + short(owner) + "\u2026");
@@ -49,6 +52,18 @@
     }, function (e) {
       status("The scan stopped: " + (e && e.message ? e.message : "the RPC did not answer") + ". Try again, or add your own RPC URL.", "err");
     }).then(function () { state.busy = false; });
+  }
+
+  // What this scan covered, in words: never "full" unless the full token-account list was read.
+  function coverageText(res) {
+    var quick = "this scan checked " + R.COMMON_MINTS.length + " widely held tokens and the wallet's " + res.historyRead +
+      " most recent transactions through PublicNode and may miss older accounts.";
+    if (res.full) return res.method === "full-proxy"
+      ? "Full scan: every token account this wallet holds, listed through our server from Helius's Solana RPC."
+      : "Full scan: every token account this wallet holds, listed by " + (state.ep ? state.ep.label : "your RPC") + ".";
+    if (res.fallback) return "Quick scan: our full-scan service " + (res.fallbackReason === "busy" ? "is busy right now" : "didn't answer") +
+      ", so " + quick + " Scan again in a minute for the complete list, or add your own RPC URL above.";
+    return "Quick scan: this RPC doesn't list token accounts, so " + quick + " For the complete list, add an RPC URL that does.";
   }
 
   var GROUPS = [
@@ -70,9 +85,8 @@
     if (res.solUsd && t.emptyRent > 0n) sub += " \u00b7 about $" + (Number(C.lamportsToSol(t.emptyRent)) * res.solUsd).toFixed(2);
     fig.appendChild(el("span", "ds-figure-s", sub));
     var cov = $("ds-coverage");
-    cov.hidden = res.full;
-    if (!res.full) cov.textContent = "Quick scan: PublicNode lists token accounts only with a personal key, so this scan checked " + R.COMMON_MINTS.length +
-      " widely held tokens and your " + res.historyRead + " most recent transactions. For the complete list, add your own RPC URL above and scan again.";
+    cov.hidden = false; cov.className = "fine ds-coverage" + (res.full ? " ds-cov-full" : " ds-cov-quick");
+    cov.textContent = coverageText(res);
     var host = $("ds-groups"); host.textContent = "";
     GROUPS.forEach(function (g) {
       var rows = res.items.filter(function (it) { return it.group === g[0]; });
@@ -136,17 +150,17 @@
     line.appendChild(document.createTextNode("You get "));
     line.appendChild(el("strong", null, sol(net)));
     line.appendChild(document.createTextNode(" back, "));
-    line.appendChild(el("strong", null, fee > 0n ? "service fee " + sol(fee) : "service fee: none"));
+    line.appendChild(el("strong", null, fee > 0n ? "service fee " + sol(fee) : skipped ? "service fee: waived" : "service fee: none"));
     box.appendChild(line);
     var dl = el("dl", "ds-dl");
     function pair(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
     pair("Accounts to close", String(items.length) + (burns.length ? " (" + burns.length + " with a burn first)" : ""));
     pair("Transactions", String(groups.length) + " \u00b7 network fee about " + sol(BigInt(groups.length) * 5000n));
     pair("Rent goes to", state.mode === "wallet" ? "your connected wallet " + short(state.owner) : "the wallet that owns them, " + short(state.owner));
-    pair("Service fee", burns.length ? (fee > 0n ? "1% of the rent from the " + burns.length + " burned account" + (burns.length === 1 ? "" : "s") : "none")
+    pair("Service fee", burns.length ? (fee > 0n ? "1% of the rent from the " + burns.length + " burned account" + (burns.length === 1 ? "" : "s") : skipped ? "waived" : "none")
       : "none. Keep 100% of your reclaimed SOL");
     box.appendChild(dl);
-    if (skipped) box.appendChild(el("p", "fine", "The 1% fee is left out of this sweep because it is below the minimum a new Solana account needs."));
+    if (skipped) box.appendChild(el("p", "fine ds-waived", groups.length === 1 ? "Service fee waived on this transaction." : "Service fee waived on these transactions."));
     var btn = $("ds-check");
     if (state.mode !== "wallet") {
       btn.textContent = "Connect this wallet to close"; btn.disabled = false;
@@ -231,11 +245,11 @@
   }
   function renderDone(results, err) {
     show("ds-done", true);
-    var got = 0n, fee = 0n; results.forEach(function (x) { got += x.tx.fee.net; fee += x.tx.fee.fee; });
+    var got = 0n, fee = 0n, skipped = false; results.forEach(function (x) { got += x.tx.fee.net; fee += x.tx.fee.fee; if (x.tx.fee.skipped) skipped = true; });
     var fig = $("ds-done-figure"); fig.textContent = "";
     fig.appendChild(el("span", "ds-figure-k", results.length ? "Back in your wallet" : "Nothing was closed"));
     fig.appendChild(el("strong", "ds-figure-v", sol(got)));
-    fig.appendChild(el("span", "ds-figure-s", results.length + " transaction" + (results.length === 1 ? "" : "s") + " confirmed \u00b7 " + (fee > 0n ? "service fee " + sol(fee) : "service fee: none")));
+    fig.appendChild(el("span", "ds-figure-s", results.length + " transaction" + (results.length === 1 ? "" : "s") + " confirmed \u00b7 " + (fee > 0n ? "service fee " + sol(fee) : skipped ? "service fee: waived" : "service fee: none")));
     var list = $("ds-donelist"); list.textContent = "";
     results.forEach(function (x, i) {
       var li = el("li", "ds-tx good");

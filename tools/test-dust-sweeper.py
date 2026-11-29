@@ -68,6 +68,8 @@ class DustSweeperPage(unittest.TestCase):
         body = visible(self.html)
         self.assertIn("Solana on-chain data, read via Solana RPC.", body)
         self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", body)
+        self.assertIn("Full scans go through our server to Helius's Solana RPC; your address is not stored.", body)
+        self.assertIn("If that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         self.assertIn("Keep 100% of your reclaimed SOL", body)
         self.assertIn("Burned tokens are gone for good", body)
@@ -130,6 +132,25 @@ class DustSweeperPage(unittest.TestCase):
         for bad in ("signAndSend", "buildTx", "simulate", "classify("):
             self.assertNotIn(bad, hero)
         self.assertNotIn("getTokenAccountsByOwner", hero)
+
+    def test_fee_waived_wording(self):
+        app = self.js["dust-app.js"]
+        self.assertIn('"Service fee waived on this transaction."', app)
+        visible_copy = visible(self.html) + " " + " ".join(js_strings(self.js[n]) for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"))
+        for bad in (r"unfunded", r"\bempty (sales|fee) (wallet|account)", r"(sales|fee) (wallet|account) (is|was) empty", r"holds? 0 SOL",
+                    r"minimum a new Solana account", r"has no SOL", r"\bnot funded\b"):
+            self.assertIsNone(re.search(bad, visible_copy, re.I), bad)
+        self.assertIn('skipped = "fee-waived"', self.js["dust-core.js"])
+
+    def test_full_scan_proxy(self):
+        rpc = self.js["dust-rpc.js"]
+        self.assertEqual(sum(src.count("api.solwhalelabs.com") for src in self.js.values()), 1)
+        self.assertIn('var SCAN_PROXY = "https://api.solwhalelabs.com/rpc/scan";', rpc)
+        csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
+        self.assertIn("https:", csp.split("connect-src", 1)[1].split(";", 1)[0])   # covers https://api.solwhalelabs.com
+        app = self.js["dust-app.js"]
+        self.assertIn('"Quick scan: our full-scan service "', app)
+        self.assertIn("ds-proxy", app)
 
     def test_json_ld(self):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html)

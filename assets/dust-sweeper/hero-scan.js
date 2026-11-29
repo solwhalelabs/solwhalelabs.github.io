@@ -39,7 +39,8 @@
         out.appendChild(el("span", "dsh-k", "No empty token accounts found"));
         out.appendChild(el("span", "dsh-s", t.dustCount ? t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s") + " can be burned and closed." : "Open the sweeper to see every account and what it holds."));
       }
-      if (!res.full) out.appendChild(el("span", "dsh-note", "Quick scan of widely held tokens and recent activity."));
+      out.appendChild(el("span", "dsh-note", res.full ? "Full scan of every token account in this wallet."
+        : "Quick scan of widely held tokens and recent activity. The sweeper page has the details."));
       var go = el("a", "btn btn-light dsh-go", t.emptyCount ? "Review and close" : "Open the Dust Sweeper");
       go.href = href + "?" + q + "scan=1"; out.appendChild(go);
     }, function () {

@@ -248,8 +248,9 @@
 
   // ---- fee math (BigInt lamports) ----
   // Fee = floor(sum of rent from burned-and-closed dust accounts * 1%). Empty accounts and wrapped SOL add nothing.
-  // salesLamports: the Sales account's current balance. If it is 0 and the fee alone cannot open the account
-  // (below the 890,880-lamport minimum), the transfer would fail, so the fee is skipped for that transaction.
+  // salesLamports: the Sales account's current balance. Safety net: if it is 0 and the fee alone is below the
+  // 890,880-lamport account minimum, the transfer would fail the whole transaction, so the fee is waived for it.
+  // The page only says "Service fee waived on this transaction."
   function feeFor(items, salesLamports) {
     var base = 0n, empties = 0n, wsol = 0n;
     items.forEach(function (it) {
@@ -259,7 +260,7 @@
     });
     var fee = (base * FEE_BPS_DUST) / BPS + (empties * FEE_BPS_EMPTY) / BPS;
     var skipped = null;
-    if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < RENT_EXEMPT_EMPTY_ACCOUNT) { fee = 0n; skipped = "sales-unfunded"; }
+    if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < RENT_EXEMPT_EMPTY_ACCOUNT) { fee = 0n; skipped = "fee-waived"; }
     var gross = base + empties + wsol;
     return { feeBase: base, fee: fee, gross: gross, net: gross - fee, emptyRent: empties, wsolLamports: wsol, skipped: skipped };
   }

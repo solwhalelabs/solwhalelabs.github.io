@@ -15,10 +15,15 @@
 })(typeof self !== "undefined" ? self : this, function (C) {
   "use strict";
 
+  // Full-scan service: the SolWhale order worker's read-only proxy (POST /rpc/scan), which forwards only
+  // getTokenAccountsByOwner (Token, Token-2022) and getMultipleAccounts to Helius with its server-side key.
+  // The one place this URL is set. It accepts only the solwhalelabs.com and swl-preview.pages.dev origins.
+  var SCAN_PROXY = "https://api.solwhalelabs.com/rpc/scan";
+  var SCAN_PROXY_CHUNK = 100;     // the proxy accepts up to 100 accounts per getMultipleAccounts
   var ENDPOINTS = {
-    // PublicNode answers getTokenAccountsByOwner only with a personal token (HTTP 403 without one), so the
-    // keyless default goes straight to the quick scan instead of logging a refused request.
-    mainnet: { url: "https://solana-rpc.publicnode.com", chain: "solana:mainnet", label: "PublicNode", indexed: false },
+    // Mainnet: full scan through SCAN_PROXY. Everything else (and the quick scan if the proxy fails) uses
+    // PublicNode, which answers getTokenAccountsByOwner only with a personal token, so it is never asked for it.
+    mainnet: { url: "https://solana-rpc.publicnode.com", chain: "solana:mainnet", label: "PublicNode", indexed: false, scanProxy: SCAN_PROXY },
     devnet: { url: "https://api.devnet.solana.com", chain: "solana:devnet", label: "Solana devnet" },
     // Local test validator, reached only through the test server on the same origin (never on the live site).
     localnet: { url: "/__localnet-rpc", chain: "solana:localnet", label: "local test validator" }
@@ -58,7 +63,8 @@
     }
     if (cluster === "localnet" && !/^(localhost|127\.0\.0\.1)$/.test(hostname || "")) cluster = "mainnet";
     var e = ENDPOINTS[cluster] || ENDPOINTS.mainnet;
-    return { url: e.url, chain: e.chain, label: e.label, custom: false, cluster: ENDPOINTS[cluster] ? cluster : "mainnet", indexed: e.indexed !== false };
+    return { url: e.url, chain: e.chain, label: e.label, custom: false, cluster: ENDPOINTS[cluster] ? cluster : "mainnet", indexed: e.indexed !== false,
+      scanProxy: e.scanProxy || null };
   }
   function clusterFromSearch(search) {
     var m = /[?&]cluster=([a-z]+)/.exec(search || "");
@@ -71,13 +77,13 @@
       if (!READ[method]) return Promise.reject(C.DustError("method not allowed: " + method));
       attempt = attempt || 0;
       var ctl = typeof AbortController === "function" ? new AbortController() : null;
-      var t = ctl ? setTimeout(function () { ctl.abort(); }, 25000) : null;
+      var t = ctl ? setTimeout(function () { ctl.abort(); }, endpoint.timeoutMs || 25000) : null;
       return f(endpoint.url, { method: "POST", headers: { "content-type": "application/json" }, credentials: "omit",
         body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: method, params: params || [] }), signal: ctl ? ctl.signal : undefined })
         .then(function (r) {
           return r.text().then(function (txt) {
             var j = null; try { j = JSON.parse(txt); } catch (e) { /* not JSON */ }
-            if (r.status === 429 && attempt < 4) return sleep(600 * (attempt + 1)).then(function () { return call(method, params, attempt + 1); });
+            if (r.status === 429 && !endpoint.noRetry && attempt < 4) return sleep(600 * (attempt + 1)).then(function () { return call(method, params, attempt + 1); });
             if (j && j.error) { var er = C.DustError(j.error.message || "rpc error", "rpc"); er.rpcCode = j.error.code; er.httpStatus = r.status; er.data = j.error.data; throw er; }
             if (!r.ok) { var e2 = C.DustError("RPC answered HTTP " + r.status, "rpc-http"); e2.httpStatus = r.status; throw e2; }
             return j ? j.result : null;
@@ -85,7 +91,12 @@
         })
         .finally(function () { if (t) clearTimeout(t); });
     }
-    return { call: call, endpoint: endpoint };
+    return { call: call, endpoint: endpoint, fetchImpl: f };
+  }
+  // The full-scan proxy as an rpc: no 429 retries (any failure means "use the quick scan now"), shorter timeout.
+  function proxyRpc(rpc) {
+    var u = rpc.endpoint.scanProxy;
+    return u ? makeRpc({ url: u, chain: rpc.endpoint.chain, label: "SolWhale full scan", cluster: rpc.endpoint.cluster, noRetry: true, timeoutMs: 15000 }, rpc.fetchImpl) : null;
   }
 
   function chunks(a, n) { var out = []; for (var i = 0; i < a.length; i += n) out.push(a.slice(i, i + n)); return out; }
@@ -100,20 +111,56 @@
       return rpc.call("getMultipleAccounts", [c, { encoding: encoding || "jsonParsed", commitment: "confirmed" }]).then(function (r) { return r.value; });
     }).then(function (parts) { var out = []; parts.forEach(function (p) { out = out.concat(p); }); return out; });
   }
+  // Through the proxy (100 per call) when the full scan used it; any chunk it fails falls back to the plain RPC.
+  function getAccountsVia(proxy, rpc, addrs, encoding) {
+    if (!proxy) return getAccounts(rpc, addrs, encoding);
+    return pool(chunks(addrs, SCAN_PROXY_CHUNK), 2, function (c) {
+      return proxy.call("getMultipleAccounts", [c, { encoding: encoding || "jsonParsed", commitment: "confirmed" }]).then(function (r) {
+        if (!r || !Array.isArray(r.value) || r.value.length !== c.length) throw C.DustError("bad proxy answer");
+        return r.value;
+      }).catch(function () { return getAccounts(rpc, c, encoding); });
+    }).then(function (parts) { var out = []; parts.forEach(function (p) { out = out.concat(p); }); return out; });
+  }
+  function byOwner(rpc, owner) {
+    return Promise.all([C.PROGRAMS.TOKEN, C.PROGRAMS.TOKEN_2022].map(function (pid) {
+      return rpc.call("getTokenAccountsByOwner", [owner, { programId: pid }, { encoding: "jsonParsed", commitment: "confirmed" }]);
+    })).then(function (rs) {
+      var out = []; rs.forEach(function (r) {
+        if (!r || !Array.isArray(r.value)) throw C.DustError("bad token account list");
+        out = out.concat(r.value);
+      });
+      return out;
+    });
+  }
+  function failReason(e) {
+    if (e && e.httpStatus === 429) return "busy";
+    if (e && e.httpStatus === 403) return "refused";
+    if (e && e.httpStatus >= 500) return "unavailable";
+    if (e && e.httpStatus) return "refused";
+    return "unreachable";
+  }
   function isRefused(e) {
     var m = String((e && e.message) || "");
     return (e && (e.httpStatus === 403 || e.httpStatus === 401)) || /indexed|personal token|blocked|forbidden|not allowed|not supported|disabled|excluded/i.test(m);
   }
 
-  // Token accounts owned by `owner`. Full list when the RPC answers getTokenAccountsByOwner; otherwise
-  // common-mint associated accounts plus accounts seen in the wallet's recent transactions.
+  // Token accounts owned by `owner`.
+  //  - mainnet: full list through the scan proxy (method "full-proxy"); if the proxy fails for any reason
+  //    (network, 403, 429, 5xx, a bad answer), the quick scan through PublicNode, marked fallback: true.
+  //  - an RPC that answers getTokenAccountsByOwner (devnet, a custom URL): full list from it directly.
+  //  - otherwise: common-mint associated accounts plus accounts seen in the wallet's recent transactions.
   function listTokenAccounts(rpc, owner, onStep) {
-    var progs = [C.PROGRAMS.TOKEN, C.PROGRAMS.TOKEN_2022];
+    var proxy = proxyRpc(rpc);
+    if (proxy) {
+      return byOwner(proxy, owner).then(function (out) {
+        return { accounts: out, full: true, method: "full-proxy", proxy: proxy };
+      }, function (e) {
+        if (onStep) onStep("partial");
+        return partialList(rpc, owner).then(function (l) { l.fallback = true; l.fallbackReason = failReason(e); return l; });
+      });
+    }
     if (rpc.endpoint.indexed === false) { if (onStep) onStep("partial"); return partialList(rpc, owner); }
-    return Promise.all(progs.map(function (pid) {
-      return rpc.call("getTokenAccountsByOwner", [owner, { programId: pid }, { encoding: "jsonParsed", commitment: "confirmed" }]);
-    })).then(function (rs) {
-      var out = []; rs.forEach(function (r) { out = out.concat((r && r.value) || []); });
+    return byOwner(rpc, owner).then(function (out) {
       return { accounts: out, full: true, method: "getTokenAccountsByOwner" };
     }, function (e) {
       if (!isRefused(e)) throw e;
@@ -155,9 +202,9 @@
 
   function extOf(list, name) { var x = (list || []).filter(function (e) { return e && e.extension === name; })[0]; return x ? (x.state || {}) : null; }
 
-  function readMints(rpc, mints) {
+  function readMints(rpc, mints, proxy) {
     var info = {};
-    return getAccounts(rpc, mints, "jsonParsed").then(function (vals) {
+    return getAccountsVia(proxy, rpc, mints, "jsonParsed").then(function (vals) {
       vals.forEach(function (v, i) {
         var m = mints[i], p = v && v.data && v.data.parsed, inf = p && p.type === "mint" ? p.info : null;
         if (!inf) { info[m] = null; return; }
@@ -170,7 +217,7 @@
       var need = mints.filter(function (m) { return info[m] && !info[m].name; });
       var nftish = mints.filter(function (m) { return info[m] && Number(info[m].decimals) === 0; });
       return Promise.all([Promise.all(need.map(C.metadataAddress)), Promise.all(nftish.map(C.editionAddress))]).then(function (pdas) {
-        return Promise.all([getAccounts(rpc, pdas[0], "base64"), getAccounts(rpc, pdas[1], "base64")]).then(function (r) {
+        return Promise.all([getAccountsVia(proxy, rpc, pdas[0], "base64"), getAccountsVia(proxy, rpc, pdas[1], "base64")]).then(function (r) {
           r[0].forEach(function (v, i) {
             var ns = v && v.owner === C.PROGRAMS.METADATA ? C.parseMetadataNameSymbol(C.fromBase64(v.data[0])) : null;
             if (ns) { info[need[i]].name = ns.name; info[need[i]].symbol = ns.symbol; }
@@ -208,7 +255,7 @@
       var mints = []; list.accounts.forEach(function (a) { var m = a.account.data.parsed.info.mint; if (mints.indexOf(m) < 0) mints.push(m); });
       step("mints");
       return Promise.all([
-        mints.length ? readMints(rpc, mints) : Promise.resolve({}),
+        mints.length ? readMints(rpc, mints, list.proxy || null) : Promise.resolve({}),
         cluster === "mainnet" ? solUsd(rpc) : Promise.resolve(null),
         rpc.call("getBalance", [C.SALES_SOL, { commitment: "confirmed" }]).then(function (r) { return BigInt(r.value); }, function () { return null; })
       ]).then(function (r) {
@@ -220,6 +267,7 @@
         var order = { empty: 0, wsol: 1, dust: 2, balance: 3, nft: 4, blocked: 5 };
         items.sort(function (x, y) { return (order[x.group] - order[y.group]) || (x.lamports < y.lamports ? 1 : x.lamports > y.lamports ? -1 : 0); });
         return { owner: owner, items: items, full: list.full, method: list.method, historyRead: list.historyRead || 0,
+          fallback: !!list.fallback, fallbackReason: list.fallbackReason || null,
           salesLamports: r[2], solUsd: sol, totals: totals(items) };
       });
     });
@@ -262,7 +310,7 @@
     return poll();
   }
 
-  return { ENDPOINTS: ENDPOINTS, COMMON_MINTS: COMMON_MINTS, endpointFor: endpointFor, clusterFromSearch: clusterFromSearch,
+  return { ENDPOINTS: ENDPOINTS, SCAN_PROXY: SCAN_PROXY, COMMON_MINTS: COMMON_MINTS, endpointFor: endpointFor, clusterFromSearch: clusterFromSearch,
     makeRpc: makeRpc, scan: scan, totals: totals, simulate: simulate, confirm: confirm, isRefused: isRefused,
     listTokenAccounts: listTokenAccounts, readMints: readMints, priceFor: priceFor };
 });
