@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -95,8 +94,8 @@
 <script src="/assets/wallet.js" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="page-hero"><div class="wrap"><span class="kicker">Sample report</span><h1>Sample Contract Check report: Aave V4 position managers</h1><p class="lead">An example of the report you receive. We reviewed published Aave V4 code on our own initiative; Aave did not ask for this review and is not connected to SolWhale Labs.</p></div></section>
-<section class="section"><div class="wrap-narrow prose"><p>This is a showcase of the SolWhale Contract Check report format. We reviewed source-available code ourselves, without being asked. Aave did not ask for it, has not seen it, and has no connection to us or to this document. It is <strong>not</strong> a client report, and it is not a client testimonial. We are a new team with no client track record. Nothing in this sample is an undisclosed vulnerability: we found no Medium or higher issue, and the informational notes below are about rounding dust in code that three published third-party reviews already cover, and about test failures that are test problems, not contract problems.</p>
+<section class="page-hero"><div class="wrap"><span class="kicker">Sample report</span><h1>Sample Contract Check report: Aave V4 position managers</h1><p class="lead">An example of the report you receive, in the same format every Contract Check follows.</p></div></section>
+<section class="section"><div class="wrap-narrow prose"><p>Sample: we reviewed Aave V4&rsquo;s published code on our own initiative. Aave did not request or endorse this review. Nothing in this sample is an undisclosed vulnerability: we found no Medium or higher issue, and the informational notes below are about rounding dust in code that three published third-party reviews already cover, and about test failures that are test problems, not contract problems.</p>
 <p>---</p>
 <h2>Aave V4 position managers: Contract Check report (sample)</h2>
 <h2>1. Header</h2>
@@ -152,9 +151,9 @@
 <ul><li>The core <code>Spoke</code> liquidation logic and the premium (risk-premium) math in depth.</li><li>The access manager, hub configurator and spoke configurator (admin-only, trusted).</li><li>A handler-based invariant campaign across all three position managers at once.</li><li>Mutation testing and formal verification.</li><li>Economic, governance and off-chain review.</li><li>Any deployed instance. We read source code only.</li></ul>
 <h2>9. Limitations</h2>
 
-<ul><li>Time-boxed and scope-limited to the seven files at the commit above. Other files, other commits and any deployment may differ.</li><li>Limits. No Medium or higher finding in this scope does not mean none exist.</li><li>No economic or off-chain review.</li><li>Source only: no transactions sent, nothing deployed, no keys or funds touched, no contact with the project.</li><li>Severity is a judgement. We are a new team with no client track record.</li></ul>
+<ul><li>Time-boxed and scope-limited to the seven files at the commit above. Other files, other commits and any deployment may differ.</li><li>Limits. No Medium or higher finding in this scope does not mean none exist.</li><li>No economic or off-chain review.</li><li>Source only: no transactions sent, nothing deployed, no keys or funds touched, no contact with the project.</li><li>Severity is a judgement.</li></ul>
 <h2>10. Follow-up</h2>
-<p>This is a sample, so there is no follow-up round. To request a review of your own code, use the on-page Request a Contract Check form. We do not take orders by email. See the tiers and intake pages.</p>
+<p>This is a sample, so there is no follow-up round. To request a review of your own code, use the on-page Request a Contract Check form, so we get everything we need. See the tiers and intake pages.</p>
 <p>SolWhale Labs</p>
       <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a Contract Check</a></p>
     
@@ -170,8 +169,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -181,20 +180,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -207,7 +208,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -224,11 +225,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

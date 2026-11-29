@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -95,23 +94,13 @@
 <script src="/assets/wallet.js" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="page-hero"><div class="wrap"><span class="kicker">Registry</span><h1>Checked by SolWhale Labs</h1><p class="lead">Projects that chose to list their Contract Check review. Each entry shows the exact commit, the date, what was in scope and whether each finding is fixed.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="kicker">Registry</span><h1>Contract Check registry</h1><p class="lead">Projects that chose to list their Contract Check review. Each entry shows the exact commit, the date, what was in scope and whether each finding is fixed.</p></div></section>
 <section class="section"><div class="wrap-narrow prose"><p class="note">A list of the code we have reviewed, with the exact commit or contract address, the date, what was in scope, and whether each finding has been fixed. Listing is opt-in: a project is here only because it asked to be. <strong><a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a></strong>. A listing says only that we read this code at this commit or address on this date. It says nothing about any other version, and it does not replace a full review by an established firm.</p>
-<article class="card cc-entry" id="SWL-2026-001"><div class="card-body"><div class="card-top"><span class="badge">Self-review (our own code)</span></div><h2>solwhale-watch-pay (SolWhale Labs)</h2><p class="cc-reviewer"><strong>Reviewer:</strong> SolWhale Labs</p><p class="cc-wording"><strong><a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a></strong>.</p><dl class="cc-dl"><dt>Entry</dt><dd>SWL-2026-001</dd><dt>Exact commit</dt><dd><code class="oc-break">4093f5b3628d7512a46bda1cac5f456f57055e12</code> in <a href="https://github.com/solwhalelabs/solwhale-watch-pay">solwhalelabs/solwhale-watch-pay</a></dd><dt>Date</dt><dd>2026-11-28 (Asia/Nicosia)</dd><dt>Findings</dt><dd>Critical 0, High 1, Medium 3, Low 4, Informational 4</dd><dt>Report</dt><dd>Not published</dd></dl><p>Counts are from the first full review, of a pre-publication tree. The High finding (F-01) was present only in a local, never-published commit; it was never in the published repository, and its absence was confirmed at published commit 4093f5b3628d7512a46bda1cac5f456f57055e12. It is not a published bug that was later patched. Critical to Low findings from that review are not open at this commit. Three Informational items remain: F-09 accepted as is, and F-10 and F-12 acknowledged.</p><h3>In scope</h3><ul><li><code>solwhale_pay/ (Python verifier, all modules)</code> (1549 lines)</li><li><code>config/product.json</code> (102 lines)</li><li><code>site/ (app.js, index.html, style.css, config.json; vendored qrcode.js not counted)</code> (492 lines)</li><li><code>tests/</code> (1138 lines)</li></ul><p class="muted">Not covered: formal verification, fuzzing, economic review, live reads of mainnet accounts, wallet software used by buyers, the fulfilment tool that paid orders are handed to, vendored qrcode.js, and every commit after this one. The first full review was static and covered an earlier local tree; this commit was covered by narrower re-checks.</p><h3>Findings and status</h3><div class="cc-table"><table><thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Note</th></tr></thead><tbody><tr><td>F-01</td><td>High</td><td>Never published</td><td>This finding was present only in a local, never-published commit. It was never in the published repository. Its absence was confirmed at published commit 4093f5b3628d7512a46bda1cac5f456f57055e12. It is not a published bug that was later patched.</td></tr><tr><td>F-02</td><td>Medium</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-03</td><td>Medium</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-04</td><td>Medium</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-05</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-06</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-07</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-08</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-09</td><td>Informational</td><td>Accepted as is</td><td></td></tr><tr><td>F-10</td><td>Informational</td><td>Acknowledged</td><td></td></tr><tr><td>F-11</td><td>Informational</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-12</td><td>Informational</td><td>Acknowledged</td><td></td></tr></tbody></table></div><p class="muted">This listing covers only commit <code>4093f5b</code>. Later commits were not reviewed.</p></div></article>
+<article class="card cc-entry" id="SWL-2026-001"><div class="card-body"><div class="card-top"><span class="badge">Self-review (our own code)</span></div><h2>solwhale-watch-pay (SolWhale Labs)</h2><p class="cc-reviewer"><strong>Reviewer:</strong> SolWhale Labs</p><p class="cc-wording"><strong><a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a></strong>.</p><dl class="cc-dl"><dt>Entry</dt><dd>SWL-2026-001</dd><dt>Exact commit</dt><dd><code class="oc-break">4093f5b3628d7512a46bda1cac5f456f57055e12</code> in <a href="https://github.com/solwhalelabs/solwhale-watch-pay">solwhalelabs/solwhale-watch-pay</a></dd><dt>Date</dt><dd>2026-11-28 (Asia/Nicosia)</dd><dt>Findings</dt><dd>Critical 0, High 1, Medium 3, Low 4, Informational 4</dd><dt>Report</dt><dd>Not published</dd></dl><p>Counts are from the first full review, of a pre-publication tree. The High finding (F-01) was found and fixed before the code was ever published (confirmed absent at published commit <code>4093f5b</code>). Critical to Low findings from that review are not open at this commit. Three Informational items remain: F-09 accepted as is, and F-10 and F-12 acknowledged.</p><h3>In scope</h3><ul><li><code>solwhale_pay/ (Python verifier, all modules)</code> (1549 lines)</li><li><code>config/product.json</code> (102 lines)</li><li><code>site/ (app.js, index.html, style.css, config.json; vendored qrcode.js not counted)</code> (492 lines)</li><li><code>tests/</code> (1138 lines)</li></ul><p class="muted">Not covered: formal verification, fuzzing, economic review, live reads of mainnet accounts, wallet software used by buyers, the fulfilment tool that paid orders are handed to, vendored qrcode.js, and every commit after this one. The first full review was static and covered an earlier local tree; this commit was covered by narrower re-checks.</p><h3>Findings and status</h3><div class="cc-table"><table><thead><tr><th>ID</th><th>Severity</th><th>Status</th><th>Note</th></tr></thead><tbody><tr><td>F-01</td><td>High</td><td>Never published</td><td></td></tr><tr><td>F-02</td><td>Medium</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-03</td><td>Medium</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-04</td><td>Medium</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-05</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-06</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-07</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-08</td><td>Low</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-09</td><td>Informational</td><td>Accepted as is</td><td></td></tr><tr><td>F-10</td><td>Informational</td><td>Acknowledged</td><td></td></tr><tr><td>F-11</td><td>Informational</td><td>Fixed (re-checked)</td><td></td></tr><tr><td>F-12</td><td>Informational</td><td>Acknowledged</td><td></td></tr></tbody></table></div><p class="muted">This listing covers only commit <code>4093f5b</code>. Later commits were not reviewed.</p></div></article>
 <h2>Registry rules</h2>
-<h3>1. Who may be listed</h3>
-<ol><li><strong>Opt-in only, off by default.</strong> A client is listed only after <strong>both</strong> are on file: (1) they tick the registry opt-in checkbox on the Request a Contract Check form (unticked by default), and (2) they give a <strong>written confirmation</strong>, typed into the required confirmation box on the Request a Contract Check form (it appears when they tick the opt-in box), that names the project, the exact commit or contract address, and the fact that they agree to a registry entry. The checkbox alone is not enough. Silence, a payment, or a verbal yes is not an opt-in.</li><li><strong>Keep the opt-in record on file.</strong> We store the checkbox state and the written confirmation separately, outside the registry. The registry entry never shows the client's email, Telegram handle or any other contact detail. The entry records only that an opt-in is on file and its date.</li><li>The client can withdraw at any time by email to <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. We remove the entry within 2 business days.</li><li>We never list a client who has not asked to be listed, and we never list a project because we think it looks good in the list.</li><li>We list only reviews we actually delivered as written reports. A review we declined or that was refunded before delivery is never listed.</li></ol>
-<h3>2. What an entry says</h3>
-<p>Every entry has these fields, and no others are shown on the page except the label and the delisting note:</p>
-<div class="cc-table"><table><thead><tr><th>Field</th><th>Meaning</th></tr></thead><tbody><tr><td>Project</td><td>The project's name as it is known.</td></tr><tr><td>Exact commit or contract address</td><td>The one commit hash (full 40 characters) or one contract address, with chain, that was reviewed. Never a branch name, a range, or "latest".</td></tr><tr><td>Date</td><td>The date of the report, with the time zone used.</td></tr><tr><td>Scope</td><td>The files or contracts reviewed, with line counts, and what was out of scope.</td></tr><tr><td>Findings summary</td><td>Counts by severity: Critical, High, Medium, Low, Informational. A plain-language sentence is allowed. No exploit details for anything not yet fixed.</td></tr><tr><td>Status</td><td>Fixed or unfixed, per the rule in part 3.</td></tr><tr><td>Report link</td><td>A link to the published version of the report, if the client agreed to publish it. Otherwise the field says "not published". We never publish a report without the client's written yes.</td></tr><tr><td>Reviewer</td><td>A visible field. For work done by this team: <strong>SolWhale Labs</strong>.</td></tr></tbody></table></div>
-<h4>Required wording</h4>
-<ul><li>Every entry and every badge carries this exact badge text: <strong><a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a></strong>, linked to <a href="/contract-check/process/">how a Contract Check works</a>.</li><li>Never use, in any registry copy, badge, alt text, tweet or page, any word, grade, tick or shield that says or implies the code is secure, approved or without risk.</li><li>Never say "no vulnerabilities". Say "no Medium or higher findings in the reviewed scope" if that is true.</li><li>No client count, "trusted by", testimonials or ranking. We are a new team and do not claim a track record.</li></ul>
-<h3>3. Fixed and unfixed</h3>
-<ul><li>A finding may be marked <strong>fixed</strong> only after <strong>we re-check the fix commit</strong> and record that commit's hash. The re-check covers only the finding and the files it touches.</li><li>Until then, every finding is <strong>unfixed</strong> (or <strong>acknowledged</strong>, if the client replied but has not changed the code, or <strong>disputed</strong>, if we and the client disagree and both views are noted in the report).</li><li>If the client says "fixed" and gives no fix commit, the status stays unfixed.</li><li>A re-check that finds the fix incomplete leaves the finding unfixed and says why.</li><li>The badge always points at the <strong>reviewed commit or address</strong>, not at the fix commit. A fix commit gets its own re-check line, not a new badge, unless we do a new review and a new entry.</li><li>Unfixed Critical or High findings: we list the entry as "unfixed" and show counts only. We do not publish detail, location or a proof until the client has had 90 days after delivery to fix, and only if the client agrees. We never publish an exploit for a live contract.</li></ul>
-<h3>4. Delisting</h3>
-<p>We remove ("delist") an entry, and say so on the page, if:</p>
-<ol><li>The badge or text is used on a <strong>different commit, a different contract address, a fork, or a later version</strong> than the one in the entry, or the badge is placed on the live checkout, the hub, or any deployed app (the badge appears on the registry page only).</li><li>The client <strong>edits the claims</strong>: drops the disclaimer, adds wording that implies the code is secure or approved, hides the unfixed status, or says the review covers more than the scope.</li><li>The client states or implies that SolWhale Labs guarantees, insures or certifies anything.</li><li>The client withdraws, or the opt-in record is found to be invalid.</li><li>We find our own error that changes the findings. We then correct the entry or delist it.</li></ol>
-<p>Process: we email the client with the reason and 5 business days to fix the misuse, unless the misuse is serious (a false claim that the code is secure), in which case we delist first and email at the same time. A delisted entry stays on a "delisted" notice for 30 days: project name and a short reason, without the report.</p>
+<p>A project is listed only if it asks to be. We list the exact commit reviewed, and remove a listing on request.</p>
+<p>A listing never says the code is secure or approved, and a finding is marked fixed only after we re-check the fix commit. The full opt-in and delisting rules are on <a href="/contract-check/process/">how a request works</a>.</p>
+<aside class="card cc-sample-note"><div class="card-body"><div class="card-top"><span class="badge">Sample, unsolicited</span></div><h2>Aave V4 position managers (sample, not a registry entry)</h2><p>We reviewed Aave V4&rsquo;s published code on our own initiative, at commit <code>cdacec5</code>, on 28 Nov 2026. Aave did not request or endorse this review, so it is not listed as an entry. Result: no Medium or higher findings in the reviewed scope; 4 Informational notes.</p><p><a href="/contract-check/sample-report/">Read the sample review</a></p></div></aside>
       <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a Contract Check</a></p>
     
 </div></section>
@@ -126,8 +115,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -137,20 +126,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -163,7 +154,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -180,11 +171,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

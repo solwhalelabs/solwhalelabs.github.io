@@ -180,13 +180,13 @@ PAGE_META = {
     "sample-report": {
         "kicker": "Sample report",
         "h1": "Sample Contract Check report: Aave V4 position managers",
-        "lead": "An example of the report you receive. We reviewed published Aave V4 code on our own initiative; Aave did not ask for this review and is not connected to SolWhale Labs.",
+        "lead": "An example of the report you receive, in the same format every Contract Check follows.",
         "title": "Sample Contract Check report",
         "desc": "A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.",
     },
     "registry": {
         "kicker": "Registry",
-        "h1": "Checked by SolWhale Labs",
+        "h1": "Contract Check registry",
         "lead": "Projects that chose to list their Contract Check review. Each entry shows the exact commit, the date, what was in scope and whether each finding is fixed.",
         "title": "Contract Check registry",
         "desc": "Projects that opted in to list their Contract Check review: exact commit or address, review date, scope and the fix status of each finding.",
@@ -468,15 +468,106 @@ SITE_COPY = [
 ]
 
 
-def site_copy(doc):
+# Content audit r4 (CONTENT-AUDIT.md P0-2, P0-4, P0-5, P1-14, P1-15; CEO-approved copy). Same rule as above: the
+# approved public-v3 sources stay unedited; the published pages get the fixed copy at build time.
+LATE_NEW = "Paid after your order expired? Send us the transaction ID and we will match it."
+SITE_COPY += [
+    # P0-4: no accounts on this site; no "handled by hand"
+    ("from on-chain confirmation), we deliver it or credit your account.", "from on-chain confirmation), we deliver it or credit you for a future Contract Check."),
+    (", and late payments are handled by hand.", ". " + LATE_NEW),
+    # P0-5: sample report, one disclosure, no "new team" line
+    ("<p>This is a showcase of the SolWhale Contract Check report format. We reviewed source-available code ourselves, without being asked. Aave did not ask for it, has not seen it, and has no connection to us or to this document. It is <strong>not</strong> a client report, and it is not a client testimonial. We are a new team with no client track record. Nothing in this sample",
+     "<p>Sample: we reviewed Aave V4&rsquo;s published code on our own initiative. Aave did not request or endorse this review. Nothing in this sample"),
+    ("<li>Severity is a judgement. We are a new team with no client track record.</li>", "<li>Severity is a judgement.</li>"),
+    # P1-14: plain process copy
+    ("We do not take orders by email. The form asks for:", "Requests go through the form, so we get everything we need. The form asks for:"),
+    ("use the on-page Request a Contract Check form. We do not take orders by email.", "use the on-page Request a Contract Check form, so we get everything we need."),
+    ("use the on-page Request a Contract Check form; we do not take orders by email.", "use the on-page Request a Contract Check form, so we get everything we need."),
+    ("form. We do not take orders by email. For general questions:", "form, so we get everything we need. For general questions:"),
+    ("We reply in the product, within 1 business day,", "We reply on your order page within 1 business day,"),
+    (" A Custom quote is reviewed before you see it.", ""),
+    ("<li><strong>Overpayments:</strong> email <strong>support@solwhalelabs.com</strong>.</li>", "<li><strong>Paid too much?</strong> Email <strong>support@solwhalelabs.com</strong> with your order ID and we&rsquo;ll credit the difference toward a future Contract Check.</li>"),
+    ("Pay with a plain transfer to the Sales address shown at checkout.", "Pay with a plain transfer to the SolWhale Labs address shown at checkout."),
+    ("(see A6)", "(see What we decline)"),
+    ("<h2>A1. Request a Contract Check</h2>", "<h2>Request</h2>"),
+    ("<h2>A2. How we quote</h2>", "<h2>Quote</h2>"),
+    ("<h2>A3. How to pay</h2>", "<h2>Pay</h2>"),
+    ("<h2>A4. What happens next</h2>", "<h2>Delivery</h2>"),
+    ("<h2>A5. Registry listing is opt-in only</h2>", "<h2>Registry</h2>"),
+    ("<h2>A6. What we decline</h2>", "<h2>What we decline</h2>"),
+    ("<h2>A7. Your privacy</h2>", "<h2>Your privacy</h2>"),
+    ("<h2>A8. Contact</h2>", "<h2>Contact</h2>"),
+    ('Listing in the "Checked by SolWhale Labs" registry is off by default.', 'Listing in the Contract Check registry is off by default.'),
+    # P1-15: registry, F-01 said once
+    (" The High finding (F-01) was present only in a local, never-published commit; it was never in the published repository, and its absence was confirmed at published commit 4093f5b3628d7512a46bda1cac5f456f57055e12. It is not a published bug that was later patched.",
+     " The High finding (F-01) was found and fixed before the code was ever published (confirmed absent at published commit <code>4093f5b</code>)."),
+    ("<td>This finding was present only in a local, never-published commit. It was never in the published repository. Its absence was confirmed at published commit 4093f5b3628d7512a46bda1cac5f456f57055e12. It is not a published bug that was later patched.</td>", "<td></td>"),
+]
+
+REPORT_SECTIONS = [
+    ("Header", "the project, repository, exact commit, chain and language, tier, review dates, and the files and line counts in scope."),
+    ("Disclaimer", "what the report is and is not."),
+    ("Summary", "the result in plain language, with a count of findings by severity."),
+    ("Methodology", "how we checked the scope, read the code line by line and ran the tests."),
+    ("Severity scale", "how we rate impact and likelihood, shown below."),
+    ("Findings", "one block per finding, with its location, severity, status, impact, proof and a recommended fix."),
+    ("Tests run", "each command, the number of tests and the result."),
+    ("Not covered", "what the review did not look at."),
+    ("Limitations", "time-boxed and scope-limited, with no promise that the code has no bugs."),
+    ("Follow-up", "one round of questions within 7 days, and one re-check of the listed findings if you send a fix commit within 14 days."),
+]
+
+
+def clean_report_template(doc):
+    """P0-2: the template page shows the layout, not our working instructions or {{placeholders}}."""
+    i = doc.index('<div class="wrap-narrow prose">') + len('<div class="wrap-narrow prose">')
+    j = doc.index('<p class="cc-back">', i)
+    body = doc[i:j]
+    names = [re.sub(r"^\d+\.\s*", "", h) for h in re.findall(r"<h2>(\d+\.[^<]+)</h2>", body)]
+    if not names:          # not the approved template (e.g. a test stub): leave it alone
+        return doc
+    assert names == [n for n, _ in REPORT_SECTIONS], names
+    scale = body[body.index("<h2>5. Severity scale</h2>") + len("<h2>5. Severity scale</h2>"):body.index("<h2>6. Findings</h2>")]
+    items = "".join("<li><strong>%s:</strong> %s</li>" % s for s in REPORT_SECTIONS)
+    new = ("<p>Every Contract Check report follows the same %s sections, so you always know where to find scope, findings and limits.</p>\n"
+           '<ol class="cc-sections">%s</ol>\n'
+           '<p>See a finished example: <a href="/contract-check/sample-report/">sample review of Aave V4</a>.</p>\n'
+           "<h2>Severity scale</h2>%s      " % ("ten", items, scale))
+    return doc[:i] + new + doc[j:]
+
+
+REGISTRY_RULES_NEW = ('<h2>Registry rules</h2>\n'
+                      "<p>A project is listed only if it asks to be. We list the exact commit reviewed, and remove a listing on request.</p>\n"
+                      "<p>A listing never says the code is secure or approved, and a finding is marked fixed only after we re-check the fix commit. "
+                      'The full opt-in and delisting rules are on <a href="/contract-check/process/">how a request works</a>.</p>\n'
+                      '<aside class="card cc-sample-note"><div class="card-body"><div class="card-top"><span class="badge">Sample, unsolicited</span></div>'
+                      "<h2>Aave V4 position managers (sample, not a registry entry)</h2>"
+                      "<p>We reviewed Aave V4&rsquo;s published code on our own initiative, at commit <code>cdacec5</code>, on 28 Nov 2026. "
+                      "Aave did not request or endorse this review, so it is not listed as an entry. Result: no Medium or higher findings in the reviewed scope; 4 Informational notes.</p>"
+                      '<p><a href="/contract-check/sample-report/">Read the sample review</a></p></div></aside>\n')
+
+
+def registry_fix(doc):
+    if "<h2>Registry rules</h2>" not in doc:   # not the approved rules (e.g. a test stub)
+        return doc
+    i = doc.index("<h2>Registry rules</h2>")
+    j = doc.index('<p class="cc-back">', i)
+    return doc[:i] + REGISTRY_RULES_NEW + "      " + doc[j:]
+
+
+def site_copy(doc, slug=None):
     for a, b in SITE_COPY:
         doc = doc.replace(a, b)
+    if slug == "report-template":
+        doc = clean_report_template(doc)
+    if slug == "registry":
+        doc = registry_fix(doc)
     return doc
 
 
 def publish(docs):
     """Write pages only if every in-memory check passes. Otherwise write nothing and exit."""
-    docs = {slug: site_copy(doc) for slug, doc in docs.items()}
+    docs = {slug: site_copy(doc, slug) for slug, doc in docs.items()}
     bad = problems(docs)
     if bad:
         sys.exit("Nothing written. Fix the source copy first:\n  " + "\n  ".join(bad))
