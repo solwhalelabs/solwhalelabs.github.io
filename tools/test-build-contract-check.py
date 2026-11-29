@@ -2,7 +2,8 @@
 """Checks for tools/build-contract-check.py: all five pages are checked before any is written,
 and a rebuild never overwrites a redirect stub such as contract-check/terms/.
 Run: CC_SOURCES=<dir with the approved Markdown> python3 tools/test-build-contract-check.py
-(standard library only; works on a temp copy; the two source tests are skipped without CC_SOURCES)"""
+(standard library only; works on a temp copy; the two source tests are skipped without CC_SOURCES).
+Also checks that 'guaranteed' writes nothing, and that all five rendered pages pass tools/site.py --check."""
 import hashlib
 import importlib.util
 import shutil
@@ -34,6 +35,7 @@ class BuildContractCheck(unittest.TestCase):
         self.tmp = Path(tempfile.mkdtemp())
         shutil.copytree(ROOT / "contract-check", self.tmp / "contract-check")
         shutil.copytree(ROOT / "tools", self.tmp / "tools")
+        shutil.copytree(ROOT / "_partials", self.tmp / "_partials")
         self.b = load(self.tmp)
 
     def tearDown(self):
@@ -84,6 +86,44 @@ class BuildContractCheck(unittest.TestCase):
         art = lambda t: t[t.index('<article class="card cc-entry"'):t.index("</article>", t.index('<article class="card cc-entry"'))]
         self.assertEqual(art(body), art(com))
         self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', art(body))
+
+
+    def test_guaranteed_writes_nothing(self):
+        docs = self.clean_docs()
+        self.assertEqual(self.b.problems(docs), [])
+        docs["sample-report"] = docs["sample-report"].replace("Plain text.", "This result is guaranteed.")
+        before = digests(self.tmp)
+        with self.assertRaises(SystemExit) as cm:
+            self.b.publish(docs)
+        self.assertIn("Nothing written", str(cm.exception))
+        self.assertTrue(any("guaranteed" in x.lower() for x in str(cm.exception).splitlines()), cm.exception)
+        self.assertEqual(digests(self.tmp), before)
+
+    def test_site_checks_run_in_memory(self):
+        docs = self.clean_docs()
+        docs["process"] = docs["process"].replace("/assets/site.css", "/assets/swl.css")
+        bad = self.b.problems(docs)
+        self.assertTrue(any("process" in x and "stylesheet" in x for x in bad), bad)
+
+    def test_all_five_pages_pass_site_check(self):
+        docs = self.clean_docs()
+        self.assertEqual(len(docs), 5)
+        self.assertEqual(self.b.problems(docs), [])
+        check_root = Path(tempfile.mkdtemp())
+        try:
+            for slug, doc in docs.items():
+                target = check_root / "contract-check" / slug / "index.html"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(doc)
+            import subprocess
+            proc = subprocess.run(
+                [sys.executable, str(ROOT / "tools" / "site.py"), "--check", str(check_root)],
+                capture_output=True, text=True,
+            )
+            self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+            self.assertIn("OK", proc.stdout)
+        finally:
+            shutil.rmtree(check_root)
 
 
 if __name__ == "__main__":
