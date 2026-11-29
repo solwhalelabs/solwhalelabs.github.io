@@ -164,6 +164,13 @@
     return out;
   }
 
+  // audit-10 r3: display helpers (assets/addr-ui.js) in the page; the same file under Node for tests.
+  function addrUi() {
+    if (global && global.SWLAddr) return global.SWLAddr;
+    if (typeof require === "function") { try { return require("../assets/addr-ui.js"); } catch (e) { /* fall through */ } }
+    return null;
+  }
+
   function formatUiAmount(supply, decimals) {
     var s = supply.toString();
     if (!decimals) return s;
@@ -313,7 +320,7 @@
             results.push({
               item: it,
               label: LABELS.MATCH,
-              reason: "This address is a token mint. Supply: " + mint.supply + ". Decimals: " + mint.decimals + ".",
+              reason: "This address is a token mint. Supply: " + (addrUi() ? addrUi().formatAmount(mint.supply) : mint.supply) + " tokens. Decimals: " + mint.decimals + ".",
               slot: slot,
               accountType: "mint",
               owner: acc.owner,
@@ -442,9 +449,11 @@
       title.textContent = kindTitle(r.item.kind);
       value = document.createElement("p");
       value.className = "addr";
-      value.textContent = r.item.value;
+      var ui = addrUi();
+      if (ui && r.item.kind !== "url") ui.addrNodes(document, r.item.value).forEach(function (n) { value.appendChild(n); });
+      else value.textContent = r.item.value;
       reason = document.createElement("span");
-      reason.textContent = r.reason;
+      if (ui) ui.fill(document, reason, r.reason); else reason.textContent = r.reason;
       body.appendChild(badge);
       body.appendChild(document.createTextNode(" "));
       body.appendChild(title);

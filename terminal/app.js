@@ -70,12 +70,11 @@
     return n;
   }
 
-  function para(parent, text) {
-    parent.appendChild(el("p", null, text));
-  }
+  // audit-10 r3: addresses as first4…last4 with a title and Copy, amounts for people (assets/addr-ui.js).
+  var U = window.SWLAddr;
 
-  function shortAddr(a) {
-    return a.slice(0, 4) + ".." + a.slice(-4);
+  function para(parent, text) {
+    parent.appendChild(U.fill(document, el("p", null, null), text));
   }
 
   function fmtUi(amount, decimals) {
@@ -97,15 +96,15 @@
     out.push("This address is a mint on the " + prog + " program.");
     var supply = fmtUi(info.supply, info.decimals);
     if (supply != null) {
-      out.push("Reported supply is " + supply + " tokens, with " + String(info.decimals) + " decimals.");
+      out.push("Reported supply is " + U.formatAmount(supply) + " tokens, with " + String(info.decimals) + " decimals.");
     }
     if (info.mintAuthority) {
-      out.push("A mint authority is set (" + shortAddr(info.mintAuthority) + "), so new tokens can still be minted.");
+      out.push("A mint authority is set (" + info.mintAuthority + "), so new tokens can still be minted.");
     } else {
       out.push("No mint authority is set, so the supply cannot be increased by a mint authority.");
     }
     if (info.freezeAuthority) {
-      out.push("A freeze authority is set (" + shortAddr(info.freezeAuthority) + "), so token accounts for this mint can be frozen.");
+      out.push("A freeze authority is set (" + info.freezeAuthority + "), so token accounts for this mint can be frozen.");
     } else {
       out.push("No freeze authority is set.");
     }
@@ -149,7 +148,11 @@
     out.replaceChildren();
     out.appendChild(el("h2", null, title));
     lines.forEach(function (t) { para(out, t); });
-    if (addr) out.appendChild(el("p", "addr", addr));
+    if (addr) {
+      var a = el("p", "addr", null);
+      U.addrNodes(document, addr).forEach(function (n) { a.appendChild(n); });
+      out.appendChild(a);
+    }
     if (footnote) para(out, footnote);
   }
 
@@ -169,7 +172,7 @@
         account = result && result.value;
         if (!account) {
           showLines("No account found", [
-            "Solana returned no account at " + shortAddr(addr) + ". The address may be unused, or it may be a new account that has not been funded."
+            "Solana returned no account at this address. It may be unused, or it may be a new account that has not been funded."
           ], null, addr);
           return;
         }
@@ -188,11 +191,11 @@
           if (account.owner === SYSTEM_PROGRAM) {
             lines.push("This address is owned by the System Program, which is the usual owner for a wallet.");
           } else {
-            lines.push("This account is owned by program " + shortAddr(account.owner) + ".");
+            lines.push("This account is owned by program " + account.owner + ".");
           }
           var lamports = parts[0] && parts[0].value;
           if (typeof lamports === "number") {
-            lines.push("Reported SOL balance is " + (lamports / 1e9).toLocaleString(undefined, { maximumFractionDigits: 9 }) + " SOL.");
+            lines.push("Reported SOL balance is " + U.formatAmount(U.fromBaseUnits(String(lamports), 9)) + " SOL.");
           } else {
             lines.push("The SOL balance was not checked.");
           }

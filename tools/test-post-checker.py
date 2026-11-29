@@ -127,7 +127,8 @@ class PostCheckerPage(unittest.TestCase):
             page_scripts.append(src.group(1))
         self.assertIn("/post-checker/post-checker.js", page_scripts)
         self.assertIn("/assets/nav.js", page_scripts)
-        allowed = {"/post-checker/post-checker.js", "/assets/nav.js", "/assets/wallet.js"}
+        allowed = {"/post-checker/post-checker.js", "/assets/nav.js", "/assets/wallet.js", "/assets/addr-ui.js"}   # audit-10 r3: display helpers
+        self.assertLess(page_scripts.index("/assets/addr-ui.js"), page_scripts.index("/post-checker/post-checker.js"))
         self.assertTrue(set(page_scripts) <= allowed, page_scripts)
 
     def test_nfa_only_in_footer_and_not_in_page_copy(self):
