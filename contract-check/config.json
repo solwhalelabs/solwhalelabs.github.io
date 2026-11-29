@@ -1,7 +1,7 @@
 {
   "_comment": "Contract Check checkout config for this page. Prices and refund terms mirror config/contract_check.json in solwhale-watch-pay; each product carries its own Contract Check refund terms. allow_quoted lets a signed Custom quote set the amount, within the caps below.",
   "service": "contract_check",
-  "turnstile_sitekey": "REPLACE_WITH_TURNSTILE_SITEKEY",
+  "turnstile_sitekey": "0x4AAAAAAGXrz6JsAL2CJ2zI",
   "cluster": "mainnet-beta",
   "recipient": "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H",
   "usdc_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",

@@ -131,8 +131,8 @@ class ContractCheckPage(unittest.TestCase):
             form = re.search(r'<form id="' + form_id + r'".*?</form>', self.html, re.S).group(0)
             self.assertIn('<div class="swl-turnstile" id="' + box_id + '" hidden></div>', form)
         self.assertLess(self.html.index("/solwhale-watch-pay/assets/turnstile.js"), self.html.index("/contract-check/cc.js"))
-        # the site key is a config placeholder; the browser never handles a secret
-        self.assertEqual(self.cfg["turnstile_sitekey"], "REPLACE_WITH_TURNSTILE_SITEKEY")
+        # the public site key (not a secret) is set; the browser never handles a secret
+        self.assertEqual(self.cfg["turnstile_sitekey"], "0x4AAAAAAGXrz6JsAL2CJ2zI")
         self.assertNotRegex(self.js + self.html, r"(?i)turnstile_secret|secret\s*[:=]")
         # token is sent on both order requests; the widget is waited for and mounted
         self.assertIn("body.turnstile_token = O.turnstileToken(form);", self.js)
