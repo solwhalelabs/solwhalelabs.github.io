@@ -76,6 +76,10 @@ class ContractCheckPage(unittest.TestCase):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)
         self.assertIn("script-src 'self' https://challenges.cloudflare.com;", csp)   # Turnstile only
+        # The checkout reads payment status through PublicNode, so the page says so once, as its own line.
+        note = "Payment status is checked from your browser through PublicNode's Solana RPC."
+        self.assertEqual(self.html.count(note), 1)
+        self.assertIn('<p class="muted small" id="cc-rpc-note">' + note + "</p>", self.html)
 
     def test_registry_entry(self):
         r = (CC / "registry" / "index.html").read_text()
