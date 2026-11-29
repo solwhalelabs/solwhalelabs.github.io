@@ -24,6 +24,12 @@ class RequestForm(unittest.TestCase):
             self.assertIn("<span>%s</span>" % label, REQ)
         self.assertIn('id="rq-band-set" hidden', REQ)   # price bands only after "Paid"
 
+    def test_wallet_health_check_cost_is_neutral(self):
+        # Safety r4 N5: no implied price promise for an item that is not planned yet.
+        whc = [r for r in DATA["requests"] if r["id"] == "wallet-health-check"][0]
+        self.assertEqual(whc["cost"], "Price set once it is planned")
+        self.assertRegex(BOARD, r'id="wallet-health-check".*?<span class="rq-cost">Price set once it is planned</span>')
+
     def test_never_posts_to_the_order_intake(self):
         # Until POST /request is deployed, nothing on this page talks to the order service or the checkout.
         for bad in ("api.solwhalelabs.com", "/order", "/contract-check", "fetch(", "XMLHttpRequest", "sendBeacon", "/assets/checkout/"):

@@ -7,7 +7,7 @@
       "id": "wallet-health-check",
       "title": "Wallet Health Check",
       "description": "One read-only scan that shows token approvals, dust and empty accounts in your wallet, next to the Dust Sweeper.",
-      "cost": "No charge",
+      "cost": "Price set once it is planned",
       "status": "Reviewing",
       "estimate": null,
       "target": null,

@@ -17,7 +17,8 @@ PAGE = ROOT / "requests" / "index.html"
 START, END = "<!-- swl:requests:start -->", "<!-- swl:requests:end -->"
 
 STATUSES = ["Received", "Reviewing", "Planned", "In build", "Live", "Not planned"]
-COSTS = ["No charge", "Paid"]
+# "Price set once it is planned": neutral, no promise either way (Safety r4 N5).
+COSTS = ["No charge", "Paid", "Price set once it is planned"]
 SOURCES = ["From our roadmap", "From a request"]
 FIELDS = {"id", "title", "description", "cost", "status", "estimate", "target", "source", "reason"}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}")
