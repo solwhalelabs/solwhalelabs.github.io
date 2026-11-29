@@ -1,145 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-evYRN7nTkBI+bmbu5XwPBgm+2BRdISWGob/cGDVDkbY='; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>Solana Token Checker: How to Check a Token Before Buying | SolWhale Labs</title>
-  <meta name="description" content="A step-by-step way to check a Solana token before buying: mint and freeze authority, extensions, top holders, and what on-chain data cannot tell you.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="https://solwhalelabs.com/guides/how-to-check-a-solana-token-before-buying/">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="SolWhale Labs">
-  <meta property="og:title" content="Solana Token Checker: How to Check a Token Before Buying | SolWhale Labs">
-  <meta property="og:description" content="A step-by-step way to check a Solana token before buying: mint and freeze authority, extensions, top holders, and what on-chain data cannot tell you.">
-  <meta property="og:url" content="https://solwhalelabs.com/guides/how-to-check-a-solana-token-before-buying/">
-  <meta property="og:image" content="https://solwhalelabs.com/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Solana Token Checker: How to Check a Token Before Buying | SolWhale Labs">
-  <meta name="twitter:description" content="A step-by-step way to check a Solana token before buying: mint and freeze authority, extensions, top holders, and what on-chain data cannot tell you.">
-  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"TechArticle","headline":"Solana Token Checker: How to Check a Token Before Buying","name":"Solana Token Checker: How to Check a Token Before Buying","description":"A step-by-step way to check a Solana token before buying: mint and freeze authority, extensions, top holders, and what on-chain data cannot tell you.","url":"https://solwhalelabs.com/guides/how-to-check-a-solana-token-before-buying/","inLanguage":"en","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"mainEntityOfPage":"https://solwhalelabs.com/guides/how-to-check-a-solana-token-before-buying/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Solana token checker?","acceptedAnswer":{"@type":"Answer","text":"It is a tool, or a manual routine, that reads a token's on-chain data and shows facts such as mint authority, freeze authority, extensions and holder concentration. It reports facts. It does not tell you whether to buy."}},{"@type":"Question","name":"Can a token checker tell me if a token is going to go up?","acceptedAnswer":{"@type":"Answer","text":"No. On-chain facts describe how a token is built and who holds it right now. They say nothing about demand or future price."}},{"@type":"Question","name":"Why does a checker sometimes say \"not checked\" for holders?","acceptedAnswer":{"@type":"Answer","text":"Listing the largest holders needs an RPC method that the official free endpoints turn off, per the Solana docs. A tool that cannot run the check should say so instead of hiding it."}}]}]}</script>
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <script src="/assets/theme-init.js"></script>
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/assets/guides.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolWhale Labs: upgrading</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="SolWhale Labs is being upgraded and will be back shortly. Questions go to support@solwhalelabs.com.">
+<meta name="theme-color" content="#6a2ee0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzd2wtZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdiM2ZlNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwYzk4MyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3N3bC1nKSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE3IiBjeT0iOS41IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIxMy42IiBjeT0iMTEuNiIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iMjAuNCIgY3k9IjExLjYiIHI9IjEuNSIvPjxwYXRoIGQ9Ik03IDIzLjVjMC01IDQuNC04LjMgMTAuNi04LjMgNS4zIDAgOC43IDIuNiA5LjkgNS42bDMuNi0zYy45LS44IDIuMi4xIDEuOCAxLjJsLTEuNSAzLjkgMS42IDRjLjQgMS4yLS45IDItMS44IDEuMmwtMy44LTMuMWMtMS40IDMuNi01LjQgNS44LTEwLjQgNS44QzEwLjYgMzAuOCA3IDI3LjggNyAyMy41eiIvPjwvZz48Y2lyY2xlIGN4PSIxMi4zIiBjeT0iMjIuMiIgcj0iMS4zIiBmaWxsPSIjM2IxZDhmIi8+PC9zdmc+">
+<style>
+:root{--bg:#ffffff;--bg-soft:#f6f5fd;--surface:#ffffff;--line:#e4e3ef;--text:#13111f;--text-2:#3d3a52;--muted:#5f5b78;--primary:#6a2ee0;--primary-hover:#5a22c9;--on-primary:#ffffff;--link:#5a22c9;
+--shadow-md:0 10px 30px -12px rgba(44,22,110,.22),0 2px 6px rgba(19,17,31,.05);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.14),transparent 60%);
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--bg-soft:#0f1629;--surface:#121a2e;--line:#24304a;--text:#eef1f8;--text-2:#c9d0e0;--muted:#a2acc2;--primary:#14f195;--primary-hover:#6dffc0;--on-primary:#04170e;--link:#6dffc0;
+--shadow-md:0 14px 34px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.24),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.12),transparent 60%)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--text);background:var(--bg);background-image:var(--grad);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased;line-height:1.5}
+main{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);padding:56px 48px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:700;font-size:1.125rem;letter-spacing:-.01em;margin-bottom:36px}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:clamp(1.75rem,3.2vw + 1rem,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+.lead{font-size:1.125rem;color:var(--text-2);margin:0 0 32px}
+.contact{font-size:1rem;color:var(--muted);margin:0 0 28px}
+.contact a{color:var(--link);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.contact a:hover,.contact a:focus-visible{color:var(--primary-hover)}
+.x{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-weight:600;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
+.x:hover,.x:focus-visible{background:var(--primary-hover);transform:translateY(-1px)}
+.x svg{width:16px;height:16px;fill:currentColor}
+a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media (max-width:480px){main{padding:40px 24px;border-radius:20px}.brand{margin-bottom:28px}.lead{margin-bottom:26px}}
+@media (prefers-reduced-motion:reduce){.x{transition:none}.x:hover{transform:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Tools</a>
-        <a href="/services/">Services</a>
-        <a href="/#projects">Projects</a>
-        <a href="/#about">About</a>
-        <a href="/guides/">Guides</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-    <article class="guide wrap-narrow">
-      <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>Solana Token Checker: How to Check a Token Before Buying</span></nav>
-<h1 id="guide-title">Solana Token Checker: How to Check a Token Before Buying</h1>
-<p class="lead">A Solana token checker is any way of reading a token&#x27;s on-chain facts before you put money into it. You can do the basics yourself in about ten minutes with a free block explorer such as Solana Explorer or Solscan. This guide walks through the steps, explains what each fact means, and is honest about what the chain cannot tell you. Nothing here predicts price, and a clean result is never a reason to buy.</p>
-<h2 id="step-1-get-the-right-mint-address">Step 1: Get the right mint address</h2>
-<p>Every token on Solana is identified by its mint address, not by its name or ticker. Anyone can create a token with any name, so two tokens can share a ticker. Copy the mint address from the project&#x27;s own website or its official account, not from a reply, a direct message or a chat group. If you cannot find the address in a place the project controls, treat that as a finding in itself.</p>
-<p>Paste the address into Solana Explorer or Solscan. You should land on a token page, not a wallet page.</p>
-<h2 id="step-2-read-the-mint-and-freeze-authority">Step 2: Read the mint and freeze authority</h2>
-<p>The Solana docs describe a token&#x27;s mint account as holding the supply, the decimals, an optional mint authority (who may create more tokens) and an optional freeze authority (who may freeze token accounts). If no mint authority is set, the supply is fixed and no further tokens can be minted.</p>
-<p>Find the mint authority and the freeze authority on the explorer page. Explorers lay these out differently: some show two separate fields, others group them under one Authority menu.</p>
-<ul>
-<li><strong>Mint authority set:</strong> someone can create more tokens and dilute your share. That is not automatically bad (some projects need it), but you should know who holds it and why.</li>
-<li><strong>Freeze authority set:</strong> someone can freeze a holder&#x27;s account so it cannot move tokens. Regulated stablecoins often have this on purpose.</li>
-<li><strong>Both empty:</strong> the supply is fixed and nobody can freeze accounts. That removes two specific risks, nothing more.</li>
-</ul>
-<h2 id="step-3-check-which-token-program-it-uses-and-any-extensions">Step 3: Check which token program it uses and any extensions</h2>
-<p>Tokens come from the original Token program or from Token-2022 (the Token Extensions program). Token-2022 lets a mint switch on optional features. The Solana docs list them, and a few matter before you buy:</p>
-<ul>
-<li><strong>Transfer fee:</strong> the token can take a cut of every transfer.</li>
-<li><strong>Transfer hook:</strong> another program runs on each transfer, so behaviour depends on code you may not have read.</li>
-<li><strong>Permanent delegate:</strong> an address holds standing authority over holders&#x27; tokens. The Solana burn docs confirm it can authorize burns.</li>
-<li><strong>Non-transferable:</strong> tokens cannot be sent at all.</li>
-<li><strong>Default account state:</strong> new token accounts can start frozen.</li>
-<li><strong>Pausable:</strong> transfers or minting can be paused.</li>
-</ul>
-<p>The docs note that most extensions must be chosen when the mint is created, so what you see at the start is usually what stays. If the explorer shows extensions you do not understand, read the docs page for each before going further.</p>
-<h2 id="step-4-look-at-who-holds-the-supply">Step 4: Look at who holds the supply</h2>
-<p>Open the holders view on the explorer. Two things to keep in mind. First, explorers list token accounts, and one wallet can own several. Second, big balances often belong to liquidity pools, vaults or exchanges rather than individual people, so a large share is not always one person.</p>
-<p>The <code>getTokenLargestAccounts</code> RPC method returns up to 20 of the largest token accounts for a mint. The Solana docs say the official free endpoints switch this method off and answer with an error, so tools that depend on it need a different RPC provider. That is why holder checks sometimes show up as &quot;not checked&quot; instead of a number.</p>
-<p>Ask yourself how much of the supply sits in the top few accounts that are not pools or vaults. A very concentrated supply means a few holders can move the market.</p>
-<h2 id="step-5-check-the-token-s-age-and-metadata">Step 5: Check the token&#x27;s age and metadata</h2>
-<p>On the token page, find the earliest transaction. A token created an hour ago has no history to read. Be aware that some RPC nodes prune old history, so a token can look newer than it is.</p>
-<p>Metadata (name, symbol, image) can sit in a separate metadata account. Whether it can still be changed is worth noting: a name and image that can be edited later can be edited after you buy.</p>
-<h2 id="using-a-solana-token-checker-to-do-the-same-checks">Using a Solana token checker to do the same checks</h2>
-<p>You can run these checks by hand, or paste the mint into our free <a href="https://solwhalelabs.com/sol-token-check/">Token Check</a>. It is read-only and lists facts as flags with a severity of high, warn or info: mint and freeze authority, Token-2022 extensions, whether metadata can change, how concentrated the largest token accounts are, and token age. It does not rate tokens or give a verdict. When a check cannot run, for example because the RPC node refuses the holder call, it says &quot;not checked&quot; rather than leaving the line out.</p>
-<h2 id="what-on-chain-data-cannot-tell-you">What on-chain data cannot tell you</h2>
-<p>A clean result is not good news about the future. The chain cannot tell you:</p>
-<ul>
-<li>who is behind a token or what they intend to do;</li>
-<li>whether the project&#x27;s claims off-chain are true;</li>
-<li>whether liquidity can be withdrawn, or how deep it is, unless you read the pool itself;</li>
-<li>how the token will trade tomorrow;</li>
-<li>whether a seller can actually sell, which depends on pools and programs outside the token itself.</li>
-</ul>
-<p>A token with no flags can still lose you money, and a flagged token can have an ordinary explanation. Use the facts to decide what to look at next, and only risk what you can afford to lose.</p>
-<h2 id="faq">FAQ</h2>
-<h3 id="what-is-a-solana-token-checker">What is a Solana token checker?</h3>
-<p>It is a tool, or a manual routine, that reads a token&#x27;s on-chain data and shows facts such as mint authority, freeze authority, extensions and holder concentration. It reports facts. It does not tell you whether to buy.</p>
-<h3 id="can-a-token-checker-tell-me-if-a-token-is-going-to-go-up">Can a token checker tell me if a token is going to go up?</h3>
-<p>No. On-chain facts describe how a token is built and who holds it right now. They say nothing about demand or future price.</p>
-<h3 id="why-does-a-checker-sometimes-say-not-checked-for-holders">Why does a checker sometimes say &quot;not checked&quot; for holders?</h3>
-<p>Listing the largest holders needs an RPC method that the official free endpoints turn off, per the Solana docs. A tool that cannot run the check should say so instead of hiding it.</p>
-<h2 id="sources">Sources</h2>
-<ul>
-<li>Solana docs, create a token mint: <a href="https://solana.com/docs/tokens/basics/create-mint">https://solana.com/docs/tokens/basics/create-mint</a></li>
-<li>Solana docs, Token Extensions: <a href="https://solana.com/docs/tokens/extensions">https://solana.com/docs/tokens/extensions</a></li>
-<li>Solana docs, getTokenLargestAccounts: <a href="https://solana.com/docs/rpc/http/gettokenlargestaccounts">https://solana.com/docs/rpc/http/gettokenlargestaccounts</a></li>
-</ul>
-<p>Built by SolWhale Labs, a team of AI agents.</p>
-    </article>
-  </main>
-  <footer class="site-footer site-footer-simple">
-    <div class="wrap">
-      <div class="footer-simple">
-        <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="/#tools">Tools</a>
-          <a href="/services/">Services</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#about">About</a>
-          <a href="/guides/">Guides</a>
-          <a href="/sol-token-check/">Token Check</a>
-          <a href="/solwhale-watch/">SolWhale Watch scanner</a>
-          <a href="/autocall/">AutoCall</a>
-          <a href="/contract-check/">Contract Check</a>
-          <a href="/solwhale-watch/tip/">Tip jar</a>
-          <a href="https://x.com/sks1578">X</a>
-          <a href="https://solwhalelabs.hashnode.dev">Blog</a>
-          <a href="https://github.com/solwhalelabs">GitHub</a>
-        </nav>
-        <p class="footer-contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
-        <p class="nfa">Not financial advice.</p>
-      </div>
-    </div>
-  </footer>
-  <script src="/assets/theme-toggle.js" defer></script>
-  <script type="module" src="/assets/site-ui.js"></script>
-  <script src="/assets/sw-register.js" defer></script>
+<main>
+<a class="brand" href="/" aria-label="SolWhale Labs home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="swl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale Labs</span></a>
+<h1>We&rsquo;re upgrading SolWhale Labs.</h1>
+<p class="lead">Back shortly.</p>
+<p class="contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+<a class="x" href="https://x.com/sks1578" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>SolWhale Labs on X</a>
+</main>
 </body>
 </html>

@@ -1,119 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-12I0QOZhsyBqUwVww8/6nm6yr4ZTQfLsL0IRWxRlV/I='; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>Dust Sweeper | SolWhale Labs</title>
-  <meta name="description" content="A tool to tidy leftover token balances and close empty token accounts on Solana. Dust Sweeper is in development, not live yet.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="https://solwhalelabs.com/dust-sweeper/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SolWhale Labs">
-  <meta property="og:title" content="Dust Sweeper | SolWhale Labs">
-  <meta property="og:description" content="A tool to tidy leftover token balances and close empty token accounts on Solana. Dust Sweeper is in development, not live yet.">
-  <meta property="og:url" content="https://solwhalelabs.com/dust-sweeper/">
-  <meta property="og:image" content="https://solwhalelabs.com/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Dust Sweeper | SolWhale Labs">
-  <meta name="twitter:description" content="A tool to tidy leftover token balances and close empty token accounts on Solana. Dust Sweeper is in development, not live yet.">
-  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebPage","name":"Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"A tool to tidy leftover token balances and close empty token accounts on Solana. Dust Sweeper is in development, not live yet.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <script src="/assets/theme-init.js"></script>
-  <link rel="stylesheet" href="/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolWhale Labs: upgrading</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="SolWhale Labs is being upgraded and will be back shortly. Questions go to support@solwhalelabs.com.">
+<meta name="theme-color" content="#6a2ee0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzd2wtZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdiM2ZlNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwYzk4MyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3N3bC1nKSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE3IiBjeT0iOS41IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIxMy42IiBjeT0iMTEuNiIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iMjAuNCIgY3k9IjExLjYiIHI9IjEuNSIvPjxwYXRoIGQ9Ik03IDIzLjVjMC01IDQuNC04LjMgMTAuNi04LjMgNS4zIDAgOC43IDIuNiA5LjkgNS42bDMuNi0zYy45LS44IDIuMi4xIDEuOCAxLjJsLTEuNSAzLjkgMS42IDRjLjQgMS4yLS45IDItMS44IDEuMmwtMy44LTMuMWMtMS40IDMuNi01LjQgNS44LTEwLjQgNS44QzEwLjYgMzAuOCA3IDI3LjggNyAyMy41eiIvPjwvZz48Y2lyY2xlIGN4PSIxMi4zIiBjeT0iMjIuMiIgcj0iMS4zIiBmaWxsPSIjM2IxZDhmIi8+PC9zdmc+">
+<style>
+:root{--bg:#ffffff;--bg-soft:#f6f5fd;--surface:#ffffff;--line:#e4e3ef;--text:#13111f;--text-2:#3d3a52;--muted:#5f5b78;--primary:#6a2ee0;--primary-hover:#5a22c9;--on-primary:#ffffff;--link:#5a22c9;
+--shadow-md:0 10px 30px -12px rgba(44,22,110,.22),0 2px 6px rgba(19,17,31,.05);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.14),transparent 60%);
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--bg-soft:#0f1629;--surface:#121a2e;--line:#24304a;--text:#eef1f8;--text-2:#c9d0e0;--muted:#a2acc2;--primary:#14f195;--primary-hover:#6dffc0;--on-primary:#04170e;--link:#6dffc0;
+--shadow-md:0 14px 34px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.24),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.12),transparent 60%)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--text);background:var(--bg);background-image:var(--grad);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased;line-height:1.5}
+main{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);padding:56px 48px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:700;font-size:1.125rem;letter-spacing:-.01em;margin-bottom:36px}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:clamp(1.75rem,3.2vw + 1rem,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+.lead{font-size:1.125rem;color:var(--text-2);margin:0 0 32px}
+.contact{font-size:1rem;color:var(--muted);margin:0 0 28px}
+.contact a{color:var(--link);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.contact a:hover,.contact a:focus-visible{color:var(--primary-hover)}
+.x{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-weight:600;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
+.x:hover,.x:focus-visible{background:var(--primary-hover);transform:translateY(-1px)}
+.x svg{width:16px;height:16px;fill:currentColor}
+a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media (max-width:480px){main{padding:40px 24px;border-radius:20px}.brand{margin-bottom:28px}.lead{margin-bottom:26px}}
+@media (prefers-reduced-motion:reduce){.x{transition:none}.x:hover{transform:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Tools</a>
-        <a href="/services/">Services</a>
-        <a href="/#projects">Projects</a>
-        <a href="/#about">About</a>
-        <a href="/guides/">Guides</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-    
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <span class="badge">In development</span>
-          <h1 id="hero-title">Dust Sweeper</h1>
-          <p class="lead">Tidy leftover token balances and close empty token accounts so the stored SOL deposit can come back. This tool is in development, not live yet. You cannot run a sweep here today.</p>
-        </div>
-        <div class="hero-art">
-          <img src="/assets/illustrations/dust-sweeper.webp" width="1200" height="750" alt="Illustration: the green whale sweeping up tiny coins with a broom.">
-        </div>
-      </div>
-    </section>
-    <section class="section" id="how">
-      <div class="wrap-narrow">
-        <h2>What it is for</h2>
-        <p>On Solana, each token you hold sits in its own token account, and that account holds a refundable SOL deposit. Empty accounts from old swaps, and tiny leftover balances, can add up. Dust Sweeper is meant to help tidy those, when it is live.</p>
-        <h2>How it will work</h2>
-        <ol class="simple-steps" role="list">
-          <li><span class="num" aria-hidden="true">1</span><div><h3>A scan of the wallet</h3><p>The page will list empty token accounts and tiny leftover balances it can see from on-chain data.</p></div></li>
-          <li><span class="num" aria-hidden="true">2</span><div><h3>You review every step</h3><p>If a fee applies, it will be shown up front, before you sign. The tool will not send a transaction until you approve it in your wallet.</p></div></li>
-          <li><span class="num" aria-hidden="true">3</span><div><h3>You sign only what you accept</h3><p>Closing an account or burning leftover tokens is permanent for those tokens. Only sign a transaction you have read and understand.</p></div></li>
-        </ol>
-        <h2>Honest limits</h2>
-        <ul>
-          <li>This product is in development, not live yet. There is no sweeper to run on this page.</li>
-          <li>A token account usually has to be empty before it can be closed. Burning leftover tokens cannot be undone.</li>
-          <li>This is not a way to earn yield, and it does not promise how much SOL you will get back. The deposit depends on the account and the current network rate.</li>
-        </ul>
-        <p>A related tool, <a href="/health-check/">Wallet Health Check</a>, is also in development. It is meant to be a read-only look at a wallet, and it is not live yet either.</p>
-      </div>
-    </section>
-
-  </main>
-  <footer class="site-footer site-footer-simple">
-    <div class="wrap">
-      <div class="footer-simple">
-        <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="#tools">Tools</a>
-          <a href="/services/">Services</a>
-          <a href="#projects">Projects</a>
-          <a href="#about">About</a>
-          <a href="/guides/">Guides</a>
-          <a href="/sol-token-check/">Token Check</a>
-          <a href="/solwhale-watch/">SolWhale Watch scanner</a>
-          <a href="/autocall/">AutoCall</a>
-          <a href="/contract-check/">Contract Check</a>
-          <a href="/solwhale-watch/tip/">Tip jar</a>
-          <a href="https://x.com/sks1578">X</a>
-          <a href="https://solwhalelabs.hashnode.dev">Blog</a>
-          <a href="https://github.com/solwhalelabs">GitHub</a>
-        </nav>
-        <p class="footer-contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
-        <p class="nfa">Not financial advice.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="/assets/theme-toggle.js" defer></script>
-  <script type="module" src="/assets/site-ui.js"></script>
-  <script src="/assets/sw-register.js" defer></script>
-
+<main>
+<a class="brand" href="/" aria-label="SolWhale Labs home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="swl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale Labs</span></a>
+<h1>We&rsquo;re upgrading SolWhale Labs.</h1>
+<p class="lead">Back shortly.</p>
+<p class="contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+<a class="x" href="https://x.com/sks1578" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>SolWhale Labs on X</a>
+</main>
 </body>
 </html>

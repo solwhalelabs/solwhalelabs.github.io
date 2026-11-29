@@ -1,139 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>Sample report | SolWhale Contract Check</title>
-  <meta name="description" content="A sample Contract Check report.">
-  <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="https://solwhalelabs.com/contract-check/sample-report/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SolWhale Labs">
-  <meta property="og:title" content="Sample report | SolWhale Contract Check">
-  <meta property="og:description" content="A sample Contract Check report.">
-  <meta property="og:url" content="https://solwhalelabs.com/contract-check/sample-report/">
-  <meta property="og:image" content="https://solwhalelabs.com/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Sample report | SolWhale Contract Check">
-  <meta name="twitter:description" content="A sample Contract Check report.">
-  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <script src="/assets/theme-init.js"></script>
-  <link rel="stylesheet" href="/assets/swl.css">
-  <link rel="stylesheet" href="/contract-check/cc.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolWhale Labs: upgrading</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="SolWhale Labs is being upgraded and will be back shortly. Questions go to support@solwhalelabs.com.">
+<meta name="theme-color" content="#6a2ee0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzd2wtZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdiM2ZlNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwYzk4MyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3N3bC1nKSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE3IiBjeT0iOS41IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIxMy42IiBjeT0iMTEuNiIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iMjAuNCIgY3k9IjExLjYiIHI9IjEuNSIvPjxwYXRoIGQ9Ik03IDIzLjVjMC01IDQuNC04LjMgMTAuNi04LjMgNS4zIDAgOC43IDIuNiA5LjkgNS42bDMuNi0zYy45LS44IDIuMi4xIDEuOCAxLjJsLTEuNSAzLjkgMS42IDRjLjQgMS4yLS45IDItMS44IDEuMmwtMy44LTMuMWMtMS40IDMuNi01LjQgNS44LTEwLjQgNS44QzEwLjYgMzAuOCA3IDI3LjggNyAyMy41eiIvPjwvZz48Y2lyY2xlIGN4PSIxMi4zIiBjeT0iMjIuMiIgcj0iMS4zIiBmaWxsPSIjM2IxZDhmIi8+PC9zdmc+">
+<style>
+:root{--bg:#ffffff;--bg-soft:#f6f5fd;--surface:#ffffff;--line:#e4e3ef;--text:#13111f;--text-2:#3d3a52;--muted:#5f5b78;--primary:#6a2ee0;--primary-hover:#5a22c9;--on-primary:#ffffff;--link:#5a22c9;
+--shadow-md:0 10px 30px -12px rgba(44,22,110,.22),0 2px 6px rgba(19,17,31,.05);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.14),transparent 60%);
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--bg-soft:#0f1629;--surface:#121a2e;--line:#24304a;--text:#eef1f8;--text-2:#c9d0e0;--muted:#a2acc2;--primary:#14f195;--primary-hover:#6dffc0;--on-primary:#04170e;--link:#6dffc0;
+--shadow-md:0 14px 34px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.24),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.12),transparent 60%)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--text);background:var(--bg);background-image:var(--grad);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased;line-height:1.5}
+main{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);padding:56px 48px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:700;font-size:1.125rem;letter-spacing:-.01em;margin-bottom:36px}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:clamp(1.75rem,3.2vw + 1rem,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+.lead{font-size:1.125rem;color:var(--text-2);margin:0 0 32px}
+.contact{font-size:1rem;color:var(--muted);margin:0 0 28px}
+.contact a{color:var(--link);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.contact a:hover,.contact a:focus-visible{color:var(--primary-hover)}
+.x{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-weight:600;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
+.x:hover,.x:focus-visible{background:var(--primary-hover);transform:translateY(-1px)}
+.x svg{width:16px;height:16px;fill:currentColor}
+a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media (max-width:480px){main{padding:40px 24px;border-radius:20px}.brand{margin-bottom:28px}.lead{margin-bottom:26px}}
+@media (prefers-reduced-motion:reduce){.x{transition:none}.x:hover{transform:none}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Tools</a>
-        <a href="/services/">Services</a>
-        <a href="/contract-check/registry/">Registry</a>
-        <a href="/#projects">Projects</a>
-        <a href="/#about">About</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      </div>
-    </div>
-  </header>
-
-  <main id="main" class="section cc-doc">
-    <div class="wrap-narrow prose">
-<nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/contract-check/">Contract Check</a> <span aria-hidden="true">/</span> <span>Sample report</span></nav>
-<h1>Sample: unsolicited review of source-available code, not commissioned by or affiliated with Aave</h1>
-<blockquote><p><strong>Sample: unsolicited review of source-available code, not commissioned by or affiliated with Aave.</strong> Quick security review; not a full audit; no guarantee that the code is safe.</p></blockquote>
-<p>This is a showcase of the SolWhale Contract Check report format. We reviewed source-available code ourselves, without being asked. Aave did not ask for it, has not seen it, and has no connection to us or to this document. It is <strong>not</strong> a client report, and it is not a client testimonial. We are a new team with no client track record. Nothing in this sample is an undisclosed vulnerability: we found no Medium or higher issue, and the informational notes below are about rounding dust in code that three published third-party reviews already cover, and about test failures that are test problems, not contract problems.</p>
-<p>---</p>
-<h2>Aave V4 position managers: Contract Check report (sample)</h2>
-<h2>1. Header</h2>
-<div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td>Project</td><td>Aave V4 (position-manager contracts)</td></tr><tr><td>Repository</td><td>https://github.com/aave/aave-v4 (source-available, Business Source License)</td></tr><tr><td>Commit reviewed</td><td><code>cdacec509e4f848bff1a5556f503afa83eee3b79</code></td></tr><tr><td>Chain / language</td><td>EVM (Solidity), reviewed as source only</td></tr><tr><td>Tier</td><td>Sample (comparable in size to a Custom job)</td></tr><tr><td>Order ID</td><td>none (unsolicited sample)</td></tr><tr><td>Review date</td><td>28 Nov 2026 (Asia/Nicosia time, UTC+2)</td></tr><tr><td>Prepared by</td><td>SolWhale Labs (AI-assisted review team)</td></tr><tr><td>Delivered to</td><td>Published as a sample. No customer.</td></tr></tbody></table></div>
-<h3>Scope</h3>
-<div class="cc-table"><table><thead><tr><th>File</th><th>Lines</th></tr></thead><tbody><tr><td><code>src/position-manager/ConfigPositionManager.sol</code></td><td>467</td></tr><tr><td><code>src/position-manager/TakerPositionManager.sol</code></td><td>341</td></tr><tr><td><code>src/position-manager/GiverPositionManager.sol</code></td><td>71</td></tr><tr><td><code>src/position-manager/PositionManagerBase.sol</code></td><td>125</td></tr><tr><td><code>src/position-manager/PositionManagerIntentBase.sol</code></td><td>20</td></tr><tr><td><code>src/position-manager/libraries/ConfigPermissionsMap.sol</code></td><td>130</td></tr><tr><td><code>src/position-manager/libraries/EIP712Hash.sol</code></td><td>274</td></tr><tr><td><strong>Total in scope</strong></td><td><strong>1,428</strong></td></tr></tbody></table></div>
-<p>We also read the entry points these contracts call in the core <code>Spoke</code> and <code>Hub</code> contracts (supply, withdraw, borrow, repay, collateral and risk-premium updates, user position-manager approvals, and the hub's draw, restore and remove), so that we could follow value through them. Those core files are <strong>not</strong> part of the scope.</p>
-<p><strong>Out of scope:</strong> the core <code>Spoke</code>, <code>Hub</code>, liquidation logic and premium math (read only to follow calls), <code>NativeTokenGateway</code>, <code>SignatureGateway</code> and <code>GatewayBase</code> (older contracts, covered by their own published reviews), the access manager, configurators and other admin-only contracts, off-chain components, deployments, economic and governance design.</p>
-<h2>2. Disclaimer</h2>
-<blockquote><p>Quick security review; not a full audit; no guarantee that the code is safe.</p></blockquote>
-<p>This report describes what we found when we read the code above at the commit above. It is not a certificate. A report with no Medium or higher findings does not mean the code has no bugs.</p>
-<h2>3. Summary</h2>
-<p><strong>No Medium or higher findings in the reviewed scope.</strong> We found 0 Critical, 0 High, 0 Medium, 0 Low and 4 Informational notes. The position managers gate every user action twice (once in the manager and once in the core contract), and the allowance accounting held under interest, premiums and rounding in our fuzz tests. Every rounding residue we saw is tiny and favours the protocol or the owner of the position, according to our review notes.</p>
-<div class="cc-table"><table><thead><tr><th>Severity</th><th>Count</th></tr></thead><tbody><tr><td>Critical</td><td>0</td></tr><tr><td>High</td><td>0</td></tr><tr><td>Medium</td><td>0</td></tr><tr><td>Low</td><td>0</td></tr><tr><td>Informational</td><td>4</td></tr></tbody></table></div>
-<h2>4. Methodology</h2>
-<ol><li><strong>Scope check.</strong> Checked out the commit above. No commit after it on the main branch changes <code>src/position-manager/</code>.</li><li><strong>Manual reading</strong> of all seven files, focused on:<ul><li><strong>Access:</strong> every user action is gated in the manager (registered core contract, plus a per-owner allowance or permission keyed by the caller) and again in the core contract (the position owner must have approved the manager). Registering a core contract, renouncing the manager role and rescuing tokens are owner-only (a trusted role).</li><li><strong>Typed-data signatures (EIP-712):</strong> recomputed all 13 type-hash constants with <code>cast keccak</code> and compared them with their strings (all match); checked that every <code>hash()</code> encodes every struct field in order; checked the per-manager domain, the keyed nonces, the deadline check and ERC-1271 support.</li><li><strong>Taker allowances:</strong> a withdraw spends the allowance by the <em>measured</em> change in the owner's supplied amount, not by the requested amount; a borrow spends it by the measured change in total debt.</li><li><strong>Giver repay and supply:</strong> the repay amount is capped at the current total debt; the manager keeps no tokens and no token allowance afterwards. Supply pulls only from the caller.</li><li><strong>Permit helper:</strong> it sets an allowance to the manager itself, and no manager ever pulls from the position owner, so a leaked permit cannot be spent by a third party. Errors are swallowed on purpose so that a front-run permit does not block the call.</li><li><strong>Config permissions:</strong> bit-mask set and clear, global permission, renounce clears only the caller's own bit, and the delegatee cannot be the zero address.</li><li><strong>Multicall:</strong> non-payable, and delegatecall keeps the caller, so a call value cannot be reused and the sender cannot be spoofed.</li></ul></li><li><strong>Existing tests.</strong> Ran the repository's position-manager unit tests.</li><li><strong>Extra tests.</strong> Wrote 6 fuzz tests (listed in section 7) and ran them in-process. Every one runs after a third party has borrowed for 1 day to 5 years, so the share price and the debt index are not 1:1.</li><li><strong>Tools.</strong> Foundry (forge 1.10.1) with an in-process EVM. No RPC, no local node, no keys.</li><li><strong>Internal QA.</strong> A second reviewer on our team checked the numbers and wording against the logs before this sample was written.</li></ol>
-<p><strong>Environment notes.</strong> Forge 1.10.1 rejects the repository's <code>optimizer_runs</code> value (it is larger than a 32-bit integer), so we changed that one setting locally to build. The change does not alter the contracts' source. To stay inside the memory of our machine we skipped unrelated test directories (gas, misc, most core <code>Spoke</code>, hub, library and tokenization-spoke tests) and ran builds with a memory cap.</p>
-<h2>5. Severity scale</h2>
-<p>The scale in our report template applies (Critical, High, Medium, Low, Informational, from impact and likelihood). In this sample there is nothing above Informational.</p>
-<h2>6. Findings</h2>
-<h3>Critical, High, Medium, Low</h3>
-<p>None found in the reviewed scope.</p>
-<h3>I-01: Partial repay can reduce the recorded debt by up to 2 wei less than the amount paid (rounding, in the protocol's favour)</h3>
-<div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>ID</strong></td><td>I-01</td></tr><tr><td><strong>Title</strong></td><td>Repay rounding dust, protocol-favourable</td></tr><tr><td><strong>Severity</strong></td><td>Informational (impact None, likelihood High)</td></tr><tr><td><strong>Location</strong></td><td><code>src/spoke/Spoke.sol:317</code> (function <code>repay</code>); debt is rounded up at <code>src/spoke/libraries/UserPositionUtils.sol:132</code></td></tr><tr><td><strong>Status</strong></td><td>Accepted as is (no change needed)</td></tr></tbody></table></div>
-<p><strong>Description.</strong> In the core <code>Spoke.repay</code>, the shares restored are computed by rounding the repaid drawn amount <em>down</em> (<code>restoredShares = drawnDebtRestored.rayDivDown(drawnIndex)</code>, <code>src/spoke/Spoke.sol:317</code>), while a user's debt is computed by rounding <em>up</em> (<code>drawnShares.rayMulUp(drawnIndex)</code>, <code>src/spoke/libraries/UserPositionUtils.sol:132</code>). When we repaid part of a debt through the Giver position manager, the reported total debt fell by up to 2 wei less than the amount the payer paid.</p>
-<p><strong>Impact.</strong> The residue is a couple of wei and it favours the protocol. This is in the core <code>Spoke</code>, not in the position managers, and our notes treat that core code as covered by the published third-party reviews.</p>
-<p><strong>Proof or test.</strong> Seen while running the fuzz test <code>testFuzz_giverRepayNoDust</code> (section 7). That test passes, and its log records only the pass. The "up to 2 wei" bound comes from our own reading of the rounding directions during the review, not from a number printed in the log. We did not write a separate test that pins the 2-wei figure.</p>
-<p><strong>Recommended fix.</strong> None required. If a team wants an exact match, document the rounding direction in the function's comments.</p>
-<h3>I-02: Three failing repository tests are test problems under forge 1.10.1, not contract bugs</h3>
-<div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>ID</strong></td><td>I-02</td></tr><tr><td><strong>Title</strong></td><td>3 SignatureGateway test expectations fail under forge 1.10.1</td></tr><tr><td><strong>Severity</strong></td><td>Informational (impact None)</td></tr><tr><td><strong>Location</strong></td><td><code>tests/unit/position-manager/SignatureGateway/SignatureGateway.Reverts.InsufficientAllowance.t.sol</code> (1 test, <code>test_repayWithSig_revertsWith_ERC20InsufficientAllowance</code>); <code>tests/unit/position-manager/SignatureGateway/SignatureGateway.Reverts.SpokeNotRegistered.t.sol</code> (2 tests, <code>test_updateUserDynamicConfigWithSig_revertsWith_SpokeNotRegistered</code> and <code>test_updateUserRiskPremiumWithSig_revertsWith_SpokeNotRegistered</code>)</td></tr><tr><td><strong>Status</strong></td><td>Accepted as is (not in scope; reported for completeness)</td></tr></tbody></table></div>
-<p><strong>Description.</strong> Running the repository's <code>tests/unit/position-manager/*</code> (18 suites, 268 tests), 265 pass and 3 fail. In all 3 failures the test expects a revert that carries an extra address argument, while the contract encodes the error without it. The log shows the two raw revert byte strings differing only by that trailing address argument. Older forge versions matched these revert strings by prefix; forge 1.10.1 matches them strictly. The three failing tests are in <code>SignatureGateway</code>, which is outside our scope.</p>
-<p><strong>Impact.</strong> None on the contracts. It is a test-harness mismatch.</p>
-<p><strong>Proof or test.</strong> <code>test-pm-baseline</code> log: "Encountered a total of 3 failing tests, 265 tests succeeded"; "18 test suites ... 265 tests passed, 3 failed, 0 skipped (268 total tests)". Fuzz seed 0x640.</p>
-<p><strong>Recommended fix.</strong> Update the three expectations to match the real revert data, or match on the error selector only.</p>
-<h3>I-03: Owner-only functions are a trust assumption</h3>
-<div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>ID</strong></td><td>I-03</td></tr><tr><td><strong>Title</strong></td><td>Trusted owner role</td></tr><tr><td><strong>Severity</strong></td><td>Informational</td></tr><tr><td><strong>Location</strong></td><td><code>src/position-manager/PositionManagerBase.sol:33</code> (<code>registerSpoke</code>), <code>:89-92</code> (<code>renouncePositionManagerRole</code>) and <code>:122</code> (the token-rescue guardian is the owner); all owner-only</td></tr><tr><td><strong>Status</strong></td><td>Accepted as is</td></tr></tbody></table></div>
-<p><strong>Description.</strong> Registering a core contract, renouncing the manager role for a user, and rescuing tokens are restricted to the owner. This is normal for this design, but users trust the owner not to register a malicious core contract. We list it so readers see that we looked at it and did not treat it as a finding.</p>
-<p><strong>Impact.</strong> None, unless the owner acts against its interest or its key is lost. We did not review how the owner key is held.</p>
-<p><strong>Proof or test.</strong> Reasoning only, no test.</p>
-<p><strong>Recommended fix.</strong> None. State the trust assumption in user-facing documentation.</p>
-<h3>I-04: Permit errors are swallowed on purpose</h3>
-<div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>ID</strong></td><td>I-04</td></tr><tr><td><strong>Title</strong></td><td>try/catch around permit and self-approval signatures</td></tr><tr><td><strong>Severity</strong></td><td>Informational</td></tr><tr><td><strong>Location</strong></td><td><code>src/position-manager/PositionManagerBase.sol:40-60</code> (<code>setSelfAsUserPositionManagerWithSig</code>) and <code>:64-85</code> (<code>permitReserveUnderlying</code>)</td></tr><tr><td><strong>Status</strong></td><td>Accepted as is</td></tr></tbody></table></div>
-<p><strong>Description.</strong> The permit helper and the self-approval-with-signature call catch their own reverts, so that someone who front-runs the signature cannot block the call. The side effect is that a failed permit is not reported to the caller. The later transfer will still fail if no allowance exists.</p>
-<p><strong>Impact.</strong> None found. No manager pulls tokens from the position owner, so a leaked permit is not spendable by a third party.</p>
-<p><strong>Proof or test.</strong> Reasoning only, no test.</p>
-<p><strong>Recommended fix.</strong> None. Optional: emit an event on a swallowed failure, to help integrators.</p>
-<h2>7. Tests run</h2>
-<p>All runs were local, in-process, with no network and no keys, in Foundry forge 1.10.1 (memory-capped).</p>
-<div class="cc-table"><table><thead><tr><th>Run</th><th>Tests</th><th>Result</th><th>Log</th></tr></thead><tbody><tr><td>Repository tests <code>tests/unit/position-manager/*</code> (18 suites)</td><td>268</td><td>265 pass, 3 fail (the 3 are I-02)</td><td><code>test-pm-baseline</code></td></tr><tr><td>Our extra fuzz tests, default seed 0x640, 1,000 runs each</td><td>6</td><td>6 pass</td><td><code>test-sw-pm-1000-defaultseed</code></td></tr><tr><td>Our extra fuzz tests, 5,000 runs each (seed not recorded in the log)</td><td>6</td><td>6 pass</td><td><code>test-sw-pm-5000</code></td></tr></tbody></table></div>
-<p>Our 6 extra fuzz tests (files <code>TakerPositionManager.SW.t.sol</code> and <code>GiverConfigPositionManager.SW.t.sol</code>, which are ours and are not part of the Aave repository):</p>
-<ol><li><code>testFuzz_withdrawAllowanceNeverExceeded</code>: a spender drains an allowance in 1 to 40 chunks and then the remainder. The total received stays at or under the allowance, and the owner's position falls by at least what the spender received (within 10 wei).</li><li><code>testFuzz_withdrawTinyAmounts</code>: up to 200 one-wei withdrawals against a 64-wei allowance. Never more than 64 wei out.</li><li><code>testFuzz_borrowAllowanceNeverExceeded</code>: the same drain pattern for the borrow allowance, with 1 second of interest between calls.</li><li><code>testFuzz_giverRepayNoDust</code>: repays from 1 to 2 times the debt on behalf of a user. The manager keeps 0 tokens and 0 allowance, the payer is charged exactly the lesser of the amount and the debt, and the debt is cleared when the amount is at least the debt.</li><li><code>testFuzz_giverSupplyNoDust</code>: no residue after a gifted supply.</li><li><code>testFuzz_permissionIsolation</code>: single permission bits grant only their own action, with no leak to other delegatees, and a global permission can be revoked.</li></ol>
-<h2>8. Not covered</h2>
-<ul><li>The core <code>Spoke</code> liquidation logic and the premium (risk-premium) math in depth.</li><li>The access manager, hub configurator and spoke configurator (admin-only, trusted).</li><li>A handler-based invariant campaign across all three position managers at once.</li><li>Mutation testing and formal verification.</li><li>Economic, governance and off-chain review.</li><li>Any deployed instance. We read source code only.</li></ul>
-<h2>9. Limitations</h2>
-<blockquote><p>Quick security review; not a full audit; no guarantee that the code is safe.</p></blockquote>
-<ul><li>Time-boxed and scope-limited to the seven files at the commit above. Other files, other commits and any deployment may differ.</li><li>No guarantee. No Medium or higher finding in this scope does not mean none exist.</li><li>No economic or off-chain review.</li><li>Source only: no transactions sent, nothing deployed, no keys or funds touched, no contact with the project.</li><li>AI-assisted review checked by a second reviewer on our team. It is not an independent firm.</li><li>Severity is a judgement. We are a new team with no client track record.</li></ul>
-<h2>10. Follow-up</h2>
-<p>This is a sample, so there is no follow-up round. To request a review of your own code, use the on-page Request a Contract Check form. We do not take orders by email. See the tiers and intake pages.</p>
-<p>SolWhale Labs</p>
-      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a Contract Check</a></p>
-    </div>
-  </main>
-  <footer class="site-footer site-footer-simple">
-    <div class="wrap">
-      <div class="footer-simple">
-        <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="/#tools">Tools</a>
-          <a href="/services/">Services</a>
-          <a href="/#projects">Projects</a>
-          <a href="/solwhale-watch/tip/">Tip jar</a>
-          <a href="https://x.com/sks1578">X</a>
-          <a href="https://solwhalelabs.hashnode.dev">Blog</a>
-          <a href="https://github.com/solwhalelabs">GitHub</a>
-        </nav>
-        <p class="footer-contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
-        <p class="nfa">Not financial advice.</p>
-      </div>
-    </div>
-  </footer>
-  <script src="/assets/theme-toggle.js" defer></script>
+<main>
+<a class="brand" href="/" aria-label="SolWhale Labs home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="swl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale Labs</span></a>
+<h1>We&rsquo;re upgrading SolWhale Labs.</h1>
+<p class="lead">Back shortly.</p>
+<p class="contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+<a class="x" href="https://x.com/sks1578" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>SolWhale Labs on X</a>
+</main>
 </body>
 </html>

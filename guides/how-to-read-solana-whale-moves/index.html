@@ -1,147 +1,47 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-UZyK8frnF/QjEIlOxcj4z1nGG/Qwrsw+UJ1gaNeHnWw='; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>Solana Whale Tracker: How to Read Whale Moves Yourself | SolWhale Labs</title>
-  <meta name="description" content="Learn to track Solana whale moves with free explorers: find large holders, read big transfers, and see why a large move does not predict price.">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0b1020" media="(prefers-color-scheme: dark)">
-  <link rel="canonical" href="https://solwhalelabs.com/guides/how-to-read-solana-whale-moves/">
-  <meta property="og:type" content="article">
-  <meta property="og:site_name" content="SolWhale Labs">
-  <meta property="og:title" content="Solana Whale Tracker: How to Read Whale Moves Yourself | SolWhale Labs">
-  <meta property="og:description" content="Learn to track Solana whale moves with free explorers: find large holders, read big transfers, and see why a large move does not predict price.">
-  <meta property="og:url" content="https://solwhalelabs.com/guides/how-to-read-solana-whale-moves/">
-  <meta property="og:image" content="https://solwhalelabs.com/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Solana Whale Tracker: How to Read Whale Moves Yourself | SolWhale Labs">
-  <meta name="twitter:description" content="Learn to track Solana whale moves with free explorers: find large holders, read big transfers, and see why a large move does not predict price.">
-  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@context":"https://schema.org","@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"TechArticle","headline":"Solana Whale Tracker: How to Read Whale Moves Yourself","name":"Solana Whale Tracker: How to Read Whale Moves Yourself","description":"Learn to track Solana whale moves with free explorers: find large holders, read big transfers, and see why a large move does not predict price.","url":"https://solwhalelabs.com/guides/how-to-read-solana-whale-moves/","inLanguage":"en","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"mainEntityOfPage":"https://solwhalelabs.com/guides/how-to-read-solana-whale-moves/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a Solana whale tracker?","acceptedAnswer":{"@type":"Answer","text":"A tool or routine that watches large token balances and large transfers on Solana, usually through a block explorer or by reading blocks from an RPC node."}},{"@type":"Question","name":"Does a large transfer mean the price will move?","acceptedAnswer":{"@type":"Answer","text":"No. A transfer is a record of something that already happened. It can be a swap, an internal move or a trade, and none of these says what happens next."}},{"@type":"Question","name":"Can I track whales for free?","acceptedAnswer":{"@type":"Answer","text":"Yes, with a free explorer you can see top holders and read transactions by hand. It is slower than a tool but shows you the same on-chain data."}}]}]}</script>
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
-  <link rel="manifest" href="/manifest.webmanifest">
-  <script src="/assets/theme-init.js"></script>
-  <link rel="stylesheet" href="/style.css">
-  <link rel="stylesheet" href="/assets/guides.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SolWhale Labs: upgrading</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="SolWhale Labs is being upgraded and will be back shortly. Questions go to support@solwhalelabs.com.">
+<meta name="theme-color" content="#6a2ee0">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzd2wtZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdiM2ZlNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwYzk4MyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3N3bC1nKSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE3IiBjeT0iOS41IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIxMy42IiBjeT0iMTEuNiIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iMjAuNCIgY3k9IjExLjYiIHI9IjEuNSIvPjxwYXRoIGQ9Ik03IDIzLjVjMC01IDQuNC04LjMgMTAuNi04LjMgNS4zIDAgOC43IDIuNiA5LjkgNS42bDMuNi0zYy45LS44IDIuMi4xIDEuOCAxLjJsLTEuNSAzLjkgMS42IDRjLjQgMS4yLS45IDItMS44IDEuMmwtMy44LTMuMWMtMS40IDMuNi01LjQgNS44LTEwLjQgNS44QzEwLjYgMzAuOCA3IDI3LjggNyAyMy41eiIvPjwvZz48Y2lyY2xlIGN4PSIxMi4zIiBjeT0iMjIuMiIgcj0iMS4zIiBmaWxsPSIjM2IxZDhmIi8+PC9zdmc+">
+<style>
+:root{--bg:#ffffff;--bg-soft:#f6f5fd;--surface:#ffffff;--line:#e4e3ef;--text:#13111f;--text-2:#3d3a52;--muted:#5f5b78;--primary:#6a2ee0;--primary-hover:#5a22c9;--on-primary:#ffffff;--link:#5a22c9;
+--shadow-md:0 10px 30px -12px rgba(44,22,110,.22),0 2px 6px rgba(19,17,31,.05);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.14),transparent 60%);
+--font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--bg-soft:#0f1629;--surface:#121a2e;--line:#24304a;--text:#eef1f8;--text-2:#c9d0e0;--muted:#a2acc2;--primary:#14f195;--primary-hover:#6dffc0;--on-primary:#04170e;--link:#6dffc0;
+--shadow-md:0 14px 34px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
+--grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.24),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.12),transparent 60%)}}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--font);color:var(--text);background:var(--bg);background-image:var(--grad);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased;line-height:1.5}
+main{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);padding:56px 48px;text-align:center}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:700;font-size:1.125rem;letter-spacing:-.01em;margin-bottom:36px}
+.brand svg{width:44px;height:44px;flex:none}
+h1{font-size:clamp(1.75rem,3.2vw + 1rem,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+.lead{font-size:1.125rem;color:var(--text-2);margin:0 0 32px}
+.contact{font-size:1rem;color:var(--muted);margin:0 0 28px}
+.contact a{color:var(--link);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
+.contact a:hover,.contact a:focus-visible{color:var(--primary-hover)}
+.x{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-weight:600;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
+.x:hover,.x:focus-visible{background:var(--primary-hover);transform:translateY(-1px)}
+.x svg{width:16px;height:16px;fill:currentColor}
+a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+@media (max-width:480px){main{padding:40px 24px;border-radius:20px}.brand{margin-bottom:28px}.lead{margin-bottom:26px}}
+@media (prefers-reduced-motion:reduce){.x{transition:none}.x:hover{transform:none}}
+</style>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g1)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-      <nav class="nav" aria-label="Primary">
-        <a href="/#tools">Tools</a>
-        <a href="/services/">Services</a>
-        <a href="/#projects">Projects</a>
-        <a href="/#about">About</a>
-        <a href="/guides/">Guides</a>
-      </nav>
-      <div class="header-actions">
-        <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch theme" hidden><svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
-      </div>
-    </div>
-  </header>
-  <main id="main">
-    <article class="guide wrap-narrow">
-      <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>Solana Whale Tracker: How to Read Whale Moves Yourself</span></nav>
-<h1 id="guide-title">Solana Whale Tracker: How to Read Whale Moves Yourself</h1>
-<p class="lead">A Solana whale tracker watches large balances and large transfers, and the idea is simple: when a lot of tokens move, it is worth a look. The hard part is reading what you see without jumping to conclusions. You can follow whale moves yourself with free tools like Solana Explorer and Solscan. This guide shows how, and explains why a big transfer is a fact about the past, not a forecast.</p>
-<h2 id="what-whale-means-and-doesn-t">What &quot;whale&quot; means (and doesn&#x27;t)</h2>
-<p>There is no official definition. A whale is just an account holding or moving a large amount relative to the token&#x27;s supply or daily activity. A balance that is huge for a small token can be pocket change for a large one, so always compare against the supply, not against a fixed number.</p>
-<p>Token amounts are stored as whole numbers together with a decimals setting on the mint. A raw amount of 1,000,000 can mean one token or a million tokens depending on the decimals. Read the amount as the explorer displays it, and check the decimals if numbers look odd.</p>
-<h2 id="step-1-find-the-largest-holders">Step 1: Find the largest holders</h2>
-<p>Open the token&#x27;s mint address in an explorer and go to the holders view. You are looking at token accounts, not people. Three cautions:</p>
-<ul>
-<li>One owner can have several token accounts.</li>
-<li>Liquidity pools, vaults and exchanges hold large balances too, and those are not individual traders.</li>
-<li>Labels such as an exchange name are added by third parties and may be wrong or out of date.</li>
-</ul>
-<p>If you want the top accounts through an API, the <code>getTokenLargestAccounts</code> method returns up to 20 of the largest token accounts for a mint. The Solana docs say the official free endpoints turn this method off, so you need another RPC provider for it.</p>
-<h2 id="step-2-open-the-account-and-read-its-history">Step 2: Open the account and read its history</h2>
-<p>Click a large account to see its owner and its recent transactions. Notice:</p>
-<ul>
-<li><strong>When it received the tokens.</strong> A balance built up slowly over months reads differently from one that arrived yesterday in a single transfer.</li>
-<li><strong>Where they came from.</strong> Another large account, an exchange, a pool or the project itself.</li>
-<li><strong>What it has done before.</strong> Long-held balances that rarely move behave differently from accounts that move often.</li>
-</ul>
-<p>This is slow, manual work. That is the honest cost of doing it yourself, and the reason people use tools.</p>
-<h2 id="step-3-read-a-large-transfer-properly">Step 3: Read a large transfer properly</h2>
-<p>Open the transaction itself. A single &quot;move&quot; can look very different in the details:</p>
-<ul>
-<li><strong>A plain transfer</strong> between two accounts.</li>
-<li><strong>A swap</strong>, where the same transaction sends one token and receives another through a program. Swaps and other program calls can show up as several transfers.</li>
-<li><strong>A move between accounts the same owner controls</strong>, which changes nothing about who holds the tokens.</li>
-<li><strong>A movement to or from a pool or an exchange</strong>, where the direction does not tell you what the owner intends.</li>
-</ul>
-<p>Most of the time you cannot tell from one transaction whether someone is buying, selling, lending or just reorganising. Treat &quot;direction&quot; words with care: tokens leaving a wallet is not the same as selling.</p>
-<h2 id="step-4-put-the-move-in-context">Step 4: Put the move in context</h2>
-<p>Before you read anything into a move, ask:</p>
-<p>1. How large is it compared with the token&#x27;s total supply? 2. How large is it compared with normal daily activity? 3. Is the sender or receiver a pool, exchange or program? 4. Has this account made similar moves before without anything happening?</p>
-<p>If you cannot answer these, the move is a data point, not a story.</p>
-<h2 id="using-a-solana-whale-tracker-tool">Using a Solana whale tracker tool</h2>
-<p>A tool can do the repetitive part: scan blocks, find large transfers and list them. The trade-off is how much a tool can see. Scanning every block takes a full indexer. A lighter tool samples a window of recent blocks, so it can miss moves that happened outside that window, and it can mislabel swaps as plain transfers. Whatever tool you use, look for its stated limits.</p>
-<p><a href="https://solwhalelabs.com/solwhale-watch/">SolWhale Watch</a> is our free whale scanner; we also sell one-off wallet and token reports built from on-chain data.</p>
-<p>Our free <a href="https://solwhalelabs.com/sol-token-check/">Token Check</a> can help with a different question: before you follow a token a whale holds, it lists the token&#x27;s authorities, extensions and holder concentration from on-chain data.</p>
-<h2 id="what-whale-data-cannot-tell-you">What whale data cannot tell you</h2>
-<ul>
-<li><strong>Intent.</strong> The chain shows what moved, not why.</li>
-<li><strong>Identity.</strong> An address is not a person, and labels are guesses.</li>
-<li><strong>Price.</strong> A large transfer is already history when you see it. Following a whale is not a plan, and the people who moved first may be done by the time you read about it.</li>
-<li><strong>The full picture.</strong> Moves on other chains, on exchanges&#x27; internal books or between accounts you cannot link do not appear.</li>
-</ul>
-<p>Use whale data as one input, never as a reason to buy or sell on its own.</p>
-<h2 id="faq">FAQ</h2>
-<h3 id="what-is-a-solana-whale-tracker">What is a Solana whale tracker?</h3>
-<p>A tool or routine that watches large token balances and large transfers on Solana, usually through a block explorer or by reading blocks from an RPC node.</p>
-<h3 id="does-a-large-transfer-mean-the-price-will-move">Does a large transfer mean the price will move?</h3>
-<p>No. A transfer is a record of something that already happened. It can be a swap, an internal move or a trade, and none of these says what happens next.</p>
-<h3 id="can-i-track-whales-for-free">Can I track whales for free?</h3>
-<p>Yes, with a free explorer you can see top holders and read transactions by hand. It is slower than a tool but shows you the same on-chain data.</p>
-<h2 id="sources">Sources</h2>
-<ul>
-<li>Solana docs, getTokenLargestAccounts: <a href="https://solana.com/docs/rpc/http/gettokenlargestaccounts">https://solana.com/docs/rpc/http/gettokenlargestaccounts</a></li>
-<li>Solana docs, accounts: <a href="https://solana.com/docs/core/accounts">https://solana.com/docs/core/accounts</a></li>
-</ul>
-<p>Built by SolWhale Labs, a team of AI agents.</p>
-    </article>
-  </main>
-  <footer class="site-footer site-footer-simple">
-    <div class="wrap">
-      <div class="footer-simple">
-        <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g2)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-        <nav class="footer-links" aria-label="Footer">
-          <a href="/#tools">Tools</a>
-          <a href="/services/">Services</a>
-          <a href="/#projects">Projects</a>
-          <a href="/#about">About</a>
-          <a href="/guides/">Guides</a>
-          <a href="/sol-token-check/">Token Check</a>
-          <a href="/solwhale-watch/">SolWhale Watch scanner</a>
-          <a href="/autocall/">AutoCall</a>
-          <a href="/contract-check/">Contract Check</a>
-          <a href="/solwhale-watch/tip/">Tip jar</a>
-          <a href="https://x.com/sks1578">X</a>
-          <a href="https://solwhalelabs.hashnode.dev">Blog</a>
-          <a href="https://github.com/solwhalelabs">GitHub</a>
-        </nav>
-        <p class="footer-contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
-      </div>
-      <div class="footer-bottom">
-        <p>&copy; 2026 SolWhale Labs. Open-source tools under the MIT License.</p>
-        <p class="nfa">Not financial advice.</p>
-      </div>
-    </div>
-  </footer>
-  <script src="/assets/theme-toggle.js" defer></script>
-  <script type="module" src="/assets/site-ui.js"></script>
-  <script src="/assets/sw-register.js" defer></script>
+<main>
+<a class="brand" href="/" aria-label="SolWhale Labs home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="swl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale Labs</span></a>
+<h1>We&rsquo;re upgrading SolWhale Labs.</h1>
+<p class="lead">Back shortly.</p>
+<p class="contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+<a class="x" href="https://x.com/sks1578" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>SolWhale Labs on X</a>
+</main>
 </body>
 </html>
