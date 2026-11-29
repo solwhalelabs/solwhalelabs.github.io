@@ -273,7 +273,7 @@
     // Widely held mints: the price comes from the rules above, never from the caller, and no price means no burn.
     if (COMMON[item.mint]) {
       priceUsd = USD_STABLES[item.mint] ? 1 : okPrice(priceUsd);
-      if (priceUsd === null) return disable("balance", (item.symbol || COMMON[item.mint]) + " is a widely traded token and its price couldn't be read, so this tool won't burn it. Send or swap it instead.");
+      if (priceUsd === null) return disable("balance", (item.symbol || COMMON[item.mint]) + " is a widely traded token and this page has no price for it, so this tool won't burn it. Send or swap it instead.");
       item.usdIsCap = !!SOL_LSTS[item.mint];
     } else priceUsd = okPrice(priceUsd);
     item.unitUsd = priceUsd;

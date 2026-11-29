@@ -71,7 +71,7 @@
     ["empty", "Empty accounts", "No tokens left. Closing returns the rent to your wallet with no service fee."],
     ["wsol", "Wrapped SOL", "Closing unwraps the whole balance back to plain SOL in your wallet. No service fee."],
     ["dust", "Small leftover balances", "Worth $1 or less. Tick each one you want to burn and close. Service fee: 1% of the rent returned."],
-    ["balance", "Other balances", "Tokens worth more than $1, and widely traded tokens whose price couldn't be read, can't be burned here. For the rest the value is unknown, so they may be worth something: tick only what you want to burn, one by one."],
+    ["balance", "Other balances", "Tokens worth more than $1, and widely traded tokens this page has no price for, can't be burned here. For the rest the value is unknown, so they may be worth something: tick only what you want to burn, one by one."],
     ["nft", "NFTs", "Shown for completeness. This tool never burns NFTs."],
     ["blocked", "Can't be closed here", "Each row says why."]
   ];
