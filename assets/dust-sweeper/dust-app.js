@@ -50,21 +50,20 @@
       render();
       $("ds-results-h").scrollIntoView({ block: "start" });
     }, function (e) {
-      status("The scan stopped: " + (e && e.message ? e.message : "the RPC did not answer") + ". Try again, or add your own RPC URL.", "err");
+      status((e && e.name === "DustError" && /RPC URL/.test(e.message)) ? e.message
+        : "The scan didn't finish, so nothing is shown. Try again in a minute." + (state.ep && state.ep.custom ? " If you entered your own address under Advanced, check it." : ""), "err");
     }).then(function () { state.busy = false; });
   }
 
-  // What this scan covered, in words: never "full" unless the full token-account list was read.
+  // What this scan covered, in plain words (no provider or "RPC" in the main UI): never "full" unless the full
+  // token-account list was read. The technical detail lives in the page's closed "Technical details".
+  var QUICK_NOTE = "We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list.";
   function coverageText(res) {
-    var quick = "this scan checked " + R.COMMON_MINTS.length + " widely held tokens " +
-      (res.historyRead > 0 ? "and the wallet's " + res.historyRead + " most recent transaction" + (res.historyRead === 1 ? "" : "s")
-        : "(no recent transactions were found)") + " through PublicNode and may miss older accounts.";
-    if (res.full) return res.method === "full-proxy"
-      ? "Full scan: every token account this wallet holds, listed through our server from a Solana RPC provider."
-      : "Full scan: every token account this wallet holds, listed by " + (state.ep ? state.ep.label : "your RPC") + ".";
-    if (res.fallback) return "Quick scan: our full-scan service " + (res.fallbackReason === "busy" ? "is busy right now" : "didn't answer") +
-      ", so " + quick + " Scan again in a minute for the complete list, or add your own RPC URL above.";
-    return "Quick scan: this RPC doesn't list token accounts, so " + quick + " For the complete list, add an RPC URL that does.";
+    if (res.full) return res.method === "full-proxy" || !(state.ep && state.ep.custom)
+      ? "Full scan of every token account in this wallet."
+      : "Full scan of every token account in this wallet, through the address you entered under Advanced.";
+    if (res.fallback) return "Quick scan. " + QUICK_NOTE;
+    return "Quick scan. The address you entered under Advanced doesn't list token accounts, so we checked the most common tokens and recent activity. Some accounts may not show.";
   }
 
   var GROUPS = [
@@ -307,7 +306,7 @@
     $("ds-addr").value = r.value;
     if (!r.ok) {
       m.hidden = false;
-      m.textContent = r.error === "empty" ? "Paste a Solana wallet address first." : "Enter a Solana address, for example a token mint or wallet. Ethereum addresses aren't supported yet.";
+      m.textContent = r.error === "empty" ? "Paste a Solana wallet address first." : "That doesn't look like a Solana wallet address. Check it and try again.";
       return;
     }
     m.hidden = true;
@@ -341,7 +340,7 @@
     if (a && /(^|[?&#])scan(=|&|$)/.test(location.search + "&" + location.hash.slice(1))) runScan(a, "wallet");
   }, 400);
   if (/^#preview$/.test(location.hash)) setTimeout(function () { $("ds-addr").focus(); }, 0);
-  // Test hook: ?addr=... previews that address on load.
+  // ?addr=... previews that address on load (the home hero's "See every account" link uses it).
   var qa = /[?&]addr=([1-9A-HJ-NP-Za-km-z]{32,44})/.exec(location.search);
   if (qa) { $("ds-addr").value = qa[1]; preview(); }
 })();

@@ -3,8 +3,10 @@
  * one container:  <div class="dsh" id="swl-hero-scan" data-href="/dust-sweeper/"></div>
  * "Scan my wallet" connects the wallet (header picker), then runs a read-only scan (the same SWLDustRpc.scan
  * the sweeper page uses) -> "You can reclaim X SOL" -> link to /dust-sweeper/ to review and close.
+ * "Or check any address" opens an address box right in the hero and runs the same read-only scan for that address
+ * ("This wallet can reclaim X SOL" -> /dust-sweeper/?addr=... to see every account).
  * It never builds or signs anything. No wallet, or a closed/rejected connection, shows a plain message with the
- * "check any address" link. Without JavaScript the button is a plain link to /dust-sweeper/.
+ * "check any address" link. Without JavaScript both are plain links to /dust-sweeper/.
  */
 (function () {
   "use strict";
@@ -21,30 +23,40 @@
   var cta = el("a", "btn btn-primary btn-big dsh-cta", "Scan my wallet");
   cta.href = href; cta.id = "dsh-cta";
   var checkHref = href + (q ? "?" + q.slice(0, -1) : "") + "#preview";
-  var alt = el("a", "dsh-alt", "Or check any address"); alt.href = checkHref;
+  var alt = el("a", "dsh-alt", "Or check any address"); alt.href = checkHref; alt.id = "dsh-alt";
+  alt.setAttribute("aria-controls", "dsh-addr-row"); alt.setAttribute("aria-expanded", "false");
   var out = el("div", "dsh-out"); out.setAttribute("role", "status"); out.setAttribute("aria-live", "polite");
   var row = el("div", "dsh-row"); row.appendChild(cta); row.appendChild(alt);
-  box.appendChild(row); box.appendChild(out);
+  // Inline address box (hidden until "Or check any address" is tapped).
+  var addrRow = el("div", "dsh-addr"); addrRow.id = "dsh-addr-row"; addrRow.hidden = true;
+  var lab = el("label", "dsh-addr-l", "Solana wallet address"); lab.setAttribute("for", "dsh-addr");
+  var inp = el("input", "dsh-addr-in"); inp.id = "dsh-addr"; inp.type = "text";
+  inp.setAttribute("autocomplete", "off"); inp.setAttribute("autocapitalize", "off"); inp.setAttribute("spellcheck", "false");
+  inp.setAttribute("inputmode", "text"); inp.setAttribute("enterkeyhint", "go"); inp.setAttribute("placeholder", "Paste a Solana wallet address");
+  var chk = el("button", "btn btn-light dsh-addr-go", "Check"); chk.type = "button"; chk.id = "dsh-addr-go";
+  var addrLine = el("div", "dsh-addr-line"); addrLine.appendChild(inp); addrLine.appendChild(chk);
+  addrRow.appendChild(lab); addrRow.appendChild(addrLine);
+  box.appendChild(row); box.appendChild(addrRow); box.appendChild(out);
 
   var busy = false, lastOwner = null;
-  function scan(owner) {
+  function scan(owner, pasted) {
     if (busy || !owner) return;
-    busy = true; lastOwner = owner; out.textContent = ""; out.className = "dsh-out";
+    busy = true; if (!pasted) lastOwner = owner; out.textContent = ""; out.className = "dsh-out";
     out.appendChild(el("p", "dsh-wait", "Scanning " + short(owner) + "\u2026"));
     R.scan(R.makeRpc(R.endpointFor(cluster, null, location.hostname)), owner).then(function (res) {
       var t = res.totals; out.textContent = ""; out.className = "dsh-out dsh-has";
       if (t.emptyCount > 0) {
-        out.appendChild(el("span", "dsh-k", "You can reclaim"));
+        out.appendChild(el("span", "dsh-k", pasted ? "This wallet can reclaim" : "You can reclaim"));
         out.appendChild(el("strong", "dsh-v", C.fmtSol(t.emptyRent, 6) + " SOL"));
-        out.appendChild(el("span", "dsh-s", "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + ". Keep 100% of your reclaimed SOL."));
+        out.appendChild(el("span", "dsh-s", "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + "." + (pasted ? " Connect that wallet on the sweeper to close them." : " Keep 100% of your reclaimed SOL.")));
       } else {
         out.appendChild(el("span", "dsh-k", "No empty token accounts found"));
         out.appendChild(el("span", "dsh-s", t.dustCount ? t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s") + " can be burned and closed." : "Open the sweeper to see every account and what it holds."));
       }
       out.appendChild(el("span", "dsh-note", res.full ? "Full scan of every token account in this wallet."
-        : "Quick scan of widely held tokens and recent activity. The sweeper page has the details."));
-      var go = el("a", "btn btn-light dsh-go", t.emptyCount ? "Review and close" : "Open the Dust Sweeper");
-      go.href = href + "?" + q + "scan=1"; out.appendChild(go);
+        : "Quick scan. We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list."));
+      var go = el("a", "btn btn-light dsh-go", pasted ? "See every account" : t.emptyCount ? "Review and close" : "Open the Dust Sweeper");
+      go.href = href + "?" + q + (pasted ? "addr=" + encodeURIComponent(owner) : "scan=1"); out.appendChild(go);
     }, function () {
       out.textContent = ""; out.className = "dsh-out";
       out.appendChild(el("p", "dsh-wait", "The scan didn't finish. Open the Dust Sweeper to try again."));
@@ -58,7 +70,29 @@
     out.textContent = ""; out.className = "dsh-out dsh-msg";
     out.appendChild(el("p", "dsh-wait", msg));
     var go = el("a", "btn btn-light dsh-go", "Check any address"); go.href = checkHref; out.appendChild(go);
+    go.addEventListener("click", openAddr);
   }
+  function openAddr(e) {
+    if (e) e.preventDefault();
+    addrRow.hidden = false; alt.setAttribute("aria-expanded", "true");
+    if (inp.focus) inp.focus();
+  }
+  var BAD_ADDR = "That doesn't look like a Solana wallet address. Check it and try again.";
+  function checkTyped() {
+    if (busy) return;
+    var r = C.readAddressInput(inp.value);
+    if (!r.ok) {
+      out.textContent = ""; out.className = "dsh-out dsh-msg";
+      out.appendChild(el("p", "dsh-wait", r.error === "empty" ? "Paste a Solana wallet address first." : BAD_ADDR));
+      if (inp.focus) inp.focus();
+      return;
+    }
+    inp.value = r.value; scan(r.value, true);
+  }
+  alt.setAttribute("role", "button");
+  alt.addEventListener("click", openAddr);
+  chk.addEventListener("click", checkTyped);
+  inp.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); checkTyped(); } });
   // One flow: connect (or reuse the connected wallet), then scan. The header picker shows install and
   // open-in-app links when no wallet is found; closing it or rejecting in the wallet ends here with a message.
   function connectThenScan(e) {
