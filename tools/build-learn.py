@@ -38,6 +38,15 @@ def a(href: str, text: str, internal: bool = False) -> str:
 
 
 
+def breadcrumb_ld(name: str, canon: str) -> dict:
+    # Home > Learn > topic (audit-10 P2-10).
+    items = [("Home", SITE + "/"), ("Learn", SITE + "/learn/")]
+    if canon.rstrip("/") != SITE + "/learn":
+        items.append((name, canon))
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i, "name": n, "item": u} for i, (n, u) in enumerate(items, 1)]}
+
+
 def json_ld(name: str, description: str, canon: str) -> str:
     # Same Organization block as other v5 pages, plus a WebPage entry. No ratings.
     data = {
@@ -50,7 +59,7 @@ def json_ld(name: str, description: str, canon: str) -> str:
                 "url": "https://solwhalelabs.com/",
                 "logo": "https://solwhalelabs.com/favicon.png",
                 "email": "support@solwhalelabs.com",
-                "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578"],
+                "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578", "https://www.reddit.com/user/SolWhaleLabs/"],
             },
             {
                 "@type": "WebPage",
@@ -60,6 +69,7 @@ def json_ld(name: str, description: str, canon: str) -> str:
                 "isPartOf": {"@type": "WebSite", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/"},
                 "publisher": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/"},
             },
+            breadcrumb_ld(name, canon),
         ],
     }
     return '<script type="application/ld+json">%s</script>' % json.dumps(data, separators=(",", ":"), ensure_ascii=True)
@@ -89,10 +99,14 @@ def page(title: str, description: str, path: str, main: str, scripts: list[str],
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sks1578">
+<meta name="twitter:creator" content="@sks1578">
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -883,7 +897,7 @@ def topics():
             "<p>On Solana, the usual name for a smart contract is a program. A program is an executable account. A transaction names a program and the accounts that program may use; the program then runs and, if the rules allow it, those accounts change.</p>",
             "<p>Every instruction you see on an explorer has a program id. Familiar examples include the System program (for SOL transfers and account creation), the Token program, associated-token programs, and the programs behind swaps, staking pools or NFT tools. If you do not recognize a program id, look it up before you sign.</p>",
             "<p>Reading a program means reading its deployed code and the ways it is allowed to change accounts. It also means checking whether that code can still be changed, which is the topic of %s.</p>" % A("/learn/upgrade-authority/", "upgrade authority"),
-            "<p>Contract Check is our paid written review of a Solana program’s code, at a fixed price. Written by our AI review system, not an independent audit firm. Each report lists its scope and what it did not look at. A review is not a rating and not a reason by itself to use the program. %s.</p>" % A("/contract-check/", "Request a Contract Check"),
+            "<p>Contract Check is our paid written review of a Solana program’s code, at a fixed price. Each report lists its scope and what it did not look at. %s.</p>" % A("/contract-check/", "Request a Contract Check"),
         ]),
         sources=[
             ("Solana docs, programs", "https://solana.com/docs/core/programs"),
@@ -903,9 +917,9 @@ def topics():
                  answer=1,
                  explain="The program id is what will run. A familiar website is not a substitute for that check."),
             dict(q="What is Contract Check?",
-                 choices=["A rating of a token’s future price", "A paid written review of a Solana program’s code, with a stated scope. Written by our AI review system, not an independent audit firm.", "A certificate that a program will never change"],
+                 choices=["A rating of a token’s future price", "A paid written review of a Solana program’s code, with a stated scope.", "A certificate that a program will never change"],
                  answer=1,
-                 explain="The wording is deliberate: it is a written review with a scope, not a rating and not a report from an independent firm."),
+                 explain="It is a written review of the code, with a stated scope."),
         ],
     ))
     out.append(dict(
@@ -1058,7 +1072,7 @@ def topics():
         slug="rug-pull-warning-signs",
         title="Rug-pull warning signs",
         cat="common-traps",
-        summary="Warning signs you can read on-chain, such as authorities, holders and withdrawable liquidity. None of them alone proves a scam, and their absence is not a reason to buy.",
+        summary="Warning signs you can read on-chain: authorities, holders and withdrawable liquidity. None alone proves a scam, and their absence is not a reason to buy.",
         related=["mint-and-freeze-authority", "liquidity", "holder-concentration"],
         html="".join([
             "<p>A “rug pull” is a loose name for a project that draws people in and then removes liquidity, dumps a concentrated supply, or otherwise leaves holders with a token they can no longer trade as they expected. The chain will not label a token that way. What you can do is read a set of facts and decide what else to look at.</p>",
@@ -1102,7 +1116,7 @@ def topics():
         slug="scams-and-drainers",
         title="Drainers and other scams",
         cat="common-traps",
-        summary="A drainer gets you to sign a transaction, or a token approval, that moves your tokens to someone else. Read what you sign, and never type a seed phrase to “connect.”",
+        summary="A drainer gets you to sign a transaction or approval that moves your tokens to someone else. Read what you sign; never type a seed phrase to “connect.”",
         related=["approvals", "phishing", "seed-phrases"],
         html="".join([
             "<p>A drainer is a site or program whose goal is to get you to authorize a movement of your tokens. The usual path is a transaction you sign — a transfer, a swap you did not mean to make, or an %s that lets someone else transfer from your token account. Once the transaction is finalized, that movement is done.</p>" % A("/learn/approvals/", "approval (a delegate)"),

@@ -25,7 +25,7 @@ class ServicesPage(unittest.TestCase):
     def test_agents_line_and_no_token(self):
         # Relaunch: no "AI agents" team line anywhere; About carries the AI review system line.
         self.assertNotIn("small team of AI agents", self.html)
-        self.assertIn("SolWhale Labs produces its reports and reviews with an AI review system.", (ROOT / "about" / "index.html").read_text())
+        self.assertNotIn("AI review system", (ROOT / "about" / "index.html").read_text())   # audit-10 P1-4
 
     def test_live_offerings_and_prices(self):
         self.assertIn("/solwhale-watch-pay/", self.html)
@@ -48,7 +48,9 @@ class ServicesPage(unittest.TestCase):
 
     def test_email_and_naming(self):
         self.assertIn("support@solwhalelabs.com", self.html)
-        self.assertNotIn("hello@solwhalelabs.com", self.html)
+        # audit-10 P1-2: hello@ appears once, in the shared footer's Follow column.
+        self.assertEqual(self.html.count("hello@solwhalelabs.com"), 2)   # mailto href + link text
+        self.assertIn('<p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>', self.html)
         # Visible contact is the Questions? line; JSON-LD may also name the address.
         for line in self.html.splitlines():
             if "support@solwhalelabs.com" in line and "application/ld+json" not in line and '"email":' not in line:

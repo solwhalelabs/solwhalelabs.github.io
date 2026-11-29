@@ -152,7 +152,7 @@ ORG_LD = {
     "url": ORIGIN + "/",
     "logo": ORIGIN + "/favicon.png",
     "email": "support@solwhalelabs.com",
-    "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578"],
+    "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578", "https://www.reddit.com/user/SolWhaleLabs/"],
 }
 # Title, description and page-hero copy for each generated page (committed wording for the four live pages).
 PAGE_META = {
@@ -264,13 +264,17 @@ def head(title, desc, slug):
         '<meta property="og:title" content="%s">' % html.escape(full, quote=True),
         '<meta property="og:description" content="%s">' % html.escape(desc, quote=True),
         '<meta property="og:url" content="%s">' % url,
-        '<meta property="og:image" content="https://solwhalelabs.com/og.png">',
+        '<meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">',
         '<meta property="og:image:width" content="1200">',
         '<meta property="og:image:height" content="630">',
+        '<meta property="og:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">',
         '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:site" content="@sks1578">',
+        '<meta name="twitter:creator" content="@sks1578">',
         '<meta name="twitter:title" content="%s">' % html.escape(full, quote=True),
         '<meta name="twitter:description" content="%s">' % html.escape(desc, quote=True),
-        '<meta name="twitter:image" content="https://solwhalelabs.com/og.png">',
+        '<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">',
+        '<meta name="twitter:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">',
         '<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">',
         '<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
@@ -442,8 +446,30 @@ def write_all(docs):
     return written, kept
 
 
+# audit-10 P1-4 (CEO, 29 Nov 2026): the disclaimer is stated once on the Contract Check form and once in
+# Terms, not repeated on every page. Applied to every rendered page before the checks and the write.
+SITE_COPY = [
+    ("<blockquote><p>Written by our AI review system, not an independent audit firm.</p></blockquote>", ""),
+    ("<li><strong>AI-assisted.</strong> Written by our AI review system, not an independent audit firm.</li>", ""),
+    ("<li>Written by our AI review system, not an independent audit firm.</li>", ""),
+    ("<li>The phrase above sits next to the exact disclaimer: Written by our AI review system, not an independent audit firm.</li>", ""),
+    ("<strong>Reviewer:</strong> Written by our AI review system", "<strong>Reviewer:</strong> SolWhale Labs"),
+    (" Written by our AI review system, not an independent audit firm.", ""),
+    (" SOL checkout is not available right now.", ""),
+    (" The review was written by our AI review system.", ""),
+    ("For work done by this team: <strong>Written by our AI review system</strong>.", "For work done by this team: <strong>SolWhale Labs</strong>."),
+]
+
+
+def site_copy(doc):
+    for a, b in SITE_COPY:
+        doc = doc.replace(a, b)
+    return doc
+
+
 def publish(docs):
     """Write pages only if every in-memory check passes. Otherwise write nothing and exit."""
+    docs = {slug: site_copy(doc) for slug, doc in docs.items()}
     bad = problems(docs)
     if bad:
         sys.exit("Nothing written. Fix the source copy first:\n  " + "\n  ".join(bad))

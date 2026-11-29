@@ -20,15 +20,29 @@ class HomeSweeper(unittest.TestCase):
         # CEO copy: the hero says it plainly; the RPC detail sits below the fold (Tools section) and on /dust-sweeper/.
         hero = self.html.split('id="dust-sweeper"', 1)[1].split("</section>", 1)[0]
         self.assertIn('<a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Scan my wallet</a>', hero)
-        self.assertIn('<p class="fine dsh-fine">Read-only scan. We never store your address, and nothing moves until you approve it in your wallet.</p>', hero)
+        self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet.</p>', hero)
         self.assertIn("<p class=\"lead\">Every token account holds about 0.0015 SOL as rent, more on older accounts. Close the empty ones and keep 100% of the reclaimed SOL. You pay only the network fee.</p>", hero)
         text = re.sub(r"<[^>]+>", " ", hero)
         for jargon in ("RPC", "PublicNode", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat", "Connect wallet and scan", "preview any address"):
             self.assertNotIn(jargon, text, jargon)
-        tools = self.html.split('id="tools-title"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", tools)
-        self.assertIn('href="/dust-sweeper/#ds-where-h">Where your scan goes</a>', tools)
+        # audit-10 P0-1 / CEO: no scan-routing paragraph in the main UI; the PublicNode line is page fine print after the last section.
+        main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+        self.assertNotIn("full scans go through our server", main)
+        self.assertNotIn("Where your scan goes", main)
+        sections = main.rsplit("</section>", 1)
+        self.assertNotIn("PublicNode", sections[0])
+        self.assertIn('<p class="wrap fine x-home-fine">Dust Sweeper scans are read-only. Lookups go from your browser to PublicNode\'s Solana RPC.</p>', sections[1])
         self.assertEqual(self.html.count("Lookups go from your browser to PublicNode's Solana RPC."), 1)
+        # audit-10 P1-3: six chips, no Dust Sweeper chip (the hero is the sweeper).
+        chips = re.search(r'<nav class="x-chips"[\s\S]*?</nav>', self.html).group(0)
+        self.assertEqual(re.findall(r'>([^<]+)</a>', chips), ["Token Check", "Terminal", "Post checker", "Contract Check", "Reports", "Learn"])
+        # Safety optional item / CEO 12: the fee rule in one plain line.
+        self.assertEqual(self.html.count("Closing empty accounts has no fee. Burning dust tokens has a 1% fee on the SOL they return."), 1)
+        # audit-10 P1-1: closing CTA leads with the sweeper.
+        cta = self.html.split('id="cta-title"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("Get your SOL back.", cta)
+        self.assertEqual(re.findall(r'<a class="btn[^"]*" href="([^"]+)"', cta), ["/dust-sweeper/", "/sol-token-check/"])
+        self.assertNotIn("/autocall/", main)
         self.assertIn('<h2 id="hero-title" class="hl">Check any Solana token', self.html)
         self.assertIn('id="tc-title"', self.html.split('id="token-check"', 1)[1].split("</section>", 1)[0])
 
@@ -36,12 +50,12 @@ class HomeSweeper(unittest.TestCase):
         for pat in (r"<title>([^<]+)</title>", r'<meta name="description" content="([^"]+)"', r'<meta property="og:title" content="([^"]+)"',
                     r'<meta property="og:description" content="([^"]+)"', r'<meta name="twitter:title" content="([^"]+)"', r'<meta name="twitter:description" content="([^"]+)"'):
             v = re.search(pat, self.html).group(1)
-            self.assertRegex(v[:90], r"SOL locked in empty token accounts|empty Solana token accounts", v)
+            self.assertRegex(v[:90], r"(?i)SOL from empty token accounts|empty Solana token accounts", v)
+            self.assertLessEqual(len(v), 160, v)
 
     def test_scripts_csp_css(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)   # full-scan proxy + PublicNode
-        self.assertIn("full scans go through our server to a Solana RPC provider; your address is not stored.", self.html)
         self.assertNotIn("Helius", self.html)                                   # S4: no provider name in visitor copy
         self.assertIn("about 0.0015 SOL as rent, more on older accounts", self.html)   # S6
         self.assertNotIn("0.002 SOL", self.html)
@@ -53,7 +67,7 @@ class HomeSweeper(unittest.TestCase):
 
     def test_links_everywhere(self):
         chips = re.search(r'<nav class="x-chips"[\s\S]*?</nav>', self.html).group(0)
-        self.assertEqual(re.findall(r'href="([^"]+)"', chips)[0], "/dust-sweeper/")
+        self.assertNotIn('href="/dust-sweeper/"', chips)
         self.assertIn('<a class="x-card" href="/dust-sweeper/"><h3>Dust Sweeper</h3>', self.html)
         header = (ROOT / "_partials" / "header.html").read_text()
         tools = header.split('id="nav-tools"', 1)[1].split("</ul>", 1)[0]

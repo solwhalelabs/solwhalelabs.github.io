@@ -120,7 +120,7 @@ class EcoPages(unittest.TestCase):
         self.assertIn("Solana Pay", h)
         self.assertIn("finalized", h)
         self.assertIn("official RPC", h)
-        self.assertIn(CC_LINE, h)
+        self.assertNotIn("AI review system", h)   # audit-10 P1-4: once on the Contract Check form and once in Terms only
         self.assertIn("does not call a third-party market-data API", h)
         self.assertIn("not an on-chain data product", h)
         self.assertIn("Each report states the window it used", h)
@@ -152,7 +152,7 @@ class EcoPages(unittest.TestCase):
         self.assertIn('<a href="/dust-sweeper/">', now)
         self.assertNotIn("Dust Sweeper</strong>", next_)
         self.assertIn("Wallet Health Check", next_)
-        self.assertIn(CC_LINE, h)
+        self.assertNotIn("AI review system", h)   # audit-10 P1-4: once on the Contract Check form and once in Terms only
         self.assertIn("These are directions, not dated commitments", h)
         self.assertIn("The code behind Token Check and the scanner is open source", h)
         self.assertNotIn("our reports and the scanner is open source", h)

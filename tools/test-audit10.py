@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""audit-10 fixes (CEO decisions, 29 Nov 2026): socials and meta on every page, one disclaimer line on the
+Contract Check form and one in Terms, AutoCall out of the nav and footer, the sweeper first in the shared copy,
+per-page OG images, /security-reviews/ unlisted, 404 without a canonical, heading order.
+Run: python3 tools/test-audit10.py   (standard library only)"""
+import os, re, struct, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+LINE = "Written by our AI review system, not an independent audit firm."
+REDDIT = "https://www.reddit.com/user/SolWhaleLabs/"
+SKIP = ("autocall/app/", "_partials/", "dust-sweeper/index.html")   # dust-sweeper/index.html: page owned by the sweeper branch
+
+
+def pages():
+    for d, dirs, files in os.walk(ROOT):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in ("node_modules",)]
+        for f in files:
+            if f.endswith(".html"):
+                p = Path(d) / f; rel = p.relative_to(ROOT).as_posix()
+                t = p.read_text(encoding="utf-8")
+                if any(rel.startswith(s) for s in SKIP) or 'content="redirect"' in t or 'name="twitter:card"' not in t:
+                    continue
+                yield rel, t
+
+
+class Audit10(unittest.TestCase):
+    def test_social_meta_on_every_page(self):
+        n = 0
+        for rel, t in pages():
+            n += 1
+            self.assertIn('<meta name="twitter:site" content="@sks1578">', t, rel)
+            self.assertIn('<meta name="twitter:creator" content="@sks1578">', t, rel)
+            self.assertRegex(t, r'<meta property="og:image:alt" content="[^"]{20,}">', rel)
+            self.assertRegex(t, r'<meta name="twitter:image:alt" content="[^"]{20,}">', rel)
+            img = re.search(r'<meta property="og:image" content="https://solwhalelabs.com/([^"]+)">', t).group(1)
+            self.assertEqual(img, re.search(r'<meta name="twitter:image" content="https://solwhalelabs.com/([^"]+)">', t).group(1), rel)
+            self.assertTrue((ROOT / img).is_file(), (rel, img))
+            for same in re.findall(r'"sameAs":\[([^\]]*)\]', t):
+                self.assertIn(REDDIT, same, rel)
+        self.assertGreater(n, 50)
+
+    def test_og_images_1200x630_with_text(self):
+        expect = {"index.html": "og.png", "reports/index.html": "assets/og/reports.png", "tools/index.html": "assets/og/tools.png",
+                  "contract-check/index.html": "assets/og/contract-check.png"}
+        for rel, img in expect.items():
+            self.assertIn('content="https://solwhalelabs.com/%s"' % img, (ROOT / rel).read_text(), rel)
+        for img in ["og.png"] + ["assets/og/%s.png" % n for n in ("dust-sweeper", "token-check", "reports", "contract-check", "order", "tools")]:
+            b = (ROOT / img).read_bytes()
+            self.assertEqual(struct.unpack(">II", b[16:24]), (1200, 630), img)
+            self.assertLess(len(b), 120_000, img)
+
+    def test_footer_follow_and_contact(self):
+        f = (ROOT / "_partials" / "footer.html").read_text()
+        follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/sks1578", REDDIT, "https://github.com/solwhalelabs", "mailto:hello@solwhalelabs.com"])
+        self.assertIn("Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.", f)
+        c = (ROOT / "contact" / "index.html").read_text()
+        for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", REDDIT, 'href="https://github.com/solwhalelabs"'):
+            self.assertIn(s, c)
+
+    def test_autocall_only_from_tools(self):
+        for part in ("header", "footer"):
+            self.assertNotIn("/autocall/", (ROOT / "_partials" / ("%s.html" % part)).read_text(), part)
+        self.assertNotIn("devnet demo", (ROOT / "_partials" / "header.html").read_text())
+        linking = [rel for rel, t in pages() if 'href="/autocall/"' in t and not rel.startswith("autocall/")]
+        self.assertEqual(linking, ["tools/index.html"])
+
+    def test_one_disclaimer_on_the_form_and_one_in_terms(self):
+        hits = {rel: t.count("AI review system") for rel, t in pages() if "AI review system" in t}
+        self.assertEqual(hits, {"contract-check/index.html": 1, "terms/index.html": 1})
+        self.assertIn("<li>%s</li>" % LINE, (ROOT / "contract-check" / "index.html").read_text())
+        self.assertIn("<p>%s</p>" % LINE, (ROOT / "terms" / "index.html").read_text())
+
+    def test_sweeper_leads(self):
+        h = (ROOT / "_partials" / "header.html").read_text()
+        self.assertIn('<a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>', h)
+        self.assertIn('"description": "Get back SOL from empty token accounts, check any Solana token, and order written reports."', (ROOT / "manifest.webmanifest").read_text())
+        t = (ROOT / "tools" / "index.html").read_text()
+        self.assertIn("<h1>Solana tools. No account needed.</h1>", t)
+        self.assertIn("<title>Solana Tools: Dust Sweeper and Token Check | SolWhale Labs</title>", t)
+        self.assertLess(t.index(">Dust Sweeper</h2>"), t.index(">Token Check</h2>"))
+        nf = (ROOT / "404.html").read_text()
+        self.assertIn('<a class="btn btn-primary" href="/dust-sweeper/">Scan my wallet</a>', nf)
+        self.assertNotIn('rel="canonical"', nf)
+        self.assertIn('content="noindex', nf)
+
+    def test_heading_order(self):
+        for rel in ("contact/index.html", "reports/index.html", "tools/index.html"):
+            main = (ROOT / rel).read_text().split('<main id="main">', 1)[1].split("</main>", 1)[0]
+            levels = [int(x) for x in re.findall(r"<h([1-6])\b", main)]
+            for a, b in zip(levels, levels[1:]):
+                self.assertLessEqual(b - a, 1, rel)
+
+    def test_titles_and_descriptions(self):
+        for rel, t in pages():
+            title = re.search(r"<title>(.*?)</title>", t, re.S).group(1)
+            desc = re.search(r'<meta name="description" content="([^"]*)"', t).group(1)
+            self.assertLessEqual(len(title.replace("&#x27;", "'").replace("&amp;", "&")), 62, rel)
+            self.assertLessEqual(len(desc.replace("&#x27;", "'").replace("&amp;", "&")), 160, rel)
+
+    def test_security_reviews_unlisted(self):
+        self.assertNotIn("/security-reviews/", (ROOT / "sitemap.xml").read_text())
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

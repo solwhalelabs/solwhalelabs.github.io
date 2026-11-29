@@ -59,8 +59,9 @@ class HowWeBuiltItPage(unittest.TestCase):
         hero = re.search(r'<section class="page-hero">(.*?)</section>', self.html, re.S).group(1)
         self.assertNotIn("AI review system", hero)
         self.assertEqual(self.html.count("AI agents"), 0)
-        self.assertEqual(self.html.count("AI review system"), 1)
-        self.assertIn('class="fine">SolWhale Labs produces its reports and reviews with an AI review system.', self.html)
+        # audit-10 P1-4: the AI review line lives on the Contract Check form and in Terms only.
+        self.assertEqual(self.html.count("AI review system"), 0)
+        self.assertIn('class="fine">Questions about this page:', self.html)
 
     def test_fix_copy_rules(self):
         self.assertIn("11 directory listings submitted", self.html)

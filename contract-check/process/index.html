@@ -14,19 +14,23 @@
 <meta property="og:title" content="How a Contract Check request works | SolWhale Labs">
 <meta property="og:description" content="How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.">
 <meta property="og:url" content="https://solwhalelabs.com/contract-check/process/">
-<meta property="og:image" content="https://solwhalelabs.com/og.png">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sks1578">
+<meta name="twitter:creator" content="@sks1578">
 <meta name="twitter:title" content="How a Contract Check request works | SolWhale Labs">
 <meta name="twitter:description" content="How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.">
-<meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
+<meta name="twitter:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +58,6 @@
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
             <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
             <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
-            <li><a class="nav-link" href="/autocall/">AutoCall demo (devnet)</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
           </ul>
         </li>
@@ -80,10 +83,10 @@
           </ul>
         </li>
       </ul>
-      <a class="btn btn-light nav-sheet-cta" href="/solwhale-watch-pay/">Get a report</a>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
     </nav>
     <div id="swl-wallet" class="hdr-wallet"></div>
-    <a class="btn btn-light nav-cta" href="/solwhale-watch-pay/">Get a report</a>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
@@ -100,7 +103,7 @@
 <ol><li><strong>Quick (49 USDC)</strong> and <strong>Standard (149 USDC)</strong> have fixed prices. After you submit the form, you pay online at checkout at that price. We count physical lines of the in-scope files at your commit. If the count is well over the tier limit, we offer the next tier or a Custom quote before the clock starts. Details: see the tiers page.</li><li><strong>Custom (from 299 USDC)</strong> is quoted through the form. We reply in the product, within 1 business day, with a written scope and price: what is in scope, what is out, the delivery time, and the price in USDC. A Custom quote is reviewed before you see it.</li><li>A Custom quote is valid for 7 days. You accept it online, then pay the quoted amount online at checkout.</li><li>We may decline a job (see A6). If we decline before starting, you owe nothing.</li></ol>
 <h2>A3. How to pay</h2>
 <p>Payment is online at checkout. There is no email ordering and no emailed invoice.</p>
-<ol><li><strong>Quick and Standard:</strong> pay the fixed price online at checkout after you submit the form. <strong>Custom:</strong> accept the quote online, then pay the quoted amount online at checkout. Each request gets an order ID (it looks like <code>SWP-XXXXXXXX</code>).</li><li>Pay in <strong>USDC</strong> on Solana (this is true even when your contract is on an EVM chain). SOL checkout is not available right now.</li><li>Pay with a plain transfer to the Sales address shown at checkout. The payment is matched to your request by the order ID at checkout. Do not change the amount.</li><li>We never ask you to approve a spending allowance, permit, or other approval, or to share a key.</li><li>A checkout payment session is valid for 24 hours. If it runs out, start a new payment at checkout.</li><li>Questions or refunds: <strong>support@solwhalelabs.com</strong>.</li></ol>
+<ol><li><strong>Quick and Standard:</strong> pay the fixed price online at checkout after you submit the form. <strong>Custom:</strong> accept the quote online, then pay the quoted amount online at checkout. Each request gets an order ID (it looks like <code>SWP-XXXXXXXX</code>).</li><li>Pay in <strong>USDC</strong> on Solana (this is true even when your contract is on an EVM chain).</li><li>Pay with a plain transfer to the Sales address shown at checkout. The payment is matched to your request by the order ID at checkout. Do not change the amount.</li><li>We never ask you to approve a spending allowance, permit, or other approval, or to share a key.</li><li>A checkout payment session is valid for 24 hours. If it runs out, start a new payment at checkout.</li><li>Questions or refunds: <strong>support@solwhalelabs.com</strong>.</li></ol>
 <p>Contract Check refunds and credits:</p>
 <ul><li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at <strong>support@solwhalelabs.com</strong>, and late payments are handled by hand.</li><li><strong>Overpayments:</strong> email <strong>support@solwhalelabs.com</strong>.</li><li><strong>One re-check</strong>, included, of the listed findings if you send a fix commit within 14 days of delivery.</li></ul>
 <h2>A4. What happens next</h2>
@@ -123,7 +126,7 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Token reports, wallet reports and smart contract reviews for Solana, paid in USDC. SolWhale Labs has no token.</p>
+    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-col">
@@ -144,7 +147,6 @@
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
         <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
-        <li><a href="/autocall/">AutoCall (devnet demo)</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -179,8 +181,10 @@
       <h2>Follow</h2>
       <ul>
         <li><a href="https://x.com/sks1578" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
+      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">

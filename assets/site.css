@@ -1342,3 +1342,10 @@ main > :first-child { border-top: 0; }
   .x-sweep .dsh-fine { margin-bottom: 8px; }
   .x-chipbar .x-chip { font-size: .8125rem; padding: 8px 4px; line-height: 1.25; }
 }
+
+/* audit-10: tap targets (P2-6), home fee line and fine print */
+.tap, .crumbs a, .guide-crumbs a { display: inline-flex; align-items: center; min-height: 44px; }
+.x-card .x-card-fee { margin: 8px 0 0; font-size: .875rem; color: var(--muted); }
+.x-home-fine { margin-top: 0; padding-top: 16px; padding-bottom: 24px; color: var(--muted); }
+h2.h3 { font-size: 1.25rem; font-weight: 600; }
+.trust-item h2.h3 { margin: var(--s-2) 0 0; }

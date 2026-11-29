@@ -14,19 +14,23 @@
 <meta property="og:title" content="Sample Contract Check report | SolWhale Labs">
 <meta property="og:description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.">
 <meta property="og:url" content="https://solwhalelabs.com/contract-check/sample-report/">
-<meta property="og:image" content="https://solwhalelabs.com/og.png">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sks1578">
+<meta name="twitter:creator" content="@sks1578">
 <meta name="twitter:title" content="Sample Contract Check report | SolWhale Labs">
 <meta name="twitter:description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.">
-<meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
+<meta name="twitter:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +58,6 @@
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
             <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
             <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
-            <li><a class="nav-link" href="/autocall/">AutoCall demo (devnet)</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
           </ul>
         </li>
@@ -80,10 +83,10 @@
           </ul>
         </li>
       </ul>
-      <a class="btn btn-light nav-sheet-cta" href="/solwhale-watch-pay/">Get a report</a>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
     </nav>
     <div id="swl-wallet" class="hdr-wallet"></div>
-    <a class="btn btn-light nav-cta" href="/solwhale-watch-pay/">Get a report</a>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
@@ -102,7 +105,7 @@
 <p>We also read the entry points these contracts call in the core <code>Spoke</code> and <code>Hub</code> contracts (supply, withdraw, borrow, repay, collateral and risk-premium updates, user position-manager approvals, and the hub's draw, restore and remove), so that we could follow value through them. Those core files are <strong>not</strong> part of the scope.</p>
 <p><strong>Out of scope:</strong> the core <code>Spoke</code>, <code>Hub</code>, liquidation logic and premium math (read only to follow calls), <code>NativeTokenGateway</code>, <code>SignatureGateway</code> and <code>GatewayBase</code> (older contracts, covered by their own published reviews), the access manager, configurators and other admin-only contracts, off-chain components, deployments, economic and governance design.</p>
 <h2>2. Disclaimer</h2>
-<blockquote><p>Written by our AI review system, not an independent audit firm.</p></blockquote>
+
 <p>This report describes what we found when we read the code above at the commit above. It is not a certificate. A report with no Medium or higher findings does not mean the code has no bugs.</p>
 <h2>3. Summary</h2>
 <p><strong>No Medium or higher findings in the reviewed scope.</strong> We found 0 Critical, 0 High, 0 Medium, 0 Low and 4 Informational notes. The position managers gate every user action twice (once in the manager and once in the core contract), and the allowance accounting held under interest, premiums and rounding in our fuzz tests. Every rounding residue we saw is tiny and favours the protocol or the owner of the position, according to our review notes.</p>
@@ -147,8 +150,8 @@
 <h2>8. Not covered</h2>
 <ul><li>The core <code>Spoke</code> liquidation logic and the premium (risk-premium) math in depth.</li><li>The access manager, hub configurator and spoke configurator (admin-only, trusted).</li><li>A handler-based invariant campaign across all three position managers at once.</li><li>Mutation testing and formal verification.</li><li>Economic, governance and off-chain review.</li><li>Any deployed instance. We read source code only.</li></ul>
 <h2>9. Limitations</h2>
-<blockquote><p>Written by our AI review system, not an independent audit firm.</p></blockquote>
-<ul><li>Time-boxed and scope-limited to the seven files at the commit above. Other files, other commits and any deployment may differ.</li><li>Limits. No Medium or higher finding in this scope does not mean none exist.</li><li>No economic or off-chain review.</li><li>Source only: no transactions sent, nothing deployed, no keys or funds touched, no contact with the project.</li><li>Written by our AI review system, not an independent audit firm.</li><li>Severity is a judgement. We are a new team with no client track record.</li></ul>
+
+<ul><li>Time-boxed and scope-limited to the seven files at the commit above. Other files, other commits and any deployment may differ.</li><li>Limits. No Medium or higher finding in this scope does not mean none exist.</li><li>No economic or off-chain review.</li><li>Source only: no transactions sent, nothing deployed, no keys or funds touched, no contact with the project.</li><li>Severity is a judgement. We are a new team with no client track record.</li></ul>
 <h2>10. Follow-up</h2>
 <p>This is a sample, so there is no follow-up round. To request a review of your own code, use the on-page Request a Contract Check form. We do not take orders by email. See the tiers and intake pages.</p>
 <p>SolWhale Labs</p>
@@ -160,7 +163,7 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Token reports, wallet reports and smart contract reviews for Solana, paid in USDC. SolWhale Labs has no token.</p>
+    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-col">
@@ -181,7 +184,6 @@
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
         <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
-        <li><a href="/autocall/">AutoCall (devnet demo)</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -216,8 +218,10 @@
       <h2>Follow</h2>
       <ul>
         <li><a href="https://x.com/sks1578" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
+      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">

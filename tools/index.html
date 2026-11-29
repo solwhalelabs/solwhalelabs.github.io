@@ -5,28 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Solana tools: Token Check and the SolWhale Watch scanner | SolWhale Labs</title>
-<meta name="description" content="Token Check shows a Solana token&#x27;s mint and freeze authority, metadata and Token-2022 extensions in seconds, with no sign-up or wallet. Plus the open-source SolWhale Watch scanner.">
+<title>Solana Tools: Dust Sweeper and Token Check | SolWhale Labs</title>
+<meta name="description" content="Solana tools with no account needed: the Dust Sweeper gets SOL back from empty token accounts, and Token Check reads any token&#x27;s on-chain facts in seconds.">
 <link rel="canonical" href="https://solwhalelabs.com/tools/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Solana tools: Token Check and the SolWhale Watch scanner | SolWhale Labs">
-<meta property="og:description" content="Token Check shows a Solana token&#x27;s mint and freeze authority, metadata and Token-2022 extensions in seconds, with no sign-up or wallet. Plus the open-source SolWhale Watch scanner.">
+<meta property="og:title" content="Solana Tools: Dust Sweeper and Token Check | SolWhale Labs">
+<meta property="og:description" content="Solana tools with no account needed: the Dust Sweeper gets SOL back from empty token accounts, and Token Check reads any token&#x27;s on-chain facts in seconds.">
 <meta property="og:url" content="https://solwhalelabs.com/tools/">
-<meta property="og:image" content="https://solwhalelabs.com/og.png">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs: Solana tools, no account needed.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Solana tools: Token Check and the SolWhale Watch scanner | SolWhale Labs">
-<meta name="twitter:description" content="Token Check shows a Solana token&#x27;s mint and freeze authority, metadata and Token-2022 extensions in seconds, with no sign-up or wallet. Plus the open-source SolWhale Watch scanner.">
-<meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<meta name="twitter:site" content="@sks1578">
+<meta name="twitter:creator" content="@sks1578">
+<meta name="twitter:title" content="Solana Tools: Dust Sweeper and Token Check | SolWhale Labs">
+<meta name="twitter:description" content="Solana tools with no account needed: the Dust Sweeper gets SOL back from empty token accounts, and Token Check reads any token&#x27;s on-chain facts in seconds.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta name="twitter:image:alt" content="SolWhale Labs: Solana tools, no account needed.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +58,6 @@
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
             <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
             <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
-            <li><a class="nav-link" href="/autocall/">AutoCall demo (devnet)</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
           </ul>
         </li>
@@ -80,10 +83,10 @@
           </ul>
         </li>
       </ul>
-      <a class="btn btn-light nav-sheet-cta" href="/solwhale-watch-pay/">Get a report</a>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
     </nav>
     <div id="swl-wallet" class="hdr-wallet"></div>
-    <a class="btn btn-light nav-cta" href="/solwhale-watch-pay/">Get a report</a>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
@@ -94,53 +97,53 @@
 <section class="page-hero">
   <div class="wrap">
     <span class="kicker">Tools</span>
-    <h1>Check Solana tokens yourself, in seconds</h1>
-    <p class="lead">Token Check reads a token's on-chain data straight from your browser. No sign-up, no wallet and nothing to install.</p>
-    <p class="actions"><a class="btn btn-primary" href="/sol-token-check/">Open Token Check</a></p>
+    <h1>Solana tools. No account needed.</h1>
+    <p class="lead">Get back the SOL locked in empty token accounts, check any token before you buy, and read crypto posts against the chain. No sign-up and nothing to install.</p>
+    <p class="actions"><a class="btn btn-primary" href="/dust-sweeper/">Scan my wallet</a> <a class="btn btn-outline" href="/sol-token-check/">Check a token</a></p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
     <div class="tool-grid">
       <article class="offer featured">
+        <div class="offer-icon mint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 16l9-9 2 2-9 9H7z"/><path d="M14 9l2 2"/></svg></div>
+        <h2 class="h3">Dust Sweeper</h2>
+        <p>Connect your wallet, or paste any address, to see the empty token accounts and leftover balances it holds. Close the ones you pick and the SOL rent comes back to your wallet.</p>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Empty accounts: no service fee. Keep 100% of your reclaimed SOL</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every transaction is simulated before your wallet asks you to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only. We never store your address, and nothing moves until you approve it in your wallet.</span></li></ul>
+        <a class="btn btn-primary" href="/dust-sweeper/">Open the Dust Sweeper</a>
+      </article>
+      <article class="offer">
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
-        <h3>Token Check</h3>
+        <h2 class="h3">Token Check</h2>
         <p>Paste a token address to see facts and warning flags: mint and freeze authority, Token-2022 extensions, metadata and a minimum age. Add an RPC URL or a pool address to read holder concentration and LP burn.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Results in seconds, in your browser</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every check that cannot run is shown as not checked</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No account, no wallet connection, no tracking</span></li></ul>
         <a class="btn btn-primary" href="/sol-token-check/">Check a token</a>
       </article>
       <article class="offer">
-        <div class="offer-icon mint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 16l9-9 2 2-9 9H7z"/><path d="M14 9l2 2"/></svg></div>
-        <h3>Dust Sweeper</h3>
-        <p>Connect your wallet, or paste any address, to see the empty token accounts and leftover balances it holds. Close the ones you pick and the SOL rent comes back to your wallet.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Empty accounts: no service fee. Keep 100% of your reclaimed SOL</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every transaction is simulated before your wallet asks you to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lookups go from your browser to PublicNode's Solana RPC</span></li></ul>
-        <a class="btn btn-primary" href="/dust-sweeper/">Open the Dust Sweeper</a>
-      </article>
-      <article class="offer">
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4v13H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg></div>
-        <h3>Crypto post checker</h3>
+        <h2 class="h3">Crypto post checker</h2>
         <p>Paste a post to look up the Solana wallets, token mints and transaction signatures it names. Each item is marked on its own; the post as a whole gets no mark.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lookups go from your browser to PublicNode's Solana RPC</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Never connects a wallet or asks it to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pasted text is not kept</span></li></ul>
         <a class="btn btn-primary" href="/post-checker/">Check a post</a>
       </article>
       <article class="offer">
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 10l3 2.5-3 2.5M12.5 15.5h4"/></svg></div>
-        <h3>SolWhale Terminal</h3>
+        <h2 class="h3">SolWhale Terminal</h2>
         <p>Paste a token or wallet address. Your browser reads the account through PublicNode's Solana RPC, and the page writes the findings in words.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: never asks your wallet to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The address is not stored</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No account needed</span></li></ul>
         <a class="btn btn-primary" href="/terminal/">Open the Terminal</a>
       </article>
       <article class="offer">
         <div class="offer-icon mint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M15 21v-3.2a2.8 2.8 0 00-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.6 2.9 5.6 3.2 5.6 3.2a4.3 4.3 0 00-.1 3.2 4.6 4.6 0 00-1.3 3.2c0 4.6 2.8 5.7 5.5 6a2.8 2.8 0 00-.8 2.2V21"/></svg></div>
-        <h3>SolWhale Watch scanner (open source)</h3>
+        <h2 class="h3">SolWhale Watch scanner (open source)</h2>
         <p>The Python scanner behind our whale alerts. It samples recent Solana blocks and lists large transfers of SOL and major stablecoins. Run it on your own machine.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>MIT License</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Python 3.9 or newer, no extra packages</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: it never signs or sends anything</span></li></ul>
         <a class="btn btn-secondary" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">View the code on GitHub</a>
       </article>
       <article class="offer">
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-        <h3>AutoCall</h3>
-        <p>A devnet-only demo of short-lived prediction markets on Solana. Markets and stats load without a wallet. Any test trade is opt-in and stays on devnet.</p>
+        <h2 class="h3">AutoCall</h2>
+        <p>Short-lived prediction markets on Solana devnet, with test tokens. Markets and stats load without a wallet, and any test trade is opt-in.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Markets and stats in your browser</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Devnet only</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Test wallet is opt-in</span></li></ul>
         <a class="btn btn-primary" href="/autocall/">Open AutoCall</a>
       </article>
@@ -153,7 +156,7 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Token reports, wallet reports and smart contract reviews for Solana, paid in USDC. SolWhale Labs has no token.</p>
+    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-col">
@@ -174,7 +177,6 @@
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
         <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
-        <li><a href="/autocall/">AutoCall (devnet demo)</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -209,8 +211,10 @@
       <h2>Follow</h2>
       <ul>
         <li><a href="https://x.com/sks1578" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
+      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">

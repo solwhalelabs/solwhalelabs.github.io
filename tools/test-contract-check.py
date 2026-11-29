@@ -9,7 +9,8 @@ from pathlib import Path
 
 CC = Path(__file__).resolve().parent.parent / "contract-check"
 # Phase A wording: the exact AI-review line and the approved refund wording.
-DISCLAIMER = "I accept the Contract Check terms: Written by our AI review system, not an independent audit firm."
+DISCLAIMER = "I accept the Contract Check terms above."
+CC_LINE = "Written by our AI review system, not an independent audit firm."
 TERMS = [
     "Written by our AI review system, not an independent audit firm.",
     "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
@@ -62,7 +63,11 @@ class ContractCheckPage(unittest.TestCase):
 
     def test_labels_and_copy(self):
         h = self.html
-        self.assertIn("written by our AI review system", h)
+        # audit-10 P1-4: the exact line once on this page, in the form terms; once more in /terms/.
+        self.assertEqual(h.count("AI review system"), 1)
+        self.assertIn("<li>" + CC_LINE + "</li>", h)
+        self.assertNotIn("SOL checkout is not available", h)
+        self.assertIn("Pay in USDC on Solana. The payment session is valid for 24 hours.", h)
         self.assertNotIn("not independent", h)
         self.assertIn("published or customer-provided", h)
         text = re.sub(r"<[^>]+>", " ", h) + self.js
@@ -87,7 +92,8 @@ class ContractCheckPage(unittest.TestCase):
     def test_registry_entry(self):
         r = (CC / "registry" / "index.html").read_text()
         self.assertIn("SWL-2026-001", r)
-        self.assertIn("<strong>Reviewer:</strong> Written by our AI review system", r)
+        self.assertIn("<strong>Reviewer:</strong> SolWhale Labs", r)
+        self.assertNotIn("AI review system", r)
         self.assertIn("4093f5b3628d7512a46bda1cac5f456f57055e12", r)
         self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', r)
         self.assertNotIn("guarantee of safety", r)
@@ -104,7 +110,10 @@ class ContractCheckPage(unittest.TestCase):
             self.assertIn('rel="canonical" href="https://solwhalelabs.com/contract-check/', html)
             self.assertIn('property="og:title"', html)
             self.assertIn('name="twitter:card"', html)
-            self.assertIn('og.png', html)
+            self.assertIn('https://solwhalelabs.com/assets/og/contract-check.png', html)
+            self.assertIn('name="twitter:site" content="@sks1578"', html)
+            if name != "index.html":
+                self.assertNotIn("AI review system", html)
         self.assertIn("Solana smart contract review", self.html)
         self.assertIn("application/ld+json", self.html)
         self.assertIn("Service", self.html)

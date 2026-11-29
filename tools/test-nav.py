@@ -19,8 +19,7 @@ GROUPS = {
     "Tools": [("Token Check", "/sol-token-check/"), ("SolWhale Terminal", "/terminal/"),
               ("Crypto post checker", "/post-checker/"),
               ("SolWhale Watch scanner", "https://github.com/solwhalelabs/solwhale-watch"),
-              ("Contract Check registry", "/contract-check/registry/"),
-              ("AutoCall demo (devnet)", "/autocall/")],
+              ("Contract Check registry", "/contract-check/registry/")],
     "Learn": [("Learn hub", "/learn/")],
     "Company": [("About", "/about/"), ("How we built it", "/how-we-built-it/"), ("Roadmap", "/roadmap/")],
 }
@@ -97,7 +96,7 @@ class HomeTools(unittest.TestCase):
                              ("Contract Check", "from 49 USDC")]:
             self.assertRegex(self.sec, r'<h3>%s</h3><p class="x-card-price">%s</p>' %
                              (re.escape(label), re.escape(price)))
-        self.assertIn("Written by our AI review system, not an independent audit firm.", self.sec)
+        self.assertNotIn("AI review system", self.sec)   # audit-10 P1-4
 
     def test_old_family_section_gone(self):
         self.assertNotIn("fam-title", HOME)
@@ -165,7 +164,7 @@ class PhonePass(unittest.TestCase):
         # L3: no separate Fixed prices section; the All prices note sits under the report cards
         self.assertNotIn("Fixed prices.", HOME)
         offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('aria-labelledby="how-title"')]
-        self.assertIn('<a href="/services/">All prices</a>', offers)
+        self.assertIn('<p class="x-stats-note">All prices in USDC. <a class="tap" href="/services/">See all prices</a></p>', offers)   # audit-10 P2-7
         # L4
         how = HOME[HOME.index('aria-labelledby="how-title"'):trust]
         self.assertIn('href="/reports/">Get a report</a>', how)
@@ -228,8 +227,8 @@ class PhonePass(unittest.TestCase):
     def test_tool_chips_right_after_the_sweeper_hero(self):
         # The chip bar sits between the Dust Sweeper hero and the Token Check block, so it shows within one swipe at 390x844.
         bar = re.search(r'<div class="x-chipbar">.*?</nav>', HOME, re.S).group(0)
-        for href in ("/dust-sweeper/", "/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/reports/", "/learn/"):
-            self.assertIn('href="%s"' % href, bar)
+        # audit-10 P1-3: six chips; the Dust Sweeper chip is gone because the hero above is the sweeper.
+        self.assertEqual(re.findall(r'href="([^"]+)"', bar), ["/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/reports/", "/learn/"])
         self.assertEqual(HOME.count('class="x-chips"'), 1)
         self.assertLess(HOME.index('id="dust-sweeper"'), HOME.index('class="x-chipbar"'))
         self.assertLess(HOME.index('class="x-chipbar"'), HOME.index('id="token-check"'))
@@ -240,7 +239,7 @@ class PhonePass(unittest.TestCase):
 
     def test_service_worker_rules(self):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r9"'):
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r10"'):
             self.assertIn(s, sw)
 
 
