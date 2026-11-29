@@ -14,8 +14,9 @@ CC_LINE = "Written by our AI review system, not an independent audit firm."
 TERMS = [
     "Written by our AI review system, not an independent audit firm.",
     "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-    "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
-    "Overpayments are handled the same way: email support@solwhalelabs.com.",
+    # r4 (CONTENT-AUDIT P0-4, P1-14): no accounts, no "handled by hand"; overpayments credited, as before.
+    "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
+    "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.",
 ]
 SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"
 
@@ -70,7 +71,8 @@ class ContractCheckPage(unittest.TestCase):
         self.assertIn("Pay in USDC on Solana. The payment session is valid for 24 hours.", h)
         self.assertNotIn("not independent", h)
         self.assertIn("published or customer-provided", h)
-        text = re.sub(r"<[^>]+>", " ", h) + self.js
+        main = h.split("<!-- swl:footer:start -->", 1)[0]   # r4: the site-wide footer tagline speaks for our open-source tools
+        text = re.sub(r"<[^>]+>", " ", main) + self.js
         self.assertNotRegex(text, r"(?i)open[- ]source(?! tools under the MIT)")
         for m in re.finditer(r"(?i)\bpublic\b", text):
             self.assertRegex(text[m.start():m.start() + 40], r"(?i)public (registry|list)")
@@ -104,7 +106,7 @@ class ContractCheckPage(unittest.TestCase):
                 hits += 1
                 before = t[max(0, m.start() - 80):m.start()]
                 self.assertTrue(before.endswith('<a class="swl-reviewed" href="/contract-check/process/">'), "%s: %r" % (rel, before[-80:]))
-        self.assertGreaterEqual(hits, 5)
+        self.assertGreaterEqual(hits, 4)   # r4: the registry rules SOP (one badge) was replaced by two plain lines
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
         rule = re.search(r"a\.swl-reviewed, \.cc-wording a\.swl-reviewed[^{]*\{([^}]*)\}", css).group(1)
         for decl in ("color: var(--link)", "text-decoration: underline", "min-height: 44px", "display: inline-flex"):
@@ -139,12 +141,12 @@ class ContractCheckPage(unittest.TestCase):
             self.assertIn('name="twitter:site" content="@sks1578"', html)
             if name != "index.html":
                 self.assertNotIn("AI review system", html)
-        self.assertIn("Solana smart contract review", self.html)
+        self.assertIn("A smart contract review for Solana and EVM code, at a fixed price.", self.html)   # r4 CONTENT-AUDIT P0-6
         self.assertIn("application/ld+json", self.html)
         self.assertIn("Service", self.html)
         nfa = [l for l in self.html.splitlines() if "not financial advice" in l.lower()]
         self.assertEqual(len(nfa), 1, nfa)
-        self.assertIn("Solana on-chain data, read via Solana RPC.", nfa[0])  # the shared footer line
+        self.assertIn("Open-source Solana tools and reports.", nfa[0])  # the shared footer line (r4 CONTENT-AUDIT P1-10)
 
     def test_registry_source_has_no_build_time_repair(self):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()

@@ -25,8 +25,8 @@
       "refund_terms": [
         "Written by our AI review system, not an independent audit firm.",
         "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
-        "Overpayments are handled the same way: email support@solwhalelabs.com."
+        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
+        "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check."
       ]
     },
     {
@@ -40,8 +40,8 @@
       "refund_terms": [
         "Written by our AI review system, not an independent audit firm.",
         "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
-        "Overpayments are handled the same way: email support@solwhalelabs.com."
+        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
+        "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check."
       ]
     },
     {
@@ -55,8 +55,8 @@
       "refund_terms": [
         "Written by our AI review system, not an independent audit firm.",
         "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
-        "Overpayments are handled the same way: email support@solwhalelabs.com."
+        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
+        "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check."
       ],
       "quoted": true,
       "price_from": true

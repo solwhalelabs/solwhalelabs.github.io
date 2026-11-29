@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Contract Check: Solana smart contract review | SolWhale Labs</title>
-<meta name="description" content="Contract Check: a written review of your Solana or EVM smart contract code at a fixed price, from 49 USDC, with each finding&#x27;s location, impact and fix.">
+<title>Contract Check: Solana and EVM code review | SolWhale Labs</title>
+<meta name="description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each finding comes with a fix.">
 <link rel="canonical" href="https://solwhalelabs.com/contract-check/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Contract Check: Solana smart contract review | SolWhale Labs">
-<meta property="og:description" content="Contract Check: a written review of your Solana or EVM smart contract code at a fixed price, from 49 USDC, with each finding&#x27;s location, impact and fix.">
+<meta property="og:title" content="Contract Check: Solana and EVM code review | SolWhale Labs">
+<meta property="og:description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each finding comes with a fix.">
 <meta property="og:url" content="https://solwhalelabs.com/contract-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta property="og:image:width" content="1200">
@@ -21,8 +21,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@sks1578">
 <meta name="twitter:creator" content="@sks1578">
-<meta name="twitter:title" content="Contract Check: Solana smart contract review | SolWhale Labs">
-<meta name="twitter:description" content="Contract Check: a written review of your Solana or EVM smart contract code at a fixed price, from 49 USDC, with each finding&#x27;s location, impact and fix.">
+<meta name="twitter:title" content="Contract Check: Solana and EVM code review | SolWhale Labs">
+<meta name="twitter:description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each finding comes with a fix.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta name="twitter:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]},{"@type":"Service","name":"Contract Check","serviceType":"Solana smart contract review","provider":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"url":"https://solwhalelabs.com/contract-check/","description":"A written Solana smart contract review of published or customer-provided code at a fixed price.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","description":"Priced and paid in USDC on Solana.","lowPrice":"49.00","highPrice":"299.00","offerCount":3,"url":"https://solwhalelabs.com/contract-check/#request"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]},{"@type":"Service","name":"Contract Check","serviceType":"Smart contract review","provider":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"url":"https://solwhalelabs.com/contract-check/","description":"A written smart contract review of Solana or EVM code, published or customer-provided code at a fixed price.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","description":"Priced and paid in USDC on Solana.","lowPrice":"49.00","highPrice":"299.00","offerCount":3,"url":"https://solwhalelabs.com/contract-check/#request"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -43,8 +43,8 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/">SolWhale Token Report</a></li>
-            <li><a class="nav-link" href="/reports/">Wallet report</a></li>
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -56,19 +56,20 @@
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
-            <li><a class="nav-link" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
             <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
           </ul>
         </li>
         <li class="nav-group">
-          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Learn</button>
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
           <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
-            <li><a class="nav-link" href="/learn/">Learn hub</a></li>
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
             <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
         </li>
         <li class="nav-group">
@@ -79,8 +80,6 @@
             <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
             <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
             <li><a class="nav-link" href="/contact/">Contact</a></li>
-            <!-- Security Reviews stays hidden until there is a real finding. To show it, delete the word "hidden" on the next line. -->
-            <li hidden><a class="nav-link" href="/security-reviews/">Security Reviews</a></li>
           </ul>
         </li>
       </ul>
@@ -100,7 +99,7 @@
         <div>
           <span class="kicker">Contract Check</span>
           <h1 id="cc-title">A written security review of your smart contract</h1>
-          <p class="lead">A Solana smart contract review at a fixed price: Quick from 49 USDC with the report in 48 hours, Standard for 149 USDC in 3 to 4 days. Every finding is rated by severity and comes with a recommended fix.</p>
+          <p class="lead">A smart contract review for Solana and EVM code, at a fixed price. Quick: 49 USDC, report in 48 hours. Standard: 149 USDC, in 3 to 4 days. Every finding is rated by severity and comes with a recommended fix.</p>
           <p class="actions"><a class="btn btn-primary" href="#request">Request a Contract Check</a> <a class="btn btn-secondary" href="/contract-check/sample-report/">See a sample report</a></p>
         </div>
         <ul class="fact-card" aria-label="At a glance">
@@ -169,7 +168,7 @@
     <section id="request" class="section" aria-labelledby="request-title">
       <div class="wrap-narrow">
         <div class="section-head center"><h2 id="request-title">Request a Contract Check</h2>
-          <p>We do not take orders by email. Use this form; you pay online at checkout.</p></div>
+          <p>Requests go through the form below, so we get everything we need. You pay online at checkout.</p></div>
         <form id="cc-form" class="card oc-form" novalidate>
           <div class="card-body">
             <div class="oc-field">
@@ -202,7 +201,7 @@
               <p class="oc-help muted small" id="cc-notes-help">Please include the full 40-character commit hash, the files to review (or &ldquo;everything under src/&rdquo;), what to leave out, the chain and language, and any deadline. For a contract that is not in a published repo, tell us how to get the source. Never include private keys, seed phrases, API keys or passwords.</p>
               <p class="oc-err" id="cc-notes-err" aria-live="polite"></p>
             </div>
-            <label class="oc-check"><input type="checkbox" id="cc-optin" name="registry_opt_in"> <span>List this review in the <a href="/contract-check/registry/">&ldquo;Checked by SolWhale Labs&rdquo; registry</a> <span class="muted">(optional, off by default)</span></span></label>
+            <label class="oc-check"><input type="checkbox" id="cc-optin" name="registry_opt_in"> <span>List this review in our <a href="/contract-check/registry/">registry of reviewed code</a> <span class="muted">(optional, off by default)</span></span></label>
             <div class="oc-field" id="cc-confirm-wrap" hidden>
               <label for="cc-confirm">Written confirmation for a registry entry</label>
               <textarea id="cc-confirm" name="registry_opt_in_confirmation" maxlength="2000" rows="3" aria-describedby="cc-confirm-help"></textarea>
@@ -220,8 +219,8 @@
             <li>Written by our AI review system, not an independent audit firm.</li>
             
             <li>One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.</li>
-            <li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.</li>
-            <li>Overpayments are handled the same way: email support@solwhalelabs.com.</li>
+            <li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.</li>
+            <li>Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.</li>
               </ul>
             </details>
             <label class="oc-check"><input type="checkbox" id="cc-disclaimer" name="accept_disclaimer" required> <span>I accept the Contract Check terms above.</span></label>
@@ -248,20 +247,20 @@
           <div class="wp-head">
             <div>
               <span class="kicker">Pay with a connected wallet</span>
-              <h3>Pay from a Solana wallet that supports Wallet Standard</h3>
+              <h3>Pay with Phantom, Solflare, Backpack or another Solana wallet</h3>
               <p class="wp-promise"><strong>Connect only to pay.</strong> We never ask for approvals or your recovery phrase, and you approve every payment in your wallet.</p>
             </div>
           </div>
           <ol class="wp-steps">
             <li>
-              <label for="wp-link">Have a SolWhale payment link? Paste it here (it starts with <code>solana:</code>)</label>
+              <label for="wp-link">Paying from another device? Paste your payment link here.</label>
               <textarea id="wp-link" rows="2" spellcheck="false" autocomplete="off" placeholder="solana:EswD7F…?amount=…&amp;reference=…&amp;memo=SWP-…"></textarea>
               <div id="wp-order" class="wp-order" hidden>
                 <dl>
                   <dt>Order ID</dt><dd><code id="wp-o-id"></code></dd>
                   <dt>Amount</dt><dd><strong id="wp-o-amount"></strong></dd>
                   <dt>Product</dt><dd id="wp-o-tier"></dd>
-                  <dt>To (Sales address)</dt><dd><code id="wp-o-to"></code></dd>
+                  <dt>To (SolWhale Labs)</dt><dd><code id="wp-o-to"></code></dd>
                   <dt>Reference</dt><dd><code id="wp-o-ref"></code></dd>
                 </dl>
               </div>
@@ -276,7 +275,7 @@
                 <span id="wp-pay-amount" class="wp-amount-big" aria-live="polite" hidden></span>
               </div>
               <p id="wp-pay-tier" class="wp-tier" hidden></p>
-              <p class="muted small">Your wallet shows one transfer of the exact order amount to the Sales address, with the order ID as a memo. Nothing is sent until you approve it there.</p>
+              <p class="muted small">Your wallet shows one transfer of the exact order amount to SolWhale Labs, with the order ID as a memo. Nothing is sent until you approve it there.</p>
               <p class="muted small" id="cc-rpc-note">Connected-wallet payments use PublicNode's Solana RPC from your browser to check your balance and payment status and, for some wallets, to send the payment. PublicNode can see your IP address.</p>
             </li>
           </ol>
@@ -290,7 +289,7 @@
           <div class="wp-picker-head"><h3 id="wp-picker-title">Choose a Solana wallet</h3><button type="button" class="wp-x" id="wp-close" aria-label="Close">&times;</button></div>
           <p class="muted small">Connect only to pay. We never ask for approvals or your recovery phrase.</p>
           <ul id="wp-wallets" class="wp-wallets" role="list"></ul>
-          <p id="wp-none" class="muted small" hidden>No Solana wallet was found in this browser. Install a Solana wallet that supports Wallet Standard, or use the manual pay steps on this page.</p>
+          <p id="wp-none" class="muted small" hidden>No Solana wallet was found in this browser. Install a Solana wallet such as Phantom, Solflare or Backpack, or use the manual pay steps on this page.</p>
         </dialog>
       </div>
     </section>
@@ -303,7 +302,7 @@
           <li><a href="/contract-check/process/">How a request works</a><span>Quotes, payment, what happens next, what we decline</span></li>
           <li><a href="/contract-check/report-template/">Report template</a><span>The format every report follows</span></li>
           <li><a href="/contract-check/sample-report/">Sample report</a><span>An unsolicited sample review, not commissioned by the project</span></li>
-          <li><a href="/contract-check/registry/">Registry</a><span>Opt-in list of reviewed code, each entry marked <a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a>.</span></li>
+          <li><a href="/contract-check/registry/">Registry</a><span>Opt-in list of reviewed code, each entry marked <a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a>. <a class="swl-see-registry" href="/contract-check/registry/">See the registry&nbsp;&rarr;</a></span></li>
         </ul>
         <p class="fine-center cc-fine">Reports are sent only to you, by email. We never ask you to approve a spending allowance, and never ask for keys.</p>
       </div>
@@ -320,8 +319,8 @@
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/">SolWhale Token Report</a></li>
-        <li><a href="/reports/">Wallet report</a></li>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -331,20 +330,22 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
-        <li><a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">SolWhale Watch scanner</a></li>
-        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
-        <li><a href="/post-checker/">Crypto post checker</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
       </ul>
     </div>
     <div class="footer-col">
       <h2>Resources</h2>
       <ul>
         <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
     </div>
     <div class="footer-col">
@@ -357,7 +358,7 @@
         <li><a href="/roadmap/">Roadmap</a></li>
         <li><a href="/contact/">Contact</a></li>
       </ul>
-      <p class="footer-note">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
     </div>
     <div class="footer-col">
       <h2>Legal</h2>
@@ -374,11 +375,11 @@
         <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
       </ul>
-      <p class="footer-note">Email: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Solana on-chain data, read via Solana RPC.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
