@@ -10,6 +10,7 @@ Run tools/site.py --write after changing _partials, then this, or this then --wr
 from __future__ import annotations
 
 import html
+import json
 import os
 import re
 import sys
@@ -36,9 +37,39 @@ def a(href: str, text: str, internal: bool = False) -> str:
     return '<a href="%s" rel="noopener noreferrer">%s</a>' % (esc(href), t)
 
 
-def page(title: str, description: str, path: str, main: str, scripts: list[str], og="article") -> str:
+
+def json_ld(name: str, description: str, canon: str) -> str:
+    # Same Organization block as other v5 pages, plus a WebPage entry. No ratings.
+    data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Organization",
+                "@id": "https://solwhalelabs.com/#org",
+                "name": "SolWhale Labs",
+                "url": "https://solwhalelabs.com/",
+                "logo": "https://solwhalelabs.com/favicon.png",
+                "email": "support@solwhalelabs.com",
+                "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578"],
+            },
+            {
+                "@type": "WebPage",
+                "name": name,
+                "url": canon,
+                "description": description,
+                "isPartOf": {"@type": "WebSite", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/"},
+                "publisher": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/"},
+            },
+        ],
+    }
+    return '<script type="application/ld+json">%s</script>' % json.dumps(data, separators=(",", ":"), ensure_ascii=True)
+
+
+def page(title: str, description: str, path: str, main: str, scripts: list[str], og="article", name: str | None = None) -> str:
     canon = SITE + path
     extra = "".join('<script src="%s" defer></script>\n' % esc(s) for s in scripts)
+    short = name or title.removesuffix(" | SolWhale Labs")
+    ld = json_ld(short, description, canon)
     return """<!doctype html>
 <html lang="en">
 <head>
@@ -67,6 +98,7 @@ def page(title: str, description: str, path: str, main: str, scripts: list[str],
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
+%s
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -81,7 +113,7 @@ def page(title: str, description: str, path: str, main: str, scripts: list[str],
 </html>
 """ % (CSP, esc(title), esc(description), esc(canon), esc(og),
        esc(title), esc(description), esc(canon), esc(title), esc(description),
-       main, extra)
+       ld, main, extra)
 
 
 def crumbs(*parts):
@@ -298,31 +330,32 @@ def topics():
         slug="confirmed-vs-finalized",
         title="Confirmed versus finalized",
         cat="solana-basics",
-        summary="Confirmed means a supermajority has voted on the slot. Finalized means the block is rooted and will not be rolled back.",
+        summary="On mainnet today, confirmed and finalized describe the same state. Processed can still be skipped. SolWhale Labs settles at finalized.",
         related=["transactions", "rpc", "solana-pay"],
         html="".join([
             "<p>When you look up a transaction, Solana RPC lets you ask at a commitment level. The three you will see most often are processed, confirmed and finalized.</p>",
-            "<p><strong>Processed</strong> means the transaction has been seen in a slot, but that slot may still be skipped. <strong>Confirmed</strong> means a supermajority of the stake has voted on the slot that includes it. <strong>Finalized</strong> means the block is rooted: it has reached the depth at which the protocol will not roll it back.</p>",
-            "<p>A payment that is only confirmed could, in a rare fork, land on a slot that does not become finalized. For a payment you will act on — goods you hand over, a report you will write, a transfer you treat as settled — wait until the transaction is finalized.</p>",
-            "<p>SolWhale Labs treats a payment as settled once the payment transaction is finalized on-chain, not at an earlier status. Explorers often show these statuses in their own words, so if you are unsure, look for finalized (sometimes called complete or rooted) rather than stopping at confirmed.</p>",
+            "<p><strong>Processed</strong> is the node’s most recent processed block: the newest view, but that block can still be skipped.</p>",
+            "<p>On mainnet today, <strong>confirmed</strong> and <strong>finalized</strong> describe the same state. The official Solana RPC docs say confirmed is “The same block as finalized. Kept for compatibility and planned for removal in a later release.” Finalized is “A block with a finalization certificate: votes from 80%% of stake in one round, or from 60%% of stake in each of two rounds.” The same page says confirmed and finalized return the same data, roughly 150 milliseconds after a block is produced on mainnet, and to prefer finalized in new code. See %s.</p>" % A("https://solana.com/docs/rpc", "solana.com/docs/rpc"),
+            "<p>That has been the case since Alpenglow activated on mainnet in epoch 1064 (21 Oct 2026). The official Alpenglow page states that “confirmed and finalized now describe the same state.” Under the previous consensus the two names described different depths. Do not treat a confirmed-versus-finalized gap as current mainnet behaviour.</p>",
+            "<p>For a payment you will act on — goods you hand over, a report you will write, a transfer you treat as settled — wait until the transaction is finalized. SolWhale Labs treats a payment as settled once the payment transaction is finalized on-chain.</p>",
         ]),
         sources=[
-            ("Solana docs, transactions (commitment)", "https://solana.com/docs/core/transactions"),
-            ("Solana RPC, commitment descriptions", "https://solana.com/docs/rpc"),
+            ("Solana docs, RPC (Configuring State Commitment)", "https://solana.com/docs/rpc"),
+            ("Solana, Alpenglow upgrade", "https://solana.com/upgrades/alpenglow"),
         ],
         quiz=[
-            dict(q="What does finalized mean?",
-                 choices=["A wallet has shown a pop-up", "The block is rooted and will not be rolled back", "The sender has clicked send"],
+            dict(q="What does finalized mean on mainnet today?",
+                 choices=["A wallet has shown a pop-up", "The block has a finalization certificate and will not be rolled back", "The sender has clicked send"],
                  answer=1,
-                 explain="Finalized is the commitment level at which the block is rooted. That is the usual point to treat a payment as settled."),
-            dict(q="What does confirmed mean?",
-                 choices=["The slot has a supermajority vote, but it is not yet rooted", "The transaction can never be dropped", "The fee has been refunded"],
+                 explain="Official RPC docs: finalized is a block with a finalization certificate. That is the status SolWhale Labs uses for settlement."),
+            dict(q="What does confirmed mean on mainnet today?",
+                 choices=["The same block as finalized; the name is kept for compatibility", "A vote that is not yet final, so the block can still be dropped", "The fee has been refunded"],
                  answer=0,
-                 explain="Confirmed is a supermajority vote on the slot. Finalized is deeper and is the status used for settlement here."),
+                 explain="Official RPC docs: confirmed is the same block as finalized, kept for compatibility and planned for removal. Prefer finalized in new wording."),
             dict(q="You are deciding whether a payment has settled. Which status should you wait for?",
                  choices=["Processed", "Confirmed", "Finalized"],
                  answer=2,
-                 explain="A confirmed slot can, rarely, fail to become finalized. Wait for finalized before you treat the payment as settled."),
+                 explain="Official docs say to prefer finalized in new code. SolWhale Labs treats a payment as settled once the payment transaction is finalized. Confirmed now names the same state, but finalized is the word to look for."),
             dict(q="When does SolWhale Labs treat a payment as settled?",
                  choices=["When the payer opens their wallet", "When the payment transaction is finalized on-chain", "When a support email arrives"],
                  answer=1,
@@ -338,7 +371,7 @@ def topics():
         related=["token-accounts", "fees", "spl-tokens"],
         html="".join([
             "<p>On Solana, an account that holds data must stay rent-exempt. That means it holds a SOL deposit large enough for its size. The deposit is not a processing fee. It sits with the account and is returned to a nominated address when the account is closed.</p>",
-            "<p>A standard SPL %s is a common example. Its rent-exempt deposit is about 0.00203928 SOL. Dust and unsolicited tokens often leave empty token accounts behind, each still holding that deposit. Closing those accounts returns the SOL.</p>" % A("/learn/token-accounts/", "token account"),
+            "<p>A standard SPL %s is a common example. The deposit depends on the account’s size and the current rent rate, and that rate can change, so do not rely on a figure from memory. Ask an RPC node for getMinimumBalanceForRentExemption for the account size you care about. For a new standard token account (165 bytes), the amount was about 0.00148844 SOL as of 29 Nov 2026. Older token accounts may still hold a larger deposit from before the rate was cut. Closing an account returns whatever deposit it actually holds.</p>" % A("/learn/token-accounts/", "token account"),
             "<p>If you close an account you later need — for example the usual associated token account for a mint you still use — you will have to create it again, and pay the deposit again, before you can receive that token.</p>",
             "<p>Our guide %s walks through this in more detail, including the risks to check before you close accounts. A close is a signed transaction, like any other.</p>" % A("/guides/clean-up-dust-and-reclaim-rent-solana-wallet/", "Clean up dust and reclaim rent"),
         ]),
@@ -351,10 +384,10 @@ def topics():
                  choices=["A fee that is always spent when you send SOL", "A SOL balance held with an account so it can keep its data, returned when the account is closed", "A fine for failed transactions"],
                  answer=1,
                  explain="Rent-exempt deposits stay with the account and can be returned on close. They are not the same as transaction fees."),
-            dict(q="About how much SOL does a standard SPL token account hold as its deposit?",
-                 choices=["About 0.002 SOL", "About 2 SOL", "About 200 SOL"],
-                 answer=0,
-                 explain="A standard token account's rent-exempt deposit is about 0.00203928 SOL."),
+            dict(q="How should you find the rent-exempt deposit for a new token account?",
+                 choices=["Reuse a number you remember from an old guide", "Call getMinimumBalanceForRentExemption for that account size and use the current result", "Read the mint’s supply field"],
+                 answer=1,
+                 explain="The amount depends on size and the current rate. As of 29 Nov 2026, a new 165-byte token account needed about 0.00148844 SOL, but you should check the current value. Older accounts may still hold a larger deposit."),
             dict(q="What happens to the deposit when you close an empty token account?",
                  choices=["It is burned", "It is returned to the address named in the close", "It is paid to the mint"],
                  answer=1,

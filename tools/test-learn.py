@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Checks for the /learn/ index and topic pages. Run: python3 tools/test-learn.py"""
+import json
 import re
 import unittest
 from pathlib import Path
@@ -104,6 +105,39 @@ class LearnHub(unittest.TestCase):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.index).group(1)
         for bad in ("unsafe-inline", "unsafe-eval"):
             self.assertNotIn(bad, csp)
+
+
+    def test_json_ld_on_every_learn_page(self):
+        pages = [LEARN / "index.html"] + [d / "index.html" for d in self.topics]
+        self.assertGreaterEqual(len(pages), 26)
+        for path in pages:
+            html = path.read_text()
+            with self.subTest(page=str(path.relative_to(ROOT))):
+                blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S)
+                self.assertEqual(len(blocks), 1, "expected one JSON-LD block")
+                data = json.loads(blocks[0])
+                types = [node.get("@type") for node in data["@graph"]]
+                self.assertIn("Organization", types)
+                self.assertIn("WebPage", types)
+                self.assertNotIn("aggregateRating", blocks[0])
+                self.assertNotIn("ratingValue", blocks[0])
+                canon = re.search(r'<link rel="canonical" href="([^"]+)"', html).group(1)
+                page = next(n for n in data["@graph"] if n.get("@type") == "WebPage")
+                self.assertEqual(page["url"], canon)
+
+    def test_old_rent_figure_gone(self):
+        for path in [LEARN / "index.html"] + [d / "index.html" for d in self.topics]:
+            text = path.read_text()
+            self.assertNotIn("0.00203928", text, path)
+        self.assertNotIn("0.00203928", (ROOT / "tools" / "build-learn.py").read_text())
+
+    def test_confirmed_matches_current_docs(self):
+        html = (LEARN / "confirmed-vs-finalized" / "index.html").read_text()
+        self.assertNotIn("not yet rooted", html)
+        self.assertNotIn("fail to become finalized", html)
+        self.assertIn("same block as finalized", html)
+        self.assertIn("https://solana.com/docs/rpc", html)
+        self.assertIn("finalized on-chain", html)
 
 
 if __name__ == "__main__":

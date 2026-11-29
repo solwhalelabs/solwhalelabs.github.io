@@ -6,26 +6,27 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Confirmed versus finalized | SolWhale Labs</title>
-<meta name="description" content="Confirmed means a supermajority has voted on the slot. Finalized means the block is rooted and will not be rolled back.">
+<meta name="description" content="On mainnet today, confirmed and finalized describe the same state. Processed can still be skipped. SolWhale Labs settles at finalized.">
 <link rel="canonical" href="https://solwhalelabs.com/learn/confirmed-vs-finalized/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Confirmed versus finalized | SolWhale Labs">
-<meta property="og:description" content="Confirmed means a supermajority has voted on the slot. Finalized means the block is rooted and will not be rolled back.">
+<meta property="og:description" content="On mainnet today, confirmed and finalized describe the same state. Processed can still be skipped. SolWhale Labs settles at finalized.">
 <meta property="og:url" content="https://solwhalelabs.com/learn/confirmed-vs-finalized/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Confirmed versus finalized | SolWhale Labs">
-<meta name="twitter:description" content="Confirmed means a supermajority has voted on the slot. Finalized means the block is rooted and will not be rolled back.">
+<meta name="twitter:description" content="On mainnet today, confirmed and finalized describe the same state. Processed can still be skipped. SolWhale Labs settles at finalized.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebPage","name":"Confirmed versus finalized","url":"https://solwhalelabs.com/learn/confirmed-vs-finalized/","description":"On mainnet today, confirmed and finalized describe the same state. Processed can still be skipped. SolWhale Labs settles at finalized.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,30 +59,30 @@
     <article class="guide wrap-narrow">
       <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/learn/">Learn</a> <span aria-hidden="true">/</span> <span>Confirmed versus finalized</span></nav>
       <h1 id="guide-title">Confirmed versus finalized</h1>
-      <p class="lead">Confirmed means a supermajority has voted on the slot. Finalized means the block is rooted and will not be rolled back.</p>
-      <p>When you look up a transaction, Solana RPC lets you ask at a commitment level. The three you will see most often are processed, confirmed and finalized.</p><p><strong>Processed</strong> means the transaction has been seen in a slot, but that slot may still be skipped. <strong>Confirmed</strong> means a supermajority of the stake has voted on the slot that includes it. <strong>Finalized</strong> means the block is rooted: it has reached the depth at which the protocol will not roll it back.</p><p>A payment that is only confirmed could, in a rare fork, land on a slot that does not become finalized. For a payment you will act on — goods you hand over, a report you will write, a transfer you treat as settled — wait until the transaction is finalized.</p><p>SolWhale Labs treats a payment as settled once the payment transaction is finalized on-chain, not at an earlier status. Explorers often show these statuses in their own words, so if you are unsure, look for finalized (sometimes called complete or rooted) rather than stopping at confirmed.</p>
+      <p class="lead">On mainnet today, confirmed and finalized describe the same state. Processed can still be skipped. SolWhale Labs settles at finalized.</p>
+      <p>When you look up a transaction, Solana RPC lets you ask at a commitment level. The three you will see most often are processed, confirmed and finalized.</p><p><strong>Processed</strong> is the node’s most recent processed block: the newest view, but that block can still be skipped.</p><p>On mainnet today, <strong>confirmed</strong> and <strong>finalized</strong> describe the same state. The official Solana RPC docs say confirmed is “The same block as finalized. Kept for compatibility and planned for removal in a later release.” Finalized is “A block with a finalization certificate: votes from 80% of stake in one round, or from 60% of stake in each of two rounds.” The same page says confirmed and finalized return the same data, roughly 150 milliseconds after a block is produced on mainnet, and to prefer finalized in new code. See <a href="https://solana.com/docs/rpc" rel="noopener noreferrer">solana.com/docs/rpc</a>.</p><p>That has been the case since Alpenglow activated on mainnet in epoch 1064 (21 Oct 2026). The official Alpenglow page states that “confirmed and finalized now describe the same state.” Under the previous consensus the two names described different depths. Do not treat a confirmed-versus-finalized gap as current mainnet behaviour.</p><p>For a payment you will act on — goods you hand over, a report you will write, a transfer you treat as settled — wait until the transaction is finalized. SolWhale Labs treats a payment as settled once the payment transaction is finalized on-chain.</p>
       <section class="learn-quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quick check</h2>
       <p class="learn-quiz-lead">A few short questions on this topic. Choose one answer for each. Your choices stay on this page; nothing is sent or stored.</p>
       <noscript><p>These questions work when JavaScript is on. You can still use the explainer above.</p></noscript>
       <ol class="learn-quiz-list">
       <li class="learn-quiz-item" data-answer="1">
-        <p class="learn-quiz-prompt">What does finalized mean?</p>
+        <p class="learn-quiz-prompt">What does finalized mean on mainnet today?</p>
         <div class="learn-quiz-choices" role="group" aria-label="Question 1">
           <button type="button" class="learn-quiz-choice">A wallet has shown a pop-up</button>
-          <button type="button" class="learn-quiz-choice">The block is rooted and will not be rolled back</button>
+          <button type="button" class="learn-quiz-choice">The block has a finalization certificate and will not be rolled back</button>
           <button type="button" class="learn-quiz-choice">The sender has clicked send</button>
         </div>
-        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Finalized is the commitment level at which the block is rooted. That is the usual point to treat a payment as settled.</p>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Official RPC docs: finalized is a block with a finalization certificate. That is the status SolWhale Labs uses for settlement.</p>
       </li>
       <li class="learn-quiz-item" data-answer="0">
-        <p class="learn-quiz-prompt">What does confirmed mean?</p>
+        <p class="learn-quiz-prompt">What does confirmed mean on mainnet today?</p>
         <div class="learn-quiz-choices" role="group" aria-label="Question 2">
-          <button type="button" class="learn-quiz-choice">The slot has a supermajority vote, but it is not yet rooted</button>
-          <button type="button" class="learn-quiz-choice">The transaction can never be dropped</button>
+          <button type="button" class="learn-quiz-choice">The same block as finalized; the name is kept for compatibility</button>
+          <button type="button" class="learn-quiz-choice">A vote that is not yet final, so the block can still be dropped</button>
           <button type="button" class="learn-quiz-choice">The fee has been refunded</button>
         </div>
-        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Confirmed is a supermajority vote on the slot. Finalized is deeper and is the status used for settlement here.</p>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Official RPC docs: confirmed is the same block as finalized, kept for compatibility and planned for removal. Prefer finalized in new wording.</p>
       </li>
       <li class="learn-quiz-item" data-answer="2">
         <p class="learn-quiz-prompt">You are deciding whether a payment has settled. Which status should you wait for?</p>
@@ -90,7 +91,7 @@
           <button type="button" class="learn-quiz-choice">Confirmed</button>
           <button type="button" class="learn-quiz-choice">Finalized</button>
         </div>
-        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>A confirmed slot can, rarely, fail to become finalized. Wait for finalized before you treat the payment as settled.</p>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Official docs say to prefer finalized in new code. SolWhale Labs treats a payment as settled once the payment transaction is finalized. Confirmed now names the same state, but finalized is the word to look for.</p>
       </li>
       <li class="learn-quiz-item" data-answer="1">
         <p class="learn-quiz-prompt">When does SolWhale Labs treat a payment as settled?</p>
@@ -116,8 +117,8 @@
       <section class="learn-sources" aria-labelledby="sources-title">
       <h2 id="sources-title">Sources</h2>
       <ul>
-        <li>Solana docs, transactions (commitment): <a href="https://solana.com/docs/core/transactions" rel="noopener noreferrer">https://solana.com/docs/core/transactions</a></li>
-        <li>Solana RPC, commitment descriptions: <a href="https://solana.com/docs/rpc" rel="noopener noreferrer">https://solana.com/docs/rpc</a></li>
+        <li>Solana docs, RPC (Configuring State Commitment): <a href="https://solana.com/docs/rpc" rel="noopener noreferrer">https://solana.com/docs/rpc</a></li>
+        <li>Solana, Alpenglow upgrade: <a href="https://solana.com/upgrades/alpenglow" rel="noopener noreferrer">https://solana.com/upgrades/alpenglow</a></li>
       </ul>
     </section>
       <p>Written by SolWhale Labs.</p>

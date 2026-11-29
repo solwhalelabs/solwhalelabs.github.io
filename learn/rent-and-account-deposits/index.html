@@ -26,6 +26,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebPage","name":"Rent and account deposits","url":"https://solwhalelabs.com/learn/rent-and-account-deposits/","description":"Accounts that hold data keep a SOL deposit so they stay rent-exempt. Closing the account returns that deposit.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,7 +60,7 @@
       <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/learn/">Learn</a> <span aria-hidden="true">/</span> <span>Rent and account deposits</span></nav>
       <h1 id="guide-title">Rent and account deposits</h1>
       <p class="lead">Accounts that hold data keep a SOL deposit so they stay rent-exempt. Closing the account returns that deposit.</p>
-      <p>On Solana, an account that holds data must stay rent-exempt. That means it holds a SOL deposit large enough for its size. The deposit is not a processing fee. It sits with the account and is returned to a nominated address when the account is closed.</p><p>A standard SPL <a href="/learn/token-accounts/">token account</a> is a common example. Its rent-exempt deposit is about 0.00203928 SOL. Dust and unsolicited tokens often leave empty token accounts behind, each still holding that deposit. Closing those accounts returns the SOL.</p><p>If you close an account you later need — for example the usual associated token account for a mint you still use — you will have to create it again, and pay the deposit again, before you can receive that token.</p><p>Our guide <a href="/guides/clean-up-dust-and-reclaim-rent-solana-wallet/">Clean up dust and reclaim rent</a> walks through this in more detail, including the risks to check before you close accounts. A close is a signed transaction, like any other.</p>
+      <p>On Solana, an account that holds data must stay rent-exempt. That means it holds a SOL deposit large enough for its size. The deposit is not a processing fee. It sits with the account and is returned to a nominated address when the account is closed.</p><p>A standard SPL <a href="/learn/token-accounts/">token account</a> is a common example. The deposit depends on the account’s size and the current rent rate, and that rate can change, so do not rely on a figure from memory. Ask an RPC node for getMinimumBalanceForRentExemption for the account size you care about. For a new standard token account (165 bytes), the amount was about 0.00148844 SOL as of 29 Nov 2026. Older token accounts may still hold a larger deposit from before the rate was cut. Closing an account returns whatever deposit it actually holds.</p><p>If you close an account you later need — for example the usual associated token account for a mint you still use — you will have to create it again, and pay the deposit again, before you can receive that token.</p><p>Our guide <a href="/guides/clean-up-dust-and-reclaim-rent-solana-wallet/">Clean up dust and reclaim rent</a> walks through this in more detail, including the risks to check before you close accounts. A close is a signed transaction, like any other.</p>
       <section class="learn-quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quick check</h2>
       <p class="learn-quiz-lead">A few short questions on this topic. Choose one answer for each. Your choices stay on this page; nothing is sent or stored.</p>
@@ -74,14 +75,14 @@
         </div>
         <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Rent-exempt deposits stay with the account and can be returned on close. They are not the same as transaction fees.</p>
       </li>
-      <li class="learn-quiz-item" data-answer="0">
-        <p class="learn-quiz-prompt">About how much SOL does a standard SPL token account hold as its deposit?</p>
+      <li class="learn-quiz-item" data-answer="1">
+        <p class="learn-quiz-prompt">How should you find the rent-exempt deposit for a new token account?</p>
         <div class="learn-quiz-choices" role="group" aria-label="Question 2">
-          <button type="button" class="learn-quiz-choice">About 0.002 SOL</button>
-          <button type="button" class="learn-quiz-choice">About 2 SOL</button>
-          <button type="button" class="learn-quiz-choice">About 200 SOL</button>
+          <button type="button" class="learn-quiz-choice">Reuse a number you remember from an old guide</button>
+          <button type="button" class="learn-quiz-choice">Call getMinimumBalanceForRentExemption for that account size and use the current result</button>
+          <button type="button" class="learn-quiz-choice">Read the mint’s supply field</button>
         </div>
-        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>A standard token account&#x27;s rent-exempt deposit is about 0.00203928 SOL.</p>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>The amount depends on size and the current rate. As of 29 Nov 2026, a new 165-byte token account needed about 0.00148844 SOL, but you should check the current value. Older accounts may still hold a larger deposit.</p>
       </li>
       <li class="learn-quiz-item" data-answer="1">
         <p class="learn-quiz-prompt">What happens to the deposit when you close an empty token account?</p>
