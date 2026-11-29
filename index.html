@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solana-rpc.publicnode.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>SolWhale Labs: get back the SOL locked in empty token accounts | SolWhale Labs</title>
 <meta name="description" content="Close empty Solana token accounts and keep 100% of the reclaimed SOL with the SolWhale Dust Sweeper. Check any Solana token in seconds, and order written token, wallet and contract reports, paid in USDC.">
@@ -99,7 +99,7 @@
     <h1 id="sweep-title" class="hl">Get back the SOL locked in <span class="l2">your empty token accounts.</span></h1>
     <p class="lead">Every token account holds about 0.002 SOL as rent. Close the empty ones and keep 100% of the reclaimed SOL. You pay only the network fee.</p>
     <div class="dsh" id="swl-hero-scan" data-href="/dust-sweeper/"><a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Connect wallet and scan</a></div>
-    <p class="fine dsh-fine">The scan is read-only. Lookups go from your browser to PublicNode's Solana RPC.</p>
+    <p class="fine dsh-fine">The scan is read-only. Full scans go through our server to Helius's Solana RPC; your address is not stored. Lookups go from your browser to PublicNode's Solana RPC.</p>
   </div>
 </section>
 <div class="x-chipbar">

@@ -29,7 +29,8 @@ class HomeSweeper(unittest.TestCase):
 
     def test_scripts_csp_css(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("connect-src 'self' https://solana-rpc.publicnode.com;", csp)
+        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)   # full-scan proxy + PublicNode
+        self.assertIn("Full scans go through our server to Helius's Solana RPC; your address is not stored.", self.html)
         srcs = re.findall(r'<script[^>]+src="(/assets/dust-sweeper/[^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js", "/assets/dust-sweeper/dust-rpc.js", "/assets/dust-sweeper/dust-wallet.js", "/assets/dust-sweeper/hero-scan.js"])
         self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">', self.html)
