@@ -202,13 +202,14 @@ class PhonePass(unittest.TestCase):
             self.assertNotIn('content="noindex', html, rel)
         self.assertFalse((ROOT / "_headers").exists())
 
-    def test_tool_chips_under_the_check(self):
-        hero = self.hero()
-        chips = re.search(r'<nav class="x-chips".*?</nav>', hero, re.S).group(0)
-        for href in ("/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/reports/", "/learn/"):
-            self.assertIn('href="%s"' % href, chips)
-        self.assertLess(hero.index("x-check"), hero.index("x-chips"))
-        self.assertLess(hero.index("x-chips"), hero.index("x-wwc"))
+    def test_tool_chips_right_after_the_sweeper_hero(self):
+        # The chip bar sits between the Dust Sweeper hero and the Token Check block, so it shows within one swipe at 390x844.
+        bar = re.search(r'<div class="x-chipbar">.*?</nav>', HOME, re.S).group(0)
+        for href in ("/dust-sweeper/", "/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/reports/", "/learn/"):
+            self.assertIn('href="%s"' % href, bar)
+        self.assertEqual(HOME.count('class="x-chips"'), 1)
+        self.assertLess(HOME.index('id="dust-sweeper"'), HOME.index('class="x-chipbar"'))
+        self.assertLess(HOME.index('class="x-chipbar"'), HOME.index('id="token-check"'))
 
     def test_tools_group_first_on_phones(self):
         self.assertIn('class="nav-group nav-group-tools"', HEADER)
@@ -216,7 +217,7 @@ class PhonePass(unittest.TestCase):
 
     def test_service_worker_rules(self):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r2"'):
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r3"'):
             self.assertIn(s, sw)
 
 
