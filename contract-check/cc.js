@@ -1,5 +1,5 @@
 /* Contract Check request form and Custom quote acceptance.
- * Uses window.SWLOrder (from /solwhale-watch-pay/assets/order-form.js) for the API call and the
+ * Uses window.SWLOrder (from /assets/checkout/order-form.js) for the API call and the
  * checkout panel. Every field is validated again by the order service; this file only helps the
  * buyer fix mistakes before sending.
  */

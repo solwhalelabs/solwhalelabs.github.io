@@ -132,7 +132,7 @@ class EcoPages(unittest.TestCase):
 
     def test_roadmap_now_vs_next(self):
         h = self.html["roadmap"]
-        # Relaunch 30 Nov: Learn ships live, so it sits under Now; the full Terminal dashboard stays under Next.
+        # Relaunch 30 Nov: Learn and SolWhale Terminal ship live, so both sit under Now and neither under Next.
         parts = re.split(r"<h2>(Now|Next|Later)</h2>", h)
         # parts: [pre, 'Now', now_body, 'Next', next_body, 'Later', later_body]
         self.assertEqual(parts[1:6:2], ["Now", "Next", "Later"])
@@ -143,8 +143,10 @@ class EcoPages(unittest.TestCase):
         self.assertIn("Guides", now)
         self.assertIn('<a href="/learn/">', now)
         self.assertNotIn("learning hub", next_.lower())
-        self.assertNotIn("SolWhale Terminal", now)
-        self.assertIn("SolWhale Terminal", next_)
+        self.assertIn("SolWhale Terminal", now)
+        self.assertIn('<a href="/terminal/">', now)
+        self.assertNotIn("SolWhale Terminal", next_)
+        self.assertNotIn("terminal", next_.lower())
         self.assertIn("Wider pool coverage", next_)
         self.assertIn("Wallet Health Check and Dust Sweeper", next_)
         self.assertIn(CC_LINE, h)
