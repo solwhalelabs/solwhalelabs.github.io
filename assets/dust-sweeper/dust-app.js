@@ -296,8 +296,10 @@
   // ---- inputs ----
   function connectAndScan() {
     W.connect().then(function (addr) { if (addr) runScan(addr, "wallet"); }, function (e) {
-      if (!W.anyInstalled()) status("No Solana wallet found in this browser. Install Phantom, Solflare or Backpack, or paste an address to preview.", "err");
-      else status("Wallet not connected" + (e && e.message ? ": " + e.message : "") + ".", "err");
+      if (W.address()) return;                             // already connected; nothing to report
+      if (!W.anyInstalled()) status("No Solana wallet found in this browser. Install Phantom, Solflare or Backpack, or check any address below.", "err");
+      else if (e && e.name === "DustError") status(e.message, "err");
+      else status("Your wallet didn't connect, so nothing was scanned. Try again, or check any address below.", "err");
     });
   }
   function preview() {
@@ -327,7 +329,7 @@
   function syncWallet(addr) {
     var c = $("ds-connected");
     if (addr) { c.hidden = false; c.textContent = "Connected: " + short(addr); $("ds-connect").textContent = $("ds-hero-go").textContent = "Scan my wallet"; }
-    else { c.hidden = true; $("ds-connect").textContent = $("ds-hero-go").textContent = "Connect wallet and scan"; }
+    else { c.hidden = true; $("ds-connect").textContent = $("ds-hero-go").textContent = "Scan my wallet"; }
     if (state.mode === "wallet" && addr !== state.owner) {
       state.mode = "preview"; if (state.scan) renderSummary();
     }
