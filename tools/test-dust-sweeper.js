@@ -75,7 +75,7 @@ t("F2: an unpriced widely held token (JUP) is never burnable, even 0.000001 of i
   for (const amount of ["1", "1000000", "5000000000"]) {
     const it = C.classify(acct({ i: 702, mint: JUP, amount }), OWNER, MINT({ symbol: "JUP" }), null);
     assert.ok(!it.closable && it.group === "balance", amount);
-    assert.match(it.disabledReason, /^JUP is a widely traded token and its price couldn't be read, so this tool won't burn it\./);
+    assert.match(it.disabledReason, /^JUP is a widely traded token and this page has no price for it, so this tool won't burn it\./);
   }
 });
 t("F2: mSOL is priced from SOL (x1.5 upper bound): 0.001 mSOL at $150 = up to $0.23 (dust), 1 mSOL refused, no SOL price refused", () => {
@@ -87,7 +87,7 @@ t("F2: mSOL is priced from SOL (x1.5 upper bound): 0.001 mSOL at $150 = up to $0
   const big = C.classify(acct({ i: 704, mint: MSOL, amount: "1000000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), R.priceFor(MSOL, "mainnet", 150));
   assert.ok(!big.closable); assert.match(big.disabledReason, /^Worth up to about \$225\.00\. This tool never burns/);
   const nop = C.classify(acct({ i: 705, mint: MSOL, amount: "1000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), null);
-  assert.ok(!nop.closable); assert.match(nop.disabledReason, /^mSOL is a widely traded token and its price couldn't be read/);
+  assert.ok(!nop.closable); assert.match(nop.disabledReason, /^mSOL is a widely traded token and this page has no price for it/);
 });
 t("F2: every entry of the common list is covered: never burnable above $1, never burnable without a price", () => {
   assert.strictEqual(C.COMMON_MINTS.length, 19); assert.strictEqual(R.COMMON_MINTS, C.COMMON_MINTS);
