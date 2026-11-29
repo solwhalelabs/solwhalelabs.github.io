@@ -76,6 +76,8 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
   assert.ok(titles.includes(USDC) && titles.includes(AUTH));
   assert.strictEqual(all(ids["term-out"], "BUTTON").length, 2);
   assert.ok(!/not a rating|\.\./.test(text.replace(/\u2026/g, "")));
+  // Each address ends its line, so the Copy button never pushes punctuation onto a new line.
+  assert.ok(text.includes("A mint authority is set, so new tokens can still be minted. Mint authority: BJE5\u20265ruG Copy"), text);
 
   ids = runTerminal({ getAccountInfo: { value: { owner: "11111111111111111111111111111111", data: ["", "base64"] } }, getBalance: { value: 2039280 }, getSignaturesForAddress: [] });
   ids["term-addr"].value = AUTH; ids["term-go"].listeners.click[0](); for (let i = 0; i < 8; i++) await tick();
@@ -102,6 +104,12 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
   const pcTitles = all(mount, "CODE").map((c) => c.title);
   assert.ok(pcTitles.includes(USDC) && pcTitles.includes(SIG));
   assert.ok(all(mount, "BUTTON").every((b) => b.textContent === "Copy"));
+  // An account owned by some other program: the owner ends the line, short with Copy.
+  const OWN = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
+  const rep2 = await pc.lookupAll([{ kind: "pubkey", value: AUTH }], { rpcCall: () => Promise.resolve([{ id: 1, result: 1 }, { id: 2, result: { value: { owner: OWN, executable: false, data: ["", "base64"] } } }]) });
+  assert.strictEqual(rep2.results[0].reason, "This address exists on Solana. Account type: other. Owner: " + OWN);
+  const m2 = mk("div"); pc.render(rep2, m2);
+  assert.ok(m2.textContent.includes("Owner: 9xQe\u2026VFin Copy") && !m2.textContent.includes(OWN), m2.textContent);
   delete global.document;
 
   // --- pages: helper loaded before each tool script; Roadmap line plain with the link ---

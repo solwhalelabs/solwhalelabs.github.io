@@ -99,12 +99,12 @@
       out.push("Reported supply is " + U.formatAmount(supply) + " tokens, with " + String(info.decimals) + " decimals.");
     }
     if (info.mintAuthority) {
-      out.push("A mint authority is set (" + info.mintAuthority + "), so new tokens can still be minted.");
+      out.push("A mint authority is set, so new tokens can still be minted. Mint authority: " + info.mintAuthority);
     } else {
       out.push("No mint authority is set, so the supply cannot be increased by a mint authority.");
     }
     if (info.freezeAuthority) {
-      out.push("A freeze authority is set (" + info.freezeAuthority + "), so token accounts for this mint can be frozen.");
+      out.push("A freeze authority is set, so token accounts for this mint can be frozen. Freeze authority: " + info.freezeAuthority);
     } else {
       out.push("No freeze authority is set.");
     }
@@ -191,7 +191,7 @@
           if (account.owner === SYSTEM_PROGRAM) {
             lines.push("This address is owned by the System Program, which is the usual owner for a wallet.");
           } else {
-            lines.push("This account is owned by program " + account.owner + ".");
+            lines.push("This account is owned by a program, not the System Program. Owner: " + account.owner);
           }
           var lamports = parts[0] && parts[0].value;
           if (typeof lamports === "number") {

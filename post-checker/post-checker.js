@@ -153,7 +153,7 @@
     if (owner === BPF_UPGRADEABLE) return "upgradeable program data, or a program account";
     if (owner === STAKE_PROGRAM) return "stake account";
     if (owner === VOTE_PROGRAM) return "vote account";
-    return "other (owner " + owner + ")";
+    return "other. Owner: " + owner;   // audit-10 r3: the owner ends the line, shown short with Copy
   }
 
   function b64ToBytes(raw) {
@@ -333,7 +333,7 @@
           results.push({
             item: it,
             label: LABELS.MATCH,
-            reason: "This address exists on Solana. Account type: " + typ + ".",
+            reason: "This address exists on Solana. Account type: " + typ + (/Owner: /.test(typ) ? "" : "."),
             slot: slot,
             accountType: typ,
             owner: acc.owner
