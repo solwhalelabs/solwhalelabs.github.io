@@ -40,6 +40,26 @@
     ].join("\n");
   }
 
+  // "No email app?" fallback: copy the address. Clipboard only, no network; if the clipboard is refused,
+  // the address is selected so it can be copied by hand.
+  var copyBtn = $("rq-copy"), toEl = $("rq-to");
+  if (copyBtn && toEl) {
+    var copyLabel = copyBtn.textContent;
+    var copyFailed = function () {
+      copyBtn.textContent = "Couldn't copy. Select the address instead.";
+      try { var r = document.createRange(); r.selectNodeContents(toEl); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) { /* nothing to do */ }
+    };
+    copyBtn.addEventListener("click", function () {
+      var n = window.navigator;
+      if (n && n.clipboard && n.clipboard.writeText) {
+        n.clipboard.writeText(TO).then(function () {
+          copyBtn.textContent = "Copied";
+          window.setTimeout(function () { copyBtn.textContent = copyLabel; }, 2200);
+        }, copyFailed);
+      } else { copyFailed(); }
+    });
+  }
+
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var v = { name: $("rq-name").value.trim(), what: $("rq-what").value.trim(), who: $("rq-who").value.trim(),
@@ -52,7 +72,7 @@
     if (!ok) { $("rq-msg").textContent = "Please check the highlighted fields."; return; }
     var href = "mailto:" + TO + "?subject=" + encodeURIComponent("Tool request: " + v.name.slice(0, 60)) +
                "&body=" + encodeURIComponent(body(v));
-    $("rq-msg").textContent = "Your email app should open with the request filled in. Press send there to send it.";
+    $("rq-msg").textContent = "Opening your email app\u2026 If nothing opens, write to " + TO + ".";
     window.location.href = href;
   });
 })();

@@ -55,6 +55,15 @@ class RequestForm(unittest.TestCase):
         self.assertIn('"mailto:" + TO', JS)
         self.assertIn('<script src="/assets/request/request.js" defer></script>', REQ)
 
+    def test_no_email_app_fallback(self):
+        # CEO r5 / REPORT-r4 P1-6: a visible fallback with a copy button; plain JS in the existing file, no network.
+        self.assertIn('No email app? Send it to <strong id="rq-to">hello@solwhalelabs.com</strong>', REQ)
+        self.assertIn('<button type="button" class="btn btn-outline btn-small" id="rq-copy">Copy address</button>', REQ)
+        self.assertIn("clipboard.writeText(TO)", JS)
+        self.assertIn("If nothing opens, write to", JS)
+        self.assertNotIn("Your email stays with us", REQ)
+        self.assertNotIn("<script>", REQ)   # no inline script, so the CSP stays script-src 'self'
+
     def test_privacy_wording(self):
         self.assertIn("We never publish it, and the requests board never shows names or email addresses.", REQ)
         self.assertIn('href="/privacy/#tool-requests"', REQ)
