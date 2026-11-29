@@ -171,6 +171,20 @@ t("F1: the app clears the confirmation on any change of the burn set and gates C
   assert.ok(tickAll.includes("render();"));
 });
 
+t("refused rows show no 'returns ... SOL' figure; closable rows do", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const body = app.slice(app.indexOf("function row(it)"), app.indexOf("function selected()"));
+  const made = [];
+  const el = (tag, cls, text) => { const o = { tag, className: cls, textContent: text || "", children: [], appendChild(c) { this.children.push(c); return c; }, addEventListener() {} }; made.push(o); return o; };
+  const row = new Function("el", "state", "C", "short", "sol", body + "; return row;")(el, { sel: {} }, C, (a) => a.slice(0, 4), (l) => String(l) + " lamports");
+  const usdc = C.classify(acct({ i: 740, mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", amount: "991212000000" }), OWNER, MINT({ symbol: "USDC" }), 1);
+  const pyusd = C.classify(acct({ i: 741, program: T22, mint: PYUSD, amount: "5000000000" }), OWNER, MINT({ symbol: "PYUSD" }), 1);
+  const dust = C.classify(acct({ i: 742, amount: "500000" }), OWNER, MINT({ symbol: "D" }), 1);
+  const meta = (it) => { made.length = 0; row(it); return made.find((o) => o.className === "ds-row-meta").textContent; };
+  assert.strictEqual(meta(usdc), "991212 USDC \u00b7 $991212.00");
+  assert.strictEqual(meta(pyusd), "5000 PYUSD \u00b7 $5000.00");
+  assert.match(meta(dust), /returns 2039280 lamports after burn$/);
+});
 t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));

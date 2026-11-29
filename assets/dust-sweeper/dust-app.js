@@ -126,7 +126,8 @@
     var meta = el("span", "ds-row-meta");
     var amt = it.amountRaw === 0n ? "Empty" : it.ui + (it.symbol ? " " + it.symbol : "");
     var val = it.amountRaw === 0n ? "" : it.usd === null ? " \u00b7 value unknown" : " \u00b7 " + (it.usdIsCap ? "up to $" : "$") + (it.usd < 0.01 ? "<0.01" : it.usd.toFixed(2));
-    meta.textContent = amt + val + " \u00b7 returns " + sol(it.lamports) + (it.needsBurn ? " after burn" : "");
+    // A refused row closes nothing, so it shows no "returns" figure.
+    meta.textContent = amt + val + (it.closable ? " \u00b7 returns " + sol(it.lamports) + (it.needsBurn ? " after burn" : "") : "");
     lab.appendChild(meta);
     if (it.disabledReason) lab.appendChild(el("span", "ds-row-why", it.disabledReason));
     var link = el("span", "ds-row-addr", "Account " + short(it.pubkey) + " \u00b7 mint " + short(it.mint));
