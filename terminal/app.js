@@ -6,7 +6,6 @@
   var READ_METHODS = {
     getAccountInfo: true,
     getBalance: true,
-    getTokenAccountsByOwner: true,
     getSignaturesForAddress: true
   };
   var TOKEN_PROGRAM = "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA";
@@ -144,12 +143,13 @@
     out.appendChild(p);
   }
 
-  function showLines(title, lines, footnote) {
+  function showLines(title, lines, footnote, addr) {
     setStatus("");
     out.hidden = false;
     out.replaceChildren();
     out.appendChild(el("h2", null, title));
     lines.forEach(function (t) { para(out, t); });
+    if (addr) out.appendChild(el("p", "addr", addr));
     if (footnote) para(out, footnote);
   }
 
@@ -170,20 +170,17 @@
         if (!account) {
           showLines("No account found", [
             "The RPC returned no account at " + shortAddr(addr) + ". The address may be unused, or it may be a new account that has not been funded."
-          ], "This is not a rating of the address.");
+          ], "This is not a rating of the address.", addr);
           return;
         }
         var parsed = account.data && account.data.parsed;
         if (parsed && parsed.type === "mint" && (account.owner === TOKEN_PROGRAM || account.owner === TOKEN_2022_PROGRAM)) {
           var lines = mintFindings(addr, parsed, account.owner);
-          lines.push("Address: " + addr + ".");
-          showLines("Token mint", lines, "They are facts about the mint account, not a rating of the token.");
+          showLines("Token mint", lines, "They are facts about the mint account, not a rating of the token.", addr);
           return;
         }
         var tasks = [
           rpc("getBalance", [addr, { commitment: "finalized" }]),
-          rpc("getTokenAccountsByOwner", [addr, { programId: TOKEN_PROGRAM }, { encoding: "jsonParsed", commitment: "finalized" }]).catch(function () { return null; }),
-          rpc("getTokenAccountsByOwner", [addr, { programId: TOKEN_2022_PROGRAM }, { encoding: "jsonParsed", commitment: "finalized" }]).catch(function () { return null; }),
           rpc("getSignaturesForAddress", [addr, { limit: 10 }]).catch(function () { return null; })
         ];
         return Promise.all(tasks).then(function (parts) {
@@ -199,19 +196,8 @@
           } else {
             lines.push("The SOL balance was not checked.");
           }
-          var nTok = 0, tokChecked = 0;
-          [parts[1], parts[2]].forEach(function (r) {
-            if (r && Array.isArray(r.value)) {
-              tokChecked += 1;
-              nTok += r.value.length;
-            }
-          });
-          if (tokChecked === 2) {
-            lines.push("The RPC returned " + nTok + " token account" + (nTok === 1 ? "" : "s") + " for this address.");
-          } else {
-            lines.push("Token holdings were not checked.");
-          }
-          var sigs = parts[3];
+          lines.push("Token holdings were not checked; this RPC does not return token accounts for an address.");
+          var sigs = parts[1];
           if (Array.isArray(sigs)) {
             if (sigs.length === 0) {
               lines.push("The RPC returned no recent signatures for this address.");
@@ -221,8 +207,7 @@
           } else {
             lines.push("Recent signatures were not checked.");
           }
-          lines.push("Address: " + addr + ".");
-          showLines("Account", lines, "They describe this account, not a rating of it.");
+          showLines("Account", lines, "They describe this account, not a rating of it.", addr);
         });
       })
       .catch(function (err) {
