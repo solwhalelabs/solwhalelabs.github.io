@@ -1335,3 +1335,10 @@ main > :first-child { border-top: 0; }
   .x-chipbar { padding-bottom: 4px; }
   .x-chipbar + .x-hero.x-tc { padding-top: 40px; }
 }
+/* Phones: all 7 chips, Learn included, above the fold of a 390x844 screen. Chips stay at least 44px tall. */
+@media (max-width: 560px) {
+  section.x-hero.x-sweep { padding-top: 24px; padding-bottom: 12px; }
+  .x-sweep .hl { margin-bottom: 18px; }
+  .x-sweep .dsh-fine { margin-bottom: 8px; }
+  .x-chipbar .x-chip { font-size: .8125rem; padding: 8px 4px; line-height: 1.25; }
+}
