@@ -182,6 +182,29 @@ class PhonePass(unittest.TestCase):
         self.assertIn("Token reports can take up to about 12 hours.", terms)
         self.assertNotIn("within about 12 hours", HOME + terms)
 
+    def test_how_we_work_links_map_to_their_labels(self):
+        # T3: exactly three items link, each to its own target; the other three are plain; <a> tags balance.
+        ul = re.search(r'<ul class="x-trust-grid">(.*?)</ul>', HOME, re.S).group(1)
+        self.assertEqual(ul.count("<a "), ul.count("</a>"))
+        items = re.findall(r"<li>(.*?)</li>", ul, re.S)
+        self.assertEqual(len(items), 6)
+        expected = {
+            "Solana Pay USDC checkout": None,
+            "No token approvals": None,
+            "Contract Check registry": "/contract-check/registry/",
+            "Open source (MIT)": "https://github.com/solwhalelabs",
+            "Reports by email": None,
+            "Reports delivered in 24 hours or credited": "/refunds/",
+        }
+        seen = {}
+        for it in items:
+            self.assertLessEqual(it.count("<a "), 1, it)
+            self.assertEqual(it.count("<a "), it.count("</a>"), it)
+            label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<svg.*?</svg>", "", it, flags=re.S))).strip()
+            m = re.search(r'<a href="([^"]+)"', it)
+            seen[label] = m.group(1) if m else None
+        self.assertEqual(seen, expected)
+
     def test_h2_dev_files_excluded(self):
         cfg = (ROOT / "_config.yml").read_text(encoding="utf-8")
         for s in ("tools/*.py", "tools/test-*.js", "tools/__pycache__", "README.md"):
