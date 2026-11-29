@@ -30,7 +30,12 @@ class HomeSweeper(unittest.TestCase):
     def test_scripts_csp_css(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)   # full-scan proxy + PublicNode
-        self.assertIn("Full scans go through our server to Helius's Solana RPC; your address is not stored.", self.html)
+        self.assertIn("Full scans go through our server to a Solana RPC provider; your address is not stored.", self.html)
+        self.assertNotIn("Helius", self.html)                                   # S4: no provider name in visitor copy
+        self.assertIn("about 0.0015 SOL as rent, more on older accounts", self.html)   # S6
+        self.assertNotIn("0.002 SOL", self.html)
+        priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")   # S5
+        self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Quick scans, simulations and sends go from your browser to the Solana RPC named on the page, and signing happens only in your own wallet.", priv)
         srcs = re.findall(r'<script[^>]+src="(/assets/dust-sweeper/[^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js", "/assets/dust-sweeper/dust-rpc.js", "/assets/dust-sweeper/dust-wallet.js", "/assets/dust-sweeper/hero-scan.js"])
         self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">', self.html)

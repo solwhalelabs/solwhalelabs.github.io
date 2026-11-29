@@ -105,6 +105,7 @@
       <li>The site sets no cookies and runs no analytics, advertising or tracking scripts.</li>
       <li>Pages are hosted on GitHub Pages. Like any web host, GitHub receives your IP address and browser details when you load a page.</li>
       <li>Token Check runs in your browser. The token address you check is sent only to the Solana RPC node named on the page, to read blockchain records. We do not receive it.</li>
+      <li>Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Quick scans, simulations and sends go from your browser to the Solana RPC named on the page, and signing happens only in your own wallet.</li>
       <li>If you use Connect wallet, your browser may remember that choice on your device so you stay connected across pages. Connecting only shares your wallet address with the page; it never shares keys or signs anything.</li>
     </ul>
     <h2>Placing an order</h2>
