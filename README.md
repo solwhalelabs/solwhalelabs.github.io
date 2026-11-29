@@ -1,26 +1,31 @@
 # SolWhale Labs
 
-Hub site for https://solwhalelabs.com/ (also served at https://solwhalelabs.github.io/). Free checkers and paid reports for Solana, from on-chain data. Not financial advice.
+Hub site for https://solwhalelabs.com/ (also served at https://solwhalelabs.github.io/): Token Check and written Solana reports, built from on-chain data.
 
 ## Publishing
 
-Public repository named `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHub Pages: branch `main`, folder `/`. Normal fast-forward pushes only.
+Repository `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHub Pages: branch `main`, folder `/`. Normal fast-forward pushes only.
 
-## Donate block
+## One look on every page
 
-Donation addresses live only in `assets/donate.js`. They are currently `null` (placeholders), and while a value is `null` the donate block, its nav link and its QR code are not rendered at all. New addresses need a safety sign-off before they are set. After setting them, run `python3 tools/build-donate-qr.py` from the repo root: it writes `assets/qr-sol.svg` and `assets/qr-evm.svg`, decodes each one and fails on any mismatch, and then add those two files to the `SHELL` list in `sw.js` if you want them cached offline. Donations are optional and unlock nothing. The tip jar never connects a wallet or sends a transaction. The free tools never ask you to connect a wallet. Paid checkout and Reclaim/Sweeper let you connect only to approve your own transaction.
+- `assets/site.css` is the only stylesheet for every page on solwhalelabs.com, including the pages served from the other repos (they link `/assets/site.css`, same origin). System fonts only; no external CSS, fonts, images or trackers.
+- `_partials/header.html` and `_partials/footer.html` are the single header and footer. Pages carry them between `<!-- swl:header:start/end -->` and `<!-- swl:footer:start/end -->` markers.
+- `python3 tools/site.py --write [ROOT ...]` copies the partials into every page; `python3 tools/site.py --check [ROOT ...]` fails on any drift, on any other stylesheet, or when 'Not financial advice' is not on the page exactly once. Pass the other repo checkouts as extra roots to check them too.
+- The header wallet button is a vendored Wallet Standard module (`assets/wallet.js`, licences in `assets/LICENSES/`). It only connects; payments are approved in the buyer's wallet on the checkout.
+- The 'Security Reviews' nav item is switched off with `hidden` on its `<li>` in `_partials/header.html`.
 
+## Word check
 
-## Checkout pause
+`python3 tools/wordcheck.py` fails when a banned word (free, public, coming soon, proprietary, insider, exclusive, internal, private, in development) appears in a published file. Every exclusion is listed at the top of the script with its reason. Enable the pre-push hook once per clone with `git config core.hooksPath .githooks`; it runs the word check and the drift check.
 
-`assets/site.js` holds `CHECKOUT_PAUSED`. It is currently `true`, so buy and checkout links are hidden and the page shows "Payments paused, back shortly". The static HTML matches that value, so the notice still appears if JavaScript is off. To unpause: set `CHECKOUT_PAUSED` to `false`, then flip the `hidden` attributes on `[data-checkout="open"]` and `[data-checkout="paused"]` so the no-JS HTML stays consistent.
+## Retired pages
 
-## Illustrations
+GitHub Pages cannot send a server 301, so retired paths (`/autocall/`, `/sealbook/`, `/tabtally/` and their demos, `/solwhale-watch/`, `/solwhale-watch/tip/`, `/health-check/`, `/dust-sweeper/`, `/contract-check/terms/`, `/offline.html`) are small stub pages: a 0-second meta refresh, a `location.replace` from `assets/redirect.js`, a canonical link to the new page and `noindex`. They are not in the sitemap, nav or footer.
 
-The card art lives in `assets/illustrations/`. The SVG sources are in `assets/illustrations/src/` and are written by `python3 tools/build-illustrations.py`, which reuses the whale from `assets/hero-whale.svg`. Export them to 1200x750 webp with `CHROME=<path to headless chrome> tools/export-illustrations.sh` (needs Python Pillow). Illustrations only: no text, screenshots or UI in the images.
+## Service worker
 
-## PWA
+`sw.js` only removes the offline cache of the old site and unregisters itself. Keep it at `/sw.js` for a while so returning browsers pick it up.
 
-`manifest.webmanifest` and `sw.js` provide an installable app with an offline shell. The service worker caches only the static shell (HTML, CSS, icons, local JS) and never caches wallet data or any RPC or API response. Bump `CACHE` in `sw.js` when the shell changes.
+## Tests
 
-See `QA-NOTES.md` for test results.
+`python3 tools/test-contract-check.py`, `tools/test-services.py`, `tools/test-security-reviews.py` and `tools/test-about.py`.
