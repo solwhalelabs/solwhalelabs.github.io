@@ -117,7 +117,7 @@
     var cb = el("input"); cb.type = "checkbox"; cb.id = id; cb.disabled = !it.closable; cb.checked = !!state.sel[it.pubkey];
     cb.addEventListener("change", function () { if (cb.checked) state.sel[it.pubkey] = true; else delete state.sel[it.pubkey]; render(); });
     var lab = el("label", "ds-row-main"); lab.htmlFor = id;
-    var name = it.symbol || it.name || short(it.mint);
+    var name = C.displaySymbol(it) || it.name || short(it.mint);   // a lookalike symbol says "(not the real X)"
     var top = el("span", "ds-row-top");
     top.appendChild(el("span", "ds-row-name", name));
     if (it.name && it.symbol && it.name !== it.symbol) top.appendChild(el("span", "ds-row-sub", it.name));
