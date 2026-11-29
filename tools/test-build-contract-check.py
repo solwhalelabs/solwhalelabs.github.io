@@ -81,11 +81,26 @@ class BuildContractCheck(unittest.TestCase):
     def test_registry_entry_matches_committed_page(self):
         if not SOURCES.is_dir():
             self.skipTest("approved Markdown not on this machine")
-        body = self.b.registry((SOURCES / "REGISTRY-RULES.md").read_text())
+        # Safety N1: publish() applies site_copy() before writing, so compare what publish() would write.
+        body = self.b.site_copy(self.b.registry((SOURCES / "REGISTRY-RULES.md").read_text()))
         com = (ROOT / "contract-check" / "registry" / "index.html").read_text()
         art = lambda t: t[t.index('<article class="card cc-entry"'):t.index("</article>", t.index('<article class="card cc-entry"'))]
         self.assertEqual(art(body), art(com))
         self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', art(body))
+
+    def test_generator_reproduces_committed_pages(self):
+        # Safety N1: the generator run on the approved Markdown (with the site copy step) must give the committed pages.
+        if not SOURCES.is_dir():
+            self.skipTest("approved Markdown not on this machine")
+        import shutil, subprocess, tempfile
+        with tempfile.TemporaryDirectory() as tmp:
+            shutil.copytree(ROOT, tmp + "/site", ignore=shutil.ignore_patterns(".git", "node_modules"))
+            r = subprocess.run([sys.executable, tmp + "/site/tools/build-contract-check.py", str(SOURCES)], cwd=tmp + "/site", capture_output=True, text=True)
+            self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
+            for rel in ("contract-check/process/index.html", "contract-check/report-template/index.html",
+                        "contract-check/sample-report/index.html", "contract-check/registry/index.html"):
+                self.assertEqual((Path(tmp) / "site" / rel).read_text(), (ROOT / rel).read_text(), rel)
+                self.assertNotIn("review team", (ROOT / rel).read_text(), rel)
 
 
     def test_inflected_fail_words_are_caught(self):

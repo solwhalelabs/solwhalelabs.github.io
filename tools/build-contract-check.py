@@ -458,6 +458,8 @@ SITE_COPY = [
     (" SOL checkout is not available right now.", ""),
     (" The review was written by our AI review system.", ""),
     ("For work done by this team: <strong>Written by our AI review system</strong>.", "For work done by this team: <strong>SolWhale Labs</strong>."),
+    # Safety audit-10 nit: "AI-assisted review team" reads too close to a banned phrase; name the method, not a team.
+    ("SolWhale Labs (AI-assisted review team)", "SolWhale Labs, with AI-assisted review"),
 ]
 
 

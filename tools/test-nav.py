@@ -92,10 +92,14 @@ class HomeTools(unittest.TestCase):
         cc = json.loads((ROOT / "contract-check" / "config.json").read_text(encoding="utf-8"))
         quick = [t for t in cc["tiers"] if t["id"] == "cc_quick"][0]["prices"]["USDC"]
         self.assertEqual(quick, "49.00")
-        for label, price in [("SolWhale Token Report", "3 USDC"), ("Wallet report", "5 USDC"),
-                             ("Contract Check", "from 49 USDC")]:
-            self.assertRegex(self.sec, r'<h3>%s</h3><p class="x-card-price">%s</p>' %
-                             (re.escape(label), re.escape(price)))
+        # Safety audit-10 nit: products are listed once on home, in the Written reports offers (not again under Tools).
+        self.assertNotIn("x-card-price", self.sec)
+        self.assertNotIn('id="products-title"', HOME)
+        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('aria-labelledby="how-title"')]
+        for label, price in [("SolWhale Token Report", "3<small>USDC</small>"), ("Wallet report", "5<small>USDC</small>"),
+                             ("Contract Check", "from 49<small>USDC</small>")]:
+            self.assertRegex(offers, r'<h3>%s</h3>\s*<p class="price">%s</p>' % (re.escape(label), re.escape(price)))
+            self.assertEqual(HOME.count("<h3>%s</h3>" % label), 1, label)
         self.assertNotIn("AI review system", self.sec)   # audit-10 P1-4
 
     def test_old_family_section_gone(self):
@@ -239,7 +243,7 @@ class PhonePass(unittest.TestCase):
 
     def test_service_worker_rules(self):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r10"'):
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r11"'):
             self.assertIn(s, sw)
 
 

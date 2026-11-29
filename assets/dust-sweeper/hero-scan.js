@@ -4,7 +4,8 @@
  * "Scan my wallet" connects the wallet (header picker), then runs a read-only scan (the same SWLDustRpc.scan
  * the sweeper page uses) -> "You can reclaim X SOL" -> link to /dust-sweeper/ to review and close.
  * "Or check any address" opens an address box right in the hero and runs the same read-only scan for that address
- * ("This wallet can reclaim X SOL" -> /dust-sweeper/?addr=... to see every account).
+ * ("This wallet can reclaim X SOL" -> /dust-sweeper/#addr=... to see every account; the address
+ * rides in the fragment, which browsers never send to a server).
  * It never builds or signs anything. No wallet, or a closed/rejected connection, shows a plain message with the
  * "check any address" link. Without JavaScript both are plain links to /dust-sweeper/.
  */
@@ -56,7 +57,7 @@
       out.appendChild(el("span", "dsh-note", res.full ? "Full scan of every token account in this wallet."
         : "Quick scan. We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list."));
       var go = el("a", "btn btn-light dsh-go", pasted ? "See every account" : t.emptyCount ? "Review and close" : "Open the Dust Sweeper");
-      go.href = href + "?" + q + (pasted ? "addr=" + encodeURIComponent(owner) : "scan=1"); out.appendChild(go);
+      go.href = pasted ? href + (q ? "?" + q.slice(0, -1) : "") + "#addr=" + encodeURIComponent(owner) : href + "?" + q + "scan=1"; out.appendChild(go);
     }, function () {
       out.textContent = ""; out.className = "dsh-out";
       out.appendChild(el("p", "dsh-wait", "The scan didn't finish. Open the Dust Sweeper to try again."));

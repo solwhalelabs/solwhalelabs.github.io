@@ -249,6 +249,15 @@ t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));
 });
+t("Safety F1: a previewed address arrives only in #addr= and is cleared from the URL at once; no ?addr= reader", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const hero = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8");
+  assert.ok(app.includes("var qa = /^#addr=([1-9A-HJ-NP-Za-km-z]{32,44})$/.exec(location.hash);"));
+  const i = app.indexOf("if (qa) {"), j = app.indexOf("history.replaceState(null, \"\", location.pathname + location.search)");
+  assert.ok(i > 0 && j > i && j < app.indexOf("preview();", i), "cleared before the preview runs");
+  for (const src of [app, hero]) assert.ok(!/[?&]addr=/.test(src.replace(/\/\/.*$/gm, "")), "no addr= in a query string");
+  assert.ok(!/console\.(log|info|debug|warn)\([^)]*addr/i.test(app + hero), "the address is never logged");
+});
 t("unknown value with a balance: never pre-selected, never counted as dust", () => {
   const it = C.classify(acct({ amount: "1" }), OWNER, MINT(), null);
   assert.strictEqual(it.group, "balance"); assert.strictEqual(it.usd, null); assert.ok(!it.preselect);
@@ -712,7 +721,8 @@ ta("hero (audit-10 P1-10): 'Or check any address' opens an inline box and scans 
   assert.deepStrictEqual(h.scans, [OWNER]); assert.strictEqual(w.connectCalls, undefined, "a pasted address never asks the wallet");
   assert.match(h.out.textContent, /^This wallet can reclaim 0\.004078 SOL from 2 empty accounts\. Connect that wallet on the sweeper to close them\./);
   const link = h.out.children[h.out.children.length - 1];
-  assert.strictEqual(link.textContent, "See every account"); assert.strictEqual(link.href, "/dust-sweeper/?addr=" + OWNER);
+  assert.strictEqual(link.textContent, "See every account"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);   // Safety F1: fragment only, never a query string
+  assert.ok(!/[?&]addr=/.test(link.href));
   h.changeFns.forEach((fn) => fn(OWNER)); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER, OWNER], "connecting that wallet later still scans it as 'You can reclaim'");
   assert.match(h.out.textContent, /^You can reclaim /);

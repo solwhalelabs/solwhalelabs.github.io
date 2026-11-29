@@ -340,7 +340,11 @@
     if (a && /(^|[?&#])scan(=|&|$)/.test(location.search + "&" + location.hash.slice(1))) runScan(a, "wallet");
   }, 400);
   if (/^#preview$/.test(location.hash)) setTimeout(function () { $("ds-addr").focus(); }, 0);
-  // ?addr=... previews that address on load (the home hero's "See every account" link uses it).
-  var qa = /[?&]addr=([1-9A-HJ-NP-Za-km-z]{32,44})/.exec(location.search);
-  if (qa) { $("ds-addr").value = qa[1]; preview(); }
+  // #addr=... previews that address on load (the home hero's "See every account" link uses it). The address
+  // travels only in the fragment (never sent to a server) and is cleared from the URL and history right after reading.
+  var qa = /^#addr=([1-9A-HJ-NP-Za-km-z]{32,44})$/.exec(location.hash);
+  if (qa) {
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);
+    $("ds-addr").value = qa[1]; preview();
+  }
 })();
