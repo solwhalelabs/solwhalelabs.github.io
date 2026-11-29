@@ -17,7 +17,18 @@ class HomeSweeper(unittest.TestCase):
         self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
         self.assertIn('<h1 id="sweep-title" class="hl">Get back the SOL locked in', self.html)
         self.assertIn('<div class="dsh" id="swl-hero-scan" data-href="/dust-sweeper/">', self.html)
-        self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", self.html)
+        # CEO copy: the hero says it plainly; the RPC detail sits below the fold (Tools section) and on /dust-sweeper/.
+        hero = self.html.split('id="dust-sweeper"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('<a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Scan my wallet</a>', hero)
+        self.assertIn('<p class="fine dsh-fine">Read-only scan. We never store your address, and nothing moves until you approve it in your wallet.</p>', hero)
+        self.assertIn("<p class=\"lead\">Every token account holds about 0.0015 SOL as rent, more on older accounts. Close the empty ones and keep 100% of the reclaimed SOL. You pay only the network fee.</p>", hero)
+        text = re.sub(r"<[^>]+>", " ", hero)
+        for jargon in ("RPC", "PublicNode", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat", "Connect wallet and scan", "preview any address"):
+            self.assertNotIn(jargon, text, jargon)
+        tools = self.html.split('id="tools-title"', 1)[1].split("</section>", 1)[0]
+        self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", tools)
+        self.assertIn('href="/dust-sweeper/#ds-where-h">Where your scan goes</a>', tools)
+        self.assertEqual(self.html.count("Lookups go from your browser to PublicNode's Solana RPC."), 1)
         self.assertIn('<h2 id="hero-title" class="hl">Check any Solana token', self.html)
         self.assertIn('id="tc-title"', self.html.split('id="token-check"', 1)[1].split("</section>", 1)[0])
 
@@ -30,7 +41,7 @@ class HomeSweeper(unittest.TestCase):
     def test_scripts_csp_css(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)   # full-scan proxy + PublicNode
-        self.assertIn("Full scans go through our server to a Solana RPC provider; your address is not stored.", self.html)
+        self.assertIn("full scans go through our server to a Solana RPC provider; your address is not stored.", self.html)
         self.assertNotIn("Helius", self.html)                                   # S4: no provider name in visitor copy
         self.assertIn("about 0.0015 SOL as rent, more on older accounts", self.html)   # S6
         self.assertNotIn("0.002 SOL", self.html)
