@@ -56,10 +56,11 @@
 
   // What this scan covered, in words: never "full" unless the full token-account list was read.
   function coverageText(res) {
-    var quick = "this scan checked " + R.COMMON_MINTS.length + " widely held tokens and the wallet's " + res.historyRead +
-      " most recent transactions through PublicNode and may miss older accounts.";
+    var quick = "this scan checked " + R.COMMON_MINTS.length + " widely held tokens " +
+      (res.historyRead > 0 ? "and the wallet's " + res.historyRead + " most recent transaction" + (res.historyRead === 1 ? "" : "s")
+        : "(no recent transactions were found)") + " through PublicNode and may miss older accounts.";
     if (res.full) return res.method === "full-proxy"
-      ? "Full scan: every token account this wallet holds, listed through our server from Helius's Solana RPC."
+      ? "Full scan: every token account this wallet holds, listed through our server from a Solana RPC provider."
       : "Full scan: every token account this wallet holds, listed by " + (state.ep ? state.ep.label : "your RPC") + ".";
     if (res.fallback) return "Quick scan: our full-scan service " + (res.fallbackReason === "busy" ? "is busy right now" : "didn't answer") +
       ", so " + quick + " Scan again in a minute for the complete list, or add your own RPC URL above.";
@@ -69,8 +70,8 @@
   var GROUPS = [
     ["empty", "Empty accounts", "No tokens left. Closing returns the rent to your wallet with no service fee."],
     ["wsol", "Wrapped SOL", "Closing unwraps the whole balance back to plain SOL in your wallet. No service fee."],
-    ["dust", "Small leftover balances", "Worth $1 or less. Closing burns the tokens first. Service fee: 1% of the rent returned."],
-    ["balance", "Other balances", "Worth more than $1, or the value is unknown. Tick only what you want to burn."],
+    ["dust", "Small leftover balances", "Worth $1 or less. Tick each one you want to burn and close. Service fee: 1% of the rent returned."],
+    ["balance", "Other balances", "Tokens worth more than $1 can't be burned here. For the rest the value is unknown, so they may be worth something: tick only what you want to burn, one by one."],
     ["nft", "NFTs", "Shown for completeness. This tool never burns NFTs."],
     ["blocked", "Can't be closed here", "Each row says why."]
   ];
@@ -94,7 +95,8 @@
       var fs = el("fieldset", "ds-group ds-group-" + g[0]);
       var lg = el("legend", null, g[1] + " (" + rows.length + ")"); fs.appendChild(lg);
       fs.appendChild(el("p", "ds-group-note", g[2]));
-      if (rows.some(function (r) { return r.closable; })) {
+      // "Tick all" only where nothing is burned: every burn is a tick on its own row.
+      if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; })) {
         var all = el("button", "linkish ds-all", "Tick all"); all.type = "button";
         all.addEventListener("click", function () {
           var on = !rows.filter(function (r) { return r.closable; }).every(function (r) { return state.sel[r.pubkey]; });
@@ -145,7 +147,7 @@
     }
     var groups = C.pack(items, state.owner);
     var f = C.feeFor([], null), net = 0n, fee = 0n, gross = 0n, skipped = false;
-    groups.forEach(function (g) { var x = C.feeFor(g, state.scan.salesLamports); net += x.net; fee += x.fee; gross += x.gross; if (x.skipped) skipped = true; });
+    groups.forEach(function (g) { var x = C.feeFor(g, state.scan.salesLamports, state.scan.rentFloor); net += x.net; fee += x.fee; gross += x.gross; if (x.skipped) skipped = true; });
     var line = el("p", "ds-sum-line");
     line.appendChild(document.createTextNode("You get "));
     line.appendChild(el("strong", null, sol(net)));
@@ -175,7 +177,7 @@
   function buildAll(r) {
     var items = selected(), owner = state.owner, sales = state.salesSnap;
     return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales); });
+      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales, state.scan.rentFloor); });
     });
   }
   function checkAll() {
@@ -231,11 +233,14 @@
       return p.then(function () {
         status("Transaction " + (i + 1) + " of " + groups.length + ": approve it in your wallet\u2026");
         return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap);
-          var check = function (m) { C.verifyMessage(m, { owner: owner, items: g, fee: tx.fee.fee, allowComputeBudget: true }); };
-          return W.signAndSend(tx.message, ep.chain, r, check).then(function (sig) {
-            status("Transaction " + (i + 1) + " sent. Waiting for confirmation\u2026");
-            return R.confirm(r, sig).then(function () { results.push({ sig: sig, tx: tx, ok: true }); });
+          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap, state.scan.rentFloor);
+          // Must be the simulated transaction (only the blockhash differs), and must pass a fresh simulation now.
+          return R.recheck(r, state.built[i].message, tx.message, owner).then(function () {
+            var check = function (m) { C.verifyMessage(m, { owner: owner, items: g, fee: tx.fee.fee, allowComputeBudget: true }); };
+            return W.signAndSend(tx.message, ep.chain, r, check).then(function (sig) {
+              status("Transaction " + (i + 1) + " sent. Waiting for confirmation\u2026");
+              return R.confirm(r, sig).then(function () { results.push({ sig: sig, tx: tx, ok: true }); });
+            });
           });
         });
       });

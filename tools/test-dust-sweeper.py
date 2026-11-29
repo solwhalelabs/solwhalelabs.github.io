@@ -68,10 +68,18 @@ class DustSweeperPage(unittest.TestCase):
         body = visible(self.html)
         self.assertIn("Solana on-chain data, read via Solana RPC.", body)
         self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", body)
-        self.assertIn("Full scans go through our server to Helius's Solana RPC; your address is not stored.", body)
-        self.assertIn("If that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
+        self.assertIn("Full scans go through our server to a Solana RPC provider; your address is not stored.", body)
+        self.assertIn("if that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
+        # S7b: one fine-print paragraph, method line first
+        fine = re.search(r'<p class="fine ds-method-all">(.*?)</p>', self.html, re.S).group(1)
+        self.assertTrue(fine.startswith('<span id="ds-method">Solana on-chain data, read via Solana RPC.</span>'))
+        for i in ("ds-scan-how", "ds-proxy", "ds-privacy"):
+            self.assertIn('id="%s"' % i, fine)
+            self.assertEqual(self.html.count('id="%s"' % i), 1)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         self.assertIn("Keep 100% of your reclaimed SOL", body)
+        self.assertIn("about 0.0015 SOL as rent, more on older accounts", body)   # S6
+        self.assertNotIn("0.002 SOL", body)
         self.assertIn("Burned tokens are gone for good", body)
         self.assertIn("I understand the ticked tokens will be burned and destroyed.", body)
         self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
@@ -91,6 +99,10 @@ class DustSweeperPage(unittest.TestCase):
             self.assertIsNone(m, "%s: %s" % (n, m and s[max(0, m.start() - 60):m.end() + 40]))
             self.assertIsNone(COMPETITORS.search(self.js[n]), n)
         self.assertNotIn("5%", body)
+        # S4: no provider names in visitor-facing copy (only the RPC line's PublicNode).
+        for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"):
+            self.assertNotIn("Helius", js_strings(self.js[n]), n)
+        self.assertNotIn("Helius", body)
 
     def test_never_asks_for_keys(self):
         low = self.html.lower()

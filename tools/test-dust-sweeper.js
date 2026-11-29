@@ -34,14 +34,31 @@ t("empty account: closable, pre-selected, no burn, no fee base", () => {
   const it = C.classify(acct({}), OWNER, MINT(), null);
   assert.strictEqual(it.group, "empty"); assert.ok(it.closable && it.preselect && !it.needsBurn && !it.feeBase);
 });
-t("dust with known value <= $1: pre-selected, needs burn, in the fee base", () => {
+t("S3: dust with known value <= $1: closable, NOT pre-selected, needs burn, in the fee base", () => {
   const it = C.classify(acct({ amount: "500000" }), OWNER, MINT(), 1); // 0.5 tokens at $1
-  assert.strictEqual(it.group, "dust"); assert.ok(it.closable && it.preselect && it.needsBurn && it.feeBase);
+  assert.strictEqual(it.group, "dust"); assert.ok(it.closable && !it.preselect && it.needsBurn && it.feeBase);
   assert.strictEqual(it.usd, 0.5);
 });
-t("value over $1: never pre-selected", () => {
+t("S2: priced value over $1: never closable, with the reason", () => {
   const it = C.classify(acct({ amount: "1500000" }), OWNER, MINT(), 1);
-  assert.strictEqual(it.group, "balance"); assert.ok(it.closable && !it.preselect && it.needsBurn);
+  assert.strictEqual(it.group, "balance"); assert.ok(!it.closable && !it.preselect);
+  assert.match(it.disabledReason, /This tool never burns tokens worth more than \$1/);
+});
+t("S2: the 991,212 USDC sample account is never closable or selectable", () => {
+  const usdc = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+  const it = C.classify(acct({ i: 9, mint: usdc, amount: "991212000000" }), OWNER, MINT({ decimals: 6, symbol: "USDC" }), 1);
+  assert.ok(!it.closable); assert.strictEqual(it.usd, 991212);
+  assert.match(it.disabledReason, /^Worth about \$991212\.00\. This tool never burns tokens worth more than \$1/);
+  assert.deepStrictEqual(C.defaultSelection([it]), {});
+  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n));
+});
+t("S2: unknown value with a balance: closable only by its own tick (not pre-selected), needs a burn", () => {
+  const it = C.classify(acct({ amount: "1500000" }), OWNER, MINT(), null);
+  assert.strictEqual(it.group, "balance"); assert.ok(it.closable && !it.preselect && it.needsBurn); assert.strictEqual(it.usd, null);
+});
+t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));
 });
 t("unknown value with a balance: never pre-selected, never counted as dust", () => {
   const it = C.classify(acct({ amount: "1" }), OWNER, MINT(), null);
@@ -107,6 +124,13 @@ t("wrapped SOL: no burn, never in the fee base; pre-selected only when empty", (
 t("defaultSelection picks only closable pre-selected rows", () => {
   const items = [C.classify(acct({ i: 1 }), OWNER, MINT(), null), C.classify(acct({ i: 2, amount: "9" }), OWNER, MINT(), null), C.classify(acct({ i: 3, state: "frozen" }), OWNER, MINT(), null)];
   assert.deepStrictEqual(Object.keys(C.defaultSelection(items)), [addr(1)]);
+});
+t("S3: defaultSelection never includes a burn (dust, unknown value, priced over $1)", () => {
+  const items = [C.classify(acct({ i: 1 }), OWNER, MINT(), null), C.classify(acct({ i: 2, amount: "500000" }), OWNER, MINT(), 1),
+    C.classify(acct({ i: 3, amount: "500000" }), OWNER, MINT(), null), C.classify(acct({ i: 4, amount: "5000000" }), OWNER, MINT(), 1)];
+  const sel = C.defaultSelection(items);
+  assert.deepStrictEqual(Object.keys(sel), [addr(1)]);
+  assert.ok(items.every((it) => !(it.needsBurn && it.preselect)));
 });
 
 // ---------- fee math ----------
@@ -316,12 +340,83 @@ ta("proxy lists accounts but a mint read fails: that chunk is read from PublicNo
   const pn = net.log.filter((l) => l.url === PN && l.method === "getMultipleAccounts");
   assert.ok(pn.length > 0); pn.forEach((l) => assert.ok(l.n <= 10));
 });
-ta("app copy: a fallback scan never claims a full scan; full-proxy names Helius and our server", async () => {
+t("S7a: quick-scan wording with 0, 1 and many recent transactions", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
+  const fn = new Function("R", "state", body + "; return coverageText;")({ COMMON_MINTS: new Array(19) }, {});
+  const q = (h) => fn({ full: false, fallback: true, fallbackReason: "unreachable", historyRead: h });
+  assert.match(q(0), /checked 19 widely held tokens \(no recent transactions were found\) through PublicNode/);
+  assert.ok(!/\b0 most recent/.test(q(0)));
+  assert.match(q(1), /the wallet's 1 most recent transaction through/);
+  assert.match(q(100), /the wallet's 100 most recent transactions through/);
+});
+ta("app copy: a fallback scan never claims a full scan; full-proxy names our server and an RPC provider", async () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
   assert.ok(/if \(res\.full\) return/.test(body), "the 'Full scan' wording is only on the res.full branch");
   assert.ok(body.indexOf("Quick scan: our full-scan service") > body.indexOf("if (res.fallback)"));
-  assert.ok(body.includes("through our server from Helius's Solana RPC"));
+  assert.ok(body.includes("through our server from a Solana RPC provider"));
+});
+
+t("S7c: waiver floor uses the live rent minimum when known (650,240), the 890,880 fallback otherwise", () => {
+  const big = (n) => C.classify(acct({ i: 600 + n, amount: "100000", lamports: 70000000 }), OWNER, MINT(), 1);   // 1% = 700,000
+  const items = [big(1)];
+  assert.strictEqual(C.feeFor(items, 0n, 650240n).fee, 700000n, "above the live floor: charged even if Sales is at 0");
+  assert.strictEqual(C.feeFor(items, 0n, null).skipped, "fee-waived", "unknown floor: conservative fallback waives");
+  assert.strictEqual(C.feeFor(items, 0n).fee, 0n);
+  assert.strictEqual(C.feeFor(items, 5000000n, null).fee, 700000n, "funded Sales: always charged");
+  assert.strictEqual(C.buildTx(items, OWNER, BH, 0n, 650240n).fee.fee, 700000n);
+  assert.strictEqual(C.RENT_EXEMPT_EMPTY_ACCOUNT, 890880n);
+});
+
+// ---- S1: the fresh-blockhash rebuild must be the simulated message, and must pass a fresh simulation ----
+const BH2 = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
+t("sameExceptBlockhash: same group with a new blockhash -> true", () => {
+  const a = C.buildTx([E(1), Dt(2)], OWNER, BH, 5000000n), b = C.buildTx([E(1), Dt(2)], OWNER, BH2, 5000000n);
+  assert.notDeepStrictEqual(Buffer.from(a.message), Buffer.from(b.message));
+  assert.strictEqual(C.sameExceptBlockhash(a.message, b.message), true);
+});
+t("sameExceptBlockhash: changed burn amount, extra instruction, other fee or other order -> false", () => {
+  const a = C.buildTx([Dt(1), Dt(2)], OWNER, BH, 5000000n);
+  const amt = C.classify(acct({ i: 2, amount: "100001" }), OWNER, MINT(), 1);
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), amt], OWNER, BH2, 5000000n).message), false, "changed amount");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), Dt(2), E(3)], OWNER, BH2, 5000000n).message), false, "extra close");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), Dt(2)], OWNER, BH2, 0n).message), false, "fee waived vs charged");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(2), Dt(1)], OWNER, BH2, 5000000n).message), false, "order");
+  const raw = Uint8Array.from(a.message); raw[raw.length - 1] ^= 1;
+  assert.strictEqual(C.sameExceptBlockhash(a.message, raw), false, "one data byte");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, Uint8Array.of(1, 2, 3)), false, "garbage");
+});
+function simRpc(err) {
+  const calls = [];
+  const f = async (url, init) => {
+    const b = JSON.parse(init.body); calls.push(b.method);
+    const ok = (result) => ({ ok: true, status: 200, text: async () => JSON.stringify({ jsonrpc: "2.0", id: 1, result }) });
+    if (b.method === "getMultipleAccounts") return ok({ value: [{ lamports: 1000 }, { lamports: 0 }] });
+    if (b.method === "simulateTransaction") return ok({ value: { err: err || null, logs: [], accounts: [{ lamports: 2000 }, { lamports: 0 }] } });
+    throw new Error("unexpected " + b.method);
+  };
+  const r = R.makeRpc({ url: "https://rpc.test", chain: "solana:mainnet", label: "t", cluster: "mainnet" }, f); r.calls = calls; return r;
+}
+ta("recheck: match + fresh simulation OK -> resolves (simulates the fresh message)", async () => {
+  const a = C.buildTx([E(1)], OWNER, BH, 5000000n), b = C.buildTx([E(1)], OWNER, BH2, 5000000n), r = simRpc();
+  const s = await R.recheck(r, a.message, b.message, OWNER);
+  assert.strictEqual(s.err, null); assert.ok(r.calls.includes("simulateTransaction"));
+});
+ta("recheck: mismatch -> rejects before any simulation, nothing sent", async () => {
+  const a = C.buildTx([E(1)], OWNER, BH, 5000000n), b = C.buildTx([E(1), E(2)], OWNER, BH2, 5000000n), r = simRpc();
+  await assert.rejects(R.recheck(r, a.message, b.message, OWNER), /changed after the check\. Nothing was sent/);
+  assert.deepStrictEqual(r.calls, []);
+});
+ta("recheck: fresh simulation error -> rejects with the error, nothing sent", async () => {
+  const a = C.buildTx([Dt(1)], OWNER, BH, 5000000n), b = C.buildTx([Dt(1)], OWNER, BH2, 5000000n), r = simRpc({ InstructionError: [0, "InsufficientFunds"] });
+  await assert.rejects(R.recheck(r, a.message, b.message, OWNER), /last check before signing failed .*InsufficientFunds.*Nothing was sent/);
+});
+ta("app: signAll calls R.recheck before W.signAndSend", async () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const s = app.slice(app.indexOf("function signAll"));
+  assert.ok(s.indexOf("R.recheck(r, state.built[i].message, tx.message, owner)") > 0);
+  assert.ok(s.indexOf("R.recheck(") < s.indexOf("W.signAndSend("));
 });
 
 (async () => {

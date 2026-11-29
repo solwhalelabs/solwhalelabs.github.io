@@ -25,7 +25,10 @@
   var FEE_BPS_DUST = 100n;      // 1% of the rent returned by burned-and-closed dust accounts
   var FEE_BPS_EMPTY = 0n;       // closing empty accounts: no service fee
   var BPS = 10000n;
-  var RENT_EXEMPT_EMPTY_ACCOUNT = 890880n; // lamports a 0-byte system account needs to exist
+  // Lamports a 0-byte system account needs to exist, used only by the fee-waiver safety net. The page reads the live
+  // value (getMinimumBalanceForRentExemption(0): 650,240 on mainnet on 29 Nov 2026) and passes it in; this older,
+  // higher figure is only the fallback when that read fails, so an unreadable value can only waive more, never fail a tx.
+  var RENT_EXEMPT_EMPTY_ACCOUNT = 890880n;
   var DUST_USD_MAX = 1;          // a balance worth at most $1 counts as dust
   var TX_SIZE_LIMIT = 1232;
   var TX_SIZE_BUDGET = 1100;     // room for a wallet that adds compute-budget instructions
@@ -238,7 +241,12 @@
     if (!mint || mint.decimals == null) return disable("blocked", "Mint could not be read, so the burn can't be built.");
     item.needsBurn = true; item.feeBase = true;
     if (typeof priceUsd === "number" && isFinite(priceUsd) && priceUsd >= 0) item.usd = Number(item.ui) * priceUsd;
-    if (item.usd !== null && item.usd <= DUST_USD_MAX) { item.group = "dust"; item.preselect = true; }
+    // Dust (known value up to $1): burnable, but never pre-ticked; each burn is the visitor's own tick.
+    if (item.usd !== null && item.usd <= DUST_USD_MAX) { item.group = "dust"; item.preselect = false; }
+    // A known price over $1: never burnable here.
+    else if (item.usd !== null) return disable("balance", "Worth about $" + item.usd.toFixed(2) + ". This tool never burns tokens worth more than $1; send or swap them instead.");
+    // No known price: may be worth anything. Closable only by an explicit tick on that row (never pre-ticked, no
+    // "Tick all"), after the burn warning; the page says the value is unknown.
     else { item.group = "balance"; item.preselect = false; }
     return item;
   }
@@ -251,7 +259,7 @@
   // salesLamports: the Sales account's current balance. Safety net: if it is 0 and the fee alone is below the
   // 890,880-lamport account minimum, the transfer would fail the whole transaction, so the fee is waived for it.
   // The page only says "Service fee waived on this transaction."
-  function feeFor(items, salesLamports) {
+  function feeFor(items, salesLamports, rentFloor) {
     var base = 0n, empties = 0n, wsol = 0n;
     items.forEach(function (it) {
       if (it.isNative) wsol += it.lamports;
@@ -260,7 +268,8 @@
     });
     var fee = (base * FEE_BPS_DUST) / BPS + (empties * FEE_BPS_EMPTY) / BPS;
     var skipped = null;
-    if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < RENT_EXEMPT_EMPTY_ACCOUNT) { fee = 0n; skipped = "fee-waived"; }
+    var floor = rentFloor != null ? BigInt(rentFloor) : RENT_EXEMPT_EMPTY_ACCOUNT;
+    if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < floor) { fee = 0n; skipped = "fee-waived"; }
     var gross = base + empties + wsol;
     return { feeBase: base, fee: fee, gross: gross, net: gross - fee, emptyRent: empties, wsolLamports: wsol, skipped: skipped };
   }
@@ -347,6 +356,28 @@
           return { pubkey: keys[k], isSigner: k < header.numRequiredSignatures, isWritable: writable(k) }; }), data: ix.data };
       }) };
   }
+  // True only if two messages are identical in everything but recentBlockhash: header, account keys (order and
+  // flags), and every instruction's program, account metas and data bytes. Used before signing to prove the
+  // fresh-blockhash rebuild is the transaction that was simulated and shown.
+  function sameExceptBlockhash(m1, m2) {
+    var a, b;
+    try { a = decodeMessage(m1); b = decodeMessage(m2); } catch (e) { return false; }
+    var h1 = a.header, h2 = b.header;
+    if (h1.numRequiredSignatures !== h2.numRequiredSignatures || h1.numReadonlySigned !== h2.numReadonlySigned ||
+      h1.numReadonlyUnsigned !== h2.numReadonlyUnsigned) return false;
+    if (a.keys.length !== b.keys.length || a.instructions.length !== b.instructions.length) return false;
+    for (var i = 0; i < a.keys.length; i++) if (a.keys[i] !== b.keys[i]) return false;
+    for (var j = 0; j < a.instructions.length; j++) {
+      var x = a.instructions[j], y = b.instructions[j];
+      if (x.programId !== y.programId || x.accounts.length !== y.accounts.length || x.data.length !== y.data.length) return false;
+      for (var k = 0; k < x.accounts.length; k++) {
+        var p = x.accounts[k], q = y.accounts[k];
+        if (p.pubkey !== q.pubkey || p.isSigner !== q.isSigner || p.isWritable !== q.isWritable) return false;
+      }
+      for (var d = 0; d < x.data.length; d++) if (x.data[d] !== y.data[d]) return false;
+    }
+    return true;
+  }
   function serializeUnsigned(msg) { return concat([Uint8Array.of(1), new Uint8Array(64), msg]); }
   function messageFromTx(tx) { var o = { i: 0 }, n = readCompactU16(tx, o); return { message: tx.slice(o.i + 64 * n), signatures: n }; }
 
@@ -381,9 +412,11 @@
     return groups;
   }
   // Build one unsigned message for a packed group, then check it against the allow-list.
-  function buildTx(group, owner, recentBlockhash, salesLamports) {
+  function buildTx(group, owner, recentBlockhash, salesLamports, rentFloor) {
     if (!isPubkey(owner)) throw DustError("owner is not a Solana address");
-    var f = feeFor(group, salesLamports);
+    // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction.
+    group.forEach(function (it) { if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here")); });
+    var f = feeFor(group, salesLamports, rentFloor);
     var ixs = instructionsFor(group, owner, f.fee);
     var msg = compileMessage(owner, ixs, recentBlockhash);
     if (1 + 64 + msg.length > TX_SIZE_LIMIT) throw DustError("transaction too large");
@@ -457,6 +490,6 @@
     classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, assertFeeRecipient: assertFeeRecipient,
     closeIx: closeIx, burnIx: burnIx, feeIx: feeIx,
     compileMessage: compileMessage, decodeMessage: decodeMessage, serializeUnsigned: serializeUnsigned, messageFromTx: messageFromTx,
-    pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, DustError: DustError
+    pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, sameExceptBlockhash: sameExceptBlockhash, DustError: DustError
   };
 });
