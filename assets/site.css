@@ -842,6 +842,8 @@ button.swlw-row:disabled { opacity: .6; cursor: progress; transform: none; }
   --primary: #8b5cf6; --primary-hover: #9d75ff; --on-primary: #fff;
   --accent: #34e0a1; --accent-soft: rgba(52,224,161,.1); --purple-soft: rgba(139,92,246,.14);
   --link: #c4b0ff;
+  --warn-bg: #1d1709; --warn-text: #f5d58a; --warn-line: #4a3a12;
+  --ok-bg: #0c1f17; --ok-line: #1f5c43; --err: #ff8a80;
   --ink: #000; --code-bg: #111117;
   --shadow-sm: none; --shadow-md: none;
   --hero-grad: none; --band-grad: none;
@@ -1087,3 +1089,17 @@ h1, h2, h3, h4 { color: #fff; }
 .stc-app .error { color: #ff8a80; }
 .stc-app .funnel { background: var(--surface); }
 .stc-body { padding: 48px 0 96px; }
+
+/* grid-N used without .grid (Contract Check tiers and similar) */
+.grid-2, .grid-3, .grid-4 { display: grid; gap: 12px; grid-template-columns: 1fr; }
+@media (min-width: 640px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1000px) { .grid-3 { grid-template-columns: repeat(3, 1fr); } .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+.grid.grid-2, .grid.grid-3, .grid.grid-4 { gap: var(--s-5); }
+.stc-body .funnel { margin-bottom: 56px; }
+.stc-body section > h2, .stc-body h2 { margin: 0 0 18px; font-size: clamp(1.5rem, 1vw + 1.1rem, 2rem); letter-spacing: -.02em; }
+/* sample reports: tables keep readable columns and scroll inside their own box on phones */
+.table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+.table-scroll > table:not(.reviews-table) { min-width: 600px; }
+@media (max-width: 720px) { .table-scroll:has(> .reviews-table) { overflow: visible; } }
+.table-scroll td.n, .table-scroll th.n { white-space: nowrap; }
+@media (max-width: 560px) { main blockquote { margin: 16px 0; padding-left: 14px; border-left: 2px solid var(--line-strong); } }
