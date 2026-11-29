@@ -838,7 +838,11 @@ button.swlw-row:disabled { opacity: .6; cursor: progress; transform: none; }
   .swlw-menu { position: fixed; top: 76px; right: 12px; left: auto; }
 }
 @media (max-width: 400px) { .has-swlw-bar { column-gap: 8px; } }
-@media (max-width: 359px) { .has-swlw-bar .brand .brand-sub { display: none; } }
+/* audit-10 P2-5: the bar button always reads "Connect wallet"; drop its icon on narrow phones so the menu button stays on screen. */
+@media (max-width: 419px) { .swlw-chip:not(.is-connected) .swlw-ico { display: none; } .swlw-chip { padding: 8px 10px; } }
+@media (max-width: 389px) { .has-swlw-bar { column-gap: 6px; } .has-swlw-bar .brand { gap: 8px; } .swlw-chip { padding: 8px; font-size: .8125rem; } }
+@media (max-width: 369px) { .has-swlw-bar .brand .brand-sub { display: none; } }
+@media (max-width: 339px) { .has-swlw-bar .brand > span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .swlw-dialog[open] { animation: none; } button.swlw-row:hover { transform: none; } }
 
 /* ==========================================================================
@@ -1349,3 +1353,10 @@ main > :first-child { border-top: 0; }
 .x-home-fine { margin-top: 0; padding-top: 16px; padding-bottom: 24px; color: var(--muted); }
 h2.h3 { font-size: 1.25rem; font-weight: 600; }
 .trust-item h2.h3 { margin: var(--s-2) 0 0; }
+/* audit-10 P1-8: compact product cards on the order page (cards, form, FAQ). */
+.order-cards .card.product .card-body { gap: var(--s-2); padding: var(--s-4) var(--s-5); }
+.order-cards .card.product h3 { font-size: 1.1875rem; }
+.order-cards .card.product .card-body > p { font-size: 1rem; line-height: 1.5; margin: 0; }
+.order-cards .product-head { flex-direction: row; align-items: baseline; gap: var(--s-3); padding-bottom: var(--s-2); }
+.order-cards .product .amount { font-size: 1.5rem; }
+#how-to-pay .pay-steps-compact { margin-bottom: var(--s-4); }
