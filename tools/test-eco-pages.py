@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Checks for /ecosystem/, /sources/ and /roadmap/. Run: python3 tools/test-eco-pages.py"""
+import json, re, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+SITEMAP = ROOT / "sitemap.xml"
+CC_LINE = "Written by our AI review system, not an independent audit firm."
+BANNED = re.compile(
+    r"\b(free|public|coming soon|proprietary|insider|exclusive|internal|"
+    r"private|in development|safe|safety|safely|profits?|profitable|"
+    r"audit(?:s|ed|ing|ors?)?|verified|unverified|beta|mainnet-beta|"
+    r"score|guarantee(?:d|s)?|bots?|Helius)\b",
+    re.I,
+)
+CSP_OK = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; "
+    "img-src 'self' data:; font-src 'none'; connect-src 'self'; "
+    "frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+)
+PAGES = {
+    "ecosystem": ROOT / "ecosystem" / "index.html",
+    "sources": ROOT / "sources" / "index.html",
+    "roadmap": ROOT / "roadmap" / "index.html",
+}
+
+
+def visible(src):
+    s = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", src)
+    s = re.sub(r"(?s)<!--.*?-->", " ", s)
+    s = re.sub(r"(?s)<[^>]+>", " ", s)
+    return s
+
+
+class EcoPages(unittest.TestCase):
+    def setUp(self):
+        self.html = {k: p.read_text() for k, p in PAGES.items()}
+        self.sitemap = SITEMAP.read_text()
+
+    def test_one_h1_canonical_sitemap_nfa(self):
+        for slug, html in self.html.items():
+            with self.subTest(slug=slug):
+                self.assertEqual(len(re.findall(r"<h1\b", html)), 1)
+                canon = f"https://solwhalelabs.com/{slug}/"
+                self.assertIn(f'<link rel="canonical" href="{canon}">', html)
+                self.assertIn(canon, self.sitemap)
+                self.assertNotIn('name="robots" content="noindex"', html)
+                self.assertEqual(len(re.findall(r"not financial advice", html, re.I)), 1)
+                foot = html[html.find('<footer class="site-footer"'):]
+                self.assertIn("Not financial advice.", foot)
+                self.assertNotIn("Not financial advice.", html[: html.find('<footer class="site-footer"')])
+
+    def test_csp_and_no_inline_style(self):
+        for slug, html in self.html.items():
+            with self.subTest(slug=slug):
+                csp = re.search(r'Content-Security-Policy" content="([^"]+)"', html).group(1)
+                self.assertEqual(csp, CSP_OK)
+                self.assertNotIn("unsafe-inline", csp)
+                self.assertNotIn("unsafe-eval", csp)
+                self.assertIsNone(re.search(r"<style[\s>]", html))
+                self.assertIsNone(re.search(r'\sstyle="', html))
+                sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', html)
+                hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
+                self.assertEqual(hrefs, ["/assets/site.css"])
+
+    def test_copy_rules(self):
+        for slug, html in self.html.items():
+            with self.subTest(slug=slug):
+                body = visible(html).replace(CC_LINE, " ")
+                body = re.sub(r"\bprivate keys?\b", "", body, flags=re.I)
+                m = BANNED.search(body)
+                self.assertIsNone(m, m and m.group(0))
+                self.assertNotIn("/workspace/", html)
+                self.assertNotIn("/home/box", html)
+                self.assertNotIn("coming soon", html.lower())
+                self.assertNotIn("in development", html.lower())
+
+    def test_json_ld_no_ratings(self):
+        for slug, html in self.html.items():
+            with self.subTest(slug=slug):
+                m = re.search(r'<script type="application/ld\+json">(.*?)</script>', html)
+                self.assertIsNotNone(m)
+                data = json.loads(m.group(1))
+                blob = json.dumps(data)
+                self.assertNotIn("aggregateRating", blob)
+                self.assertNotIn("reviewRating", blob)
+                types = {n.get("@type") for n in data["@graph"]}
+                self.assertIn("Organization", types)
+
+    def test_ecosystem_official_links_and_limits(self):
+        h = self.html["ecosystem"]
+        for url in (
+            "https://solana.com",
+            "https://docs.solana.com",
+            "https://www.solana-program.com/docs/token",
+            "https://www.solana-program.com/docs/token-2022",
+            "https://www.metaplex.com",
+            "https://raydium.io",
+            "https://www.orca.so",
+            "https://www.meteora.ag",
+            "https://www.circle.com/usdc",
+            "https://solanapay.com",
+            "https://tether.to",
+            "https://www.paxos.com/assets/pyusd",
+            "https://solscan.io",
+        ):
+            self.assertIn(f'href="{url}"', h)
+            self.assertIn('rel="noopener noreferrer"', h)
+        self.assertIn("Raydium AMM v4", h)
+        self.assertIn("do not read", h)
+        self.assertIn("Sold SolWhale Token Reports do not run this check", h)
+        self.assertIn("/sources/", h)
+        self.assertIn("/roadmap/", h)
+
+    def test_sources_are_honest(self):
+        h = self.html["sources"]
+        self.assertIn("Solana RPC", h)
+        self.assertIn("Raydium AMM v4", h)
+        self.assertIn("Solscan", h)
+        self.assertIn("Solana Pay", h)
+        self.assertIn("finalized", h)
+        self.assertIn("official RPC", h)
+        self.assertIn(CC_LINE, h)
+        self.assertIn("does not call a third-party market-data API", h)
+        self.assertIn("not an on-chain data product", h)
+        self.assertIn("Each report states the window it used", h)
+        self.assertIn("getSlot", h)
+        self.assertIn("getBlock", h)
+        self.assertNotIn("Helius", h)
+        self.assertNotIn("api.mainnet-beta.solana.com", h)
+        self.assertNotIn("DexScreener is used", h)
+
+    def test_roadmap_now_vs_next(self):
+        h = self.html["roadmap"]
+        # Learning hub is planned, not claimed as live.
+        parts = re.split(r"<h2>(Now|Next|Later)</h2>", h)
+        # parts: [pre, 'Now', now_body, 'Next', next_body, 'Later', later_body]
+        self.assertEqual(parts[1:6:2], ["Now", "Next", "Later"])
+        now, next_, later = parts[2], parts[4], parts[6]
+        self.assertIn("Token Check", now)
+        self.assertIn("SolWhale Watch reports", now)
+        self.assertIn("Contract Check", now)
+        self.assertIn("Guides", now)
+        self.assertNotIn("learning hub", now.lower())
+        self.assertNotIn("SolWhale Terminal", now)
+        self.assertIn("learning hub", next_.lower())
+        self.assertIn("SolWhale Terminal", next_)
+        self.assertIn("Wider pool coverage", next_)
+        self.assertIn("Wallet Health Check and Dust Sweeper", next_)
+        self.assertIn(CC_LINE, h)
+        self.assertIn("These are directions, not dated commitments", h)
+        self.assertIn("The code behind Token Check and the scanner is open source", h)
+        self.assertNotIn("our reports and the scanner is open source", h)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
