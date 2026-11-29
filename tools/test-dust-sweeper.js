@@ -151,6 +151,53 @@ t("F1: burnSetKey changes when a burn is added or removed, not with empty rows o
   assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([a, b]));
   assert.strictEqual(C.burnSetKey([b, a]), C.burnSetKey([a, b]));
 });
+t("Hardening 1: the confirm key covers account + mint + raw amount (a rescan with a new amount clears the box)", () => {
+  const a = C.classify(acct({ i: 750, amount: "100" }), OWNER, MINT(), 1);
+  const sameAcctNewAmount = C.classify(acct({ i: 750, amount: "101" }), OWNER, MINT(), 1);
+  const sameAcctNewMint = C.classify(acct({ i: 750, amount: "100", mint: addr(1999) }), OWNER, MINT(), 1);
+  assert.strictEqual(a.pubkey, sameAcctNewAmount.pubkey);
+  assert.strictEqual(C.burnSetKey([a]), a.pubkey + ":" + a.mint + ":100");
+  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([sameAcctNewAmount]));
+  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([sameAcctNewMint]));
+  assert.strictEqual(C.burnSetKey([a]), C.burnSetKey([C.classify(acct({ i: 750, amount: "100" }), OWNER, MINT(), 1)]), "identical rescan: same key");
+  // the app's gate: an acknowledgement given for the old amount does not cover the new one
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const gate = app.match(/function burnConfirmed\(\) \{([^\n]*)\}/)[1];
+  const ok = (sel, ack, ticked) => new Function("C", "selected", "$", "state", gate)(C, () => sel, () => ({ checked: ticked }), { burnAckKey: ack });
+  assert.strictEqual(ok([a], C.burnSetKey([a]), true), true);
+  assert.strictEqual(ok([sameAcctNewAmount], C.burnSetKey([a]), true), false);
+  assert.strictEqual(ok([a], C.burnSetKey([a]), false), false);
+});
+t("Hardening 2: a well-known symbol on another mint reads '(not the real X)' in the row and in the burn warning", () => {
+  const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+  const fake = C.classify(acct({ i: 760, amount: "42000000" }), OWNER, MINT({ symbol: "USDC", name: "USD Coin" }), null);
+  const fakeLower = C.classify(acct({ i: 761, amount: "1" }), OWNER, MINT({ symbol: "bonk" }), null);
+  const fakeSol = C.classify(acct({ i: 762, amount: "1" }), OWNER, MINT({ symbol: "SOL" }), null);
+  const fakePy = C.classify(acct({ i: 763, program: T22, amount: "1" }), OWNER, MINT({ symbol: "PYUSD" }), null);
+  const real = C.classify(acct({ i: 764, mint: USDC, amount: "500000" }), OWNER, MINT({ symbol: "USDC" }), 1);
+  const plain = C.classify(acct({ i: 765, amount: "1" }), OWNER, MINT({ symbol: "LEFT" }), null);
+  assert.strictEqual(C.displaySymbol(fake), "USDC (not the real USDC)");
+  assert.strictEqual(C.displaySymbol(fakeLower), "bonk (not the real Bonk)");
+  assert.strictEqual(C.displaySymbol(fakeSol), "SOL (not the real SOL)");
+  assert.strictEqual(C.displaySymbol(fakePy), "PYUSD (not the real PYUSD)");
+  assert.strictEqual(C.displaySymbol(real), "USDC");
+  assert.strictEqual(C.displaySymbol(plain), "LEFT");
+  assert.ok(fake.closable && fake.usd === null, "a lookalike is still an unknown token, never priced as the real one");
+  assert.deepStrictEqual(C.burnList([fake, real, plain]).map((b) => b.symbol), ["USDC (not the real USDC)", "USDC", "LEFT"]);
+  // every common-list symbol is covered
+  for (const [mint, sym] of C.COMMON_MINTS) {
+    const it = C.classify(acct({ i: 766, amount: "1" }), OWNER, MINT({ symbol: sym }), null);
+    assert.strictEqual(C.displaySymbol(it), sym + " (not the real " + sym + ")", sym);
+    assert.strictEqual(C.displaySymbol({ symbol: sym, mint }), sym);
+  }
+  // the row renders the tagged name
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const body = app.slice(app.indexOf("function row(it)"), app.indexOf("function selected()"));
+  const made = [];
+  const el = (tag, cls, text) => { const o = { tag, className: cls, textContent: text || "", children: [], appendChild(c) { this.children.push(c); return c; }, addEventListener() {} }; made.push(o); return o; };
+  const row = new Function("el", "state", "C", "short", "sol", body + "; return row;")(el, { sel: {} }, C, (a) => a.slice(0, 4), (l) => String(l));
+  row(fake); assert.strictEqual(made.find((o) => o.className === "ds-row-name").textContent, "USDC (not the real USDC)");
+});
 t("F1: the app clears the confirmation on any change of the burn set and gates Check and Sign on it", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   // renderSummary (run after every tick, untick, Tick all and scan) re-keys the warning first
@@ -171,6 +218,19 @@ t("F1: the app clears the confirmation on any change of the burn set and gates C
   assert.ok(tickAll.includes("render();"));
 });
 
+t("L1: the burn list is never height-capped or scrolled; the heading carries the count", () => {
+  const css = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-sweeper.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  const rules = css.split("}").map((r) => r.split("{")).filter((r) => r.length === 2);
+  const warnRules = rules.filter(([sel]) => /ds-burn|ds-warn|#ds-results|ds-section/.test(sel));
+  assert.ok(warnRules.some(([sel]) => /\.ds-burn-list/.test(sel)));
+  for (const [sel, body] of warnRules) assert.ok(!/max-height|overflow(-y)?\s*:\s*(auto|scroll|hidden|clip)|height\s*:/.test(body), "capped/clipping rule: " + sel.trim());
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const rw = app.slice(app.indexOf("function renderBurnWarn"), app.indexOf("function renderSummary"));
+  const head = (n) => new Function("list", 'return ' + rw.match(/\$\("ds-burn-h"\)\.textContent = ([^;]+);/)[1])({ length: n });
+  assert.strictEqual(head(1), "This token will be burned:");
+  assert.strictEqual(head(4), "These 4 tokens will be burned:");
+  assert.strictEqual(head(12), "These 12 tokens will be burned:");
+});
 t("refused rows show no 'returns ... SOL' figure; closable rows do", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   const body = app.slice(app.indexOf("function row(it)"), app.indexOf("function selected()"));

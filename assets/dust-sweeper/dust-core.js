@@ -53,6 +53,16 @@
     "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1": "bSOL" };
   var LST_SOL_RATE_MAX = 1.5;
   var COMMON = {}; COMMON_MINTS.forEach(function (m) { COMMON[m[0]] = m[1]; });
+  // Well-known symbols by their real mint (case-insensitive), so a lookalike token can be labelled as one.
+  var REAL_BY_SYMBOL = { SOL: [NATIVE_MINT, "SOL"] };
+  COMMON_MINTS.forEach(function (m) { REAL_BY_SYMBOL[m[1].toUpperCase()] = [m[0], m[1]]; });
+  // The symbol to show for a row: a metadata symbol that matches a well-known one on a different mint gets
+  // "(not the real X)". Empty when the token has no symbol.
+  function displaySymbol(it) {
+    var s = String((it && it.symbol) || "").trim(); if (!s) return "";
+    var real = REAL_BY_SYMBOL[s.toUpperCase()];
+    return real && it.mint !== real[0] ? s + " (not the real " + real[1] + ")" : s;
+  }
   function okPrice(p) { return typeof p === "number" && isFinite(p) && p >= 0 ? p : null; }
   // USD per whole token for a widely held mint, or null when this page has no price for it.
   function commonUnitPrice(mint, solUsd) {
@@ -294,11 +304,14 @@
   function shortAddr(a) { return a ? String(a).slice(0, 4) + "\u2026" + String(a).slice(-4) : ""; }
   function burnList(items) {
     return items.filter(isBurn).map(function (it) {
-      return { pubkey: it.pubkey, symbol: it.symbol || "Unknown token", mint: shortAddr(it.mint), amount: uiAmount(it.amountRaw, it.decimals) };
+      return { pubkey: it.pubkey, symbol: displaySymbol(it) || "Unknown token", mint: shortAddr(it.mint), amount: uiAmount(it.amountRaw, it.decimals) };
     });
   }
-  // Identifies the exact set of ticked burns; the confirmation is valid only for the key it was given for.
-  function burnSetKey(items) { return items.filter(isBurn).map(function (it) { return it.pubkey; }).sort().join(","); }
+  // Identifies the exact set of ticked burns (account, mint and raw amount of each); the confirmation is valid only
+  // for the key it was given for, so a different amount after a rescan clears it too.
+  function burnSetKey(items) {
+    return items.filter(isBurn).map(function (it) { return it.pubkey + ":" + it.mint + ":" + String(it.amountRaw); }).sort().join(",");
+  }
   function defaultSelection(items) {
     var s = {}; items.forEach(function (it) { if (it.closable && it.preselect) s[it.pubkey] = true; }); return s;
   }
@@ -545,7 +558,7 @@
     PROGRAMS: { SYSTEM: SYSTEM_PROGRAM, TOKEN: TOKEN_PROGRAM, TOKEN_2022: TOKEN_2022_PROGRAM, ATA: ATA_PROGRAM,
       METADATA: METADATA_PROGRAM, COMPUTE_BUDGET: COMPUTE_BUDGET_PROGRAM },
     NATIVE_MINT: NATIVE_MINT, COMMON_MINTS: COMMON_MINTS, USD_STABLES: USD_STABLES, SOL_LSTS: SOL_LSTS, LST_SOL_RATE_MAX: LST_SOL_RATE_MAX,
-    commonUnitPrice: commonUnitPrice, assertBurnAllowed: assertBurnAllowed, burnList: burnList, burnSetKey: burnSetKey,
+    commonUnitPrice: commonUnitPrice, assertBurnAllowed: assertBurnAllowed, burnList: burnList, burnSetKey: burnSetKey, displaySymbol: displaySymbol,
     b58encode: b58encode, b58decode: b58decode, isPubkey: isPubkey, readAddressInput: readAddressInput,
     toBase64: toBase64, fromBase64: fromBase64, u64le: u64le, readU64le: readU64le,
     findProgramAddress: findProgramAddress, associatedTokenAddress: associatedTokenAddress,

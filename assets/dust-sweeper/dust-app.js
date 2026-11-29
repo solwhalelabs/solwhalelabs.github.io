@@ -117,7 +117,7 @@
     var cb = el("input"); cb.type = "checkbox"; cb.id = id; cb.disabled = !it.closable; cb.checked = !!state.sel[it.pubkey];
     cb.addEventListener("change", function () { if (cb.checked) state.sel[it.pubkey] = true; else delete state.sel[it.pubkey]; render(); });
     var lab = el("label", "ds-row-main"); lab.htmlFor = id;
-    var name = it.symbol || it.name || short(it.mint);
+    var name = C.displaySymbol(it) || it.name || short(it.mint);   // a lookalike symbol says "(not the real X)"
     var top = el("span", "ds-row-top");
     top.appendChild(el("span", "ds-row-name", name));
     if (it.name && it.symbol && it.name !== it.symbol) top.appendChild(el("span", "ds-row-sub", it.name));
@@ -144,6 +144,7 @@
     var key = C.burnSetKey(items), list = C.burnList(items);
     if (key !== state.burnKey) { state.burnKey = key; state.burnOk = false; state.burnAckKey = null; $("ds-burn-ok").checked = false; }
     $("ds-burn-warn").hidden = !list.length;
+    $("ds-burn-h").textContent = list.length === 1 ? "This token will be burned:" : "These " + list.length + " tokens will be burned:";
     var ul = $("ds-burn-list"); ul.textContent = "";
     list.forEach(function (b) {
       var li = el("li", "ds-burn-item");
