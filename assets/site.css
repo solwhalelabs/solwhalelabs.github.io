@@ -1369,3 +1369,12 @@ h2.h3 { font-size: 1.25rem; font-weight: 600; }
 a.swl-reviewed, .cc-wording a.swl-reviewed, .project-list a.swl-reviewed, .prose a.swl-reviewed { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; font-weight: 700; font-size: inherit; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
 a.swl-reviewed:hover, .cc-wording a.swl-reviewed:hover { text-decoration-thickness: 3px; }
 a.swl-reviewed:focus-visible, .cc-wording a.swl-reviewed:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }
+/* /work/ and the home "Built in the open" strip */
+.x-work .x-cards { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 1080px) { .x-work .x-cards { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .x-work .x-cards { grid-template-columns: 1fr; } }
+.work-grid .offer h3 { margin: 0 0 var(--s-2); }
+.work-grid .offer .actions { margin-top: auto; padding-top: var(--s-3); display: flex; flex-wrap: wrap; gap: 8px; }
+.work-tags { list-style: none; padding: 0; margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.work-tags li { font-size: var(--fs-sm); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
+
