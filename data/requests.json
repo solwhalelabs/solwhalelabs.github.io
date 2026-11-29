@@ -4,23 +4,13 @@
   "note": "Reviewed entries only. Never paste a requester's text or email here; write each entry in our own words.",
   "requests": [
     {
-      "id": "wallet-health-check",
-      "title": "Wallet Health Check",
-      "description": "One read-only scan that shows token approvals, dust and empty accounts in your wallet, next to the Dust Sweeper.",
-      "cost": "Price set once it is planned",
-      "status": "Reviewing",
-      "estimate": null,
-      "target": null,
-      "source": "From our roadmap"
-    },
-    {
-      "id": "wider-pool-coverage",
-      "title": "Wider pool coverage in token reports",
-      "description": "Read prices and liquidity from more pools, such as Raydium CPMM, Orca and Meteora, not only Raydium AMM v4.",
-      "cost": "Paid",
-      "status": "Reviewing",
-      "estimate": null,
-      "target": null,
+      "id": "worked-examples",
+      "title": "Worked examples in Learn",
+      "description": "New guides that walk through real on-chain examples step by step.",
+      "cost": "No charge",
+      "status": "Planned",
+      "estimate": "1–2 weeks",
+      "target": "2027-01",
       "source": "From our roadmap"
     },
     {
@@ -28,19 +18,28 @@
       "title": "Search Token Check by name or ticker",
       "description": "Find a token by name or ticker, always showing every token that shares the name.",
       "cost": "No charge",
-      "status": "Reviewing",
-      "estimate": null,
-      "target": null,
+      "status": "Planned",
+      "estimate": "3–4 weeks",
+      "target": "2027-02",
       "source": "From our roadmap"
     },
     {
-      "id": "worked-examples",
-      "title": "Worked examples in Learn",
-      "description": "New guides that walk through real on-chain examples step by step.",
-      "cost": "No charge",
-      "status": "Reviewing",
-      "estimate": null,
-      "target": null,
+      "id": "wallet-health-check",
+      "title": "Wallet Health Check",
+      "description": "One read-only scan that shows token approvals, dust and empty accounts in your wallet, next to the Dust Sweeper.",
+      "status": "Planned",
+      "estimate": "4–6 weeks",
+      "target": "2027-02",
+      "source": "From our roadmap"
+    },
+    {
+      "id": "wider-pool-coverage",
+      "title": "Wider pool coverage in token reports",
+      "description": "Read prices and liquidity from more pools, such as Raydium CPMM, Orca and Meteora, not only Raydium AMM v4.",
+      "cost": "Paid",
+      "status": "Planned",
+      "estimate": "6–8 weeks",
+      "target": "2027-03",
       "source": "From our roadmap"
     }
   ]

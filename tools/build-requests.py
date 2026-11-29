@@ -17,8 +17,8 @@ PAGE = ROOT / "requests" / "index.html"
 START, END = "<!-- swl:requests:start -->", "<!-- swl:requests:end -->"
 
 STATUSES = ["Received", "Reviewing", "Planned", "In build", "Live", "Not planned"]
-# "Price set once it is planned": neutral, no promise either way (Safety r4 N5).
-COSTS = ["No charge", "Paid", "Price set once it is planned"]
+# cost is optional: leave it out until it is decided (no placeholder text on the board; CEO r5).
+COSTS = ["No charge", "Paid"]
 SOURCES = ["From our roadmap", "From a request"]
 FIELDS = {"id", "title", "description", "cost", "status", "estimate", "target", "source", "reason"}
 EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}")
@@ -48,7 +48,7 @@ def problems(d):
         t, desc = r.get("title"), r.get("description")
         if not isinstance(t, str) or not 3 <= len(t) <= 60: out.append(w + ": title 3-60 characters")
         if not isinstance(desc, str) or not 10 <= len(desc) <= 200: out.append(w + ": description 10-200 characters")
-        if r.get("cost") not in COSTS: out.append(w + ": cost must be one of %s" % COSTS)
+        if "cost" in r and r["cost"] not in COSTS: out.append(w + ": cost, when given, must be one of %s" % COSTS)
         st = r.get("status")
         if st not in STATUSES: out.append(w + ": status must be one of %s" % STATUSES)
         if r.get("source") not in SOURCES: out.append(w + ": source must be one of %s" % SOURCES)
@@ -80,16 +80,18 @@ def render(d):
     cards = []
     for st in STATUSES:
         for r in [x for x in d["requests"] if x["status"] == st]:
+            tags = '<span class="rq-status rq-%s">%s</span>' % (e(st.lower().replace(" ", "-")), e(st))
+            if r.get("cost"):
+                tags += ' <span class="rq-cost">%s</span>' % e(r["cost"])
             bits = ['<article class="card rq-item" id="%s"><div class="card-body">' % e(r["id"]),
-                    '<p class="rq-tags"><span class="rq-status rq-%s">%s</span> <span class="rq-cost">%s</span></p>'
-                    % (e(st.lower().replace(" ", "-")), e(st), e(r["cost"])),
-                    "<h3>%s</h3>" % e(r["title"]), "<p>%s</p>" % e(r["description"]), '<dl class="rq-dl">']
+                    '<p class="rq-tags">%s</p>' % tags,
+                    "<h3>%s</h3>" % e(r["title"]), "<p>%s</p>" % e(r["description"])]
+            # Only real facts: an estimate and a target once planned, a reason when not planned. No filler.
             if st == "Not planned":
-                bits.append("<dt>Why not</dt><dd>%s</dd>" % e(r["reason"]))
-            else:
-                bits.append("<dt>Build estimate</dt><dd>%s</dd>" % (e(r["estimate"]) if r.get("estimate") else "Set once it is planned"))
-                bits.append("<dt>Target</dt><dd>%s</dd>" % (e(month(r["target"])) if r.get("target") else "Set once it is planned"))
-            bits.append("</dl>")
+                bits.append('<dl class="rq-dl"><dt>Why not</dt><dd>%s</dd></dl>' % e(r["reason"]))
+            elif st in ("Planned", "In build"):
+                bits.append('<dl class="rq-dl"><dt>Build estimate</dt><dd>%s</dd><dt>Target</dt><dd>%s</dd></dl>'
+                            % (e(r["estimate"]), e(month(r["target"]))))
             src = r["source"]
             bits.append('<p class="muted small">%s%s</p>' % (e(src), ' &middot; <a href="/roadmap/#next">See the roadmap</a>' if src == "From our roadmap" else ""))
             bits.append("</div></article>")

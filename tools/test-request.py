@@ -24,11 +24,23 @@ class RequestForm(unittest.TestCase):
             self.assertIn("<span>%s</span>" % label, REQ)
         self.assertIn('id="rq-band-set" hidden', REQ)   # price bands only after "Paid"
 
-    def test_wallet_health_check_cost_is_neutral(self):
-        # Safety r4 N5: no implied price promise for an item that is not planned yet.
+    def test_board_has_no_placeholders(self):
+        # CEO r5: roadmap "Next" items are Planned with an estimate and a target month; no "Set once…" filler,
+        # and Wallet Health Check carries no price tag until a price is decided.
+        self.assertNotIn("Set once", BOARD)
+        self.assertNotIn("once it is planned", BOARD)
         whc = [r for r in DATA["requests"] if r["id"] == "wallet-health-check"][0]
-        self.assertEqual(whc["cost"], "Price set once it is planned")
-        self.assertRegex(BOARD, r'id="wallet-health-check".*?<span class="rq-cost">Price set once it is planned</span>')
+        self.assertNotIn("cost", whc)
+        self.assertNotRegex(BOARD, r'id="wallet-health-check"[^\n]*rq-cost')
+        for r in DATA["requests"]:
+            if r["source"] == "From our roadmap":
+                self.assertEqual(r["status"], "Planned", r["id"])
+        self.assertIn('<h2 class="h-sub" id="how-a-request-moves">How a request moves</h2>', BOARD)
+        # A reviewing item shows its status once and nothing else.
+        rev = dict(DATA["requests"][0], status="Reviewing", estimate=None, target=None)
+        out = br.render(dict(DATA, requests=[rev]))
+        self.assertEqual(out.count("Reviewing"), 1)
+        self.assertNotIn("<dl", out)
 
     def test_never_posts_to_the_order_intake(self):
         # Until POST /request is deployed, nothing on this page talks to the order service or the checkout.
@@ -77,7 +89,7 @@ class Board(unittest.TestCase):
         self.assertNotRegex(raw, r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+\.[A-Za-z]{2,}")
         bad = json.loads(raw); bad["requests"][0]["description"] = "Ask me at someone@example.org about it."
         self.assertTrue(any("email" in p for p in br.problems(bad)))
-        bad = json.loads(raw); bad["requests"][0]["status"] = "Planned"
+        bad = json.loads(raw); bad["requests"][0]["status"] = "Planned"; bad["requests"][0]["estimate"] = None
         self.assertTrue(any("estimate" in p for p in br.problems(bad)))
         bad = json.loads(raw); bad["requests"][0]["status"] = "Not planned"
         self.assertTrue(any("reason" in p for p in br.problems(bad)))
