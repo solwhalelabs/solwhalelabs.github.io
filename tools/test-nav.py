@@ -219,8 +219,8 @@ class PhonePass(unittest.TestCase):
         self.assertFalse((ROOT / ".nojekyll").exists())
 
     def test_no_noindex_in_production_files(self):
-        # C3: only redirect stubs, the 404 page, the unlisted security-reviews page and the framed AutoCall app carry noindex.
-        allowed = {"404.html", "security-reviews/index.html", "autocall/app/index.html"}
+        # C3: only redirect stubs, the 404 page, the unlisted security-reviews page and AutoCall (page and framed app) carry noindex.
+        allowed = {"404.html", "security-reviews/index.html", "autocall/app/index.html", "autocall/index.html"}   # Safety r3 F4: AutoCall is direct-URL only
         for f in ROOT.rglob("*.html"):
             rel = f.relative_to(ROOT).as_posix()
             if rel.startswith(".git"):
@@ -246,7 +246,7 @@ class PhonePass(unittest.TestCase):
 
     def test_service_worker_rules(self):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r12"'):
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r13"'):
             self.assertIn(s, sw)
 
 

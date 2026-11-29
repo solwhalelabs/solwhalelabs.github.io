@@ -1360,3 +1360,6 @@ h2.h3 { font-size: 1.25rem; font-weight: 600; }
 .order-cards .product-head { flex-direction: row; align-items: baseline; gap: var(--s-3); padding-bottom: var(--s-2); }
 .order-cards .product .amount { font-size: 1.5rem; }
 #how-to-pay .pay-steps-compact { margin-bottom: var(--s-4); }
+/* Relaunch r3: anchored privacy paragraph clears the sticky header; Token Check shows a full address after a failed copy. */
+.prose p[id] { scroll-margin-top: 96px; }
+.stc-addr-full { overflow-wrap: anywhere; word-break: break-all; }

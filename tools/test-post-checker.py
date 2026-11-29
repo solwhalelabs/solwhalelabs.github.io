@@ -60,6 +60,9 @@ class PostCheckerPage(unittest.TestCase):
         self.assertNotIn("Read at slot", self.js)
         self.assertNotIn('"Slot " +', self.js)
         self.assertIn('"Checked just now."', self.js)
+        # Safety r3 F5: the label names what the value is.
+        self.assertIn('"Transaction status: " + r.confirmationStatus', self.js)
+        self.assertNotIn("Network status", self.js)
         # Canonical method line is in the three descriptions, not the PublicNode wording.
         for label, rx in (
             ("meta", r'<meta name="description" content="([^"]+)"'),

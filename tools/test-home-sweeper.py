@@ -20,7 +20,8 @@ class HomeSweeper(unittest.TestCase):
         # CEO copy: the hero says it plainly; the RPC detail sits below the fold (Tools section) and on /dust-sweeper/.
         hero = self.html.split('id="dust-sweeper"', 1)[1].split("</section>", 1)[0]
         self.assertIn('<a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Scan my wallet</a>', hero)
-        self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet.</p>', hero)
+        # Safety r3 F2: the hero fine print carries the Where lookups go link.
+        self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
         self.assertIn("<p class=\"lead\">Every token account holds about 0.0015 SOL as rent, more on older accounts. Close the empty ones and keep 100% of the reclaimed SOL. You pay only the network fee.</p>", hero)
         text = re.sub(r"<[^>]+>", " ", hero)
         for jargon in ("RPC", "PublicNode", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat", "Connect wallet and scan", "preview any address"):
@@ -32,7 +33,14 @@ class HomeSweeper(unittest.TestCase):
         sections = main.rsplit("</section>", 1)
         self.assertNotIn("PublicNode", sections[0])
         # audit-10 r2 P1-1: the footnote is the one-line privacy note; provider detail lives on /privacy/#lookups.
-        self.assertIn('<p class="wrap fine x-home-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', sections[1])
+        # Safety r3 F2: the duplicate bottom footnote is gone; the sentence appears once, in the hero.
+        self.assertNotIn("x-home-fine", self.html)
+        self.assertEqual(self.html.count("We never store your address, and nothing moves until you approve it in your wallet."), 1)
+        # CEO r3 (b): the token box has its own Where lookups go link, right after the form and its message.
+        tc = self.html.split('id="token-check"', 1)[1].split("</section>", 1)[0]
+        form_end, msg = tc.index("</form>"), tc.index('id="home-mint-msg"')
+        link = tc.index('<p class="paste-hint fine" id="home-mint-lookups">Read-only. Nothing is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>')
+        self.assertTrue(form_end < msg < link < tc.index('<aside class="x-box x-wwc"'))
         self.assertNotIn("PublicNode", main)
         # audit-10 P1-3: six chips, no Dust Sweeper chip (the hero is the sweeper).
         chips = re.search(r'<nav class="x-chips"[\s\S]*?</nav>', self.html).group(0)

@@ -453,7 +453,7 @@
       if (r.confirmationStatus && r.item.kind !== "url") {   // audit-10 r2 P2-4: no slot numbers, plain status only
         slotLine = document.createElement("p");
         slotLine.className = "muted small";
-        slotLine.textContent = "Network status: " + r.confirmationStatus;
+        slotLine.textContent = "Transaction status: " + r.confirmationStatus;
         body.appendChild(slotLine);
       }
       li.appendChild(body);

@@ -77,8 +77,45 @@ class Audit10(unittest.TestCase):
         self.assertGreaterEqual(sec.count("PublicNode"), 3)
         self.assertIn("third-party", sec)
         self.assertIn("can see your IP address", sec)
-        for rel in ("index.html", "terminal/index.html", "post-checker/index.html"):
+        for rel in ("index.html", "terminal/index.html", "post-checker/index.html", "dust-sweeper/index.html"):
             self.assertIn('href="/privacy/#lookups">Where lookups go</a>', (ROOT / rel).read_text(), rel)
+
+    def test_lookups_anchor_is_the_paragraph(self):
+        # CEO r3 (a): #lookups is the "Where lookups go" paragraph itself, once, not a heading.
+        priv = (ROOT / "privacy" / "index.html").read_text()
+        self.assertEqual(priv.count('id="lookups"'), 1)
+        self.assertIn('<p id="lookups"><strong>Where lookups go.</strong> Our read-only tools ask a Solana RPC node', priv)
+        self.assertNotIn('<h2 id="lookups"', priv)
+        self.assertIn("<h2>Browsing the site</h2>", priv)
+        self.assertIn(".prose p[id] { scroll-margin-top: 96px; }", (ROOT / "assets" / "site.css").read_text())
+        # Every link to the anchor uses the same root-relative href.
+        for rel, t in pages():
+            for m in re.findall(r'href="([^"]*#lookups)"', t):
+                self.assertEqual(m, "/privacy/#lookups", rel)
+
+    def test_dust_sweeper_lookups_links(self):
+        # Safety r3 F1: below Scan my wallet (hero) and below the address box, outside any <details>.
+        html = (ROOT / "dust-sweeper" / "index.html").read_text()
+        link = '<a class="tap" href="/privacy/#lookups">Where lookups go</a>'
+        go, ro = html.index('id="ds-hero-go"'), html.index('id="ds-readonly"')
+        self.assertTrue(go < ro and link in html[ro:html.index("</p>", ro)])
+        box, msg = html.index('id="ds-preview"'), html.index('id="ds-addr-msg"')
+        lk = html.index('<p class="fine ds-lookups" id="ds-lookups">' + link + '</p>')
+        self.assertTrue(box < msg < lk < html.index('<details class="ds-options"'))
+        for d in re.findall(r"<details[\s\S]*?</details>", html):
+            self.assertNotIn('id="ds-lookups"', d)
+            self.assertNotIn('id="ds-readonly"', d)
+
+    def test_noindex_on_unlisted_pages(self):
+        # Safety r3 F4: every page left out of the sitemap carries robots noindex (AutoCall included).
+        sm = (ROOT / "sitemap.xml").read_text()
+        locs = set(re.findall(r"<loc>https://solwhalelabs.com(/[^<]*)</loc>", sm))
+        for rel, t in pages():
+            url = "/" + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
+            if url not in locs:
+                self.assertIn('<meta name="robots" content="noindex">', t, rel)
+        self.assertIn('<meta name="robots" content="noindex">', (ROOT / "autocall" / "index.html").read_text())
+        self.assertIn('<meta name="robots" content="noindex">', (ROOT / "security-reviews" / "index.html").read_text())
 
     def test_one_disclaimer_on_the_form_and_one_in_terms(self):
         hits = {rel: t.count("AI review system") for rel, t in pages() if "AI review system" in t}
