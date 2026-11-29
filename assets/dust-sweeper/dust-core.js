@@ -297,8 +297,11 @@
       return { pubkey: it.pubkey, symbol: it.symbol || "Unknown token", mint: shortAddr(it.mint), amount: uiAmount(it.amountRaw, it.decimals) };
     });
   }
-  // Identifies the exact set of ticked burns; the confirmation is valid only for the key it was given for.
-  function burnSetKey(items) { return items.filter(isBurn).map(function (it) { return it.pubkey; }).sort().join(","); }
+  // Identifies the exact set of ticked burns (account, mint and raw amount of each); the confirmation is valid only
+  // for the key it was given for, so a different amount after a rescan clears it too.
+  function burnSetKey(items) {
+    return items.filter(isBurn).map(function (it) { return it.pubkey + ":" + it.mint + ":" + String(it.amountRaw); }).sort().join(",");
+  }
   function defaultSelection(items) {
     var s = {}; items.forEach(function (it) { if (it.closable && it.preselect) s[it.pubkey] = true; }); return s;
   }

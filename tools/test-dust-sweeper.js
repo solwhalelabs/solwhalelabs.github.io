@@ -151,6 +151,23 @@ t("F1: burnSetKey changes when a burn is added or removed, not with empty rows o
   assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([a, b]));
   assert.strictEqual(C.burnSetKey([b, a]), C.burnSetKey([a, b]));
 });
+t("Hardening 1: the confirm key covers account + mint + raw amount (a rescan with a new amount clears the box)", () => {
+  const a = C.classify(acct({ i: 750, amount: "100" }), OWNER, MINT(), 1);
+  const sameAcctNewAmount = C.classify(acct({ i: 750, amount: "101" }), OWNER, MINT(), 1);
+  const sameAcctNewMint = C.classify(acct({ i: 750, amount: "100", mint: addr(1999) }), OWNER, MINT(), 1);
+  assert.strictEqual(a.pubkey, sameAcctNewAmount.pubkey);
+  assert.strictEqual(C.burnSetKey([a]), a.pubkey + ":" + a.mint + ":100");
+  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([sameAcctNewAmount]));
+  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([sameAcctNewMint]));
+  assert.strictEqual(C.burnSetKey([a]), C.burnSetKey([C.classify(acct({ i: 750, amount: "100" }), OWNER, MINT(), 1)]), "identical rescan: same key");
+  // the app's gate: an acknowledgement given for the old amount does not cover the new one
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const gate = app.match(/function burnConfirmed\(\) \{([^\n]*)\}/)[1];
+  const ok = (sel, ack, ticked) => new Function("C", "selected", "$", "state", gate)(C, () => sel, () => ({ checked: ticked }), { burnAckKey: ack });
+  assert.strictEqual(ok([a], C.burnSetKey([a]), true), true);
+  assert.strictEqual(ok([sameAcctNewAmount], C.burnSetKey([a]), true), false);
+  assert.strictEqual(ok([a], C.burnSetKey([a]), false), false);
+});
 t("F1: the app clears the confirmation on any change of the burn set and gates Check and Sign on it", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   // renderSummary (run after every tick, untick, Tick all and scan) re-keys the warning first
