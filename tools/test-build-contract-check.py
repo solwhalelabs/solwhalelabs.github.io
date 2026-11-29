@@ -95,11 +95,38 @@ class BuildContractCheck(unittest.TestCase):
         self.assertIn("scores", bad)
         self.assertIn("delving", bad)
 
+    def test_signaling_passes(self):
+        docs = self.clean_docs()
+        docs["process"] = docs["process"].replace("Plain text.", "A WebRTC signaling server is used.")
+        self.assertEqual(self.b.problems(docs), [])
+
+    def test_registry_guarantee_exemption_is_registry_only(self):
+        sentence = "The client states or implies that SolWhale Labs guarantees, insures or certifies anything."
+        docs = self.clean_docs()
+        docs["registry"] = docs["registry"].replace("Plain text.", sentence)
+        self.assertEqual(self.b.problems(docs), [])
+        docs = self.clean_docs()
+        docs["process"] = docs["process"].replace("Plain text.", sentence)
+        bad = " ".join(self.b.problems(docs)).lower()
+        self.assertIn("process", bad)
+        self.assertIn("guarantees", bad)
+        docs = self.clean_docs()
+        docs["sample-report"] = docs["sample-report"].replace("Plain text.", sentence)
+        bad = " ".join(self.b.problems(docs)).lower()
+        self.assertIn("sample-report", bad)
+        self.assertIn("guarantees", bad)
+
     def test_marginfi_v2_is_exempt_but_other_v2_is_not(self):
         docs = self.clean_docs()
         docs["process"] = docs["process"].replace("Plain text.", "Support for marginfi v2 is listed.")
         self.assertEqual(self.b.problems(docs), [])
         docs["process"] = docs["process"].replace("marginfi v2", "protocol v2")
+        bad = " ".join(self.b.problems(docs)).lower()
+        self.assertIn("v2", bad)
+
+    def test_marginfi_v2_dot_one_is_refused(self):
+        docs = self.clean_docs()
+        docs["process"] = docs["process"].replace("Plain text.", "Support for marginfi v2.1 is listed.")
         bad = " ".join(self.b.problems(docs)).lower()
         self.assertIn("v2", bad)
 

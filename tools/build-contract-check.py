@@ -21,8 +21,11 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
+# Filename in the sources directory for each EXPECTED key. Default is the key itself.
+SOURCE_NAMES = {"TIERS.md": "TIERS.r2.md"}
+
 EXPECTED = {   # sha256 of the approved copy (29 Nov 2026, cleaned wording).
-    "TIERS.md": "e673abec9087ad2421b36fb281c6e28c75be9ff0f28ddbaabaa025f98b3fccb5",
+    "TIERS.md": "8e6c0929c50c33c7b77d6e3d9873d22226be95c65e7206c9b718258a5302b181",
     "INTAKE.md": "c73c31743d6c33b54f9d3d2a8a383fdb0eb0514b4f851878e1988e8e4676dac4",
     "REPORT-TEMPLATE.md": "4c6a32d069070f0a9b873eda4a5268c097b7c8d2307438f099cab1b0c1daf480",
     "SAMPLE-REPORT.md": "b9413b3c77de563c64188c9605106bbf085d7b4b654f848d573f9ad08e1837b7",
@@ -196,7 +199,7 @@ FAIL_WORDS = re.compile(
     r"\b(guarantees?|guaranteed|guaranteeing|"
     r"scores?|scoring|scored|"
     r"reliability|reliable|reliably|"
-    r"signals?|signaling|signalled|signaled|"
+    r"signals?|"
     r"smart-money|smart money|publicly|v2|helius|"
     r"human oversight|AI-assisted team|our analysts|our experts|"
     r"ever-evolving|delve|delves|delving|"
@@ -222,12 +225,19 @@ OLD_PRODUCT_NAMES = (
 )
 EXEMPT_COPY = (
     "Written by our AI review system, not an independent audit firm",
-    # Committed registry rule: what a client must not claim, not a product promise.
-    "The client states or implies that SolWhale Labs guarantees, insures or certifies anything.",
 )
+# Exact sentences allowed only on the named page.
+EXEMPT_COPY_BY_SLUG = {
+    "registry": (
+        "The client states or implies that SolWhale Labs guarantees, insures or certifies anything.",
+    ),
+    "terms": (
+        "The registry is kept by SolWhale Labs and is not independent.",
+    ),
+}
 PRIVATE_KEYS = re.compile(r"\bprivate keys?\b", re.I)
-# Accepted third-party product name; only this phrase is exempt from the 'v2' rule.
-MARGINFI_V2 = re.compile(r"\bmarginfi v2\b", re.I)
+# Accepted third-party product name. Exact 'marginfi v2' only, not followed by a letter, digit or dot.
+MARGINFI_V2 = re.compile(r"\bmarginfi v2(?![A-Za-z0-9.])")
 CC_BACK = ('      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">'
            "Request a Contract Check</a></p>")
 
@@ -325,20 +335,22 @@ def word_hits(rel, doc):
     return hits
 
 
-def _scan_text(doc):
+def _scan_text(doc, slug=None):
     """Document text with required wording, 'private keys' and 'marginfi v2' removed, for the extra FAIL scan."""
     text = doc
     for ex in EXEMPT_COPY:
+        text = text.replace(ex, " ")
+    for ex in EXEMPT_COPY_BY_SLUG.get(slug, ()):
         text = text.replace(ex, " ")
     text = PRIVATE_KEYS.sub(" ", text)
     text = MARGINFI_V2.sub(" ", text)
     return text
 
 
-def fail_word_hits(rel, doc):
+def fail_word_hits(rel, doc, slug=None):
     """Standing FAIL words, old product names, and retired mid-page phrases."""
     out = []
-    text = _scan_text(doc)
+    text = _scan_text(doc, slug)
     seen = set()
     for m in FAIL_WORDS.finditer(text):
         w = m.group(0)
@@ -410,7 +422,7 @@ def problems(docs):
     for slug, doc in docs.items():
         rel = "contract-check/%s/index.html" % slug
         out += ["%s: retired wording '%s'" % (rel, w) for w in RETIRED if w in doc]
-        out += fail_word_hits(rel, doc)
+        out += fail_word_hits(rel, doc, slug)
         out += lead_hits(rel, doc)
         out += word_hits(rel, doc)
     out += site_hits(docs)
@@ -543,13 +555,14 @@ def main(src):
     src = Path(src)
     texts = {}
     for name, pre in EXPECTED.items():
-        b = (src / name).read_bytes()
+        src_name = SOURCE_NAMES.get(name, name)
+        b = (src / src_name).read_bytes()
         h = hashlib.sha256(b).hexdigest()
         ok = (h == pre) if len(pre) == 64 else h.startswith(pre)
         if not ok:
-            sys.exit("%s: sha256 %s does not match the approved %s" % (name, h, pre))
+            sys.exit("%s: sha256 %s does not match the approved %s" % (src_name, h, pre))
         texts[name] = b.decode("utf-8")
-        print(name, h[:8], "ok")
+        print(src_name, h[:8], "ok")
     docs = render_all(texts)
     written, kept = publish(docs)
     print("written:", ", ".join(written) or "none", "| redirect kept:", ", ".join(kept) or "none")

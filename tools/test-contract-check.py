@@ -114,7 +114,7 @@ class ContractCheckPage(unittest.TestCase):
 
     def test_approved_copy_versions(self):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()
-        for name, pre in {"TIERS.md": "e673abec9087ad2421b36fb281c6e28c75be9ff0f28ddbaabaa025f98b3fccb5",
+        for name, pre in {"TIERS.md": "8e6c0929c50c33c7b77d6e3d9873d22226be95c65e7206c9b718258a5302b181",
                           "INTAKE.md": "c73c31743d6c33b54f9d3d2a8a383fdb0eb0514b4f851878e1988e8e4676dac4",
                           "REPORT-TEMPLATE.md": "4c6a32d069070f0a9b873eda4a5268c097b7c8d2307438f099cab1b0c1daf480",
                           "SAMPLE-REPORT.md": "b9413b3c77de563c64188c9605106bbf085d7b4b654f848d573f9ad08e1837b7",
