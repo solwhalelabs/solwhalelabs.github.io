@@ -69,7 +69,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn("about 0.0015 SOL as a refundable deposit", self.html)   # S6, content audit P2
         self.assertNotIn("0.002 SOL", self.html)
         priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")   # S5
-        self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Quick scans, including the scan box on the home page, test-runs and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.", priv)   # audit-10 r2: provider named on /privacy/#lookups
+        self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. If our server doesn't answer, a quick scan runs from your browser instead. Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.", priv)   # audit-10 r2: provider named on /privacy/#lookups
         srcs = re.findall(r'<script[^>]+src="(/assets/dust-sweeper/[^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js", "/assets/dust-sweeper/dust-rpc.js", "/assets/dust-sweeper/dust-wallet.js", "/assets/dust-sweeper/hero-scan.js"])
         self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">', self.html)
