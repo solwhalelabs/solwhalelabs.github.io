@@ -481,9 +481,9 @@ dt { font-weight: 600; margin-top: var(--s-2); } dd { margin: 2px 0 0; }
 .swl-online > .wrap > #wallet-pay { display: none; }
 
 /* v5: Solana Pay pieces from the checkout fixes: the 'Pays with Solana Pay' line, the phone one-tap button and the QR. */
-.oc-sp-note { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin: var(--s-3) 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
-.oc-sp-note:empty { display: none; }
-.oc-sp-note::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #9945ff, #14f195); }
+#oc-sp-note { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin: var(--s-3) 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
+#oc-sp-note:empty { display: none; }
+#oc-sp-note::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #9945ff, #14f195); }
 .oc-mobile-pay { margin: var(--s-4) 0; padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
 .oc-mobile-pay[hidden] { display: none; }
 .oc-mobile-pay p { margin: 0; }
