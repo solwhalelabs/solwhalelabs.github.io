@@ -79,6 +79,7 @@
   }
 
   var form = $("cc-form");
+  var locked = false;
   form.addEventListener("submit", function (ev) {
     ev.preventDefault();
     var m = $("cc-msg");
@@ -89,7 +90,8 @@
     body.website = $("cc-website").value;
     if (T && T.pending(form)) { msg(m, "Please complete the check above the button, then continue.", "err"); return; }
     body.turnstile_token = O.turnstileToken(form);
-    var btn = $("cc-submit"); btn.disabled = true; msg(m, "Sending\u2026");
+    if (O.clientNonce) body.client_nonce = O.clientNonce;   // one ID per page load, so a repeat is recognised
+    var btn = $("cc-submit"); if (locked || btn.disabled) return; btn.disabled = true; msg(m, "Sending\u2026");
     O.post("/contract-check", body).then(function (r) {
       if (!r.ok) {
         if (r.body && r.body.field) {
@@ -108,7 +110,8 @@
       }
       O.checkout(r.body, { terms: r.body.refund_terms || tierTerms(body.tier), next: nextText(body.contact_email) });
       form.classList.add("oc-form-done");
-    }).catch(function (r) { msg(m, O.fail(r), "err"); }).then(function () { btn.disabled = false; });
+      locked = true;   // payment details are showing: one order per page load, the button stays disabled
+    }).catch(function (r) { msg(m, O.fail(r), "err"); }).then(function () { if (!locked) btn.disabled = false; });
   });
 
   // ---- Custom quote acceptance: /contract-check/#quote=q1.<payload>.<signature> ----
