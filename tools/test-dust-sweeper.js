@@ -39,9 +39,26 @@ t("dust with known value <= $1: pre-selected, needs burn, in the fee base", () =
   assert.strictEqual(it.group, "dust"); assert.ok(it.closable && it.preselect && it.needsBurn && it.feeBase);
   assert.strictEqual(it.usd, 0.5);
 });
-t("value over $1: never pre-selected", () => {
+t("S2: priced value over $1: never closable, with the reason", () => {
   const it = C.classify(acct({ amount: "1500000" }), OWNER, MINT(), 1);
-  assert.strictEqual(it.group, "balance"); assert.ok(it.closable && !it.preselect && it.needsBurn);
+  assert.strictEqual(it.group, "balance"); assert.ok(!it.closable && !it.preselect);
+  assert.match(it.disabledReason, /This tool never burns tokens worth more than \$1/);
+});
+t("S2: the 991,212 USDC sample account is never closable or selectable", () => {
+  const usdc = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+  const it = C.classify(acct({ i: 9, mint: usdc, amount: "991212000000" }), OWNER, MINT({ decimals: 6, symbol: "USDC" }), 1);
+  assert.ok(!it.closable); assert.strictEqual(it.usd, 991212);
+  assert.match(it.disabledReason, /^Worth about \$991212\.00\. This tool never burns tokens worth more than \$1/);
+  assert.deepStrictEqual(C.defaultSelection([it]), {});
+  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n));
+});
+t("S2: unknown value with a balance: closable only by its own tick (not pre-selected), needs a burn", () => {
+  const it = C.classify(acct({ amount: "1500000" }), OWNER, MINT(), null);
+  assert.strictEqual(it.group, "balance"); assert.ok(it.closable && !it.preselect && it.needsBurn); assert.strictEqual(it.usd, null);
+});
+t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));
 });
 t("unknown value with a balance: never pre-selected, never counted as dust", () => {
   const it = C.classify(acct({ amount: "1" }), OWNER, MINT(), null);

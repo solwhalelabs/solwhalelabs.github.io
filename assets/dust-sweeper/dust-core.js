@@ -239,6 +239,10 @@
     item.needsBurn = true; item.feeBase = true;
     if (typeof priceUsd === "number" && isFinite(priceUsd) && priceUsd >= 0) item.usd = Number(item.ui) * priceUsd;
     if (item.usd !== null && item.usd <= DUST_USD_MAX) { item.group = "dust"; item.preselect = true; }
+    // A known price over $1: never burnable here.
+    else if (item.usd !== null) return disable("balance", "Worth about $" + item.usd.toFixed(2) + ". This tool never burns tokens worth more than $1; send or swap them instead.");
+    // No known price: may be worth anything. Closable only by an explicit tick on that row (never pre-ticked, no
+    // "Tick all"), after the burn warning; the page says the value is unknown.
     else { item.group = "balance"; item.preselect = false; }
     return item;
   }
@@ -405,6 +409,8 @@
   // Build one unsigned message for a packed group, then check it against the allow-list.
   function buildTx(group, owner, recentBlockhash, salesLamports) {
     if (!isPubkey(owner)) throw DustError("owner is not a Solana address");
+    // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction.
+    group.forEach(function (it) { if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here")); });
     var f = feeFor(group, salesLamports);
     var ixs = instructionsFor(group, owner, f.fee);
     var msg = compileMessage(owner, ixs, recentBlockhash);

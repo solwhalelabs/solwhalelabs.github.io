@@ -70,7 +70,7 @@
     ["empty", "Empty accounts", "No tokens left. Closing returns the rent to your wallet with no service fee."],
     ["wsol", "Wrapped SOL", "Closing unwraps the whole balance back to plain SOL in your wallet. No service fee."],
     ["dust", "Small leftover balances", "Worth $1 or less. Closing burns the tokens first. Service fee: 1% of the rent returned."],
-    ["balance", "Other balances", "Worth more than $1, or the value is unknown. Tick only what you want to burn."],
+    ["balance", "Other balances", "Tokens worth more than $1 can't be burned here. For the rest the value is unknown, so they may be worth something: tick only what you want to burn, one by one."],
     ["nft", "NFTs", "Shown for completeness. This tool never burns NFTs."],
     ["blocked", "Can't be closed here", "Each row says why."]
   ];
@@ -94,7 +94,8 @@
       var fs = el("fieldset", "ds-group ds-group-" + g[0]);
       var lg = el("legend", null, g[1] + " (" + rows.length + ")"); fs.appendChild(lg);
       fs.appendChild(el("p", "ds-group-note", g[2]));
-      if (rows.some(function (r) { return r.closable; })) {
+      // "Tick all" only where nothing is burned: every burn is a tick on its own row.
+      if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; })) {
         var all = el("button", "linkish ds-all", "Tick all"); all.type = "button";
         all.addEventListener("click", function () {
           var on = !rows.filter(function (r) { return r.closable; }).every(function (r) { return state.sel[r.pubkey]; });
