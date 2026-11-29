@@ -59,7 +59,7 @@
     var quick = "this scan checked " + R.COMMON_MINTS.length + " widely held tokens and the wallet's " + res.historyRead +
       " most recent transactions through PublicNode and may miss older accounts.";
     if (res.full) return res.method === "full-proxy"
-      ? "Full scan: every token account this wallet holds, listed through our server from Helius's Solana RPC."
+      ? "Full scan: every token account this wallet holds, listed through our server from a Solana RPC provider."
       : "Full scan: every token account this wallet holds, listed by " + (state.ep ? state.ep.label : "your RPC") + ".";
     if (res.fallback) return "Quick scan: our full-scan service " + (res.fallbackReason === "busy" ? "is busy right now" : "didn't answer") +
       ", so " + quick + " Scan again in a minute for the complete list, or add your own RPC URL above.";

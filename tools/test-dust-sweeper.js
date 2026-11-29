@@ -340,12 +340,12 @@ ta("proxy lists accounts but a mint read fails: that chunk is read from PublicNo
   const pn = net.log.filter((l) => l.url === PN && l.method === "getMultipleAccounts");
   assert.ok(pn.length > 0); pn.forEach((l) => assert.ok(l.n <= 10));
 });
-ta("app copy: a fallback scan never claims a full scan; full-proxy names Helius and our server", async () => {
+ta("app copy: a fallback scan never claims a full scan; full-proxy names our server and an RPC provider", async () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
   assert.ok(/if \(res\.full\) return/.test(body), "the 'Full scan' wording is only on the res.full branch");
   assert.ok(body.indexOf("Quick scan: our full-scan service") > body.indexOf("if (res.fallback)"));
-  assert.ok(body.includes("through our server from Helius's Solana RPC"));
+  assert.ok(body.includes("through our server from a Solana RPC provider"));
 });
 
 // ---- S1: the fresh-blockhash rebuild must be the simulated message, and must pass a fresh simulation ----

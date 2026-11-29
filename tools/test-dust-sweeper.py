@@ -68,7 +68,7 @@ class DustSweeperPage(unittest.TestCase):
         body = visible(self.html)
         self.assertIn("Solana on-chain data, read via Solana RPC.", body)
         self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", body)
-        self.assertIn("Full scans go through our server to Helius's Solana RPC; your address is not stored.", body)
+        self.assertIn("Full scans go through our server to a Solana RPC provider; your address is not stored.", body)
         self.assertIn("If that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         self.assertIn("Keep 100% of your reclaimed SOL", body)
@@ -91,6 +91,10 @@ class DustSweeperPage(unittest.TestCase):
             self.assertIsNone(m, "%s: %s" % (n, m and s[max(0, m.start() - 60):m.end() + 40]))
             self.assertIsNone(COMPETITORS.search(self.js[n]), n)
         self.assertNotIn("5%", body)
+        # S4: no provider names in visitor-facing copy (only the RPC line's PublicNode).
+        for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"):
+            self.assertNotIn("Helius", js_strings(self.js[n]), n)
+        self.assertNotIn("Helius", body)
 
     def test_never_asks_for_keys(self):
         low = self.html.lower()
