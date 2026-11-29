@@ -13,7 +13,7 @@ DISCLAIMER = "I accept the Contract Check terms: Written by our AI review system
 TERMS = [
     "Written by our AI review system, not an independent audit firm.",
     "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
-    "Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
+    "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit your account. Refund requests are reviewed case by case at support@solwhalelabs.com, and late payments are handled by hand.",
     "Overpayments are handled the same way: email support@solwhalelabs.com.",
 ]
 SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"
