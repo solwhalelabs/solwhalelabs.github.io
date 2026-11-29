@@ -56,6 +56,24 @@ class HowWeBuiltItPage(unittest.TestCase):
         self.assertNotIn("AI", h1)
         desc = re.search(r'<meta name="description" content="([^"]+)"', self.html).group(1)
         self.assertFalse(desc.lower().startswith(("ai agents", "no guarantee", "beta")))
+        hero = re.search(r'<section class="page-hero">(.*?)</section>', self.html, re.S).group(1)
+        self.assertNotIn("AI agents", hero)
+        self.assertEqual(self.html.count("AI agents"), 1)
+        self.assertIn('class="fine">SolWhale Labs produces its reports and reviews using AI agents.', self.html)
+
+    def test_fix_copy_rules(self):
+        self.assertIn("11 directory listings submitted", self.html)
+        self.assertNotIn("12 directory listings", self.html)
+        self.assertNotIn("Wallet Health Check", self.html)
+        self.assertNotIn("Dust Sweeper", self.html)
+        self.assertIn('href="/roadmap/"', self.html)
+        self.assertNotIn("team ledger", self.html)
+        self.assertNotIn("payout addresses", self.html)
+        self.assertNotIn("checks wallet activity", self.html)
+        self.assertIn("Checks pages and copy before release", self.html)
+        self.assertIn("shipping the Learning Hub on this site", self.html)
+        now = re.search(r"<li>Now: (.*?)</li>", self.html).group(1)
+        self.assertNotIn("Learning Hub", now)
 
     def test_csp_strict(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
