@@ -173,7 +173,7 @@ PAGE_META = {
     "report-template": {
         "kicker": "Report template",
         "h1": "The format every Contract Check report follows",
-        "lead": "Each report has the same sections: scope, method, findings rated by severity with a fix for each, and the limits of the review.",
+        "lead": "",   # r5 (REPORT-r4 14): the body's "ten sections" line says it once
         "title": "Contract Check report template",
         "desc": "The section-by-section format of every Contract Check report: exact scope and commit, method, findings rated by severity with fixes, and limits.",
     },
@@ -477,7 +477,7 @@ SITE_COPY += [
     (", and late payments are handled by hand.", ". " + LATE_NEW),
     # P0-5: sample report, one disclosure, no "new team" line
     ("<p>This is a showcase of the SolWhale Contract Check report format. We reviewed source-available code ourselves, without being asked. Aave did not ask for it, has not seen it, and has no connection to us or to this document. It is <strong>not</strong> a client report, and it is not a client testimonial. We are a new team with no client track record. Nothing in this sample",
-     "<p>Sample: we reviewed Aave V4&rsquo;s published code on our own initiative. Aave did not request or endorse this review. Nothing in this sample"),
+     "<p>Sample: we reviewed Aave V4&rsquo;s published code on our own initiative; Aave did not request it. Nothing in this sample"),
     ("<li>Severity is a judgement. We are a new team with no client track record.</li>", "<li>Severity is a judgement.</li>"),
     # P1-14: plain process copy
     ("We do not take orders by email. The form asks for:", "Requests go through the form, so we get everything we need. The form asks for:"),
@@ -502,6 +502,18 @@ SITE_COPY += [
     (" The High finding (F-01) was present only in a local, never-published commit; it was never in the published repository, and its absence was confirmed at published commit 4093f5b3628d7512a46bda1cac5f456f57055e12. It is not a published bug that was later patched.",
      " The High finding (F-01) was found and fixed before the code was ever published (confirmed absent at published commit <code>4093f5b</code>)."),
     ("<td>This finding was present only in a local, never-published commit. It was never in the published repository. Its absence was confirmed at published commit 4093f5b3628d7512a46bda1cac5f456f57055e12. It is not a published bug that was later patched.</td>", "<td></td>"),
+]
+
+# r5 (REPORT-r4 P1-4, 13; CEO r5). Same rule: the approved sources stay unedited.
+SITE_COPY += [
+    # P1-4: no section codes, and a real link for the tiers
+    ("says you agree to a registry entry. See A5.", 'says you agree to a registry entry. See <a href="#registry">Registry</a> below.'),
+    ("<h2>Registry</h2>", '<h2 id="registry">Registry</h2>'),
+    ("Details: see the tiers page.", 'Details: see <a href="/terms/#contract-check">Contract Check terms</a>.'),
+    # 13: registry intro said twice; plain scope line
+    ("A list of the code we have reviewed, with the exact commit or contract address, the date, what was in scope, and whether each finding has been fixed. Listing is opt-in",
+     "Listing is opt-in"),
+    ("and it does not replace a full review by an established firm.", "and it covers only the scope listed."),
 ]
 
 REPORT_SECTIONS = [
@@ -543,7 +555,7 @@ REGISTRY_RULES_NEW = ('<h2>Registry rules</h2>\n'
                       '<aside class="card cc-sample-note"><div class="card-body"><div class="card-top"><span class="badge">Sample, unsolicited</span></div>'
                       "<h2>Aave V4 position managers (sample, not a registry entry)</h2>"
                       "<p>We reviewed Aave V4&rsquo;s published code on our own initiative, at commit <code>cdacec5</code>, on 28 Nov 2026. "
-                      "Aave did not request or endorse this review, so it is not listed as an entry. Result: no Medium or higher findings in the reviewed scope; 4 Informational notes.</p>"
+                      "Aave did not request it, so it is not a registry entry. Result: no Medium or higher findings in the reviewed scope; 4 Informational notes.</p>"
                       '<p><a href="/contract-check/sample-report/">Read the sample review</a></p></div></aside>\n')
 
 
@@ -607,8 +619,9 @@ def page(slug, title, desc, body, kicker=None, h1=None, lead=None):
         body = re.sub(r"^<blockquote>.*?</blockquote>\n?", "", body, count=1, flags=re.S)
     header, footer = chrome()
     hero = ('<section class="page-hero"><div class="wrap">'
-            '<span class="kicker">%s</span><h1>%s</h1><p class="lead">%s</p>'
-            "</div></section>" % (html.escape(kicker), html.escape(h1), html.escape(lead)))
+            '<span class="kicker">%s</span><h1>%s</h1>%s'
+            "</div></section>" % (html.escape(kicker), html.escape(h1),
+                                  '<p class="lead">%s</p>' % html.escape(lead) if lead else ""))
     main = (
         '<main id="main">\n'
         + hero + "\n"

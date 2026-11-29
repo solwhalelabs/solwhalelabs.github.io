@@ -41,7 +41,7 @@ class SecurityReviewsPage(unittest.TestCase):
         self.assertNotIn("Informal", self.html)
         self.assertNotIn("No findings filed", self.html)
         self.assertIn(
-            "Listing a protocol here does not mean it endorses, commissioned or has reviewed our work.",
+            "Reviews were done independently under each protocol&rsquo;s published bug-bounty rules.",
             self.html,
         )
 
