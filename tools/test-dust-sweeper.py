@@ -77,18 +77,16 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(re.sub(r"\s+", "", main[main.index(tech.group(0)) + len(tech.group(0)):]), "</div></section>")   # very bottom
         t = tech.group(1)
         self.assertIn("<summary>Technical details</summary>", t)
-        for s_ in ("Solana on-chain data, read via Solana RPC.", "Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC.",
-                   "your wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider", "We don't store or log your address.",
+        for s_ in ("your wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider", "We don't store or log your address.",
                    "Quick scan (only if our server doesn't answer):", "Your own RPC URL:", "Before you sign:"):
             self.assertIn(s_, visible(t), s_)
         self.assertNotIn("PublicNode", visible(main.replace(tech.group(0), "")))
-        self.assertEqual(body.count("Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC."), 1)
-        # content audit P0-6: the full-scan line comes before the browser line, so the two never read as a contradiction
-        self.assertLess(t.index('id="ds-proxy"'), t.index('id="ds-privacy"'))
-        # S7b: one method paragraph, method line first (now inside Technical details)
-        fine = re.search(r'<p class="fine ds-method-all">(.*?)</p>', t, re.S).group(1)
-        self.assertTrue(fine.startswith('<span id="ds-method">Solana on-chain data, read via Solana RPC.</span>'))
-        for i in ("ds-scan-how", "ds-proxy", "ds-privacy"):
+        # REPORT-r4 P2-8: the two trailing technical lines are gone; the list above and /privacy/#lookups cover them.
+        for gone in ("Solana on-chain data, read via Solana RPC.", "Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC.",
+                     'id="ds-privacy"', 'id="ds-method"', "ds-method-all"):
+            self.assertNotIn(gone, self.html, gone)
+        self.assertLess(t.index('id="ds-proxy"'), t.index('id="ds-scan-how"'))
+        for i in ("ds-scan-how", "ds-proxy"):
             self.assertIn('id="%s"' % i, t)
             self.assertEqual(self.html.count('id="%s"' % i), 1)
         # the RPC field sits in a closed "Advanced" panel
@@ -173,7 +171,11 @@ class DustSweeperPage(unittest.TestCase):
         body = visible(self.html)
         self.assertIn("Scan my wallet", body)
         self.assertIn("Or check any address", body)
-        self.assertIn("or check any address", body)
+        # REPORT-r4 P2-8: one Scan my wallet / check any address pair (hero); the box keeps its title only.
+        self.assertEqual(self.html.count(">Scan my wallet</button>"), 1)
+        self.assertNotIn("or check any address</span>", self.html)
+        self.assertIn('<a class="ds-hero-alt" href="#ds-start">Or check any address</a>', self.html)
+        self.assertEqual(body.count("Keep 100% of your reclaimed SOL"), 1)
         for bad in ("Connect wallet and scan", "preview any address"):
             self.assertNotIn(bad, body)
             self.assertNotIn(bad, " ".join(js_strings(self.js["dust-app.js"])))

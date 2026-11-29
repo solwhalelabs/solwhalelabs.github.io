@@ -102,11 +102,11 @@
     <p class="lead">Every token you&rsquo;ve ever held got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.</p>
     <div class="ds-hero-cta">
       <button class="btn btn-primary btn-big" type="button" id="ds-hero-go">Scan my wallet</button>
-      <a class="ds-hero-alt" href="#ds-addr-h">Or check any address</a>
+      <a class="ds-hero-alt" href="#ds-start">Or check any address</a>
     </div>
     <p class="fine ds-readonly" id="ds-readonly">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
     <ul class="ds-points">
-      <li><strong>Keep 100% of your reclaimed SOL</strong> from empty accounts. You pay only the network fee.</li>
+      <li><strong>No service fee on empty accounts.</strong> You pay only the network fee.</li>
       <li>Every transaction is test-run before your wallet asks you to sign.</li>
       <li>Accounts that still hold tokens start unticked. You choose what closes.</li>
     </ul>
@@ -117,11 +117,9 @@
 <section class="section ds-section" id="ds-start" aria-labelledby="ds-start-h">
   <div class="wrap wrap-narrow">
     <h2 id="ds-start-h">Your scan</h2>
-    <p>Connect your wallet to scan and close accounts, or paste any address to see what it could reclaim.</p>
+    <p>Paste any address to see what it could reclaim. To close accounts, use <strong>Scan my wallet</strong> above to connect your wallet.</p>
     <div class="ds-card">
-      <button class="btn btn-primary btn-big ds-connect" type="button" id="ds-connect">Scan my wallet</button>
       <p class="ds-connected" id="ds-connected" hidden></p>
-      <p class="ds-or" id="ds-addr-h"><span>or check any address</span></p>
       <div class="paste-box" role="search">
         <label class="sr-only" for="ds-addr">Solana wallet address</label>
         <input id="ds-addr" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" placeholder="Paste a Solana wallet address">
@@ -216,7 +214,6 @@
         <li><strong>Your own RPC URL:</strong> if you enter one under Advanced, every lookup, the test-run before signing and the send go from your browser to that URL instead. It is kept in this tab only.</li>
         <li><strong>Before you sign:</strong> each transaction is test-run, rebuilt with a fresh blockhash, compared and test-run again from your browser. The signed transaction is sent the same way. Signing happens only in your wallet.</li>
       </ul>
-      <p class="fine ds-method-all"><span id="ds-method">Solana on-chain data, read via Solana RPC.</span> <span id="ds-privacy">Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC.</span></p>
     </details>
   </div>
 </section>

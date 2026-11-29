@@ -27,7 +27,7 @@
     b.textContent = cluster === "devnet" ? "Devnet mode: reads and transactions use Solana devnet (api.devnet.solana.com). Devnet SOL has no value."
       : "Local test mode: reads and transactions use a local test validator.";
     $("ds-proxy").hidden = true; $("ds-scan-how").hidden = true;
-    $("ds-privacy").textContent = cluster === "devnet" ? "Quick scans, test-runs and sends go from your browser to Solana's devnet RPC." : "Lookups go to the local test validator.";
+    // r5: the trailing "where lookups go" line was removed from the page (the list above and /privacy/#lookups cover it).
   }
 
   // ---- scan ----
@@ -38,8 +38,6 @@
     var ep; try { ep = endpoint(); } catch (e) { state.busy = false; status(e.message, "err"); return; }
     state.ep = ep;
     $("ds-proxy").hidden = !ep.scanProxy;
-    $("ds-privacy").textContent = ep.custom ? "Quick scans, test-runs and sends go from your browser to the RPC URL you entered (" + ep.label + ")."
-      : cluster === "mainnet" ? "Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC." : $("ds-privacy").textContent;
     status("Reading token accounts for " + short(owner) + "\u2026");
     R.scan(R.makeRpc(ep), owner, { onStep: function (s) {
       if (s === "partial") status("Checking common tokens and recent activity for " + short(owner) + "\u2026");
@@ -313,8 +311,12 @@
     var connected = W.address();
     runScan(r.value, connected && connected === r.value ? "wallet" : "preview");
   }
-  $("ds-connect").addEventListener("click", connectAndScan);
-  $("ds-hero-go").addEventListener("click", connectAndScan);
+  // r5: one "Scan my wallet" button (hero); it connects, scans and brings the scan box into view.
+  $("ds-hero-go").addEventListener("click", function () {
+    connectAndScan();
+    var box = $("ds-start");
+    if (box && box.scrollIntoView) box.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
   $("ds-preview").addEventListener("click", preview);
   $("ds-addr").addEventListener("keydown", function (e) { if (e.key === "Enter") preview(); });
   $("ds-addr").addEventListener("input", function () { $("ds-addr-msg").hidden = true; });
@@ -327,8 +329,8 @@
 
   function syncWallet(addr) {
     var c = $("ds-connected");
-    if (addr) { c.hidden = false; c.textContent = "Connected: " + short(addr); $("ds-connect").textContent = $("ds-hero-go").textContent = "Scan my wallet"; }
-    else { c.hidden = true; $("ds-connect").textContent = $("ds-hero-go").textContent = "Scan my wallet"; }
+    if (addr) { c.hidden = false; c.textContent = "Connected: " + short(addr); }
+    else { c.hidden = true; }
     if (state.mode === "wallet" && addr !== state.owner) {
       state.mode = "preview"; if (state.scan) renderSummary();
     }
