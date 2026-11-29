@@ -1157,3 +1157,9 @@ h1, h2, h3, h4 { color: #fff; }
   .learn-quiz { padding: var(--s-4); }
   .learn-quiz-choice { min-height: 48px; }
 }
+/* How we built it: system cards */
+.sys-grid .card h3 { margin: 0; }
+.sys-grid .card-body h4 { font-size: var(--fs-xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: var(--s-3) 0 var(--s-2); }
+.sys-grid .card-body ul { margin: 0; padding-left: 1.2em; }
+.sys-grid .card-body li { color: var(--text-2); margin: 0 0 var(--s-2); }
+.sys-grid .card-body .fine, .section .fine { margin-top: var(--s-7); }
