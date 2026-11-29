@@ -2,7 +2,7 @@
 """Checks for tools/build-contract-check.py: all five pages are checked before any is written,
 and a rebuild never overwrites a redirect stub such as contract-check/terms/.
 Run: CC_SOURCES=<dir with the approved Markdown> python3 tools/test-build-contract-check.py
-(standard library only; works on a temp copy; the two source tests are skipped without CC_SOURCES).
+(standard library only; works on a temp copy; the source test is skipped without CC_SOURCES).
 Also checks that 'guaranteed' writes nothing, and that all five rendered pages pass tools/site.py --check."""
 import hashlib
 import importlib.util
@@ -49,12 +49,12 @@ class BuildContractCheck(unittest.TestCase):
         self.assertTrue(self.b.is_redirect(self.tmp / "contract-check" / "terms" / "index.html"))
 
     @unittest.skipUnless(SOURCES.is_dir(), "approved Markdown not on this machine")
-    def test_old_sources_write_nothing(self):
+    def test_approved_sources_match_committed_pages(self):
+        # Cleaned sources should rebuild the four committed pages and leave the terms stub alone.
         before = digests(self.tmp)
-        with self.assertRaises(SystemExit) as cm:
-            self.b.main(SOURCES)
-        self.assertIn("Nothing written", str(cm.exception))
+        self.b.main(SOURCES)
         self.assertEqual(digests(self.tmp), before)
+        self.assertTrue(self.b.is_redirect(self.tmp / "contract-check" / "terms" / "index.html"))
 
     def test_one_bad_page_blocks_all(self):
         docs = self.clean_docs()
@@ -87,6 +87,21 @@ class BuildContractCheck(unittest.TestCase):
         self.assertEqual(art(body), art(com))
         self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', art(body))
 
+
+    def test_inflected_fail_words_are_caught(self):
+        docs = self.clean_docs()
+        docs["process"] = docs["process"].replace("Plain text.", "High scores and delving follow.")
+        bad = " ".join(self.b.problems(docs)).lower()
+        self.assertIn("scores", bad)
+        self.assertIn("delving", bad)
+
+    def test_marginfi_v2_is_exempt_but_other_v2_is_not(self):
+        docs = self.clean_docs()
+        docs["process"] = docs["process"].replace("Plain text.", "Support for marginfi v2 is listed.")
+        self.assertEqual(self.b.problems(docs), [])
+        docs["process"] = docs["process"].replace("marginfi v2", "protocol v2")
+        bad = " ".join(self.b.problems(docs)).lower()
+        self.assertIn("v2", bad)
 
     def test_guaranteed_writes_nothing(self):
         docs = self.clean_docs()

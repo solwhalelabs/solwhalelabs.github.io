@@ -14,15 +14,19 @@ import hashlib
 import html
 import json
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-EXPECTED = {   # sha256 of the approved copy (29 Nov 2026). Full digest for REGISTRY-RULES (a90ab63b…).
-    "TIERS.md": "ed3c8e20", "INTAKE.md": "b589b037", "REPORT-TEMPLATE.md": "063d4c8a",
-    "SAMPLE-REPORT.md": "49fe193a",
-    "REGISTRY-RULES.md": "a90ab63b28b7cbb4f7f82a4297b1f38c9c9aa2ecbb775b64b6adcda25bf7593a",
+EXPECTED = {   # sha256 of the approved copy (29 Nov 2026, cleaned wording).
+    "TIERS.md": "e673abec9087ad2421b36fb281c6e28c75be9ff0f28ddbaabaa025f98b3fccb5",
+    "INTAKE.md": "c73c31743d6c33b54f9d3d2a8a383fdb0eb0514b4f851878e1988e8e4676dac4",
+    "REPORT-TEMPLATE.md": "4c6a32d069070f0a9b873eda4a5268c097b7c8d2307438f099cab1b0c1daf480",
+    "SAMPLE-REPORT.md": "b9413b3c77de563c64188c9605106bbf085d7b4b654f848d573f9ad08e1837b7",
+    "REGISTRY-RULES.md": "f1b1341c68a738376883976d96e768e326733f92c8d2cb9bb86d36de7a0fccfb",
 }
 DOC_LINKS = {"TIERS.md": "/contract-check/terms/", "INTAKE.md": "/contract-check/process/",
              "REPORT-TEMPLATE.md": "/contract-check/report-template/", "REGISTRY-RULES.md": "/contract-check/registry/",
@@ -190,9 +194,13 @@ PAGE_META = {
 # "private keys" is a security term, not a product claim, and is stripped before the scan.
 FAIL_WORDS = re.compile(
     r"\b(guarantees?|guaranteed|guaranteeing|"
-    r"score|reliability|signals|smart-money|smart money|publicly|v2|helius|"
+    r"scores?|scoring|scored|"
+    r"reliability|reliable|reliably|"
+    r"signals?|signaling|signalled|signaled|"
+    r"smart-money|smart money|publicly|v2|helius|"
     r"human oversight|AI-assisted team|our analysts|our experts|"
-    r"ever-evolving|delve|navigate the landscape|in today's world|game-changer)\b",
+    r"ever-evolving|delve|delves|delving|"
+    r"navigate the landscape|in today's world|game-changer)\b",
     re.I,
 )
 FAIL_PHRASES = (
@@ -212,8 +220,14 @@ OLD_PRODUCT_NAMES = (
     "Dust Sweeper",
     "Contract Auditor",
 )
-EXEMPT_COPY = ("Written by our AI review system, not an independent audit firm",)
+EXEMPT_COPY = (
+    "Written by our AI review system, not an independent audit firm",
+    # Committed registry rule: what a client must not claim, not a product promise.
+    "The client states or implies that SolWhale Labs guarantees, insures or certifies anything.",
+)
 PRIVATE_KEYS = re.compile(r"\bprivate keys?\b", re.I)
+# Accepted third-party product name; only this phrase is exempt from the 'v2' rule.
+MARGINFI_V2 = re.compile(r"\bmarginfi v2\b", re.I)
 CC_BACK = ('      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">'
            "Request a Contract Check</a></p>")
 
@@ -312,11 +326,12 @@ def word_hits(rel, doc):
 
 
 def _scan_text(doc):
-    """Document text with required wording and 'private keys' removed, for the extra FAIL scan."""
+    """Document text with required wording, 'private keys' and 'marginfi v2' removed, for the extra FAIL scan."""
     text = doc
     for ex in EXEMPT_COPY:
         text = text.replace(ex, " ")
     text = PRIVATE_KEYS.sub(" ", text)
+    text = MARGINFI_V2.sub(" ", text)
     return text
 
 
@@ -370,32 +385,24 @@ def lead_hits(rel, doc):
     return out
 
 
-def site_hits(rel, doc):
-    """Run tools/site.py's page checks on one rendered page, in memory. Redirect stubs are skipped."""
+def site_hits(docs):
+    """Run tools/site.py's check() on the rendered pages in a temporary tree. Redirect stubs are skipped."""
     site = site_mod()
-    if site.is_redirect(doc):
-        return []
-    parts = {
-        "header": site.partial("header", str(ROOT)),
-        "footer": site.partial("footer", str(ROOT)),
-    }
-    errs = []
-    for name, body in parts.items():
-        found = site.block_re(name).findall(doc)
-        if len(found) != 1:
-            errs.append("%s: expected exactly one %s block, found %d" % (rel, name, len(found)))
-        elif found[0].strip("\n") != body:
-            errs.append("%s: %s differs from _partials/%s.html" % (rel, name, name))
-    sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', doc)
-    hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-    if hrefs != [site.CSS_HREF]:
-        errs.append("%s: stylesheets must be exactly [%s], found %s" % (rel, site.CSS_HREF, hrefs))
-    if re.search(r"<style[\s>]", doc) or re.search(r'\sstyle="', doc):
-        errs.append("%s: inline styles are not allowed (one design system)" % rel)
-    nfa = len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", doc, flags=re.S), re.I))
-    if nfa != 1:
-        errs.append("%s: 'Not financial advice' must appear exactly once (footer), found %d" % (rel, nfa))
-    return errs
+    td = tempfile.mkdtemp()
+    try:
+        for slug, doc in docs.items():
+            if site.is_redirect(doc):
+                continue
+            path = Path(td) / "contract-check" / slug / "index.html"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(doc)
+        parts = {
+            "header": site.partial("header", str(ROOT)),
+            "footer": site.partial("footer", str(ROOT)),
+        }
+        return site.check(td, parts)
+    finally:
+        shutil.rmtree(td)
 
 
 def problems(docs):
@@ -406,7 +413,7 @@ def problems(docs):
         out += fail_word_hits(rel, doc)
         out += lead_hits(rel, doc)
         out += word_hits(rel, doc)
-        out += site_hits(rel, doc)
+    out += site_hits(docs)
     return out
 
 
