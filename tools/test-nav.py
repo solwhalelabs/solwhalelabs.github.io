@@ -185,8 +185,8 @@ class PhonePass(unittest.TestCase):
             self.assertIn(a, about)
         # H1
         # r4 CONTENT-AUDIT P1-6: one delivery line, no doubling up.
-        self.assertIn("Usually within 12 hours, by email. If it takes over 24 hours, we deliver it or credit you.", HOME)
-        self.assertIn("Usually within 12 hours, by email. If it takes over 24 hours, we deliver it or credit you.", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn("Delivered by email, usually the same day.", HOME)
+        self.assertIn("Delivered by email, usually the same day.", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
         terms = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
         self.assertIn("Token reports can take up to about 12 hours.", terms)
         self.assertNotIn("within about 12 hours", HOME + terms)
@@ -203,7 +203,7 @@ class PhonePass(unittest.TestCase):
             "Pay in USDC with Solana Pay. One transfer, approved in your wallet.": None,
             "No token approvals, ever.": None,
             "Open source under MIT. Read the code on GitHub.": "https://github.com/solwhalelabs",
-            "Reports by email, within 24 hours or a credit.": "/refunds/",
+            "Reports by email, usually the same day.": "/refunds/",
         }
         seen = {}
         for it in items:
