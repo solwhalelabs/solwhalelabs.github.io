@@ -1245,5 +1245,6 @@ h1, h2, h3, h4 { color: #fff; }
   table.stack td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   /* generated Contract Check tables: swipe inside the box, with a hint that stays in view */
   .cc-table { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .cc-table td:first-child, .cc-table th:first-child { white-space: nowrap; }
   .cc-table::before { content: "Swipe the table sideways to see every column \2192"; position: sticky; left: 0; display: block; padding: 8px 12px; font-size: .75rem; color: var(--muted); }
 }
