@@ -448,6 +448,8 @@ def write_all(docs):
 
 # audit-10 P1-4 (CEO, 29 Nov 2026): the disclaimer is stated once on the Contract Check form and once in
 # Terms, not repeated on every page. Applied to every rendered page before the checks and the write.
+REVIEWED_LINK = '<a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a>'
+
 SITE_COPY = [
     ("<blockquote><p>Written by our AI review system, not an independent audit firm.</p></blockquote>", ""),
     ("<li><strong>AI-assisted.</strong> Written by our AI review system, not an independent audit firm.</li>", ""),
@@ -460,6 +462,9 @@ SITE_COPY = [
     ("For work done by this team: <strong>Written by our AI review system</strong>.", "For work done by this team: <strong>SolWhale Labs</strong>."),
     # Safety audit-10 nit: "AI-assisted review team" reads too close to a banned phrase; name the method, not a team.
     ("SolWhale Labs (AI-assisted review team)", "SolWhale Labs, with AI-assisted review"),
+    # CEO r3: every "Reviewed by SolWhale Labs" is a visibly clickable link to how a Contract Check works.
+    ('<strong>Reviewed by SolWhale Labs</strong>, linked to', '<strong>' + REVIEWED_LINK + '</strong>, linked to'),
+    ('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', REVIEWED_LINK),
 ]
 
 

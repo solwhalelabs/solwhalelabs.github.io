@@ -1365,3 +1365,7 @@ h2.h3 { font-size: 1.25rem; font-weight: 600; }
 .stc-addr-full { overflow-wrap: anywhere; word-break: break-all; }
 /* audit-10 r3: a short address (first4…last4) never breaks across lines in Terminal and Post checker results. */
 .swl-addr { white-space: nowrap; }
+/* CEO r3: "Reviewed by SolWhale Labs" always reads as a link, even inside the warn box (.cc-wording) or a link list. */
+a.swl-reviewed, .cc-wording a.swl-reviewed, .project-list a.swl-reviewed, .prose a.swl-reviewed { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; font-weight: 700; font-size: inherit; display: inline-flex; align-items: center; min-height: 44px; padding: 0 2px; }
+a.swl-reviewed:hover, .cc-wording a.swl-reviewed:hover { text-decoration-thickness: 3px; }
+a.swl-reviewed:focus-visible, .cc-wording a.swl-reviewed:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; border-radius: 4px; }

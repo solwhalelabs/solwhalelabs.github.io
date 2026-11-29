@@ -86,7 +86,7 @@ class BuildContractCheck(unittest.TestCase):
         com = (ROOT / "contract-check" / "registry" / "index.html").read_text()
         art = lambda t: t[t.index('<article class="card cc-entry"'):t.index("</article>", t.index('<article class="card cc-entry"'))]
         self.assertEqual(art(body), art(com))
-        self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', art(body))
+        self.assertIn('<a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a>', art(body))
 
     def test_generator_reproduces_committed_pages(self):
         # Safety N1: the generator run on the approved Markdown (with the site copy step) must give the committed pages.

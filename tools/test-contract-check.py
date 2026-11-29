@@ -89,13 +89,38 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotIn("third-party Solana RPC providers", self.html)
         self.assertNotIn("Payment status is checked from your browser", self.html)
 
+    def test_reviewed_by_is_always_a_visible_link(self):
+        # CEO r3: every "Reviewed by SolWhale Labs" on the hub is a link to /contract-check/process/
+        # with the swl-reviewed class, and the CSS makes it look like a link even inside the .cc-wording warn box.
+        import re
+        ROOT = CC.parent
+        hits = 0
+        for p in ROOT.rglob("*.html"):
+            rel = p.relative_to(ROOT).as_posix()
+            if rel.startswith((".git", "node_modules")):
+                continue
+            t = p.read_text(encoding="utf-8")
+            for m in re.finditer(r"Reviewed by SolWhale Labs", t):
+                hits += 1
+                before = t[max(0, m.start() - 80):m.start()]
+                self.assertTrue(before.endswith('<a class="swl-reviewed" href="/contract-check/process/">'), "%s: %r" % (rel, before[-80:]))
+        self.assertGreaterEqual(hits, 5)
+        css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        rule = re.search(r"a\.swl-reviewed, \.cc-wording a\.swl-reviewed[^{]*\{([^}]*)\}", css).group(1)
+        for decl in ("color: var(--link)", "text-decoration: underline", "min-height: 44px", "display: inline-flex"):
+            self.assertIn(decl, rule)
+        self.assertNotIn("font-size: 1", rule)   # tap area from min-height, not from a bigger font
+        self.assertRegex(css, r"a\.swl-reviewed:focus-visible, \.cc-wording a\.swl-reviewed:focus-visible \{[^}]*outline: 3px solid var\(--link\)")
+        # The rule must come after the .cc-wording box rule so it wins on equal specificity too.
+        self.assertGreater(css.index("a.swl-reviewed, .cc-wording"), css.index(".cc-wording {"))
+
     def test_registry_entry(self):
         r = (CC / "registry" / "index.html").read_text()
         self.assertIn("SWL-2026-001", r)
         self.assertIn("<strong>Reviewer:</strong> SolWhale Labs", r)
         self.assertNotIn("AI review system", r)
         self.assertIn("4093f5b3628d7512a46bda1cac5f456f57055e12", r)
-        self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', r)
+        self.assertIn('<a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a>', r)
         self.assertNotIn("guarantee of safety", r)
         self.assertNotIn("EXAMPLE", r)
         self.assertNotIn("Sample, not a client", r)
