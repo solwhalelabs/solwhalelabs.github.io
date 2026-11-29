@@ -103,7 +103,7 @@
     <ul class="ds-points">
       <li><strong>Keep 100% of your reclaimed SOL</strong> from empty accounts. You pay only the network fee.</li>
       <li>Every transaction is simulated before your wallet asks you to sign.</li>
-      <li>Anything worth more than $1, or of unknown value, starts unticked. You choose what closes.</li>
+      <li>Accounts that still hold tokens start unticked. You choose what closes.</li>
     </ul>
     <p class="ds-cluster" id="ds-cluster" hidden></p>
   </div>
@@ -186,7 +186,7 @@
     <h2 id="ds-how-h">How it works</h2>
     <ol class="ds-steps">
       <li><strong>Scan.</strong> The page lists every token account the wallet holds and sorts them into empty accounts, small leftover balances, and anything that can't be closed, with the reason.</li>
-      <li><strong>Choose.</strong> Empty accounts start ticked. Accounts that still hold tokens close only after a burn, and only once you confirm the burn warning.</li>
+      <li><strong>Choose.</strong> Empty accounts start ticked. Accounts that still hold tokens start unticked; each one closes only after a burn you tick yourself and confirm.</li>
       <li><strong>Check, then sign.</strong> The page builds each transaction in your browser and simulates it. Rent always goes back to your own wallet. Then your wallet asks you to approve.</li>
     </ol>
     <h3>Fees</h3>

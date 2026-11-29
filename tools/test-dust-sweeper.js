@@ -34,9 +34,9 @@ t("empty account: closable, pre-selected, no burn, no fee base", () => {
   const it = C.classify(acct({}), OWNER, MINT(), null);
   assert.strictEqual(it.group, "empty"); assert.ok(it.closable && it.preselect && !it.needsBurn && !it.feeBase);
 });
-t("dust with known value <= $1: pre-selected, needs burn, in the fee base", () => {
+t("S3: dust with known value <= $1: closable, NOT pre-selected, needs burn, in the fee base", () => {
   const it = C.classify(acct({ amount: "500000" }), OWNER, MINT(), 1); // 0.5 tokens at $1
-  assert.strictEqual(it.group, "dust"); assert.ok(it.closable && it.preselect && it.needsBurn && it.feeBase);
+  assert.strictEqual(it.group, "dust"); assert.ok(it.closable && !it.preselect && it.needsBurn && it.feeBase);
   assert.strictEqual(it.usd, 0.5);
 });
 t("S2: priced value over $1: never closable, with the reason", () => {
@@ -124,6 +124,13 @@ t("wrapped SOL: no burn, never in the fee base; pre-selected only when empty", (
 t("defaultSelection picks only closable pre-selected rows", () => {
   const items = [C.classify(acct({ i: 1 }), OWNER, MINT(), null), C.classify(acct({ i: 2, amount: "9" }), OWNER, MINT(), null), C.classify(acct({ i: 3, state: "frozen" }), OWNER, MINT(), null)];
   assert.deepStrictEqual(Object.keys(C.defaultSelection(items)), [addr(1)]);
+});
+t("S3: defaultSelection never includes a burn (dust, unknown value, priced over $1)", () => {
+  const items = [C.classify(acct({ i: 1 }), OWNER, MINT(), null), C.classify(acct({ i: 2, amount: "500000" }), OWNER, MINT(), 1),
+    C.classify(acct({ i: 3, amount: "500000" }), OWNER, MINT(), null), C.classify(acct({ i: 4, amount: "5000000" }), OWNER, MINT(), 1)];
+  const sel = C.defaultSelection(items);
+  assert.deepStrictEqual(Object.keys(sel), [addr(1)]);
+  assert.ok(items.every((it) => !(it.needsBurn && it.preselect)));
 });
 
 // ---------- fee math ----------

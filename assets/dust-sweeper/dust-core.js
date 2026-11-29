@@ -238,7 +238,8 @@
     if (!mint || mint.decimals == null) return disable("blocked", "Mint could not be read, so the burn can't be built.");
     item.needsBurn = true; item.feeBase = true;
     if (typeof priceUsd === "number" && isFinite(priceUsd) && priceUsd >= 0) item.usd = Number(item.ui) * priceUsd;
-    if (item.usd !== null && item.usd <= DUST_USD_MAX) { item.group = "dust"; item.preselect = true; }
+    // Dust (known value up to $1): burnable, but never pre-ticked; each burn is the visitor's own tick.
+    if (item.usd !== null && item.usd <= DUST_USD_MAX) { item.group = "dust"; item.preselect = false; }
     // A known price over $1: never burnable here.
     else if (item.usd !== null) return disable("balance", "Worth about $" + item.usd.toFixed(2) + ". This tool never burns tokens worth more than $1; send or swap them instead.");
     // No known price: may be worth anything. Closable only by an explicit tick on that row (never pre-ticked, no
