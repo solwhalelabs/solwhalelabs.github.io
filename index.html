@@ -62,30 +62,23 @@
   <div class="wrap">
     <h1 id="hero-title" class="hl">Check any Solana token <span class="l2">before you buy.</span></h1>
     <p class="lead">See who can mint or freeze a token, how its holders are spread and how old it is. Then get the full picture in a written report from 3 USDC.</p>
+    <form class="paste-box x-check" action="/sol-token-check/" method="get" role="search" novalidate data-swl-address="home-mint-msg">
+      <label class="sr-only" for="home-mint">Token address</label>
+      <input id="home-mint" name="mint" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" placeholder="Paste a Solana token address" aria-describedby="home-mint-msg">
+      <button class="btn btn-light" type="submit">Check token</button>
+    </form>
+    <p id="home-mint-msg" class="msg err" aria-live="polite"></p>
+    <p class="paste-hint">Try it with <a href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</a>.</p>
     <div class="x-actions">
-      <a class="btn btn-light btn-hero" href="/sol-token-check/">Check a token <span class="btn-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
       <a class="btn btn-outline btn-hero-2" href="/reports/">Get a written report</a>
     </div>
   </div>
 </section>
 
-<section class="section x-tc" aria-labelledby="tc-title">
+<section class="section x-tc" aria-label="What Token Check reads">
   <div class="wrap">
-    <div class="sec-head reveal">
-      <h2 id="tc-title" class="hl">Paste an address. <span class="l2">Read the facts in seconds.</span></h2>
-      <p class="side">Token Check reads a token straight from Solana on-chain data in your browser. No sign-up and no wallet needed.</p>
-    </div>
     <div class="x-box">
-      <div class="x-box-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> Token Check <span class="dots" aria-hidden="true">||||||||||</span></div>
-      <div class="x-box-body">
-        <form class="paste-box" action="/sol-token-check/" method="get" role="search" novalidate data-swl-address="home-mint-msg">
-          <label class="sr-only" for="home-mint">Token address</label>
-          <input id="home-mint" name="mint" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" placeholder="Paste a Solana token address" aria-describedby="home-mint-msg">
-          <button class="btn btn-light" type="submit">Check token</button>
-        </form>
-        <p id="home-mint-msg" class="msg err" aria-live="polite"></p>
-        <p class="paste-hint">Try it with <a href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</a>.</p>
-      </div>
+      <div class="x-box-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> What Token Check reads <span class="dots" aria-hidden="true">||||||||||</span></div>
       <ul class="x-rows">
         <li><span class="n">1</span><span>Can anyone still mint new tokens?</span><span class="t">Mint authority</span></li>
         <li><span class="n">2</span><span>Can anyone freeze your tokens?</span><span class="t">Freeze authority</span></li>

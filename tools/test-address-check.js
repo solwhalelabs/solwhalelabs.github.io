@@ -24,12 +24,20 @@ let n = 0;
 for (const [name, input, want] of cases) { assert.strictEqual(A.check(input), want, name); n++; }
 assert.strictEqual(A.MESSAGE, MSG);
 const home = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-const form = home.match(/<form class="paste-box"[^>]*>[\s\S]*?<\/form>/)[0];
+const form = home.match(/<form class="paste-box[^"]*"[^>]*>[\s\S]*?<\/form>/)[0];
 assert.ok(/\snovalidate[\s>]/.test(form), "home form has novalidate");
 assert.ok(!/\spattern=/.test(form) && !/\srequired[\s>]/.test(form), "no browser pattern popup");
 assert.ok(home.includes('data-swl-address="home-mint-msg"'));
 assert.ok(home.includes('<p id="home-mint-msg" class="msg err" aria-live="polite"></p>'));
 assert.ok(home.includes('<script src="/assets/address-check.js"></script>'));
+// One Token Check on the home page: the address box is in the hero; the "what we check" list stays below.
+assert.strictEqual((home.match(/<form\b/g) || []).length, 1, "one form on the home page");
+assert.strictEqual((home.match(/name="mint"/g) || []).length, 1, "one address input");
+const hero = home.match(/<section class="x-hero"[\s\S]*?<\/section>/)[0];
+assert.ok(hero.includes('id="home-mint"') && hero.includes(">Check token</button>"), "address box and Check token button in the hero");
+assert.ok(hero.includes("Check any Solana token"), "hero headline kept");
+assert.ok(!home.includes("Read the facts in seconds") && !home.includes('id="tc-title"'), "second check header removed");
+assert.ok(home.includes("Can anyone still mint new tokens?") && home.includes("How old is the token?"), "what-we-check list kept");
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
   if (f.name.startsWith(".") || f.name === "_partials" || f.name === "node_modules") continue;

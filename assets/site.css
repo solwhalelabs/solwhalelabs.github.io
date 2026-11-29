@@ -958,6 +958,15 @@ h1, h2, h3, h4 { color: #fff; }
 .x-rows .t { font: 600 .6875rem/1 var(--font); letter-spacing: .12em; text-transform: uppercase; color: var(--accent); }
 .x-rows .t.p { color: #c4b0ff; }
 @media (max-width: 560px) { .x-rows li { grid-template-columns: 34px 1fr; } .x-rows .t { grid-column: 2; } .x-box .paste-box { border-radius: 18px; } }
+/* Home: the Token Check address box sits in the hero (one check per page) */
+.x-hero .x-check { background: #000; border: 1px solid var(--line-strong); box-shadow: none; max-width: 36rem; border-radius: 999px; padding: 6px; margin: 0; }
+.x-hero .x-check:focus-within { border-color: #8b5cf6; box-shadow: 0 0 0 3px rgba(139,92,246,.3); }
+.x-hero .x-check input { color: #fff; padding-left: 16px; }
+.x-hero .x-check input::placeholder { color: #8a8a94; }
+.x-hero .x-check + .msg { max-width: 36rem; }
+.x-hero .paste-hint { margin: 0 0 28px; }
+.x-hero .paste-hint a { color: var(--link); }
+@media (max-width: 560px) { .x-hero .x-check { border-radius: 18px; } .x-hero .x-check input { padding-left: 10px; font-size: .9375rem; } }
 
 /* ---------- Stat strip (product facts only) ---------- */
 .x-stats { display: grid; grid-template-columns: repeat(4, 1fr); }
