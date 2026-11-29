@@ -103,4 +103,4 @@
 .ds-burn-sym { font-weight: 700; }
 .ds-burn-amt { font-variant-numeric: tabular-nums; }
 .ds-burn-mint { font-family: var(--mono, ui-monospace, monospace); font-size: var(--fs-sm, .8125rem); opacity: .85; }
-.ds-burn-note { margin: .5rem 0 0; }
+.ds-warn .ds-burn-note { margin: .5rem 0 0; }
