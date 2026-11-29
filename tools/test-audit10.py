@@ -63,8 +63,22 @@ class Audit10(unittest.TestCase):
         for part in ("header", "footer"):
             self.assertNotIn("/autocall/", (ROOT / "_partials" / ("%s.html" % part)).read_text(), part)
         self.assertNotIn("devnet demo", (ROOT / "_partials" / "header.html").read_text())
-        linking = [rel for rel, t in pages() if 'href="/autocall/"' in t and not rel.startswith("autocall/")]
-        self.assertEqual(linking, ["tools/index.html"])
+        # audit-10 r2 P1-2: AutoCall is reachable by direct URL only: no card, no nav, no sitemap entry.
+        linking = [rel for rel, t in pages() if "/autocall/" in t and not rel.startswith("autocall/")]
+        self.assertEqual(linking, [])
+        self.assertNotIn("/autocall/", (ROOT / "sitemap.xml").read_text())
+
+    def test_third_party_rpc_disclosed(self):
+        # audit-10 r2 honesty guard: tool pages drop the provider name, so /privacy/#lookups names it plainly.
+        priv = (ROOT / "privacy" / "index.html").read_text()
+        sec = priv[priv.index('id="lookups"'):priv.index("<h2>Placing an order</h2>")]
+        for tool in ("Token Check", "Dust Sweeper", "SolWhale Terminal", "Crypto post checker"):
+            self.assertIn(tool, sec)
+        self.assertGreaterEqual(sec.count("PublicNode"), 3)
+        self.assertIn("third-party", sec)
+        self.assertIn("can see your IP address", sec)
+        for rel in ("index.html", "terminal/index.html", "post-checker/index.html"):
+            self.assertIn('href="/privacy/#lookups">Where lookups go</a>', (ROOT / rel).read_text(), rel)
 
     def test_one_disclaimer_on_the_form_and_one_in_terms(self):
         hits = {rel: t.count("AI review system") for rel, t in pages() if "AI review system" in t}

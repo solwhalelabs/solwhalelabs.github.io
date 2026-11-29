@@ -31,8 +31,9 @@ class HomeSweeper(unittest.TestCase):
         self.assertNotIn("Where your scan goes", main)
         sections = main.rsplit("</section>", 1)
         self.assertNotIn("PublicNode", sections[0])
-        self.assertIn('<p class="wrap fine x-home-fine">Dust Sweeper scans are read-only. Lookups go from your browser to PublicNode\'s Solana RPC.</p>', sections[1])
-        self.assertEqual(self.html.count("Lookups go from your browser to PublicNode's Solana RPC."), 1)
+        # audit-10 r2 P1-1: the footnote is the one-line privacy note; provider detail lives on /privacy/#lookups.
+        self.assertIn('<p class="wrap fine x-home-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', sections[1])
+        self.assertNotIn("PublicNode", main)
         # audit-10 P1-3: six chips, no Dust Sweeper chip (the hero is the sweeper).
         chips = re.search(r'<nav class="x-chips"[\s\S]*?</nav>', self.html).group(0)
         self.assertEqual(re.findall(r'>([^<]+)</a>', chips), ["Token Check", "Terminal", "Post checker", "Contract Check", "Reports", "Learn"])
@@ -60,7 +61,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn("about 0.0015 SOL as rent, more on older accounts", self.html)   # S6
         self.assertNotIn("0.002 SOL", self.html)
         priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")   # S5
-        self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Quick scans, simulations and sends go from your browser to the Solana RPC named on the page, and signing happens only in your own wallet.", priv)
+        self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Quick scans, including the scan box on the home page, simulations and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.", priv)   # audit-10 r2: provider named on /privacy/#lookups
         srcs = re.findall(r'<script[^>]+src="(/assets/dust-sweeper/[^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js", "/assets/dust-sweeper/dust-rpc.js", "/assets/dust-sweeper/dust-wallet.js", "/assets/dust-sweeper/hero-scan.js"])
         self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">', self.html)

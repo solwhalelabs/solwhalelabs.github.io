@@ -5,7 +5,7 @@ const assert = require("assert");
 const fs = require("fs");
 const path = require("path");
 const A = require(path.join(__dirname, "..", "assets", "address-check.js"));
-const MSG = "Enter a Solana address, for example a token mint or wallet. Ethereum addresses aren't supported yet.";
+const MSG = "Paste a Solana token address to check it.";   // audit-10 r2 P2-6
 const HEX40 = "0A5D26f7765E8c3b9a1d2E4f6a7b8C9d0e1F2a3B";
 const cases = [
   ["0x + 40 hex", "0x" + HEX40, null],

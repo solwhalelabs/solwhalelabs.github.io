@@ -106,15 +106,15 @@
     <h2>The shared method</h2>
     <p>Our tools talk to a Solana JSON-RPC endpoint and call read-only methods only: they fetch accounts, signatures, token balances and, for alerts, recent finalized blocks. They never hold a key, never sign, and never send a transaction.</p>
     <p>Each Token Check result and each written report names the data source it used. On written reports that line is: Solana on-chain data, read via Solana RPC.</p>
-    <p>Token Check uses Solana's official RPC by default. The command-line tool can be pointed at another Solana RPC endpoint you choose. Written reports also read the chain through a configured Solana RPC endpoint. Some holder reads may use a separately configured RPC endpoint; if that endpoint cannot run the method, the report falls back to the same Solana RPC used for the rest of the report, and lists the check as not checked when it still cannot run.</p>
+    <p id="browser-lookups">Browser lookups: Token Check, SolWhale Terminal, the Crypto post checker and Dust Sweeper quick scans read the chain from your browser through PublicNode's Solana RPC (solana-rpc.publicnode.com), a third-party service. See <a href="/privacy/#lookups">where lookups go</a>. The Token Check command-line tool uses Solana's official RPC by default and can be pointed at another Solana RPC endpoint you choose. Written reports also read the chain through a configured Solana RPC endpoint. Some holder reads may use a separately configured RPC endpoint; if that endpoint cannot run the method, the report falls back to the same Solana RPC used for the rest of the report, and lists the check as not checked when it still cannot run.</p>
     <p>Payment confirmation and whale-alert block reads use the finalized commitment. <a href="/ecosystem/">The Solana tools our products relate to</a> lists the programs and sites behind these reads.</p>
 
     <h2>Token Check</h2>
-    <p>The in-browser and command-line tool at <a href="/sol-token-check/">Token Check</a>. Default source: Solana's official RPC. Open-source code, under the MIT License, on <a href="https://github.com/solwhalelabs/sol-token-check" rel="noopener noreferrer">GitHub</a>.</p>
+    <p>The in-browser and command-line tool at <a href="/sol-token-check/">Token Check</a>. Default source: PublicNode's Solana RPC in the browser, Solana's official RPC on the command line. Open-source code, under the MIT License, on <a href="https://github.com/solwhalelabs/sol-token-check" rel="noopener noreferrer">GitHub</a>.</p>
     <ul>
       <li>Mint account on SPL Token or Token-2022: supply, decimals, mint and freeze authorities, and Token-2022 extensions.</li>
       <li>Metaplex metadata, when present: whether the metadata can still be changed, and whether an update authority remains.</li>
-      <li>The largest token accounts, for holder concentration. This method is often refused on Solana's official RPC; when it cannot run, the result is shown as not checked.</li>
+      <li>The largest token accounts, for holder concentration. In the browser this one read goes through our server (api.solwhalelabs.com) to a Solana RPC provider. Many RPC endpoints refuse this method; when it cannot run, the result is shown as not checked.</li>
       <li>Transaction signatures for the mint (and, if needed, the metadata account), to estimate age. RPC nodes can drop old history, which can make a token look newer than it is.</li>
       <li>Optional, on the command-line tool only: a Raydium AMM v4 pool or LP mint you pass, to check how concentrated LP token holders are. The tool does not guess a pool if you do not pass one.</li>
     </ul>

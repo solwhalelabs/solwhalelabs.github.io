@@ -134,7 +134,7 @@
     out.hidden = false;
     out.replaceChildren();
     out.appendChild(el("h2", null, "Lookup could not run"));
-    para(out, "The RPC request from the web page was refused, so no account data was returned. You can still use Token Check or order a written report.");
+    para(out, "The lookup was refused, so no account data was returned. You can still use Token Check or order a written report.");
     var p = el("p", null, null);
     p.appendChild(Object.assign(el("a", null, "Open Token Check"), { href: "/sol-token-check/" }));
     p.appendChild(document.createTextNode(" or "));
@@ -158,7 +158,7 @@
     out.hidden = true;
     out.replaceChildren();
     if (!isPubkey(addr)) {
-      setStatus("Enter a Solana address, for example a token mint or wallet. Ethereum addresses aren't supported yet.");
+      setStatus("Paste a Solana token or wallet address.");
       return;
     }
     setStatus("Reading the account…");
@@ -169,14 +169,14 @@
         account = result && result.value;
         if (!account) {
           showLines("No account found", [
-            "The RPC returned no account at " + shortAddr(addr) + ". The address may be unused, or it may be a new account that has not been funded."
-          ], "This is not a rating of the address.", addr);
+            "Solana returned no account at " + shortAddr(addr) + ". The address may be unused, or it may be a new account that has not been funded."
+          ], null, addr);
           return;
         }
         var parsed = account.data && account.data.parsed;
         if (parsed && parsed.type === "mint" && (account.owner === TOKEN_PROGRAM || account.owner === TOKEN_2022_PROGRAM)) {
           var lines = mintFindings(addr, parsed, account.owner);
-          showLines("Token mint", lines, "They are facts about the mint account, not a rating of the token.", addr);
+          showLines("Token mint", lines, null, addr);
           return;
         }
         var tasks = [
@@ -196,18 +196,18 @@
           } else {
             lines.push("The SOL balance was not checked.");
           }
-          lines.push("Token holdings were not checked; this RPC does not return token accounts for an address.");
+          lines.push("Token holdings were not checked here; Token Check or the Dust Sweeper lists them.");
           var sigs = parts[1];
           if (Array.isArray(sigs)) {
             if (sigs.length === 0) {
-              lines.push("The RPC returned no recent signatures for this address.");
+              lines.push("No recent transactions were found for this address.");
             } else {
-              lines.push("The RPC returned " + sigs.length + " recent signature" + (sigs.length === 1 ? "" : "s") + " for this address" + (sigs.length === 10 ? " (a short recent window, not a full history)" : "") + ".");
+              lines.push("Found " + sigs.length + " recent transaction" + (sigs.length === 1 ? "" : "s") + " for this address" + (sigs.length === 10 ? " (a short recent window, not a full history)" : "") + ".");
             }
           } else {
             lines.push("Recent signatures were not checked.");
           }
-          showLines("Account", lines, "They describe this account, not a rating of it.", addr);
+          showLines("Account", lines, null, addr);
         });
       })
       .catch(function (err) {

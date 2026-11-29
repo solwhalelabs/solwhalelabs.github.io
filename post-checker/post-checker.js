@@ -4,7 +4,7 @@
 
   var RPC_URL = "https://solana-rpc.publicnode.com";
   var METHOD_LINE = "Solana on-chain data, read via Solana RPC";
-  var PRIVACY_LINE = "Lookups go from your browser to PublicNode's Solana RPC.";
+  var PRIVACY_LINE = "Read-only. Nothing is stored.";   // where lookups go: /privacy/#lookups (linked next to it)
   var LABELS = Object.freeze({
     MATCH: "Matches on-chain data",
     CANT: "Can't verify",
@@ -302,7 +302,7 @@
             results.push({
               item: it,
               label: LABELS.LOOK,
-              reason: "No account exists at this address on Solana at the slot we read. A valid unused address also has no account.",
+              reason: "No account exists at this address on Solana right now. A valid unused address also has no account.",
               slot: slot,
               accountType: "none"
             });
@@ -351,7 +351,7 @@
             results.push({
               item: it,
               label: LABELS.CANT,
-              reason: "The RPC did not return a transaction for this signature. It may be missing, or the node may not keep that history.",
+              reason: "Solana did not return a transaction for this signature. It may be missing, or the node we asked may not keep that history.",
               slot: slot
             });
             continue;
@@ -425,11 +425,7 @@
     }
     var intro = document.createElement("p");
     intro.className = "muted small";
-    if (report.slot != null) {
-      intro.textContent = "Read at slot " + report.slot + ". " + METHOD_LINE + ".";
-    } else {
-      intro.textContent = METHOD_LINE + ".";
-    }
+    intro.textContent = report.failed ? "We couldn't reach Solana just now. Try again in a minute." : "Checked just now.";
     mount.appendChild(intro);
 
     var list = document.createElement("ul");
@@ -454,10 +450,10 @@
       body.appendChild(title);
       body.appendChild(value);
       body.appendChild(reason);
-      if (r.slot != null && r.item.kind !== "url") {
+      if (r.confirmationStatus && r.item.kind !== "url") {   // audit-10 r2 P2-4: no slot numbers, plain status only
         slotLine = document.createElement("p");
         slotLine.className = "muted small";
-        slotLine.textContent = "Slot " + r.slot + (r.confirmationStatus ? " (" + r.confirmationStatus + ")" : "");
+        slotLine.textContent = "Network status: " + r.confirmationStatus;
         body.appendChild(slotLine);
       }
       li.appendChild(body);

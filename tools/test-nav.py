@@ -136,7 +136,10 @@ class AuditFixes(unittest.TestCase):
 
     def test_terminal_uses_the_standard_address_message(self):
         js = (ROOT / "terminal" / "app.js").read_text(encoding="utf-8")
-        self.assertIn("Enter a Solana address, for example a token mint or wallet. Ethereum addresses aren't supported yet.", js)
+        # audit-10 r2 P2-6: plain message, no "Ethereum addresses aren't supported yet".
+        self.assertIn('setStatus("Paste a Solana token or wallet address.");', js)
+        self.assertNotIn("Ethereum", js)
+        self.assertNotIn("not a rating", js)   # audit-10 r2 P2-8
 
     def test_one_product_name(self):
         for p in ROOT.rglob("*.html"):
@@ -243,7 +246,7 @@ class PhonePass(unittest.TestCase):
 
     def test_service_worker_rules(self):
         sw = (ROOT / "sw.js").read_text(encoding="utf-8")
-        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r11"'):
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r12"'):
             self.assertIn(s, sw)
 
 

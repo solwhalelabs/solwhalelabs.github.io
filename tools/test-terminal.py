@@ -74,7 +74,11 @@ class TerminalPage(unittest.TestCase):
         tw = re.search(r'<meta name="twitter:description" content="([^"]+)"', self.html).group(1)
         for text in (desc, og, tw):
             self.assertIn(method, text)
-        self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", self.html)
+        # audit-10 r2 P2-3: provider named on /privacy/#lookups, linked from the page; no PublicNode/RPC in the body.
+        self.assertIn('id="term-privacy"><a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', self.html)
+        main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+        self.assertNotIn("PublicNode", main)
+        self.assertNotIn("The RPC", self.js)
         self.assertNotIn("api.mainnet-beta.solana.com", self.html)
         self.assertNotIn("api.mainnet-beta.solana.com", self.js)
 

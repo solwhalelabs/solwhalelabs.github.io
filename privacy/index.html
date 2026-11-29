@@ -103,12 +103,14 @@
 </section>
 <section class="section">
   <div class="wrap prose">
-    <h2>Browsing the site</h2>
+    <h2 id="lookups">Browsing the site</h2>
     <ul>
       <li>The site sets no cookies and runs no analytics, advertising or tracking scripts.</li>
       <li>Pages are hosted on GitHub Pages. Like any web host, GitHub receives your IP address and browser details when you load a page.</li>
-      <li>Token Check runs in your browser. The token address you check is sent to the Solana RPC node named on the page, to read blockchain records. For the Top holders list only, the token address goes through our server (api.solwhalelabs.com) to a Solana RPC provider. We don't store or log it.</li>
-      <li>Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Quick scans, simulations and sends go from your browser to the Solana RPC named on the page, and signing happens only in your own wallet.</li>
+      <li>Where lookups go: our read-only tools ask a Solana RPC node for blockchain records straight from your browser. By default that node is PublicNode's Solana RPC (solana-rpc.publicnode.com), a third-party service we don't run. Like any web service, it can see your IP address and the address you look up.</li>
+      <li>Token Check runs in your browser. The token address you check goes from your browser to PublicNode's Solana RPC. For the Top holders list only, the token address goes through our server (api.solwhalelabs.com) to a Solana RPC provider. We don't store or log it.</li>
+      <li>SolWhale Terminal and the Crypto post checker run in your browser. The addresses and transaction IDs you check go from your browser to PublicNode's Solana RPC. Nothing goes to our server.</li>
+      <li>Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Quick scans, including the scan box on the home page, simulations and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.</li>
       <li>If you use Connect wallet, your browser may remember that choice on your device so you stay connected across pages. Connecting only shares your wallet address with the page; it never shares keys or signs anything.</li>
     </ul>
     <h2>Placing an order</h2>

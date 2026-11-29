@@ -9,7 +9,7 @@ SCRIPT = ROOT / "post-checker" / "post-checker.js"
 SITEMAP = ROOT / "sitemap.xml"
 HEADER = ROOT / "_partials" / "header.html"
 METHOD = "Solana on-chain data, read via Solana RPC"
-PRIVACY = "Lookups go from your browser to PublicNode's Solana RPC."
+PRIVACY = "Read-only. Nothing is stored."
 LABELS = ("Matches on-chain data", "Can't verify", "Worth a closer look")
 RPC_HOST = "https://solana-rpc.publicnode.com"
 BANNED_COPY = re.compile(
@@ -51,10 +51,15 @@ class PostCheckerPage(unittest.TestCase):
 
     def test_method_line_exact_and_once_visible(self):
         vis = visible_text(self.html)
-        self.assertIn(METHOD, vis)
+        # audit-10 r2 P2-3: no provider or RPC wording in the page body; the footer keeps the method line and
+        # /privacy/#lookups names the provider.
         self.assertIn(PRIVACY, vis)
-        self.assertRegex(self.html, r'id="pc-method">' + re.escape(METHOD) + r"</p>")
-        self.assertRegex(self.html, r'id="pc-privacy">' + re.escape(PRIVACY) + r"</p>")
+        self.assertIn('id="pc-privacy">' + PRIVACY + ' <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', self.html)
+        main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+        self.assertNotIn("PublicNode", main)
+        self.assertNotIn("Read at slot", self.js)
+        self.assertNotIn('"Slot " +', self.js)
+        self.assertIn('"Checked just now."', self.js)
         # Canonical method line is in the three descriptions, not the PublicNode wording.
         for label, rx in (
             ("meta", r'<meta name="description" content="([^"]+)"'),
@@ -74,8 +79,7 @@ class PostCheckerPage(unittest.TestCase):
         self.assertNotIn("read via PublicNode RPC from your browser", self.html)
         self.assertNotIn("read via PublicNode RPC from your browser", self.js)
         self.assertIn("The check never connects a wallet or asks it to sign.", vis)
-        # Method line appears once as the body element; descriptions may repeat it.
-        self.assertEqual(len(re.findall(r'id="pc-method"', self.html)), 1)
+        self.assertEqual(len(re.findall(r'id="pc-method"', self.html)), 0)
 
     def test_only_three_labels(self):
         vis = visible_text(self.html)

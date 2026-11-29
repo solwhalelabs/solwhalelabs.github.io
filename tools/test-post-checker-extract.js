@@ -55,7 +55,7 @@ const nojunk = api.extract("see " + junk + " please");
 assert.ok(!nojunk.some((x) => x.value === junk), "ignore non 32/64-byte base58");
 
 assert.strictEqual(api.METHOD_LINE, "Solana on-chain data, read via Solana RPC");
-assert.strictEqual(api.PRIVACY_LINE, "Lookups go from your browser to PublicNode's Solana RPC.");
+assert.strictEqual(api.PRIVACY_LINE, "Read-only. Nothing is stored.");
 assert.strictEqual(api.RPC_URL, "https://solana-rpc.publicnode.com");
 assert.deepStrictEqual(
   [api.LABELS.MATCH, api.LABELS.CANT, api.LABELS.LOOK],

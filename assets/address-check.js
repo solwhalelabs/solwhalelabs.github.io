@@ -10,7 +10,7 @@
   if (typeof document !== "undefined") api.wire(document);
 })(typeof self !== "undefined" ? self : this, function () {
   "use strict";
-  var MESSAGE = "Enter a Solana address, for example a token mint or wallet. Ethereum addresses aren't supported yet.";
+  var MESSAGE = "Paste a Solana token address to check it.";
   var ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz";
 
   function b58len(s) {            // number of bytes s decodes to, or -1 if s is not base58

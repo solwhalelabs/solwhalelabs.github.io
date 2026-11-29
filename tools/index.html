@@ -115,7 +115,7 @@
       <article class="offer">
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
         <h2 class="h3">Token Check</h2>
-        <p>Paste a token address to see facts and warning flags: mint and freeze authority, Token-2022 extensions, metadata and a minimum age. Add an RPC URL or a pool address to read holder concentration and LP burn.</p>
+        <p>Paste a token address to see facts and warning flags: who can mint or freeze it, Token-2022 extensions, metadata, top holders and a minimum age.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Results in seconds, in your browser</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every check that cannot run is shown as not checked</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No account, no wallet connection, no tracking</span></li></ul>
         <a class="btn btn-primary" href="/sol-token-check/">Check a token</a>
       </article>
@@ -123,13 +123,13 @@
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4v13H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg></div>
         <h2 class="h3">Crypto post checker</h2>
         <p>Paste a post to look up the Solana wallets, token mints and transaction signatures it names. Each item is marked on its own; the post as a whole gets no mark.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Lookups go from your browser to PublicNode's Solana RPC</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Never connects a wallet or asks it to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pasted text is not kept</span></li></ul>
+        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only. Nothing is stored</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Never connects a wallet or asks it to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pasted text is not kept</span></li></ul>
         <a class="btn btn-primary" href="/post-checker/">Check a post</a>
       </article>
       <article class="offer">
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 10l3 2.5-3 2.5M12.5 15.5h4"/></svg></div>
         <h2 class="h3">SolWhale Terminal</h2>
-        <p>Paste a token or wallet address. Your browser reads the account through PublicNode's Solana RPC, and the page writes the findings in words.</p>
+        <p>Paste a token or wallet address. Your browser reads the account on Solana, and the page writes the findings in words.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: never asks your wallet to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The address is not stored</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No account needed</span></li></ul>
         <a class="btn btn-primary" href="/terminal/">Open the Terminal</a>
       </article>
@@ -139,13 +139,6 @@
         <p>The Python scanner behind our whale alerts. It samples recent Solana blocks and lists large transfers of SOL and major stablecoins. Run it on your own machine.</p>
         <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>MIT License</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Python 3.9 or newer, no extra packages</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: it never signs or sends anything</span></li></ul>
         <a class="btn btn-secondary" href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">View the code on GitHub</a>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v4l3 2"/></svg></div>
-        <h2 class="h3">AutoCall</h2>
-        <p>Short-lived prediction markets on Solana devnet, with test tokens. Markets and stats load without a wallet, and any test trade is opt-in.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Markets and stats in your browser</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Devnet only</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Test wallet is opt-in</span></li></ul>
-        <a class="btn btn-primary" href="/autocall/">Open AutoCall</a>
       </article>
     </div>
     <div class="next-step"><p>Want the full picture on a token or wallet?</p><a class="btn btn-primary" href="/reports/">See SolWhale reports</a></div>
