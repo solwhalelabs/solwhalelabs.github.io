@@ -1116,3 +1116,10 @@ h1, h2, h3, h4 { color: #fff; }
 @media (max-width: 720px) { .table-scroll:has(> .reviews-table) { overflow: visible; } }
 .table-scroll td.n, .table-scroll th.n { white-space: nowrap; }
 @media (max-width: 560px) { main blockquote { margin: 16px 0; padding-left: 14px; border-left: 2px solid var(--line-strong); } }
+
+/* How we built it: system cards */
+.sys-grid .card h3 { margin: 0; }
+.sys-grid .card-body h4 { font-size: var(--fs-xs); font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: var(--s-3) 0 var(--s-2); }
+.sys-grid .card-body ul { margin: 0; padding-left: 1.2em; }
+.sys-grid .card-body li { color: var(--text-2); margin: 0 0 var(--s-2); }
+.sys-grid .card-body .fine, .section .fine { margin-top: var(--s-7); }

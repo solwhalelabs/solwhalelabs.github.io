@@ -28,4 +28,4 @@ GitHub Pages cannot send a server 301, so retired paths (`/autocall/`, `/sealboo
 
 ## Tests
 
-`python3 tools/test-contract-check.py`, `tools/test-services.py`, `tools/test-security-reviews.py` and `tools/test-about.py`.
+`python3 tools/test-contract-check.py`, `tools/test-services.py`, `tools/test-security-reviews.py`, `tools/test-about.py` and `tools/test-how-we-built-it.py`.
