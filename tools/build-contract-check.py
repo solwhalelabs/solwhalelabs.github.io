@@ -4,7 +4,9 @@
 Usage: python3 tools/build-contract-check.py <dir with TIERS.md INTAKE.md REPORT-TEMPLATE.md SAMPLE-REPORT.md REGISTRY-RULES.md>
 
 Each source file must match its approved sha256 (EXPECTED below) or the build stops.
-Writes contract-check/{terms,process,report-template,sample-report,registry}/index.html.
+Renders contract-check/{terms,process,report-template,sample-report,registry}/index.html, then checks all
+five (retired wording and tools/wordcheck.py) before writing any of them: one problem and nothing is written.
+A page that is a redirect stub (meta swl-page="redirect", e.g. contract-check/terms/) is never overwritten.
 Standard library only. All text is HTML-escaped; links are kept only for https:// and site paths.
 """
 import hashlib
@@ -160,9 +162,56 @@ HEAD = """<!doctype html>
 
 def chrome():
     page = (OUT / "index.html").read_text()
-    header = page[page.index('  <a class="skip"'):page.index("  <main")]
-    footer = page[page.index("  <footer"):page.index("  </footer>") + len("  </footer>\n")]
-    return header, footer
+    h = re.search(r'(?m)^[ \t]*<a class="skip"', page)
+    m = re.search(r'(?m)^[ \t]*<main\b', page)
+    f = re.search(r'(?m)^[ \t]*<footer\b', page)
+    e = re.search(r'</footer>\n?', page)
+    if not (h and m and f and e):
+        sys.exit("contract-check/index.html: header, main or footer not found")
+    return page[h.start():m.start()], page[f.start():e.end()]
+
+
+REDIRECT_MARK = '<meta name="swl-page" content="redirect">'
+
+
+def is_redirect(path):
+    return path.exists() and REDIRECT_MARK in path.read_text(encoding="utf-8")
+
+
+def word_hits(rel, doc):
+    """Run tools/wordcheck.py's rules on one rendered page, in memory."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("wordcheck", ROOT / "tools" / "wordcheck.py")
+    wc = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(wc)
+    hits = wc.copy_hits(rel, doc)
+    for i, line in enumerate(doc.splitlines(), 1):
+        for m in wc.BANNED.finditer(wc.strip_allowed(rel, line)):
+            hits.append("%s:%d: '%s'" % (rel, i, m.group(0)))
+    return hits
+
+
+def problems(docs):
+    out = []
+    for slug, doc in docs.items():
+        rel = "contract-check/%s/index.html" % slug
+        out += ["%s: retired wording '%s'" % (rel, w) for w in RETIRED if w in doc]
+        out += word_hits(rel, doc)
+    return out
+
+
+def write_all(docs):
+    """Write the checked pages; redirect stubs are left as they are."""
+    written, kept = [], []
+    for slug, doc in docs.items():
+        target = OUT / slug / "index.html"
+        if is_redirect(target):
+            kept.append(slug)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(doc)
+        written.append(slug)
+    return written, kept
 
 
 def one_h1(body):
@@ -176,10 +225,8 @@ def one_h1(body):
     return re.sub(r"<h1>(.*?)</h1>", repl, body, flags=re.S)
 
 def page(slug, title, desc, body):
+    """Render one page and return its HTML. Nothing is written here."""
     body = one_h1(body)
-    old = [w for w in RETIRED if w in body]
-    if old:
-        sys.exit("%s: the approved Markdown still has retired wording %s; update the source copy first" % (slug, old))
     header, footer = chrome()
     nav = ('<nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/contract-check/">Contract Check</a> '
            '<span aria-hidden="true">/</span> <span>%s</span></nav>' % html.escape(title))
@@ -188,9 +235,7 @@ def page(slug, title, desc, body):
            '\n      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a Contract Check</a></p>\n'
            "    </div>\n  </main>\n" + footer +
            '  <script src="/assets/theme-toggle.js" defer></script>\n</body>\n</html>\n')
-    d = OUT / slug
-    d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(doc)
+    return doc
 
 
 def section(text, start, end=None):
@@ -248,11 +293,23 @@ def main(src):
             sys.exit("%s: sha256 %s does not match the approved %s" % (name, h, pre))
         texts[name] = b.decode("utf-8")
         print(name, h[:8], "ok")
-    page("terms", "Tiers, prices and terms", "Contract Check tiers, prices, scope, refunds and privacy.", md(texts["TIERS.md"]))
-    page("process", "How a request works", "How we quote, how you pay, what happens next and what we decline.", md(texts["INTAKE.md"]))
-    page("report-template", "Report template", "The format every Contract Check report follows.", md(texts["REPORT-TEMPLATE.md"]))
-    page("sample-report", "Sample report", "A sample Contract Check report.", md(texts["SAMPLE-REPORT.md"]))
-    page("registry", "Registry", "Checked by SolWhale Labs: opt-in list of reviewed code.", registry(texts["REGISTRY-RULES.md"]))
+    docs = render_all(texts)
+    bad = problems(docs)
+    if bad:
+        sys.exit("Nothing written. Fix the source copy first:\n  " + "\n  ".join(bad))
+    written, kept = write_all(docs)
+    print("written:", ", ".join(written) or "none", "| redirect kept:", ", ".join(kept) or "none")
+
+
+def render_all(texts):
+    """All five pages in memory, in build order."""
+    return {
+        "terms": page("terms", "Tiers, prices and terms", "Contract Check tiers, prices, scope, refunds and privacy.", md(texts["TIERS.md"])),
+        "process": page("process", "How a request works", "How we quote, how you pay, what happens next and what we decline.", md(texts["INTAKE.md"])),
+        "report-template": page("report-template", "Report template", "The format every Contract Check report follows.", md(texts["REPORT-TEMPLATE.md"])),
+        "sample-report": page("sample-report", "Sample report", "A sample Contract Check report.", md(texts["SAMPLE-REPORT.md"])),
+        "registry": page("registry", "Registry", "Checked by SolWhale Labs: opt-in list of reviewed code.", registry(texts["REGISTRY-RULES.md"])),
+    }
 
 
 if __name__ == "__main__":

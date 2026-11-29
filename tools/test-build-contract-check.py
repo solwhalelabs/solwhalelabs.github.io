@@ -1,0 +1,90 @@
+#!/usr/bin/env python3
+"""Checks for tools/build-contract-check.py: all five pages are checked before any is written,
+and a rebuild never overwrites a redirect stub such as contract-check/terms/.
+Run: CC_SOURCES=<dir with the approved Markdown> python3 tools/test-build-contract-check.py
+(standard library only; works on a temp copy; the two source tests are skipped without CC_SOURCES)"""
+import hashlib
+import importlib.util
+import shutil
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+import os
+SOURCES = Path(os.environ.get("CC_SOURCES", "")) if os.environ.get("CC_SOURCES") else Path("/nonexistent")   # dir with the approved Markdown
+SLUGS = ("terms", "process", "report-template", "sample-report", "registry")
+
+
+def load(root):
+    spec = importlib.util.spec_from_file_location("build_cc", root / "tools" / "build-contract-check.py")
+    b = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(b)
+    b.ROOT, b.OUT = root, root / "contract-check"
+    return b
+
+
+def digests(root):
+    return {s: hashlib.sha256((root / "contract-check" / s / "index.html").read_bytes()).hexdigest() for s in SLUGS}
+
+
+class BuildContractCheck(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp())
+        shutil.copytree(ROOT / "contract-check", self.tmp / "contract-check")
+        shutil.copytree(ROOT / "tools", self.tmp / "tools")
+        self.b = load(self.tmp)
+
+    def tearDown(self):
+        shutil.rmtree(self.tmp)
+
+    def clean_docs(self):
+        page = self.b.page
+        return {s: page(s, "Page " + s, "A Contract Check page.", "<h1>Page %s</h1><p>Plain text.</p>" % s) for s in SLUGS}
+
+    def test_terms_is_a_redirect_stub(self):
+        self.assertTrue(self.b.is_redirect(self.tmp / "contract-check" / "terms" / "index.html"))
+
+    @unittest.skipUnless(SOURCES.is_dir(), "approved Markdown not on this machine")
+    def test_old_sources_write_nothing(self):
+        before = digests(self.tmp)
+        with self.assertRaises(SystemExit) as cm:
+            self.b.main(SOURCES)
+        self.assertIn("Nothing written", str(cm.exception))
+        self.assertEqual(digests(self.tmp), before)
+
+    def test_one_bad_page_blocks_all(self):
+        docs = self.clean_docs()
+        self.assertEqual(self.b.problems(docs), [])
+        docs["sample-report"] = docs["sample-report"].replace("Plain text.", "Reviewed, not a guarantee of anything.")
+        docs["registry"] = docs["registry"].replace("Plain text.", "A " + "fr" + "ee check.")
+        bad = self.b.problems(docs)
+        self.assertTrue(any("sample-report" in x and "retired" in x for x in bad), bad)
+        self.assertTrue(any("registry" in x for x in bad), bad)
+
+    def test_word_check_runs_on_rendered_pages(self):
+        docs = self.clean_docs()
+        docs["process"] = docs["process"].replace("Plain text.", "This is " + "sa" + "fe.")
+        self.assertTrue(any("process" in x for x in self.b.problems(docs)))
+
+    def test_redirect_never_overwritten(self):
+        terms = self.tmp / "contract-check" / "terms" / "index.html"
+        before = terms.read_bytes()
+        written, kept = self.b.write_all(self.clean_docs())
+        self.assertEqual(terms.read_bytes(), before)
+        self.assertEqual(kept, ["terms"])
+        self.assertEqual(written, ["process", "report-template", "sample-report", "registry"])
+
+    def test_registry_entry_matches_committed_page(self):
+        if not SOURCES.is_dir():
+            self.skipTest("approved Markdown not on this machine")
+        body = self.b.registry((SOURCES / "REGISTRY-RULES.md").read_text())
+        com = (ROOT / "contract-check" / "registry" / "index.html").read_text()
+        art = lambda t: t[t.index('<article class="card cc-entry"'):t.index("</article>", t.index('<article class="card cc-entry"'))]
+        self.assertEqual(art(body), art(com))
+        self.assertIn('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', art(body))
+
+
+if __name__ == "__main__":
+    sys.exit(unittest.main(verbosity=1))
