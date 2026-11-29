@@ -72,6 +72,8 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn("If that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         self.assertIn("Keep 100% of your reclaimed SOL", body)
+        self.assertIn("about 0.0015 SOL as rent, more on older accounts", body)   # S6
+        self.assertNotIn("0.002 SOL", body)
         self.assertIn("Burned tokens are gone for good", body)
         self.assertIn("I understand the ticked tokens will be burned and destroyed.", body)
         self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
