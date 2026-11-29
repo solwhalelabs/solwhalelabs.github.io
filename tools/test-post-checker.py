@@ -38,15 +38,14 @@ class PostCheckerPage(unittest.TestCase):
         self.header = HEADER.read_text(encoding="utf-8")
         self.sitemap = SITEMAP.read_text(encoding="utf-8")
 
-    def test_one_h1_canonical_not_in_sitemap_or_nav(self):
+    def test_one_h1_canonical_in_sitemap_and_nav(self):
         self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
         self.assertIn("<h1>Crypto post checker</h1>", self.html)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/post-checker/">', self.html)
         self.assertNotIn('name="robots" content="noindex"', self.html)
-        self.assertNotIn("/post-checker/", self.sitemap)
-        self.assertNotIn("/post-checker/", self.header)
-        self.assertNotIn("post-checker", self.header)
-        self.assertNotIn("Crypto post checker", self.header)
+        # Relaunch 30 Nov: the post checker is listed in the sitemap and the main nav.
+        self.assertEqual(self.sitemap.count("<loc>https://solwhalelabs.com/post-checker/</loc>"), 1)
+        self.assertEqual(self.header.count('href="/post-checker/"'), 1)
 
     def test_method_line_exact_and_once_visible(self):
         vis = visible_text(self.html)
