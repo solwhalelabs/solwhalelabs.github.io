@@ -8,7 +8,8 @@ PAGE = ROOT / "post-checker" / "index.html"
 SCRIPT = ROOT / "post-checker" / "post-checker.js"
 SITEMAP = ROOT / "sitemap.xml"
 HEADER = ROOT / "_partials" / "header.html"
-METHOD = "Solana on-chain data, read via PublicNode RPC from your browser"
+METHOD = "Solana on-chain data, read via Solana RPC"
+PRIVACY = "Lookups go from your browser to PublicNode's Solana RPC."
 LABELS = ("Matches on-chain data", "Can't verify", "Worth a closer look")
 RPC_HOST = "https://solana-rpc.publicnode.com"
 BANNED_COPY = re.compile(
@@ -48,16 +49,37 @@ class PostCheckerPage(unittest.TestCase):
         self.assertNotIn("Crypto post checker", self.header)
 
     def test_method_line_exact_and_once_visible(self):
-        self.assertEqual(self.html.count(METHOD), 1)
         vis = visible_text(self.html)
         self.assertIn(METHOD, vis)
-        self.assertIn('id="pc-method"', self.html)
-        self.assertIn(METHOD, self.js)
+        self.assertIn(PRIVACY, vis)
+        self.assertRegex(self.html, r'id="pc-method">' + re.escape(METHOD) + r"</p>")
+        self.assertRegex(self.html, r'id="pc-privacy">' + re.escape(PRIVACY) + r"</p>")
+        # Canonical method line is in the three descriptions, not the PublicNode wording.
+        for label, rx in (
+            ("meta", r'<meta name="description" content="([^"]+)"'),
+            ("og", r'<meta property="og:description" content="([^"]+)"'),
+            ("twitter", r'<meta name="twitter:description" content="([^"]+)"'),
+        ):
+            m = re.search(rx, self.html)
+            self.assertIsNotNone(m, label)
+            self.assertIn(METHOD, m.group(1), label)
+            self.assertNotIn("PublicNode RPC from your browser", m.group(1), label)
+        self.assertIn('"description":"%s"' % (
+            "Paste a post to look up Solana wallets, token mints and transaction signatures on chain. " + METHOD + "."
+        ), self.html)
+        self.assertIn('METHOD_LINE = "%s"' % METHOD, self.js)
+        self.assertIn('PRIVACY_LINE = "%s"' % PRIVACY, self.js)
         self.assertIn('RPC_URL = "%s"' % RPC_HOST, self.js)
+        self.assertNotIn("read via PublicNode RPC from your browser", self.html)
+        self.assertNotIn("read via PublicNode RPC from your browser", self.js)
+        self.assertIn("The check never connects a wallet or asks it to sign.", vis)
+        # Method line appears once as the body element; descriptions may repeat it.
+        self.assertEqual(len(re.findall(r'id="pc-method"', self.html)), 1)
 
     def test_only_three_labels(self):
+        vis = visible_text(self.html)
         for lab in LABELS:
-            self.assertIn(lab, self.html)
+            self.assertIn(lab, vis)
             self.assertIn(lab, self.js)
         # No other verdict-style labels
         for bad in ("Verified", "Red flags", "safe", "scam", "fake", "drainer"):

@@ -6,27 +6,27 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solana-rpc.publicnode.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Crypto post checker — SolWhale Labs</title>
-<meta name="description" content="Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Each item is marked Matches on-chain data, Can't verify, or Worth a closer look.">
+<meta name="description" content="Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Solana on-chain data, read via Solana RPC.">
 <link rel="canonical" href="https://solwhalelabs.com/post-checker/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Crypto post checker — SolWhale Labs">
-<meta property="og:description" content="Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Each item is marked Matches on-chain data, Can't verify, or Worth a closer look.">
+<meta property="og:description" content="Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Solana on-chain data, read via Solana RPC.">
 <meta property="og:url" content="https://solwhalelabs.com/post-checker/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Crypto post checker — SolWhale Labs">
-<meta name="twitter:description" content="Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Each item is marked Matches on-chain data, Can't verify, or Worth a closer look.">
+<meta name="twitter:description" content="Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Solana on-chain data, read via Solana RPC.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebPage","@id":"https://solwhalelabs.com/post-checker/#page","url":"https://solwhalelabs.com/post-checker/","name":"Crypto post checker","description":"Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Each item is marked Matches on-chain data, Can't verify, or Worth a closer look.","isPartOf":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578"]},{"@type":"WebPage","@id":"https://solwhalelabs.com/post-checker/#page","url":"https://solwhalelabs.com/post-checker/","name":"Crypto post checker","description":"Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Solana on-chain data, read via Solana RPC.","isPartOf":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +61,7 @@
     <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <span>Crypto post checker</span></nav>
     <span class="kicker">Tools</span>
     <h1>Crypto post checker</h1>
-    <p class="lead">Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Each item is marked separately.</p>
+    <p class="lead">Paste a post to look up Solana wallets, token mints and transaction signatures on chain. The check never connects a wallet or asks it to sign.</p>
   </div>
 </section>
 <section class="section">
@@ -74,13 +74,14 @@
       <p class="actions spaced"><button class="btn btn-primary" type="submit" id="pc-submit">Check post</button></p>
       <p class="msg err" id="pc-error" hidden></p>
     </form>
-    <p class="scope-line" id="pc-method">Solana on-chain data, read via PublicNode RPC from your browser</p>
+    <p class="scope-line" id="pc-method">Solana on-chain data, read via Solana RPC</p>
+    <p class="fine" id="pc-privacy">Lookups go from your browser to PublicNode's Solana RPC.</p>
     <div id="pc-results" aria-live="polite"></div>
     <div class="prose after-band">
       <h2>What this page does</h2>
-      <p>Each item is marked separately. We never give an overall mark for a post or call it true or false. &#x27;Matches on-chain data&#x27; means the address, mint or transaction we read on chain agrees with what the label describes, not that the post is honest or the token is a good idea. We do not check opinions or other non-crypto claims.</p>
+      <p>Each item is marked separately, as Matches on-chain data, Can't verify, or Worth a closer look. We never give an overall mark for a post or call it true or false. &#x27;Matches on-chain data&#x27; means the address, mint or transaction we read on chain agrees with what the label describes, not that the post is honest or the token is a good idea. We do not check opinions or other non-crypto claims.</p>
       <p>This version looks up Solana addresses, token mints and transaction signatures only. Holder counts, pool reserves, amounts named in a post, and non-Solana addresses are marked Can&#x27;t verify. Links are shown as text and are not clickable.</p>
-      <p>Pasted text stays in your browser; we keep no copy. Addresses, token mints and transaction signatures we look up are sent to PublicNode, from your browser. Nothing is written to a server log.</p>
+      <p>Pasted text stays in your browser; we keep no copy. Nothing is written to a server log.</p>
       <p>To read more on-chain facts about a token mint, use <a href="/sol-token-check/">Token Check</a>.</p>
     </div>
   </div>

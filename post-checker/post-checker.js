@@ -3,7 +3,8 @@
   "use strict";
 
   var RPC_URL = "https://solana-rpc.publicnode.com";
-  var METHOD_LINE = "Solana on-chain data, read via PublicNode RPC from your browser";
+  var METHOD_LINE = "Solana on-chain data, read via Solana RPC";
+  var PRIVACY_LINE = "Lookups go from your browser to PublicNode's Solana RPC.";
   var LABELS = Object.freeze({
     MATCH: "Matches on-chain data",
     CANT: "Can't verify",
@@ -505,6 +506,7 @@
   var api = {
     RPC_URL: RPC_URL,
     METHOD_LINE: METHOD_LINE,
+    PRIVACY_LINE: PRIVACY_LINE,
     LABELS: LABELS,
     MAX_ITEMS: MAX_ITEMS,
     decodeBase58: decodeBase58,
