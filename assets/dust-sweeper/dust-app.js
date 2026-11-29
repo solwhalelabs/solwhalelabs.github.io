@@ -8,7 +8,7 @@
   if (!C || !R || !W) return;
   var $ = function (id) { return document.getElementById(id); };
   var cluster = R.clusterFromSearch(location.search);
-  var state = { scan: null, owner: null, mode: null, sel: {}, burnOk: false, built: null, busy: false, salesSnap: null };
+  var state = { scan: null, owner: null, mode: null, sel: {}, burnOk: false, burnKey: "", burnAckKey: null, built: null, busy: false, salesSnap: null };
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function short(a) { return a ? a.slice(0, 4) + "\u2026" + a.slice(-4) : ""; }
@@ -45,7 +45,7 @@
       if (s === "partial") status("Checking common tokens and recent activity for " + short(owner) + "\u2026");
       if (s === "mints") status("Reading token names\u2026");
     } }).then(function (res) {
-      state.scan = res; state.sel = C.defaultSelection(res.items); state.burnOk = false; $("ds-burn-ok").checked = false;
+      state.scan = res; state.sel = C.defaultSelection(res.items); state.burnOk = false; state.burnKey = ""; state.burnAckKey = null; $("ds-burn-ok").checked = false;
       status(res.items.length ? "" : "No token accounts found for " + short(owner) + ".");
       render();
       $("ds-results-h").scrollIntoView({ block: "start" });
@@ -71,7 +71,7 @@
     ["empty", "Empty accounts", "No tokens left. Closing returns the rent to your wallet with no service fee."],
     ["wsol", "Wrapped SOL", "Closing unwraps the whole balance back to plain SOL in your wallet. No service fee."],
     ["dust", "Small leftover balances", "Worth $1 or less. Tick each one you want to burn and close. Service fee: 1% of the rent returned."],
-    ["balance", "Other balances", "Tokens worth more than $1 can't be burned here. For the rest the value is unknown, so they may be worth something: tick only what you want to burn, one by one."],
+    ["balance", "Other balances", "Tokens worth more than $1, and widely traded tokens whose price couldn't be read, can't be burned here. For the rest the value is unknown, so they may be worth something: tick only what you want to burn, one by one."],
     ["nft", "NFTs", "Shown for completeness. This tool never burns NFTs."],
     ["blocked", "Can't be closed here", "Each row says why."]
   ];
@@ -125,8 +125,9 @@
     lab.appendChild(top);
     var meta = el("span", "ds-row-meta");
     var amt = it.amountRaw === 0n ? "Empty" : it.ui + (it.symbol ? " " + it.symbol : "");
-    var val = it.amountRaw === 0n ? "" : it.usd === null ? " \u00b7 value unknown" : " \u00b7 $" + (it.usd < 0.01 ? "<0.01" : it.usd.toFixed(2));
-    meta.textContent = amt + val + " \u00b7 returns " + sol(it.lamports) + (it.needsBurn ? " after burn" : "");
+    var val = it.amountRaw === 0n ? "" : it.usd === null ? " \u00b7 value unknown" : " \u00b7 " + (it.usdIsCap ? "up to $" : "$") + (it.usd < 0.01 ? "<0.01" : it.usd.toFixed(2));
+    // A refused row closes nothing, so it shows no "returns" figure.
+    meta.textContent = amt + val + (it.closable ? " \u00b7 returns " + sol(it.lamports) + (it.needsBurn ? " after burn" : "") : "");
     lab.appendChild(meta);
     if (it.disabledReason) lab.appendChild(el("span", "ds-row-why", it.disabledReason));
     var link = el("span", "ds-row-addr", "Account " + short(it.pubkey) + " \u00b7 mint " + short(it.mint));
@@ -136,9 +137,25 @@
   }
   function selected() { return state.scan ? state.scan.items.filter(function (it) { return it.closable && state.sel[it.pubkey]; }) : []; }
 
+  // The burn confirmation holds only for the exact set of burns it was ticked for. Any change (a row ticked or
+  // unticked, Tick all, a rescan) clears it, and the warning lists every burn by symbol, short mint and amount.
+  function burnConfirmed() { var k = C.burnSetKey(selected()); return !k || ($("ds-burn-ok").checked && state.burnAckKey === k); }
+  function renderBurnWarn(items) {
+    var key = C.burnSetKey(items), list = C.burnList(items);
+    if (key !== state.burnKey) { state.burnKey = key; state.burnOk = false; state.burnAckKey = null; $("ds-burn-ok").checked = false; }
+    $("ds-burn-warn").hidden = !list.length;
+    var ul = $("ds-burn-list"); ul.textContent = "";
+    list.forEach(function (b) {
+      var li = el("li", "ds-burn-item");
+      li.appendChild(el("strong", "ds-burn-sym", b.symbol));
+      li.appendChild(el("span", "ds-burn-amt", b.amount));
+      li.appendChild(el("span", "ds-burn-mint", "mint " + b.mint));
+      ul.appendChild(li);
+    });
+  }
   function renderSummary() {
     var items = selected(), burns = items.filter(function (x) { return x.needsBurn; });
-    $("ds-burn-warn").hidden = !burns.length;
+    renderBurnWarn(items);
     show("ds-summary", true); show("ds-sim", false); state.built = null;
     var box = $("ds-sum"); box.textContent = "";
     if (!items.length) {
@@ -168,7 +185,7 @@
       btn.textContent = "Connect this wallet to close"; btn.disabled = false;
     } else {
       btn.textContent = "Check transactions";
-      btn.disabled = burns.length > 0 && !$("ds-burn-ok").checked;
+      btn.disabled = !burnConfirmed();
       if (btn.disabled) box.appendChild(el("p", "ds-inline-err", "Confirm the burn warning above to continue."));
     }
   }
@@ -177,7 +194,7 @@
   function buildAll(r) {
     var items = selected(), owner = state.owner, sales = state.salesSnap;
     return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales, state.scan.rentFloor); });
+      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales, state.scan.rentFloor, state.scan.solUsd); });
     });
   }
   function checkAll() {
@@ -185,7 +202,7 @@
     if (state.busy) return;
     var addr = W.address();
     if (!addr || addr !== state.owner) { status("The connected wallet changed. Scan again.", "err"); return; }
-    if (selected().some(function (x) { return x.needsBurn; }) && !$("ds-burn-ok").checked) return;
+    if (!burnConfirmed()) return;
     state.busy = true; $("ds-check").disabled = true;
     var r = rpc();
     status("Simulating transactions\u2026");
@@ -225,6 +242,7 @@
   // ---- sign one at a time ----
   function signAll() {
     if (state.busy || !state.built) return;
+    if (!burnConfirmed()) { status("Confirm the burn warning above to continue.", "err"); return; }
     var r = rpc(), ep = r.endpoint, owner = state.owner, results = [];
     if (W.address() !== owner) { status("The connected wallet changed. Scan again.", "err"); return; }
     state.busy = true; $("ds-sign").disabled = true;
@@ -233,7 +251,7 @@
       return p.then(function () {
         status("Transaction " + (i + 1) + " of " + groups.length + ": approve it in your wallet\u2026");
         return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap, state.scan.rentFloor);
+          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap, state.scan.rentFloor, state.scan.solUsd);
           // Must be the simulated transaction (only the blockhash differs), and must pass a fresh simulation now.
           return R.recheck(r, state.built[i].message, tx.message, owner).then(function () {
             var check = function (m) { C.verifyMessage(m, { owner: owner, items: g, fee: tx.fee.fee, allowComputeBudget: true }); };
@@ -298,7 +316,9 @@
   $("ds-preview").addEventListener("click", preview);
   $("ds-addr").addEventListener("keydown", function (e) { if (e.key === "Enter") preview(); });
   $("ds-addr").addEventListener("input", function () { $("ds-addr-msg").hidden = true; });
-  $("ds-burn-ok").addEventListener("change", function () { renderSummary(); });
+  $("ds-burn-ok").addEventListener("change", function () {
+    var on = $("ds-burn-ok").checked; state.burnOk = on; state.burnAckKey = on ? C.burnSetKey(selected()) : null; renderSummary();
+  });
   $("ds-check").addEventListener("click", checkAll);
   $("ds-sign").addEventListener("click", signAll);
   $("ds-again").addEventListener("click", function () { if (state.owner) runScan(state.owner, state.mode); });

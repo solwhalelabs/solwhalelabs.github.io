@@ -30,6 +30,36 @@
   // higher figure is only the fallback when that read fails, so an unreadable value can only waive more, never fail a tx.
   var RENT_EXEMPT_EMPTY_ACCOUNT = 890880n;
   var DUST_USD_MAX = 1;          // a balance worth at most $1 counts as dust
+  // ---- Widely held mints: checked directly by the quick scan, and never burned above $1 ----
+  // Any mint in this list with a balance is burnable only when its price is known at scan time AND the value is at
+  // most $1. No price, no burn (fail closed). Prices: $1 for the USD stablecoins; the staked-SOL tokens from the
+  // SOL price times LST_SOL_RATE_MAX (an upper bound: each is worth a little more than 1 SOL, about 1.1-1.35 today);
+  // the rest have no price source on this page, so they are never burned.
+  var COMMON_MINTS = [
+    ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "USDC", "USD Coin"], ["Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USDT", "Tether USD"],
+    ["So11111111111111111111111111111111111111112", "wSOL", "Wrapped SOL"], ["DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "Bonk", "Bonk"],
+    ["JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "JUP", "Jupiter"], ["EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", "WIF", "dogwifhat"],
+    ["jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL", "JTO", "Jito"], ["HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3", "PYTH", "Pyth Network"],
+    ["4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R", "RAY", "Raydium"], ["mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So", "mSOL", "Marinade staked SOL"],
+    ["J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn", "JitoSOL", "Jito staked SOL"], ["bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1", "bSOL", "BlazeStake staked SOL"],
+    ["7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr", "POPCAT", "Popcat"], ["rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof", "RENDER", "Render"],
+    ["2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv", "PENGU", "Pudgy Penguins"], ["6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN", "TRUMP", "Official Trump"],
+    ["orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE", "ORCA", "Orca"], ["MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5", "MEW", "cat in a dogs world"],
+    ["2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo", "PYUSD", "PayPal USD", "2022"]
+  ];
+  var USD_STABLES = { "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "USDC", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": "USDT",
+    "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo": "PYUSD" };
+  var SOL_LSTS = { "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So": "mSOL", "J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn": "JitoSOL",
+    "bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1": "bSOL" };
+  var LST_SOL_RATE_MAX = 1.5;
+  var COMMON = {}; COMMON_MINTS.forEach(function (m) { COMMON[m[0]] = m[1]; });
+  function okPrice(p) { return typeof p === "number" && isFinite(p) && p >= 0 ? p : null; }
+  // USD per whole token for a widely held mint, or null when this page has no price for it.
+  function commonUnitPrice(mint, solUsd) {
+    if (USD_STABLES[mint]) return 1;
+    if (SOL_LSTS[mint]) return okPrice(solUsd) !== null && solUsd > 0 ? solUsd * LST_SOL_RATE_MAX : null;
+    return null;
+  }
   var TX_SIZE_LIMIT = 1232;
   var TX_SIZE_BUDGET = 1100;     // room for a wallet that adds compute-budget instructions
   var MAX_ACCOUNTS_PER_TX = 16;
@@ -195,7 +225,7 @@
       lamports: a ? BigInt(a.lamports) : 0n, amountRaw: 0n, decimals: Number(ta.decimals || 0),
       ui: "0", usd: null, name: (mint && mint.name) || "", symbol: (mint && mint.symbol) || "",
       group: "empty", closable: true, needsBurn: false, preselect: false, disabledReason: null,
-      isNative: false, isNft: false, feeBase: false
+      isNative: false, isNft: false, feeBase: false, unitUsd: null, usdIsCap: false
     };
     function disable(group, why) { item.group = group || "blocked"; item.closable = false; item.preselect = false; item.disabledReason = why; return item; }
     if (!a) return disable("blocked", "Account not found.");
@@ -240,16 +270,35 @@
     if (mint && mint.paused) return disable("blocked", "The token issuer has paused this token.");
     if (!mint || mint.decimals == null) return disable("blocked", "Mint could not be read, so the burn can't be built.");
     item.needsBurn = true; item.feeBase = true;
-    if (typeof priceUsd === "number" && isFinite(priceUsd) && priceUsd >= 0) item.usd = Number(item.ui) * priceUsd;
+    // Widely held mints: the price comes from the rules above, never from the caller, and no price means no burn.
+    if (COMMON[item.mint]) {
+      priceUsd = USD_STABLES[item.mint] ? 1 : okPrice(priceUsd);
+      if (priceUsd === null) return disable("balance", (item.symbol || COMMON[item.mint]) + " is a widely traded token and its price couldn't be read, so this tool won't burn it. Send or swap it instead.");
+      item.usdIsCap = !!SOL_LSTS[item.mint];
+    } else priceUsd = okPrice(priceUsd);
+    item.unitUsd = priceUsd;
+    if (priceUsd !== null) item.usd = Number(item.ui) * priceUsd;
     // Dust (known value up to $1): burnable, but never pre-ticked; each burn is the visitor's own tick.
     if (item.usd !== null && item.usd <= DUST_USD_MAX) { item.group = "dust"; item.preselect = false; }
     // A known price over $1: never burnable here.
-    else if (item.usd !== null) return disable("balance", "Worth about $" + item.usd.toFixed(2) + ". This tool never burns tokens worth more than $1; send or swap them instead.");
+    else if (item.usd !== null) return disable("balance", (item.usdIsCap ? "Worth up to about $" : "Worth about $") + item.usd.toFixed(2) + ". This tool never burns tokens worth more than $1; send or swap them instead.");
     // No known price: may be worth anything. Closable only by an explicit tick on that row (never pre-ticked, no
     // "Tick all"), after the burn warning; the page says the value is unknown.
     else { item.group = "balance"; item.preselect = false; }
     return item;
   }
+  // ---- burn confirmation ----
+  // The rows in a selection that burn tokens first, as the warning lists them: symbol (or "Unknown token"),
+  // short mint, and the exact amount.
+  function isBurn(it) { var raw; try { raw = BigInt(it.amountRaw); } catch (e) { return true; } return raw > 0n && it.mint !== NATIVE_MINT && !it.isNative; }
+  function shortAddr(a) { return a ? String(a).slice(0, 4) + "\u2026" + String(a).slice(-4) : ""; }
+  function burnList(items) {
+    return items.filter(isBurn).map(function (it) {
+      return { pubkey: it.pubkey, symbol: it.symbol || "Unknown token", mint: shortAddr(it.mint), amount: uiAmount(it.amountRaw, it.decimals) };
+    });
+  }
+  // Identifies the exact set of ticked burns; the confirmation is valid only for the key it was given for.
+  function burnSetKey(items) { return items.filter(isBurn).map(function (it) { return it.pubkey; }).sort().join(","); }
   function defaultSelection(items) {
     var s = {}; items.forEach(function (it) { if (it.closable && it.preselect) s[it.pubkey] = true; }); return s;
   }
@@ -412,10 +461,25 @@
     return groups;
   }
   // Build one unsigned message for a packed group, then check it against the allow-list.
-  function buildTx(group, owner, recentBlockhash, salesLamports, rentFloor) {
+  // The $1 rule, worked out again from the mint, the raw amount and the price, without trusting the row's flags
+  // (closable, needsBurn, usd). Throws for any burn worth more than $1 and for a widely held mint with no price.
+  function assertBurnAllowed(it, solUsd) {
+    var raw; try { raw = BigInt(it.amountRaw); } catch (e) { throw DustError("refused: token amount could not be read"); }
+    if (raw === 0n || it.mint === NATIVE_MINT) return;          // nothing to burn (wrapped SOL is unwrapped, never burned)
+    var price = COMMON[it.mint] ? commonUnitPrice(it.mint, solUsd) : okPrice(it.unitUsd);
+    if (COMMON[it.mint] && price === null) throw DustError("refused: " + COMMON[it.mint] + " is a widely traded token with no price read, so it is never burned here");
+    if (price === null) return;                                  // unknown token: allowed only by its own tick, after the warning
+    var usd = Number(uiAmount(raw, Number(it.decimals))) * price;
+    if (!(usd <= DUST_USD_MAX)) throw DustError("refused: worth about $" + (isFinite(usd) ? usd.toFixed(2) : "?") + "; this tool never burns tokens worth more than $1");
+  }
+  function buildTx(group, owner, recentBlockhash, salesLamports, rentFloor, solUsd) {
     if (!isPubkey(owner)) throw DustError("owner is not a Solana address");
-    // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction.
-    group.forEach(function (it) { if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here")); });
+    // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction,
+    // and the $1 rule is checked again here from the raw values.
+    group.forEach(function (it) {
+      if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here"));
+      assertBurnAllowed(it, solUsd);
+    });
     var f = feeFor(group, salesLamports, rentFloor);
     var ixs = instructionsFor(group, owner, f.fee);
     var msg = compileMessage(owner, ixs, recentBlockhash);
@@ -480,7 +544,8 @@
     TX_SIZE_LIMIT: TX_SIZE_LIMIT, TX_SIZE_BUDGET: TX_SIZE_BUDGET, MAX_ACCOUNTS_PER_TX: MAX_ACCOUNTS_PER_TX,
     PROGRAMS: { SYSTEM: SYSTEM_PROGRAM, TOKEN: TOKEN_PROGRAM, TOKEN_2022: TOKEN_2022_PROGRAM, ATA: ATA_PROGRAM,
       METADATA: METADATA_PROGRAM, COMPUTE_BUDGET: COMPUTE_BUDGET_PROGRAM },
-    NATIVE_MINT: NATIVE_MINT,
+    NATIVE_MINT: NATIVE_MINT, COMMON_MINTS: COMMON_MINTS, USD_STABLES: USD_STABLES, SOL_LSTS: SOL_LSTS, LST_SOL_RATE_MAX: LST_SOL_RATE_MAX,
+    commonUnitPrice: commonUnitPrice, assertBurnAllowed: assertBurnAllowed, burnList: burnList, burnSetKey: burnSetKey,
     b58encode: b58encode, b58decode: b58decode, isPubkey: isPubkey, readAddressInput: readAddressInput,
     toBase64: toBase64, fromBase64: fromBase64, u64le: u64le, readU64le: readU64le,
     findProgramAddress: findProgramAddress, associatedTokenAddress: associatedTokenAddress,

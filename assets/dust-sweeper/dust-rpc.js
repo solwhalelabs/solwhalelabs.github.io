@@ -33,23 +33,10 @@
     getMinimumBalanceForRentExemption: 1, sendTransaction: 1 };
   var CHUNK = 10;                 // PublicNode accepts at most 10 accounts per getMultipleAccounts
   var HISTORY_LIMIT = 100;        // recent signatures read when the RPC does not list token accounts
-  var USD_STABLES = { "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v": "USDC", "Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB": "USDT" };
   // SOL/USD from the same Raydium SOL/USDC pool vaults the checkout reads (assets/checkout/wallet-pay-core.js).
   var RAYDIUM_SOL_VAULT = "DQyrAcCrDXQ7NeoqGgDCZwBvWDcYmFCjSb9JtteuvPpz";
   var RAYDIUM_USDC_VAULT = "HLmqeL62xR1QoZ1HKKbXRrdN1p3phKpxRMb2VVopvBBz";
-  // Widely held mints whose associated accounts are checked directly when the RPC does not list token accounts.
-  var COMMON_MINTS = [
-    ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "USDC", "USD Coin"], ["Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USDT", "Tether USD"],
-    ["So11111111111111111111111111111111111111112", "wSOL", "Wrapped SOL"], ["DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "Bonk", "Bonk"],
-    ["JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN", "JUP", "Jupiter"], ["EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", "WIF", "dogwifhat"],
-    ["jtojtomepa8beP8AuQc6eXt5FriJwfFMwQx2v2f9mCL", "JTO", "Jito"], ["HZ1JovNiVvGrGNiiYvEozEVgZ58xaU3RKwX8eACQBCt3", "PYTH", "Pyth Network"],
-    ["4k3Dyjzvzp8eMZWUXbBCjEvwSkkk59S5iCNLY3QrkX6R", "RAY", "Raydium"], ["mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So", "mSOL", "Marinade staked SOL"],
-    ["J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn", "JitoSOL", "Jito staked SOL"], ["bSo13r4TkiE4KumL71LsHTPpL2euBYLFx6h9HP3piy1", "bSOL", "BlazeStake staked SOL"],
-    ["7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr", "POPCAT", "Popcat"], ["rndrizKT3MK1iimdxRdWabcF7Zg7AR5T4nud4EkHBof", "RENDER", "Render"],
-    ["2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv", "PENGU", "Pudgy Penguins"], ["6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN", "TRUMP", "Official Trump"],
-    ["orcaEKTdK7LKz57vaAYr9QeNsVEPfiu6QeMU1kektZE", "ORCA", "Orca"], ["MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5", "MEW", "cat in a dogs world"],
-    ["2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo", "PYUSD", "PayPal USD", "2022"]
-  ];
+  var COMMON_MINTS = C.COMMON_MINTS;   // widely held mints, defined with their price rules in dust-core.js
   var KNOWN = {}; COMMON_MINTS.forEach(function (m) { KNOWN[m[0]] = { symbol: m[1], name: m[2] }; });
 
   function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
@@ -239,9 +226,8 @@
   }
   function priceFor(mint, cluster, sol) {
     if (cluster !== "mainnet") return null;
-    if (USD_STABLES[mint]) return 1;
     if (mint === C.NATIVE_MINT && sol) return sol;
-    return null;
+    return C.commonUnitPrice(mint, sol);     // stablecoins $1, staked SOL from SOL (upper bound), others null
   }
 
   // Full scan. Returns { owner, items, full, method, salesLamports, solUsd, totals }.
@@ -290,9 +276,16 @@
     return rpc.call("getMultipleAccounts", [[owner, C.SALES_SOL], { encoding: "base64", commitment: "confirmed" }]).then(function (pre) {
       return rpc.call("simulateTransaction", [C.toBase64(tx), { encoding: "base64", sigVerify: false, replaceRecentBlockhash: true,
         commitment: "confirmed", accounts: { encoding: "base64", addresses: [owner, C.SALES_SOL] } }]).then(function (r) {
-        var v = r.value || {}, before = pre.value.map(function (a) { return a ? BigInt(a.lamports) : 0n; });
-        var after = (v.accounts || []).map(function (a) { return a ? BigInt(a.lamports) : 0n; });
-        return { err: v.err || null, logs: v.logs || [], unitsConsumed: v.unitsConsumed || null,
+        // Only a complete answer counts: a value with an err field (null, or a readable error) and the two account
+        // states asked for. Anything else means the simulation didn't run, which is a failure, never a pass.
+        var v = r && r.value;
+        if (!v || typeof v !== "object" || !("err" in v) || !Array.isArray(v.accounts) || v.accounts.length !== 2)
+          throw C.DustError("the RPC gave no simulation result", "sim-no-result");
+        if (v.err !== null && !(v.err && (typeof v.err === "object" || typeof v.err === "string")))
+          throw C.DustError("the simulation result could not be read", "sim-no-result");
+        var before = pre.value.map(function (a) { return a ? BigInt(a.lamports) : 0n; });
+        var after = v.accounts.map(function (a) { return a ? BigInt(a.lamports) : 0n; });
+        return { err: v.err, logs: v.logs || [], unitsConsumed: v.unitsConsumed || null,
           ownerDelta: after.length ? after[0] - before[0] : null, salesDelta: after.length ? after[1] - before[1] : null };
       });
     });
