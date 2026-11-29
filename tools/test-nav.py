@@ -113,7 +113,10 @@ class AuditFixes(unittest.TestCase):
 
     def test_tables_scroll_inside_on_phones(self):
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-        self.assertIn("main table { display: block; max-width: 100%; overflow-x: auto;", css)
+        self.assertIn("table.stack td[data-label]::before", css)
+        self.assertIn(".cc-table::before", css)
+        for p in ("services", "terms"):
+            self.assertIn('<table class="stack">', (ROOT / p / "index.html").read_text(encoding="utf-8"))
 
     def test_no_ai_agents_team_line(self):
         for p in ROOT.rglob("*.html"):

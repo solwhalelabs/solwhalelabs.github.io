@@ -1232,13 +1232,16 @@ h1, h2, h3, h4 { color: #fff; }
   .site-header.is-open .brand { position: relative; z-index: 75; }
 }
 
-/* ---------- Relaunch: tables fit a phone (swipe inside the table, never the page) ---------- */
+/* ---------- Relaunch: tables fit a phone, never the page sideways ---------- */
 @media (max-width: 760px) {
-  main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
-    background: linear-gradient(to right, #000 30%, rgba(0,0,0,0)) left / 24px 100% no-repeat local,
-                linear-gradient(to left, #000 30%, rgba(0,0,0,0)) right / 24px 100% no-repeat local,
-                radial-gradient(farthest-side at 0 50%, rgba(255,255,255,.18), transparent) left / 10px 100% no-repeat scroll,
-                radial-gradient(farthest-side at 100% 50%, rgba(255,255,255,.18), transparent) right / 10px 100% no-repeat scroll; }
-  main table th, main table td { min-width: 120px; }
-  main table th:first-child, main table td:first-child { min-width: 104px; }
+  /* hub price and terms tables: each row becomes a card, each cell carries its column name */
+  .table-scroll { overflow: visible; border: 0; }
+  table.stack, table.stack thead, table.stack tbody, table.stack tr, table.stack th, table.stack td { display: block; width: auto; min-width: 0; }
+  table.stack thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  table.stack tr { margin: 0 0 12px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel-card, #16161c); }
+  table.stack td, table.stack th[scope="row"] { padding: 4px 0; border: 0; text-align: left; }
+  table.stack td[data-label]::before { content: attr(data-label); display: block; font-size: .75rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+  /* generated Contract Check tables: swipe inside the box, with a hint that stays in view */
+  .cc-table { overflow-x: auto; max-width: 100%; -webkit-overflow-scrolling: touch; }
+  .cc-table::before { content: "Swipe the table sideways to see every column \2192"; position: sticky; left: 0; display: block; padding: 8px 12px; font-size: .75rem; color: var(--muted); }
 }
