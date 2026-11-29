@@ -1116,3 +1116,44 @@ h1, h2, h3, h4 { color: #fff; }
 @media (max-width: 720px) { .table-scroll:has(> .reviews-table) { overflow: visible; } }
 .table-scroll td.n, .table-scroll th.n { white-space: nowrap; }
 @media (max-width: 560px) { main blockquote { margin: 16px 0; padding-left: 14px; border-left: 2px solid var(--line-strong); } }
+
+/* ---- Learn hub (batch 1) ---- */
+.learn-grid { list-style: none; padding: 0; margin: 0 0 var(--s-8); display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: var(--s-5); }
+.learn-grid > li { margin: 0; min-width: 0; }
+.learn-grid a { display: flex; flex-direction: column; height: 100%; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--s-5); text-decoration: none; color: inherit; box-shadow: var(--shadow-sm); overflow-wrap: anywhere; word-break: break-word; }
+.learn-grid a:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.learn-grid h3 { margin: 0 0 var(--s-2); font-size: var(--fs-xl); font-weight: 750; }
+.learn-grid a:hover h3 { color: var(--primary); }
+.learn-grid p { margin: 0; color: var(--text-2); }
+.learn-index .sec-head { margin-top: var(--s-2); }
+.learn-related { margin: var(--s-7) 0 0; padding: var(--s-5); background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); }
+.learn-related h2 { margin: 0 0 var(--s-3); font-size: var(--fs-lg); }
+.learn-related ul { margin: 0; padding: 0 0 0 1.2rem; }
+.learn-related li { margin: 0 0 var(--s-2); overflow-wrap: anywhere; }
+.learn-quiz { margin: var(--s-7) 0 0; padding: var(--s-5); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow-sm); }
+.learn-quiz h2 { margin: 0 0 var(--s-2); }
+.learn-quiz-lead { margin: 0 0 var(--s-5); color: var(--text-2); }
+.learn-quiz-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-6); }
+.learn-quiz-item { margin: 0; min-width: 0; }
+.learn-quiz-prompt { margin: 0 0 var(--s-3); font-weight: 700; color: var(--text); overflow-wrap: anywhere; }
+.learn-quiz-choices { display: grid; gap: var(--s-2); }
+.learn-quiz-choice { display: block; width: 100%; text-align: left; margin: 0; padding: 12px 14px; border: 1px solid var(--line-strong); border-radius: var(--radius-sm); background: var(--bg-soft); color: var(--text); font: inherit; line-height: 1.45; cursor: pointer; overflow-wrap: anywhere; word-break: break-word; }
+.learn-quiz-choice:hover:not(:disabled) { border-color: var(--primary); background: var(--purple-soft); }
+.learn-quiz-choice:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.learn-quiz-choice:disabled { cursor: default; }
+.learn-quiz-choice.is-right { border-color: var(--accent); background: var(--ok-bg); }
+.learn-quiz-choice.is-wrong { border-color: var(--err); background: #fdecea; }
+.learn-quiz-choice.is-missed { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--ok-line); }
+.learn-quiz-explain { display: none; margin: var(--s-3) 0 0; padding: var(--s-3) var(--s-4); border-radius: var(--radius-sm); background: var(--bg-soft); border: 1px solid var(--line); color: var(--text-2); overflow-wrap: anywhere; }
+.learn-quiz-item.is-answered .learn-quiz-explain { display: block; }
+.learn-quiz-item.is-correct .learn-quiz-explain { background: var(--ok-bg); border-color: var(--ok-line); }
+.learn-quiz-item.is-incorrect .learn-quiz-explain { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+.learn-quiz-verdict { display: block; font-weight: 750; color: var(--text); margin-bottom: var(--s-2); }
+.learn-quiz-result { margin: var(--s-5) 0 0; font-weight: 750; font-size: var(--fs-lg); }
+.learn-quiz-retry { margin-top: var(--s-4); }
+.learn-sources { margin-top: var(--s-7); }
+.learn-sources li, .guide .learn-quiz li { overflow-wrap: anywhere; word-break: break-word; }
+@media (max-width: 600px) {
+  .learn-quiz { padding: var(--s-4); }
+  .learn-quiz-choice { min-height: 48px; }
+}
