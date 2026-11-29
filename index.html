@@ -78,11 +78,12 @@
     <div class="x-box">
       <div class="x-box-bar"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg> Token Check <span class="dots" aria-hidden="true">||||||||||</span></div>
       <div class="x-box-body">
-        <form class="paste-box" action="/sol-token-check/" method="get" role="search">
+        <form class="paste-box" action="/sol-token-check/" method="get" role="search" novalidate data-swl-address="home-mint-msg">
           <label class="sr-only" for="home-mint">Token address</label>
-          <input id="home-mint" name="mint" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" minlength="32" pattern="[1-9A-HJ-NP-Za-km-z]{32,44}" placeholder="Paste a Solana token address" required>
+          <input id="home-mint" name="mint" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" placeholder="Paste a Solana token address" aria-describedby="home-mint-msg">
           <button class="btn btn-light" type="submit">Check token</button>
         </form>
+        <p id="home-mint-msg" class="msg err" aria-live="polite"></p>
         <p class="paste-hint">Try it with <a href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC</a>.</p>
       </div>
       <ul class="x-rows">
@@ -199,6 +200,7 @@
   </div>
 </section>
 </main>
+<script src="/assets/address-check.js"></script>
 <!-- swl:footer:start -->
 <footer class="site-footer">
   <div class="wrap footer-top">
