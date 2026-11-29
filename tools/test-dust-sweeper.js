@@ -133,6 +133,44 @@ t("F4: the app passes the scan's SOL price to every buildTx call", () => {
   assert.strictEqual(calls.length, 2); calls.forEach((c) => assert.ok(/state\.scan\.solUsd\)$/.test(c), c));
 });
 
+// ---------- F1: the burn warning lists each burn, and the confirmation is for one exact set ----------
+t("F1: burnList gives symbol (or 'Unknown token'), short mint and the exact amount for every burn, nothing else", () => {
+  const e = C.classify(acct({ i: 730 }), OWNER, MINT(), null);                                              // empty: no burn
+  const d = C.classify(acct({ i: 731, amount: "123456" }), OWNER, MINT({ symbol: "DUSTY" }), 1);            // 0.123456 DUSTY
+  const u = C.classify(acct({ i: 732, amount: "1500000000", decimals: 9 }), OWNER, MINT({ decimals: 9 }), null); // no symbol
+  const l = C.burnList([e, d, u]);
+  assert.strictEqual(l.length, 2);
+  assert.deepStrictEqual(l[0], { pubkey: d.pubkey, symbol: "DUSTY", mint: d.mint.slice(0, 4) + "\u2026" + d.mint.slice(-4), amount: "0.123456" });
+  assert.strictEqual(l[1].symbol, "Unknown token"); assert.strictEqual(l[1].amount, "1.5");
+});
+t("F1: burnSetKey changes when a burn is added or removed, not with empty rows or order", () => {
+  const e = C.classify(acct({ i: 733 }), OWNER, MINT(), null);
+  const a = C.classify(acct({ i: 734, amount: "100" }), OWNER, MINT(), 1), b = C.classify(acct({ i: 735, amount: "100" }), OWNER, MINT(), 1);
+  assert.strictEqual(C.burnSetKey([e]), "");
+  assert.strictEqual(C.burnSetKey([a, e]), C.burnSetKey([e, a]));
+  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([a, b]));
+  assert.strictEqual(C.burnSetKey([b, a]), C.burnSetKey([a, b]));
+});
+t("F1: the app clears the confirmation on any change of the burn set and gates Check and Sign on it", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  // renderSummary (run after every tick, untick, Tick all and scan) re-keys the warning first
+  const rs = app.slice(app.indexOf("function renderSummary"), app.indexOf("// ---- build + simulate"));
+  assert.ok(rs.indexOf("renderBurnWarn(items)") > 0 && rs.indexOf("renderBurnWarn(items)") < rs.indexOf("$(\"ds-check\")"));
+  const rw = app.slice(app.indexOf("function renderBurnWarn"), app.indexOf("function renderSummary"));
+  assert.ok(/if \(key !== state\.burnKey\) \{ state\.burnKey = key; state\.burnOk = false; state\.burnAckKey = null; \$\("ds-burn-ok"\)\.checked = false; \}/.test(rw));
+  assert.ok(app.includes('state.burnAckKey = on ? C.burnSetKey(selected()) : null'));
+  assert.ok(app.includes('return !k || ($("ds-burn-ok").checked && state.burnAckKey === k);'));
+  assert.ok(app.includes("btn.disabled = !burnConfirmed();"));
+  const ca = app.slice(app.indexOf("function checkAll"), app.indexOf("function renderSim"));
+  assert.ok(ca.includes("if (!burnConfirmed()) return;"));
+  const sa = app.slice(app.indexOf("function signAll"));
+  assert.ok(sa.indexOf("if (!burnConfirmed())") > 0 && sa.indexOf("if (!burnConfirmed())") < sa.indexOf("W.signAndSend"));
+  // every selection change goes through render() -> renderSummary(); a rescan resets the key
+  assert.ok(app.includes('state.burnKey = ""; state.burnAckKey = null; $("ds-burn-ok").checked = false;'));
+  const tickAll = app.slice(app.indexOf('"Tick all"'), app.indexOf("var ul = el(\"ul\", \"ds-rows\")"));
+  assert.ok(tickAll.includes("render();"));
+});
+
 t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));

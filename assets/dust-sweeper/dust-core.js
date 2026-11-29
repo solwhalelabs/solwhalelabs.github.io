@@ -287,6 +287,18 @@
     else { item.group = "balance"; item.preselect = false; }
     return item;
   }
+  // ---- burn confirmation ----
+  // The rows in a selection that burn tokens first, as the warning lists them: symbol (or "Unknown token"),
+  // short mint, and the exact amount.
+  function isBurn(it) { var raw; try { raw = BigInt(it.amountRaw); } catch (e) { return true; } return raw > 0n && it.mint !== NATIVE_MINT && !it.isNative; }
+  function shortAddr(a) { return a ? String(a).slice(0, 4) + "\u2026" + String(a).slice(-4) : ""; }
+  function burnList(items) {
+    return items.filter(isBurn).map(function (it) {
+      return { pubkey: it.pubkey, symbol: it.symbol || "Unknown token", mint: shortAddr(it.mint), amount: uiAmount(it.amountRaw, it.decimals) };
+    });
+  }
+  // Identifies the exact set of ticked burns; the confirmation is valid only for the key it was given for.
+  function burnSetKey(items) { return items.filter(isBurn).map(function (it) { return it.pubkey; }).sort().join(","); }
   function defaultSelection(items) {
     var s = {}; items.forEach(function (it) { if (it.closable && it.preselect) s[it.pubkey] = true; }); return s;
   }
@@ -533,7 +545,7 @@
     PROGRAMS: { SYSTEM: SYSTEM_PROGRAM, TOKEN: TOKEN_PROGRAM, TOKEN_2022: TOKEN_2022_PROGRAM, ATA: ATA_PROGRAM,
       METADATA: METADATA_PROGRAM, COMPUTE_BUDGET: COMPUTE_BUDGET_PROGRAM },
     NATIVE_MINT: NATIVE_MINT, COMMON_MINTS: COMMON_MINTS, USD_STABLES: USD_STABLES, SOL_LSTS: SOL_LSTS, LST_SOL_RATE_MAX: LST_SOL_RATE_MAX,
-    commonUnitPrice: commonUnitPrice, assertBurnAllowed: assertBurnAllowed,
+    commonUnitPrice: commonUnitPrice, assertBurnAllowed: assertBurnAllowed, burnList: burnList, burnSetKey: burnSetKey,
     b58encode: b58encode, b58decode: b58decode, isPubkey: isPubkey, readAddressInput: readAddressInput,
     toBase64: toBase64, fromBase64: fromBase64, u64le: u64le, readU64le: readU64le,
     findProgramAddress: findProgramAddress, associatedTokenAddress: associatedTokenAddress,

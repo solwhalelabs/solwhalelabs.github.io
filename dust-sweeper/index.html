@@ -142,7 +142,10 @@
     <div id="ds-groups"></div>
     <div class="ds-warn" id="ds-burn-warn" hidden>
       <p><strong>Burning destroys tokens.</strong> An account that still holds tokens closes in two steps: the tokens are burned, then the account is closed. Burned tokens are gone for good and can't be recovered.</p>
-      <label class="ds-check"><input type="checkbox" id="ds-burn-ok"> <span>I understand the ticked tokens will be burned and destroyed.</span></label>
+      <p class="ds-burn-h" id="ds-burn-h">These tokens will be burned:</p>
+      <ul class="ds-burn-list" id="ds-burn-list" aria-labelledby="ds-burn-h"></ul>
+      <label class="ds-check"><input type="checkbox" id="ds-burn-ok"> <span>I understand the tokens listed above will be burned and destroyed.</span></label>
+      <p class="fine ds-burn-note">Changing which tokens are ticked clears this box, so each set of burns is confirmed on its own.</p>
     </div>
   </div>
 </section>

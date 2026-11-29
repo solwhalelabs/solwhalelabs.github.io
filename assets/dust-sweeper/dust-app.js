@@ -8,7 +8,7 @@
   if (!C || !R || !W) return;
   var $ = function (id) { return document.getElementById(id); };
   var cluster = R.clusterFromSearch(location.search);
-  var state = { scan: null, owner: null, mode: null, sel: {}, burnOk: false, built: null, busy: false, salesSnap: null };
+  var state = { scan: null, owner: null, mode: null, sel: {}, burnOk: false, burnKey: "", burnAckKey: null, built: null, busy: false, salesSnap: null };
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function short(a) { return a ? a.slice(0, 4) + "\u2026" + a.slice(-4) : ""; }
@@ -45,7 +45,7 @@
       if (s === "partial") status("Checking common tokens and recent activity for " + short(owner) + "\u2026");
       if (s === "mints") status("Reading token names\u2026");
     } }).then(function (res) {
-      state.scan = res; state.sel = C.defaultSelection(res.items); state.burnOk = false; $("ds-burn-ok").checked = false;
+      state.scan = res; state.sel = C.defaultSelection(res.items); state.burnOk = false; state.burnKey = ""; state.burnAckKey = null; $("ds-burn-ok").checked = false;
       status(res.items.length ? "" : "No token accounts found for " + short(owner) + ".");
       render();
       $("ds-results-h").scrollIntoView({ block: "start" });
@@ -136,9 +136,25 @@
   }
   function selected() { return state.scan ? state.scan.items.filter(function (it) { return it.closable && state.sel[it.pubkey]; }) : []; }
 
+  // The burn confirmation holds only for the exact set of burns it was ticked for. Any change (a row ticked or
+  // unticked, Tick all, a rescan) clears it, and the warning lists every burn by symbol, short mint and amount.
+  function burnConfirmed() { var k = C.burnSetKey(selected()); return !k || ($("ds-burn-ok").checked && state.burnAckKey === k); }
+  function renderBurnWarn(items) {
+    var key = C.burnSetKey(items), list = C.burnList(items);
+    if (key !== state.burnKey) { state.burnKey = key; state.burnOk = false; state.burnAckKey = null; $("ds-burn-ok").checked = false; }
+    $("ds-burn-warn").hidden = !list.length;
+    var ul = $("ds-burn-list"); ul.textContent = "";
+    list.forEach(function (b) {
+      var li = el("li", "ds-burn-item");
+      li.appendChild(el("strong", "ds-burn-sym", b.symbol));
+      li.appendChild(el("span", "ds-burn-amt", b.amount));
+      li.appendChild(el("span", "ds-burn-mint", "mint " + b.mint));
+      ul.appendChild(li);
+    });
+  }
   function renderSummary() {
     var items = selected(), burns = items.filter(function (x) { return x.needsBurn; });
-    $("ds-burn-warn").hidden = !burns.length;
+    renderBurnWarn(items);
     show("ds-summary", true); show("ds-sim", false); state.built = null;
     var box = $("ds-sum"); box.textContent = "";
     if (!items.length) {
@@ -168,7 +184,7 @@
       btn.textContent = "Connect this wallet to close"; btn.disabled = false;
     } else {
       btn.textContent = "Check transactions";
-      btn.disabled = burns.length > 0 && !$("ds-burn-ok").checked;
+      btn.disabled = !burnConfirmed();
       if (btn.disabled) box.appendChild(el("p", "ds-inline-err", "Confirm the burn warning above to continue."));
     }
   }
@@ -185,7 +201,7 @@
     if (state.busy) return;
     var addr = W.address();
     if (!addr || addr !== state.owner) { status("The connected wallet changed. Scan again.", "err"); return; }
-    if (selected().some(function (x) { return x.needsBurn; }) && !$("ds-burn-ok").checked) return;
+    if (!burnConfirmed()) return;
     state.busy = true; $("ds-check").disabled = true;
     var r = rpc();
     status("Simulating transactions\u2026");
@@ -225,6 +241,7 @@
   // ---- sign one at a time ----
   function signAll() {
     if (state.busy || !state.built) return;
+    if (!burnConfirmed()) { status("Confirm the burn warning above to continue.", "err"); return; }
     var r = rpc(), ep = r.endpoint, owner = state.owner, results = [];
     if (W.address() !== owner) { status("The connected wallet changed. Scan again.", "err"); return; }
     state.busy = true; $("ds-sign").disabled = true;
@@ -298,7 +315,9 @@
   $("ds-preview").addEventListener("click", preview);
   $("ds-addr").addEventListener("keydown", function (e) { if (e.key === "Enter") preview(); });
   $("ds-addr").addEventListener("input", function () { $("ds-addr-msg").hidden = true; });
-  $("ds-burn-ok").addEventListener("change", function () { renderSummary(); });
+  $("ds-burn-ok").addEventListener("change", function () {
+    var on = $("ds-burn-ok").checked; state.burnOk = on; state.burnAckKey = on ? C.burnSetKey(selected()) : null; renderSummary();
+  });
   $("ds-check").addEventListener("click", checkAll);
   $("ds-sign").addEventListener("click", signAll);
   $("ds-again").addEventListener("click", function () { if (state.owner) runScan(state.owner, state.mode); });

@@ -81,7 +81,10 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn("about 0.0015 SOL as rent, more on older accounts", body)   # S6
         self.assertNotIn("0.002 SOL", body)
         self.assertIn("Burned tokens are gone for good", body)
-        self.assertIn("I understand the ticked tokens will be burned and destroyed.", body)
+        self.assertIn("I understand the tokens listed above will be burned and destroyed.", body)   # F1
+        self.assertIn("These tokens will be burned:", body)
+        self.assertIn("Changing which tokens are ticked clears this box", body)
+        self.assertIn('id="ds-burn-list"', self.html)
         self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
         app = self.js["dust-app.js"]
         self.assertIn('"You get "', app)
