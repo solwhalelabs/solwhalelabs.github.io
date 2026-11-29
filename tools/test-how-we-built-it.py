@@ -57,9 +57,10 @@ class HowWeBuiltItPage(unittest.TestCase):
         desc = re.search(r'<meta name="description" content="([^"]+)"', self.html).group(1)
         self.assertFalse(desc.lower().startswith(("ai agents", "no guarantee", "beta")))
         hero = re.search(r'<section class="page-hero">(.*?)</section>', self.html, re.S).group(1)
-        self.assertNotIn("AI agents", hero)
-        self.assertEqual(self.html.count("AI agents"), 1)
-        self.assertIn('class="fine">SolWhale Labs produces its reports and reviews using AI agents.', self.html)
+        self.assertNotIn("AI review system", hero)
+        self.assertEqual(self.html.count("AI agents"), 0)
+        self.assertEqual(self.html.count("AI review system"), 1)
+        self.assertIn('class="fine">SolWhale Labs produces its reports and reviews with an AI review system.', self.html)
 
     def test_fix_copy_rules(self):
         self.assertIn("11 directory listings submitted", self.html)

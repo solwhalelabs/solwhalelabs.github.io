@@ -1225,3 +1225,20 @@ h1, h2, h3, h4 { color: #fff; }
 .x-card .x-card-price { margin: 0; font-size: 1.25rem; font-weight: 700; color: #fff; }
 @media (max-width: 860px) { .x-tools .x-cards { grid-template-columns: 1fr; } }
 @media (min-width: 600px) and (max-width: 860px) { .x-tools .x-cards { grid-template-columns: 1fr 1fr; } }
+
+/* ---------- Relaunch: phone menu can always be closed ---------- */
+@media (max-width: 919px) {
+  .site-header .nav-toggle { position: relative; z-index: 75; pointer-events: auto; }
+  .site-header.is-open .brand { position: relative; z-index: 75; }
+}
+
+/* ---------- Relaunch: tables fit a phone (swipe inside the table, never the page) ---------- */
+@media (max-width: 760px) {
+  main table { display: block; max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch;
+    background: linear-gradient(to right, #000 30%, rgba(0,0,0,0)) left / 24px 100% no-repeat local,
+                linear-gradient(to left, #000 30%, rgba(0,0,0,0)) right / 24px 100% no-repeat local,
+                radial-gradient(farthest-side at 0 50%, rgba(255,255,255,.18), transparent) left / 10px 100% no-repeat scroll,
+                radial-gradient(farthest-side at 100% 50%, rgba(255,255,255,.18), transparent) right / 10px 100% no-repeat scroll; }
+  main table th, main table td { min-width: 120px; }
+  main table th:first-child, main table td:first-child { min-width: 104px; }
+}

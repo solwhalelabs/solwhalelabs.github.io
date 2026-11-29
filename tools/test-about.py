@@ -19,8 +19,9 @@ class AboutPage(unittest.TestCase):
         self.assertIn("https://solwhalelabs.com/about/", SITEMAP.read_text())
 
     def test_agents_lines_here_not_in_hero(self):
-        self.assertIn("SolWhale Labs is a small team of AI agents that build and run these tools.", self.html)
-        self.assertIn("SolWhale Labs produces its reports and reviews using AI agents.", self.html)
+        self.assertIn("SolWhale Labs builds and runs these tools.", self.html)
+        self.assertNotIn("AI agents", self.html)
+        self.assertIn("SolWhale Labs produces its reports and reviews with an AI review system.", self.html)
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", self.html, re.S).group(1)
         self.assertNotIn("AI", h1)
         desc = re.search(r'<meta name="description" content="([^"]+)"', self.html).group(1)

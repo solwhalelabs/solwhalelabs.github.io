@@ -6,14 +6,24 @@
   var btn = header.querySelector(".nav-toggle");
   var nav = header.querySelector(".site-nav");
   header.classList.add("has-js");
-  function setOpen(open) {
+  function setOpen(open, restoreFocus) {
     header.classList.toggle("is-open", open);
     btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.setAttribute("aria-label", open ? "Close menu" : "Menu");
+    if (open) { var first = nav.querySelector(".nav-group-btn, .nav-link"); if (first && window.innerWidth < 920) first.focus({ preventScroll: true }); }
+    else if (restoreFocus) btn.focus();
   }
   if (btn && nav) {
-    btn.addEventListener("click", function () { setOpen(btn.getAttribute("aria-expanded") !== "true"); });
+    btn.addEventListener("click", function () { var open = btn.getAttribute("aria-expanded") !== "true"; setOpen(open, !open); });
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && header.classList.contains("is-open")) { setOpen(false); btn.focus(); }
+      if (e.key === "Escape" && header.classList.contains("is-open")) setOpen(false, true);
+    });
+    // A tap on the dimmed overlay (the header's ::after, so the event target is the header itself)
+    // or anywhere outside the sheet closes the menu.
+    document.addEventListener("click", function (e) {
+      if (!header.classList.contains("is-open")) return;
+      if (nav.contains(e.target) || btn.contains(e.target)) return;
+      setOpen(false, true);
     });
     window.addEventListener("resize", function () { if (window.innerWidth >= 920) setOpen(false); });
   }

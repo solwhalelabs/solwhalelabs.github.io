@@ -37,7 +37,7 @@ const hero = home.match(/<section class="x-hero"[\s\S]*?<\/section>/)[0];
 assert.ok(hero.includes('id="home-mint"') && hero.includes(">Check token</button>"), "address box and Check token button in the hero");
 assert.ok(hero.includes("Check any Solana token"), "hero headline kept");
 assert.ok(!home.includes("Read the facts in seconds") && !home.includes('id="tc-title"'), "second check header removed");
-assert.ok(home.includes("Can anyone still mint new tokens?") && home.includes("How old is the token?"), "what-we-check list kept");
+assert.ok(home.includes("Can anyone still mint new tokens?") && home.includes("How old is the token, at least?"), "what-we-check list kept");
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
   if (f.name.startsWith(".") || f.name === "_partials" || f.name === "node_modules") continue;

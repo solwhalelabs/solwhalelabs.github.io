@@ -103,5 +103,35 @@ class HomeTools(unittest.TestCase):
         self.assertNotIn("fam-title", HOME)
 
 
+class AuditFixes(unittest.TestCase):
+    def test_phone_menu_closes(self):
+        js = (ROOT / "assets" / "nav.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        self.assertIn("setOpen(false, true)", js)          # Escape and overlay tap restore focus
+        self.assertIn('document.addEventListener("click"', js)
+        self.assertRegex(css, r"\.site-header \.nav-toggle \{ position: relative; z-index: 75;")
+
+    def test_tables_scroll_inside_on_phones(self):
+        css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
+        self.assertIn("main table { display: block; max-width: 100%; overflow-x: auto;", css)
+
+    def test_no_ai_agents_team_line(self):
+        for p in ROOT.rglob("*.html"):
+            if "tools" in p.relative_to(ROOT).parts[:1]:
+                continue
+            html = p.read_text(encoding="utf-8")
+            self.assertNotIn("team of AI agents", html, p)
+            self.assertNotIn("using AI agents", html, p)
+
+    def test_token_check_claims_match_the_tool(self):
+        tools = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("holder concentration, LP burn and age", tools)
+        self.assertNotIn("how its holders are spread", HOME)
+
+    def test_one_product_name(self):
+        for p in ROOT.rglob("*.html"):
+            self.assertNotIn("SolWhale Watch reports", p.read_text(encoding="utf-8"), p)
+
+
 if __name__ == "__main__":
     unittest.main()

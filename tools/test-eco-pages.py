@@ -138,7 +138,7 @@ class EcoPages(unittest.TestCase):
         self.assertEqual(parts[1:6:2], ["Now", "Next", "Later"])
         now, next_, later = parts[2], parts[4], parts[6]
         self.assertIn("Token Check", now)
-        self.assertIn("SolWhale Watch reports", now)
+        self.assertIn("SolWhale reports", now)
         self.assertIn("Contract Check", now)
         self.assertIn("Guides", now)
         self.assertIn('<a href="/learn/">', now)

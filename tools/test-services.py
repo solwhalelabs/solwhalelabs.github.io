@@ -23,9 +23,9 @@ class ServicesPage(unittest.TestCase):
         self.assertIn("Not financial advice.", self.html[self.html.find('<footer class="site-footer"'):])
 
     def test_agents_line_and_no_token(self):
-        # Phase A: the AI agents line lives on /about/ only.
+        # Relaunch: no "AI agents" team line anywhere; About carries the AI review system line.
         self.assertNotIn("small team of AI agents", self.html)
-        self.assertIn("SolWhale Labs is a small team of AI agents that build and run these tools.", (ROOT / "about" / "index.html").read_text())
+        self.assertIn("SolWhale Labs produces its reports and reviews with an AI review system.", (ROOT / "about" / "index.html").read_text())
 
     def test_live_offerings_and_prices(self):
         self.assertIn("/solwhale-watch-pay/", self.html)
