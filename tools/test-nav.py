@@ -73,6 +73,15 @@ class Footer(unittest.TestCase):
     def test_nfa_once(self):
         self.assertEqual(FOOTER.count("Not financial advice."), 1)
 
+    def test_token_upsell_offers_what_token_check_does_not(self):
+        # r5 (REPORT-r4 P1-3, CEO 7): Token Check already shows holders and age; the report adds liquidity, recent moves, a written copy.
+        line = "Want liquidity, recent large-holder moves and a written copy you can keep? Get a token report for 3 USDC."
+        for rel in ("index.html", "tools/index.html"):
+            t = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn(line, t, rel)
+            self.assertNotIn("Want holders", t, rel)
+            self.assertNotIn("Want its age", t, rel)
+
     def test_youtube_in_footer_and_contact(self):
         # r5 (CEO decision 6): the channel URL Marketing sent, exactly; no placeholder.
         url = "https://www.youtube.com/@solwhalelabs"
