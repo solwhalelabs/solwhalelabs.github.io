@@ -6,20 +6,20 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solana-rpc.publicnode.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>SolWhale Terminal | SolWhale Labs</title>
-<meta name="description" content="A read-only look at a Solana token or wallet, run in your browser via PublicNode RPC. Nothing is signed or sent.">
+<meta name="description" content="A read-only look at a Solana token or wallet. Solana on-chain data, read via Solana RPC.">
 <link rel="canonical" href="https://solwhalelabs.com/terminal/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="SolWhale Terminal | SolWhale Labs">
-<meta property="og:description" content="A read-only look at a Solana token or wallet, run in your browser via PublicNode RPC. Nothing is signed or sent.">
+<meta property="og:description" content="A read-only look at a Solana token or wallet. Solana on-chain data, read via Solana RPC.">
 <meta property="og:url" content="https://solwhalelabs.com/terminal/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="SolWhale Terminal | SolWhale Labs">
-<meta name="twitter:description" content="A read-only look at a Solana token or wallet, run in your browser via PublicNode RPC. Nothing is signed or sent.">
+<meta name="twitter:description" content="A read-only look at a Solana token or wallet. Solana on-chain data, read via Solana RPC.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
@@ -60,7 +60,7 @@
   <div class="wrap">
     <span class="kicker">Terminal</span>
     <h1>Look up a Solana token or wallet</h1>
-    <p class="lead">Paste an address. Your browser reads the account and this page writes the findings in words. Nothing is signed or sent, and no wallet is connected.</p>
+    <p class="lead">Paste an address. Your browser reads the account and this page writes the findings in words. The lookup never connects a wallet or asks it to sign.</p>
   </div>
 </section>
 <section class="section">
@@ -71,7 +71,8 @@
       <button class="btn btn-primary" type="button" id="term-go">Look up</button>
     </div>
     <p class="paste-hint">Read-only: this page never asks your wallet to sign, and it never stores the address.</p>
-    <p class="fine" id="term-method">Solana on-chain data, read via PublicNode RPC from your browser</p>
+    <p class="fine" id="term-method">Solana on-chain data, read via Solana RPC</p>
+    <p class="fine" id="term-privacy">Lookups go from your browser to PublicNode's Solana RPC.</p>
     <p class="fine" id="term-status" role="status"></p>
     <div id="term-out" class="prose" hidden></div>
     <div class="next-step">

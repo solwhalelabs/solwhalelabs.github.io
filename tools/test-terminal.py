@@ -67,8 +67,14 @@ class TerminalPage(unittest.TestCase):
             self.assertIsNone(re.search(r"\bbeta\b", text, re.I), text[:80])
 
     def test_exact_method_line(self):
-        self.assertIn("Solana on-chain data, read via PublicNode RPC from your browser", self.html)
-        # The official Solana RPC host is not used on this page.
+        method = "Solana on-chain data, read via Solana RPC"
+        self.assertIn(method, self.html)
+        desc = re.search(r'<meta name="description" content="([^"]+)"', self.html).group(1)
+        og = re.search(r'<meta property="og:description" content="([^"]+)"', self.html).group(1)
+        tw = re.search(r'<meta name="twitter:description" content="([^"]+)"', self.html).group(1)
+        for text in (desc, og, tw):
+            self.assertIn(method, text)
+        self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", self.html)
         self.assertNotIn("api.mainnet-beta.solana.com", self.html)
         self.assertNotIn("api.mainnet-beta.solana.com", self.js)
 
@@ -100,7 +106,7 @@ class TerminalPage(unittest.TestCase):
         self.assertNotIn("risk rating", js.lower())
         self.assertNotIn("score", js.lower())
         self.assertIn("rpc-refused", js)
-        self.assertIn("nothing is signed or sent, and no wallet is connected", self.html.lower())
+        self.assertIn("the lookup never connects a wallet or asks it to sign", self.html.lower())
 
     def test_json_ld_no_ratings(self):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html)
