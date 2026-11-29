@@ -1116,3 +1116,19 @@ h1, h2, h3, h4 { color: #fff; }
 @media (max-width: 720px) { .table-scroll:has(> .reviews-table) { overflow: visible; } }
 .table-scroll td.n, .table-scroll th.n { white-space: nowrap; }
 @media (max-width: 560px) { main blockquote { margin: 16px 0; padding-left: 14px; border-left: 2px solid var(--line-strong); } }
+
+/* /autocall/ demo: same-origin SPA framed by the v5 wrapper. */
+.tool-embed {
+  display: block;
+  width: 100%;
+  border: 0;
+  height: 70vh;
+  min-height: 36rem;
+  background: var(--bg);
+}
+@media (max-width: 720px) {
+  .tool-embed {
+    height: 102rem;
+    min-height: 102rem;
+  }
+}
