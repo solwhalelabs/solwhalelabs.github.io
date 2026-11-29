@@ -634,6 +634,58 @@ ta("app: signAll calls R.recheck before W.signAndSend", async () => {
   assert.ok(s.indexOf("R.recheck(") < s.indexOf("W.signAndSend("));
 });
 
+// Home hero: "Scan my wallet" connects, then scans, in one click; no wallet or a closed/rejected connection gets a plain message.
+function heroHarness(wallet) {
+  const vm = require("vm");
+  const mk = (tag) => { const n = { tagName: tag, children: [], attrs: {}, listeners: {}, className: "", href: "", id: "",
+    get textContent() { return (this._t || "") + this.children.map((c) => c.textContent).join(" "); },
+    set textContent(v) { this._t = v; this.children = []; },
+    appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k] == null ? null : this.attrs[k]; },
+    addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
+    click() { let prevented = false; (this.listeners.click || []).forEach((fn) => fn({ preventDefault() { prevented = true; } })); return prevented; } }; return n; };
+  const box = mk("div"); box.attrs["data-href"] = "/dust-sweeper/";
+  const scans = [], changeFns = [];
+  const W = { anyInstalled: () => wallet.installed, address: () => wallet.addr || null, onChange: (fn) => changeFns.push(fn),
+    connect: () => { wallet.connectCalls = (wallet.connectCalls || 0) + 1; return wallet.connect(); } };
+  const Rm = { clusterFromSearch: () => "mainnet", endpointFor: () => ({}), makeRpc: () => ({}),
+    scan: (rpc, owner) => { scans.push(owner); return Promise.resolve({ full: true, totals: { emptyCount: 2, emptyRent: 4078560n, dustCount: 0 } }); } };
+  const win = { SWLDustCore: C, SWLDustRpc: Rm, SWLDustWallet: W, addEventListener() {} };
+  const ctx = { window: win, document: { getElementById: (id) => (id === "swl-hero-scan" ? box : null), createElement: mk }, location: { search: "", hostname: "solwhalelabs.com" }, setTimeout };
+  vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8"), ctx);
+  const cta = box.children[0].children[0], alt = box.children[0].children[1], out = box.children[1];
+  return { box, cta, alt, out, scans, changeFns, tick: () => new Promise((r) => setTimeout(r, 0)) };
+}
+ta("hero: 'Scan my wallet' connects then scans in one click", async () => {
+  const w = { installed: true, connect: () => { w.addr = OWNER; return Promise.resolve(OWNER); } };
+  const h = heroHarness(w);
+  assert.strictEqual(h.cta.textContent, "Scan my wallet"); assert.strictEqual(h.cta.href, "/dust-sweeper/");
+  assert.strictEqual(h.alt.textContent, "Or check any address"); assert.strictEqual(h.alt.href, "/dust-sweeper/#preview");
+  assert.strictEqual(h.cta.click(), true, "the click is handled in place");
+  await h.tick(); await h.tick();
+  assert.strictEqual(w.connectCalls, 1); assert.deepStrictEqual(h.scans, [OWNER]);
+  assert.match(h.out.textContent, /You can reclaim 0\.004078 SOL from 2 empty accounts/);
+  h.changeFns.forEach((fn) => fn(OWNER)); await h.tick();
+  assert.deepStrictEqual(h.scans, [OWNER], "the wallet event for the same address doesn't scan twice");
+  h.cta.click(); await h.tick();
+  assert.strictEqual(w.connectCalls, 1, "already connected: scans without asking again"); assert.deepStrictEqual(h.scans, [OWNER, OWNER]);
+});
+ta("hero: rejected or closed connection shows a plain message and scans nothing", async () => {
+  const w = { installed: true, connect: () => Promise.reject(new Error("closed")) };
+  const h = heroHarness(w); h.cta.click(); await h.tick(); await h.tick();
+  assert.deepStrictEqual(h.scans, []);
+  assert.match(h.out.textContent, /^Your wallet didn't connect, so nothing was scanned\. Try again, or check any address instead\. Check any address$/);
+  assert.strictEqual(h.out.children[1].href, "/dust-sweeper/#preview");
+});
+ta("hero: no wallet in the browser shows a plain message (the picker still offers install / open-in-app)", async () => {
+  const w = { installed: false, connect: () => Promise.reject(new Error("closed")) };
+  const h = heroHarness(w); assert.strictEqual(h.cta.click(), true); await h.tick();
+  assert.strictEqual(w.connectCalls, 1); assert.deepStrictEqual(h.scans, []);
+  assert.match(h.out.textContent, /^No Solana wallet found in this browser\. Install a wallet app or open this page inside one, or check any address instead\./);
+  const w2 = { installed: true, connect: () => Promise.reject(C.DustError("The wallet button is still loading. Try again in a moment.")) };
+  const h2 = heroHarness(w2); h2.cta.click(); await h2.tick(); await h2.tick();
+  assert.match(h2.out.textContent, /^The wallet button is still loading\. Try again in a moment\./);
+});
+
 (async () => {
   for (const [name, fn] of asyncChecks) {
     try { await fn(); n++; } catch (e) { console.error("FAIL: " + name); throw e; }
