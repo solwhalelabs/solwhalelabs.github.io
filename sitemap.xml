@@ -27,4 +27,35 @@
   <url><loc>https://solwhalelabs.com/privacy/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://solwhalelabs.com/terms/</loc><lastmod>2026-11-29</lastmod></url>
   <url><loc>https://solwhalelabs.com/refunds/</loc><lastmod>2026-11-29</lastmod></url>
+  <!-- learn-batch1 -->
+  <url><loc>https://solwhalelabs.com/learn/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/wallets/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/seed-phrases/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/transactions/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/fees/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/confirmed-vs-finalized/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/rent-and-account-deposits/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/rpc/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/explorers/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/compute-units/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/spl-tokens/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/mints/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/token-accounts/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/usdc-on-solana/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/mint-and-freeze-authority/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/holder-concentration/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/token-metadata/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/liquidity/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/solana-pay/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/whales-and-on-chain-flows/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/solana-programs/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/upgrade-authority/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/dexs/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/oracles/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/staking/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/rug-pull-warning-signs/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/scams-and-drainers/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/phishing/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/learn/approvals/</loc><lastmod>2026-11-29</lastmod></url>
+  <!-- /learn-batch1 -->
 </urlset>
