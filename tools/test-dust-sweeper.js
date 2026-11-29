@@ -130,8 +130,8 @@ t("mixed: fee base is only the dust rent; wrapped SOL never counts", () => {
 t("rounding down to 0 lamports means no fee", () => {
   const f = C.feeFor([Dt(1, 99)], 5000000n); assert.strictEqual(f.fee, 0n);
 });
-t("Sales account at 0 SOL and the fee below 890,880 lamports: fee skipped, not failed", () => {
-  const f = C.feeFor([Dt(1), Dt(2)], 0n); assert.strictEqual(f.fee, 0n); assert.strictEqual(f.skipped, "sales-unfunded");
+t("Sales account at 0 SOL and the fee below 890,880 lamports: fee waived (safety net), never a failed transaction", () => {
+  const f = C.feeFor([Dt(1), Dt(2)], 0n); assert.strictEqual(f.fee, 0n); assert.strictEqual(f.skipped, "fee-waived");
   assert.strictEqual(C.feeFor([Dt(1), Dt(2)], null).fee, 40785n, "unknown Sales balance keeps the fee");
 });
 t("fee constants are 1% for dust and 0% for empty accounts", () => {
@@ -245,4 +245,88 @@ t("totals: 'You can reclaim' counts only accounts that close without a burn", ()
   assert.strictEqual(tt.emptyRent, BigInt(2 * RENT)); assert.strictEqual(tt.emptyCount, 2); assert.strictEqual(tt.dustCount, 1);
 });
 
-console.log("dust sweeper: " + n + " checks passed");
+t("full-scan proxy: one config spot, mainnet only; devnet, localnet and a custom RPC never use it", () => {
+  assert.strictEqual(R.SCAN_PROXY, "https://api.solwhalelabs.com/rpc/scan");
+  assert.strictEqual(R.endpointFor("mainnet").scanProxy, R.SCAN_PROXY);
+  assert.strictEqual(R.endpointFor("devnet").scanProxy, null);
+  assert.strictEqual(R.endpointFor("localnet", null, "127.0.0.1").scanProxy, null);
+  assert.ok(!R.endpointFor("mainnet", "https://rpc.example").scanProxy);
+  const src = ["dust-rpc.js", "dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-core.js"].map((f) => fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", f), "utf8"));
+  assert.strictEqual(src.join("\n").split("api.solwhalelabs.com").length - 1, 1, "the proxy URL is written once");
+});
+
+// ---- scan paths with a fake network: full scan through the proxy, and the quick-scan fallback ----
+const PN = "https://solana-rpc.publicnode.com";
+function fakeNet(proxyMode) {
+  const log = [];
+  const tokenAccts = [acct({ i: 1 }), acct({ i: 2 }), acct({ i: 3, program: T22, lamports: 2074080 })];
+  const f = async (url, init) => {
+    const b = JSON.parse(init.body); log.push({ url, method: b.method, n: Array.isArray(b.params[0]) ? b.params[0].length : 0, params: b.params });
+    const ok = (result) => ({ ok: true, status: 200, text: async () => JSON.stringify({ jsonrpc: "2.0", id: 1, result }) });
+    if (url === R.SCAN_PROXY) {
+      if (proxyMode === "network") throw new TypeError("Failed to fetch");
+      if (typeof proxyMode === "number") return { ok: false, status: proxyMode, text: async () => JSON.stringify({ ok: false, error: "x" }) };
+      if (proxyMode === "garbage") return ok({ value: "nope" });
+      if (b.method === "getTokenAccountsByOwner") return ok({ context: { slot: 1 }, value: tokenAccts.filter((a) => a.account.owner === b.params[1].programId) });
+      if (b.method === "getMultipleAccounts") {
+        if (proxyMode === "mints-fail") return { ok: false, status: 502, text: async () => "{}" };
+        return ok({ context: { slot: 1 }, value: b.params[0].map(() => null) });
+      }
+      throw new Error("proxy got " + b.method);
+    }
+    assert.strictEqual(url, PN);
+    if (b.method === "getTokenAccountsByOwner") throw new Error("PublicNode must never be asked to list token accounts");
+    if (b.method === "getSignaturesForAddress") return ok([]);
+    if (b.method === "getBalance") return ok({ value: 5000000 });
+    if (b.method === "getMultipleAccounts") return ok({ value: b.params[0].map(() => null) });
+    throw new Error("unexpected " + b.method);
+  };
+  f.log = log; return f;
+}
+const asyncChecks = [];
+const ta = (name, fn) => asyncChecks.push([name, fn]);
+ta("proxy answers: full scan of both token programs, mint reads through the proxy in chunks of up to 100", async () => {
+  const net = fakeNet("ok");
+  const res = await R.scan(R.makeRpc(R.endpointFor("mainnet"), net), OWNER);
+  assert.strictEqual(res.full, true); assert.strictEqual(res.method, "full-proxy"); assert.strictEqual(res.fallback, false);
+  assert.strictEqual(res.items.length, 3); assert.strictEqual(res.totals.emptyCount, 3);
+  const listed = net.log.filter((l) => l.method === "getTokenAccountsByOwner");
+  assert.deepStrictEqual(listed.map((l) => [l.url, l.params[1].programId]).sort(), [[R.SCAN_PROXY, T], [R.SCAN_PROXY, T22]].sort());
+  listed.forEach((l) => assert.deepStrictEqual(Object.keys(l.params[1]), ["programId"]));
+  assert.ok(net.log.some((l) => l.url === R.SCAN_PROXY && l.method === "getMultipleAccounts"));
+  net.log.filter((l) => l.url === R.SCAN_PROXY && l.method === "getMultipleAccounts").forEach((l) => assert.ok(l.n >= 1 && l.n <= 100));
+});
+for (const [mode, reason] of [["network", "unreachable"], [403, "refused"], [429, "busy"], [500, "unavailable"], [502, "unavailable"], [503, "unavailable"], ["garbage", "unreachable"]]) {
+  ta("proxy fails (" + mode + "): quick scan through PublicNode, labelled fallback (" + reason + "), no retries against the proxy", async () => {
+    const net = fakeNet(mode);
+    const steps = [];
+    const res = await R.scan(R.makeRpc(R.endpointFor("mainnet"), net), OWNER, { onStep: (s) => steps.push(s) });
+    assert.strictEqual(res.full, false); assert.strictEqual(res.fallback, true); assert.strictEqual(res.fallbackReason, reason);
+    assert.strictEqual(res.method, "common-mints+recent-history");
+    assert.ok(steps.includes("partial"));
+    assert.ok(net.log.filter((l) => l.url === R.SCAN_PROXY).length <= 2, "at most the two listing calls hit the proxy");
+    assert.ok(!net.log.some((l) => l.url === R.SCAN_PROXY && l.method === "getMultipleAccounts"), "no mint reads through a failed proxy");
+    assert.ok(net.log.some((l) => l.url === PN && l.method === "getSignaturesForAddress"));
+  });
+}
+ta("proxy lists accounts but a mint read fails: that chunk is read from PublicNode in chunks of 10, the scan stays full", async () => {
+  const net = fakeNet("mints-fail");
+  const res = await R.scan(R.makeRpc(R.endpointFor("mainnet"), net), OWNER);
+  assert.strictEqual(res.full, true); assert.strictEqual(res.method, "full-proxy");
+  const pn = net.log.filter((l) => l.url === PN && l.method === "getMultipleAccounts");
+  assert.ok(pn.length > 0); pn.forEach((l) => assert.ok(l.n <= 10));
+});
+ta("app copy: a fallback scan never claims a full scan; full-proxy names Helius and our server", async () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
+  assert.ok(/if \(res\.full\) return/.test(body), "the 'Full scan' wording is only on the res.full branch");
+  assert.ok(body.indexOf("Quick scan: our full-scan service") > body.indexOf("if (res.fallback)"));
+  assert.ok(body.includes("through our server from Helius's Solana RPC"));
+});
+
+(async () => {
+  for (const [name, fn] of asyncChecks) {
+    try { await fn(); n++; } catch (e) { console.error("FAIL: " + name); throw e; }
+  }
+  console.log("dust sweeper: " + n + " checks passed");
+})().catch((e) => { console.error(e); process.exit(1); });
