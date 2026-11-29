@@ -4,20 +4,32 @@
 Usage: python3 tools/build-contract-check.py <dir with TIERS.md INTAKE.md REPORT-TEMPLATE.md SAMPLE-REPORT.md REGISTRY-RULES.md>
 
 Each source file must match its approved sha256 (EXPECTED below) or the build stops.
-Writes contract-check/{terms,process,report-template,sample-report,registry}/index.html.
+Renders contract-check/{terms,process,report-template,sample-report,registry}/index.html in the v5 shell,
+then checks all five (retired wording, the standing FAIL-word and lead-phrase list, tools/wordcheck.py,
+and tools/site.py's page checks, all in memory) before writing any of them: one problem and nothing is written.
+A page that is a redirect stub (meta swl-page="redirect", e.g. contract-check/terms/) is never overwritten.
 Standard library only. All text is HTML-escaped; links are kept only for https:// and site paths.
 """
 import hashlib
 import html
 import json
 import re
+import shutil
 import sys
+import tempfile
 from pathlib import Path
 
-EXPECTED = {   # sha256 of the approved copy (29 Nov 2026). Full digest for REGISTRY-RULES (a90ab63b…).
-    "TIERS.md": "ed3c8e20", "INTAKE.md": "b589b037", "REPORT-TEMPLATE.md": "063d4c8a",
-    "SAMPLE-REPORT.md": "49fe193a",
-    "REGISTRY-RULES.md": "a90ab63b28b7cbb4f7f82a4297b1f38c9c9aa2ecbb775b64b6adcda25bf7593a",
+sys.dont_write_bytecode = True
+
+# Filename in the sources directory for each EXPECTED key. Default is the key itself.
+SOURCE_NAMES = {"TIERS.md": "TIERS.r2.md"}
+
+EXPECTED = {   # sha256 of the approved copy (29 Nov 2026, cleaned wording).
+    "TIERS.md": "8e6c0929c50c33c7b77d6e3d9873d22226be95c65e7206c9b718258a5302b181",
+    "INTAKE.md": "c73c31743d6c33b54f9d3d2a8a383fdb0eb0514b4f851878e1988e8e4676dac4",
+    "REPORT-TEMPLATE.md": "4c6a32d069070f0a9b873eda4a5268c097b7c8d2307438f099cab1b0c1daf480",
+    "SAMPLE-REPORT.md": "b9413b3c77de563c64188c9605106bbf085d7b4b654f848d573f9ad08e1837b7",
+    "REGISTRY-RULES.md": "f1b1341c68a738376883976d96e768e326733f92c8d2cb9bb86d36de7a0fccfb",
 }
 DOC_LINKS = {"TIERS.md": "/contract-check/terms/", "INTAKE.md": "/contract-check/process/",
              "REPORT-TEMPLATE.md": "/contract-check/report-template/", "REGISTRY-RULES.md": "/contract-check/registry/",
@@ -125,44 +137,318 @@ def md(text, shift=0):
     return "\n".join(out)
 
 
-HEAD = """<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'">
-  <meta name="referrer" content="no-referrer">
-  <title>{title} | SolWhale Contract Check</title>
-  <meta name="description" content="{desc}">
-  <meta name="color-scheme" content="light dark">
-  <link rel="canonical" href="https://solwhalelabs.com/contract-check/{slug}/">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SolWhale Labs">
-  <meta property="og:title" content="{title} | SolWhale Contract Check">
-  <meta property="og:description" content="{desc}">
-  <meta property="og:url" content="https://solwhalelabs.com/contract-check/{slug}/">
-  <meta property="og:image" content="https://solwhalelabs.com/og.png">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="{title} | SolWhale Contract Check">
-  <meta name="twitter:description" content="{desc}">
-  <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
-  <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-  <script src="/assets/theme-init.js"></script>
-  <link rel="stylesheet" href="/assets/swl.css">
-  <link rel="stylesheet" href="/contract-check/cc.css">
-</head>
-<body>
-"""
+
+# v5 document shell (matches the committed Contract Check pages and tools/site.py).
+CSP = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
+    "font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; "
+    "base-uri 'none'; form-action 'none'"
+)
+ORIGIN = "https://solwhalelabs.com"
+ORG_LD = {
+    "@type": "Organization",
+    "@id": ORIGIN + "/#org",
+    "name": "SolWhale Labs",
+    "url": ORIGIN + "/",
+    "logo": ORIGIN + "/favicon.png",
+    "email": "support@solwhalelabs.com",
+    "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578"],
+}
+# Title, description and page-hero copy for each generated page (committed wording for the four live pages).
+PAGE_META = {
+    "terms": {
+        "kicker": "Tiers and terms",
+        "h1": "Tiers, prices and terms",
+        "lead": "Fixed prices, what a review covers, refunds, and how we handle your code and contact details.",
+        "title": "Contract Check tiers, prices and terms",
+        "desc": "Contract Check tiers, prices, scope, refunds and privacy.",
+    },
+    "process": {
+        "kicker": "How a request works",
+        "h1": "From request to written report",
+        "lead": "Send the form, pay a fixed price in USDC, and get written findings by email. This page covers quotes, payment, delivery and what we decline.",
+        "title": "How a Contract Check request works",
+        "desc": "How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.",
+    },
+    "report-template": {
+        "kicker": "Report template",
+        "h1": "The format every Contract Check report follows",
+        "lead": "Each report has the same sections: scope, method, findings rated by severity with a fix for each, and the limits of the review.",
+        "title": "Contract Check report template",
+        "desc": "The section-by-section format of every Contract Check report: exact scope and commit, method, findings rated by severity with fixes, and limits.",
+    },
+    "sample-report": {
+        "kicker": "Sample report",
+        "h1": "Sample Contract Check report: Aave V4 position managers",
+        "lead": "An example of the report you receive. We reviewed published Aave V4 code on our own initiative; Aave did not ask for this review and is not connected to SolWhale Labs.",
+        "title": "Sample Contract Check report",
+        "desc": "A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.",
+    },
+    "registry": {
+        "kicker": "Registry",
+        "h1": "Checked by SolWhale Labs",
+        "lead": "Projects that chose to list their Contract Check review. Each entry shows the exact commit, the date, what was in scope and whether each finding is fixed.",
+        "title": "Contract Check registry",
+        "desc": "Projects that opted in to list their Contract Check review: exact commit or address, review date, scope and the fix status of each finding.",
+    },
+}
+
+# Standing FAIL words and phrases that tools/wordcheck.py does not already catch.
+# "private keys" is a security term, not a product claim, and is stripped before the scan.
+FAIL_WORDS = re.compile(
+    r"\b(guarantees?|guaranteed|guaranteeing|"
+    r"scores?|scoring|scored|"
+    r"reliability|reliable|reliably|"
+    r"signals?|"
+    r"smart-money|smart money|publicly|v2|helius|"
+    r"human oversight|AI-assisted team|our analysts|our experts|"
+    r"ever-evolving|delve|delves|delving|"
+    r"navigate the landscape|in today's world|game-changer)\b",
+    re.I,
+)
+FAIL_PHRASES = (
+    "not a full audit",
+    "not independent",
+    "AI agents",
+)
+LEAD_PHRASES = ("no guarantee", "not a full audit", "not independent", "AI agents")
+OLD_PRODUCT_NAMES = (
+    "Token Safety",
+    "Token Safety Check",
+    "Token Risk Check",
+    "Risk Check",
+    "Token Check Plus",
+    "Token Lens",
+    "Wallet Health Check",
+    "Dust Sweeper",
+    "Contract Auditor",
+)
+EXEMPT_COPY = (
+    "Written by our AI review system, not an independent audit firm",
+)
+# Exact sentences allowed only on the named page.
+EXEMPT_COPY_BY_SLUG = {
+    "registry": (
+        "The client states or implies that SolWhale Labs guarantees, insures or certifies anything.",
+    ),
+    "terms": (
+        "The registry is kept by SolWhale Labs and is not independent.",
+    ),
+}
+PRIVATE_KEYS = re.compile(r"\bprivate keys?\b", re.I)
+# Accepted third-party product name. Exact 'marginfi v2' only, not followed by a letter, digit or dot.
+MARGINFI_V2 = re.compile(r"\bmarginfi v2(?![A-Za-z0-9.])")
+CC_BACK = ('      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">'
+           "Request a Contract Check</a></p>")
+
+
+def head(title, desc, slug):
+    """v5 <head>: site.css only, v5 CSP, Organization JSON-LD, no theme scripts."""
+    full = title if title.endswith("SolWhale Labs") else title + " | SolWhale Labs"
+    url = ORIGIN + "/contract-check/%s/" % slug
+    ld = json.dumps({"@context": "https://schema.org", "@graph": [ORG_LD]},
+                    ensure_ascii=False, separators=(",", ":"))
+    return "\n".join([
+        "<!doctype html>",
+        '<html lang="en">',
+        "<head>",
+        '<meta charset="utf-8">',
+        '<meta name="viewport" content="width=device-width, initial-scale=1">',
+        '<meta http-equiv="Content-Security-Policy" content="%s">' % CSP,
+        '<meta name="referrer" content="no-referrer">',
+        "<title>%s</title>" % html.escape(full, quote=True),
+        '<meta name="description" content="%s">' % html.escape(desc, quote=True),
+        '<link rel="canonical" href="%s">' % url,
+        '<meta name="theme-color" content="#000000">',
+        '<meta property="og:type" content="website">',
+        '<meta property="og:site_name" content="SolWhale Labs">',
+        '<meta property="og:title" content="%s">' % html.escape(full, quote=True),
+        '<meta property="og:description" content="%s">' % html.escape(desc, quote=True),
+        '<meta property="og:url" content="%s">' % url,
+        '<meta property="og:image" content="https://solwhalelabs.com/og.png">',
+        '<meta property="og:image:width" content="1200">',
+        '<meta property="og:image:height" content="630">',
+        '<meta name="twitter:card" content="summary_large_image">',
+        '<meta name="twitter:title" content="%s">' % html.escape(full, quote=True),
+        '<meta name="twitter:description" content="%s">' % html.escape(desc, quote=True),
+        '<meta name="twitter:image" content="https://solwhalelabs.com/og.png">',
+        '<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">',
+        '<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">',
+        '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
+        '<link rel="manifest" href="/manifest.webmanifest">',
+        '<link rel="stylesheet" href="/assets/site.css">',
+        '<script type="application/ld+json">%s</script>' % ld,
+        "</head>",
+        "",
+    ])
 
 
 def chrome():
-    page = (OUT / "index.html").read_text()
-    header = page[page.index('  <a class="skip"'):page.index("  <main")]
-    footer = page[page.index("  <footer"):page.index("  </footer>") + len("  </footer>\n")]
+    """Shared v5 header and footer from _partials (the same files tools/site.py checks)."""
+    header = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8").strip("\n")
+    footer = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8").strip("\n")
+    if not header or not footer:
+        sys.exit("_partials/header.html or _partials/footer.html is missing or empty")
     return header, footer
+
+
+REDIRECT_MARK = '<meta name="swl-page" content="redirect">'
+
+_wordcheck = None
+_site = None
+
+
+def _load_tool(name):
+    import importlib.util
+    path = ROOT / "tools" / (name + ".py")
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod
+
+
+def wordcheck_mod():
+    global _wordcheck
+    if _wordcheck is None:
+        _wordcheck = _load_tool("wordcheck")
+    return _wordcheck
+
+
+def site_mod():
+    global _site
+    if _site is None:
+        _site = _load_tool("site")
+    return _site
+
+
+def is_redirect(path):
+    return path.exists() and REDIRECT_MARK in path.read_text(encoding="utf-8")
+
+
+def word_hits(rel, doc):
+    """Run tools/wordcheck.py's rules on one rendered page, in memory."""
+    wc = wordcheck_mod()
+    hits = wc.copy_hits(rel, doc)
+    for i, line in enumerate(doc.splitlines(), 1):
+        for m in wc.BANNED.finditer(wc.strip_allowed(rel, line)):
+            hits.append("%s:%d: '%s'" % (rel, i, m.group(0)))
+    return hits
+
+
+def _scan_text(doc, slug=None):
+    """Document text with required wording, 'private keys' and 'marginfi v2' removed, for the extra FAIL scan."""
+    text = doc
+    for ex in EXEMPT_COPY:
+        text = text.replace(ex, " ")
+    for ex in EXEMPT_COPY_BY_SLUG.get(slug, ()):
+        text = text.replace(ex, " ")
+    text = PRIVATE_KEYS.sub(" ", text)
+    text = MARGINFI_V2.sub(" ", text)
+    return text
+
+
+def fail_word_hits(rel, doc, slug=None):
+    """Standing FAIL words, old product names, and retired mid-page phrases."""
+    out = []
+    text = _scan_text(doc, slug)
+    seen = set()
+    for m in FAIL_WORDS.finditer(text):
+        w = m.group(0)
+        key = w.lower()
+        if key not in seen:
+            seen.add(key)
+            out.append("%s: FAIL word '%s'" % (rel, w))
+    low = text.lower()
+    for phrase in FAIL_PHRASES:
+        if phrase.lower() in low:
+            out.append("%s: FAIL phrase '%s'" % (rel, phrase))
+    for name in OLD_PRODUCT_NAMES:
+        if name.lower() in low:
+            out.append("%s: retired product name '%s'" % (rel, name))
+    return out
+
+
+def _attr(doc, pattern):
+    m = re.search(pattern, doc, flags=re.I | re.S)
+    return re.sub(r"<[^>]+>", " ", m.group(1)).strip() if m else ""
+
+
+def lead_hits(rel, doc):
+    """Pages must not open with the standing lead phrases."""
+    out = []
+    fields = [
+        _attr(doc, r"<title>(.*?)</title>"),
+        _attr(doc, r'<meta name="description" content="([^"]*)"'),
+        _attr(doc, r"<h1>(.*?)</h1>"),
+        _attr(doc, r'<p class="lead">(.*?)</p>'),
+    ]
+    main = re.search(r"<main\b[^>]*>(.*?)</main>", doc, flags=re.S)
+    if main:
+        visible = re.sub(r"<[^>]+>", " ", main.group(1))
+        visible = re.sub(r"\s+", " ", visible).strip()
+        fields.append(visible)
+    for raw in fields:
+        if not raw:
+            continue
+        start = re.sub(r"\s+", " ", raw).strip().lower()
+        for phrase in LEAD_PHRASES:
+            if start.startswith(phrase.lower()):
+                out.append("%s: lead phrase '%s'" % (rel, phrase))
+    return out
+
+
+def site_hits(docs):
+    """Run tools/site.py's check() on the rendered pages in a temporary tree. Redirect stubs are skipped."""
+    site = site_mod()
+    td = tempfile.mkdtemp()
+    try:
+        for slug, doc in docs.items():
+            if site.is_redirect(doc):
+                continue
+            path = Path(td) / "contract-check" / slug / "index.html"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(doc)
+        parts = {
+            "header": site.partial("header", str(ROOT)),
+            "footer": site.partial("footer", str(ROOT)),
+        }
+        return site.check(td, parts)
+    finally:
+        shutil.rmtree(td)
+
+
+def problems(docs):
+    out = []
+    for slug, doc in docs.items():
+        rel = "contract-check/%s/index.html" % slug
+        out += ["%s: retired wording '%s'" % (rel, w) for w in RETIRED if w in doc]
+        out += fail_word_hits(rel, doc, slug)
+        out += lead_hits(rel, doc)
+        out += word_hits(rel, doc)
+    out += site_hits(docs)
+    return out
+
+
+def write_all(docs):
+    """Write the checked pages; redirect stubs are left as they are."""
+    written, kept = [], []
+    for slug, doc in docs.items():
+        target = OUT / slug / "index.html"
+        if is_redirect(target):
+            kept.append(slug)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(doc)
+        written.append(slug)
+    return written, kept
+
+
+def publish(docs):
+    """Write pages only if every in-memory check passes. Otherwise write nothing and exit."""
+    bad = problems(docs)
+    if bad:
+        sys.exit("Nothing written. Fix the source copy first:\n  " + "\n  ".join(bad))
+    return write_all(docs)
 
 
 def one_h1(body):
@@ -175,22 +461,50 @@ def one_h1(body):
         return "<h2>" + m.group(1) + "</h2>"
     return re.sub(r"<h1>(.*?)</h1>", repl, body, flags=re.S)
 
-def page(slug, title, desc, body):
+
+def page(slug, title, desc, body, kicker=None, h1=None, lead=None):
+    """Render one v5 page and return its HTML. Nothing is written here."""
+    meta = PAGE_META.get(slug, {})
+    title = title or meta.get("title") or slug
+    desc = desc or meta.get("desc") or ""
+    kicker = kicker if kicker is not None else meta.get("kicker", title)
+    h1 = h1 if h1 is not None else meta.get("h1", title)
+    lead = lead if lead is not None else meta.get("lead", desc)
     body = one_h1(body)
-    old = [w for w in RETIRED if w in body]
-    if old:
-        sys.exit("%s: the approved Markdown still has retired wording %s; update the source copy first" % (slug, old))
+    body = re.sub(r"^<h1>.*?</h1>\n?", "", body, count=1, flags=re.S)
+    if slug == "registry":
+        body = re.sub(
+            r"^<blockquote><p><strong>Checked by SolWhale Labs</strong> ",
+            '<p class="note">',
+            body,
+            count=1,
+        )
+        body = body.replace("</p></blockquote>", "</p>", 1)
+    else:
+        body = re.sub(r"^<blockquote>.*?</blockquote>\n?", "", body, count=1, flags=re.S)
     header, footer = chrome()
-    nav = ('<nav class="cc-crumbs" aria-label="Breadcrumb"><a href="/contract-check/">Contract Check</a> '
-           '<span aria-hidden="true">/</span> <span>%s</span></nav>' % html.escape(title))
-    doc = (HEAD.format(title=html.escape(title), desc=html.escape(desc), slug=slug) + header +
-           '  <main id="main" class="section cc-doc">\n    <div class="wrap-narrow prose">\n' + nav + "\n" + body +
-           '\n      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a Contract Check</a></p>\n'
-           "    </div>\n  </main>\n" + footer +
-           '  <script src="/assets/theme-toggle.js" defer></script>\n</body>\n</html>\n')
-    d = OUT / slug
-    d.mkdir(parents=True, exist_ok=True)
-    (d / "index.html").write_text(doc)
+    hero = ('<section class="page-hero"><div class="wrap">'
+            '<span class="kicker">%s</span><h1>%s</h1><p class="lead">%s</p>'
+            "</div></section>" % (html.escape(kicker), html.escape(h1), html.escape(lead)))
+    main = (
+        '<main id="main">\n'
+        + hero + "\n"
+        + '<section class="section"><div class="wrap-narrow prose">'
+        + body
+        + "\n" + CC_BACK + "\n    \n</div></section>\n"
+        + "</main>"
+    )
+    doc = (
+        head(title, desc, slug)
+        + "<body>\n"
+        + '<a class="skip" href="#main">Skip to content</a>\n'
+        + "<!-- swl:header:start -->\n" + header + "\n<!-- swl:header:end -->\n"
+        + main + "\n"
+        + "<!-- swl:footer:start -->\n" + footer + "\n<!-- swl:footer:end -->\n"
+        + "</body>\n</html>\n"
+    )
+    return doc
+
 
 
 def section(text, start, end=None):
@@ -241,18 +555,32 @@ def main(src):
     src = Path(src)
     texts = {}
     for name, pre in EXPECTED.items():
-        b = (src / name).read_bytes()
+        src_name = SOURCE_NAMES.get(name, name)
+        b = (src / src_name).read_bytes()
         h = hashlib.sha256(b).hexdigest()
         ok = (h == pre) if len(pre) == 64 else h.startswith(pre)
         if not ok:
-            sys.exit("%s: sha256 %s does not match the approved %s" % (name, h, pre))
+            sys.exit("%s: sha256 %s does not match the approved %s" % (src_name, h, pre))
         texts[name] = b.decode("utf-8")
-        print(name, h[:8], "ok")
-    page("terms", "Tiers, prices and terms", "Contract Check tiers, prices, scope, refunds and privacy.", md(texts["TIERS.md"]))
-    page("process", "How a request works", "How we quote, how you pay, what happens next and what we decline.", md(texts["INTAKE.md"]))
-    page("report-template", "Report template", "The format every Contract Check report follows.", md(texts["REPORT-TEMPLATE.md"]))
-    page("sample-report", "Sample report", "A sample Contract Check report.", md(texts["SAMPLE-REPORT.md"]))
-    page("registry", "Registry", "Checked by SolWhale Labs: opt-in list of reviewed code.", registry(texts["REGISTRY-RULES.md"]))
+        print(src_name, h[:8], "ok")
+    docs = render_all(texts)
+    written, kept = publish(docs)
+    print("written:", ", ".join(written) or "none", "| redirect kept:", ", ".join(kept) or "none")
+
+
+def render_all(texts):
+    """All five pages in memory, in build order. Titles and heroes come from PAGE_META."""
+    def built(slug, body):
+        meta = PAGE_META[slug]
+        return page(slug, meta["title"], meta["desc"], body,
+                    kicker=meta["kicker"], h1=meta["h1"], lead=meta["lead"])
+    return {
+        "terms": built("terms", md(texts["TIERS.md"])),
+        "process": built("process", md(texts["INTAKE.md"])),
+        "report-template": built("report-template", md(texts["REPORT-TEMPLATE.md"])),
+        "sample-report": built("sample-report", md(texts["SAMPLE-REPORT.md"])),
+        "registry": built("registry", registry(texts["REGISTRY-RULES.md"])),
+    }
 
 
 if __name__ == "__main__":

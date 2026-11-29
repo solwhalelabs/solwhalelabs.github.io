@@ -109,14 +109,16 @@ class ContractCheckPage(unittest.TestCase):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()
         self.assertNotIn("missing comma", b)
         self.assertNotIn("repair only that", b)
-        self.assertIn("a90ab63b28b7cbb4f7f82a4297b1f38c9c9aa2ecbb775b64b6adcda25bf7593a", b)
+        self.assertIn("f1b1341c68a738376883976d96e768e326733f92c8d2cb9bb86d36de7a0fccfb", b)
         self.assertIn("e = json.loads(raw)", b)
 
     def test_approved_copy_versions(self):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()
-        for name, pre in {"TIERS.md": "ed3c8e20", "INTAKE.md": "b589b037", "REPORT-TEMPLATE.md": "063d4c8a",
-                          "SAMPLE-REPORT.md": "49fe193a",
-                          "REGISTRY-RULES.md": "a90ab63b28b7cbb4f7f82a4297b1f38c9c9aa2ecbb775b64b6adcda25bf7593a"}.items():
+        for name, pre in {"TIERS.md": "8e6c0929c50c33c7b77d6e3d9873d22226be95c65e7206c9b718258a5302b181",
+                          "INTAKE.md": "c73c31743d6c33b54f9d3d2a8a383fdb0eb0514b4f851878e1988e8e4676dac4",
+                          "REPORT-TEMPLATE.md": "4c6a32d069070f0a9b873eda4a5268c097b7c8d2307438f099cab1b0c1daf480",
+                          "SAMPLE-REPORT.md": "b9413b3c77de563c64188c9605106bbf085d7b4b654f848d573f9ad08e1837b7",
+                          "REGISTRY-RULES.md": "f1b1341c68a738376883976d96e768e326733f92c8d2cb9bb86d36de7a0fccfb"}.items():
             self.assertIn('"%s": "%s"' % (name, pre), b)
         for p in ("terms", "process", "report-template", "sample-report", "registry"):
             self.assertTrue((CC / p / "index.html").exists(), p)
