@@ -1222,6 +1222,6 @@ h1, h2, h3, h4 { color: #fff; }
 .x-tools .x-card:hover h3 { color: #fff; }
 .x-tools .x-card h3::after { content: " \2192"; color: var(--accent); }
 .x-sub { margin: 40px 0 14px; font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
-.x-card-price { margin: 0; font-size: 1.25rem; font-weight: 700; color: #fff; }
+.x-card .x-card-price { margin: 0; font-size: 1.25rem; font-weight: 700; color: #fff; }
 @media (max-width: 860px) { .x-tools .x-cards { grid-template-columns: 1fr; } }
 @media (min-width: 600px) and (max-width: 860px) { .x-tools .x-cards { grid-template-columns: 1fr 1fr; } }
