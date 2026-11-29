@@ -140,5 +140,35 @@ class AuditFixes(unittest.TestCase):
             self.assertNotIn("SolWhale Watch reports", p.read_text(encoding="utf-8"), p)
 
 
+class PhonePass(unittest.TestCase):
+    def hero(self):
+        return re.search(r'<section class="x-hero".*?</section>', HOME, re.S).group(0)
+
+    def test_what_we_check_is_in_the_hero(self):
+        hero = self.hero()
+        self.assertIn('<h2 id="wwc-title">What we check</h2>', hero)
+        self.assertIn('data-swl-check="home-mint">Check a token</a>', hero)
+        self.assertEqual(HOME.count('class="x-rows"'), 1)
+        self.assertNotIn('class="section x-tc"', HOME)
+        self.assertNotIn('class="x-trust"', HOME)
+
+    def test_tool_chips_under_the_check(self):
+        hero = self.hero()
+        chips = re.search(r'<nav class="x-chips".*?</nav>', hero, re.S).group(0)
+        for href in ("/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/reports/", "/learn/"):
+            self.assertIn('href="%s"' % href, chips)
+        self.assertLess(hero.index("x-check"), hero.index("x-chips"))
+        self.assertLess(hero.index("x-chips"), hero.index("x-wwc"))
+
+    def test_tools_group_first_on_phones(self):
+        self.assertIn('class="nav-group nav-group-tools"', HEADER)
+        self.assertIn(".site-nav .nav-group-tools { order: -1; }", (ROOT / "assets" / "site.css").read_text(encoding="utf-8"))
+
+    def test_service_worker_rules(self):
+        sw = (ROOT / "sw.js").read_text(encoding="utf-8")
+        for s in ("self.skipWaiting()", "self.clients.claim()", "caches.delete", "networkFirst", "staleWhileRevalidate", 'const CACHE = "swl-2026-11-29-r2"'):
+            self.assertIn(s, sw)
+
+
 if __name__ == "__main__":
     unittest.main()

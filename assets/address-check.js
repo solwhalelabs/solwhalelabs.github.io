@@ -39,7 +39,24 @@
     return b58len(v) === 32 ? v : null;
   }
 
+  // A "Check a token" link marked data-swl-check="<input id>": focus the box when it is empty,
+  // or submit its form (through the same check) when something is typed in it.
+  function wireCta(doc) {
+    var ctas = doc.querySelectorAll ? doc.querySelectorAll("[data-swl-check]") : [];
+    Array.prototype.forEach.call(ctas, function (a) {
+      a.addEventListener("click", function (ev) {
+        var input = doc.getElementById(a.getAttribute("data-swl-check"));
+        if (!input || !input.form) return;
+        ev.preventDefault();
+        if (String(input.value).trim() && input.form.requestSubmit) { input.form.requestSubmit(); return; }
+        input.focus();
+        if (input.scrollIntoView) input.scrollIntoView({ block: "center", behavior: "smooth" });
+      });
+    });
+  }
+
   function wire(doc) {
+    wireCta(doc);
     var forms = doc.querySelectorAll ? doc.querySelectorAll("form[data-swl-address]") : [];
     Array.prototype.forEach.call(forms, function (form) {
       var input = form.querySelector("input[name]");
