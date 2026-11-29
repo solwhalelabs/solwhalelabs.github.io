@@ -177,7 +177,7 @@
   function buildAll(r) {
     var items = selected(), owner = state.owner, sales = state.salesSnap;
     return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales, state.scan.rentFloor); });
+      return C.pack(items, owner).map(function (g) { return C.buildTx(g, owner, bh.value.blockhash, sales, state.scan.rentFloor, state.scan.solUsd); });
     });
   }
   function checkAll() {
@@ -233,7 +233,7 @@
       return p.then(function () {
         status("Transaction " + (i + 1) + " of " + groups.length + ": approve it in your wallet\u2026");
         return r.call("getLatestBlockhash", [{ commitment: "confirmed" }]).then(function (bh) {
-          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap, state.scan.rentFloor);
+          var tx = C.buildTx(g, owner, bh.value.blockhash, state.salesSnap, state.scan.rentFloor, state.scan.solUsd);
           // Must be the simulated transaction (only the blockhash differs), and must pass a fresh simulation now.
           return R.recheck(r, state.built[i].message, tx.message, owner).then(function () {
             var check = function (m) { C.verifyMessage(m, { owner: owner, items: g, fee: tx.fee.fee, allowComputeBudget: true }); };

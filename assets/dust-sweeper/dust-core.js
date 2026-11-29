@@ -449,10 +449,25 @@
     return groups;
   }
   // Build one unsigned message for a packed group, then check it against the allow-list.
-  function buildTx(group, owner, recentBlockhash, salesLamports, rentFloor) {
+  // The $1 rule, worked out again from the mint, the raw amount and the price, without trusting the row's flags
+  // (closable, needsBurn, usd). Throws for any burn worth more than $1 and for a widely held mint with no price.
+  function assertBurnAllowed(it, solUsd) {
+    var raw; try { raw = BigInt(it.amountRaw); } catch (e) { throw DustError("refused: token amount could not be read"); }
+    if (raw === 0n || it.mint === NATIVE_MINT) return;          // nothing to burn (wrapped SOL is unwrapped, never burned)
+    var price = COMMON[it.mint] ? commonUnitPrice(it.mint, solUsd) : okPrice(it.unitUsd);
+    if (COMMON[it.mint] && price === null) throw DustError("refused: " + COMMON[it.mint] + " is a widely traded token with no price read, so it is never burned here");
+    if (price === null) return;                                  // unknown token: allowed only by its own tick, after the warning
+    var usd = Number(uiAmount(raw, Number(it.decimals))) * price;
+    if (!(usd <= DUST_USD_MAX)) throw DustError("refused: worth about $" + (isFinite(usd) ? usd.toFixed(2) : "?") + "; this tool never burns tokens worth more than $1");
+  }
+  function buildTx(group, owner, recentBlockhash, salesLamports, rentFloor, solUsd) {
     if (!isPubkey(owner)) throw DustError("owner is not a Solana address");
-    // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction.
-    group.forEach(function (it) { if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here")); });
+    // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction,
+    // and the $1 rule is checked again here from the raw values.
+    group.forEach(function (it) {
+      if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here"));
+      assertBurnAllowed(it, solUsd);
+    });
     var f = feeFor(group, salesLamports, rentFloor);
     var ixs = instructionsFor(group, owner, f.fee);
     var msg = compileMessage(owner, ixs, recentBlockhash);
@@ -518,7 +533,7 @@
     PROGRAMS: { SYSTEM: SYSTEM_PROGRAM, TOKEN: TOKEN_PROGRAM, TOKEN_2022: TOKEN_2022_PROGRAM, ATA: ATA_PROGRAM,
       METADATA: METADATA_PROGRAM, COMPUTE_BUDGET: COMPUTE_BUDGET_PROGRAM },
     NATIVE_MINT: NATIVE_MINT, COMMON_MINTS: COMMON_MINTS, USD_STABLES: USD_STABLES, SOL_LSTS: SOL_LSTS, LST_SOL_RATE_MAX: LST_SOL_RATE_MAX,
-    commonUnitPrice: commonUnitPrice,
+    commonUnitPrice: commonUnitPrice, assertBurnAllowed: assertBurnAllowed,
     b58encode: b58encode, b58decode: b58decode, isPubkey: isPubkey, readAddressInput: readAddressInput,
     toBase64: toBase64, fromBase64: fromBase64, u64le: u64le, readU64le: readU64le,
     findProgramAddress: findProgramAddress, associatedTokenAddress: associatedTokenAddress,

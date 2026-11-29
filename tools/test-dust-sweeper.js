@@ -101,6 +101,38 @@ t("F2: every entry of the common list is covered: never burnable above $1, never
   }
 });
 
+// ---------- F4: buildTx works the $1 rule out again and ignores the row's flags ----------
+t("F4: 991,212 USDC with the row flags flipped (closable, dust, usd 0.5, price null) still throws in buildTx", () => {
+  const usdc = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+  const it = C.classify(acct({ i: 720, mint: usdc, amount: "991212000000" }), OWNER, MINT({ symbol: "USDC" }), 1);
+  Object.assign(it, { closable: true, group: "dust", usd: 0.5, unitUsd: null, needsBurn: true, disabledReason: null });
+  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$991212\.00; this tool never burns tokens worth more than \$1/);
+  Object.assign(it, { needsBurn: false, feeBase: false });   // even when the row claims no burn is needed
+  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$991212/);
+});
+t("F4: buildTx refuses unpriced common tokens and over-$1 LSTs whatever the row says; allows real dust", () => {
+  const jup = C.classify(acct({ i: 721, mint: JUP, amount: "1" }), OWNER, MINT({ symbol: "JUP" }), null);
+  Object.assign(jup, { closable: true, group: "dust", unitUsd: 0.000001, usd: 0 });
+  assert.throws(() => C.buildTx([jup], OWNER, BH, 5000000n, 650240n, 150), /refused: JUP is a widely traded token with no price read/);
+  const ms = C.classify(acct({ i: 722, mint: MSOL, amount: "1000000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), 225);
+  Object.assign(ms, { closable: true, unitUsd: 0 });
+  assert.throws(() => C.buildTx([ms], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$225\.00/);
+  assert.throws(() => C.buildTx([ms], OWNER, BH, 5000000n, 650240n, null), /no price read/);
+  const ok = C.classify(acct({ i: 723, mint: MSOL, amount: "1000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), 225);
+  assert.ok(ok.closable); assert.ok(C.buildTx([ok], OWNER, BH, 5000000n, 650240n, 150).message);
+  const usdc = C.classify(acct({ i: 724, mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", amount: "500000" }), OWNER, MINT({ symbol: "USDC" }), 1);
+  assert.ok(C.buildTx([usdc], OWNER, BH, 5000000n, 650240n, null).message, "0.5 USDC builds even with no SOL price");
+  const unk = C.classify(acct({ i: 725, amount: "1500000" }), OWNER, MINT(), null);   // unknown, non-common: allowed by its own tick
+  assert.ok(C.buildTx([unk], OWNER, BH, 5000000n, 650240n, 150).message);
+  Object.assign(unk, { unitUsd: 10 });                                              // a known price over $1 on a non-common row
+  assert.throws(() => C.buildTx([unk], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$15\.00/);
+});
+t("F4: the app passes the scan's SOL price to every buildTx call", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const calls = app.match(/C\.buildTx\([^;]*\)/g) || [];
+  assert.strictEqual(calls.length, 2); calls.forEach((c) => assert.ok(/state\.scan\.solUsd\)$/.test(c), c));
+});
+
 t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));
