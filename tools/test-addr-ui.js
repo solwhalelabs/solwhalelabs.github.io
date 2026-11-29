@@ -18,6 +18,10 @@ const cases = [
   ["0.999999", "1"], ["0", "0"], ["0.000001", "0.000001"], ["12345.6", "12,345.6"],
 ];
 for (const [i, o] of cases) assert.strictEqual(A.formatAmount(i), o, i);
+// CONTENT-AUDIT P1-13: large supplies in words
+for (const [i, o] of [["8402554700.741664", "8.40 billion"], ["8402554720.857273", "8.40 billion"], ["1000000", "1.00 million"], ["999999", "999,999"],
+  ["999999999.9", "1.00 billion"], ["12345678", "12.35 million"], ["555000000000000", "555.00 trillion"], ["42", "42"], ["0.5", "0.5"], ["x", "x"]])
+  assert.strictEqual(A.formatLarge(i), o, i);
 assert.strictEqual(A.fromBaseUnits("8402554700741664", 6), "8402554700.741664");
 assert.strictEqual(A.fromBaseUnits("2039280", 9), "0.00203928");
 assert.strictEqual(A.formatAmount(A.fromBaseUnits("2039280", 9)), "0.002039");
@@ -70,7 +74,7 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
   let ids = runTerminal({ getAccountInfo: { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: { supply: "8402554700741664", decimals: 6, mintAuthority: AUTH, freezeAuthority: null } } } } } });
   ids["term-addr"].value = USDC; ids["term-go"].listeners.click[0](); for (let i = 0; i < 6; i++) await tick();
   let text = ids["term-out"].textContent;
-  assert.ok(text.includes("Reported supply is 8,402,554,700.74 tokens, with 6 decimals."), text);
+  assert.ok(text.includes("Supply: 8.40 billion tokens, with 6 decimals."), text);
   assert.ok(!text.includes("8402554700.741664"));
   assert.ok(!text.includes(USDC) && !text.includes(AUTH), "no full 44-character address in visible text");
   assert.ok(text.includes("BJE5\u20265ruG") && text.includes("EPjF\u2026Dt1v"));
@@ -96,7 +100,7 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
     rpcCall: () => Promise.resolve([{ id: 1, result: 1 }, { id: 2, result: { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: [b64, "base64"] } } },
       { id: 3, result: { value: [{ confirmationStatus: "finalized", err: null }] } }]) });
   const mintRow = report.results.find((r) => r.item.value === USDC);
-  assert.strictEqual(mintRow.reason, "This address is a token mint. Supply: 8,402,554,720.86 tokens. Decimals: 6.");
+  assert.strictEqual(mintRow.reason, "This address is a token mint. Supply: 8.40 billion tokens. Decimals: 6.");
   global.document = doc;
   const mount = mk("div"); pc.render(report, mount);
   const vis = mount.textContent;

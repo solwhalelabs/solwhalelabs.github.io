@@ -320,7 +320,7 @@
             results.push({
               item: it,
               label: LABELS.MATCH,
-              reason: "This address is a token mint. Supply: " + (addrUi() ? addrUi().formatAmount(mint.supply) : mint.supply) + " tokens. Decimals: " + mint.decimals + ".",
+              reason: "This address is a token mint. Supply: " + (addrUi() ? addrUi().formatLarge(mint.supply) : mint.supply) + " tokens. Decimals: " + mint.decimals + ".",
               slot: slot,
               accountType: "mint",
               owner: acc.owner,

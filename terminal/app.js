@@ -96,7 +96,7 @@
     out.push("This address is a mint on the " + prog + " program.");
     var supply = fmtUi(info.supply, info.decimals);
     if (supply != null) {
-      out.push("Reported supply is " + U.formatAmount(supply) + " tokens, with " + String(info.decimals) + " decimals.");
+      out.push("Supply: " + U.formatLarge(supply) + " tokens, with " + String(info.decimals) + " decimals.");
     }
     if (info.mintAuthority) {
       out.push("A mint authority is set, so new tokens can still be minted. Mint authority: " + info.mintAuthority);

@@ -53,6 +53,24 @@
     return group(r[0]) + (f ? "." + f : "");
   }
 
+  // Supplies for people (CONTENT-AUDIT P1-13): "8402554700.741664" -> "8.40 billion"; under a million -> formatAmount.
+  function formatLarge(ui) {
+    var s = String(ui == null ? "" : ui).trim();
+    var m = /^(\d+)(?:\.(\d+))?$/.exec(s);
+    if (!m) return s;
+    var whole = m[1].replace(/^0+(?=\d)/, "");
+    var units = [[12, "trillion"], [9, "billion"], [6, "million"]];
+    for (var i = 0; i < units.length; i++) {
+      var k = units[i][0];
+      if (whole.length > k) {
+        var r = roundStr(whole.slice(0, whole.length - k), whole.slice(whole.length - k), 2);
+        if (r[0].length > 3 && i > 0) return "1.00 " + units[i - 1][1];   // 999.995 million rounds up to 1.00 billion
+        return group(r[0]) + "." + r[1] + " " + units[i][1];
+      }
+    }
+    return formatAmount(s);
+  }
+
   // Integer base units + decimals -> exact decimal string ("8402554700741664", 6 -> "8402554700.741664").
   function fromBaseUnits(raw, decimals) {
     var s = String(raw), d = Number(decimals);
@@ -85,7 +103,7 @@
     return elm;
   }
 
-  var api = { shortAddr: shortAddr, splitAddrs: splitAddrs, formatAmount: formatAmount, fromBaseUnits: fromBaseUnits, addrNodes: addrNodes, fill: fill };
+  var api = { shortAddr: shortAddr, splitAddrs: splitAddrs, formatAmount: formatAmount, formatLarge: formatLarge, fromBaseUnits: fromBaseUnits, addrNodes: addrNodes, fill: fill };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else global.SWLAddr = api;
 })(typeof window !== "undefined" ? window : this);
