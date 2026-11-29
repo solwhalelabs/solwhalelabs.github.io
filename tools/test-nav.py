@@ -131,6 +131,10 @@ class AuditFixes(unittest.TestCase):
         self.assertNotIn("holder concentration, LP burn and age", tools)
         self.assertNotIn("how its holders are spread", HOME)
 
+    def test_terminal_uses_the_standard_address_message(self):
+        js = (ROOT / "terminal" / "app.js").read_text(encoding="utf-8")
+        self.assertIn("Enter a Solana address, for example a token mint or wallet. Ethereum addresses aren't supported yet.", js)
+
     def test_one_product_name(self):
         for p in ROOT.rglob("*.html"):
             self.assertNotIn("SolWhale Watch reports", p.read_text(encoding="utf-8"), p)

@@ -158,7 +158,7 @@
     out.hidden = true;
     out.replaceChildren();
     if (!isPubkey(addr)) {
-      setStatus("That does not look like a Solana address. Paste a base58 address of 32 to 44 characters.");
+      setStatus("Enter a Solana address, for example a token mint or wallet. Ethereum addresses aren't supported yet.");
       return;
     }
     setStatus("Reading the account…");
