@@ -69,7 +69,13 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn("Solana on-chain data, read via Solana RPC.", body)
         self.assertIn("Lookups go from your browser to PublicNode's Solana RPC.", body)
         self.assertIn("Full scans go through our server to a Solana RPC provider; your address is not stored.", body)
-        self.assertIn("If that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
+        self.assertIn("if that service doesn't answer, the page runs a quick scan through PublicNode instead", body)
+        # S7b: one fine-print paragraph, method line first
+        fine = re.search(r'<p class="fine ds-method-all">(.*?)</p>', self.html, re.S).group(1)
+        self.assertTrue(fine.startswith('<span id="ds-method">Solana on-chain data, read via Solana RPC.</span>'))
+        for i in ("ds-scan-how", "ds-proxy", "ds-privacy"):
+            self.assertIn('id="%s"' % i, fine)
+            self.assertEqual(self.html.count('id="%s"' % i), 1)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         self.assertIn("Keep 100% of your reclaimed SOL", body)
         self.assertIn("about 0.0015 SOL as rent, more on older accounts", body)   # S6

@@ -195,10 +195,7 @@
       <li><strong>Burn and close of leftover tokens: 1%</strong> of the rent those accounts return, sent to SolWhale Labs in the same transaction and shown before you sign.</li>
       <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
     </ul>
-    <p class="fine" id="ds-method">Solana on-chain data, read via Solana RPC.</p>
-    <p class="fine" id="ds-scan-how">The full scan asks a Solana RPC provider, through our server, for every token account the wallet holds. If that service doesn't answer, the page runs a quick scan through PublicNode instead, covering widely held tokens and the wallet's recent transactions, and labels the result as a quick scan.</p>
-    <p class="fine" id="ds-proxy">Full scans go through our server to a Solana RPC provider; your address is not stored.</p>
-    <p class="fine" id="ds-privacy">Lookups go from your browser to PublicNode's Solana RPC.</p>
+    <p class="fine ds-method-all"><span id="ds-method">Solana on-chain data, read via Solana RPC.</span> <span id="ds-scan-how">The full scan asks a Solana RPC provider, through our server, for every token account the wallet holds; if that service doesn't answer, the page runs a quick scan through PublicNode instead, covering widely held tokens and the wallet's recent transactions, and labels the result as a quick scan.</span> <span id="ds-proxy">Full scans go through our server to a Solana RPC provider; your address is not stored.</span> <span id="ds-privacy">Lookups go from your browser to PublicNode's Solana RPC.</span></p>
     <div class="next-step">
       <p>Ready to see what your wallet holds?</p>
       <a class="btn btn-primary" href="#ds-start">Scan a wallet</a>

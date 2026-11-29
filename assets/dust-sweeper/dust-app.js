@@ -56,8 +56,9 @@
 
   // What this scan covered, in words: never "full" unless the full token-account list was read.
   function coverageText(res) {
-    var quick = "this scan checked " + R.COMMON_MINTS.length + " widely held tokens and the wallet's " + res.historyRead +
-      " most recent transactions through PublicNode and may miss older accounts.";
+    var quick = "this scan checked " + R.COMMON_MINTS.length + " widely held tokens " +
+      (res.historyRead > 0 ? "and the wallet's " + res.historyRead + " most recent transaction" + (res.historyRead === 1 ? "" : "s")
+        : "(no recent transactions were found)") + " through PublicNode and may miss older accounts.";
     if (res.full) return res.method === "full-proxy"
       ? "Full scan: every token account this wallet holds, listed through our server from a Solana RPC provider."
       : "Full scan: every token account this wallet holds, listed by " + (state.ep ? state.ep.label : "your RPC") + ".";

@@ -340,6 +340,16 @@ ta("proxy lists accounts but a mint read fails: that chunk is read from PublicNo
   const pn = net.log.filter((l) => l.url === PN && l.method === "getMultipleAccounts");
   assert.ok(pn.length > 0); pn.forEach((l) => assert.ok(l.n <= 10));
 });
+t("S7a: quick-scan wording with 0, 1 and many recent transactions", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
+  const fn = new Function("R", "state", body + "; return coverageText;")({ COMMON_MINTS: new Array(19) }, {});
+  const q = (h) => fn({ full: false, fallback: true, fallbackReason: "unreachable", historyRead: h });
+  assert.match(q(0), /checked 19 widely held tokens \(no recent transactions were found\) through PublicNode/);
+  assert.ok(!/\b0 most recent/.test(q(0)));
+  assert.match(q(1), /the wallet's 1 most recent transaction through/);
+  assert.match(q(100), /the wallet's 100 most recent transactions through/);
+});
 ta("app copy: a fallback scan never claims a full scan; full-proxy names our server and an RPC provider", async () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
   const body = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
