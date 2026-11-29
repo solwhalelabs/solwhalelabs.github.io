@@ -14,6 +14,11 @@ Usage:
                                               or does not say "Not financial advice" exactly once
 ROOT defaults to this repo. Pass other repo checkouts to check them against this repo's partials.
 Redirect stubs (<meta name="swl-page" content="redirect">) are skipped for the shell rules.
+The AutoCall web app under autocall/app/ is skipped too: it is a Vite SPA with its own
+CSS and React inline styles, framed by the thin v5 wrapper at autocall/index.html. That wrapper
+is still checked like every other page. The skip is path-only (autocall/app/), not a meta tag,
+so a stray embedded-app marker cannot drop shell checks on another page. This is narrower than
+exempting all of /autocall/.
 """
 import os, re, sys
 
@@ -44,11 +49,17 @@ def is_redirect(text):
     return 'name="swl-page" content="redirect"' in text
 
 
+def is_embedded_app(rel, text):
+    """Skip the framed AutoCall SPA by path only; the /autocall/ wrapper remains checked."""
+    rel = rel.replace(os.sep, "/")
+    return rel.startswith("autocall/app/")
+
+
 def write(root, parts):
     changed = 0
     for p in pages(root):
         t = open(p, encoding="utf-8").read()
-        if is_redirect(t):
+        if is_redirect(t) or is_embedded_app(os.path.relpath(p, root), t):
             continue
         n = t
         for name, body in parts.items():
@@ -64,7 +75,7 @@ def check(root, parts):
     for p in pages(root):
         rel = os.path.relpath(p, root)
         t = open(p, encoding="utf-8").read()
-        if is_redirect(t):
+        if is_redirect(t) or is_embedded_app(rel, t):
             continue
         for name, body in parts.items():
             found = block_re(name).findall(t)

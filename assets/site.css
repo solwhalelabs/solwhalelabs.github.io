@@ -1163,3 +1163,18 @@ h1, h2, h3, h4 { color: #fff; }
 .sys-grid .card-body ul { margin: 0; padding-left: 1.2em; }
 .sys-grid .card-body li { color: var(--text-2); margin: 0 0 var(--s-2); }
 .sys-grid .card-body .fine, .section .fine { margin-top: var(--s-7); }
+/* /autocall/ demo: same-origin SPA framed by the v5 wrapper. */
+.tool-embed {
+  display: block;
+  width: 100%;
+  border: 0;
+  height: 70vh;
+  min-height: 36rem;
+  background: var(--bg);
+}
+@media (max-width: 720px) {
+  .tool-embed {
+    height: 102rem;
+    min-height: 102rem;
+  }
+}

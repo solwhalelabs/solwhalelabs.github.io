@@ -20,7 +20,15 @@ Repository `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHub Pages: bran
 
 ## Retired pages
 
-GitHub Pages cannot send a server 301, so retired paths (`/autocall/`, `/sealbook/`, `/tabtally/` and their demos, `/solwhale-watch/`, `/solwhale-watch/tip/`, `/health-check/`, `/dust-sweeper/`, `/contract-check/terms/`, `/offline.html`) are small stub pages: a 0-second meta refresh, a `location.replace` from `assets/redirect.js`, a canonical link to the new page and `noindex`. They are not in the sitemap, nav or footer.
+GitHub Pages cannot send a server 301, so retired paths (`/autocall/web/`, `/sealbook/`, `/tabtally/` and their demos, `/solwhale-watch/`, `/solwhale-watch/tip/`, `/health-check/`, `/dust-sweeper/`, `/contract-check/terms/`, `/offline.html`) are small stub pages: a 0-second meta refresh, a `location.replace` from `assets/redirect.js`, a canonical link to the new page and `noindex`. They are not in the sitemap, nav or footer.
+
+## AutoCall demo
+
+`/autocall/` is a thin v5 shell (the shared header and footer, and only `/assets/site.css`) that frames the AutoCall web app at `/autocall/app/`. The demo is devnet only and read-only by default: markets and stats load without a wallet; a test wallet is opt-in and stays on devnet.
+
+The app is a Vite-built page with its own CSS and React inline styles, so `tools/site.py` skips HTML under `autocall/app/` only (path prefix, not a meta tag). The wrapper at `autocall/index.html` is still checked like every other page. That exemption is narrower than skipping all of `/autocall/`. To rebuild the app, set `PAGES_BASE=/autocall/app/` in the AutoCall repo and copy the output into `autocall/app/`.
+
+RPC: `https://api.devnet.solana.com` (CORS checked from Origin `https://solwhalelabs.com`). The app Content-Security-Policy `connect-src` allows only that origin, its `wss://` form, this site, and the Spark mUSDC faucet origin used after opt-in.
 
 ## Service worker
 

@@ -28,6 +28,7 @@ ALLOW = [
 SKIP_PATHS = [
     ("assets/LICENSES/", "third-party licence texts (Apache-2.0), reproduced word for word as the licence requires"),
     ("assets/wallet.js", "vendored, minified Wallet Standard bundle; matches are code identifiers, not copy"),
+    ("autocall/app/assets/", "Vite-built AutoCall SPA bundle; first-tier hits are library strings such as 'public key' and 'private key', not page copy. Wrapper copy at autocall/index.html is checked."),
 ]
 
 
