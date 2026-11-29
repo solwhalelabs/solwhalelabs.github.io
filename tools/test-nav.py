@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Grouped main menu, footer clean-up and the home Tools section.
+
+Run: python3 tools/test-nav.py
+"""
+import json
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+HEADER = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
+FOOTER = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
+HOME = (ROOT / "index.html").read_text(encoding="utf-8")
+
+GROUPS = {
+    "Products": [("SolWhale Token Report", "/reports/"), ("Wallet report", "/reports/"),
+                 ("Contract Check", "/contract-check/")],
+    "Tools": [("Token Check", "/sol-token-check/"), ("SolWhale Terminal", "/terminal/"),
+              ("Crypto post checker", "/post-checker/"),
+              ("SolWhale Watch scanner", "https://github.com/solwhalelabs/solwhale-watch"),
+              ("Contract Check registry", "/contract-check/registry/"),
+              ("AutoCall demo (devnet)", "/autocall/")],
+    "Learn": [("Learn hub", "/learn/")],
+    "Company": [("About", "/about/"), ("How we built it", "/how-we-built-it/"), ("Roadmap", "/roadmap/")],
+}
+
+
+def group_panels(html):
+    out = {}
+    for m in re.finditer(r'<button class="nav-group-btn" type="button" aria-expanded="false" '
+                         r'aria-controls="([^"]+)" id="([^"]+)">([^<]+)</button>\s*'
+                         r'<ul class="nav-panel" id="\1" aria-labelledby="\2">(.*?)</ul>', html, re.S):
+        out[m.group(3)] = re.findall(r'<a class="nav-link" href="([^"]+)"[^>]*>([^<]+)</a>', m.group(4))
+    return out
+
+
+class Header(unittest.TestCase):
+    def test_four_groups_in_order(self):
+        self.assertEqual(list(group_panels(HEADER)), ["Products", "Tools", "Learn", "Company"])
+
+    def test_each_link_in_its_group(self):
+        panels = group_panels(HEADER)
+        for g, items in GROUPS.items():
+            for label, href in items:
+                self.assertIn((href, label), panels[g], (g, label))
+
+    def test_every_page_carries_the_grouped_menu(self):
+        pages = [p for p in ROOT.rglob("index.html")
+                 if "swl:header:start" in p.read_text(encoding="utf-8")]
+        self.assertGreater(len(pages), 40)
+        for p in pages:
+            self.assertIn('aria-controls="nav-tools"', p.read_text(encoding="utf-8"), p)
+
+    def test_menu_script_handles_groups(self):
+        js = (ROOT / "assets" / "nav.js").read_text(encoding="utf-8")
+        self.assertIn(".nav-group-btn", js)
+        self.assertIn("aria-expanded", js)
+        self.assertIn("Escape", js)
+
+
+class Footer(unittest.TestCase):
+    def test_guides_removed(self):
+        self.assertNotIn('href="/guides/"', FOOTER)
+        self.assertNotIn(">Guides<", FOOTER)
+
+    def test_no_duplicate_links(self):
+        hrefs = re.findall(r'href="([^"]+)"', FOOTER)
+        dup = sorted({h for h in hrefs if hrefs.count(h) > 1} - {"/reports/"})
+        self.assertEqual(dup, [])
+
+    def test_nfa_once(self):
+        self.assertEqual(FOOTER.count("Not financial advice."), 1)
+
+
+class HomeTools(unittest.TestCase):
+    def setUp(self):
+        m = re.search(r'<section class="section x-tools".*?</section>', HOME, re.S)
+        self.assertIsNotNone(m)
+        self.sec = m.group(0)
+
+    def test_directly_below_hero(self):
+        hero_end = HOME.index("</section>", HOME.index('class="x-hero'))
+        self.assertEqual(HOME.index('<section class="section x-tools"'),
+                         HOME.index("<section", hero_end))
+
+    def test_tool_cards(self):
+        for label, href in GROUPS["Tools"]:
+            self.assertRegex(self.sec, r'<a class="x-card" href="%s"[^>]*><h3>%s</h3>' %
+                             (re.escape(href), re.escape(label)))
+
+    def test_product_prices_match_config(self):
+        cc = json.loads((ROOT / "contract-check" / "config.json").read_text(encoding="utf-8"))
+        quick = [t for t in cc["tiers"] if t["id"] == "cc_quick"][0]["prices"]["USDC"]
+        self.assertEqual(quick, "49.00")
+        for label, price in [("SolWhale Token Report", "3 USDC"), ("Wallet report", "5 USDC"),
+                             ("Contract Check", "from 49 USDC")]:
+            self.assertRegex(self.sec, r'<h3>%s</h3><p class="x-card-price">%s</p>' %
+                             (re.escape(label), re.escape(price)))
+        self.assertIn("Written by our AI review system, not an independent audit firm.", self.sec)
+
+    def test_old_family_section_gone(self):
+        self.assertNotIn("fam-title", HOME)
+
+
+if __name__ == "__main__":
+    unittest.main()

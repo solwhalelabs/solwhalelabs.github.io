@@ -46,6 +46,8 @@ class PostCheckerPage(unittest.TestCase):
         # Relaunch 30 Nov: the post checker is listed in the sitemap and the main nav.
         self.assertEqual(self.sitemap.count("<loc>https://solwhalelabs.com/post-checker/</loc>"), 1)
         self.assertEqual(self.header.count('href="/post-checker/"'), 1)
+        tools_panel = re.search(r'<ul class="nav-panel" id="nav-tools".*?</ul>', self.header, re.S).group(0)
+        self.assertIn('<a class="nav-link" href="/post-checker/">Crypto post checker</a>', tools_panel)
 
     def test_method_line_exact_and_once_visible(self):
         vis = visible_text(self.html)

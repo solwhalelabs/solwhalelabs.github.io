@@ -17,6 +17,29 @@
     });
     window.addEventListener("resize", function () { if (window.innerWidth >= 920) setOpen(false); });
   }
+  // Grouped menu: each group button opens its panel. On phones every group starts open inside the
+  // menu sheet; on wider screens one panel opens at a time and closes on Escape or an outside click.
+  var groups = header.querySelectorAll(".nav-group-btn");
+  var wide = window.matchMedia ? window.matchMedia("(min-width: 920px)") : { matches: true };
+  function setGroup(b, open) { b.setAttribute("aria-expanded", open ? "true" : "false"); }
+  function resetGroups() { for (var g = 0; g < groups.length; g++) setGroup(groups[g], !wide.matches); }
+  for (var g = 0; g < groups.length; g++) {
+    groups[g].addEventListener("click", function (e) {
+      var b = e.currentTarget, open = b.getAttribute("aria-expanded") !== "true";
+      if (wide.matches) for (var k = 0; k < groups.length; k++) if (groups[k] !== b) setGroup(groups[k], false);
+      setGroup(b, open);
+    });
+  }
+  resetGroups();
+  if (wide.addEventListener) wide.addEventListener("change", resetGroups);
+  document.addEventListener("keydown", function (e) {
+    if (e.key !== "Escape" || !wide.matches) return;
+    for (var k = 0; k < groups.length; k++) if (groups[k].getAttribute("aria-expanded") === "true") { setGroup(groups[k], false); groups[k].focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (!wide.matches || (nav && nav.contains(e.target))) return;
+    for (var k = 0; k < groups.length; k++) setGroup(groups[k], false);
+  });
   var path = location.pathname;
   var links = header.querySelectorAll(".nav-link");
   for (var i = 0; i < links.length; i++) {

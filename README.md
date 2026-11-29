@@ -36,4 +36,4 @@ RPC: `https://api.devnet.solana.com` (CORS checked from Origin `https://solwhale
 
 ## Tests
 
-Run every suite with `for t in tools/test-*.py; do python3 "$t" || break; done`, `node tools/test-post-checker-extract.js` and `node tools/test-address-check.js`: Contract Check (page and generator), services, security reviews, about, Learn, How we built it, the ecosystem, sources and roadmap pages, Terminal, the post checker, and the home page address box.
+Run every suite with `for t in tools/test-*.py; do python3 "$t" || break; done`, `node tools/test-post-checker-extract.js` and `node tools/test-address-check.js`: Contract Check (page and generator), services, security reviews, about, Learn, How we built it, the ecosystem, sources and roadmap pages, Terminal, the post checker, the grouped menu, footer and home Tools section, and the home page address box.
