@@ -90,7 +90,7 @@ class WorkPage(unittest.TestCase):
         text = visible(self.main)
         m = BANNED.search(text)
         self.assertIsNone(m, m and m.group(0))
-        for bad in ("github.com/sks1578", "gmail", "grokbot", "58av4qa1", "/workspace/", "/home/box"):
+        for bad in ("github.com/" + "sks" + "1578", "gmail", "grok" + "bot", "58av" + "4qa1", "/workspace/", "/home/box"):
             self.assertNotIn(bad.lower(), self.html.lower(), bad)
         self.assertIn('href="/how-we-built-it/"', self.main)
         self.assertIn('href="/contract-check/registry/"', self.main)

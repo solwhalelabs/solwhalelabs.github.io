@@ -21,7 +21,7 @@ GROUPS = {
     "Tools": [("Dust Sweeper", "/dust-sweeper/"), ("Token Check", "/sol-token-check/"), ("SolWhale Terminal", "/terminal/"),
               ("Crypto post checker", "/post-checker/"), ("All tools", "/tools/"), ("Request a tool", "/request/")],
     "Resources": [("Learn", "/learn/"), ("Guides", "/guides/"), ("Contract Check registry", "/contract-check/registry/")],
-    "Company": [("About", "/about/"), ("Our work", "/work/"), ("How we built it", "/how-we-built-it/"), ("Roadmap", "/roadmap/")],
+    "Company": [("About", "/about/"), ("News", "/news/"), ("Our work", "/work/"), ("How we built it", "/how-we-built-it/"), ("Roadmap", "/roadmap/")],
 }
 TOOL_CARDS = GROUPS["Tools"][:4]   # the home Tools section shows the four tools, not the menu's extra links
 
