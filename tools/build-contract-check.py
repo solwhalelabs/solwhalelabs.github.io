@@ -477,7 +477,7 @@ SITE_COPY += [
     (", and late payments are handled by hand.", ". " + LATE_NEW),
     # P0-5: sample report, one disclosure, no "new team" line
     ("<p>This is a showcase of the SolWhale Contract Check report format. We reviewed source-available code ourselves, without being asked. Aave did not ask for it, has not seen it, and has no connection to us or to this document. It is <strong>not</strong> a client report, and it is not a client testimonial. We are a new team with no client track record. Nothing in this sample",
-     "<p>Sample: we reviewed Aave V4&rsquo;s published code on our own initiative; Aave did not request it. Nothing in this sample"),
+     "<p>Sample: we reviewed Aave V4&rsquo;s published code on our own initiative; Aave did not request or endorse it. Nothing in this sample"),
     ("<li>Severity is a judgement. We are a new team with no client track record.</li>", "<li>Severity is a judgement.</li>"),
     # P1-14: plain process copy
     ("We do not take orders by email. The form asks for:", "Requests go through the form, so we get everything we need. The form asks for:"),
@@ -555,7 +555,7 @@ REGISTRY_RULES_NEW = ('<h2>Registry rules</h2>\n'
                       '<aside class="card cc-sample-note"><div class="card-body"><div class="card-top"><span class="badge">Sample, unsolicited</span></div>'
                       "<h2>Aave V4 position managers (sample, not a registry entry)</h2>"
                       "<p>We reviewed Aave V4&rsquo;s published code on our own initiative, at commit <code>cdacec5</code>, on 28 Nov 2026. "
-                      "Aave did not request it, so it is not a registry entry. Result: no Medium or higher findings in the reviewed scope; 4 Informational notes.</p>"
+                      "Aave did not request or endorse it, so it is not a registry entry. Result: no Medium or higher findings in the reviewed scope; 4 Informational notes.</p>"
                       '<p><a href="/contract-check/sample-report/">Read the sample review</a></p></div></aside>\n')
 
 

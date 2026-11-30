@@ -208,5 +208,16 @@ class ContractCheckPage(unittest.TestCase):
         self.assertIn("plain USDC transfer on Solana", home)
 
 
+class AaveSampleLine(unittest.TestCase):
+    def test_one_neutral_aave_line_per_page(self):
+        # r5 Safety F (CEO): the Aave sample keeps "did not request or endorse", once per page, and no other endorse line.
+        import re as _re
+        root = Path(__file__).resolve().parent.parent
+        for rel, line in (("contract-check/registry/index.html", "Aave did not request or endorse it, so it is not a registry entry."),
+                          ("contract-check/sample-report/index.html", "on our own initiative; Aave did not request or endorse it.")):
+            html = (root / rel).read_text(encoding="utf-8")
+            self.assertEqual(html.count(line), 1, rel)
+            self.assertEqual(len(_re.findall("endorse", html, _re.I)), 1, rel)
+
 if __name__ == "__main__":
     sys.exit(unittest.main())
