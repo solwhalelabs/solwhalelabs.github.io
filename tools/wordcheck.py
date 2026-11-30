@@ -34,7 +34,7 @@ SKIP_PATHS = [
 
 COPY_WORDS = re.compile(r"\b(safe|safety|safely|profits?|profitable|guarantee\w*|audit(?:s|ed|ing|ors?)?|insider|verified|unverified|beta|mainnet-beta)\b", re.I)
 # The exact Contract Check line is required wording; its 'audit' is not a claim. Removed before the copy tier runs.
-COPY_EXEMPT = ["Written by our AI review system, not an independent audit firm."]
+COPY_EXEMPT = ["Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."]   # r6 (CEO 03:00): the one Contract Check AI line
 # Exact sentences allowed on one page only (same list as build-contract-check.py EXEMPT_COPY_BY_SLUG):
 # a registry removal rule that says the client must not claim a guarantee; it is not a claim by us.
 COPY_EXEMPT_BY_PATH = {

@@ -7,7 +7,7 @@ import os, re, struct, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LINE = "Written by our AI review system, not an independent audit firm."
+LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
 REDDIT = "https://www.reddit.com/user/SolWhaleLabs/"
 SKIP = ("autocall/app/", "_partials/")
 
@@ -118,8 +118,11 @@ class Audit10(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex">', (ROOT / "security-reviews" / "index.html").read_text())
 
     def test_one_disclaimer_on_the_form_and_one_in_terms(self):
-        hits = {rel: t.count("AI review system") for rel, t in pages() if "AI review system" in t}
-        self.assertEqual(hits, {"contract-check/index.html": 1, "terms/index.html": 1})
+        # r6 (CEO 03:00, REPORT-r5 P1-4): one AI line, worded the same everywhere it appears; the old wording is gone.
+        self.assertEqual([rel for rel, t in pages() if "AI review system" in t], [])
+        hits = {rel: t.count(LINE) for rel, t in pages() if LINE in t}
+        self.assertEqual(hits, {"contract-check/index.html": 1, "terms/index.html": 1, "contract-check/process/index.html": 1,
+                                "contract-check/sample-report/index.html": 1, "contract-check/registry/index.html": 1})
         self.assertIn("<li>%s</li>" % LINE, (ROOT / "contract-check" / "index.html").read_text())
         self.assertIn("<p>%s</p>" % LINE, (ROOT / "terms" / "index.html").read_text())
 

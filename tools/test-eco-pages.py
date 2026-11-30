@@ -5,7 +5,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITEMAP = ROOT / "sitemap.xml"
-CC_LINE = "Written by our AI review system, not an independent audit firm."
+CC_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
 BANNED = re.compile(
     r"\b(free|public|coming soon|proprietary|insider|exclusive|internal|"
     r"private|in development|safe|safety|safely|profits?|profitable|"

@@ -38,8 +38,10 @@ DOC_TITLES = {"TIERS.md": "the tiers page", "INTAKE.md": "the process page", "RE
               "REGISTRY-RULES.md": "the registry rules", "SAMPLE-REPORT.md": "the sample report"}
 ROOT = Path(__file__).resolve().parent.parent
 # Phase A copy (29 Nov 2026) that replaces older wording in the approved Markdown for the registry entry.
-REVIEWER = "Written by our AI review system"
-ENTRY_DISCLAIMER = "Written by our AI review system, not an independent audit firm"
+# r6 (CEO 03:00, REPORT-r5 P1-4): one AI line everywhere (checkout terms, Terms, process, sample, registry entry).
+AI_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
+REVIEWER = "SolWhale Labs"
+ENTRY_DISCLAIMER = AI_LINE[:-1]   # the entry template adds the full stop
 OUT_OF_SCOPE_FIX = ("The reviewer is an AI agent that our team operates, not an independent firm.",
                     "The review was written by our AI review system.")
 # Older wording that must never come back on a page. The build stops instead of writing it.
@@ -166,7 +168,7 @@ PAGE_META = {
     "process": {
         "kicker": "How a request works",
         "h1": "From request to written report",
-        "lead": "Send the form, pay a fixed price in USDC, and get written findings by email. This page covers quotes, payment, delivery and what we decline.",
+        "lead": "Send the form, pay a fixed price in USDC, and get written findings by email. This page covers quotes, payment, delivery and what we decline. " + AI_LINE,
         "title": "How a Contract Check request works",
         "desc": "How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.",
     },
@@ -180,7 +182,7 @@ PAGE_META = {
     "sample-report": {
         "kicker": "Sample report",
         "h1": "Sample Contract Check report: Aave V4 position managers",
-        "lead": "An example of the report you receive, in the same format every Contract Check follows.",
+        "lead": "An example of the report you receive, in the same format every Contract Check follows. " + AI_LINE,
         "title": "Sample Contract Check report",
         "desc": "A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.",
     },
@@ -224,6 +226,7 @@ OLD_PRODUCT_NAMES = (
 )
 EXEMPT_COPY = (
     "Written by our AI review system, not an independent audit firm",
+    "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm",
 )
 # Exact sentences allowed only on the named page.
 EXEMPT_COPY_BY_SLUG = {
@@ -457,11 +460,12 @@ SITE_COPY = [
     ("<li>The phrase above sits next to the exact disclaimer: Written by our AI review system, not an independent audit firm.</li>", ""),
     ("<strong>Reviewer:</strong> Written by our AI review system", "<strong>Reviewer:</strong> SolWhale Labs"),
     (" Written by our AI review system, not an independent audit firm.", ""),
+    ("Written by our AI review system, not an independent audit firm.", ""),   # r6: any line-start leftover; AI_LINE is placed by PAGE_META and the entry
     (" SOL checkout is not available right now.", ""),
     (" The review was written by our AI review system.", ""),
     ("For work done by this team: <strong>Written by our AI review system</strong>.", "For work done by this team: <strong>SolWhale Labs</strong>."),
     # Safety audit-10 nit: "AI-assisted review team" reads too close to a banned phrase; name the method, not a team.
-    ("SolWhale Labs (AI-assisted review team)", "SolWhale Labs, with AI-assisted review"),
+    ("SolWhale Labs (AI-assisted review team)", "SolWhale Labs with AI-assisted review"),   # r6: same words as AI_LINE
     # CEO r3: every "Reviewed by SolWhale Labs" is a visibly clickable link to how a Contract Check works.
     ('<strong>Reviewed by SolWhale Labs</strong>, linked to', '<strong>' + REVIEWED_LINK + '</strong>, linked to'),
     ('<a href="/contract-check/process/">Reviewed by SolWhale Labs</a>', REVIEWED_LINK),
@@ -574,6 +578,9 @@ def site_copy(doc, slug=None):
         doc = clean_report_template(doc)
     if slug == "registry":
         doc = registry_fix(doc)
+    if slug == "process":
+        # r6 (CEO 03:00, REPORT-r5 P2-6): on its own page the badge would link to itself; point it to the registry.
+        doc = doc.replace(REVIEWED_LINK, REVIEWED_LINK.replace('href="/contract-check/process/"', 'href="/contract-check/registry/"'))
     return doc
 
 

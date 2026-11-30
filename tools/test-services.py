@@ -9,7 +9,7 @@ INDEX = ROOT / "index.html"
 SITEMAP = ROOT / "sitemap.xml"
 BANNED = re.compile(r"\b(safe|safety|audit|proprietary|reliability|public)\b", re.I)
 # Phase A: the exact Contract Check line near the buy button is required wording, so it is not a banned-word hit.
-CC_LINE = "Written by our AI review system, not an independent audit firm."
+CC_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
 
 class ServicesPage(unittest.TestCase):
     def setUp(self):

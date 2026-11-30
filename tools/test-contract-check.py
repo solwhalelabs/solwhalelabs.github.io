@@ -10,9 +10,9 @@ from pathlib import Path
 CC = Path(__file__).resolve().parent.parent / "contract-check"
 # Phase A wording: the exact AI-review line and the approved refund wording.
 DISCLAIMER = "I accept the Contract Check terms above."
-CC_LINE = "Written by our AI review system, not an independent audit firm."
+CC_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
 TERMS = [
-    "Written by our AI review system, not an independent audit firm.",
+    "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.",
     "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
     # r4 (CONTENT-AUDIT P0-4, P1-14): no accounts, no "handled by hand"; overpayments credited, as before.
     "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
@@ -64,8 +64,9 @@ class ContractCheckPage(unittest.TestCase):
 
     def test_labels_and_copy(self):
         h = self.html
-        # audit-10 P1-4: the exact line once on this page, in the form terms; once more in /terms/.
-        self.assertEqual(h.count("AI review system"), 1)
+        # r6 (CEO 03:00, REPORT-r5 P1-4): the one AI line, once on this page, in the form terms.
+        self.assertEqual(h.count(CC_LINE), 1)
+        self.assertNotIn("AI review system", h)
         self.assertIn("<li>" + CC_LINE + "</li>", h)
         self.assertNotIn("SOL checkout is not available", h)
         self.assertIn("Pay in USDC on Solana. The payment session is valid for 24 hours.", h)
@@ -105,7 +106,9 @@ class ContractCheckPage(unittest.TestCase):
             for m in re.finditer(r"Reviewed by SolWhale Labs", t):
                 hits += 1
                 before = t[max(0, m.start() - 80):m.start()]
-                self.assertTrue(before.endswith('<a class="swl-reviewed" href="/contract-check/process/">'), "%s: %r" % (rel, before[-80:]))
+                # r6: on the process page itself the badge points to the registry instead of to itself.
+                target = "/contract-check/registry/" if rel == "contract-check/process/index.html" else "/contract-check/process/"
+                self.assertTrue(before.endswith('<a class="swl-reviewed" href="%s">' % target), "%s: %r" % (rel, before[-80:]))
         self.assertGreaterEqual(hits, 4)   # r4: the registry rules SOP (one badge) was replaced by two plain lines
         css = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
         rule = re.search(r"a\.swl-reviewed, \.cc-wording a\.swl-reviewed[^{]*\{([^}]*)\}", css).group(1)
@@ -123,6 +126,7 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotIn("AI review system", r)
         self.assertIn("4093f5b3628d7512a46bda1cac5f456f57055e12", r)
         self.assertIn('<a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a>', r)
+        self.assertIn("Reviewed by SolWhale Labs</a></strong>. " + CC_LINE + "</p>", r)   # r6: the one AI line on the entry
         self.assertNotIn("guarantee of safety", r)
         self.assertNotIn("EXAMPLE", r)
         self.assertNotIn("Sample, not a client", r)
@@ -206,6 +210,14 @@ class ContractCheckPage(unittest.TestCase):
         home = (CC.parent / "index.html").read_text()
         self.assertNotIn("USDC or SOL", home)
         self.assertIn("plain USDC transfer on Solana", home)
+
+
+class ProcessBadge(unittest.TestCase):
+    def test_process_badge_points_to_the_registry(self):
+        # r6 (CEO 03:00, REPORT-r5 P2-6): on /contract-check/process/ the badge goes to the registry, not to itself.
+        p = (CC / "process" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<a class="swl-reviewed" href="/contract-check/registry/">Reviewed by SolWhale Labs</a>', p)
+        self.assertNotIn('class="swl-reviewed" href="/contract-check/process/"', p)
 
 
 class AaveSampleLine(unittest.TestCase):
