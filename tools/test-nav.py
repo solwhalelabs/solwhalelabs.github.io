@@ -82,6 +82,18 @@ class Footer(unittest.TestCase):
             self.assertNotIn("Want holders", t, rel)
             self.assertNotIn("Want its age", t, rel)
 
+    def test_x_handle_is_solwhalelabs(self):
+        # r9 (CEO 09:24): the X handle is @solwhalelabs; the old handle does not redirect, so it must not appear in anything served.
+        self.assertIn('<li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs on X</a></li>', FOOTER)
+        old = "sks" + "1578"
+        for p in ROOT.rglob("*"):
+            if p.is_file() and p.suffix in (".html", ".json", ".xml", ".txt", ".js", ".md", ".webmanifest") and ".git" not in p.parts and "tools" not in p.parts:
+                self.assertNotIn(old, p.read_text(encoding="utf-8", errors="ignore"), p)
+        for page in ROOT.rglob("index.html"):
+            t = page.read_text(encoding="utf-8")
+            if 'name="twitter:site"' in t:
+                self.assertIn('<meta name="twitter:site" content="@solwhalelabs">', t, page)
+
     def test_youtube_in_footer_and_contact(self):
         # r5 (CEO decision 6): the channel URL Marketing sent, exactly; no placeholder.
         url = "https://www.youtube.com/@solwhalelabs"

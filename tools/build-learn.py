@@ -59,7 +59,7 @@ def json_ld(name: str, description: str, canon: str) -> str:
                 "url": "https://solwhalelabs.com/",
                 "logo": "https://solwhalelabs.com/favicon.png",
                 "email": "support@solwhalelabs.com",
-                "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578", "https://www.reddit.com/user/SolWhaleLabs/"],
+                "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs", "https://www.reddit.com/user/SolWhaleLabs/"],
             },
             {
                 "@type": "WebPage",
@@ -101,8 +101,8 @@ def page(title: str, description: str, path: str, main: str, scripts: list[str],
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:site" content="@sks1578">
-<meta name="twitter:creator" content="@sks1578">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="%s">
 <meta name="twitter:description" content="%s">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
