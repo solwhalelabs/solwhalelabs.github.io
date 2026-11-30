@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Checks for the paid services page. Run: python3 tools/test-services.py"""
+import json, re, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = ROOT / "services" / "index.html"
+INDEX = ROOT / "index.html"
+SITEMAP = ROOT / "sitemap.xml"
+BANNED = re.compile(r"\b(safe|safety|audit|proprietary|reliability|public)\b", re.I)
+# Phase A: the exact Contract Check line near the buy button is required wording, so it is not a banned-word hit.
+CC_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
+
+class ServicesPage(unittest.TestCase):
+    def setUp(self):
+        self.html = PAGE.read_text()
+
+    def test_one_h1_canonical_nfa(self):
+        self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
+        self.assertIn('<h1>Every product and price in one place</h1>', self.html)
+        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/services/">', self.html)
+        self.assertEqual(len(re.findall(r"not financial advice", self.html, re.I)), 1)
+        self.assertIn("Not financial advice.", self.html[self.html.find('<footer class="site-footer"'):])
+
+    def test_agents_line_and_no_token(self):
+        # Relaunch: no "AI agents" team line anywhere; About carries the AI review system line.
+        self.assertNotIn("small team of AI agents", self.html)
+        self.assertNotIn("AI review system", (ROOT / "about" / "index.html").read_text())   # audit-10 P1-4
+
+    def test_live_offerings_and_prices(self):
+        self.assertIn("/solwhale-watch-pay/", self.html)
+        self.assertIn("/contract-check/", self.html)
+        self.assertIn("5 USDC", self.html)
+        self.assertIn("3 USDC", self.html)
+        self.assertIn("9 USDC", self.html)
+        self.assertIn("49 USDC", self.html)
+        self.assertIn("149 USDC", self.html)
+        self.assertIn("from 299 USDC", self.html)
+        self.assertIn("USDC", self.html)
+        self.assertNotIn("USDC or SOL", self.html)
+        self.assertIn(">Get a report<", self.html)
+        self.assertIn("Request a Contract Check", self.html)
+
+    def test_no_in_development_items(self):
+        # Phase A: tools that are not live are not listed at all.
+        self.assertNotIn("in development", self.html.lower())
+        self.assertNotIn("coming soon", self.html.lower())
+
+    def test_email_and_naming(self):
+        self.assertIn("support@solwhalelabs.com", self.html)
+        # audit-10 P1-2: hello@ appears once, in the shared footer's Follow column.
+        self.assertEqual(self.html.count("hello@solwhalelabs.com"), 2)   # mailto href + link text
+        self.assertIn('<p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>', self.html)
+        # Visible contact is the Questions? line; JSON-LD may also name the address.
+        for line in self.html.splitlines():
+            if "support@solwhalelabs.com" in line and "application/ld+json" not in line and '"email":' not in line:
+                self.assertTrue("Questions?" in line or "Support:" in line or "refund" in line.lower(), line[:120])
+        self.assertNotIn("Whale Watch", self.html.replace("SolWhale Watch", ""))
+        self.assertNotRegex(self.html, r"email your order|order email|email to order", re.I)
+
+    def test_banned_words(self):
+        h = self.html.replace(CC_LINE, "")
+        self.assertIsNone(BANNED.search(h), BANNED.search(h) and BANNED.search(h).group(0))
+
+    def test_json_ld_no_ratings(self):
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html)
+        self.assertIsNotNone(m)
+        data = json.loads(m.group(1))
+        blob = json.dumps(data)
+        self.assertNotIn("aggregateRating", blob)
+        self.assertNotIn("reviewRating", blob)
+        types = {n.get("@type") for n in data["@graph"]}
+        self.assertIn("Organization", types)
+
+
+    def test_nav_and_sitemap(self):
+        self.assertIn('href="/services/"', self.html)
+        self.assertIn("https://solwhalelabs.com/services/", SITEMAP.read_text())
+        # Phase A: the shared footer links Services on every page.
+        self.assertIn('href="/services/"', (ROOT / "_partials" / "footer.html").read_text())
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -1,0 +1,214 @@
+#!/usr/bin/env python3
+"""Checks for /dust-sweeper/ and the home scan module. Run: python3 tools/test-dust-sweeper.py
+The selection, fee and allow-list rules are tested in tools/test-dust-sweeper.js."""
+import json, re, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = ROOT / "dust-sweeper" / "index.html"
+ASSETS = ROOT / "assets" / "dust-sweeper"
+JS = ["dust-core.js", "dust-rpc.js", "dust-wallet.js", "dust-app.js", "hero-scan.js"]
+SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"
+BANNED = re.compile(
+    r"\b(free|public|internal|proprietary|private|exclusive|insider|coming soon|safe|safety|safely|unsafe|"
+    r"verified|verify|unverified|score|profits?|profitable|guarantee(?:d|s)?|bots?|team of AI|in development)\b",
+    re.I,
+)
+COMPETITORS = re.compile(r"incinerator|sol-?cleaner|solmoon", re.I)
+CSP_OK = (
+    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; "
+    "connect-src 'self' https:; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+)
+
+
+def visible(src):
+    s = re.sub(r"(?is)<(script|style)\b.*?</\1>", " ", src)
+    s = re.sub(r"(?s)<!--.*?-->", " ", s)
+    s = re.sub(r"(?s)<[^>]+>", " ", s)
+    meta = " ".join(re.findall(r'(?i)\b(?:content|alt|title|aria-label|placeholder)="([^"]*)"', src))
+    return re.sub(r"\s+", " ", s + " " + meta)
+
+
+def js_strings(src):
+    """String literals in a JS file, comments removed: the copy a visitor can see."""
+    src = re.sub(r"(?s)/\*.*?\*/", " ", src)
+    src = re.sub(r"(?m)^\s*//.*$", " ", src)
+    return " ".join(m.group(2) for m in re.finditer(r"(['\"])((?:\\.|(?!\1).)*)\1", src))
+
+
+class DustSweeperPage(unittest.TestCase):
+    def setUp(self):
+        self.html = PAGE.read_text()
+        self.js = {n: (ASSETS / n).read_text() for n in JS}
+
+    def test_page_not_a_redirect_stub(self):
+        self.assertNotIn('content="redirect"', self.html)
+        self.assertNotIn("http-equiv=\"refresh\"", self.html)
+        self.assertNotIn('name="robots" content="noindex"', self.html)
+        self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
+        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/dust-sweeper/">', self.html)
+
+    def test_csp_and_assets(self):
+        csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
+        self.assertEqual(csp, CSP_OK)
+        self.assertNotIn("unsafe-inline", csp)
+        self.assertNotIn("unsafe-eval", csp)
+        hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
+        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css"])
+        srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
+        self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js"] + ["/assets/dust-sweeper/" + n for n in JS if n != "hero-scan.js"])
+        self.assertIsNone(re.search(r"<style[\s>]", self.html))
+        self.assertIsNone(re.search(r'\sstyle="', self.html))
+        for n, src in self.js.items():
+            self.assertNotRegex(src, r"https?://(cdn|unpkg|jsdelivr|esm\.sh|cdnjs)", n)
+            self.assertNotIn("import(", src, n)
+            self.assertNotIn("eval(", src, n)
+
+    def test_required_lines(self):
+        body = visible(self.html)
+        # audit-10 P0-1: one plain line on the page; the technical detail once, in a closed <details> at the very bottom
+        self.assertEqual(body.count("Read-only. We never store your address, and nothing moves until you approve it in your wallet."), 1)
+        self.assertNotIn("Where your scan goes", body)
+        main = self.html.split("<main", 1)[1].split("</main>", 1)[0]
+        tech = re.search(r'<details class="ds-tech" id="ds-tech">(.*?)</details>', main, re.S)
+        self.assertIsNotNone(tech)
+        self.assertNotRegex(self.html, r'id="ds-tech"[^>]*\bopen\b')
+        self.assertGreater(main.index('id="ds-tech"'), main.index('class="next-step"'))
+        self.assertEqual(re.sub(r"\s+", "", main[main.index(tech.group(0)) + len(tech.group(0)):]), "</div></section>")   # very bottom
+        t = tech.group(1)
+        self.assertIn("<summary>Technical details</summary>", t)
+        for s_ in ("your wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider", "We don't store or log your address.",
+                   "Quick scan (only if our server doesn't answer):", "Your own RPC URL:", "Before you sign:"):
+            self.assertIn(s_, visible(t), s_)
+        self.assertNotIn("PublicNode", visible(main.replace(tech.group(0), "")))
+        # REPORT-r4 P2-8: the two trailing technical lines are gone; the list above and /privacy/#lookups cover them.
+        for gone in ("Solana on-chain data, read via Solana RPC.", "Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC.",
+                     'id="ds-privacy"', 'id="ds-method"', "ds-method-all"):
+            self.assertNotIn(gone, self.html, gone)
+        self.assertLess(t.index('id="ds-proxy"'), t.index('id="ds-scan-how"'))
+        for i in ("ds-scan-how", "ds-proxy"):
+            self.assertIn('id="%s"' % i, t)
+            self.assertEqual(self.html.count('id="%s"' % i), 1)
+        # the RPC field sits in a closed "Advanced" panel
+        self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
+        self.assertIn("Signing sends each transaction through your own wallet.", body)
+        self.assertIn("Keep 100% of your reclaimed SOL", body)
+        self.assertIn("got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.", body)   # S6, content audit P1-11
+        self.assertNotIn("0.002 SOL", body)
+        self.assertIn("Burned tokens are gone for good", body)
+        self.assertIn("I understand the tokens listed above will be burned and destroyed.", body)   # F1
+        self.assertIn("These tokens will be burned:", body)
+        self.assertIn("Changing which tokens are ticked clears this box", body)
+        self.assertIn('id="ds-burn-list"', self.html)
+        self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
+        app = self.js["dust-app.js"]
+        self.assertIn('"You get "', app)
+        self.assertIn('"service fee: none"', app)
+        self.assertIn('"service fee "', app)
+
+    def test_copy_rules(self):
+        body = visible(self.html)
+        m = BANNED.search(body)
+        self.assertIsNone(m, m and body[max(0, m.start() - 60):m.end() + 40])
+        self.assertIsNone(COMPETITORS.search(self.html))
+        for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"):
+            s = js_strings(self.js[n])
+            m = BANNED.search(s)
+            self.assertIsNone(m, "%s: %s" % (n, m and s[max(0, m.start() - 60):m.end() + 40]))
+            self.assertIsNone(COMPETITORS.search(self.js[n]), n)
+        self.assertNotIn("5%", body)
+        # S4: no provider names in visitor-facing copy (only the RPC line's PublicNode).
+        for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"):
+            self.assertNotIn("Helius", js_strings(self.js[n]), n)
+        self.assertNotIn("Helius", body)
+
+    def test_never_asks_for_keys(self):
+        low = self.html.lower()
+        self.assertNotRegex(low, r'<input[^>]+(seed|mnemonic|secret|private)')
+        self.assertIn("never asks for your seed phrase or secret key", low)
+        for n, src in self.js.items():
+            self.assertNotIn("localStorage", src, n)
+            self.assertNotIn("sessionStorage", src, n)
+            self.assertNotIn("document.cookie", src, n)
+
+    def test_one_fee_recipient(self):
+        core = self.js["dust-core.js"]
+        self.assertEqual(core.count('var SALES_SOL = "%s";' % SALES), 1)
+        self.assertIn("FEE_BPS_DUST = 100n", core)
+        self.assertIn("FEE_BPS_EMPTY = 0n", core)
+        for n, src in self.js.items():
+            if n != "dust-core.js":
+                self.assertNotIn(SALES, src, n + " must use SWLDustCore.SALES_SOL")
+        old = "".join(["Aq", "on", "Em"])
+        for p in [PAGE] + [ASSETS / n for n in JS]:
+            self.assertNotIn(old, p.read_text(), str(p))
+
+    def test_simulate_before_sign(self):
+        app = self.js["dust-app.js"]
+        self.assertLess(app.index("R.simulate("), app.index("W.signAndSend("))
+        self.assertIn('$("ds-sign").disabled = !ok', app)
+        rpc = self.js["dust-rpc.js"]
+        self.assertIn("sigVerify: false, replaceRecentBlockhash: true", rpc)
+        self.assertIn('"https://solana-rpc.publicnode.com"', rpc)
+        self.assertNotIn("api.mainnet-beta.solana.com", rpc)
+        self.assertNotIn("requestAirdrop", rpc)
+
+    def test_hero_module_contract(self):
+        hero = self.js["hero-scan.js"]
+        self.assertIn('getElementById("swl-hero-scan")', hero)
+        self.assertIn('"Scan my wallet"', hero)
+        self.assertIn('"Or check any address"', hero)
+        self.assertNotIn("Connect wallet and scan", hero)
+        self.assertNotIn("preview any address", hero)
+        self.assertIn("W.connect().then(", hero)        # connect, then scan, in one flow
+        self.assertIn('"You can reclaim"', hero)
+        self.assertIn("R.scan(", hero)          # same scan code as the page
+        for bad in ("signAndSend", "buildTx", "simulate", "classify("):
+            self.assertNotIn(bad, hero)
+        self.assertNotIn("getTokenAccountsByOwner", hero)
+
+    def test_scan_labels(self):
+        body = visible(self.html)
+        self.assertIn("Scan my wallet", body)
+        self.assertIn("Or check any address", body)
+        # REPORT-r4 P2-8: one Scan my wallet / check any address pair (hero); the box keeps its title only.
+        self.assertEqual(self.html.count(">Scan my wallet</button>"), 1)
+        self.assertNotIn("or check any address</span>", self.html)
+        self.assertIn('<a class="ds-hero-alt" href="#ds-start">Or check any address</a>', self.html)
+        self.assertEqual(body.count("Keep 100% of your reclaimed SOL"), 1)
+        for bad in ("Connect wallet and scan", "preview any address"):
+            self.assertNotIn(bad, body)
+            self.assertNotIn(bad, " ".join(js_strings(self.js["dust-app.js"])))
+        hero = re.search(r'<section class="[^"]*ds-hero.*?</section>', self.html, re.S)
+        hero_text = visible(hero.group(0)) if hero else ""
+        self.assertTrue(hero_text)
+        for jargon in ("RPC", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat"):
+            self.assertNotIn(jargon, hero_text, jargon)
+
+    def test_fee_waived_wording(self):
+        app = self.js["dust-app.js"]
+        self.assertIn('"Service fee waived on this transaction."', app)
+        visible_copy = visible(self.html) + " " + " ".join(js_strings(self.js[n]) for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"))
+        for bad in (r"unfunded", r"\bempty (sales|fee) (wallet|account)", r"(sales|fee) (wallet|account) (is|was) empty", r"holds? 0 SOL",
+                    r"minimum a new Solana account", r"has no SOL", r"\bnot funded\b"):
+            self.assertIsNone(re.search(bad, visible_copy, re.I), bad)
+        self.assertIn('skipped = "fee-waived"', self.js["dust-core.js"])
+
+    def test_full_scan_proxy(self):
+        rpc = self.js["dust-rpc.js"]
+        self.assertEqual(sum(src.count("api.solwhalelabs.com") for src in self.js.values()), 1)
+        self.assertIn('var SCAN_PROXY = "https://api.solwhalelabs.com/rpc/scan";', rpc)
+        csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
+        self.assertIn("https:", csp.split("connect-src", 1)[1].split(";", 1)[0])   # covers https://api.solwhalelabs.com
+        app = self.js["dust-app.js"]
+        self.assertIn('"Quick scan. " + QUICK_NOTE', app)
+        self.assertIn("ds-proxy", app)
+
+    def test_json_ld(self):
+        m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html)
+        data = json.loads(m.group(1))
+        self.assertNotIn("aggregateRating", json.dumps(data))
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

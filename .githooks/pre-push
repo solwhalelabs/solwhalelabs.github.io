@@ -1,0 +1,7 @@
+#!/bin/sh
+# Blocks a push when a banned word is in published files or a page drifts from the shared shell.
+# Enable once per clone: git config core.hooksPath .githooks
+set -e
+root="$(git rev-parse --show-toplevel)"
+python3 "$root/tools/wordcheck.py" "$root"
+python3 "$root/tools/site.py" --check "$root"

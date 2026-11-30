@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How to use a Solana explorer | SolWhale Labs</title>
+<meta name="description" content="An explorer shows one of three page types: a transaction, a wallet, or a token mint. Paste the right kind of address into the search bar.">
+<link rel="canonical" href="https://solwhalelabs.com/learn/explorers/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="How to use a Solana explorer | SolWhale Labs">
+<meta property="og:description" content="An explorer shows one of three page types: a transaction, a wallet, or a token mint. Paste the right kind of address into the search bar.">
+<meta property="og:url" content="https://solwhalelabs.com/learn/explorers/">
+<meta property="og:image" content="https://solwhalelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sks1578">
+<meta name="twitter:creator" content="@sks1578">
+<meta name="twitter:title" content="How to use a Solana explorer | SolWhale Labs">
+<meta name="twitter:description" content="An explorer shows one of three page types: a transaction, a wallet, or a token mint. Paste the right kind of address into the search bar.">
+<meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]},{"@type":"WebPage","name":"How to use a Solana explorer","url":"https://solwhalelabs.com/learn/explorers/","description":"An explorer shows one of three page types: a transaction, a wallet, or a token mint. Paste the right kind of address into the search bar.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Learn","item":"https://solwhalelabs.com/learn/"},{"@type":"ListItem","position":3,"name":"How to use a Solana explorer","item":"https://solwhalelabs.com/learn/explorers/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- swl:header:start -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-h)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups">
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
+          <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
+            <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
+            <li><a class="nav-link" href="/services/">Prices</a></li>
+          </ul>
+        </li>
+        <li class="nav-group nav-group-tools">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
+          <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
+            <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
+            <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
+            <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
+          <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
+            <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
+            <li><a class="nav-link" href="/sources/">Data sources</a></li>
+            <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
+            <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-company" id="nav-company-btn">Company</button>
+          <ul class="nav-panel" id="nav-company" aria-labelledby="nav-company-btn">
+            <li><a class="nav-link" href="/about/">About</a></li>
+            <li><a class="nav-link" href="/work/">Our work</a></li>
+            <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
+            <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
+            <li><a class="nav-link" href="/contact/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
+    </nav>
+    <div id="swl-wallet" class="hdr-wallet"></div>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+<script src="/assets/nav.js"></script>
+<script src="/assets/wallet.js" defer></script>
+<!-- swl:header:end -->
+<main id="main">
+    <article class="guide wrap-narrow">
+      <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/learn/">Learn</a> <span aria-hidden="true">/</span> <span>How to use a Solana explorer</span></nav>
+      <h1 id="guide-title">How to use a Solana explorer</h1>
+      <p class="lead">An explorer shows one of three page types: a transaction, a wallet, or a token mint. Paste the right kind of address into the search bar.</p>
+      <p>A block explorer is a website that reads Solana through <a href="/learn/rpc/">RPC</a> and lays out accounts and transactions so a person can inspect them. Solana Explorer, Solscan and SolanaFM are widely used examples. They read the same chain, but they do not always label fields in the same place, so it is worth learning one well and checking a second if something is unclear.</p><p>The search bar accepts more than one kind of input, and you get a different page for each:</p><ul><li><strong>A transaction signature</strong> opens that transaction: instructions, balance changes, fee, slot and status.</li><li><strong>A wallet address</strong> opens that account: SOL balance, token accounts and recent signatures.</li><li><strong>A mint address</strong> opens the token: supply, decimals, authorities, and often holders or metadata.</li></ul><p>If you paste a mint into a tool that expects a wallet, or the other way around, the page will look wrong. Check the page type before you trust what you are reading. For a walk-through of a token page, see <a href="/guides/how-to-check-a-solana-token-before-buying/">how to check a Solana token</a>. For a wallet page, see <a href="/guides/how-to-check-a-solana-wallet/">how to check a Solana wallet</a>.</p>
+      <section class="learn-quiz" aria-labelledby="quiz-title">
+      <h2 id="quiz-title">Quick check</h2>
+      <p class="learn-quiz-lead">A few short questions on this topic. Choose one answer for each. Your choices stay on this page; nothing is sent or stored.</p>
+      <noscript><p>These questions work when JavaScript is on. You can still use the explainer above.</p></noscript>
+      <ol class="learn-quiz-list">
+      <li class="learn-quiz-item" data-answer="1">
+        <p class="learn-quiz-prompt">You paste a transaction signature into an explorer. What should you land on?</p>
+        <div class="learn-quiz-choices" role="group" aria-label="Question 1">
+          <button type="button" class="learn-quiz-choice">A mint’s authority page</button>
+          <button type="button" class="learn-quiz-choice">That transaction’s details</button>
+          <button type="button" class="learn-quiz-choice">A validator list</button>
+        </div>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>A signature identifies one transaction. A mint or wallet address would open a different page type.</p>
+      </li>
+      <li class="learn-quiz-item" data-answer="0">
+        <p class="learn-quiz-prompt">You want to read a token’s mint and freeze authority. What do you paste?</p>
+        <div class="learn-quiz-choices" role="group" aria-label="Question 2">
+          <button type="button" class="learn-quiz-choice">The token’s mint address</button>
+          <button type="button" class="learn-quiz-choice">Any holder’s casual display name</button>
+          <button type="button" class="learn-quiz-choice">A random transaction fee</button>
+        </div>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Authorities live on the mint. The mint address is what identifies the token, not its name or ticker.</p>
+      </li>
+      <li class="learn-quiz-item" data-answer="1">
+        <p class="learn-quiz-prompt">Do all explorers lay out the same fields in the same place?</p>
+        <div class="learn-quiz-choices" role="group" aria-label="Question 3">
+          <button type="button" class="learn-quiz-choice">Yes, the layout is identical everywhere</button>
+          <button type="button" class="learn-quiz-choice">No. They read the same chain but can group fields differently</button>
+          <button type="button" class="learn-quiz-choice">Only Solana Explorer can show freeze authority</button>
+        </div>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>The data comes from the chain. Labels and menus differ, which is why a second explorer can help.</p>
+      </li>
+      <li class="learn-quiz-item" data-answer="1">
+        <p class="learn-quiz-prompt">Why does pasting the wrong kind of address matter?</p>
+        <div class="learn-quiz-choices" role="group" aria-label="Question 4">
+          <button type="button" class="learn-quiz-choice">The network will charge a higher fee</button>
+          <button type="button" class="learn-quiz-choice">You may be reading a wallet page when you meant a token page, or the other way around</button>
+          <button type="button" class="learn-quiz-choice">The explorer will change the mint</button>
+        </div>
+        <p class="learn-quiz-explain"><span class="learn-quiz-verdict"></span>Each input type opens a different page. Confirm you are on a token, wallet or transaction page before you draw a conclusion.</p>
+      </li>
+      </ol>
+      <p class="learn-quiz-result" role="status" aria-live="polite" hidden></p>
+      <button type="button" class="btn btn-outline learn-quiz-retry" hidden>Try again</button>
+    </section>
+      <nav class="learn-related" aria-label="Related topics">
+      <h2>Related topics</h2>
+      <ul>
+        <li><a href="/learn/transactions/">How a Solana transaction works</a></li>
+        <li><a href="/learn/mints/">Token mints and mint addresses</a></li>
+        <li><a href="/learn/rpc/">What Solana RPC is</a></li>
+      </ul>
+    </nav>
+      <section class="learn-sources" aria-labelledby="sources-title">
+      <h2 id="sources-title">Sources</h2>
+      <ul>
+        <li>Solana Explorer: <a href="https://explorer.solana.com" rel="noopener noreferrer">https://explorer.solana.com</a></li>
+        <li>Solana docs: <a href="https://solana.com/docs" rel="noopener noreferrer">https://solana.com/docs</a></li>
+      </ul>
+    </section>
+      <p>Written by SolWhale Labs.</p>
+    </article>
+
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2>Products</h2>
+      <ul>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
+        <li><a href="/contract-check/">Contract Check</a></li>
+        <li><a href="/services/">Prices</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/sol-token-check/">Token Check</a></li>
+        <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/ecosystem/">Solana ecosystem</a></li>
+        <li><a href="/sources/">Data sources</a></li>
+        <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
+        <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/work/">Our work</a></li>
+        <li><a href="/tip/">Tip jar</a></li>
+        <li><a href="/how-we-built-it/">How we built it</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+    </div>
+    <div class="footer-col">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="https://x.com/sks1578" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
+        <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+  </div>
+  <div class="footer-art" aria-hidden="true"></div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/learn-quiz.js" defer></script>
+</body>
+</html>

@@ -3,45 +3,229 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SolWhale Labs: upgrading</title>
-<meta name="robots" content="noindex, nofollow">
-<meta name="description" content="SolWhale Labs is being upgraded and will be back shortly. Questions go to support@solwhalelabs.com.">
-<meta name="theme-color" content="#6a2ee0">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MCA0MCI+PGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJzd2wtZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzdiM2ZlNCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzEwYzk4MyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxyZWN0IHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgcng9IjExIiBmaWxsPSJ1cmwoI3N3bC1nKSIvPjxnIGZpbGw9IiNmZmYiPjxjaXJjbGUgY3g9IjE3IiBjeT0iOS41IiByPSIxLjkiLz48Y2lyY2xlIGN4PSIxMy42IiBjeT0iMTEuNiIgcj0iMS41Ii8+PGNpcmNsZSBjeD0iMjAuNCIgY3k9IjExLjYiIHI9IjEuNSIvPjxwYXRoIGQ9Ik03IDIzLjVjMC01IDQuNC04LjMgMTAuNi04LjMgNS4zIDAgOC43IDIuNiA5LjkgNS42bDMuNi0zYy45LS44IDIuMi4xIDEuOCAxLjJsLTEuNSAzLjkgMS42IDRjLjQgMS4yLS45IDItMS44IDEuMmwtMy44LTMuMWMtMS40IDMuNi01LjQgNS44LTEwLjQgNS44QzEwLjYgMzAuOCA3IDI3LjggNyAyMy41eiIvPjwvZz48Y2lyY2xlIGN4PSIxMi4zIiBjeT0iMjIuMiIgcj0iMS4zIiBmaWxsPSIjM2IxZDhmIi8+PC9zdmc+">
-<style>
-:root{--bg:#ffffff;--bg-soft:#f6f5fd;--surface:#ffffff;--line:#e4e3ef;--text:#13111f;--text-2:#3d3a52;--muted:#5f5b78;--primary:#6a2ee0;--primary-hover:#5a22c9;--on-primary:#ffffff;--link:#5a22c9;
---shadow-md:0 10px 30px -12px rgba(44,22,110,.22),0 2px 6px rgba(19,17,31,.05);
---grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.14),transparent 60%);
---font:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root{--bg:#0b1020;--bg-soft:#0f1629;--surface:#121a2e;--line:#24304a;--text:#eef1f8;--text-2:#c9d0e0;--muted:#a2acc2;--primary:#14f195;--primary-hover:#6dffc0;--on-primary:#04170e;--link:#6dffc0;
---shadow-md:0 14px 34px -14px rgba(0,0,0,.7),0 2px 6px rgba(0,0,0,.3);
---grad:radial-gradient(900px 480px at 85% 0%,rgba(153,69,255,.24),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(20,241,149,.12),transparent 60%)}}
-*{box-sizing:border-box}
-html,body{margin:0;height:100%}
-body{font-family:var(--font);color:var(--text);background:var(--bg);background-image:var(--grad);background-attachment:fixed;display:flex;align-items:center;justify-content:center;padding:24px;-webkit-font-smoothing:antialiased;line-height:1.5}
-main{width:100%;max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:24px;box-shadow:var(--shadow-md);padding:56px 48px;text-align:center}
-.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--text);font-weight:700;font-size:1.125rem;letter-spacing:-.01em;margin-bottom:36px}
-.brand svg{width:44px;height:44px;flex:none}
-h1{font-size:clamp(1.75rem,3.2vw + 1rem,2.4rem);line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
-.lead{font-size:1.125rem;color:var(--text-2);margin:0 0 32px}
-.contact{font-size:1rem;color:var(--muted);margin:0 0 28px}
-.contact a{color:var(--link);font-weight:600;text-decoration:none;border-bottom:1px solid currentColor}
-.contact a:hover,.contact a:focus-visible{color:var(--primary-hover)}
-.x{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;background:var(--primary);color:var(--on-primary);font-weight:600;text-decoration:none;transition:background-color .15s ease,transform .15s ease}
-.x:hover,.x:focus-visible{background:var(--primary-hover);transform:translateY(-1px)}
-.x svg{width:16px;height:16px;fill:currentColor}
-a:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
-@media (max-width:480px){main{padding:40px 24px;border-radius:20px}.brand{margin-bottom:28px}.lead{margin-bottom:26px}}
-@media (prefers-reduced-motion:reduce){.x{transition:none}.x:hover{transform:none}}
-</style>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Clean Up Solana Dust and Reclaim Rent | SolWhale Labs</title>
+<meta name="description" content="What Solana dust is, why empty token accounts hold a refundable deposit, how closing them returns SOL, and the risks to check before you clean up.">
+<link rel="canonical" href="https://solwhalelabs.com/guides/clean-up-dust-and-reclaim-rent-solana-wallet/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Clean Up Solana Dust and Reclaim Rent | SolWhale Labs">
+<meta property="og:description" content="What Solana dust is, why empty token accounts hold a refundable deposit, how closing them returns SOL, and the risks to check before you clean up.">
+<meta property="og:url" content="https://solwhalelabs.com/guides/clean-up-dust-and-reclaim-rent-solana-wallet/">
+<meta property="og:image" content="https://solwhalelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@sks1578">
+<meta name="twitter:creator" content="@sks1578">
+<meta name="twitter:title" content="Clean Up Solana Dust and Reclaim Rent | SolWhale Labs">
+<meta name="twitter:description" content="What Solana dust is, why empty token accounts hold a refundable deposit, how closing them returns SOL, and the risks to check before you clean up.">
+<meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/sks1578","https://www.reddit.com/user/SolWhaleLabs/"]},{"@type":"TechArticle","headline":"Solana Dust Cleaner: Clean Up Dust and Reclaim Rent","name":"Solana Dust Cleaner: Clean Up Dust and Reclaim Rent","description":"What Solana dust is, why empty token accounts hold a refundable deposit, how closing them returns SOL, and the risks to check before you clean up.","url":"https://solwhalelabs.com/guides/clean-up-dust-and-reclaim-rent-solana-wallet/","inLanguage":"en","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"mainEntityOfPage":"https://solwhalelabs.com/guides/clean-up-dust-and-reclaim-rent-solana-wallet/"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How much SOL do I get back for closing a token account?","acceptedAnswer":{"@type":"Answer","text":"The deposit is returned in full. For a standard 165-byte token account the Solana docs give 0.00148844 SOL at the rate of October 2026, and the rate is being reduced in stages, so check the current value with getMinimumBalanceForRentExemption."}},{"@type":"Question","name":"Can I close a token account that still has tokens in it?","acceptedAnswer":{"@type":"Answer","text":"Not normally. The balance must be zero first. Wrapped SOL accounts are the documented exception."}},{"@type":"Question","name":"Should I burn dust tokens?","acceptedAnswer":{"@type":"Answer","text":"Burning is permanent, so look at what a token is before you burn it, and only sign transactions you understand. Burning one token does not touch your other tokens, but a transaction from a site you do not trust can do much more than it claims."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://solwhalelabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Solana Dust Cleaner: Clean Up Dust and Reclaim Rent","item":"https://solwhalelabs.com/guides/clean-up-dust-and-reclaim-rent-solana-wallet/"}]}]}</script>
 </head>
 <body>
-<main>
-<a class="brand" href="/" aria-label="SolWhale Labs home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" aria-hidden="true"><defs><linearGradient id="swl-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-g)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale Labs</span></a>
-<h1>We&rsquo;re upgrading SolWhale Labs.</h1>
-<p class="lead">Back shortly.</p>
-<p class="contact">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
-<a class="x" href="https://x.com/sks1578" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>SolWhale Labs on X</a>
+<a class="skip" href="#main">Skip to content</a>
+<!-- swl:header:start -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-h)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups">
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
+          <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
+            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
+            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
+            <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
+            <li><a class="nav-link" href="/services/">Prices</a></li>
+          </ul>
+        </li>
+        <li class="nav-group nav-group-tools">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
+          <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
+            <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
+            <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
+            <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
+          <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
+            <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
+            <li><a class="nav-link" href="/sources/">Data sources</a></li>
+            <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
+            <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-company" id="nav-company-btn">Company</button>
+          <ul class="nav-panel" id="nav-company" aria-labelledby="nav-company-btn">
+            <li><a class="nav-link" href="/about/">About</a></li>
+            <li><a class="nav-link" href="/work/">Our work</a></li>
+            <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
+            <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
+            <li><a class="nav-link" href="/contact/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
+    </nav>
+    <div id="swl-wallet" class="hdr-wallet"></div>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+<script src="/assets/nav.js"></script>
+<script src="/assets/wallet.js" defer></script>
+<!-- swl:header:end -->
+<main id="main">
+    <article class="guide wrap-narrow">
+      <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>Solana Dust Cleaner: Clean Up Dust and Reclaim Rent</span></nav>
+<h1 id="guide-title">Solana Dust Cleaner: Clean Up Dust and Reclaim Rent</h1>
+<p class="lead">If your wallet has years of activity, it probably holds a pile of leftover token accounts: empty ones from old swaps, and tiny balances (&quot;dust&quot;) of tokens you never wanted. A Solana dust cleaner is any tool or routine that tidies these up, and the useful part is that closing an account can give SOL back. This guide explains what is really being returned, what the numbers are according to the Solana docs, and what to check before you close or burn anything.</p>
+<h2 id="why-a-token-account-holds-sol">Why a token account holds SOL</h2>
+<p>On Solana, a wallet does not hold tokens directly. Each token you hold sits in its own token account, and every account must hold a minimum balance of SOL to stay on the network. The Solana docs describe this as a refundable deposit, not a fee: nothing is deducted over time, and the full balance comes back when the account is closed. The runtime and RPC methods still call it the &quot;rent-exempt minimum&quot;, which is why people say &quot;rent&quot;.</p>
+<p>The minimum is (128 + data size in bytes) multiplied by a rate in lamports per byte (1 SOL is 1,000,000,000 lamports). The docs give these figures at the rate in force when they were written (October 2026, 5,080 lamports per byte):</p>
+<ul>
+<li>A standard token account (165 bytes): 1,488,440 lamports, which is 0.00148844 SOL.</li>
+<li>A Token-2022 associated token account (170 bytes): 1,513,840 lamports.</li>
+</ul>
+<p>So each account you close returns roughly 0.0015 SOL at that rate. Please do not hard-code that number. The docs say the rate is being lowered in stages (SIMD-0437), and to call <code>getMinimumBalanceForRentExemption</code> for the current value. We asked a Solana RPC node on 29 November 2026 and it returned 1,488,440 lamports for a 165-byte account, matching the docs. Further reductions may follow, so check the current value before you rely on a figure. An account created earlier holds the deposit paid when it was created.</p>
+<h2 id="what-dust-is">What &quot;dust&quot; is</h2>
+<p>Dust is a small leftover balance. Common sources:</p>
+<ul>
+<li>A swap that left a tiny remainder of a token.</li>
+<li>Tokens sent to your address without you asking.</li>
+<li>Old positions you never closed.</li>
+</ul>
+<p>Dust is harmless to hold, but each balance keeps a token account open, and each open account keeps a deposit locked.</p>
+<h2 id="how-closing-works">How closing works</h2>
+<p>The Solana docs describe closing a token account as deleting it and sending all of its lamports, including the refundable minimum, to a destination account. The rules that matter:</p>
+<ul>
+<li><strong>The token balance must be zero.</strong> An account with a balance cannot be closed until the balance is gone.</li>
+<li><strong>Wrapped SOL is the exception.</strong> Wrapped SOL token accounts can be closed with a balance to recover the underlying SOL.</li>
+<li><strong>The owner or the close authority signs</strong> and chooses where the SOL goes. The account that paid to create an associated token account does not automatically get the SOL back.</li>
+<li><strong>A frozen account can still be closed</strong> if its balance is zero.</li>
+</ul>
+<p>For a tiny leftover balance, the route is to get it to zero first. You can send it elsewhere, swap it, or burn it. Burning permanently reduces the account balance and the token&#x27;s total supply by the same amount. The native SOL mint does not support burning; the docs say to close the account instead.</p>
+<h2 id="a-careful-routine">A careful routine</h2>
+<p>1. <strong>List your token accounts.</strong> Use a block explorer to open your own address and look at the token accounts you hold. Note which are empty and which hold dust. 2. <strong>Separate empty from dust.</strong> Empty accounts can be closed directly. Dust has to be moved or burned first. 3. <strong>Check what each token is.</strong> An odd token might be worth something to you, or might be an NFT or a position you want to keep. Look before you burn. Burning cannot be undone. 4. <strong>Be wary of unknown tokens you did not ask for.</strong> Do not click links in their names or descriptions, and do not &quot;claim&quot; or approve anything on a site you reached from them. 5. <strong>Use a tool you trust, and read each prompt.</strong> A cleanup is just a transaction that you sign. The signing screen should show closing accounts or burning tokens and nothing else. Never share your recovery phrase with anyone, for any reason. 6. <strong>Start small.</strong> Close a couple of empty accounts first and check that the SOL arrived.</p>
+<h2 id="where-a-solana-dust-cleaner-can-disappoint">Where a Solana dust cleaner can disappoint</h2>
+<ul>
+<li><strong>The refund is small.</strong> At roughly 0.0015 SOL per account, the total is modest unless you have many accounts.</li>
+<li><strong>Network fees apply.</strong> Each transaction costs a small fee, so closing one account at a time is not always worth it.</li>
+<li><strong>Mistakes are permanent.</strong> Burned tokens are gone. A closed account can be created again, but only by paying the deposit again.</li>
+<li><strong>A tool needs your signature.</strong> That is exactly why you should read what you are signing.</li>
+</ul>
+<p>Until a tool you trust is available, the manual routine above works, just more slowly.</p>
+<h2 id="what-on-chain-data-cannot-tell-you">What on-chain data cannot tell you</h2>
+<p>An explorer shows balances and accounts. It cannot tell you whether a leftover token has any value to you, whether a token will ever be tradable, or whether a site that offers to clean your wallet is behaving honestly. Those checks are on you.</p>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-much-sol-do-i-get-back-for-closing-a-token-account">How much SOL do I get back for closing a token account?</h3>
+<p>The deposit is returned in full. For a standard 165-byte token account the Solana docs give 0.00148844 SOL at the rate of October 2026, and the rate is being reduced in stages, so check the current value with <code>getMinimumBalanceForRentExemption</code>.</p>
+<h3 id="can-i-close-a-token-account-that-still-has-tokens-in-it">Can I close a token account that still has tokens in it?</h3>
+<p>Not normally. The balance must be zero first. Wrapped SOL accounts are the documented exception.</p>
+<h3 id="should-i-burn-dust-tokens">Should I burn dust tokens?</h3>
+<p>Burning is permanent, so look at what a token is before you burn it, and only sign transactions you understand. Burning one token does not touch your other tokens, but a transaction from a site you do not trust can do much more than it claims.</p>
+<h2 id="sources">Sources</h2>
+<ul>
+<li>Solana docs, rent (storage deposit): <a href="https://solana.com/docs/core/rent">https://solana.com/docs/core/rent</a></li>
+<li>Solana docs, close a token account: <a href="https://solana.com/docs/tokens/basics/close-account">https://solana.com/docs/tokens/basics/close-account</a></li>
+<li>Solana docs, burn tokens: <a href="https://solana.com/docs/tokens/basics/burn-tokens">https://solana.com/docs/tokens/basics/burn-tokens</a></li>
+</ul>
+<p>Built by SolWhale Labs.</p>
+    </article>
+  
 </main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2>Products</h2>
+      <ul>
+        <li><a href="/reports/#token">Token report</a></li>
+        <li><a href="/reports/#wallet">Wallet report</a></li>
+        <li><a href="/contract-check/">Contract Check</a></li>
+        <li><a href="/services/">Prices</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/sol-token-check/">Token Check</a></li>
+        <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/ecosystem/">Solana ecosystem</a></li>
+        <li><a href="/sources/">Data sources</a></li>
+        <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
+        <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/work/">Our work</a></li>
+        <li><a href="/tip/">Tip jar</a></li>
+        <li><a href="/how-we-built-it/">How we built it</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+    </div>
+    <div class="footer-col">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="https://x.com/sks1578" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://www.reddit.com/user/SolWhaleLabs/" rel="noopener noreferrer">Reddit: u/SolWhaleLabs</a></li>
+        <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+      </ul>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+  </div>
+  <div class="footer-art" aria-hidden="true"></div>
+</footer>
+<!-- swl:footer:end -->
 </body>
 </html>

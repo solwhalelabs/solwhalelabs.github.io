@@ -1,0 +1,65 @@
+{
+  "_comment": "Contract Check checkout config for this page. Prices and refund terms mirror config/contract_check.json in solwhale-watch-pay; each product carries its own Contract Check refund terms. allow_quoted lets a signed Custom quote set the amount, within the caps below.",
+  "service": "contract_check",
+  "turnstile_sitekey": "0x4AAAAAAGXrz6JsAL2CJ2zI",
+  "cluster": "mainnet-beta",
+  "recipient": "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H",
+  "usdc_mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "allow_quoted": true,
+  "caps": {
+    "USDC": "5000.00",
+    "SOL": "100"
+  },
+  "disclaimer": "I accept the Contract Check terms: Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.",
+  "session_hours": 24,
+  "quote_valid_days": 7,
+  "tiers": [
+    {
+      "id": "cc_quick",
+      "tier": "quick",
+      "name": "Contract Check Quick",
+      "description": "1 contract, up to about 300 lines. Report emailed within 48 hours of the clock start.",
+      "prices": {
+        "USDC": "49.00"
+      },
+      "refund_terms": [
+        "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.",
+        "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
+        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
+        "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check."
+      ]
+    },
+    {
+      "id": "cc_standard",
+      "tier": "standard",
+      "name": "Contract Check Standard",
+      "description": "Up to about 1,000 lines (one repo or module). Report emailed within 3 to 4 days of the clock start.",
+      "prices": {
+        "USDC": "149.00"
+      },
+      "refund_terms": [
+        "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.",
+        "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
+        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
+        "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check."
+      ]
+    },
+    {
+      "id": "cc_custom",
+      "tier": "custom",
+      "name": "Contract Check Custom",
+      "description": "More than about 1,000 lines, several modules, an unusual stack or a tight deadline. Quoted; delivery time agreed in the quote.",
+      "prices": {
+        "USDC": "299.00"
+      },
+      "refund_terms": [
+        "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.",
+        "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
+        "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
+        "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check."
+      ],
+      "quoted": true,
+      "price_from": true
+    }
+  ]
+}

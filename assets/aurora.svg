@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 600" preserveAspectRatio="xMaxYMax slice">
+  <defs>
+    <linearGradient id="r1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7c3aed" stop-opacity="0"/><stop offset=".35" stop-color="#8b5cf6"/><stop offset=".7" stop-color="#5b8cff"/><stop offset="1" stop-color="#34e0a1"/></linearGradient>
+    <linearGradient id="r2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#34e0a1" stop-opacity="0"/><stop offset=".5" stop-color="#34e0a1" stop-opacity=".7"/><stop offset="1" stop-color="#8b5cf6" stop-opacity=".9"/></linearGradient>
+    <filter id="b1" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+    <filter id="b2" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+  </defs>
+  <g fill="none" stroke-linecap="round">
+    <path d="M60 520 C260 470 330 330 520 360 S760 300 880 120" stroke="url(#r1)" stroke-width="70" opacity=".45" filter="url(#b1)"/>
+    <path d="M60 520 C260 470 330 330 520 360 S760 300 880 120" stroke="url(#r1)" stroke-width="5" filter="url(#b2)"/>
+    <path d="M40 560 C280 520 360 400 560 420 S790 380 900 220" stroke="url(#r2)" stroke-width="40" opacity=".35" filter="url(#b1)"/>
+    <path d="M40 560 C280 520 360 400 560 420 S790 380 900 220" stroke="url(#r2)" stroke-width="2.5" opacity=".9"/>
+    <path d="M100 590 C300 560 420 470 600 480 S820 450 900 330" stroke="url(#r1)" stroke-width="1.5" opacity=".6"/>
+  </g>
+</svg>
