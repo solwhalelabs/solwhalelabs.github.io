@@ -29,8 +29,8 @@ class Audit10(unittest.TestCase):
         n = 0
         for rel, t in pages():
             n += 1
-            self.assertIn('<meta name="twitter:site" content="@sks1578">', t, rel)
-            self.assertIn('<meta name="twitter:creator" content="@sks1578">', t, rel)
+            self.assertIn('<meta name="twitter:site" content="@solwhalelabs">', t, rel)
+            self.assertIn('<meta name="twitter:creator" content="@solwhalelabs">', t, rel)
             self.assertRegex(t, r'<meta property="og:image:alt" content="[^"]{20,}">', rel)
             self.assertRegex(t, r'<meta name="twitter:image:alt" content="[^"]{20,}">', rel)
             img = re.search(r'<meta property="og:image" content="https://solwhalelabs.com/([^"]+)">', t).group(1)
@@ -53,7 +53,7 @@ class Audit10(unittest.TestCase):
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/sks1578", REDDIT, "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "mailto:hello@solwhalelabs.com"])   # r5: YouTube (CEO 6)
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", REDDIT, "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "mailto:hello@solwhalelabs.com"])   # r5: YouTube (CEO 6)
         self.assertIn("Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()
         for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", REDDIT, 'href="https://github.com/solwhalelabs"'):

@@ -154,7 +154,7 @@ ORG_LD = {
     "url": ORIGIN + "/",
     "logo": ORIGIN + "/favicon.png",
     "email": "support@solwhalelabs.com",
-    "sameAs": ["https://github.com/solwhalelabs", "https://x.com/sks1578", "https://www.reddit.com/user/SolWhaleLabs/"],
+    "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs", "https://www.reddit.com/user/SolWhaleLabs/"],
 }
 # Title, description and page-hero copy for each generated page (committed wording for the four live pages).
 PAGE_META = {
@@ -272,8 +272,8 @@ def head(title, desc, slug):
         '<meta property="og:image:height" content="630">',
         '<meta property="og:image:alt" content="SolWhale Labs Contract Check: a written review of your smart contract code.">',
         '<meta name="twitter:card" content="summary_large_image">',
-        '<meta name="twitter:site" content="@sks1578">',
-        '<meta name="twitter:creator" content="@sks1578">',
+        '<meta name="twitter:site" content="@solwhalelabs">',
+        '<meta name="twitter:creator" content="@solwhalelabs">',
         '<meta name="twitter:title" content="%s">' % html.escape(full, quote=True),
         '<meta name="twitter:description" content="%s">' % html.escape(desc, quote=True),
         '<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">',

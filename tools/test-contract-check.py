@@ -142,7 +142,7 @@ class ContractCheckPage(unittest.TestCase):
             self.assertIn('property="og:title"', html)
             self.assertIn('name="twitter:card"', html)
             self.assertIn('https://solwhalelabs.com/assets/og/contract-check.png', html)
-            self.assertIn('name="twitter:site" content="@sks1578"', html)
+            self.assertIn('name="twitter:site" content="@solwhalelabs"', html)
             if name != "index.html":
                 self.assertNotIn("AI review system", html)
         self.assertIn("A smart contract review for Solana and EVM code, at a fixed price.", self.html)   # r4 CONTENT-AUDIT P0-6
