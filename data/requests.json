@@ -9,7 +9,7 @@
       "description": "New guides that walk through real on-chain examples step by step.",
       "cost": "No charge",
       "status": "Planned",
-      "estimate": "1–2 weeks",
+      "estimate": "2–3 weeks, after the 1–8 Dec hackathon",
       "target": "2027-01",
       "source": "From our roadmap"
     },
@@ -27,6 +27,7 @@
       "id": "wallet-health-check",
       "title": "Wallet Health Check",
       "description": "One read-only scan that shows token approvals, dust and empty accounts in your wallet, next to the Dust Sweeper.",
+      "cost": "No charge",
       "status": "Planned",
       "estimate": "4–6 weeks",
       "target": "2027-02",

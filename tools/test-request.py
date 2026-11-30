@@ -36,9 +36,11 @@ class RequestForm(unittest.TestCase):
         # and Wallet Health Check carries no price tag until a price is decided.
         self.assertNotIn("Set once", BOARD)
         self.assertNotIn("once it is planned", BOARD)
+        # r6 (CEO 03:00, REPORT-r5 P1-2): cost from our product notes: SHIP-48H.md:77 "free tool #2 is now 'Wallet Health Check'".
         whc = [r for r in DATA["requests"] if r["id"] == "wallet-health-check"][0]
-        self.assertNotIn("cost", whc)
-        self.assertNotRegex(BOARD, r'id="wallet-health-check"[^\n]*rq-cost')
+        self.assertEqual(whc.get("cost"), "No charge")
+        we = [r for r in DATA["requests"] if r["id"] == "worked-examples"][0]
+        self.assertEqual((we["estimate"], we["target"]), ("2–3 weeks, after the 1–8 Dec hackathon", "2027-01"))
         for r in DATA["requests"]:
             if r["source"] == "From our roadmap":
                 self.assertEqual(r["status"], "Planned", r["id"])
