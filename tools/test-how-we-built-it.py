@@ -34,7 +34,7 @@ class HowWeBuiltItPage(unittest.TestCase):
     def test_organised_by_what_we_ship(self):
         # CEO r3 + content audit P0-1: one card per product, each with its own numbers and roadmap lines.
         self.assertIn('id="what-we-ship"', self.html)
-        names = ["Dust Sweeper", "Token Check", "SolWhale reports", "Contract Check", "SolWhale Terminal and Post checker",
+        names = ["Dust Sweeper", "Token Check", "SolWhale reports", "Contract Check", "SolWhale Terminal", "Crypto post checker",   # r6 (CEO 03:00): one card per product
                  "Learning Hub", "Grants and ecosystem work", "Contests and hackathons", "Security research"]
         cards = re.findall(r'<article class="card" id="[^"]+">(.*?)</article>', self.html, re.S)
         self.assertEqual([re.search(r"<h3>(.*?)</h3>", c).group(1) for c in cards], names)
