@@ -1416,3 +1416,13 @@ a.swl-see-registry:hover { text-decoration-thickness: 2px; }
 .rq-dl { display: grid; grid-template-columns: auto 1fr; gap: .2rem .8rem; margin: .5rem 0; font-size: .95rem; }
 .rq-dl dt { font-weight: 600; }
 .rq-dl dd { margin: 0; }
+
+/* r5 (REPORT-r4 layout): /work/ hero fills its right half with an "On this page" card on wide screens; hidden on phones. */
+.work-toc { display: none; }
+.work-toc ul { list-style: none; margin: 0; padding: 0; }
+.work-toc li { padding: 8px 0; border-top: 1px solid var(--line); }
+.work-toc li:first-child { border-top: 0; }
+@media (min-width: 960px) {
+  .work-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
+  .work-toc { display: block; }
+}

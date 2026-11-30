@@ -20,6 +20,8 @@ class HomeSweeper(unittest.TestCase):
         # CEO copy: the hero says it plainly; the RPC detail sits below the fold (Tools section) and on /dust-sweeper/.
         hero = self.html.split('id="dust-sweeper"', 1)[1].split("</section>", 1)[0]
         self.assertIn('<a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Scan my wallet</a>', hero)
+        # r5 layout (REPORT-r4 CLS 0.048): the HTML already holds the row hero-scan.js builds, so the hero doesn't grow when it runs.
+        self.assertIn('<div class="dsh-row"><a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Scan my wallet</a><a class="dsh-alt" href="/dust-sweeper/#ds-start">Or check any address</a></div><div class="dsh-out" role="status" aria-live="polite"></div>', hero)
         # Safety r3 F2: the hero fine print carries the Where lookups go link.
         self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
         self.assertIn("<p class=\"lead\">Every token account holds about 0.0015 SOL as a refundable deposit. Close the empty ones and keep 100% of the reclaimed SOL. You pay only the network fee.</p>", hero)

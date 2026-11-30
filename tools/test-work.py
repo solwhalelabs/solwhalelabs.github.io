@@ -33,6 +33,14 @@ class WorkPage(unittest.TestCase):
         self.html = PAGE.read_text(encoding="utf-8")
         self.main = main_of(self.html)
 
+    def test_hero_on_this_page_card(self):
+        # r5 layout (REPORT-r4): the hero's right half holds an "On this page" card on wide screens.
+        self.assertIn('<div class="wrap work-hero">', self.html)
+        toc = self.html.split('<nav class="card work-toc"', 1)[1].split("</nav>", 1)[0]
+        for sid in ("open-source", "hackathon-and-grant-work", "security-reviews", "contract-reviews"):
+            self.assertIn('href="#%s"' % sid, toc)
+            self.assertIn('id="%s"' % sid, self.html)
+
     def test_head_patterns(self):
         h = self.html
         self.assertEqual(len(re.findall(r"<h1\b", h)), 1)
@@ -65,6 +73,7 @@ class WorkPage(unittest.TestCase):
         self.assertTrue(hrefs)
         for h in hrefs:
             ok = h.startswith("/") and not h.startswith("//") or h == "https://github.com/solwhalelabs" or \
+                (h.startswith("#") and ('id="%s"' % h[1:]) in self.html) or \
                 (h.startswith(GH) and h[len(GH):] in LISTED)
             self.assertTrue(ok, h)
         for repo in LISTED:
