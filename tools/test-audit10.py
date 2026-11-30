@@ -53,7 +53,7 @@ class Audit10(unittest.TestCase):
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/sks1578", REDDIT, "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "mailto:hello@solwhalelabs.com"])   # r5: YouTube (CEO 6)
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/sks1578", REDDIT, "https://github.com/solwhalelabs", "mailto:hello@solwhalelabs.com"])   # r6: YouTube removed until the channel has content (CEO 03:00)
         self.assertIn("Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()
         for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", REDDIT, 'href="https://github.com/solwhalelabs"'):
