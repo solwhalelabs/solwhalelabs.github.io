@@ -8,7 +8,7 @@ ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "work" / "index.html"
 GH = "https://github.com/solwhalelabs/"
 # Checked 30 Nov 2026 against api.github.com/users/solwhalelabs/repos: public, not archived, not forks.
-LISTED = ["sol-token-check", "solwhale-watch", "solana-pay-verify", "solwhale-watch-pay", "solwhale-order-worker",
+LISTED = ["presigil", "sol-token-check", "solwhale-watch", "solana-pay-verify", "solwhale-watch-pay", "solwhale-order-worker",
           "solwhalelabs.github.io", "autocall", "pm-pyth-resolver", "lowwater-refill", "sealbook", "tabtally"]
 # Left out on purpose: forks, the profile README, solwhale-pro (its README still states the old refund and alert
 # wording), her-hack-astron-8 (README describes how it was made, against the brand rules), and the image/creator repos.
@@ -66,7 +66,10 @@ class WorkPage(unittest.TestCase):
         cards = re.findall(r'<a class="x-card" href="([^"]+)"', strip)
         self.assertTrue(3 <= len(cards) <= 4, cards)
         for c in cards:
+            if c == "/presigil/":   # r12 (CEO 16:15): the home strip links the Presigil page, which links the repo
+                continue
             self.assertIn(c[len(GH):], LISTED, c)
+        self.assertIn("/presigil/", cards)
 
     def test_links_are_our_repos_or_site_paths(self):
         hrefs = re.findall(r'href="([^"]+)"', self.main)
