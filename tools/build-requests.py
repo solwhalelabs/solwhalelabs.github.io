@@ -90,7 +90,7 @@ def render(d):
             if st == "Not planned":
                 bits.append('<dl class="rq-dl"><dt>Why not</dt><dd>%s</dd></dl>' % e(r["reason"]))
             elif st in ("Planned", "In build"):
-                bits.append('<dl class="rq-dl"><dt>Build estimate</dt><dd>%s</dd><dt>Target</dt><dd>%s</dd></dl>'
+                bits.append('<dl class="rq-dl"><dt>Build estimate</dt><dd>%s</dd><dt>Target (estimate)</dt><dd>%s</dd></dl>'
                             % (e(r["estimate"]), e(month(r["target"]))))
             src = r["source"]
             bits.append('<p class="muted small">%s%s</p>' % (e(src), ' &middot; <a href="/roadmap/#next">See the roadmap</a>' if src == "From our roadmap" else ""))

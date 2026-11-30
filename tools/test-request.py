@@ -24,6 +24,13 @@ class RequestForm(unittest.TestCase):
             self.assertIn("<span>%s</span>" % label, REQ)
         self.assertIn('id="rq-band-set" hidden', REQ)   # price bands only after "Paid"
 
+    def test_estimates_are_labelled(self):
+        # r5 Safety F2 + CEO 02:11: target months stay, labelled as estimates, with one plain line.
+        self.assertEqual(BOARD.count("Best guesses, not promises; they can move."), 1)
+        planned = [r for r in DATA["requests"] if r["status"] in ("Planned", "In build")]
+        self.assertEqual(BOARD.count("<dt>Target (estimate)</dt>"), len(planned))
+        self.assertNotIn("<dt>Target</dt>", BOARD)
+
     def test_board_has_no_placeholders(self):
         # CEO r5: roadmap "Next" items are Planned with an estimate and a target month; no "Set once…" filler,
         # and Wallet Health Check carries no price tag until a price is decided.
