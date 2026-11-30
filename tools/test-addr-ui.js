@@ -124,7 +124,7 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
   const pch = fs.readFileSync(path.join(ROOT, "post-checker", "index.html"), "utf8");
   assert.ok(pch.indexOf('<script src="/assets/addr-ui.js"></script>') > 0 && pch.indexOf('<script src="/assets/addr-ui.js"></script>') < pch.indexOf('<script src="/post-checker/post-checker.js"></script>'));
   const road = fs.readFileSync(path.join(ROOT, "roadmap", "index.html"), "utf8");
-  assert.ok(road.includes('<p><strong>SolWhale Terminal.</strong> Paste a token or wallet address and read the findings in plain words. It never asks your wallet to sign. Read-only. Nothing is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a>. <a href="/terminal/">Open the Terminal</a>.</p>'));
+  assert.ok(road.includes('<p><strong>SolWhale Terminal.</strong> Paste a token or wallet address and read the findings in plain words. It never asks your wallet to sign. <a href="/terminal/">Open the Terminal</a>.</p>'));   // r5 REPORT-r4 16: boilerplate dropped
   const roadMain = road.split('<main id="main">')[1].split("</main>")[0];
   assert.ok(!/PublicNode|reads the account through/.test(roadMain), "no provider wording in the Roadmap body");
   for (const js of ["terminal/app.js", "post-checker/post-checker.js"]) {
