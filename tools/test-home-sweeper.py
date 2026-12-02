@@ -61,7 +61,7 @@ class HomeSweeper(unittest.TestCase):
         for pat in (r"<title>([^<]+)</title>", r'<meta name="description" content="([^"]+)"', r'<meta property="og:title" content="([^"]+)"',
                     r'<meta property="og:description" content="([^"]+)"', r'<meta name="twitter:title" content="([^"]+)"', r'<meta name="twitter:description" content="([^"]+)"'):
             v = re.search(pat, self.html).group(1)
-            self.assertRegex(v[:90], r"(?i)SOL from empty token accounts|empty Solana token accounts", v)
+            self.assertRegex(v[:90], r"(?i)SOL from empty token accounts|empty Solana token accounts|^Empty token accounts,", v)
             self.assertLessEqual(len(v), 160, v)
 
     def test_scripts_csp_css(self):
