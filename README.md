@@ -32,7 +32,7 @@ RPC: `https://api.devnet.solana.com` (CORS checked from Origin `https://solwhale
 
 ## Dust Sweeper
 
-`/dust-sweeper/` and the home hero scan module run in the browser only: `assets/dust-sweeper/dust-core.js` (rules, fees, builder, allow-list), `dust-rpc.js` (reads, scan, simulation), `dust-wallet.js` (header wallet bridge), `dust-app.js` (page), `hero-scan.js` (home hero) and `dust-sweeper.css`. Closing empty accounts has no service fee; burn-and-close of dust pays 1% of those accounts' rent to the Sales address in the same transaction. Every transaction is checked against the allow-list and simulated before the wallet prompt.
+`/dust-sweeper/` and the home hero scan module run in the browser only: `assets/dust-sweeper/dust-core.js` (rules, fees, builder, allow-list), `dust-rpc.js` (reads, scan, simulation), `dust-wallet.js` (header wallet bridge), `dust-app.js` (page), `hero-scan.js` (home hero) and `dust-sweeper.css`. One fee rule: 5% of the rent (lamports) the closed accounts return, floored to integer lamports, sent to the Sales address in the same transaction as the closes (each transaction carries the fee for its own closes; a fee that rounds to 0 adds no instruction). The user keeps 95%. Every transaction is checked against the allow-list and simulated before the wallet prompt.
 
 ## Service worker
 

@@ -12,7 +12,7 @@
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function short(a) { return a ? a.slice(0, 4) + "\u2026" + a.slice(-4) : ""; }
-  function sol(l) { return C.fmtSol(l, 6) + " SOL"; }
+  function sol(l) { return C.fmtSol(l, 9) + " SOL"; }
   function status(t, kind) { var s = $("ds-status"); s.textContent = t || ""; s.className = "ds-status" + (kind ? " " + kind : ""); }
   function show(id, on) { $(id).hidden = !on; }
   function endpoint() { return R.endpointFor(cluster, ($("ds-rpc").value || "").trim() || null, location.hostname); }
@@ -65,9 +65,9 @@
   }
 
   var GROUPS = [
-    ["empty", "Empty accounts", "No tokens left. Closing returns the rent to your wallet with no service fee."],
-    ["wsol", "Wrapped SOL", "Closing unwraps the whole balance back to plain SOL in your wallet. No service fee."],
-    ["dust", "Small leftover balances", "Worth $1 or less. Tick each one you want to burn and close. Service fee: 1% of the rent returned."],
+    ["empty", "Empty accounts", "No tokens left. The SOL locked in each one goes back to your wallet, less our 5%."],
+    ["wsol", "Wrapped SOL", "Unwraps the whole balance back to plain SOL in your wallet. Our 5% applies only to the account's own rent, never to your wrapped balance."],
+    ["dust", "Small leftover balances", "Worth $1 or less. Tick each one you want to burn and close. Our 5% applies to the rent returned."],
     ["balance", "Other balances", "Tokens worth more than $1, and well-known tokens we have no price for, are protected and can't be burned here. For the other tokens below we can't find a price, so they might be worth something. Only tick the ones you're sure you don't want."],
     ["nft", "NFTs", "Shown for completeness. This tool never burns NFTs."],
     ["blocked", "Can't be closed here", "Each row says why."]
@@ -76,9 +76,9 @@
     var res = state.scan; if (!res) return;
     show("ds-results", true);
     var t = res.totals, fig = $("ds-figure"); fig.textContent = "";
-    fig.appendChild(el("span", "ds-figure-k", "You can reclaim"));
+    fig.appendChild(el("span", "ds-figure-k", "SOL waiting for you"));
     fig.appendChild(el("strong", "ds-figure-v", sol(t.emptyRent)));
-    var sub = t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + " \u00b7 Keep 100% of your reclaimed SOL";
+    var sub = t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + " \u00b7 you keep 95% (" + sol(t.emptyRent - C.feeOnRent(t.emptyRent)) + "), we keep 5%";
     if (t.dustCount) sub += " \u00b7 plus " + sol(t.dustRent) + " from " + t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s");
     if (res.solUsd && t.emptyRent > 0n) sub += " \u00b7 about $" + (Number(C.lamportsToSol(t.emptyRent)) * res.solUsd).toFixed(2);
     fig.appendChild(el("span", "ds-figure-s", sub));
@@ -164,20 +164,22 @@
     var f = C.feeFor([], null), net = 0n, fee = 0n, gross = 0n, skipped = false;
     groups.forEach(function (g) { var x = C.feeFor(g, state.scan.salesLamports, state.scan.rentFloor); net += x.net; fee += x.fee; gross += x.gross; if (x.skipped) skipped = true; });
     var line = el("p", "ds-sum-line");
-    line.appendChild(document.createTextNode("You get "));
+    line.appendChild(document.createTextNode("You receive "));
     line.appendChild(el("strong", null, sol(net)));
-    line.appendChild(document.createTextNode(" back, "));
-    line.appendChild(el("strong", null, fee > 0n ? "service fee " + sol(fee) : skipped ? "service fee: waived" : "service fee: none"));
+    line.appendChild(document.createTextNode(". "));
+    line.appendChild(el("strong", null, fee > 0n ? "We keep 5% (" + sol(fee) + ")." : skipped ? "Our 5% is waived on this transaction." : "Our 5%: nothing to take."));
     box.appendChild(line);
     var dl = el("dl", "ds-dl");
     function pair(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
     pair("Accounts to close", String(items.length) + (burns.length ? " (" + burns.length + " with a burn first)" : ""));
-    pair("Transactions", String(groups.length) + " \u00b7 network fee about " + sol(BigInt(groups.length) * 5000n));
-    pair("Rent goes to", state.mode === "wallet" ? "your connected wallet " + short(state.owner) : "the wallet that owns them, " + short(state.owner));
-    pair("Service fee", burns.length ? (fee > 0n ? "1% of the rent from the " + burns.length + " burned account" + (burns.length === 1 ? "" : "s") : skipped ? "waived" : "none")
-      : "none. Keep 100% of your reclaimed SOL");
+    pair("SOL recovered", sol(gross));
+    pair("Our 5%", fee > 0n ? sol(fee) + ", sent to SolWhale Labs in the same transaction" : skipped ? "waived" : "none");
+    pair("You receive", sol(net) + (fee > 0n ? " (95%)" : ""));
+    pair("Transactions", String(groups.length) + " \u00b7 network fee about " + sol(BigInt(groups.length) * 5000n) + (groups.length > 1 ? ". Each one carries the 5% for its own accounts." : ""));
+    pair("SOL goes to", state.mode === "wallet" ? "your connected wallet " + short(state.owner) : "the wallet that owns them, " + short(state.owner));
     box.appendChild(dl);
-    if (skipped) box.appendChild(el("p", "fine ds-waived", groups.length === 1 ? "Service fee waived on this transaction." : "Service fee waived on these transactions."));
+    if (fee > 0n) box.appendChild(el("p", "fine ds-fee-note", "Our 5% is part of the same transaction as the closes. If a close doesn't go through, the whole transaction fails and nothing is paid."));
+    if (skipped) box.appendChild(el("p", "fine ds-waived", groups.length === 1 ? "Our 5% is waived on this transaction." : "Our 5% is waived on these transactions."));
     var btn = $("ds-check");
     if (state.mode !== "wallet") {
       btn.textContent = "Connect this wallet to close"; btn.disabled = false;
@@ -220,7 +222,7 @@
       var li = el("li", "ds-tx " + (tx.sim.err ? "bad" : "good"));
       var burns = tx.items.filter(function (x) { return x.needsBurn; }).length;
       li.appendChild(el("strong", null, "Transaction " + (i + 1) + " of " + state.built.length + ": closes " + tx.items.length + " account" + (tx.items.length === 1 ? "" : "s") + (burns ? " (" + burns + " burned first)" : "")));
-      li.appendChild(el("span", null, "You get " + sol(tx.fee.net) + " back, " + (tx.fee.fee > 0n ? "service fee " + sol(tx.fee.fee) : "service fee: none") + "."));
+      li.appendChild(el("span", null, "You receive " + sol(tx.fee.net) + " (SOL recovered " + sol(tx.fee.gross) + (tx.fee.fee > 0n ? ", our 5% " + sol(tx.fee.fee) : ", our 5%: " + (tx.fee.skipped ? "waived" : "none")) + ")."));
       if (tx.sim.err) {
         ok = false;
         li.appendChild(el("span", "ds-inline-err", "Test-run failed: " + JSON.stringify(tx.sim.err)));
@@ -270,7 +272,7 @@
     var fig = $("ds-done-figure"); fig.textContent = "";
     fig.appendChild(el("span", "ds-figure-k", results.length ? "Back in your wallet" : "Nothing was closed"));
     fig.appendChild(el("strong", "ds-figure-v", sol(got)));
-    fig.appendChild(el("span", "ds-figure-s", results.length + " transaction" + (results.length === 1 ? "" : "s") + " confirmed \u00b7 " + (fee > 0n ? "service fee " + sol(fee) : skipped ? "service fee: waived" : "service fee: none")));
+    fig.appendChild(el("span", "ds-figure-s", results.length + " transaction" + (results.length === 1 ? "" : "s") + " confirmed \u00b7 " + (fee > 0n ? "our 5% " + sol(fee) : skipped ? "our 5%: waived" : "our 5%: none")));
     var list = $("ds-donelist"); list.textContent = "";
     results.forEach(function (x, i) {
       var li = el("li", "ds-tx good");

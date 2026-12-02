@@ -49,7 +49,7 @@
       if (t.emptyCount > 0) {
         out.appendChild(el("span", "dsh-k", pasted ? "This wallet can reclaim" : "You can reclaim"));
         out.appendChild(el("strong", "dsh-v", C.fmtSol(t.emptyRent, 6) + " SOL"));
-        out.appendChild(el("span", "dsh-s", "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + "." + (pasted ? " Connect that wallet on the sweeper to close them." : " Keep 100% of your reclaimed SOL.")));
+        out.appendChild(el("span", "dsh-s", "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + ". We keep 5%, you keep 95% (" + C.fmtSol(t.emptyRent - C.feeOnRent(t.emptyRent), 6) + " SOL)." + (pasted ? " Connect that wallet on the sweeper to recover it." : "")));
       } else {
         out.appendChild(el("span", "dsh-k", "No empty token accounts found"));
         out.appendChild(el("span", "dsh-s", t.dustCount ? t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s") + " can be burned and closed." : "Open the sweeper to see every account and what it holds."));

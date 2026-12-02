@@ -24,7 +24,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn('<div class="dsh-row"><a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Scan my wallet</a><a class="dsh-alt" href="/dust-sweeper/#ds-start">Or check any address</a></div><div class="dsh-out" role="status" aria-live="polite"></div>', hero)
         # Safety r3 F2: the hero fine print carries the Where lookups go link.
         self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
-        self.assertIn("<p class=\"lead\">Every token account holds about 0.0015 SOL as a refundable deposit. Close the empty ones and keep 100% of the reclaimed SOL. You pay only the network fee.</p>", hero)
+        self.assertIn("<p class=\"lead\">Every token account holds about 0.0015 SOL as a refundable deposit. Recover the SOL from the empty ones: we keep 5% of what you recover and you keep 95%, sent straight to your wallet in the same transaction.</p>", hero)
         text = re.sub(r"<[^>]+>", " ", hero)
         for jargon in ("RPC", "PublicNode", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat", "Connect wallet and scan", "preview any address"):
             self.assertNotIn(jargon, text, jargon)
@@ -48,7 +48,9 @@ class HomeSweeper(unittest.TestCase):
         chips = re.search(r'<nav class="x-chips"[\s\S]*?</nav>', self.html).group(0)
         self.assertEqual(re.findall(r'>([^<]+)</a>', chips), ["Token Check", "Terminal", "Post checker", "Contract Check", "Reports", "Learn"])
         # Safety optional item / CEO 12: the fee rule in one plain line.
-        self.assertEqual(self.html.count("Closing empty accounts has no fee. Burning dust tokens has a 1% fee on the SOL they return."), 1)
+        self.assertEqual(self.html.count("We keep 5% of the SOL you recover. You keep 95%."), 1)
+        for old in ("keep 100%", "has no fee", "1% fee"):
+            self.assertNotIn(old, self.html, old)
         # audit-10 P1-1: closing CTA leads with the sweeper.
         cta = self.html.split('id="cta-title"', 1)[1].split("</section>", 1)[0]
         self.assertIn("Get your SOL back.", cta)
@@ -73,8 +75,8 @@ class HomeSweeper(unittest.TestCase):
         priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")   # S5
         self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. If our server doesn't answer, a quick scan runs from your browser instead. Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.", priv)   # audit-10 r2: provider named on /privacy/#lookups
         srcs = re.findall(r'<script[^>]+src="(/assets/dust-sweeper/[^"]+)"', self.html)
-        self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js", "/assets/dust-sweeper/dust-rpc.js", "/assets/dust-sweeper/dust-wallet.js", "/assets/dust-sweeper/hero-scan.js"])
-        self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">', self.html)
+        self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js?v=ds5", "/assets/dust-sweeper/dust-rpc.js?v=ds5", "/assets/dust-sweeper/dust-wallet.js?v=ds5", "/assets/dust-sweeper/hero-scan.js?v=ds5"])
+        self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds5">', self.html)
 
     def test_links_everywhere(self):
         chips = re.search(r'<nav class="x-chips"[\s\S]*?</nav>', self.html).group(0)
@@ -92,7 +94,7 @@ class HomeSweeper(unittest.TestCase):
 
     def test_copy(self):
         low = self.html.lower()
-        for w in ("incinerator", "sol-cleaner", "solmoon", "5%"):
+        for w in ("incinerator", "sol-cleaner", "solmoon", "keep 100%"):
             self.assertNotIn(w, low)
 
 

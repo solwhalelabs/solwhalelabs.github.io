@@ -30,9 +30,9 @@ function acct(o) {
 const MINT = (o) => Object.assign({ decimals: 6, supply: "1000000000", nonTransferable: false, paused: false, edition: false, name: "", symbol: "" }, o || {});
 
 // ---------- selection and disable rules ----------
-t("empty account: closable, pre-selected, no burn, no fee base", () => {
+t("empty account: closable, pre-selected, no burn, in the 5% fee base", () => {
   const it = C.classify(acct({}), OWNER, MINT(), null);
-  assert.strictEqual(it.group, "empty"); assert.ok(it.closable && it.preselect && !it.needsBurn && !it.feeBase);
+  assert.strictEqual(it.group, "empty"); assert.ok(it.closable && it.preselect && !it.needsBurn && it.feeBase);
 });
 t("S3: dust with known value <= $1: closable, NOT pre-selected, needs burn, in the fee base", () => {
   const it = C.classify(acct({ amount: "500000" }), OWNER, MINT(), 1); // 0.5 tokens at $1
@@ -313,9 +313,9 @@ t("paused mint with a balance: disabled", () => {
 t("balance with an unreadable mint: disabled (burn needs the decimals)", () => {
   assert.ok(!C.classify(acct({ amount: "5" }), OWNER, null, null).closable);
 });
-t("wrapped SOL: no burn, never in the fee base; pre-selected only when empty", () => {
+t("wrapped SOL: no burn, rent in the fee base; pre-selected only when empty", () => {
   const w = C.classify(acct({ mint: C.NATIVE_MINT, isNative: true, amount: "47960720", decimals: 9, lamports: 50000000 }), OWNER, MINT({ decimals: 9 }), 150);
-  assert.strictEqual(w.group, "wsol"); assert.ok(w.closable && !w.needsBurn && !w.feeBase && !w.preselect);
+  assert.strictEqual(w.group, "wsol"); assert.ok(w.closable && !w.needsBurn && w.feeBase && !w.preselect);
   const e = C.classify(acct({ mint: C.NATIVE_MINT, isNative: true, amount: "0", decimals: 9 }), OWNER, MINT({ decimals: 9 }), 150);
   assert.ok(e.preselect);
 });
@@ -335,37 +335,98 @@ t("S3: defaultSelection never includes a burn (dust, unknown value, priced over 
 const E = (i, l) => C.classify(acct({ i, lamports: l || RENT }), OWNER, MINT(), null);
 const Dt = (i, l) => C.classify(acct({ i, amount: "100000", lamports: l || RENT }), OWNER, MINT(), 1);
 const WS = (i, l) => C.classify(acct({ i, mint: C.NATIVE_MINT, isNative: true, amount: "1000", decimals: 9, lamports: l }), OWNER, MINT({ decimals: 9 }), null);
-t("empty-only: no service fee at all", () => {
+// 5% fee rule (CEO-locked, owner-approved): fee = floor(5% of the rent lamports the closed accounts return), same tx as the closes.
+t("fee constants: one rule, 5% (500 bps) of 10,000", () => {
+  assert.strictEqual(C.FEE_BPS, 500n); assert.strictEqual(C.BPS, 10000n);
+  assert.strictEqual(C.FEE_BPS_DUST, undefined); assert.strictEqual(C.FEE_BPS_EMPTY, undefined);
+});
+t("3 empty accounts x 2,039,280 lamports -> fee 305,892, user receives 5,811,948", () => {
   const f = C.feeFor([E(1), E(2), E(3)], 5000000n);
-  assert.strictEqual(f.fee, 0n); assert.strictEqual(f.feeBase, 0n); assert.strictEqual(f.net, BigInt(3 * RENT));
+  assert.strictEqual(f.gross, 6117840n); assert.strictEqual(f.feeBase, 6117840n);
+  assert.strictEqual(f.fee, 305892n); assert.strictEqual(f.net, 5811948n); assert.strictEqual(f.skipped, null);
+  assert.strictEqual(f.fee + f.net, f.gross, "fee + user share = everything returned");
 });
-t("dust-only: 1% of the dust rent, integer lamports, rounded down", () => {
+t("3 empty accounts at today's 1,488,440 lamports -> fee 223,266, user receives 4,242,054", () => {
+  const f = C.feeFor([E(1, 1488440), E(2, 1488440), E(3, 1488440)], 100000000n, 650240n);
+  assert.strictEqual(f.gross, 4465320n); assert.strictEqual(f.fee, 223266n); assert.strictEqual(f.net, 4242054n);
+});
+t("Token-2022 rent amounts: each account's own lamports are read (2,074,080 and 2,157,600), fee on the sum", () => {
+  const T22a = C.classify(acct({ i: 1, program: T22, lamports: 2074080 }), OWNER, MINT(), null);
+  const T22b = C.classify(acct({ i: 2, program: T22, lamports: 2157600 }), OWNER, MINT(), null);
+  assert.ok(T22a.closable && T22b.closable);
+  const f = C.feeFor([T22a, E(3), T22b], 5000000n);
+  assert.strictEqual(f.gross, 2074080n + 2039280n + 2157600n); assert.strictEqual(f.gross, 6270960n);
+  assert.strictEqual(f.fee, 313548n); assert.strictEqual(f.net, 5957412n);      // 6270960 * 5% = 313548.0
+  assert.strictEqual(C.feeOnRent(2074080n), 103704n);
+});
+t("rounding is floor to integer lamports, never up", () => {
+  assert.strictEqual(C.feeOnRent(2039280n), 101964n);    // exact
+  assert.strictEqual(C.feeOnRent(2039281n), 101964n);    // 101964.05 -> 101964
+  assert.strictEqual(C.feeOnRent(2039299n), 101964n);    // 101964.95 -> 101964
+  assert.strictEqual(C.feeOnRent(2039300n), 101965n);
+  assert.strictEqual(C.feeOnRent(19n), 0n); assert.strictEqual(C.feeOnRent(20n), 1n);
+  const f = C.feeFor([E(1, 2039281), E(2, 2039298)], 5000000n);   // sum 4078579 * 5% = 203928.95 -> 203928
+  assert.strictEqual(f.fee, 203928n); assert.strictEqual(f.net, 4078579n - 203928n);
+});
+t("fee rounds to 0 -> no fee instruction at all", () => {
+  const f = C.feeFor([E(1, 19)], 5000000n); assert.strictEqual(f.fee, 0n); assert.strictEqual(f.net, 19n); assert.strictEqual(f.skipped, null);
+  const tx = C.buildTx([E(1, 19)], OWNER, BH, 5000000n);
+  const d = C.decodeMessage(tx.message);
+  assert.ok(d.instructions.every((ix) => ix.programId !== C.PROGRAMS.SYSTEM), "no System transfer");
+  assert.ok(!d.keys.includes(SALES), "Sales is not even in the account list");
+});
+t("dust accounts (burn and close) use the same 5% of their rent", () => {
   const f = C.feeFor([Dt(1), Dt(2)], 5000000n);
-  assert.strictEqual(f.feeBase, BigInt(2 * RENT)); assert.strictEqual(f.fee, 40785n); // 4078560 / 100 = 40785.6 -> 40785
-  assert.strictEqual(f.net, BigInt(2 * RENT) - 40785n);
+  assert.strictEqual(f.feeBase, BigInt(2 * RENT)); assert.strictEqual(f.fee, 203928n); // 4078560 * 5% = 203928
+  assert.strictEqual(f.net, BigInt(2 * RENT) - 203928n);
 });
-t("mixed: fee base is only the dust rent; wrapped SOL never counts", () => {
+t("mixed: empty + dust + wrapped SOL: 5% of rent only, the wrapped balance is never charged", () => {
   const f = C.feeFor([E(1), Dt(2, 2074080), WS(3, 50000000)], 5000000n);
-  assert.strictEqual(f.feeBase, 2074080n); assert.strictEqual(f.fee, 20740n);
+  // WS: lamports 50,000,000 with 1000 wrapped (raw amount) -> rent part 49,999,000
+  assert.strictEqual(f.feeBase, BigInt(RENT) + 2074080n + 49999000n);
+  assert.strictEqual(f.fee, (BigInt(RENT) + 2074080n + 49999000n) * 5n / 100n);
   assert.strictEqual(f.gross, BigInt(RENT) + 2074080n + 50000000n);
+  const e = C.classify(acct({ i: 4, mint: C.NATIVE_MINT, isNative: true, amount: "0", decimals: 9, lamports: RENT }), OWNER, MINT({ decimals: 9 }), null);
+  assert.strictEqual(C.rentOf(e), BigInt(RENT));
+  const big = C.classify(acct({ i: 5, mint: C.NATIVE_MINT, isNative: true, amount: "1000000000", decimals: 9, lamports: 1000000000 + RENT }), OWNER, MINT({ decimals: 9 }), null);
+  assert.strictEqual(C.rentOf(big), BigInt(RENT), "1 wrapped SOL is not in the fee base");
+  assert.strictEqual(C.feeFor([big], 5000000n).fee, 101964n);
 });
-t("rounding down to 0 lamports means no fee", () => {
-  const f = C.feeFor([Dt(1, 99)], 5000000n); assert.strictEqual(f.fee, 0n);
+t("split across transactions: each tx carries the fee for its own closes", () => {
+  const items = []; for (let i = 1; i <= 40; i++) items.push(E(i));
+  const groups = C.pack(items, OWNER);
+  assert.ok(groups.length > 1, "40 accounts do not fit in one transaction");
+  let total = 0n;
+  groups.forEach((g) => {
+    const tx = C.buildTx(g, OWNER, BH, 5000000n);
+    const d = C.decodeMessage(tx.message);
+    const transfers = d.instructions.filter((ix) => ix.programId === C.PROGRAMS.SYSTEM);
+    assert.strictEqual(transfers.length, 1);
+    assert.strictEqual(transfers[0].accounts[1].pubkey, SALES);
+    assert.strictEqual(C.readU64le(transfers[0].data, 4), BigInt(g.length * RENT) * 5n / 100n);
+    assert.strictEqual(d.instructions[d.instructions.length - 1].programId, C.PROGRAMS.SYSTEM, "fee comes after the closes");
+    total += tx.fee.fee;
+  });
+  assert.strictEqual(total, BigInt(40 * RENT) * 5n / 100n);
 });
 t("Sales account at 0 SOL and the fee below 890,880 lamports: fee waived (safety net), never a failed transaction", () => {
-  const f = C.feeFor([Dt(1), Dt(2)], 0n); assert.strictEqual(f.fee, 0n); assert.strictEqual(f.skipped, "fee-waived");
-  assert.strictEqual(C.feeFor([Dt(1), Dt(2)], null).fee, 40785n, "unknown Sales balance keeps the fee");
-});
-t("fee constants are 1% for dust and 0% for empty accounts", () => {
-  assert.strictEqual(C.FEE_BPS_DUST, 100n); assert.strictEqual(C.FEE_BPS_EMPTY, 0n); assert.strictEqual(C.BPS, 10000n);
+  const f = C.feeFor([E(1), E(2)], 0n); assert.strictEqual(f.fee, 0n); assert.strictEqual(f.skipped, "fee-waived");
+  assert.strictEqual(C.feeFor([E(1), E(2)], null).fee, 203928n, "unknown Sales balance keeps the fee");
+  assert.strictEqual(C.feeFor([E(1), E(2)], 1n).fee, 203928n, "funded Sales keeps the fee");
 });
 
 // ---------- building and the allow-list ----------
-t("empty-only tx has no System transfer at all", () => {
-  const tx = C.buildTx([E(1), E(2)], OWNER, BH, 5000000n);
+t("empty-only tx: closeAccount x3 then ONE transfer of exactly 5% to Sales (3 x 2,039,280 -> 305,892)", () => {
+  const tx = C.buildTx([E(1), E(2), E(3)], OWNER, BH, 5000000n);
   const d = C.decodeMessage(tx.message);
-  assert.ok(d.instructions.every((ix) => ix.programId !== C.PROGRAMS.SYSTEM));
-  assert.ok(!d.keys.includes(SALES), "Sales is not even in the account list");
+  const kinds = d.instructions.map((ix) => ix.programId === C.PROGRAMS.SYSTEM ? "fee" : ix.data[0] === 9 ? "close" : "other");
+  assert.deepStrictEqual(kinds, ["close", "close", "close", "fee"]);
+  const fee = d.instructions[3];
+  assert.strictEqual(fee.accounts[0].pubkey, OWNER); assert.ok(fee.accounts[0].isSigner);
+  assert.strictEqual(fee.accounts[1].pubkey, SALES); assert.strictEqual(C.readU64le(fee.data, 4), 305892n);
+  assert.strictEqual(tx.fee.net, 5811948n);
+  d.instructions.slice(0, 3).forEach((ix) => assert.strictEqual(ix.accounts[1].pubkey, OWNER, "rent goes to the owner, never to Sales"));
+  assert.strictEqual(C.verifyMessage(tx.message, { owner: OWNER, items: [E(1), E(2), E(3)], fee: tx.fee.fee }).fee, 305892n);
 });
 t("dust tx: burnChecked then closeAccount, one transfer of exactly the fee to Sales", () => {
   const tx = C.buildTx([Dt(1), Dt(2)], OWNER, BH, 5000000n);
@@ -373,7 +434,7 @@ t("dust tx: burnChecked then closeAccount, one transfer of exactly the fee to Sa
   const kinds = d.instructions.map((ix) => ix.programId === C.PROGRAMS.SYSTEM ? "fee" : ix.data[0] === 15 ? "burn" : "close");
   assert.deepStrictEqual(kinds, ["burn", "close", "burn", "close", "fee"]);
   const fee = d.instructions[4];
-  assert.strictEqual(fee.accounts[1].pubkey, SALES); assert.strictEqual(C.readU64le(fee.data, 4), 40785n);
+  assert.strictEqual(fee.accounts[1].pubkey, SALES); assert.strictEqual(C.readU64le(fee.data, 4), 203928n);
   d.instructions.filter((ix) => ix.data[0] === 9 && ix.programId !== C.PROGRAMS.SYSTEM).forEach((ix) => {
     assert.strictEqual(ix.accounts[1].pubkey, OWNER, "rent goes to the owner"); assert.strictEqual(ix.accounts[2].pubkey, OWNER);
   });
@@ -390,14 +451,17 @@ t("allow-list refuses a fee transfer to any other address", () => {
   assert.throws(() => C.feeIx(OWNER, OTHER, 1n), /approved Sales/);
   assert.throws(() => C.assertFeeRecipient(OTHER), /approved Sales/);
 });
-t("allow-list refuses a transfer in an empty-only tx", () => {
-  const items = [E(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
-  assert.throws(tamper(tx, items, 0n, (ixs) => { ixs.push(C.feeIx(OWNER, SALES, 1000n)); }), /without any dust burn|unexpected transfer/);
-  assert.throws(tamper(tx, items, 1000n, (ixs) => { ixs.push(C.feeIx(OWNER, SALES, 1000n)); }), /without any dust burn/);
+t("allow-list refuses a transfer when no fee is due, a fee above 5% of the rent, and a fee placed before the closes", () => {
+  const items = [E(1, 19)], tx = C.buildTx(items, OWNER, BH, 5000000n);          // fee rounds to 0: no transfer allowed
+  assert.throws(tamper(tx, items, 0n, (ixs) => { ixs.push(C.feeIx(OWNER, SALES, 1n)); }), /unexpected transfer/);
+  const it2 = [E(1)], tx2 = C.buildTx(it2, OWNER, BH, 5000000n);                  // 5% of 2,039,280 = 101,964
+  assert.throws(tamper(tx2, it2, 101965n, (ixs) => { ixs[1] = C.feeIx(OWNER, SALES, 101965n); }), /more than 5%/);
+  assert.throws(tamper(tx2, it2, 101964n, (ixs) => { const f = ixs.pop(); ixs.unshift(f); }), /after the closes/);
+  assert.throws(tamper(tx2, it2, 101964n, (ixs) => { ixs[1] = C.feeIx(OWNER, SALES, 101964n); ixs[1].data[4] = 0; }), /computed fee/);
 });
 t("allow-list refuses a fee that differs from the computed amount, or a second transfer", () => {
   const items = [Dt(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
-  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs[2] = C.feeIx(OWNER, SALES, tx.fee.fee + 1n); }), /computed fee/);
+  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs[2] = C.feeIx(OWNER, SALES, tx.fee.fee - 1n); }), /computed fee/);
   assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs.push(C.feeIx(OWNER, SALES, 1n)); }), /computed fee/);
 });
 t("allow-list refuses rent sent anywhere but the owner", () => {
@@ -417,8 +481,8 @@ t("compute-budget instructions pass only on the wallet-signed path", () => {
   const d = C.decodeMessage(tx.message);
   const ixs = [{ programId: C.PROGRAMS.COMPUTE_BUDGET, keys: [], data: Uint8Array.of(3, 1, 0, 0, 0, 0, 0, 0, 0) }].concat(d.instructions.map((ix) => ({ programId: ix.programId, keys: ix.accounts, data: ix.data })));
   const m = C.compileMessage(OWNER, ixs, BH);
-  assert.throws(() => C.verifyMessage(m, { owner: OWNER, items, fee: 0n }), /not allowed/);
-  C.verifyMessage(m, { owner: OWNER, items, fee: 0n, allowComputeBudget: true });
+  assert.throws(() => C.verifyMessage(m, { owner: OWNER, items, fee: tx.fee.fee }), /not allowed/);
+  C.verifyMessage(m, { owner: OWNER, items, fee: tx.fee.fee, allowComputeBudget: true });
 });
 t("disabled rows are refused by the builder", () => {
   assert.throws(() => C.pack([C.classify(acct({ state: "frozen" }), OWNER, MINT(), null)], OWNER), /can't be closed/);
@@ -566,13 +630,13 @@ t("audit-10: scan errors and the invalid-address message are plain", () => {
 });
 
 t("S7c: waiver floor uses the live rent minimum when known (650,240), the 890,880 fallback otherwise", () => {
-  const big = (n) => C.classify(acct({ i: 600 + n, amount: "100000", lamports: 70000000 }), OWNER, MINT(), 1);   // 1% = 700,000
+  const big = (n) => C.classify(acct({ i: 600 + n, amount: "100000", lamports: 15000000 }), OWNER, MINT(), 1);   // 5% = 750,000: above the live floor (650,240), below the fallback (890,880)
   const items = [big(1)];
-  assert.strictEqual(C.feeFor(items, 0n, 650240n).fee, 700000n, "above the live floor: charged even if Sales is at 0");
+  assert.strictEqual(C.feeFor(items, 0n, 650240n).fee, 750000n, "above the live floor: charged even if Sales is at 0");
   assert.strictEqual(C.feeFor(items, 0n, null).skipped, "fee-waived", "unknown floor: conservative fallback waives");
   assert.strictEqual(C.feeFor(items, 0n).fee, 0n);
-  assert.strictEqual(C.feeFor(items, 5000000n, null).fee, 700000n, "funded Sales: always charged");
-  assert.strictEqual(C.buildTx(items, OWNER, BH, 0n, 650240n).fee.fee, 700000n);
+  assert.strictEqual(C.feeFor(items, 5000000n, null).fee, 750000n, "funded Sales: always charged");
+  assert.strictEqual(C.buildTx(items, OWNER, BH, 0n, 650240n).fee.fee, 750000n);
   assert.strictEqual(C.RENT_EXEMPT_EMPTY_ACCOUNT, 890880n);
 });
 
@@ -719,7 +783,7 @@ ta("hero (audit-10 P1-10): 'Or check any address' opens an inline box and scans 
   assert.deepStrictEqual(h.scans, []);
   inp.value = "  " + OWNER + " "; go.click(); await h.tick(); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER]); assert.strictEqual(w.connectCalls, undefined, "a pasted address never asks the wallet");
-  assert.match(h.out.textContent, /^This wallet can reclaim 0\.004078 SOL from 2 empty accounts\. Connect that wallet on the sweeper to close them\./);
+  assert.match(h.out.textContent, /^This wallet can reclaim 0\.004078 SOL from 2 empty accounts\. We keep 5%, you keep 95% \(0\.003874 SOL\)\. Connect that wallet on the sweeper to recover it\./);
   const link = h.out.children[h.out.children.length - 1];
   assert.strictEqual(link.textContent, "See every account"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);   // Safety F1: fragment only, never a query string
   assert.ok(!/[?&]addr=/.test(link.href));

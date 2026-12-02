@@ -89,7 +89,16 @@ def check(root, parts):
                 errs.append("%s: %s differs from _partials/%s.html (run tools/site.py --write)" % (rel, name, name))
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', t)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        if not hrefs or hrefs[0] != CSS_HREF or any(h not in PAGE_CSS for h in hrefs[1:]) or len(set(hrefs)) != len(hrefs):
+        # A short ?v= cache-bust on a listed page stylesheet is allowed; comparison uses the path only.
+        def css_path(h):
+            if "?" in h:
+                path, q = h.split("?", 1)
+                if not re.fullmatch(r"v=[A-Za-z0-9._-]+", q):
+                    return h  # any other query is not a cache-bust and stays a mismatch
+                return path
+            return h
+        paths = [css_path(h) for h in hrefs]
+        if not paths or paths[0] != CSS_HREF or any(h not in PAGE_CSS for h in paths[1:]) or len(set(paths)) != len(paths):
             errs.append("%s: stylesheets must be [%s] plus listed page stylesheets, found %s" % (rel, CSS_HREF, hrefs))
         if re.search(r"<style[\s>]", t) or re.search(r'\sstyle="', t):
             errs.append("%s: inline styles are not allowed (one design system)" % rel)

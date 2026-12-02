@@ -54,9 +54,9 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css"])
+        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds5"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
-        self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js"] + ["/assets/dust-sweeper/" + n for n in JS if n != "hero-scan.js"])
+        self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js"] + ["/assets/dust-sweeper/" + n + "?v=ds5" for n in JS if n != "hero-scan.js"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -92,7 +92,11 @@ class DustSweeperPage(unittest.TestCase):
         # the RPC field sits in a closed "Advanced" panel
         self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
-        self.assertIn("Keep 100% of your reclaimed SOL", body)
+        for line in ("We keep 5% of the SOL you recover. You keep 95%, sent straight to your wallet in the same transaction.",
+                     "If a close does not go through, the whole transaction fails and nothing is paid."):
+            self.assertIn(line, body, line)
+        for old in ("Keep 100%", "keep 100%", "No service fee", "no service fee", "No fee on empty", "1%"):
+            self.assertNotIn(old, body, old)
         self.assertIn("got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.", body)   # S6, content audit P1-11
         self.assertNotIn("0.002 SOL", body)
         self.assertIn("Burned tokens are gone for good", body)
@@ -102,9 +106,11 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn('id="ds-burn-list"', self.html)
         self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
         app = self.js["dust-app.js"]
-        self.assertIn('"You get "', app)
-        self.assertIn('"service fee: none"', app)
-        self.assertIn('"service fee "', app)
+        # before-sign summary: accounts to close, SOL recovered, our 5%, you receive
+        for k in ('"Accounts to close"', '"SOL recovered"', '"Our 5%"', '"You receive"', '"You receive "', '"We keep 5% ("'):
+            self.assertIn(k, app, k)
+        self.assertNotIn("100%", app)
+        self.assertNotIn("1% of", app)
 
     def test_copy_rules(self):
         body = visible(self.html)
@@ -116,7 +122,10 @@ class DustSweeperPage(unittest.TestCase):
             m = BANNED.search(s)
             self.assertIsNone(m, "%s: %s" % (n, m and s[max(0, m.start() - 60):m.end() + 40]))
             self.assertIsNone(COMPETITORS.search(self.js[n]), n)
-        self.assertNotIn("5%", body)
+        self.assertNotIn("100%", body)
+        self.assertNotRegex(body, r"(?i)(?<!and )close your (wallet|account)")
+        for n in ("dust-app.js", "hero-scan.js"):
+            self.assertNotRegex(js_strings(self.js[n]), r"(?i)(?<!and )close your (wallet|account)", n)
         # S4: no provider names in visitor-facing copy (only the RPC line's PublicNode).
         for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"):
             self.assertNotIn("Helius", js_strings(self.js[n]), n)
@@ -134,8 +143,9 @@ class DustSweeperPage(unittest.TestCase):
     def test_one_fee_recipient(self):
         core = self.js["dust-core.js"]
         self.assertEqual(core.count('var SALES_SOL = "%s";' % SALES), 1)
-        self.assertIn("FEE_BPS_DUST = 100n", core)
-        self.assertIn("FEE_BPS_EMPTY = 0n", core)
+        self.assertIn("FEE_BPS = 500n", core)
+        self.assertNotIn("FEE_BPS_DUST", core)
+        self.assertNotIn("FEE_BPS_EMPTY", core)
         for n, src in self.js.items():
             if n != "dust-core.js":
                 self.assertNotIn(SALES, src, n + " must use SWLDustCore.SALES_SOL")
@@ -175,7 +185,7 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(self.html.count(">Scan my wallet</button>"), 1)
         self.assertNotIn("or check any address</span>", self.html)
         self.assertIn('<a class="ds-hero-alt" href="#ds-start">Or check any address</a>', self.html)
-        self.assertEqual(body.count("Keep 100% of your reclaimed SOL"), 1)
+        self.assertEqual(body.count("We keep 5% of the SOL you recover. You keep 95%,"), 2)   # hero point and Fees list
         for bad in ("Connect wallet and scan", "preview any address"):
             self.assertNotIn(bad, body)
             self.assertNotIn(bad, " ".join(js_strings(self.js["dust-app.js"])))
@@ -187,7 +197,7 @@ class DustSweeperPage(unittest.TestCase):
 
     def test_fee_waived_wording(self):
         app = self.js["dust-app.js"]
-        self.assertIn('"Service fee waived on this transaction."', app)
+        self.assertIn('"Our 5% is waived on this transaction."', app)
         visible_copy = visible(self.html) + " " + " ".join(js_strings(self.js[n]) for n in ("dust-app.js", "hero-scan.js", "dust-wallet.js", "dust-rpc.js"))
         for bad in (r"unfunded", r"\bempty (sales|fee) (wallet|account)", r"(sales|fee) (wallet|account) (is|was) empty", r"holds? 0 SOL",
                     r"minimum a new Solana account", r"has no SOL", r"\bnot funded\b"):

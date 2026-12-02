@@ -3,13 +3,14 @@
  * Pure functions, no network, no wallet:
  *   - classify token accounts (what can be closed, what needs a burn first, what is disabled and why),
  *   - pick the default selection,
- *   - fee math: closing EMPTY accounts has no service fee; burn-and-close of dust pays 1% of the rent
- *     returned by those burned-and-closed accounts (integer lamports, rounded down),
+ *   - fee math: one rule for every close: 5% of the rent (lamports) the closed accounts return, integer lamports
+ *     rounded down, taken in the SAME transaction as the closes (so a failed close fails the fee too); the user
+ *     keeps 95%. Each transaction carries the fee for its own closes. A fee that rounds to 0 adds no instruction,
  *   - pack the chosen accounts into legacy transactions under the size limit,
  *   - build closeAccount / burnChecked / System transfer instructions,
  *   - decode a built message again and check it against an instruction allow-list before any
  *     wallet prompt: rent always goes back to the owner, and the ONLY other destination allowed is the
- *     Sales address below, for exactly the computed fee, and only when the transaction burns dust.
+ *     Sales address below, for exactly the computed fee (never more than 5% of the rent being returned).
  * The base58 / message / PDA helpers follow assets/checkout/wallet-pay-core.js (same author, MIT).
  */
 (function (root, factory) {
@@ -22,8 +23,7 @@
 
   // ---- The one approved fee recipient. Any other non-owner destination is refused. ----
   var SALES_SOL = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H";
-  var FEE_BPS_DUST = 100n;      // 1% of the rent returned by burned-and-closed dust accounts
-  var FEE_BPS_EMPTY = 0n;       // closing empty accounts: no service fee
+  var FEE_BPS = 500n;           // 5% of the rent returned by every closed account (empty, wrapped SOL rent, burned-and-closed dust)
   var BPS = 10000n;
   // Lamports a 0-byte system account needs to exist, used only by the fee-waiver safety net. The page reads the live
   // value (getMinimumBalanceForRentExemption(0): 650,240 on mainnet on 29 Nov 2026) and passes it in; this older,
@@ -262,15 +262,15 @@
     var nonTransferable = !!(mint && mint.nonTransferable) || exts.some(function (x) { return x && x.extension === "nonTransferableAccount"; });
     item.isNative = info.isNative === true || item.mint === NATIVE_MINT;
     if (item.isNative) {
-      // Wrapped SOL: closing unwraps the whole balance (rent + wrapped SOL) to the owner. No burn, never in the fee base.
-      item.group = "wsol"; item.needsBurn = false; item.feeBase = false;
+      // Wrapped SOL: closing unwraps the whole balance (rent + wrapped SOL) to the owner. No burn; only its rent is in the fee base.
+      item.group = "wsol"; item.needsBurn = false; item.feeBase = true;
       item.preselect = item.amountRaw === 0n;
       return item;
     }
     var nftLike = item.decimals === 0 && (item.amountRaw === 1n || (mint && String(mint.supply) === "1")) || !!(mint && mint.edition);
     item.isNft = !!nftLike;
     if (item.amountRaw === 0n) {
-      item.group = "empty"; item.needsBurn = false; item.feeBase = false;
+      item.group = "empty"; item.needsBurn = false; item.feeBase = true;
       item.preselect = !item.isNft;    // empty NFT accounts can be closed but are never pre-selected
       return item;
     }
@@ -317,22 +317,30 @@
   }
 
   // ---- fee math (BigInt lamports) ----
-  // Fee = floor(sum of rent from burned-and-closed dust accounts * 1%). Empty accounts and wrapped SOL add nothing.
+  // One rule for every close: fee = floor(5% of the rent lamports the closed accounts return). The rent of an account is its
+  // lamports; for wrapped SOL the unwrapped balance is the user's own money, so only the account's rent (lamports minus
+  // the wrapped amount) counts. Empty accounts, wrapped-SOL rent and burned-and-closed dust all use the same 5%.
   // salesLamports: the Sales account's current balance. Safety net: if it is 0 and the fee alone is below the
-  // 890,880-lamport account minimum, the transfer would fail the whole transaction, so the fee is waived for it.
-  // The page only says "Service fee waived on this transaction."
+  // rent-exempt minimum of a 0-byte account, the transfer would fail the whole transaction, so the fee is waived for it.
+  // The page only says "Our 5% is waived on this transaction."
+  function feeOnRent(rentLamports) { return (BigInt(rentLamports) * FEE_BPS) / BPS; }
+  function rentOf(it) {
+    var l = BigInt(it.lamports);
+    if (it.isNative) { var w = BigInt(it.amountRaw || 0n); return l > w ? l - w : 0n; }
+    return l;
+  }
   function feeFor(items, salesLamports, rentFloor) {
-    var base = 0n, empties = 0n, wsol = 0n;
+    var base = 0n, empties = 0n, wsol = 0n, gross = 0n;
     items.forEach(function (it) {
-      if (it.isNative) wsol += it.lamports;
-      else if (it.needsBurn) base += it.lamports;
-      else empties += it.lamports;
+      var l = BigInt(it.lamports);
+      gross += l; base += rentOf(it);
+      if (it.isNative) wsol += l;
+      else if (!it.needsBurn) empties += l;
     });
-    var fee = (base * FEE_BPS_DUST) / BPS + (empties * FEE_BPS_EMPTY) / BPS;
+    var fee = feeOnRent(base);
     var skipped = null;
     var floor = rentFloor != null ? BigInt(rentFloor) : RENT_EXEMPT_EMPTY_ACCOUNT;
     if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < floor) { fee = 0n; skipped = "fee-waived"; }
-    var gross = base + empties + wsol;
     return { feeBase: base, fee: fee, gross: gross, net: gross - fee, emptyRent: empties, wsolLamports: wsol, skipped: skipped };
   }
 
@@ -453,10 +461,10 @@
   var DUMMY_BLOCKHASH = "11111111111111111111111111111111";
   function sizeOf(group, owner) {
     // Size with a worst-case fee transfer so adding the fee later never pushes the tx over budget.
-    var m = compileMessage(owner, instructionsFor(group, owner, group.some(function (x) { return x.needsBurn; }) ? 1n : 0n), DUMMY_BLOCKHASH);
+    var m = compileMessage(owner, instructionsFor(group, owner, 1n), DUMMY_BLOCKHASH);
     return 1 + 64 + m.length;
   }
-  // Pack the selected items: empty and wrapped-SOL closes first (no fee), dust burns after.
+  // Pack the selected items: empty and wrapped-SOL closes first, dust burns after; each group carries the fee for its own closes.
   function pack(items, owner, opts) {
     opts = opts || {};
     var budget = opts.sizeBudget || TX_SIZE_BUDGET, maxN = opts.maxPerTx || MAX_ACCOUNTS_PER_TX;
@@ -539,9 +547,15 @@
     });
     ctx.items.forEach(function (it) { if (!closed[it.pubkey]) throw DustError("a chosen account is not closed", "allow-list"); });
     var fee = BigInt(ctx.fee || 0n);
-    if (burns === 0 && transfers > 0) throw DustError("refusing: a fee transfer without any dust burn", "allow-list");
     if (fee === 0n && transfers !== 0) throw DustError("unexpected transfer", "allow-list");
     if (fee > 0n && (transfers !== 1 || transferred !== fee)) throw DustError("fee transfer does not match the computed fee", "allow-list");
+    // Whatever the caller computed, the transfer can never exceed 5% of the rent these accounts return.
+    var maxFee = feeOnRent(ctx.items.reduce(function (n, it) { return n + rentOf(it); }, 0n));
+    if (transferred > maxFee) throw DustError("fee transfer is more than 5% of the rent returned", "allow-list");
+    // The fee transfer comes after every burn and close (a wallet may add compute-budget instructions around them).
+    var lastTok = -1, xferAt = -1;
+    d.instructions.forEach(function (ix, n) { if (ix.programId === SYSTEM_PROGRAM) xferAt = n; else if (ix.programId === TOKEN_PROGRAM || ix.programId === TOKEN_2022_PROGRAM) lastTok = n; });
+    if (transfers === 1 && xferAt < lastTok) throw DustError("the fee transfer must come after the closes", "allow-list");
     // Every writable non-signer key must be a chosen account, a burned mint, the owner or Sales.
     var okW = {}; okW[owner] = 1; if (fee > 0n) okW[SALES_SOL] = 1;
     ctx.items.forEach(function (it) { okW[it.pubkey] = 1; if (it.needsBurn) okW[it.mint] = 1; });
@@ -552,7 +566,7 @@
   }
 
   return {
-    SALES_SOL: SALES_SOL, FEE_BPS_DUST: FEE_BPS_DUST, FEE_BPS_EMPTY: FEE_BPS_EMPTY, BPS: BPS,
+    SALES_SOL: SALES_SOL, FEE_BPS: FEE_BPS, BPS: BPS,
     RENT_EXEMPT_EMPTY_ACCOUNT: RENT_EXEMPT_EMPTY_ACCOUNT, DUST_USD_MAX: DUST_USD_MAX,
     TX_SIZE_LIMIT: TX_SIZE_LIMIT, TX_SIZE_BUDGET: TX_SIZE_BUDGET, MAX_ACCOUNTS_PER_TX: MAX_ACCOUNTS_PER_TX,
     PROGRAMS: { SYSTEM: SYSTEM_PROGRAM, TOKEN: TOKEN_PROGRAM, TOKEN_2022: TOKEN_2022_PROGRAM, ATA: ATA_PROGRAM,
@@ -565,7 +579,7 @@
     metadataAddress: metadataAddress, editionAddress: editionAddress,
     parseMetadataNameSymbol: parseMetadataNameSymbol, isEditionAccount: isEditionAccount,
     uiAmount: uiAmount, lamportsToSol: lamportsToSol, fmtSol: fmtSol,
-    classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, assertFeeRecipient: assertFeeRecipient,
+    classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, feeOnRent: feeOnRent, rentOf: rentOf, assertFeeRecipient: assertFeeRecipient,
     closeIx: closeIx, burnIx: burnIx, feeIx: feeIx,
     compileMessage: compileMessage, decodeMessage: decodeMessage, serializeUnsigned: serializeUnsigned, messageFromTx: messageFromTx,
     pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, sameExceptBlockhash: sameExceptBlockhash, DustError: DustError

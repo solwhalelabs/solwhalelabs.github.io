@@ -24,7 +24,7 @@ class AboutPage(unittest.TestCase):
         self.assertNotIn("AI agents", self.html)
         # audit-10 P1-4: the AI review line is stated once on the Contract Check form and once in Terms only.
         self.assertNotIn("AI review system", self.html)
-        self.assertIn('<a href="/dust-sweeper/"><strong>Dust Sweeper</strong></a>: close empty token accounts and get the SOL back. No fee on empty accounts.', self.html)
+        self.assertIn('<a href="/dust-sweeper/"><strong>Dust Sweeper</strong></a>: get back the SOL locked in empty token accounts. We keep 5% of the SOL you recover and you keep 95%.', self.html)
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", self.html, re.S).group(1)
         self.assertNotIn("AI", h1)
         desc = re.search(r'<meta name="description" content="([^"]+)"', self.html).group(1)

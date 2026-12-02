@@ -5,33 +5,33 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https:; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Dust Sweeper: Close Empty Solana Accounts | SolWhale Labs</title>
-<meta name="description" content="Close empty Solana token accounts and get the SOL back. No fee on empty accounts, so you keep 100% of it. Every transaction is test-run before you sign.">
+<title>Dust Sweeper: Recover SOL From Empty Accounts | SolWhale Labs</title>
+<meta name="description" content="Get back the SOL locked in empty Solana token accounts. We keep 5% of what you recover and you keep 95%. Every transaction is test-run before you sign.">
 <link rel="canonical" href="https://solwhalelabs.com/dust-sweeper/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Dust Sweeper: Close Empty Solana Accounts | SolWhale Labs">
-<meta property="og:description" content="Close empty Solana token accounts and get the SOL back. No fee on empty accounts, so you keep 100% of it. Every transaction is test-run before you sign.">
+<meta property="og:title" content="Dust Sweeper: Recover SOL From Empty Accounts | SolWhale Labs">
+<meta property="og:description" content="Get back the SOL locked in empty Solana token accounts. We keep 5% of what you recover and you keep 95%. Every transaction is test-run before you sign.">
 <meta property="og:url" content="https://solwhalelabs.com/dust-sweeper/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/dust-sweeper.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SolWhale Labs Dust Sweeper: close empty token accounts and get your SOL back.">
+<meta property="og:image:alt" content="SolWhale Labs Dust Sweeper: get back the SOL locked in your empty token accounts.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
-<meta name="twitter:title" content="Dust Sweeper: Close Empty Solana Accounts | SolWhale Labs">
-<meta name="twitter:description" content="Close empty Solana token accounts and get the SOL back. No fee on empty accounts, so you keep 100% of it. Every transaction is test-run before you sign.">
+<meta name="twitter:title" content="Dust Sweeper: Recover SOL From Empty Accounts | SolWhale Labs">
+<meta name="twitter:description" content="Get back the SOL locked in empty Solana token accounts. We keep 5% of what you recover and you keep 95%. Every transaction is test-run before you sign.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/dust-sweeper.png">
-<meta name="twitter:image:alt" content="SolWhale Labs Dust Sweeper: close empty token accounts and get your SOL back.">
+<meta name="twitter:image:alt" content="SolWhale Labs Dust Sweeper: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","applicationCategory":"FinanceApplication","operatingSystem":"Web"}]}</script>
+<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds5">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"Get back the SOL locked in empty Solana token accounts. SolWhale Labs keeps 5% of the SOL recovered and you keep 95%, taken in the same transaction as the closes.","applicationCategory":"FinanceApplication","operatingSystem":"Web"}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -107,8 +107,8 @@
     </div>
     <p class="fine ds-readonly" id="ds-readonly">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
     <ul class="ds-points">
-      <li><strong>No service fee on empty accounts.</strong> You pay only the network fee.</li>
-      <li>Every transaction is test-run before your wallet asks you to sign.</li>
+      <li><strong>We keep 5% of the SOL you recover. You keep 95%,</strong> sent straight to your wallet in the same transaction.</li>
+      <li>Every transaction is test-run before your wallet asks you to sign. You also pay the Solana network fee, about 0.000005 SOL.</li>
       <li>Accounts that still hold tokens start unticked. You choose what closes.</li>
     </ul>
     <p class="ds-cluster" id="ds-cluster" hidden></p>
@@ -195,12 +195,13 @@
     <ol class="ds-steps">
       <li><strong>Scan.</strong> The page lists every token account the wallet holds and sorts them into empty accounts, small leftover balances, and anything that can't be closed, with the reason.</li>
       <li><strong>Choose.</strong> Empty accounts start ticked. Accounts that still hold tokens start unticked; each one closes only after a burn you tick yourself and confirm.</li>
-      <li><strong>Check, then sign.</strong> The page builds each transaction in your browser and test-runs it. Rent always goes back to your own wallet. Then your wallet asks you to approve.</li>
+      <li><strong>Check, then sign.</strong> The page builds each transaction in your browser and shows the SOL recovered, our 5% and what you receive, then test-runs it. Your SOL always goes back to your own wallet. Then your wallet asks you to approve.</li>
     </ol>
     <h3>Fees</h3>
     <ul class="ds-fees">
-      <li><strong>Empty accounts: no service fee.</strong> Keep 100% of your reclaimed SOL.</li>
-      <li><strong>Burn and close of leftover tokens: 1%</strong> of the rent those accounts return, sent to SolWhale Labs in the same transaction and shown before you sign.</li>
+      <li><strong>We keep 5% of the SOL you recover. You keep 95%,</strong> sent straight to your wallet in the same transaction.</li>
+      <li>The 5% comes from the SOL each account returns, rounded down to the lamport. It is sent to SolWhale Labs in the same transaction as the closes, and shown to you before you sign. If a close does not go through, the whole transaction fails and nothing is paid.</li>
+      <li>The same 5% applies to accounts that hold leftover tokens, which close only after a burn you tick and confirm. For wrapped SOL it applies only to the account's own rent, never to your wrapped balance.</li>
       <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
     </ul>
     <div class="next-step">
@@ -296,9 +297,9 @@
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
 <!-- swl:footer:end -->
-<script src="/assets/dust-sweeper/dust-core.js" defer></script>
-<script src="/assets/dust-sweeper/dust-rpc.js" defer></script>
-<script src="/assets/dust-sweeper/dust-wallet.js" defer></script>
-<script src="/assets/dust-sweeper/dust-app.js" defer></script>
+<script src="/assets/dust-sweeper/dust-core.js?v=ds5" defer></script>
+<script src="/assets/dust-sweeper/dust-rpc.js?v=ds5" defer></script>
+<script src="/assets/dust-sweeper/dust-wallet.js?v=ds5" defer></script>
+<script src="/assets/dust-sweeper/dust-app.js?v=ds5" defer></script>
 </body>
 </html>

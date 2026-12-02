@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Empty token accounts, token checks, reports | SolWhale Labs</title>
-<meta name="description" content="Close empty Solana token accounts and keep 100% of the SOL. Check any token in seconds, or order a written report paid in USDC.">
+<meta name="description" content="Get back the SOL locked in empty Solana token accounts, 95% of it to you. Check any token in seconds, or order a written report paid in USDC.">
 <link rel="canonical" href="https://solwhalelabs.com/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Empty token accounts, token checks, reports | SolWhale Labs">
-<meta property="og:description" content="Close empty Solana token accounts and keep 100% of the SOL. Check any token in seconds, or order a written report paid in USDC.">
+<meta property="og:description" content="Get back the SOL locked in empty Solana token accounts, 95% of it to you. Check any token in seconds, or order a written report paid in USDC.">
 <meta property="og:url" content="https://solwhalelabs.com/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Empty token accounts, token checks, reports | SolWhale Labs">
-<meta name="twitter:description" content="Close empty Solana token accounts and keep 100% of the SOL. Check any token in seconds, or order a written report paid in USDC.">
+<meta name="twitter:description" content="Get back the SOL locked in empty Solana token accounts, 95% of it to you. Check any token in seconds, or order a written report paid in USDC.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css">
+<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds5">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}]}</script>
 </head>
 <body>
@@ -101,7 +101,7 @@
   <div class="wrap">
     <span class="kicker">Dust Sweeper</span>
     <h1 id="sweep-title" class="hl">Get back the SOL locked in <span class="l2">your empty token accounts.</span></h1>
-    <p class="lead">Every token account holds about 0.0015 SOL as a refundable deposit. Close the empty ones and keep 100% of the reclaimed SOL. You pay only the network fee.</p>
+    <p class="lead">Every token account holds about 0.0015 SOL as a refundable deposit. Recover the SOL from the empty ones: we keep 5% of what you recover and you keep 95%, sent straight to your wallet in the same transaction.</p>
     <div class="dsh" id="swl-hero-scan" data-href="/dust-sweeper/"><div class="dsh-row"><a class="btn btn-primary btn-big dsh-cta" href="/dust-sweeper/">Scan my wallet</a><a class="dsh-alt" href="/dust-sweeper/#ds-start">Or check any address</a></div><div class="dsh-out" role="status" aria-live="polite"></div></div>
     <p class="fine dsh-fine">Read-only. We never store your address, and nothing moves until you approve it in your wallet. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
   </div>
@@ -159,7 +159,7 @@
       <a class="btn btn-outline" href="/tools/">All tools</a>
     </div>
     <div class="x-cards x-tool-cards">
-        <a class="x-card" href="/dust-sweeper/"><h3>Dust Sweeper</h3><p>Close empty token accounts and get their SOL back. Every transaction is test-run before your wallet asks you to sign.</p><p class="x-card-fee">Closing empty accounts has no fee. Burning dust tokens has a 1% fee on the SOL they return.</p></a>
+        <a class="x-card" href="/dust-sweeper/"><h3>Dust Sweeper</h3><p>Get back the SOL locked in empty token accounts. Every transaction is test-run before your wallet asks you to sign.</p><p class="x-card-fee">We keep 5% of the SOL you recover. You keep 95%.</p></a>
         <a class="x-card" href="/sol-token-check/"><h3>Token Check</h3><p>Risk flags for one token: mint, freeze, metadata, extensions, holders.</p></a>
         <a class="x-card" href="/terminal/"><h3>SolWhale Terminal</h3><p>Paste any token or wallet address and get a plain-English summary.</p></a>
         <a class="x-card" href="/post-checker/"><h3>Crypto post checker</h3><p>Paste a whole X or Telegram post and check every address in it at once.</p></a>
@@ -254,10 +254,10 @@
 </section>
 </main>
 <script src="/assets/address-check.js"></script>
-<script src="/assets/dust-sweeper/dust-core.js" defer></script>
-<script src="/assets/dust-sweeper/dust-rpc.js" defer></script>
-<script src="/assets/dust-sweeper/dust-wallet.js" defer></script>
-<script src="/assets/dust-sweeper/hero-scan.js" defer></script>
+<script src="/assets/dust-sweeper/dust-core.js?v=ds5" defer></script>
+<script src="/assets/dust-sweeper/dust-rpc.js?v=ds5" defer></script>
+<script src="/assets/dust-sweeper/dust-wallet.js?v=ds5" defer></script>
+<script src="/assets/dust-sweeper/hero-scan.js?v=ds5" defer></script>
 <!-- swl:footer:start -->
 <footer class="site-footer">
   <div class="wrap footer-top">
