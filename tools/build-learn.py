@@ -59,7 +59,7 @@ def json_ld(name: str, description: str, canon: str) -> str:
                 "url": "https://solwhalelabs.com/",
                 "logo": "https://solwhalelabs.com/favicon.png",
                 "email": "support@solwhalelabs.com",
-                "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs", "https://www.reddit.com/user/SolWhaleLabs/"],
+                "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs"],
             },
             {
                 "@type": "WebPage",

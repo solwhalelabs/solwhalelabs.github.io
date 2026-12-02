@@ -37,7 +37,10 @@ class Audit10(unittest.TestCase):
             self.assertEqual(img, re.search(r'<meta name="twitter:image" content="https://solwhalelabs.com/([^"]+)">', t).group(1), rel)
             self.assertTrue((ROOT / img).is_file(), (rel, img))
             for same in re.findall(r'"sameAs":\[([^\]]*)\]', t):
-                self.assertIn(REDDIT, same, rel)
+                self.assertNotIn(REDDIT, same, rel)
+                self.assertIn("https://github.com/solwhalelabs", same, rel)
+                self.assertIn("https://x.com/solwhalelabs", same, rel)
+            self.assertNotIn(REDDIT, t, rel)
         self.assertGreater(n, 50)
 
     def test_og_images_1200x630_with_text(self):
@@ -53,11 +56,14 @@ class Audit10(unittest.TestCase):
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", REDDIT, "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "mailto:hello@solwhalelabs.com"])   # r5: YouTube (CEO 6)
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "mailto:hello@solwhalelabs.com"])
+        self.assertNotIn(REDDIT, f)
         self.assertIn("Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()
-        for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", REDDIT, 'href="https://github.com/solwhalelabs"'):
+        for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", 'href="https://github.com/solwhalelabs"'):
             self.assertIn(s, c)
+        self.assertNotIn(REDDIT, c)
+        self.assertNotIn(">Reddit<", c)
 
     def test_autocall_only_from_tools(self):
         for part in ("header", "footer"):

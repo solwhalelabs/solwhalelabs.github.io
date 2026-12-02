@@ -154,7 +154,7 @@ ORG_LD = {
     "url": ORIGIN + "/",
     "logo": ORIGIN + "/favicon.png",
     "email": "support@solwhalelabs.com",
-    "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs", "https://www.reddit.com/user/SolWhaleLabs/"],
+    "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs"],
 }
 # Title, description and page-hero copy for each generated page (committed wording for the four live pages).
 PAGE_META = {
