@@ -47,20 +47,25 @@ class ContractCheckPage(unittest.TestCase):
         for line in TERMS:
             self.assertIn(line.replace("\u2019", "'"), self.html)
 
-    def test_form_fields(self):
+    def test_request_by_email_not_by_form(self):
+        # Report-removal pass (2 Dec): no order form and no order button until the CEO says the paid path is live.
         h = self.html
-        for pat in (r'id="cc-repo"[^>]*maxlength="2048"[^>]*required', r'id="cc-email"[^>]*maxlength="254"[^>]*required',
-                    r'id="cc-telegram"[^>]*maxlength="64"', r'id="cc-notes"[^>]*maxlength="4000"',
-                    r'id="cc-confirm"[^>]*maxlength="2000"', r'id="cc-disclaimer"[^>]*required'):
-            self.assertRegex(h, pat)
-        self.assertNotRegex(h, r'id="cc-optin"[^>]*checked')                 # opt-in unticked by default
-        self.assertRegex(h, r'id="cc-confirm-wrap" hidden')                   # confirmation hidden until ticked
-        self.assertNotRegex(h, r'id="cc-confirm"[^>]*required')               # and not required until ticked
-        self.assertIn("conf.required = optin.checked", self.js)
+        self.assertNotIn("<form", h)
+        self.assertNotIn("cc-form", h)
+        self.assertNotIn("cc-quote-form", h)
+        self.assertNotIn("/contract-check/cc.js", h)
+        self.assertNotIn("/assets/checkout/", h)
+        self.assertNotIn("turnstile", h.lower())
+        self.assertNotRegex(h, r"(?i)>\s*(order|buy|pay now|checkout)\b")
+        self.assertIn('href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request"', h)
+        self.assertIn(">Request a check<", h)
         self.assertIn("40-character commit", h)
-        self.assertRegex(h, r'id="cc-disclaimer"[^>]*> <span>' + re.escape(DISCLAIMER) + "</span>")
-        for tier in ("quick", "standard", "custom"):
-            self.assertIn('name="tier" value="%s"' % tier, h)
+        self.assertIn("written confirmation", (CC / "process" / "index.html").read_text())
+        for rel in ("process", "registry", "report-template", "sample-report"):
+            page = (CC / rel / "index.html").read_text()
+            self.assertNotIn("on-page", page, rel)
+            self.assertNotIn("request form", page, rel)
+            self.assertNotIn("at checkout", page, rel)
 
     def test_labels_and_copy(self):
         h = self.html
@@ -69,7 +74,7 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotIn("AI review system", h)
         self.assertIn("<li>" + CC_LINE + "</li>", h)
         self.assertNotIn("SOL checkout is not available", h)
-        self.assertIn("Pay in USDC on Solana. The payment session is valid for 24 hours.", h)
+        self.assertIn("Pay in USDC on Solana, even when your contract is on an EVM chain.", h)
         self.assertNotIn("not independent", h)
         self.assertIn("published or customer-provided", h)
         main = h.split("<!-- swl:footer:start -->", 1)[0]   # r4: the site-wide footer tagline speaks for our open-source tools
@@ -80,17 +85,14 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotRegex(text, r"(?i)coming soon|proprietary|exclusive")
         self.assertNotRegex(h, r"(?i)token safety|safety check")
 
-    def test_csp_allows_only_the_order_service_and_rpc(self):
+    def test_csp_is_self_only(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)
-        self.assertIn("script-src 'self' https://challenges.cloudflare.com;", csp)   # Turnstile only
-        # The checkout reads payment status through PublicNode, so the page says so once, as its own line.
-        note = ("Connected-wallet payments use PublicNode's Solana RPC from your browser to check your balance and payment "
-                "status and, for some wallets, to send the payment. PublicNode can see your IP address.")
-        self.assertEqual(self.html.count(note), 1)
-        self.assertIn('<p class="muted small" id="cc-rpc-note">' + note + "</p>", self.html)
-        self.assertNotIn("third-party Solana RPC providers", self.html)
-        self.assertNotIn("Payment status is checked from your browser", self.html)
+        self.assertIn("connect-src 'self';", csp)
+        self.assertIn("script-src 'self';", csp)
+        self.assertIn("frame-src 'none';", csp)
+        self.assertNotIn("api.solwhalelabs.com", csp)
+        self.assertNotIn("challenges.cloudflare.com", csp)
+        self.assertNotIn("PublicNode", self.html)
 
     def test_reviewed_by_is_always_a_visible_link(self):
         # CEO r3: every "Reviewed by SolWhale Labs" on the hub is a link to /contract-check/process/
@@ -150,7 +152,7 @@ class ContractCheckPage(unittest.TestCase):
         self.assertIn("Service", self.html)
         nfa = [l for l in self.html.splitlines() if "not financial advice" in l.lower()]
         self.assertEqual(len(nfa), 1, nfa)
-        self.assertIn("Open-source Solana tools and reports.", nfa[0])  # the shared footer line (r4 CONTENT-AUDIT P1-10)
+        self.assertIn("Open-source Solana tools and contract reviews.", nfa[0])  # the shared footer line (r4 CONTENT-AUDIT P1-10)
 
     def test_registry_source_has_no_build_time_repair(self):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()
@@ -170,28 +172,6 @@ class ContractCheckPage(unittest.TestCase):
         for p in ("terms", "process", "report-template", "sample-report", "registry"):
             self.assertTrue((CC / p / "index.html").exists(), p)
 
-    def test_turnstile_wiring(self):
-        csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("script-src 'self' https://challenges.cloudflare.com;", csp)
-        self.assertIn("frame-src https://challenges.cloudflare.com;", csp)
-        for bad in ("unsafe-inline", "unsafe-eval", "*"):
-            self.assertNotIn(bad, csp)
-        # one widget box inside each form that creates an order (request form, quote acceptance form)
-        for form_id, box_id in (("cc-form", "cc-turnstile"), ("cc-quote-form", "cq-turnstile")):
-            form = re.search(r'<form id="' + form_id + r'".*?</form>', self.html, re.S).group(0)
-            self.assertIn('<div class="swl-turnstile" id="' + box_id + '" hidden></div>', form)
-        self.assertLess(self.html.index("/assets/checkout/turnstile.js"), self.html.index("/contract-check/cc.js"))
-        # the public site key (not a secret) is set; the browser never handles a secret
-        self.assertEqual(self.cfg["turnstile_sitekey"], "0x4AAAAAAGXrz6JsAL2CJ2zI")
-        self.assertNotRegex(self.js + self.html, r"(?i)turnstile_secret|secret\s*[:=]")
-        # token is sent on both order requests; the widget is waited for and mounted
-        self.assertIn("body.turnstile_token = O.turnstileToken(form);", self.js)
-        self.assertIn("turnstile_token: O.turnstileToken(qform)", self.js)
-        self.assertEqual(self.js.count("T.pending("), 2)
-        self.assertIn('T.mount($("cc-turnstile"))', self.js)
-        self.assertIn('T.mount($("cq-turnstile"))', self.js)
-        self.assertNotIn("cf-turnstile-slot", self.html)
-
     def test_usdc_only_checkout(self):
         terms = (CC.parent / "terms" / "index.html").read_text()
         process = (CC / "process" / "index.html").read_text()
@@ -209,7 +189,8 @@ class ContractCheckPage(unittest.TestCase):
     def test_homepage_usdc_only(self):
         home = (CC.parent / "index.html").read_text()
         self.assertNotIn("USDC or SOL", home)
-        self.assertIn("plain USDC transfer on Solana", home)
+        self.assertIn("USDC", home)
+        self.assertNotIn("Order in two steps", home)
 
 
 class ProcessBadge(unittest.TestCase):

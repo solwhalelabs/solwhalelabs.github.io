@@ -28,18 +28,27 @@ class ServicesPage(unittest.TestCase):
         self.assertNotIn("AI review system", (ROOT / "about" / "index.html").read_text())   # audit-10 P1-4
 
     def test_live_offerings_and_prices(self):
-        self.assertIn("/solwhale-watch-pay/", self.html)
+        # Report offers are gone: no pay-page link, no report prices, no order buttons.
+        self.assertNotIn("/solwhale-watch-pay/", self.html)
+        self.assertNotIn("/reports/", self.html)
+        self.assertNotIn(">Get a report<", self.html)
+        self.assertNotIn("Token report", self.html)
+        self.assertNotIn("Wallet report", self.html)
+        self.assertNotIn("Whale alerts", self.html)
+        self.assertIsNone(re.search(r"(?<![\d,])(3|5|9|19) USDC", self.html))
         self.assertIn("/contract-check/", self.html)
-        self.assertIn("5 USDC", self.html)
-        self.assertIn("3 USDC", self.html)
-        self.assertIn("9 USDC", self.html)
+        self.assertIn("5% of the SOL", self.html)
+        self.assertIn("Dust Sweeper", self.html)
         self.assertIn("49 USDC", self.html)
         self.assertIn("149 USDC", self.html)
         self.assertIn("from 299 USDC", self.html)
         self.assertIn("USDC", self.html)
         self.assertNotIn("USDC or SOL", self.html)
-        self.assertIn(">Get a report<", self.html)
-        self.assertIn("Request a Contract Check", self.html)
+        # Contract Check has no order button: requests go by email.
+        self.assertIn("mailto:support@solwhalelabs.com?subject=Contract%20Check%20request", self.html)
+        self.assertIn(">Request a check<", self.html)
+        self.assertNotIn(">Order", self.html)
+        self.assertNotIn("Request a Contract Check", self.html)
 
     def test_no_in_development_items(self):
         # Phase A: tools that are not live are not listed at all.
@@ -54,7 +63,7 @@ class ServicesPage(unittest.TestCase):
         # Visible contact is the Questions? line; JSON-LD may also name the address.
         for line in self.html.splitlines():
             if "support@solwhalelabs.com" in line and "application/ld+json" not in line and '"email":' not in line:
-                self.assertTrue("Questions?" in line or "Support:" in line or "refund" in line.lower(), line[:120])
+                self.assertTrue("Questions?" in line or "Support:" in line or "refund" in line.lower() or "Request a check" in line, line[:120])
         self.assertNotIn("Whale Watch", self.html.replace("SolWhale Watch", ""))
         self.assertNotRegex(self.html, r"email your order|order email|email to order", re.I)
 

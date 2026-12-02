@@ -1,7 +1,7 @@
 {
   "name": "SolWhale Labs",
   "short_name": "SolWhale",
-  "description": "Get back SOL from empty token accounts, check any Solana token, and order written reports.",
+  "description": "Get back SOL from empty token accounts, check any Solana token, and request written smart contract reviews.",
   "id": "/",
   "start_url": "/",
   "scope": "/",

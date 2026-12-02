@@ -44,7 +44,7 @@ class Audit10(unittest.TestCase):
         self.assertGreater(n, 50)
 
     def test_og_images_1200x630_with_text(self):
-        expect = {"index.html": "og.png", "reports/index.html": "assets/og/reports.png", "tools/index.html": "assets/og/tools.png",
+        expect = {"index.html": "og.png", "tools/index.html": "assets/og/tools.png",
                   "contract-check/index.html": "assets/og/contract-check.png"}
         for rel, img in expect.items():
             self.assertIn('content="https://solwhalelabs.com/%s"' % img, (ROOT / rel).read_text(), rel)
@@ -58,7 +58,7 @@ class Audit10(unittest.TestCase):
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "mailto:hello@solwhalelabs.com"])
         self.assertNotIn(REDDIT, f)
-        self.assertIn("Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.", f)
+        self.assertIn("Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()
         for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", 'href="https://github.com/solwhalelabs"'):
             self.assertIn(s, c)
@@ -77,7 +77,7 @@ class Audit10(unittest.TestCase):
     def test_third_party_rpc_disclosed(self):
         # audit-10 r2 honesty guard: tool pages drop the provider name, so /privacy/#lookups names it plainly.
         priv = (ROOT / "privacy" / "index.html").read_text()
-        sec = priv[priv.index('id="lookups"'):priv.index("<h2>Placing an order</h2>")]
+        sec = priv[priv.index('id="lookups"'):priv.index("<h2>Orders and requests</h2>")]
         for tool in ("Token Check", "Dust Sweeper", "SolWhale Terminal", "Crypto post checker"):
             self.assertIn(tool, sec)
         self.assertGreaterEqual(sec.count("PublicNode"), 3)
@@ -135,7 +135,7 @@ class Audit10(unittest.TestCase):
     def test_sweeper_leads(self):
         h = (ROOT / "_partials" / "header.html").read_text()
         self.assertIn('<a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>', h)
-        self.assertIn('"description": "Get back SOL from empty token accounts, check any Solana token, and order written reports."', (ROOT / "manifest.webmanifest").read_text())
+        self.assertIn('"description": "Get back SOL from empty token accounts, check any Solana token, and request written smart contract reviews."', (ROOT / "manifest.webmanifest").read_text())
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Solana tools. No account needed.</h1>", t)
         self.assertIn("<title>Solana Tools: Dust Sweeper and Token Check | SolWhale Labs</title>", t)
@@ -146,7 +146,7 @@ class Audit10(unittest.TestCase):
         self.assertIn('content="noindex', nf)
 
     def test_heading_order(self):
-        for rel in ("contact/index.html", "reports/index.html", "tools/index.html"):
+        for rel in ("contact/index.html", "services/index.html", "tools/index.html"):
             main = (ROOT / rel).read_text().split('<main id="main">', 1)[1].split("</main>", 1)[0]
             levels = [int(x) for x in re.findall(r"<h([1-6])\b", main)]
             for a, b in zip(levels, levels[1:]):

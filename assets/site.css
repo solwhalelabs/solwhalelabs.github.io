@@ -646,6 +646,7 @@ a, .btn, .card, .nav-link { transition: color .18s ease, background-color .18s e
 
 .offer-grid { display: grid; gap: var(--s-5); grid-template-columns: 1fr; }
 @media (min-width: 760px) { .offer-grid { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) { .offer-grid.offer-grid-two { grid-template-columns: repeat(2, 1fr); } }
 .offer { position: relative; display: flex; flex-direction: column; gap: var(--s-3); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: var(--s-6) var(--s-5) var(--s-5); box-shadow: var(--shadow-sm); }
 .offer:hover { border-color: var(--line-strong); box-shadow: var(--shadow-md); transform: translateY(-2px); }
 .offer.featured { border: 2px solid var(--primary); }

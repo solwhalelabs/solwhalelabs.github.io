@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Data sources | SolWhale Labs</title>
-<meta name="description" content="The data sources SolWhale Labs products use: Solana RPC, on-chain Raydium AMM v4 reserves, Solscan links, and Solana Pay for checkout.">
+<meta name="description" content="The data sources SolWhale Labs products use: Solana RPC, Raydium AMM v4 pool addresses, Solscan links, and USDC on Solana for payments.">
 <link rel="canonical" href="https://solwhalelabs.com/sources/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Data sources | SolWhale Labs">
-<meta property="og:description" content="The data sources SolWhale Labs products use: Solana RPC, on-chain Raydium AMM v4 reserves, Solscan links, and Solana Pay for checkout.">
+<meta property="og:description" content="The data sources SolWhale Labs products use: Solana RPC, Raydium AMM v4 pool addresses, Solscan links, and USDC on Solana for payments.">
 <meta property="og:url" content="https://solwhalelabs.com/sources/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Data sources | SolWhale Labs">
-<meta name="twitter:description" content="The data sources SolWhale Labs products use: Solana RPC, on-chain Raydium AMM v4 reserves, Solscan links, and Solana Pay for checkout.">
+<meta name="twitter:description" content="The data sources SolWhale Labs products use: Solana RPC, Raydium AMM v4 pool addresses, Solscan links, and USDC on Solana for payments.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -43,8 +43,7 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
-            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -67,7 +66,6 @@
             <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
-            <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
             <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
@@ -99,16 +97,16 @@
   <div class="wrap">
     <span class="kicker">Data sources</span>
     <h1>Where our product data comes from</h1>
-    <p class="lead">Every Token Check result and every sold report is built from Solana on-chain data, read via Solana RPC. This page lists what each product reads, and what it does not.</p>
+    <p class="lead">Every Token Check result and every Dust Sweeper scan is built from Solana on-chain data, read via Solana RPC. This page lists what each product reads, and what it does not.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap prose">
     <h2>The shared method</h2>
-    <p>Our tools talk to a Solana JSON-RPC endpoint and call read-only methods only: they fetch accounts, signatures, token balances and, for alerts, recent finalized blocks. They never hold a key, never sign, and never send a transaction.</p>
-    <p>Each Token Check result and each written report names the data source it used. On written reports that line is: Solana on-chain data, read via Solana RPC.</p>
-    <p id="browser-lookups">Browser lookups: Token Check, SolWhale Terminal, the Crypto post checker and Dust Sweeper quick scans read the chain from your browser through PublicNode's Solana RPC (solana-rpc.publicnode.com), a third-party service. See <a href="/privacy/#lookups">where lookups go</a>. The Token Check command-line tool uses Solana's official RPC by default and can be pointed at another Solana RPC endpoint you choose. Written reports also read the chain through a configured Solana RPC endpoint. Some holder reads may use a separately configured RPC endpoint; if that endpoint cannot run the method, the report falls back to the same Solana RPC used for the rest of the report, and lists the check as not checked when it still cannot run.</p>
-    <p>Payment confirmation and whale-alert block reads use the finalized commitment. <a href="/ecosystem/">The Solana tools our products relate to</a> lists the programs and sites behind these reads.</p>
+    <p>Our tools talk to a Solana JSON-RPC endpoint and call read-only methods only: they fetch accounts, signatures, token balances and, for the SolWhale Watch scanner, recent finalized blocks. They never hold a key, never sign, and never send a transaction.</p>
+    <p>Each Token Check result names the data source it used: Solana on-chain data, read via Solana RPC.</p>
+    <p id="browser-lookups">Browser lookups: Token Check, SolWhale Terminal, the Crypto post checker and Dust Sweeper quick scans read the chain from your browser through PublicNode's Solana RPC (solana-rpc.publicnode.com), a third-party service. See <a href="/privacy/#lookups">where lookups go</a>. The Token Check command-line tool uses Solana's official RPC by default and can be pointed at another Solana RPC endpoint you choose.</p>
+    <p>Payment confirmation and scanner block reads use the finalized commitment. <a href="/ecosystem/">The Solana tools our products relate to</a> lists the programs and sites behind these reads.</p>
 
     <h2 id="dust-sweeper">Dust Sweeper</h2>
     <p>The wallet clean-up tool at <a href="/dust-sweeper/">Dust Sweeper</a>.</p>
@@ -129,39 +127,19 @@
     </ul>
     <p>Token Check does not simulate a buy or sell, and it does not read prices from a third-party market-data API.</p>
 
-    <h2>Token report</h2>
-    <p>The sold written report on one mint, delivered by email. Built at generation time from Solana RPC. See <a href="/reports/">SolWhale reports</a>.</p>
-    <ul>
-      <li>Solana RPC: the mint account, the largest token accounts, and signatures and transactions for the mint.</li>
-      <li>On-chain pool reserves: Raydium AMM v4 pools versus SOL or USDC, USDT or PYUSD only. SOL/USD is taken from Raydium SOL/USDC pool reserves. USDC, USDT and PYUSD are valued at an assumed one-dollar peg, which the report states.</li>
-      <li>Links to the same accounts and transactions on <a href="https://solscan.io" rel="noopener noreferrer">Solscan</a>. Those links are for inspection; the report's figures come from Solana RPC, not from Solscan's API.</li>
-    </ul>
-    <p>The sold path does not call a third-party market-data API for price or liquidity. If no Raydium AMM v4 pool versus SOL or a USD stablecoin is found, the report states that no market was found in the pools it scans. It does not read Raydium CPMM, Orca or Meteora pools.</p>
-    <p>Each report lists what it did not check. That list includes whether LP tokens are burned or locked, a buy or sell simulation, Metaplex metadata mutability and update authority, holders beyond the 20 largest token accounts, historical price and volume, and pools on other market types.</p>
-
-    <h2>Wallet report</h2>
-    <p>The sold written report on one address, delivered by email.</p>
-    <ul>
-      <li>Solana RPC: the account, its SOL balance, and token accounts on both SPL Token and Token-2022.</li>
-      <li>A recent window of signatures and parsed transactions for that address. Each report states the window it used.</li>
-      <li>SOL valued from Raydium SOL/USDC pool reserves. USDC, USDT and PYUSD at an assumed one-dollar peg. Other tokens are left unpriced.</li>
-      <li>Links to accounts, tokens and transactions on Solscan, for inspection.</li>
-    </ul>
-
-    <h2>Whale alerts and the SolWhale Watch scanner</h2>
-    <p>The 30-day email digest, and the open-source scanner it is based on (<a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">solwhale-watch on GitHub</a>, MIT License).</p>
+    <h2>SolWhale Watch scanner</h2>
+    <p>The open-source scanner <a href="https://github.com/solwhalelabs/solwhale-watch" rel="noopener noreferrer">solwhale-watch on GitHub</a> (MIT License).</p>
     <ul>
       <li>Recent finalized Solana blocks, read through Solana RPC (<code>getSlot</code> and <code>getBlock</code>).</li>
-      <li>Large SOL, USDC, USDT and PYUSD moves found in a daily scan of recent Solana blocks. A scan covers a window of blocks, not every block of the day.</li>
-      <li>Alert emails may include a Solscan link to the transaction, so you can open it yourself.</li>
+      <li>Large SOL, USDC, USDT and PYUSD moves found in a scan of recent Solana blocks. A scan covers a window of blocks, not every block of the day.</li>
     </ul>
     <p>The scanner's default endpoint is Solana's official RPC. You can point it at another Solana RPC endpoint when you run it yourself.</p>
 
     <h2>Contract Check</h2>
-    <p>Contract Check is a written review of the smart contract source you submit, for Solana or EVM code, at a fixed price. It is not an on-chain data product and does not read prices, holders or blocks from Solana RPC. Each report lists its scope and what it did not look at. <a href="/contract-check/">Request a Contract Check</a>.</p>
+    <p>Contract Check is a written review of the smart contract source you submit, for Solana or EVM code, at a fixed price. It is not an on-chain data product and does not read prices, holders or blocks from Solana RPC. Each report lists its scope and what it did not look at. <a href="/contract-check/">See Contract Check</a>.</p>
 
-    <h2>Checkout</h2>
-    <p>Orders are paid in USDC on Solana. Checkout matches the transfer by a Solana Pay reference and confirms it on-chain at finalized commitment before a report is sent. We never ask for token approvals, private keys or your recovery phrase.</p>
+    <h2>Payments</h2>
+    <p>Contract Check is paid in USDC on Solana. We never ask for token approvals, private keys or your recovery phrase.</p>
 
     <div class="next-step"><p>See the programs and official sites behind these reads.</p><a class="btn btn-primary" href="/ecosystem/">Solana ecosystem</a></div>
   </div>
@@ -172,14 +150,13 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
+    <p>Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.</p>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/#token">Token report</a></li>
-        <li><a href="/reports/#wallet">Wallet report</a></li>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -202,7 +179,6 @@
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
-        <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
@@ -239,7 +215,7 @@
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

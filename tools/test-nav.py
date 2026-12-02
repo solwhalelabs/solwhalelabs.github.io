@@ -16,8 +16,7 @@ HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 # r4 (CONTENT-AUDIT P1-9, P1-10): report anchors, the scanner moved to Our work, the registry to Resources,
 # "Learn" group renamed "Resources" with Guides added.
 GROUPS = {
-    "Products": [("Token report", "/reports/#token"), ("Wallet report", "/reports/#wallet"),
-                 ("Contract Check", "/contract-check/")],
+    "Products": [("Dust Sweeper", "/dust-sweeper/"), ("Contract Check", "/contract-check/"), ("Prices", "/services/")],
     "Tools": [("Dust Sweeper", "/dust-sweeper/"), ("Token Check", "/sol-token-check/"), ("SolWhale Terminal", "/terminal/"),
               ("Crypto post checker", "/post-checker/"), ("All tools", "/tools/"), ("Request a tool", "/request/")],
     "Resources": [("Learn", "/learn/"), ("Guides", "/guides/"), ("Contract Check registry", "/contract-check/registry/")],
@@ -67,19 +66,19 @@ class Footer(unittest.TestCase):
 
     def test_no_duplicate_links(self):
         hrefs = re.findall(r'href="([^"]+)"', FOOTER)
-        dup = sorted({h for h in hrefs if hrefs.count(h) > 1} - {"/reports/"})
+        dup = sorted({h for h in hrefs if hrefs.count(h) > 1} - {"/dust-sweeper/"})   # Dust Sweeper leads Products and is also a tool
         self.assertEqual(dup, [])
 
     def test_nfa_once(self):
         self.assertEqual(FOOTER.count("Not financial advice."), 1)
 
-    def test_token_upsell_offers_what_token_check_does_not(self):
-        # r5 (REPORT-r4 P1-3, CEO 7): Token Check already shows holders and age; the report adds liquidity, recent moves, a written copy.
-        line = "Want liquidity, recent large-holder moves and a written copy you can keep? Get a token report for 3 USDC."
+    def test_no_report_upsell_on_home_or_tools(self):
+        # Report-removal pass (2 Dec): the token and wallet report offers are gone from the hub.
         for rel in ("index.html", "tools/index.html"):
             t = (ROOT / rel).read_text(encoding="utf-8")
-            self.assertIn(line, t, rel)
-            self.assertNotIn("Want holders", t, rel)
+            for gone in ("token report", "wallet report", "Get a report", "/reports/", "/solwhale-watch-pay/", "Want liquidity"):
+                self.assertNotIn(gone, t, (rel, gone))
+
             self.assertNotIn("Want its age", t, rel)
 
     def test_x_handle_is_solwhalelabs(self):
@@ -129,11 +128,12 @@ class HomeTools(unittest.TestCase):
         # Safety audit-10 nit: products are listed once on home, in the Written reports offers (not again under Tools).
         self.assertNotIn("x-card-price", self.sec)
         self.assertNotIn('id="products-title"', HOME)
-        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('aria-labelledby="how-title"')]
-        for label, price in [("Token report", "3<small>USDC</small>"), ("Wallet report", "5<small>USDC</small>"),
+        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('class="x-hero x-tc"')]
+        for label, price in [("Dust Sweeper", "5%<small>of the SOL you recover</small>"),
                              ("Contract Check", "49<small>USDC for Quick</small>")]:   # r4 P1-6: fixed prices, no "from"
             self.assertRegex(offers, r'<h3>%s</h3>\s*<p class="price">%s</p>' % (re.escape(label), re.escape(price)))
-            self.assertEqual(HOME.count("<h3>%s</h3>" % label), 1, label)
+            if label == "Contract Check":   # Dust Sweeper is also a tool card below; Contract Check is listed once
+                self.assertEqual(HOME.count("<h3>%s</h3>" % label), 1, label)
         self.assertNotIn("AI review system", self.sec)   # audit-10 P1-4
 
     def test_old_family_section_gone(self):
@@ -198,32 +198,33 @@ class PhonePass(unittest.TestCase):
         # L2: trust strip sits directly above the final CTA, with a heading and three links
         trust = HOME.index('class="section x-trust"')
         self.assertLess(trust, HOME.index('class="x-cta"'))
-        self.assertGreater(trust, HOME.index('aria-labelledby="how-title"'))
+        self.assertGreater(trust, HOME.index('aria-labelledby="offers-title"'))
         strip = HOME[trust:HOME.index('class="x-cta"')]
         for href in ('https://github.com/solwhalelabs', '/refunds/'):   # r4 P1-7: registry moved out of How we work
             self.assertIn('href="%s"' % href, strip)
         # L3: no separate Fixed prices section; the All prices note sits under the report cards
         self.assertNotIn("Fixed prices.", HOME)
-        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('aria-labelledby="how-title"')]
-        self.assertIn('<p class="x-stats-note">All prices in USDC. <a class="tap" href="/services/">See all prices</a></p>', offers)   # audit-10 P2-7
-        # L4
-        how = HOME[HOME.index('aria-labelledby="how-title"'):trust]
-        self.assertIn('href="/reports/">Get a report</a>', how)
+        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('class="x-hero x-tc"')]
+        self.assertIn('<p class="x-stats-note">Contract Check prices are in USDC. <a class="tap" href="/services/">See all prices</a></p>', offers)   # audit-10 P2-7
+        # L4: two offers lead the page (Dust Sweeper, Contract Check); no order buttons, no report offers
+        self.assertNotIn("how-title", HOME)
+        self.assertNotIn("Order in two steps", HOME)
+        self.assertIn('href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a>', offers)
         # L5, L6
         services = (ROOT / "services" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<h2 class="h-sub">Delivery and refunds</h2>', services)
         about = (ROOT / "about" / "index.html").read_text(encoding="utf-8")
-        for a in ('<a href="/sol-token-check/"><strong>Token Check</strong></a>', '<a href="/reports/"><strong>SolWhale reports</strong></a>', '<a href="/contract-check/"><strong>Contract Check</strong></a>'):
+        for a in ('<a href="/sol-token-check/"><strong>Token Check</strong></a>', '<a href="/contract-check/"><strong>Contract Check</strong></a>'):
             self.assertIn(a, about)
-        # H1
-        # r4 CONTENT-AUDIT P1-6: one delivery line, no doubling up.
-        self.assertIn("Delivered by email, usually the same day.", HOME)
-        self.assertIn("Delivered by email, usually the same day.", (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
+        self.assertNotIn("SolWhale reports", about)
+        # H1: the delivery promise is Contract Check's, stated once on home; reports are not sold on the hub.
+        self.assertIn("Quick within 48 hours", HOME)
+        self.assertNotIn("uarantee", HOME)
+        self.assertEqual({p.name for p in (ROOT / "reports").iterdir()}, {"index.html"})
+        self.assertIn('content="redirect"', (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('content="redirect"', (ROOT / "samples" / "index.html").read_text(encoding="utf-8"))
         terms = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
-        self.assertIn("Token reports can take up to about 12 hours.", terms)
         self.assertNotIn("within about 12 hours", HOME + terms)
-        # r4 Safety F1: no "guaranteed"; the line restates the refund policy (deliver it or credit you).
-        self.assertNotIn("uarantee", HOME + (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
 
     def test_how_we_work_links_map_to_their_labels(self):
         # r4 CONTENT-AUDIT P1-7: four sentences, two link (GitHub, refunds); the registry moved out of this list.
@@ -232,10 +233,10 @@ class PhonePass(unittest.TestCase):
         items = re.findall(r"<li>(.*?)</li>", ul, re.S)
         self.assertEqual(len(items), 4)
         expected = {
-            "Pay in USDC with Solana Pay. One transfer, approved in your wallet.": None,
+            "Dust Sweeper test-runs every transaction before your wallet asks you to sign.": None,
             "No token approvals, ever.": None,
             "Open source under MIT. Read the code on GitHub.": "https://github.com/solwhalelabs",
-            "Reports by email, usually the same day.": "/refunds/",
+            "Contract Check reports by email, Quick within 48 hours.": "/refunds/",
         }
         seen = {}
         for it in items:
@@ -270,7 +271,7 @@ class PhonePass(unittest.TestCase):
         # The chip bar sits between the Dust Sweeper hero and the Token Check block, so it shows within one swipe at 390x844.
         bar = re.search(r'<div class="x-chipbar">.*?</nav>', HOME, re.S).group(0)
         # audit-10 P1-3: six chips; the Dust Sweeper chip is gone because the hero above is the sweeper.
-        self.assertEqual(re.findall(r'href="([^"]+)"', bar), ["/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/reports/", "/learn/"])
+        self.assertEqual(re.findall(r'href="([^"]+)"', bar), ["/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/learn/"])
         self.assertEqual(HOME.count('class="x-chips"'), 1)
         self.assertLess(HOME.index('id="dust-sweeper"'), HOME.index('class="x-chipbar"'))
         self.assertLess(HOME.index('class="x-chipbar"'), HOME.index('id="token-check"'))

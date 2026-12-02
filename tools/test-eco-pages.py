@@ -95,20 +95,16 @@ class EcoPages(unittest.TestCase):
             "https://www.solana-program.com/docs/token",
             "https://www.solana-program.com/docs/token-2022",
             "https://www.metaplex.com",
-            "https://raydium.io",
-            "https://www.orca.so",
-            "https://www.meteora.ag",
             "https://www.circle.com/usdc",
             "https://solanapay.com",
-            "https://tether.to",
-            "https://www.paxos.com/assets/pyusd",
             "https://solscan.io",
         ):
             self.assertIn(f'href="{url}"', h)
             self.assertIn('rel="noopener noreferrer"', h)
-        self.assertIn("Raydium AMM v4", h)
-        self.assertIn("do not read", h)
-        self.assertIn("Our token reports don&rsquo;t run this check", h)
+        self.assertNotIn("token reports", h)
+        self.assertNotIn("whale-alert", h)
+        self.assertNotIn("/reports/", h)
+        self.assertNotIn("/solwhale-watch-pay/", h)
         self.assertIn("/sources/", h)
         self.assertIn("/roadmap/", h)
 
@@ -117,13 +113,15 @@ class EcoPages(unittest.TestCase):
         self.assertIn("Solana RPC", h)
         self.assertIn("Raydium AMM v4", h)
         self.assertIn("Solscan", h)
-        self.assertIn("Solana Pay", h)
+        self.assertIn("USDC on Solana", h)
+        self.assertNotIn("Token report", h)
+        self.assertNotIn("Wallet report", h)
+        self.assertNotIn("/reports/", h)
         self.assertIn("finalized", h)
         self.assertIn("official RPC", h)
         self.assertNotIn("AI review system", h)   # audit-10 P1-4: once on the Contract Check form and once in Terms only
-        self.assertIn("does not call a third-party market-data API", h)
+        self.assertIn("does not read prices from a third-party market-data API", h)
         self.assertIn("not an on-chain data product", h)
-        self.assertIn("Each report states the window it used", h)
         self.assertIn("getSlot", h)
         self.assertIn("getBlock", h)
         self.assertNotIn("Helius", h)
@@ -138,7 +136,8 @@ class EcoPages(unittest.TestCase):
         self.assertEqual(parts[1:6:2], ["Now", "Next", "Later"])
         now, next_, later = parts[2], parts[4], parts[6]
         self.assertIn("Token Check", now)
-        self.assertIn("SolWhale reports", now)
+        self.assertNotIn("SolWhale reports", h)
+        self.assertNotIn("/reports/", h)
         self.assertIn("Contract Check", now)
         self.assertIn("guides", now)   # r4: "Learn and guides."
         self.assertIn('<a href="/learn/">', now)
@@ -147,7 +146,7 @@ class EcoPages(unittest.TestCase):
         self.assertIn('<a href="/terminal/">', now)
         self.assertNotIn("SolWhale Terminal", next_)
         self.assertNotIn("terminal", next_.lower())
-        self.assertIn("Wider pool coverage", next_)
+        self.assertNotIn("pool coverage", next_)
         self.assertIn("Dust Sweeper", now)
         self.assertIn('<a href="/dust-sweeper/">', now)
         self.assertNotIn("Dust Sweeper</strong>", next_)

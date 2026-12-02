@@ -241,7 +241,7 @@ PRIVATE_KEYS = re.compile(r"\bprivate keys?\b", re.I)
 # Accepted third-party product name. Exact 'marginfi v2' only, not followed by a letter, digit or dot.
 MARGINFI_V2 = re.compile(r"\bmarginfi v2(?![A-Za-z0-9.])")
 CC_BACK = ('      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">'
-           "Request a Contract Check</a></p>")
+           "Request a check</a></p>")
 
 
 def head(title, desc, slug):

@@ -133,11 +133,9 @@
     out.hidden = false;
     out.replaceChildren();
     out.appendChild(el("h2", null, "Lookup could not run"));
-    para(out, "The lookup was refused, so no account data was returned. You can still use Token Check or order a written report.");
+    para(out, "The lookup was refused, so no account data was returned. You can still use Token Check.");
     var p = el("p", null, null);
     p.appendChild(Object.assign(el("a", null, "Open Token Check"), { href: "/sol-token-check/" }));
-    p.appendChild(document.createTextNode(" or "));
-    p.appendChild(Object.assign(el("a", null, "get a report"), { href: "/solwhale-watch-pay/" }));
     p.appendChild(document.createTextNode("."));
     out.appendChild(p);
   }

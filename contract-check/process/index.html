@@ -43,8 +43,7 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
-            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -67,7 +66,6 @@
             <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
-            <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
             <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
@@ -95,31 +93,46 @@
 <script src="/assets/wallet.js" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="page-hero"><div class="wrap"><span class="kicker">How a request works</span><h1>From request to written report</h1><p class="lead">Send the form, pay a fixed price in USDC, and get written findings by email. This page covers quotes, payment, delivery and what we decline. Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="kicker">How a request works</span><h1>From request to written report</h1><p class="lead">Email your request, confirm the scope and price, pay in USDC, and get written findings by email. This page covers requests, quotes, payment, delivery and what we decline. Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.</p></div></section>
 <section class="section"><div class="wrap-narrow prose"><h2>Request</h2>
-<p>Use the on-page <strong>Request a Contract Check</strong> form. Requests go through the form, so we get everything we need. The form asks for:</p>
-<ol><li><strong>Repository URL or contract address</strong> (required). For a published repo, paste the URL. For a contract that is not in a published repo, paste a link to the published source, or describe how we can get the source in the notes. We work from source code only.</li><li><strong>Tier</strong> (required): Quick (49 USDC), Standard (149 USDC), or Custom (from 299 USDC, quoted).</li><li><strong>Contact email</strong> (required). This is where the report is sent.</li><li><strong>Telegram handle</strong> (optional), if you prefer short messages there. The report is only ever sent by email.</li><li><strong>Notes and scope</strong> (optional). Please include the full 40-character commit hash, the files you want reviewed (or "everything under <code>src/</code>"), what to leave out, the chain and language, any deadline, and anything else we should know.</li><li><strong>Registry opt-in</strong> (optional, unticked by default). A listing needs both this checkbox and a written confirmation, typed into the required confirmation box on the Request a Contract Check form (it appears when you tick the opt-in box), that names the project and the exact commit or contract address and says you agree to a registry entry. See <a href="#registry">Registry</a> below.</li></ol>
+<p>Email <strong>support@solwhalelabs.com</strong> with the details below, so we get everything we need.</p>
+<ol><li><strong>Repository URL or contract address.</strong> For a published repo, paste the URL. For a contract that is not in a published repo, paste a link to the published source, or describe how we can get the source. We work from source code only.</li>
+<li><strong>Tier:</strong> Quick (49 USDC), Standard (149 USDC), or Custom (from 299 USDC, quoted).</li>
+<li><strong>Notes and scope.</strong> Please include the full 40-character commit hash, the files you want reviewed (or "everything under <code>src/</code>"), what to leave out, the chain and language, any deadline, and anything else we should know. The report is sent to the address you write from.</li>
+<li><strong>Registry listing</strong> (optional, off by default). A listing needs your written confirmation, by email, that names the project and the exact commit or contract address and says you agree to a registry entry. See <a href="#registry">Registry</a> below.</li>
+</ol>
 <p>Only submit code that is published or that you have the right to share with us. Do not include private keys, seed phrases, API keys or passwords. If you include any by mistake, tell us and we will delete them.</p>
+
 <h2>Quote</h2>
-<ol><li><strong>Quick (49 USDC)</strong> and <strong>Standard (149 USDC)</strong> have fixed prices. After you submit the form, you pay online at checkout at that price. We count physical lines of the in-scope files at your commit. If the count is well over the tier limit, we offer the next tier or a Custom quote before the clock starts. Details: see <a href="/terms/#contract-check">Contract Check terms</a>.</li><li><strong>Custom (from 299 USDC)</strong> is quoted through the form. We reply on your order page within 1 business day, with a written scope and price: what is in scope, what is out, the delivery time, and the price in USDC.</li><li>A Custom quote is valid for 7 days. You accept it online, then pay the quoted amount online at checkout.</li><li>We may decline a job (see What we decline). If we decline before starting, you owe nothing.</li></ol>
+<ol><li><strong>Quick (49 USDC)</strong> and <strong>Standard (149 USDC)</strong> have fixed prices. After you send your request, we confirm the tier and the price by reply. We count physical lines of the in-scope files at your commit. If the count is well over the tier limit, we offer the next tier or a Custom quote before the clock starts. Details: see <a href="/terms/#contract-check">Contract Check terms</a>.</li>
+<li><strong>Custom (from 299 USDC)</strong> is quoted. We reply by email within 1 business day, with a written scope and price: what is in scope, what is out, the delivery time, and the price in USDC.</li>
+<li>A Custom quote is valid for 7 days.</li>
+<li>We may decline a job (see What we decline). If we decline before starting, you owe nothing.</li>
+</ol>
+
 <h2>Pay</h2>
-<p>Payment is online at checkout. There is no email ordering and no emailed invoice.</p>
-<ol><li><strong>Quick and Standard:</strong> pay the fixed price online at checkout after you submit the form. <strong>Custom:</strong> accept the quote online, then pay the quoted amount online at checkout. Each request gets an order ID (it looks like <code>SWP-XXXXXXXX</code>).</li><li>Pay in <strong>USDC</strong> on Solana (this is true even when your contract is on an EVM chain).</li><li>Pay with a plain transfer to the SolWhale Labs address shown at checkout. The payment is matched to your request by the order ID at checkout. Do not change the amount.</li><li>We never ask you to approve a spending allowance, permit, or other approval, or to share a key.</li><li>A checkout payment session is valid for 24 hours. If it runs out, start a new payment at checkout.</li><li>Questions or refunds: <strong>support@solwhalelabs.com</strong>.</li></ol>
+<p>Once the scope and price are confirmed, we tell you how to pay.</p>
+<ol><li>Pay in <strong>USDC</strong> on Solana (this is true even when your contract is on an EVM chain).</li>
+<li>Pay the confirmed amount. Do not change it.</li>
+<li>We never ask you to approve a spending allowance, permit, or other approval, or to share a key.</li>
+<li>Questions or refunds: <strong>support@solwhalelabs.com</strong>.</li>
+</ol>
 <p>Contract Check refunds and credits:</p>
 <ul><li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at <strong>support@solwhalelabs.com</strong>. Paid after your order expired? Send us the transaction ID and we will match it.</li><li><strong>Paid too much?</strong> Email <strong>support@solwhalelabs.com</strong> with your order ID and we&rsquo;ll credit the difference toward a future Contract Check.</li><li><strong>One re-check</strong>, included, of the listed findings if you send a fix commit within 14 days of delivery.</li></ul>
 <h2>Delivery</h2>
 <ol><li><strong>Scope check.</strong> We confirm we can open and build the code and that the line count matches the tier or quote.</li><li><strong>Payment confirmed.</strong> When your payment is final on-chain and matched to your request, we email you "started". <strong>The delivery clock starts then</strong>.</li><li><strong>Review.</strong> We read the code, run the project's tests, and write extra local tests where useful.</li><li><strong>Second check.</strong> A separate AI review pass checks every number, location and claim against our logs.</li><li><strong>Delivery by email.</strong> We email the report to your contact address, as a Markdown or PDF attachment. No links in the email body.</li><li><strong>One round of questions.</strong> Reply to that email with questions within 7 days. If you fix the findings and send a fix commit within 14 days, we do one re-check, at no extra cost, of the listed findings and tell you the result.</li></ol>
 <p>Delivery times: Quick within 48 hours, Standard in 3 to 4 days, Custom as quoted. If we see we will be late, we tell you before the deadline.</p>
 <h2 id="registry">Registry</h2>
-<ul><li><strong>Listing in the Contract Check registry is off by default.</strong> We do not list you, name you, or publish your report unless both of these are on file: (1) you tick the registry opt-in checkbox on the Request a Contract Check form (it is unticked by default), and (2) you give a <strong>written confirmation</strong>, typed into the required confirmation box on the Request a Contract Check form (it appears when you tick the opt-in box), that names the project, the exact commit or contract address, and says you agree to a registry entry. The checkbox alone is not enough.</li><li>Payment, a question, or a "thanks" is not a yes.</li><li>You can withdraw your yes at any time by email to <strong>support@solwhalelabs.com</strong>. We remove the entry within 2 business days.</li><li>If you are listed, the entry shows only the project name, the exact commit or address, the date, the scope, a summary of findings, whether each finding is fixed, and a link to the published report if you agreed to publish it. It carries the badge <a class="swl-reviewed" href="/contract-check/registry/">Reviewed by SolWhale Labs</a>. We mark a finding <strong>fixed</strong> only after we re-check your fix commit.</li><li>We may remove an entry if the badge is used on a different commit or address, or if the claims are changed. See the registry rules.</li></ul>
+<ul><li><strong>Listing in the Contract Check registry is off by default.</strong> We do not list you, name you, or publish your report unless we hold your <strong>written confirmation</strong>, sent by email, that names the project and the exact commit or contract address and says you agree to a registry entry.</li>
+<li>Payment, a question, or a "thanks" is not a yes.</li><li>You can withdraw your yes at any time by email to <strong>support@solwhalelabs.com</strong>. We remove the entry within 2 business days.</li><li>If you are listed, the entry shows only the project name, the exact commit or address, the date, the scope, a summary of findings, whether each finding is fixed, and a link to the published report if you agreed to publish it. It carries the badge <a class="swl-reviewed" href="/contract-check/registry/">Reviewed by SolWhale Labs</a>. We mark a finding <strong>fixed</strong> only after we re-check your fix commit.</li><li>We may remove an entry if the badge is used on a different commit or address, or if the claims are changed. See the registry rules.</li></ul>
 <h2>What we decline</h2>
 <p>We decline any request that is:</p>
 <ul><li><strong>Closed source</strong> with no access to the code.</li><li>Anything that needs <strong>private keys, seed phrases, passwords or access to anyone's funds</strong>, or that needs us to <strong>deploy</strong> anything or run tests on a live network with real funds.</li><li>Anything <strong>illegal</strong>, or aimed at attacking a system or a person.</li><li>A <strong>scam or deceptive token or project</strong>, such as a rug-pull design, a honeypot, a fake token that copies another, or something built to hide a hostile owner function from buyers.</li><li>A request to say that code is secure or approved, or to write a report meant to be shown to buyers as proof that the code is secure.</li><li>A request to change a finding's severity, or leave a finding out, because of a deadline or a launch.</li><li>Code we cannot review well in the time offered. We will say so and suggest a better fit.</li></ul>
 <h2>Your privacy</h2>
 <p>We keep your code and report confidential. The report is for you alone. We use your contact details only to deliver and answer. We do not name you as a customer without your written yes.</p>
 <h2>Contact</h2>
-<p>To request a review, use the on-page <strong>Request a Contract Check</strong> form, so we get everything we need. For general questions: <strong>hello@solwhalelabs.com</strong>. Questions or refunds: <strong>support@solwhalelabs.com</strong>. Brand: SolWhale Labs.</p>
-      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a Contract Check</a></p>
+<p>To request a review, email <strong>support@solwhalelabs.com</strong> with the details under <a href="/contract-check/#request">Request a Contract Check</a>. For general questions: <strong>hello@solwhalelabs.com</strong>. Questions or refunds: <strong>support@solwhalelabs.com</strong>. Brand: SolWhale Labs.</p>
+      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a check</a></p>
     
 </div></section>
 </main>
@@ -127,14 +140,13 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
+    <p>Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.</p>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/#token">Token report</a></li>
-        <li><a href="/reports/#wallet">Wallet report</a></li>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -157,7 +169,6 @@
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
-        <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
@@ -194,7 +205,7 @@
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

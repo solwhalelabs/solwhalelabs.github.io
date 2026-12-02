@@ -206,8 +206,8 @@ def topics():
         html="".join([
             "<p>A Solana wallet is a set of keys that can sign transactions for an address, together with the app or hardware device you use to make those signatures. Your SOL and tokens are not stored inside the app. They sit in accounts on the Solana network, and a valid signature is what authorizes a change.</p>",
             "<p>The app is not the account. If you import the same recovery phrase or private key into a second app, that second app can sign for the same address. If someone else has the key, they can sign too, and the network has no way to tell the two of you apart.</p>",
-            "<p>A hardware device keeps the private key on the device and only signs what you approve on its screen. A software wallet keeps the key on a computer or phone. A watch-only view can show balances and history without being able to sign. Explorers and written reports also only read %s; they cannot move funds.</p>" % A("/learn/explorers/", "on-chain records"),
-            "<p>SolWhale Labs wallet reports read an address from on-chain data. A genuine SolWhale Labs page will never ask for a recovery phrase or a private key. See also %s and %s.</p>" % (A("/learn/seed-phrases/", "seed phrases"), A("/guides/how-to-check-a-solana-wallet/", "how to check a Solana wallet")),
+            "<p>A hardware device keeps the private key on the device and only signs what you approve on its screen. A software wallet keeps the key on a computer or phone. A watch-only view can show balances and history without being able to sign. Explorers also only read %s; they cannot move funds.</p>" % A("/learn/explorers/", "on-chain records"),
+            "<p>SolWhale Labs tools read an address from on-chain data. A genuine SolWhale Labs page will never ask for a recovery phrase or a private key. See also %s and %s.</p>" % (A("/learn/seed-phrases/", "seed phrases"), A("/guides/how-to-check-a-solana-wallet/", "how to check a Solana wallet")),
         ]),
         sources=[
             ("Solana docs", "https://solana.com/docs"),
@@ -222,8 +222,8 @@ def topics():
                  choices=["Each app gets a new, separate address", "Both apps can sign for the same address", "The first app stops working"],
                  answer=1,
                  explain="The phrase derives the same keys, so any app that has it can sign for the same address."),
-            dict(q="Can a block explorer or a SolWhale Labs report move funds from your address?",
-                 choices=["Yes, if you paste the address", "Only if you click approve in the report", "No. They read on-chain data and cannot sign"],
+            dict(q="Can a block explorer or a Token Check lookup move funds from your address?",
+                 choices=["Yes, if you paste the address", "Only if you click approve in the result", "No. They read on-chain data and cannot sign"],
                  answer=2,
                  explain="Reading an address does not require a key. Only a signature can authorize a transfer."),
             dict(q="What should a genuine site never ask you to type in?",
@@ -610,7 +610,7 @@ def topics():
             "<p>Your wallet address holds native SOL directly. It does not hold SPL tokens directly. For each mint, your balance sits in a token account: an account owned by the Token program (or Token-2022) that records “this owner has this amount of this mint.”</p>",
             "<p>The usual token account is the associated token account (ATA). Its address is derived from your wallet address and the mint, so there is a normal, expected account for each pair. Creating it requires a %s. Wallets often create the ATA in the same transaction as a first transfer or swap, sometimes with a create-if-missing instruction so the transfer does not fail if the account is already there.</p>" % A("/learn/rent-and-account-deposits/", "rent-exempt deposit"),
             "<p>One wallet can own more than one token account for the same mint, although the ATA is the one most tools expect. When you close an account, the deposit is returned and the balance must be zero (or transferred out first).</p>",
-            "<p>This is why a wallet view shows SOL in one place and tokens in another, and why a wallet report lists token accounts rather than a single combined figure. See %s for how to read that list yourself.</p>" % A("/guides/how-to-check-a-solana-wallet/", "how to check a Solana wallet"),
+            "<p>This is why a wallet view shows SOL in one place and tokens in another. See %s for how to read that list yourself.</p>" % A("/guides/how-to-check-a-solana-wallet/", "how to check a Solana wallet"),
         ]),
         sources=[
             ("Solana docs, token accounts", "https://solana.com/docs/tokens/basics/create-token-account"),
@@ -646,7 +646,7 @@ def topics():
             "<p>USDC is a US dollar stablecoin issued by Circle. On Solana it is an SPL token, like other SPL tokens: it has a mint, token accounts and optional authorities. What is different is the issuer and the mint you should treat as official USDC.</p>",
             "<p>The official USDC mint on Solana is <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Other mints can use the same name, ticker and logo. If the mint does not match that address, you are not looking at official USDC, whatever the label says.</p>",
             "<p>Regulated stablecoins often have a freeze authority, and official USDC is no exception to that pattern. That is a fact about how the token is built, not a reason by itself to use it or avoid it. Circle publishes its own disclosures about reserves and redemption; read those at Circle, not as a summary here.</p>",
-            "<p>SolWhale Labs prices and payments are in USDC. At checkout, confirm you are sending official USDC to the address shown on the order, and wait until the payment transaction is %s.</p>" % A("/learn/confirmed-vs-finalized/", "finalized"),
+            "<p>SolWhale Labs prices and payments are in USDC. When you pay for a Contract Check, confirm you are sending official USDC to the address we give you, and wait until the payment transaction is %s.</p>" % A("/learn/confirmed-vs-finalized/", "finalized"),
         ]),
         sources=[
             ("Circle, USDC", "https://www.circle.com/usdc"),
@@ -828,7 +828,7 @@ def topics():
         html="".join([
             "<p>Solana Pay is an open payment protocol. A merchant can show a URL or a QR code that a wallet already on your device can handle. In the simple form, a transfer request names a destination, an amount and a token mint (often SOL or %s). Your wallet builds a transfer, you sign it, and the payment is an ordinary on-chain transaction.</p>" % A("/learn/usdc-on-solana/", "USDC"),
             "<p>In the more detailed form, a transaction request, the wallet fetches a transaction from the merchant’s URL and asks you to sign that. The merchant can include a memo or a reference so they can match the payment to an order. You should still read the destination, the mint and the amount before you sign.</p>",
-            "<p>Solana Pay does not require a SolWhale Labs account, and it is not a separate token. SolWhale Labs checkout can use Solana Pay for USDC payments. Treat the payment as settled when the transaction is %s, the same way you would treat any other transfer.</p>" % A("/learn/confirmed-vs-finalized/", "finalized"),
+            "<p>Solana Pay does not require a SolWhale Labs account, and it is not a separate token. Treat the payment as settled when the transaction is %s, the same way you would treat any other transfer.</p>" % A("/learn/confirmed-vs-finalized/", "finalized"),
         ]),
         sources=[
             ("Solana Pay documentation", "https://docs.solanapay.com"),
@@ -860,9 +860,9 @@ def topics():
         summary="A whale, here, is an address that holds or moves a large amount. A large transfer is a fact about the past, not a forecast.",
         related=["holder-concentration", "explorers", "transactions"],
         html="".join([
-            "<p>In these pages, a whale is simply an address that holds or moves a large amount of SOL or of a token. There is no official threshold. You find these addresses by reading large holders and large transfers on an %s, or in a written report that is built from the same kind of on-chain data.</p>" % A("/learn/explorers/", "explorer"),
+            "<p>In these pages, a whale is simply an address that holds or moves a large amount of SOL or of a token. There is no official threshold. You find these addresses by reading large holders and large transfers on an %s.</p>" % A("/learn/explorers/", "explorer"),
             "<p>A large transfer is a record of something that already happened. It does not tell you that the price must move, and it does not tell you why the tokens moved. The receiving account may be an exchange, a pool, a vault, a new wallet of the same person, or someone else entirely. Labeling a transfer as “buying” or “selling” is a story you add; the chain shows a movement between accounts.</p>",
-            "<p>SolWhale Labs wallet reports and whale-alert email digests are built from Solana on-chain data, read via Solana RPC. Digests come from a daily scan of a window of recent finalized blocks, not a complete or real-time feed. A wallet report’s net SOL figure is not gains. For a manual walk-through, see %s.</p>" % A("/guides/how-to-read-solana-whale-moves/", "how to read whale moves yourself"),
+            "<p>A scan of recent blocks covers a window, not a complete or real-time feed, and a net SOL figure over a window is not gains. For a manual walk-through, see %s.</p>" % A("/guides/how-to-read-solana-whale-moves/", "how to read whale moves yourself"),
         ]),
         sources=[
             ("Solana docs, RPC", "https://solana.com/docs/rpc"),
@@ -880,10 +880,10 @@ def topics():
                  choices=["Because large accounts are always broken", "Because it may be an exchange, a pool, a vault, or another wallet of the same person", "Because transfers never go to programs"],
                  answer=1,
                  explain="Account type matters. Many large destinations are programs or custodial addresses."),
-            dict(q="What is a SolWhale Labs whale-alert digest?",
-                 choices=["A complete, real-time feed of every block", "A daily scan of a window of recent finalized blocks, built from on-chain data", "A list of price targets"],
+            dict(q="What does a scan of a window of recent blocks cover?",
+                 choices=["Every block of the day, in real time", "Only the window of blocks it read, not a complete or real-time feed", "A list of price targets"],
                  answer=1,
-                 explain="Digests come from a daily scan of a window of recent finalized blocks, not a complete or real-time feed."),
+                 explain="A window scan sees only the blocks it covers, so it is not a complete or real-time feed."),
         ],
     ))
 
@@ -897,7 +897,7 @@ def topics():
             "<p>On Solana, the usual name for a smart contract is a program. A program is an executable account. A transaction names a program and the accounts that program may use; the program then runs and, if the rules allow it, those accounts change.</p>",
             "<p>Every instruction you see on an explorer has a program id. Familiar examples include the System program (for SOL transfers and account creation), the Token program, associated-token programs, and the programs behind swaps, staking pools or NFT tools. If you do not recognize a program id, look it up before you sign.</p>",
             "<p>Reading a program means reading its deployed code and the ways it is allowed to change accounts. It also means checking whether that code can still be changed, which is the topic of %s.</p>" % A("/learn/upgrade-authority/", "upgrade authority"),
-            "<p>Contract Check is our paid written review of a Solana program’s code, at a fixed price. Each report lists its scope and what it did not look at. %s.</p>" % A("/contract-check/", "Request a Contract Check"),
+            "<p>Contract Check is our paid written review of a Solana program’s code, at a fixed price. Each report lists its scope and what it did not look at. %s.</p>" % A("/contract-check/", "See Contract Check"),
         ]),
         sources=[
             ("Solana docs, programs", "https://solana.com/docs/core/programs"),
@@ -1173,10 +1173,10 @@ def topics():
                  choices=["Any address that contains the words SolWhale and support", "support@solwhalelabs.com", "A direct message on a random chat app"],
                  answer=1,
                  explain="support@solwhalelabs.com is the contact on this site. Other addresses are not us."),
-            dict(q="Will SolWhale Labs ask for your seed phrase to unlock a report?",
-                 choices=["Yes, that is the usual step", "No. We will never ask for a seed phrase or a private key", "Only for wallet reports"],
+            dict(q="Will SolWhale Labs ask for your seed phrase to unlock a tool?",
+                 choices=["Yes, that is the usual step", "No. We will never ask for a seed phrase or a private key", "Only for large wallets"],
                  answer=1,
-                 explain="Reports and payments do not require those secrets. A page that asks for them is not us."),
+                 explain="Our tools and payments do not require those secrets. A page that asks for them is not us."),
             dict(q="A message says you must claim in the next minute. How should you treat that?",
                  choices=["As a reason to skip the URL and mint checks", "As a warning, not as a reason to rush past the checks", "As proof the site is genuine"],
                  answer=1,
@@ -1194,7 +1194,7 @@ def topics():
             "<p>On Solana, an approval is not a standing “connect” with a website. It is a Token program instruction, Approve, that sets a delegate on a %s and a maximum amount. After that, the delegate can transfer tokens from that account, up to the approved amount, without you signing each transfer. The delegate still submits a transaction; they do not need a new signature from you for that movement.</p>" % A("/learn/token-accounts/", "token account"),
             "<p>The amount is a number on the account. A very large amount can cover the whole balance. Revoke clears the delegate. Explorers show delegates on the token account. If you see a delegate you did not intend to set, revoke it, and treat any already-signed transfer as done once it is finalized.</p>",
             "<p>Some drainers ask you to Approve a delegate. Others skip Approve and simply put a Transfer in a transaction they ask you to sign. In both cases, read the instruction type, the destination, the mint and the amount. A familiar logo on the page does not change those fields. See %s.</p>" % A("/learn/scams-and-drainers/", "drainers"),
-            "<p>A wallet report or an explorer can show you delegates that are already set. That is a read of on-chain data. Revoking still requires a signature from the account owner.</p>",
+            "<p>An explorer can show you delegates that are already set. That is a read of on-chain data. Revoking still requires a signature from the account owner.</p>",
         ]),
         sources=[
             ("Solana docs, tokens", "https://solana.com/docs/tokens"),

@@ -46,7 +46,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertNotIn("PublicNode", main)
         # audit-10 P1-3: six chips, no Dust Sweeper chip (the hero is the sweeper).
         chips = re.search(r'<nav class="x-chips"[\s\S]*?</nav>', self.html).group(0)
-        self.assertEqual(re.findall(r'>([^<]+)</a>', chips), ["Token Check", "Terminal", "Post checker", "Contract Check", "Reports", "Learn"])
+        self.assertEqual(re.findall(r'>([^<]+)</a>', chips), ["Token Check", "Terminal", "Post checker", "Contract Check", "Learn"])
         # Safety optional item / CEO 12: the fee rule in one plain line.
         self.assertEqual(self.html.count("We keep 5% of the SOL you recover. You keep 95%."), 1)
         for old in ("keep 100%", "has no fee", "1% fee"):

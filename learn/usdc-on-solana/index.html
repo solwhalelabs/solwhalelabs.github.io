@@ -43,8 +43,7 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
-            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -67,7 +66,6 @@
             <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
-            <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
             <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
@@ -99,7 +97,7 @@
       <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/learn/">Learn</a> <span aria-hidden="true">/</span> <span>USDC on Solana</span></nav>
       <h1 id="guide-title">USDC on Solana</h1>
       <p class="lead">Official USDC on Solana has one mint address. Other tokens can copy the name and logo, so always check the mint.</p>
-      <p>USDC is a US dollar stablecoin issued by Circle. On Solana it is an SPL token, like other SPL tokens: it has a mint, token accounts and optional authorities. What is different is the issuer and the mint you should treat as official USDC.</p><p>The official USDC mint on Solana is <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Other mints can use the same name, ticker and logo. If the mint does not match that address, you are not looking at official USDC, whatever the label says.</p><p>Regulated stablecoins often have a freeze authority, and official USDC is no exception to that pattern. That is a fact about how the token is built, not a reason by itself to use it or avoid it. Circle publishes its own disclosures about reserves and redemption; read those at Circle, not as a summary here.</p><p>SolWhale Labs prices and payments are in USDC. At checkout, confirm you are sending official USDC to the address shown on the order, and wait until the payment transaction is <a href="/learn/confirmed-vs-finalized/">finalized</a>.</p>
+      <p>USDC is a US dollar stablecoin issued by Circle. On Solana it is an SPL token, like other SPL tokens: it has a mint, token accounts and optional authorities. What is different is the issuer and the mint you should treat as official USDC.</p><p>The official USDC mint on Solana is <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Other mints can use the same name, ticker and logo. If the mint does not match that address, you are not looking at official USDC, whatever the label says.</p><p>Regulated stablecoins often have a freeze authority, and official USDC is no exception to that pattern. That is a fact about how the token is built, not a reason by itself to use it or avoid it. Circle publishes its own disclosures about reserves and redemption; read those at Circle, not as a summary here.</p><p>SolWhale Labs prices and payments are in USDC. When you pay for a Contract Check, confirm you are sending official USDC to the address we give you, and wait until the payment transaction is <a href="/learn/confirmed-vs-finalized/">finalized</a>.</p>
       <section class="learn-quiz" aria-labelledby="quiz-title">
       <h2 id="quiz-title">Quick check</h2>
       <p class="learn-quiz-lead">A few short questions on this topic. Choose one answer for each. Your choices stay on this page; nothing is sent or stored.</p>
@@ -168,14 +166,13 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
+    <p>Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.</p>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/#token">Token report</a></li>
-        <li><a href="/reports/#wallet">Wallet report</a></li>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -198,7 +195,6 @@
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
-        <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
@@ -235,7 +231,7 @@
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>

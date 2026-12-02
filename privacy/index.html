@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Privacy | SolWhale Labs</title>
-<meta name="description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on order forms.">
+<meta name="description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on the checkout form.">
 <link rel="canonical" href="https://solwhalelabs.com/privacy/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Privacy | SolWhale Labs">
-<meta property="og:description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on order forms.">
+<meta property="og:description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on the checkout form.">
 <meta property="og:url" content="https://solwhalelabs.com/privacy/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Privacy | SolWhale Labs">
-<meta name="twitter:description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on order forms.">
+<meta name="twitter:description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on the checkout form.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -43,8 +43,7 @@
         <li class="nav-group">
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
           <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
-            <li><a class="nav-link" href="/reports/#token">Token report</a></li>
-            <li><a class="nav-link" href="/reports/#wallet">Wallet report</a></li>
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
             <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
             <li><a class="nav-link" href="/services/">Prices</a></li>
           </ul>
@@ -67,7 +66,6 @@
             <li><a class="nav-link" href="/guides/">Guides</a></li>
             <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
             <li><a class="nav-link" href="/sources/">Data sources</a></li>
-            <li><a class="nav-link" href="/solwhale-watch-pay/samples/">Sample reports</a></li>
             <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
             <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
           </ul>
@@ -115,25 +113,21 @@
       <li>Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. If our server doesn't answer, a quick scan runs from your browser instead. Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.</li>
       <li>If you use Connect wallet, your browser may remember that choice on your device so you stay connected across pages. Connecting only shares your wallet address with the page; it never shares keys or signs anything.</li>
     </ul>
-    <h2>Placing an order</h2>
-    <p>When you order a report or request a Contract Check, we collect what is needed to deliver it:</p>
-    <ul>
-      <li>the product, and the token, wallet, repository or contract address you want reviewed;</li>
-      <li>the email address we deliver to (and a Telegram handle, if you choose to give one);</li>
-      <li>the order ID, payment reference and, after you pay, the transaction ID.</li>
-    </ul>
-    <p>The order form sends these details to our order service at api.solwhalelabs.com, which runs on Cloudflare Workers, and on to our order inbox so we can match your payment and deliver. Your email address never goes on-chain. We use your details only to deliver the order and answer you, and we never sell or share them for marketing.</p>
+    <h2>Orders and requests</h2>
+    <p>When you request a Contract Check by email, we collect what you send us: the repository URL or contract address, your notes, and the email address we reply and deliver to.</p>
+    <p>If you place an order through the SolWhale Watch checkout, its order form collects the product, the token or wallet address, the email address we deliver to (and a Telegram handle, if you choose to give one), the order ID, the payment reference and, after you pay, the transaction ID. The form sends these details to our order service at api.solwhalelabs.com, which runs on Cloudflare Workers, and on to our order inbox so we can match your payment and deliver.</p>
+    <p>Your email address never goes on-chain. We use your details only to deliver the order and answer you, and we never sell or share them for marketing.</p>
     <h2>Payments</h2>
     <p>You pay with a USDC transfer on Solana that you approve in your own wallet. Blockchain payments are permanent and anyone can look them up on the Solana blockchain, including the paying wallet and the amount. We never ask for approvals, private keys or your recovery phrase.</p>
     <h2>Bot protection</h2>
-    <p>Order forms use Cloudflare Turnstile to stop automated abuse. Turnstile runs in a frame from challenges.cloudflare.com and Cloudflare processes browser signals to tell people from bots. Cloudflare's own privacy terms apply to that check.</p>
+    <p>The SolWhale Watch checkout form uses Cloudflare Turnstile to stop automated abuse. Turnstile runs in a frame from challenges.cloudflare.com and Cloudflare processes browser signals to tell people from bots. Cloudflare's own privacy terms apply to that check.</p>
     <h2>Contract Check code and reports</h2>
     <p>We keep the code you send and your report confidential. Reports are delivered to you by email. We list a review in the registry only if you opt in and confirm it in writing.</p>
     <h2 id="tool-requests">Tool requests</h2>
     <p>The <a href="/request/">Request a tool</a> form opens your own email app with a message to hello@solwhalelabs.com. We get what you send: the tool name, what it should do, who it is for, the cost model you chose and your email address. We use your email only to reply about the request. We never publish it, and we never publish a request as you wrote it: the <a href="/requests/">requests board</a> shows only entries we have reviewed and written up in our own words, without names or email addresses. To have a request deleted, email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>.</p>
     <h2>Keeping and deleting data</h2>
     <p>We keep order emails for as long as we need them to deliver, answer questions and keep business records. To ask what we hold about you, or to have it deleted, email <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. Records on the Solana blockchain cannot be deleted by anyone.</p>
-    <p class="fine">Last updated 30 November 2026.</p>
+    <p class="fine">Last updated 2 December 2026.</p>
   </div>
 </section>
 </main>
@@ -141,14 +135,13 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Solana tools and reports: get back SOL from empty token accounts, check any token, and order written reports. SolWhale Labs has no token.</p>
+    <p>Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.</p>
   </div>
   <div class="wrap footer-grid">
     <div class="footer-col">
       <h2>Products</h2>
       <ul>
-        <li><a href="/reports/#token">Token report</a></li>
-        <li><a href="/reports/#wallet">Wallet report</a></li>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
       </ul>
@@ -171,7 +164,6 @@
         <li><a href="/guides/">Guides</a></li>
         <li><a href="/ecosystem/">Solana ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
-        <li><a href="/solwhale-watch-pay/samples/">Sample reports</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
@@ -208,7 +200,7 @@
     </div>
   </div>
   <div class="wrap footer-bottom">
-    <p>Open-source Solana tools and reports.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
