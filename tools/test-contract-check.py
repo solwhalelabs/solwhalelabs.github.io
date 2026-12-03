@@ -20,6 +20,7 @@ TERMS = [
     "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.",
 ]
 SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"
+METHOD_LINE = "Reports are prepared with automated analysis tools and reviewed by SolWhale Labs."
 
 
 class ContractCheckPage(unittest.TestCase):
@@ -87,6 +88,18 @@ class ContractCheckPage(unittest.TestCase):
             self.assertRegex(text[m.start():m.start() + 40], r"(?i)public (registry|list)")
         self.assertNotRegex(text, r"(?i)coming soon|proprietary|exclusive")
         self.assertNotRegex(h, r"(?i)token safety|safety check")
+
+
+    def test_method_line_is_consistent(self):
+        """One method line on process, sample-report and the report template; prepared-by is unchanged."""
+        for rel in ("process/index.html", "sample-report/index.html", "report-template/index.html"):
+            page = (CC / rel).read_text()
+            self.assertIn(METHOD_LINE, page, rel)
+            self.assertNotIn("A separate AI review pass", page, rel)
+            self.assertNotIn("Written by our AI review system", page, rel)
+        sample = (CC / "sample-report/index.html").read_text()
+        self.assertIn("<td>Prepared by</td><td>SolWhale Labs with AI-assisted review</td>", sample)
+
 
     def test_what_this_check_covers(self):
         # CEO 4 Dec: short, positively framed coverage list on the landing page.
