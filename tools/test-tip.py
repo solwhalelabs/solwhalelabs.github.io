@@ -29,7 +29,9 @@ class Tip(unittest.TestCase):
         self.assertEqual(self.main.count('<code class="tip-addr" id="tip-sol-addr">%s</code>' % SOL), 1)
         self.assertEqual(self.main.count('<code class="tip-addr" id="tip-evm-addr">%s</code>' % EVM), 1)
         self.assertEqual(self.main.count('href="solana:%s?label=SolWhale%%20Labs"' % SOL), 1)
-        for src in (self.html, (ROOT / "assets/tip/tip.js").read_text()):
+        # The shared analytics token is hex and can look like base58; ignore that block.
+        html_scan = re.sub(r"<!-- swl:analytics:start -->.*?<!-- swl:analytics:end -->", " ", self.html, flags=re.S)
+        for src in (html_scan, (ROOT / "assets/tip/tip.js").read_text()):
             self.assertEqual(set(B58.findall(src)) - {SOL}, set())
             self.assertEqual(set(HEX.findall(src)) - {EVM}, set())
         for p in ROOT.rglob("*.html"):

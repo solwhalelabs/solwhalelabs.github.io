@@ -16,8 +16,8 @@ BANNED = re.compile(
 )
 COMPETITORS = re.compile(r"incinerator|sol-?cleaner|solmoon", re.I)
 CSP_OK = (
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; "
-    "connect-src 'self' https:; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
+    "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; "
+    "connect-src 'self' https: https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
 )
 
 

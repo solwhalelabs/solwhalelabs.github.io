@@ -16,9 +16,9 @@ BANNED = re.compile(
     re.I,
 )
 CSP_OK = (
-    "default-src 'none'; script-src 'self'; style-src 'self'; "
+    "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; "
     "img-src 'self' data:; font-src 'none'; "
-    f"connect-src 'self' {URL}; "
+    f"connect-src 'self' {URL} https://cloudflareinsights.com; "
     "frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'"
 )
 
@@ -49,7 +49,7 @@ class TerminalPage(unittest.TestCase):
         self.assertEqual(csp, CSP_OK)
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
-        self.assertEqual(csp.count("https://"), 1)
+        self.assertEqual(csp.count("https://"), 3)
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
         self.assertEqual(hrefs, ["/assets/site.css"])

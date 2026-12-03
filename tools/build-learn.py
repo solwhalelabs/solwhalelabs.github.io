@@ -19,8 +19,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SITE = "https://solwhalelabs.com"
 CSP = (
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-    "font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; "
+    "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; "
+    "font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; "
     "base-uri 'none'; form-action 'none'"
 )
 
@@ -123,7 +123,10 @@ def page(title: str, description: str, path: str, main: str, scripts: list[str],
 </main>
 <!-- swl:footer:start -->
 <!-- swl:footer:end -->
-%s</body>
+%s<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
 </html>
 """ % (CSP, esc(title), esc(description), esc(canon), esc(og),
        esc(title), esc(description), esc(canon), esc(title), esc(description),

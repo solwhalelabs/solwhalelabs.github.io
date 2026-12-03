@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Privacy | SolWhale Labs</title>
-<meta name="description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on the checkout form.">
+<meta name="description" content="What SolWhale Labs collects: visit counts without cookies or tracking individuals, order details only to deliver, Cloudflare Turnstile on the checkout form.">
 <link rel="canonical" href="https://solwhalelabs.com/privacy/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Privacy | SolWhale Labs">
-<meta property="og:description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on the checkout form.">
+<meta property="og:description" content="What SolWhale Labs collects: visit counts without cookies or tracking individuals, order details only to deliver, Cloudflare Turnstile on the checkout form.">
 <meta property="og:url" content="https://solwhalelabs.com/privacy/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Privacy | SolWhale Labs">
-<meta name="twitter:description" content="What SolWhale Labs collects when you use the site or order: no cookies or analytics, order details only to deliver, Cloudflare Turnstile on the checkout form.">
+<meta name="twitter:description" content="What SolWhale Labs collects: visit counts without cookies or tracking individuals, order details only to deliver, Cloudflare Turnstile on the checkout form.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -103,7 +103,7 @@
   <div class="wrap prose">
     <h2>Browsing the site</h2>
     <ul>
-      <li>The site sets no cookies and runs no analytics, advertising or tracking scripts.</li>
+      <li>The site sets no cookies. We use Cloudflare Web Analytics, which counts visits without cookies and without tracking individuals. The site runs no advertising scripts.</li>
       <li>Pages are hosted on GitHub Pages. Like any web host, GitHub receives your IP address and browser details when you load a page.</li>
     </ul>
     <p id="lookups"><strong>Where lookups go.</strong> Our read-only tools ask a Solana RPC node for blockchain records straight from your browser. By default that node is PublicNode's Solana RPC (solana-rpc.publicnode.com), a third-party service we don't run. Like any web service, it can see your IP address and the address you look up.</p>
@@ -127,7 +127,7 @@
     <p>The <a href="/request/">Request a tool</a> form opens your own email app with a message to hello@solwhalelabs.com. We get what you send: the tool name, what it should do, who it is for, the cost model you chose and your email address. We use your email only to reply about the request. We never publish it, and we never publish a request as you wrote it: the <a href="/requests/">requests board</a> shows only entries we have reviewed and written up in our own words, without names or email addresses. To have a request deleted, email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>.</p>
     <h2>Keeping and deleting data</h2>
     <p>We keep order emails for as long as we need them to deliver, answer questions and keep business records. To ask what we hold about you, or to have it deleted, email <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. Records on the Solana blockchain cannot be deleted by anyone.</p>
-    <p class="fine">Last updated 2 December 2026.</p>
+    <p class="fine">Last updated 3 December 2026.</p>
   </div>
 </section>
 </main>
@@ -205,5 +205,8 @@
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
 <!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
 </body>
 </html>

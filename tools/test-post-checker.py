@@ -104,7 +104,7 @@ class PostCheckerPage(unittest.TestCase):
         m = re.search(r"connect-src\s+([^;]+)", csp)
         self.assertIsNotNone(m)
         sources = m.group(1).split()
-        self.assertEqual(sources, ["'self'", RPC_HOST])
+        self.assertEqual(sources, ["'self'", RPC_HOST, "https://cloudflareinsights.com"])
         self.assertNotIn("api.mainnet-beta.solana.com", csp)
         self.assertNotIn("helius", csp.lower())
 
@@ -122,12 +122,18 @@ class PostCheckerPage(unittest.TestCase):
                 self.assertTrue(body.startswith("{"))
                 continue
             self.assertEqual(body, "")
-            src = re.search(r'src="([^"]+)"', attrs)
+            src = re.search(r"src=['\"]([^'\"]+)['\"]", attrs)
             self.assertIsNotNone(src)
             page_scripts.append(src.group(1))
         self.assertIn("/post-checker/post-checker.js", page_scripts)
         self.assertIn("/assets/nav.js", page_scripts)
-        allowed = {"/post-checker/post-checker.js", "/assets/nav.js", "/assets/wallet.js", "/assets/addr-ui.js"}   # audit-10 r3: display helpers
+        allowed = {
+            "/post-checker/post-checker.js",
+            "/assets/nav.js",
+            "/assets/wallet.js",
+            "/assets/addr-ui.js",  # audit-10 r3: display helpers
+            "https://static.cloudflareinsights.com/beacon.min.js",
+        }
         self.assertLess(page_scripts.index("/assets/addr-ui.js"), page_scripts.index("/post-checker/post-checker.js"))
         self.assertTrue(set(page_scripts) <= allowed, page_scripts)
 

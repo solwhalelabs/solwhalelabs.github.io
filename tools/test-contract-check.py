@@ -87,8 +87,8 @@ class ContractCheckPage(unittest.TestCase):
 
     def test_csp_is_self_only(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("connect-src 'self';", csp)
-        self.assertIn("script-src 'self';", csp)
+        self.assertIn("connect-src 'self' https://cloudflareinsights.com;", csp)
+        self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
         self.assertIn("frame-src 'none';", csp)
         self.assertNotIn("api.solwhalelabs.com", csp)
         self.assertNotIn("challenges.cloudflare.com", csp)

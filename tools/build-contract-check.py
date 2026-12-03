@@ -142,8 +142,8 @@ def md(text, shift=0):
 
 # v5 document shell (matches the committed Contract Check pages and tools/site.py).
 CSP = (
-    "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; "
-    "font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; "
+    "default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; "
+    "font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; "
     "base-uri 'none'; form-action 'none'"
 )
 ORIGIN = "https://solwhalelabs.com"
@@ -644,6 +644,9 @@ def page(slug, title, desc, body, kicker=None, h1=None, lead=None):
         + "<!-- swl:header:start -->\n" + header + "\n<!-- swl:header:end -->\n"
         + main + "\n"
         + "<!-- swl:footer:start -->\n" + footer + "\n<!-- swl:footer:end -->\n"
+        + "<!-- swl:analytics:start -->\n"
+        + "<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{\"token\": \"abfbe31427bf488f8acc1ed5c4eddf85\"}'></script><!-- End Cloudflare Web Analytics -->\n"
+        + "<!-- swl:analytics:end -->\n"
         + "</body>\n</html>\n"
     )
     return doc

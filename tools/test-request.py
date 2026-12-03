@@ -58,7 +58,7 @@ class RequestForm(unittest.TestCase):
             self.assertNotIn(bad, REQ.split("<!-- swl:header:start -->")[0], bad)
         self.assertNotRegex(REQ, r"<form[^>]*\baction=")
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', REQ).group(1)
-        self.assertIn("connect-src 'self';", csp)
+        self.assertIn("connect-src 'self' https://cloudflareinsights.com;", csp)
         self.assertIn("form-action 'none'", csp)
         self.assertIn('var TO = "hello@solwhalelabs.com";', JS)
         self.assertIn('"mailto:" + TO', JS)

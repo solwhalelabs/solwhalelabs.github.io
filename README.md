@@ -8,9 +8,9 @@ Repository `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHub Pages: bran
 
 ## One look on every page
 
-- `assets/site.css` is the only stylesheet for every page on solwhalelabs.com, including the pages served from the other repos (they link `/assets/site.css`, same origin). System fonts only; no external CSS, fonts, images or trackers.
-- `_partials/header.html` and `_partials/footer.html` are the single header and footer. Pages carry them between `<!-- swl:header:start/end -->` and `<!-- swl:footer:start/end -->` markers.
-- `python3 tools/site.py --write [ROOT ...]` copies the partials into every page; `python3 tools/site.py --check [ROOT ...]` fails on any drift, on any other stylesheet, or when 'Not financial advice' is not on the page exactly once. Pass the other repo checkouts as extra roots to check them too.
+- `assets/site.css` is the only stylesheet for every page on solwhalelabs.com, including the pages served from the other repos (they link `/assets/site.css`, same origin). System fonts only; no external CSS, fonts or images. Pages include a Cloudflare Web Analytics beacon (no cookies) from `_partials/analytics.html`.
+- `_partials/header.html` and `_partials/footer.html` are the single header and footer. Pages carry them between `<!-- swl:header:start/end -->` and `<!-- swl:footer:start/end -->` markers, and the analytics beacon between `<!-- swl:analytics:start/end -->` immediately before `</body>`.
+- `python3 tools/site.py --write [ROOT ...]` copies the partials into every page and adds the Cloudflare insights origins to each page's Content-Security-Policy; `python3 tools/site.py --check [ROOT ...]` fails on any drift, on any other stylesheet, when the analytics CSP origins are missing, or when 'Not financial advice' is not on the page exactly once. Pass the other repo checkouts as extra roots to check them too.
 - The header wallet button is a vendored Wallet Standard module (`assets/wallet.js`, licences in `assets/LICENSES/`). It only connects; payments are approved in the buyer's own wallet.
 - The 'Security Reviews' nav item is switched off with `hidden` on its `<li>` in `_partials/header.html`.
 

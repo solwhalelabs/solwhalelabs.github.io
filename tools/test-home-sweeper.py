@@ -87,7 +87,7 @@ class HomeSweeper(unittest.TestCase):
 
     def test_scripts_csp_css(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com;", csp)   # full-scan proxy + PublicNode
+        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com https://cloudflareinsights.com;", csp)   # full-scan proxy + PublicNode + analytics
         self.assertNotIn("Helius", self.html)                                   # S4: no provider name in visitor copy
         self.assertNotIn("0.002 SOL", self.html)
         priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")   # S5

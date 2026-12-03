@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
 """SolWhale Labs shared shell: one header, one footer, one stylesheet on every page.
 
-The header and footer live in _partials/header.html and _partials/footer.html (this repo,
-solwhalelabs.github.io, is the single source). Every page carries them between markers:
+The header, footer and analytics beacon live in _partials/header.html, _partials/footer.html
+and _partials/analytics.html (this repo, solwhalelabs.github.io, is the single source). Every
+page carries the header and footer between markers, and the Cloudflare Web Analytics beacon
+immediately before </body>:
 
     <!-- swl:header:start --> ... <!-- swl:header:end -->
     <!-- swl:footer:start --> ... <!-- swl:footer:end -->
+    <!-- swl:analytics:start --> ... <!-- swl:analytics:end -->
 
 Usage:
-    python3 tools/site.py --write [ROOT ...]   inject the partials into every page under ROOT
-    python3 tools/site.py --check [ROOT ...]   FAIL if any page's header/footer differs from the source,
+    python3 tools/site.py --write [ROOT ...]   inject the partials into every page under ROOT,
+                                              and add the analytics origins to each page's CSP
+    python3 tools/site.py --check [ROOT ...]   FAIL if any page's header/footer/analytics differs from the source,
                                               links any stylesheet other than /assets/site.css (plus PAGE_CSS),
+                                              is missing the Cloudflare Web Analytics CSP origins,
                                               or does not say "Not financial advice" exactly once
 ROOT defaults to this repo. Pass other repo checkouts to check them against this repo's partials.
 Redirect stubs (<meta name="swl-page" content="redirect">) are skipped for the shell rules.
@@ -30,6 +35,86 @@ CSS_HREF = "/assets/site.css"
 PAGE_CSS = {
     "/assets/dust-sweeper/dust-sweeper.css": "Dust Sweeper page and home scan module; kept out of site.css until the relaunch merge",
 }
+
+# Cloudflare Web Analytics (cookieless). The token is public by design.
+SCRIPT_BEACON = "https://static.cloudflareinsights.com"
+CONNECT_BEACON = "https://cloudflareinsights.com"
+CSP_META_RE = re.compile(
+    r'<meta\b[^>]*http-equiv=["\']Content-Security-Policy["\'][^>]*>',
+    re.I,
+)
+
+
+def patch_csp_content(csp):
+    """Add the analytics origins to script-src and connect-src; leave every other directive as it is."""
+    raw = csp.strip()
+    trailing = raw.endswith(";")
+    parts = [p.strip() for p in raw.split(";") if p.strip()]
+    have_script = have_connect = False
+    out = []
+    for p in parts:
+        name, _, rest = p.partition(" ")
+        sources = rest.split()
+        if name.lower() == "script-src":
+            have_script = True
+            if SCRIPT_BEACON not in sources:
+                sources.append(SCRIPT_BEACON)
+            out.append(name + " " + " ".join(sources))
+        elif name.lower() == "connect-src":
+            have_connect = True
+            if CONNECT_BEACON not in sources:
+                sources.append(CONNECT_BEACON)
+            out.append(name + " " + " ".join(sources))
+        else:
+            out.append(p)
+    if not have_script:
+        out.append("script-src " + SCRIPT_BEACON)
+    if not have_connect:
+        out.append("connect-src " + CONNECT_BEACON)
+    result = "; ".join(out)
+    if trailing:
+        result += ";"
+    return result
+
+
+def patch_csp_in_html(text):
+    def repl_tag(m):
+        tag = m.group(0)
+
+        def repl_content(cm):
+            return cm.group(1) + patch_csp_content(cm.group(2)) + cm.group(3)
+
+        new, n = re.subn(r'(\bcontent=")([^"]+)(")', repl_content, tag, count=1, flags=re.I)
+        if n != 1:
+            return tag
+        return new
+
+    return CSP_META_RE.sub(repl_tag, text, count=1)
+
+
+def csp_has_analytics(csp):
+    script_ok = connect_ok = False
+    for p in (x.strip() for x in csp.split(";") if x.strip()):
+        name, _, rest = p.partition(" ")
+        sources = rest.split()
+        if name.lower() == "script-src" and SCRIPT_BEACON in sources:
+            script_ok = True
+        if name.lower() == "connect-src" and CONNECT_BEACON in sources:
+            connect_ok = True
+    return script_ok and connect_ok
+
+
+def analytics_block(src=SRC):
+    return "<!-- swl:analytics:start -->\n%s\n<!-- swl:analytics:end -->" % partial("analytics", src)
+
+
+def inject_analytics(text, block):
+    if block_re("analytics").search(text):
+        return block_re("analytics").sub(lambda m: block, text, count=1)
+    m = re.search(r"</body>", text, re.I)
+    if not m:
+        return text
+    return text[: m.start()] + block + "\n" + text[m.start() :]
 
 
 def partial(name, src=SRC):
@@ -61,6 +146,7 @@ def is_embedded_app(rel, text):
 
 def write(root, parts):
     changed = 0
+    beacon = analytics_block()
     for p in pages(root):
         t = open(p, encoding="utf-8").read()
         if is_redirect(t) or is_embedded_app(os.path.relpath(p, root), t):
@@ -68,6 +154,8 @@ def write(root, parts):
         n = t
         for name, body in parts.items():
             n = block_re(name).sub(lambda m: "<!-- swl:%s:start -->\n%s\n<!-- swl:%s:end -->" % (name, body, name), n)
+        n = patch_csp_in_html(n)
+        n = inject_analytics(n, beacon)
         if n != t:
             open(p, "w", encoding="utf-8").write(n)
             changed += 1
@@ -87,6 +175,21 @@ def check(root, parts):
                 errs.append("%s: expected exactly one %s block, found %d" % (rel, name, len(found)))
             elif found[0].strip("\n") != body:
                 errs.append("%s: %s differs from _partials/%s.html (run tools/site.py --write)" % (rel, name, name))
+        found_a = block_re("analytics").findall(t)
+        want_a = partial("analytics")
+        if len(found_a) != 1:
+            errs.append("%s: expected exactly one analytics block, found %d" % (rel, len(found_a)))
+        elif found_a[0].strip("\n") != want_a:
+            errs.append("%s: analytics differs from _partials/analytics.html (run tools/site.py --write)" % rel)
+        else:
+            # The beacon must sit immediately before </body>.
+            after = block_re("analytics").search(t)
+            tail = t[after.end():]
+            if not re.match(r"\s*</body>", tail, re.I):
+                errs.append("%s: analytics block must sit immediately before </body>" % rel)
+        csp_m = re.search(r'Content-Security-Policy" content="([^"]+)"', t)
+        if not csp_m or not csp_has_analytics(csp_m.group(1)):
+            errs.append("%s: CSP script-src must include %s and connect-src must include %s" % (rel, SCRIPT_BEACON, CONNECT_BEACON))
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', t)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
         # A short ?v= cache-bust on a listed page stylesheet is allowed; comparison uses the path only.
