@@ -415,6 +415,75 @@ t("Sales account at 0 SOL and the fee below 890,880 lamports: fee waived (safety
   assert.strictEqual(C.feeFor([E(1), E(2)], 1n).fee, 203928n, "funded Sales keeps the fee");
 });
 
+// ---------- pre-sign preview split (plain line from the same fee math) ----------
+t("preview split, empty-only: 5% of rent, one transaction", () => {
+  const f = C.feeFor([E(1), E(2), E(3)], 5000000n);
+  assert.strictEqual(f.fee, 305892n); assert.strictEqual(f.net, 5811948n);
+  assert.strictEqual(C.previewSplit(f, 1),
+    "You receive 0.005811948 SOL (95%) \u00b7 SolWhale fee 0.000305892 SOL (5%) \u00b7 one transaction");
+});
+t("preview split, dust-only: same 5% of rent, one transaction", () => {
+  const f = C.feeFor([Dt(1), Dt(2)], 5000000n);
+  assert.strictEqual(f.fee, 203928n); assert.strictEqual(f.net, 3874632n);
+  assert.strictEqual(C.previewSplit(f, 1),
+    "You receive 0.003874632 SOL (95%) \u00b7 SolWhale fee 0.000203928 SOL (5%) \u00b7 one transaction");
+});
+t("preview split, mixed empty + dust: 5% of combined rent, one transaction", () => {
+  const f = C.feeFor([E(1), Dt(2)], 5000000n);
+  assert.strictEqual(f.fee, 203928n); assert.strictEqual(f.net, 3874632n);
+  assert.strictEqual(C.previewSplit(f, 1),
+    "You receive 0.003874632 SOL (95%) \u00b7 SolWhale fee 0.000203928 SOL (5%) \u00b7 one transaction");
+});
+t("preview split, mixed with wrapped SOL: 5% is of reclaimed rent only", () => {
+  const f = C.feeFor([E(1), Dt(2, 2074080), WS(3, 50000000)], 5000000n);
+  assert.strictEqual(f.fee, 2705618n); assert.strictEqual(f.net, 51407742n);
+  assert.strictEqual(C.previewSplit(f, 1),
+    "You receive 0.051407742 SOL (95% of reclaimed rent) \u00b7 SolWhale fee 0.002705618 SOL (5% of reclaimed rent) \u00b7 one transaction");
+});
+t("preview split, fee waived when Sales is at 0 and the fee is below the floor", () => {
+  const f = C.feeFor([E(1), E(2)], 0n);
+  assert.strictEqual(f.skipped, "fee-waived"); assert.strictEqual(f.fee, 0n); assert.strictEqual(f.net, 4078560n);
+  assert.strictEqual(C.previewSplit(f, 1),
+    "You receive 0.00407856 SOL \u00b7 SolWhale fee waived \u00b7 one transaction");
+});
+t("preview split, fee that rounds to 0 is none, not waived", () => {
+  const f = C.feeFor([E(1, 19)], 5000000n);
+  assert.strictEqual(f.fee, 0n); assert.strictEqual(f.skipped, null);
+  assert.strictEqual(C.previewSplit(f, 1),
+    "You receive 0.000000019 SOL \u00b7 SolWhale fee none \u00b7 one transaction");
+});
+t("preview split, packed batches say N transactions, never one", () => {
+  const items = []; for (let i = 1; i <= 40; i++) items.push(E(i));
+  const groups = C.pack(items, OWNER);
+  assert.ok(groups.length > 1, "40 accounts do not fit in one transaction");
+  const f = C.feeAcross(groups, 5000000n);
+  assert.strictEqual(f.fee, 4078560n); assert.strictEqual(f.net, 77492640n);
+  const line = C.previewSplit(f, groups.length);
+  assert.ok(!/one transaction/.test(line));
+  assert.strictEqual(line,
+    "You receive 0.07749264 SOL (95%) \u00b7 SolWhale fee 0.00407856 SOL (5%) \u00b7 " + groups.length + " transactions");
+});
+t("preview split, partial waiver across batches: amounts only, no 5% claim", () => {
+  const items = []; for (let i = 1; i <= 40; i++) items.push(E(i));
+  const groups = C.pack(items, OWNER);
+  const f = C.feeAcross(groups, 0n);
+  assert.ok(f.skipped === "fee-waived" && f.fee > 0n, "some batches charged, remainder waived");
+  const line = C.previewSplit(f, groups.length);
+  assert.ok(!/\(5%\)|\(95%\)/.test(line));
+  assert.strictEqual(line,
+    "You receive " + C.fmtSol(f.net, 9) + " SOL \u00b7 SolWhale fee " + C.fmtSol(f.fee, 9) + " SOL \u00b7 " + groups.length + " transactions");
+});
+t("the review line and the pre-sign line both use previewSplit and the packed transaction count", () => {
+  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
+  const rs = app.slice(app.indexOf("function renderSummary"), app.indexOf("// ---- build + simulate"));
+  assert.ok(rs.includes("C.pack(items, state.owner)"));
+  assert.ok(rs.includes("C.feeAcross(groups, state.scan.salesLamports, state.scan.rentFloor)"));
+  assert.ok(rs.includes("C.previewSplit(f, groups.length)"));
+  const sim = app.slice(app.indexOf("function renderSim"), app.indexOf("// ---- sign one at a time"));
+  assert.ok(sim.includes('C.previewSplit(splitFee, state.built.length)'));
+  assert.ok(sim.includes("ds-sign-split"));
+});
+
 // ---------- building and the allow-list ----------
 t("empty-only tx: closeAccount x3 then ONE transfer of exactly 5% to Sales (3 x 2,039,280 -> 305,892)", () => {
   const tx = C.buildTx([E(1), E(2), E(3)], OWNER, BH, 5000000n);

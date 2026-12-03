@@ -5,7 +5,8 @@
  *   - pick the default selection,
  *   - fee math: one rule for every close: 5% of the rent (lamports) the closed accounts return, integer lamports
  *     rounded down, taken in the SAME transaction as the closes (so a failed close fails the fee too); the user
- *     keeps 95%. Each transaction carries the fee for its own closes. A fee that rounds to 0 adds no instruction,
+ *     keeps 95%. Each transaction carries the fee for its own closes. A fee that rounds to 0 adds no instruction.
+ *     previewSplit() turns those numbers plus the packed transaction count into the plain pre-sign line,
  *   - pack the chosen accounts into legacy transactions under the size limit,
  *   - build closeAccount / burnChecked / System transfer instructions,
  *   - decode a built message again and check it against an instruction allow-list before any
@@ -343,6 +344,36 @@
     if (fee > 0n && salesLamports != null && BigInt(salesLamports) === 0n && fee < floor) { fee = 0n; skipped = "fee-waived"; }
     return { feeBase: base, fee: fee, gross: gross, net: gross - fee, emptyRent: empties, wsolLamports: wsol, skipped: skipped };
   }
+  // Sum feeFor() across the packed groups that will actually be signed. Percentages in the preview use this total,
+  // not feeFor(all items) at once, so a per-transaction waiver or rounding cannot be hidden.
+  function feeAcross(groups, salesLamports, rentFloor) {
+    var acc = { feeBase: 0n, fee: 0n, gross: 0n, net: 0n, emptyRent: 0n, wsolLamports: 0n, skipped: null };
+    (groups || []).forEach(function (g) {
+      var x = feeFor(g, salesLamports, rentFloor);
+      acc.feeBase += x.feeBase; acc.fee += x.fee; acc.gross += x.gross; acc.net += x.net;
+      acc.emptyRent += x.emptyRent; acc.wsolLamports += x.wsolLamports;
+      if (x.skipped) acc.skipped = x.skipped;
+    });
+    return acc;
+  }
+  // Plain pre-sign line from a feeFor / feeAcross result and the number of transactions that will be signed.
+  // "95%" / "5%" are of the rent the closed accounts return, and only when that 5% is charged in full.
+  // Wrapped SOL's unwrapped balance is included in what you receive but is not part of the 5%, so the line then
+  // says "of reclaimed rent". A waived fee or a fee that rounds to 0 is named as such, never shown as 5%.
+  function previewSplit(f, txCount) {
+    var n = Number(txCount);
+    if (!isFinite(n) || n < 1 || n !== Math.floor(n)) throw DustError("preview needs a transaction count");
+    var txPhrase = n === 1 ? "one transaction" : n + " transactions";
+    var mid = " \u00b7 ";
+    var you = fmtSol(f.net, 9) + " SOL";
+    if (f.fee > 0n && f.fee === feeOnRent(f.feeBase)) {
+      var ofWhat = f.gross !== f.feeBase ? " of reclaimed rent" : "";
+      return "You receive " + you + " (95%" + ofWhat + ")" + mid + "SolWhale fee " + fmtSol(f.fee, 9) + " SOL (5%" + ofWhat + ")" + mid + txPhrase;
+    }
+    if (f.fee === 0n && f.skipped) return "You receive " + you + mid + "SolWhale fee waived" + mid + txPhrase;
+    if (f.fee === 0n) return "You receive " + you + mid + "SolWhale fee none" + mid + txPhrase;
+    return "You receive " + you + mid + "SolWhale fee " + fmtSol(f.fee, 9) + " SOL" + mid + txPhrase;
+  }
 
   // ---- instructions ----
   function closeIx(it, owner) {
@@ -579,7 +610,7 @@
     metadataAddress: metadataAddress, editionAddress: editionAddress,
     parseMetadataNameSymbol: parseMetadataNameSymbol, isEditionAccount: isEditionAccount,
     uiAmount: uiAmount, lamportsToSol: lamportsToSol, fmtSol: fmtSol,
-    classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, feeOnRent: feeOnRent, rentOf: rentOf, assertFeeRecipient: assertFeeRecipient,
+    classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, feeAcross: feeAcross, feeOnRent: feeOnRent, rentOf: rentOf, previewSplit: previewSplit, assertFeeRecipient: assertFeeRecipient,
     closeIx: closeIx, burnIx: burnIx, feeIx: feeIx,
     compileMessage: compileMessage, decodeMessage: decodeMessage, serializeUnsigned: serializeUnsigned, messageFromTx: messageFromTx,
     pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, sameExceptBlockhash: sameExceptBlockhash, DustError: DustError

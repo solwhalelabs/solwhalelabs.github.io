@@ -163,14 +163,9 @@
       $("ds-check").disabled = true; return;
     }
     var groups = C.pack(items, state.owner);
-    var f = C.feeFor([], null), net = 0n, fee = 0n, gross = 0n, skipped = false;
-    groups.forEach(function (g) { var x = C.feeFor(g, state.scan.salesLamports, state.scan.rentFloor); net += x.net; fee += x.fee; gross += x.gross; if (x.skipped) skipped = true; });
-    var line = el("p", "ds-sum-line");
-    line.appendChild(document.createTextNode("You receive "));
-    line.appendChild(el("strong", null, sol(net)));
-    line.appendChild(document.createTextNode("."));
-    box.appendChild(line);
-    if (fee > 0n) box.appendChild(el("p", "fine ds-fee-note", "A 5% service fee (" + sol(fee) + ") is taken from recovered SOL; shown before you sign."));
+    var f = C.feeAcross(groups, state.scan.salesLamports, state.scan.rentFloor);
+    var net = f.net, fee = f.fee, gross = f.gross, skipped = !!f.skipped;
+    box.appendChild(el("p", "ds-sum-line", C.previewSplit(f, groups.length)));
     var dl = el("dl", "ds-dl");
     function pair(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
     pair("Accounts to close", String(items.length) + (burns.length ? " (" + burns.length + " with a burn first)" : ""));
@@ -220,6 +215,14 @@
   function renderSim() {
     var list = $("ds-simlist"); list.textContent = "";
     var ok = true;
+    var splitFee = { feeBase: 0n, fee: 0n, gross: 0n, net: 0n, skipped: null };
+    state.built.forEach(function (tx) {
+      splitFee.feeBase += tx.fee.feeBase; splitFee.fee += tx.fee.fee; splitFee.gross += tx.fee.gross; splitFee.net += tx.fee.net;
+      if (tx.fee.skipped) splitFee.skipped = tx.fee.skipped;
+    });
+    var split = $("ds-sign-split");
+    split.hidden = false;
+    split.textContent = C.previewSplit(splitFee, state.built.length);
     state.built.forEach(function (tx, i) {
       var li = el("li", "ds-tx " + (tx.sim.err ? "bad" : "good"));
       var burns = tx.items.filter(function (x) { return x.needsBurn; }).length;

@@ -54,13 +54,13 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds7"])
+        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds8"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js",
-                           "/assets/dust-sweeper/dust-core.js?v=ds5",
+                           "/assets/dust-sweeper/dust-core.js?v=ds6",
                            "/assets/dust-sweeper/dust-rpc.js?v=ds5",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds5",
-                           "/assets/dust-sweeper/dust-app.js?v=ds8"])
+                           "/assets/dust-sweeper/dust-app.js?v=ds9"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -110,13 +110,22 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn('id="ds-burn-list"', self.html)
         self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
         app = self.js["dust-app.js"]
-        # before-sign summary: accounts to close, SOL recovered, our 5%, you receive
-        for k in ('"Accounts to close"', '"SOL recovered"', '"Our 5%"', '"You receive"', '"You receive "',
-                   "A 5% service fee ("):
+        # before-sign summary: plain split line plus accounts, SOL recovered, our 5%, you receive
+        self.assertIn("C.previewSplit(f, groups.length)", app)
+        self.assertIn('C.previewSplit(splitFee, state.built.length)', app)
+        self.assertIn('ds-sign-split', app)
+        self.assertIn('id="ds-sign-split"', self.html)
+        self.assertLess(self.html.index('id="ds-sign-split"'), self.html.index('id="ds-sign"'))
+        for k in ('"Accounts to close"', '"SOL recovered"', '"Our 5%"', '"You receive"'):
             self.assertIn(k, app, k)
         self.assertNotIn('"We keep 5% ("', app)
         self.assertNotIn("100%", app)
         self.assertNotIn("1% of", app)
+        core = self.js["dust-core.js"]
+        self.assertIn('n === 1 ? "one transaction" : n + " transactions"', core)
+        self.assertIn('"SolWhale fee waived"', core)
+        self.assertIn('"SolWhale fee none"', core)
+        self.assertIn('" of reclaimed rent"', core)
 
     def test_copy_rules(self):
         body = visible(self.html)
