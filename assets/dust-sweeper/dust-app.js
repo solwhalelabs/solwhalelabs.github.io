@@ -76,12 +76,14 @@
     var res = state.scan; if (!res) return;
     show("ds-results", true);
     var t = res.totals, fig = $("ds-figure"); fig.textContent = "";
-    fig.appendChild(el("span", "ds-figure-k", "SOL waiting for you"));
-    fig.appendChild(el("strong", "ds-figure-v", sol(t.emptyRent)));
-    var sub = t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + " \u00b7 you keep 95% (" + sol(t.emptyRent - C.feeOnRent(t.emptyRent)) + "), we keep 5%";
-    if (t.dustCount) sub += " \u00b7 plus " + sol(t.dustRent) + " from " + t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s");
-    if (res.solUsd && t.emptyRent > 0n) sub += " \u00b7 about $" + (Number(C.lamportsToSol(t.emptyRent)) * res.solUsd).toFixed(2);
+    var fee0 = C.feeOnRent(t.emptyRent), net0 = t.emptyRent - fee0;
+    fig.appendChild(el("span", "ds-figure-k", "You receive"));
+    fig.appendChild(el("strong", "ds-figure-v", sol(net0)));
+    var sub = "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s");
+    if (t.dustCount) sub += " \u00b7 plus " + sol(t.dustRent - C.feeOnRent(t.dustRent)) + " from " + t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s");
+    if (res.solUsd && net0 > 0n) sub += " \u00b7 about $" + (Number(C.lamportsToSol(net0)) * res.solUsd).toFixed(2);
     fig.appendChild(el("span", "ds-figure-s", sub));
+    if (t.emptyCount > 0) fig.appendChild(el("span", "fine ds-fee-note", "A 5% service fee is taken from recovered SOL; shown before you sign."));
     var cov = $("ds-coverage");
     cov.hidden = false; cov.className = "fine ds-coverage" + (res.full ? " ds-cov-full" : " ds-cov-quick");
     cov.textContent = coverageText(res);
@@ -166,9 +168,9 @@
     var line = el("p", "ds-sum-line");
     line.appendChild(document.createTextNode("You receive "));
     line.appendChild(el("strong", null, sol(net)));
-    line.appendChild(document.createTextNode(". "));
-    line.appendChild(el("strong", null, fee > 0n ? "We keep 5% (" + sol(fee) + ")." : skipped ? "Our 5% is waived on this transaction." : "Our 5%: nothing to take."));
+    line.appendChild(document.createTextNode("."));
     box.appendChild(line);
+    if (fee > 0n) box.appendChild(el("p", "fine ds-fee-note", "A 5% service fee (" + sol(fee) + ") is taken from recovered SOL; shown before you sign."));
     var dl = el("dl", "ds-dl");
     function pair(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
     pair("Accounts to close", String(items.length) + (burns.length ? " (" + burns.length + " with a burn first)" : ""));

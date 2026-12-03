@@ -715,7 +715,7 @@ ta("app: signAll calls R.recheck before W.signAndSend", async () => {
 });
 
 // Home hero: "Scan my wallet" connects, then scans, in one click; no wallet or a closed/rejected connection gets a plain message.
-function heroHarness(wallet, result) {
+function heroHarness(wallet, result, inline) {
   const vm = require("vm");
   const mk = (tag) => { const n = { tagName: tag, children: [], attrs: {}, listeners: {}, className: "", href: "", id: "",
     get textContent() { return (this._t || "") + this.children.map((c) => c.textContent).join(" "); },
@@ -723,7 +723,7 @@ function heroHarness(wallet, result) {
     appendChild(c) { this.children.push(c); return c; }, setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k] == null ? null : this.attrs[k]; },
     addEventListener(ev, fn) { (this.listeners[ev] = this.listeners[ev] || []).push(fn); },
     click() { let prevented = false; (this.listeners.click || []).forEach((fn) => fn({ preventDefault() { prevented = true; } })); return prevented; } }; return n; };
-  const box = mk("div"); box.attrs["data-href"] = "/dust-sweeper/";
+  const box = mk("div"); box.attrs["data-href"] = "/dust-sweeper/"; if (inline) box.attrs["data-inline"] = "1";
   const scans = [], changeFns = [];
   const W = { anyInstalled: () => wallet.installed, address: () => wallet.addr || null, onChange: (fn) => changeFns.push(fn),
     connect: () => { wallet.connectCalls = (wallet.connectCalls || 0) + 1; return wallet.connect(); } };
@@ -732,7 +732,7 @@ function heroHarness(wallet, result) {
   const win = { SWLDustCore: C, SWLDustRpc: Rm, SWLDustWallet: W, addEventListener() {} };
   const ctx = { window: win, document: { getElementById: (id) => (id === "swl-hero-scan" ? box : null), createElement: mk }, location: { search: "", hostname: "solwhalelabs.com" }, setTimeout };
   vm.runInNewContext(fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8"), ctx);
-  const cta = box.children[0].children[0], alt = box.children[0].children[1], addrRow = box.children[1], out = box.children[2];
+  const cta = inline ? box.children[1].children[0] : box.children[0].children[0], alt = inline ? null : box.children[0].children[1], addrRow = inline ? box.children[0] : box.children[1], out = box.children[2];
   return { box, cta, alt, addrRow, out, scans, changeFns, tick: () => new Promise((r) => setTimeout(r, 0)) };
 }
 ta("hero: 'Scan my wallet' connects then scans in one click", async () => {
@@ -743,7 +743,7 @@ ta("hero: 'Scan my wallet' connects then scans in one click", async () => {
   assert.strictEqual(h.cta.click(), true, "the click is handled in place");
   await h.tick(); await h.tick();
   assert.strictEqual(w.connectCalls, 1); assert.deepStrictEqual(h.scans, [OWNER]);
-  assert.match(h.out.textContent, /You can reclaim 0\.004078 SOL from 2 empty accounts/);
+  assert.match(h.out.textContent, /You receive 0\.003874 SOL from 2 empty accounts/);
   h.changeFns.forEach((fn) => fn(OWNER)); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER], "the wallet event for the same address doesn't scan twice");
   h.cta.click(); await h.tick();
@@ -783,13 +783,13 @@ ta("hero (audit-10 P1-10): 'Or check any address' opens an inline box and scans 
   assert.deepStrictEqual(h.scans, []);
   inp.value = "  " + OWNER + " "; go.click(); await h.tick(); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER]); assert.strictEqual(w.connectCalls, undefined, "a pasted address never asks the wallet");
-  assert.match(h.out.textContent, /^This wallet can reclaim 0\.004078 SOL from 2 empty accounts\. We keep 5%, you keep 95% \(0\.003874 SOL\)\. Connect that wallet on the sweeper to recover it\./);
+  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL; shown before you sign\./);
   const link = h.out.children[h.out.children.length - 1];
   assert.strictEqual(link.textContent, "See every account"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);   // Safety F1: fragment only, never a query string
   assert.ok(!/[?&]addr=/.test(link.href));
   h.changeFns.forEach((fn) => fn(OWNER)); await h.tick();
-  assert.deepStrictEqual(h.scans, [OWNER, OWNER], "connecting that wallet later still scans it as 'You can reclaim'");
-  assert.match(h.out.textContent, /^You can reclaim /);
+  assert.deepStrictEqual(h.scans, [OWNER, OWNER], "connecting that wallet later still scans it as 'You receive'");
+  assert.match(h.out.textContent, /^You receive /);
 });
 ta("hero (audit-10 P0-2): quick-scan note is plain, never names PublicNode or RPC", async () => {
   const w = { installed: true, connect: () => { w.addr = OWNER; return Promise.resolve(OWNER); } };
@@ -799,6 +799,31 @@ ta("hero (audit-10 P0-2): quick-scan note is plain, never names PublicNode or RP
   assert.ok(!/PublicNode|\bRPC\b|Full scan/.test(h.out.textContent));
   const src = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   assert.ok(!/PublicNode|RPC provider|widely held/.test(src));
+});
+ta("hero (data-inline): address box is open from the start; Scan runs the same scan and the result button is 'Sweep now'", async () => {
+  const w = { installed: true, connect: () => { w.addr = OWNER; return Promise.resolve(OWNER); } };
+  const h = heroHarness(w, null, true);
+  assert.strictEqual(h.addrRow.hidden, false, "the box starts open");
+  assert.strictEqual(h.box.children.length, 3); assert.strictEqual(h.box.children[0], h.addrRow, "address box first, then the wallet button, then the result");
+  assert.strictEqual(h.cta.textContent, "Connect wallet"); assert.strictEqual(h.cta.href, "/dust-sweeper/");
+  assert.strictEqual(h.box.children[1].children.length, 1, "no 'Or check any address' link when the box is already open");
+  const inp = h.addrRow.children[1].children[0], go = h.addrRow.children[1].children[1];
+  assert.strictEqual(go.textContent, "Scan"); assert.strictEqual(h.addrRow.children[0].className, "sr-only"); assert.strictEqual(h.addrRow.children[0].attrs.for, inp.id);
+  go.click(); assert.strictEqual(h.out.textContent, "Paste a Solana wallet address first."); assert.deepStrictEqual(h.scans, []);
+  inp.value = "not-an-address"; go.click(); assert.strictEqual(h.out.textContent, "That doesn't look like a Solana wallet address. Check it and try again.");
+  inp.value = OWNER; go.click(); await h.tick(); await h.tick();
+  assert.deepStrictEqual(h.scans, [OWNER], "same SWLDustRpc.scan as the sweeper page"); assert.strictEqual(w.connectCalls, undefined);
+  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL; shown before you sign\./);
+  const link = h.out.children[h.out.children.length - 1];
+  assert.strictEqual(link.textContent, "Sweep now"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);
+  const q = heroHarness({ installed: true, connect: () => Promise.reject(new Error("x")) }, { full: false, fallback: true, totals: { emptyCount: 1, emptyRent: 2039280n, dustCount: 0 } }, true);
+  q.addrRow.children[1].children[0].value = OWNER; q.addrRow.children[1].children[1].click(); await q.tick(); await q.tick();
+  assert.ok(q.out.textContent.includes("Quick scan of the most common tokens. Some older accounts may not show yet.")); assert.ok(!/PublicNode|\bRPC\b|Full scan/.test(q.out.textContent));
+  const none = heroHarness({ installed: true, connect: () => Promise.reject(new Error("x")) }, { full: true, totals: { emptyCount: 0, emptyRent: 0n, dustCount: 0 } }, true);
+  none.addrRow.children[1].children[0].value = OWNER; none.addrRow.children[1].children[1].click(); await none.tick(); await none.tick();
+  assert.match(none.out.textContent, /No empty token accounts found/); assert.strictEqual(none.out.children[none.out.children.length - 1].textContent, "See every account", "no 'Sweep now' when there is nothing to sweep");
+  const src = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+  assert.ok(!/rpc\/scan|HELIUS/i.test(src), "the hero adds no scan proxy or provider key");
 });
 ta("hero: rejected connection's 'Check any address' button opens the inline box", async () => {
   const w = { installed: true, connect: () => Promise.reject(new Error("closed")) };

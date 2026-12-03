@@ -54,9 +54,13 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds5"])
+        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds7"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
-        self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js"] + ["/assets/dust-sweeper/" + n + "?v=ds5" for n in JS if n != "hero-scan.js"])
+        self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js",
+                           "/assets/dust-sweeper/dust-core.js?v=ds5",
+                           "/assets/dust-sweeper/dust-rpc.js?v=ds5",
+                           "/assets/dust-sweeper/dust-wallet.js?v=ds5",
+                           "/assets/dust-sweeper/dust-app.js?v=ds7"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -92,7 +96,7 @@ class DustSweeperPage(unittest.TestCase):
         # the RPC field sits in a closed "Advanced" panel
         self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
-        for line in ("We keep 5% of the SOL you recover. You keep 95%, sent straight to your wallet in the same transaction.",
+        for line in ("A 5% service fee is taken from recovered SOL; shown before you sign.",
                      "If a close does not go through, the whole transaction fails and nothing is paid."):
             self.assertIn(line, body, line)
         for old in ("Keep 100%", "keep 100%", "No service fee", "no service fee", "No fee on empty", "1%"):
@@ -107,8 +111,10 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
         app = self.js["dust-app.js"]
         # before-sign summary: accounts to close, SOL recovered, our 5%, you receive
-        for k in ('"Accounts to close"', '"SOL recovered"', '"Our 5%"', '"You receive"', '"You receive "', '"We keep 5% ("'):
+        for k in ('"Accounts to close"', '"SOL recovered"', '"Our 5%"', '"You receive"', '"You receive "',
+                   "A 5% service fee ("):
             self.assertIn(k, app, k)
+        self.assertNotIn('"We keep 5% ("', app)
         self.assertNotIn("100%", app)
         self.assertNotIn("1% of", app)
 
@@ -171,7 +177,9 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("Connect wallet and scan", hero)
         self.assertNotIn("preview any address", hero)
         self.assertIn("W.connect().then(", hero)        # connect, then scan, in one flow
-        self.assertIn('"You can reclaim"', hero)
+        self.assertIn('"You receive"', hero)
+        self.assertNotIn('"You can reclaim"', hero)
+        self.assertNotIn("This wallet can reclaim", hero)
         self.assertIn("R.scan(", hero)          # same scan code as the page
         for bad in ("signAndSend", "buildTx", "simulate", "classify("):
             self.assertNotIn(bad, hero)
@@ -185,7 +193,9 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(self.html.count(">Scan my wallet</button>"), 1)
         self.assertNotIn("or check any address</span>", self.html)
         self.assertIn('<a class="ds-hero-alt" href="#ds-start">Or check any address</a>', self.html)
-        self.assertEqual(body.count("We keep 5% of the SOL you recover. You keep 95%,"), 2)   # hero point and Fees list
+        self.assertGreaterEqual(body.count("A 5% service fee is taken from recovered SOL; shown before you sign."), 1)
+        self.assertIn("Recover SOL you didn't know you had.", body)
+        self.assertNotIn("We keep 5% of the SOL you recover. You keep 95%,", body)
         for bad in ("Connect wallet and scan", "preview any address"):
             self.assertNotIn(bad, body)
             self.assertNotIn(bad, " ".join(js_strings(self.js["dust-app.js"])))

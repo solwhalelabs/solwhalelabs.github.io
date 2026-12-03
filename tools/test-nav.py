@@ -106,34 +106,29 @@ class Footer(unittest.TestCase):
 
 
 class HomeTools(unittest.TestCase):
+    # The Tools block is the token check plus three tool cards under it.
     def setUp(self):
-        m = re.search(r'<section class="section x-tools".*?</section>', HOME, re.S)
+        m = re.search(r'<section class="section hv2-tools".*?</section>', HOME, re.S)
         self.assertIsNotNone(m)
         self.sec = m.group(0)
 
-    def test_directly_below_hero(self):
-        hero_end = HOME.index("</section>", HOME.index('class="x-hero x-tc'))  # Token Check block, below the Dust Sweeper hero
-        self.assertEqual(HOME.index('<section class="section x-tools"'),
-                         HOME.index("<section", hero_end))
+    def test_directly_below_cc_card(self):
+        cc_end = HOME.index("</section>", HOME.index('class="section hv2-cc"'))
+        self.assertEqual(HOME.index('<section class="section hv2-tools"'), HOME.index("<section", cc_end))
 
     def test_tool_cards(self):
-        for label, href in TOOL_CARDS:
-            self.assertRegex(self.sec, r'<a class="x-card" href="%s"[^>]*><h3>%s</h3>' %
-                             (re.escape(href), re.escape(label)))
+        for label, href in TOOL_CARDS[1:]:   # Dust Sweeper is the hero; Token Check, Terminal and Post checker are cards
+            short = {"SolWhale Terminal": "Terminal", "Crypto post checker": "Post checker"}.get(label, label)
+            self.assertRegex(self.sec, r'<a class="x-card" href="%s">(?:<svg.*?</svg>)?<h3>%s</h3>' %
+                             (re.escape(href), re.escape(short)))
 
     def test_product_prices_match_config(self):
         cc = json.loads((ROOT / "contract-check" / "config.json").read_text(encoding="utf-8"))
         quick = [t for t in cc["tiers"] if t["id"] == "cc_quick"][0]["prices"]["USDC"]
         self.assertEqual(quick, "49.00")
-        # Safety audit-10 nit: products are listed once on home, in the Written reports offers (not again under Tools).
+        self.assertIn('<span class="hv2-tier-price">49 <small>USDC</small></span>', HOME)
+        self.assertEqual(HOME.count("<h2 id=\"cc-title\""), 1)   # Contract Check is listed once
         self.assertNotIn("x-card-price", self.sec)
-        self.assertNotIn('id="products-title"', HOME)
-        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('class="x-hero x-tc"')]
-        for label, price in [("Dust Sweeper", "5%<small>of the SOL you recover</small>"),
-                             ("Contract Check", "49<small>USDC for Quick</small>")]:   # r4 P1-6: fixed prices, no "from"
-            self.assertRegex(offers, r'<h3>%s</h3>\s*<p class="price">%s</p>' % (re.escape(label), re.escape(price)))
-            if label == "Contract Check":   # Dust Sweeper is also a tool card below; Contract Check is listed once
-                self.assertEqual(HOME.count("<h3>%s</h3>" % label), 1, label)
         self.assertNotIn("AI review system", self.sec)   # audit-10 P1-4
 
     def test_old_family_section_gone(self):
@@ -182,34 +177,29 @@ class AuditFixes(unittest.TestCase):
 
 class PhonePass(unittest.TestCase):
     def hero(self):
-        # The Token Check block (second section, after the Dust Sweeper hero).
-        return re.search(r'<section class="x-hero x-tc".*?</section>', HOME, re.S).group(0)
+        # The Token Check block (third section, after the Dust Sweeper hero and the Contract Check card).
+        return re.search(r'<section class="section hv2-tools".*?</section>', HOME, re.S).group(0)
 
-    def test_what_we_check_is_in_the_hero(self):
+    def test_token_check_is_on_home(self):
         hero = self.hero()
-        self.assertIn('<h2 id="tc-title" class="x-wwc-title">What Token Check reads. <span class="l2">Five questions, answered from the chain.</span></h2>', hero)
-        self.assertIn('data-swl-check="home-mint">Check a token</a>', hero)
-        self.assertIn('href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a>', hero)
         self.assertIn('id="token-check"', hero)
-        self.assertEqual(HOME.count('class="x-rows"'), 1)
+        self.assertIn('href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a>', hero)
         self.assertEqual(HOME.count('<form'), 1)
 
     def test_safety_l2_to_l6_and_h1(self):
-        # L2: trust strip sits directly above the final CTA, with a heading and three links
-        trust = HOME.index('class="section x-trust"')
+        # L2: trust row sits directly above the final CTA, three items, one link (our work)
+        trust = HOME.index('class="section x-trust hv2-trust"')
         self.assertLess(trust, HOME.index('class="x-cta"'))
-        self.assertGreater(trust, HOME.index('aria-labelledby="offers-title"'))
+        self.assertGreater(trust, HOME.index('id="contract-check"'))
         strip = HOME[trust:HOME.index('class="x-cta"')]
-        for href in ('https://github.com/solwhalelabs', '/refunds/'):   # r4 P1-7: registry moved out of How we work
-            self.assertIn('href="%s"' % href, strip)
-        # L3: no separate Fixed prices section; the All prices note sits under the report cards
+        self.assertIn('href="/work/"', strip)
+        # L3: no separate Fixed prices section
         self.assertNotIn("Fixed prices.", HOME)
-        offers = HOME[HOME.index('aria-labelledby="offers-title"'):HOME.index('class="x-hero x-tc"')]
-        self.assertIn('<p class="x-stats-note">Contract Check prices are in USDC. <a class="tap" href="/services/">See all prices</a></p>', offers)   # audit-10 P2-7
-        # L4: two offers lead the page (Dust Sweeper, Contract Check); no order buttons, no report offers
+        # L4: no order buttons, no report offers; the Contract Check card leads with Request a check
         self.assertNotIn("how-title", HOME)
         self.assertNotIn("Order in two steps", HOME)
-        self.assertIn('href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a>', offers)
+        card = HOME[HOME.index('id="contract-check"'):HOME.index('class="section hv2-tools"')]
+        self.assertIn('href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a>', card)
         # L5, L6
         services = (ROOT / "services" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<h2 class="h-sub">Delivery and refunds</h2>', services)
@@ -217,8 +207,8 @@ class PhonePass(unittest.TestCase):
         for a in ('<a href="/sol-token-check/"><strong>Token Check</strong></a>', '<a href="/contract-check/"><strong>Contract Check</strong></a>'):
             self.assertIn(a, about)
         self.assertNotIn("SolWhale reports", about)
-        # H1: the delivery promise is Contract Check's, stated once on home; reports are not sold on the hub.
-        self.assertIn("Quick within 48 hours", HOME)
+        # H1: the delivery promise is Contract Check's (Quick 48 hours on the home card); reports are not sold on the hub.
+        self.assertIn('<span class="hv2-tier-name">Quick</span><span class="hv2-tier-price">49 <small>USDC</small></span><span class="hv2-tier-time">48 hours</span>', HOME)
         self.assertNotIn("uarantee", HOME)
         self.assertEqual({p.name for p in (ROOT / "reports").iterdir()}, {"index.html"})
         self.assertIn('content="redirect"', (ROOT / "reports" / "index.html").read_text(encoding="utf-8"))
@@ -226,22 +216,19 @@ class PhonePass(unittest.TestCase):
         terms = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("within about 12 hours", HOME + terms)
 
-    def test_how_we_work_links_map_to_their_labels(self):
-        # r4 CONTENT-AUDIT P1-7: four sentences, two link (GitHub, refunds); the registry moved out of this list.
-        ul = re.search(r'<ul class="x-trust-grid">(.*?)</ul>', HOME, re.S).group(1)
+    def test_trust_row_links_map_to_their_labels(self):
+        ul = re.search(r'<ul class="hv2-trust-grid">(.*?)</ul>', HOME, re.S).group(1)
         self.assertEqual(ul.count("<a "), ul.count("</a>"))
         items = re.findall(r"<li>(.*?)</li>", ul, re.S)
-        self.assertEqual(len(items), 4)
+        self.assertEqual(len(items), 3)
         expected = {
-            "Dust Sweeper test-runs every transaction before your wallet asks you to sign.": None,
-            "No token approvals, ever.": None,
-            "Open source under MIT. Read the code on GitHub.": "https://github.com/solwhalelabs",
-            "Contract Check reports by email, Quick within 48 hours.": "/refunds/",
+            "No token approvals, ever": None,
+            "Every transaction test-run": None,
+            "Open source, MIT": "/work/",
         }
         seen = {}
         for it in items:
             self.assertLessEqual(it.count("<a "), 1, it)
-            self.assertEqual(it.count("<a "), it.count("</a>"), it)
             label = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", re.sub(r"<svg.*?</svg>", "", it, flags=re.S))).strip()
             m = re.search(r'<a href="([^"]+)"', it)
             seen[label] = m.group(1) if m else None
@@ -267,14 +254,10 @@ class PhonePass(unittest.TestCase):
             self.assertNotIn('content="noindex', html, rel)
         self.assertFalse((ROOT / "_headers").exists())
 
-    def test_tool_chips_right_after_the_sweeper_hero(self):
-        # The chip bar sits between the Dust Sweeper hero and the Token Check block, so it shows within one swipe at 390x844.
-        bar = re.search(r'<div class="x-chipbar">.*?</nav>', HOME, re.S).group(0)
-        # audit-10 P1-3: six chips; the Dust Sweeper chip is gone because the hero above is the sweeper.
-        self.assertEqual(re.findall(r'href="([^"]+)"', bar), ["/sol-token-check/", "/terminal/", "/post-checker/", "/contract-check/", "/learn/"])
-        self.assertEqual(HOME.count('class="x-chips"'), 1)
-        self.assertLess(HOME.index('id="dust-sweeper"'), HOME.index('class="x-chipbar"'))
-        self.assertLess(HOME.index('class="x-chipbar"'), HOME.index('id="token-check"'))
+    def test_step_strip_right_after_the_sweeper_hero(self):
+        self.assertEqual(HOME.count('class="x-chips"'), 0)
+        self.assertLess(HOME.index('id="dust-sweeper"'), HOME.index('class="hv2-steps"'))
+        self.assertLess(HOME.index('class="hv2-steps"'), HOME.index('id="contract-check"'))
 
     def test_tools_group_first_on_phones(self):
         self.assertIn('class="nav-group nav-group-tools"', HEADER)

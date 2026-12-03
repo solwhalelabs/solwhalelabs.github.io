@@ -30,16 +30,12 @@ assert.ok(!/\spattern=/.test(form) && !/\srequired[\s>]/.test(form), "no browser
 assert.ok(home.includes('data-swl-address="home-mint-msg"'));
 assert.ok(home.includes('<p id="home-mint-msg" class="msg err" aria-live="polite"></p>'));
 assert.ok(home.includes('<script src="/assets/address-check.js"></script>'));
-// One Token Check on the home page: the address box is in the hero; the "what we check" list stays below.
+// One Token Check on the home page: the address box sits in the Tools block under the Contract Check card.
 assert.strictEqual((home.match(/<form\b/g) || []).length, 1, "one form on the home page");
 assert.strictEqual((home.match(/name="mint"/g) || []).length, 1, "one address input");
-const hero = home.match(/<section class="x-hero x-tc"[\s\S]*?<\/section>/)[0]; // the Token Check block, second after the Dust Sweeper hero
-assert.ok(hero.includes('id="home-mint"') && hero.includes(">Check token</button>"), "address box and Check token button in the hero");
-assert.ok(hero.includes("Check any Solana token"), "hero headline kept");
-assert.ok(!home.includes("Read the facts in seconds"), "second check header removed");
-assert.strictEqual((home.match(/id="tc-title"/g) || []).length, 1, "What Token Check reads heading once, inside the Token Check block");
-assert.ok(hero.includes('id="tc-title"'), "What Token Check reads card is part of the Token Check block");
-assert.ok(home.includes("Can anyone still mint new tokens?") && home.includes("How old is the token, at least?"), "what-we-check list kept");
+const hero = home.match(/<section class="section hv2-tools"[\s\S]*?<\/section>/)[0];
+assert.ok(hero.includes('id="home-mint"') && hero.includes(">Check token</button>"), "address box and Check token button on the home page");
+assert.ok(hero.includes("Check any token"), "block headline kept");
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
   if (f.name.startsWith(".") || f.name === "_partials" || f.name === "node_modules") continue;

@@ -61,15 +61,8 @@ class WorkPage(unittest.TestCase):
         self.assertIn('<li><a class="nav-link" href="/work/">Our work</a></li>', header)
         self.assertIn('<li><a href="/work/">Our work</a></li>', footer)
         home = (ROOT / "index.html").read_text()
-        strip = home.split('id="built-in-the-open"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('<a class="btn btn-outline" href="/work/">See all our work</a>', strip)
-        cards = re.findall(r'<a class="x-card" href="([^"]+)"', strip)
-        self.assertTrue(3 <= len(cards) <= 4, cards)
-        for c in cards:
-            if c == "/presigil/":   # r12 (CEO 16:15): the home strip links the Presigil page, which links the repo
-                continue
-            self.assertIn(c[len(GH):], LISTED, c)
-        self.assertIn("/presigil/", cards)
+        # The home page links /work/ from its trust row (the long Built in the open strip was cut).
+        self.assertIn('<a href="/work/">', home.split('hv2-trust-grid', 1)[1].split("</ul>", 1)[0])
 
     def test_links_are_our_repos_or_site_paths(self):
         hrefs = re.findall(r'href="([^"]+)"', self.main)
