@@ -61,8 +61,7 @@
         out.appendChild(el("span", "dsh-s", t.dustCount ? t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s") + " can be burned and closed." : "Open the sweeper to see every account and what it holds."));
       }
       out.appendChild(el("span", "dsh-note", res.full ? "Full scan of every token account in this wallet."
-        : inline ? "Quick scan of the most common tokens. Some older accounts may not show yet."
-        : "Quick scan. We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list."));
+        : "Quick scan: we checked the most common tokens. Accounts for other tokens may not be listed."));
       var go = el("a", inline && t.emptyCount > 0 ? "btn btn-primary dsh-go" : "btn btn-light dsh-go", inline && t.emptyCount > 0 ? "Sweep now" : pasted ? "See every account" : t.emptyCount ? "Review and close" : "Open the Dust Sweeper");
       go.href = pasted ? href + (q ? "?" + q.slice(0, -1) : "") + "#addr=" + encodeURIComponent(owner) : href + "?" + q + "scan=1"; out.appendChild(go);
     }, function () {

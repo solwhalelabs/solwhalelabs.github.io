@@ -60,7 +60,7 @@ class DustSweeperPage(unittest.TestCase):
                            "/assets/dust-sweeper/dust-core.js?v=ds5",
                            "/assets/dust-sweeper/dust-rpc.js?v=ds5",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds5",
-                           "/assets/dust-sweeper/dust-app.js?v=ds7"])
+                           "/assets/dust-sweeper/dust-app.js?v=ds8"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -194,7 +194,7 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("or check any address</span>", self.html)
         self.assertIn('<a class="ds-hero-alt" href="#ds-start">Or check any address</a>', self.html)
         self.assertGreaterEqual(body.count("A 5% service fee is taken from recovered SOL; shown before you sign."), 1)
-        self.assertIn("Recover SOL you didn't know you had.", body)
+        self.assertIn("Recover SOL you didn’t know you had.", body)
         self.assertNotIn("We keep 5% of the SOL you recover. You keep 95%,", body)
         for bad in ("Connect wallet and scan", "preview any address"):
             self.assertNotIn(bad, body)
@@ -221,7 +221,7 @@ class DustSweeperPage(unittest.TestCase):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("https:", csp.split("connect-src", 1)[1].split(";", 1)[0])   # covers https://api.solwhalelabs.com
         app = self.js["dust-app.js"]
-        self.assertIn('"Quick scan. " + QUICK_NOTE', app)
+        self.assertIn("if (res.fallback) return QUICK_NOTE", app)
         self.assertIn("ds-proxy", app)
 
     def test_json_ld(self):

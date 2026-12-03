@@ -55,12 +55,12 @@
 
   // What this scan covered, in plain words (no provider or "RPC" in the main UI): never "full" unless the full
   // token-account list was read. The technical detail lives in the page's closed "Technical details".
-  var QUICK_NOTE = "We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list.";
+  var QUICK_NOTE = "Quick scan: we checked the most common tokens. Accounts for other tokens may not be listed.";
   function coverageText(res) {
     if (res.full) return res.method === "full-proxy" || !(state.ep && state.ep.custom)
       ? "Full scan of every token account in this wallet."
       : "Full scan of every token account in this wallet, through the address you entered under Advanced.";
-    if (res.fallback) return "Quick scan. " + QUICK_NOTE;
+    if (res.fallback) return QUICK_NOTE;
     return "Quick scan. The address you entered under Advanced doesn't list token accounts, so we checked the most common tokens and recent activity. Some accounts may not show.";
   }
 

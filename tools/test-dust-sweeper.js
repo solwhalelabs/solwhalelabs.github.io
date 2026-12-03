@@ -610,7 +610,7 @@ t("audit-10 P0-2: coverage notice in plain words; quick scan never claims full, 
   const mk = (ep) => new Function("R", "state", body + "; return coverageText;")({ COMMON_MINTS: new Array(19) }, { ep });
   const fn = mk({ custom: false });
   for (const h of [0, 1, 100]) assert.strictEqual(fn({ full: false, fallback: true, fallbackReason: "unreachable", historyRead: h }),
-    "Quick scan. We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list.");
+    "Quick scan: we checked the most common tokens. Accounts for other tokens may not be listed.");
   assert.strictEqual(fn({ full: true, method: "full-proxy" }), "Full scan of every token account in this wallet.");
   assert.match(mk({ custom: true })({ full: true, method: "full" }), /^Full scan of every token account in this wallet, through the address you entered under Advanced\.$/);
   assert.match(mk({ custom: true })({ full: false, fallback: false }), /^Quick scan\. /);
@@ -619,7 +619,7 @@ t("audit-10 P0-2: coverage notice in plain words; quick scan never claims full, 
   assert.ok(!/Full scan/.test(fn({ full: false, fallback: true })));
   const cov = app.slice(app.indexOf("function coverageText"), app.indexOf("var GROUPS"));
   assert.ok(/if \(res\.full\) return/.test(cov), "the 'Full scan' wording is only on the res.full branch");
-  assert.ok(cov.indexOf('"Quick scan. " + QUICK_NOTE') > cov.indexOf("if (res.fallback)"));
+  assert.ok(cov.includes("if (res.fallback) return QUICK_NOTE"));
 });
 t("audit-10: scan errors and the invalid-address message are plain", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
@@ -795,7 +795,7 @@ ta("hero (audit-10 P0-2): quick-scan note is plain, never names PublicNode or RP
   const w = { installed: true, connect: () => { w.addr = OWNER; return Promise.resolve(OWNER); } };
   const h = heroHarness(w, { full: false, fallback: true, totals: { emptyCount: 1, emptyRent: 2039280n, dustCount: 0 } });
   h.cta.click(); await h.tick(); await h.tick();
-  assert.ok(h.out.textContent.includes("Quick scan. We checked the most common tokens. Some older accounts may not show yet. Scan again in a minute for the full list."));
+  assert.ok(h.out.textContent.includes("Quick scan: we checked the most common tokens. Accounts for other tokens may not be listed."));
   assert.ok(!/PublicNode|\bRPC\b|Full scan/.test(h.out.textContent));
   const src = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
   assert.ok(!/PublicNode|RPC provider|widely held/.test(src));
@@ -818,7 +818,7 @@ ta("hero (data-inline): address box is open from the start; Scan runs the same s
   assert.strictEqual(link.textContent, "Sweep now"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);
   const q = heroHarness({ installed: true, connect: () => Promise.reject(new Error("x")) }, { full: false, fallback: true, totals: { emptyCount: 1, emptyRent: 2039280n, dustCount: 0 } }, true);
   q.addrRow.children[1].children[0].value = OWNER; q.addrRow.children[1].children[1].click(); await q.tick(); await q.tick();
-  assert.ok(q.out.textContent.includes("Quick scan of the most common tokens. Some older accounts may not show yet.")); assert.ok(!/PublicNode|\bRPC\b|Full scan/.test(q.out.textContent));
+  assert.ok(q.out.textContent.includes("Quick scan: we checked the most common tokens. Accounts for other tokens may not be listed.")); assert.ok(!/PublicNode|\bRPC\b|Full scan/.test(q.out.textContent));
   const none = heroHarness({ installed: true, connect: () => Promise.reject(new Error("x")) }, { full: true, totals: { emptyCount: 0, emptyRent: 0n, dustCount: 0 } }, true);
   none.addrRow.children[1].children[0].value = OWNER; none.addrRow.children[1].children[1].click(); await none.tick(); await none.tick();
   assert.match(none.out.textContent, /No empty token accounts found/); assert.strictEqual(none.out.children[none.out.children.length - 1].textContent, "See every account", "no 'Sweep now' when there is nothing to sweep");
