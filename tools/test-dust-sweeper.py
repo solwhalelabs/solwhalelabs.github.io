@@ -57,7 +57,7 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds8"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js",
-                           "/assets/dust-sweeper/dust-core.js?v=ds6",
+                           "/assets/dust-sweeper/dust-core.js?v=ds7",
                            "/assets/dust-sweeper/dust-rpc.js?v=ds5",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds5",
                            "/assets/dust-sweeper/dust-app.js?v=ds9"])

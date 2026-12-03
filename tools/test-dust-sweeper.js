@@ -438,7 +438,7 @@ t("preview split, mixed with wrapped SOL: 5% is of reclaimed rent only", () => {
   const f = C.feeFor([E(1), Dt(2, 2074080), WS(3, 50000000)], 5000000n);
   assert.strictEqual(f.fee, 2705618n); assert.strictEqual(f.net, 51407742n);
   assert.strictEqual(C.previewSplit(f, 1),
-    "You receive 0.051407742 SOL (95% of reclaimed rent) \u00b7 SolWhale fee 0.002705618 SOL (5% of reclaimed rent) \u00b7 one transaction");
+    "You receive 0.051407742 SOL (your wrapped SOL in full plus 95% of reclaimed rent) \u00b7 SolWhale fee 0.002705618 SOL (5% of reclaimed rent) \u00b7 one transaction");
 });
 t("preview split, fee waived when Sales is at 0 and the fee is below the floor", () => {
   const f = C.feeFor([E(1), E(2)], 0n);

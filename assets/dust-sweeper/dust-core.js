@@ -367,8 +367,8 @@
     var mid = " \u00b7 ";
     var you = fmtSol(f.net, 9) + " SOL";
     if (f.fee > 0n && f.fee === feeOnRent(f.feeBase)) {
-      var ofWhat = f.gross !== f.feeBase ? " of reclaimed rent" : "";
-      return "You receive " + you + " (95%" + ofWhat + ")" + mid + "SolWhale fee " + fmtSol(f.fee, 9) + " SOL (5%" + ofWhat + ")" + mid + txPhrase;
+      var ofWhat = f.gross !== f.feeBase;
+      return "You receive " + you + (ofWhat ? " (your wrapped SOL in full plus 95% of reclaimed rent)" : " (95%)") + mid + "SolWhale fee " + fmtSol(f.fee, 9) + " SOL (5%" + (ofWhat ? " of reclaimed rent" : "") + ")" + mid + txPhrase;
     }
     if (f.fee === 0n && f.skipped) return "You receive " + you + mid + "SolWhale fee waived" + mid + txPhrase;
     if (f.fee === 0n) return "You receive " + you + mid + "SolWhale fee none" + mid + txPhrase;
