@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds7">
+<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds9">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}]}</script>
 </head>
 <body>
@@ -151,7 +151,13 @@
       <button class="btn btn-primary" type="submit">Check token</button>
     </form>
     <p id="home-mint-msg" class="msg err" aria-live="polite"></p>
-    <p class="paste-hint fine" id="home-mint-lookups">Read-only. Nothing is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a> <a class="tap" href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a></p>
+    <div class="paste-hint" id="home-mint-lookups">
+      <p class="fine">Read-only. Nothing is stored.</p>
+      <p class="paste-hint-actions">
+        <a class="btn btn-outline btn-small" href="/privacy/#lookups">Where lookups go</a>
+        <a class="btn btn-outline btn-small" href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a>
+      </p>
+    </div>
     <div class="x-cards hv2-tool-cards">
       <a class="x-card" href="/sol-token-check/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10.5h6M9 13.5h6"/></svg><h3>Token Check</h3><p>Mint, freeze and metadata flags</p></a>
       <a class="x-card" href="/terminal/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg><h3>Terminal</h3><p>Plain-English token and wallet summaries</p></a>

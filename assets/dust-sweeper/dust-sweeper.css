@@ -157,7 +157,11 @@
 .hv2-tools .sec-head .hl { font-size: clamp(1.75rem, 2vw + 1rem, 2.5rem); }
 .hv2-token.paste-box { max-width: 40rem; margin: 0; }
 .hv2-tools .msg { max-width: 40rem; }
-.hv2-tools .paste-hint { display: flex; flex-wrap: wrap; gap: 4px 16px; margin: 8px 0 28px; }
+.hv2-tools .paste-hint { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 8px 0 28px; }
+.hv2-tools .paste-hint .fine { margin: 0; }
+.hv2-tools .paste-hint-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
+.hv2-tools .paste-hint-actions .btn { text-decoration: none; }
+.hv2-tools .paste-hint-actions .btn-small { padding-inline: 12px; }
 .hv2-tool-cards .x-card { min-height: 0; }
 .hv2-tool-cards .x-card .ico { margin-bottom: 10px; }
 .hv2-trust.section { padding: 28px 0; }
