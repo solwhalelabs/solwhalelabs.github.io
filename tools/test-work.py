@@ -9,7 +9,7 @@ PAGE = ROOT / "work" / "index.html"
 GH = "https://github.com/solwhalelabs/"
 # Checked 30 Nov 2026 against api.github.com/users/solwhalelabs/repos: public, not archived, not forks.
 LISTED = ["presigil", "sol-token-check", "solwhale-watch", "solana-pay-verify", "solwhale-watch-pay", "solwhale-order-worker",
-          "solwhalelabs.github.io", "evm-token-check", "dz-ledger-watch", "autocall", "pm-pyth-resolver", "lowwater-refill", "sealbook", "tabtally"]
+          "solwhalelabs.github.io", "evm-token-check", "dz-ledger-watch", "autocall", "cow-quote-preview", "guardrail", "pm-pyth-resolver", "lowwater-refill", "sealbook", "tabtally"]
 # Left out on purpose: forks, the profile README, solwhale-pro (its README still states the old refund and alert
 # wording), her-hack-astron-8 (README describes how it was made, against the brand rules), and the image/creator repos.
 LEFT_OUT = ["solwhale-pro", "autocall-old-private", "Awesome-Blockchain-Analytics", "awesome-solana-oss",

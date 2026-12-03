@@ -50,7 +50,7 @@ class HowWeBuiltItPage(unittest.TestCase):
         self.assertEqual(len(nums), len(set(nums)), "a number line is repeated")
         self.assertEqual(len(roads), len(set(roads)), "a roadmap line is repeated")
         v = self.visible
-        for line in ("28 lessons, each with a quick check", "5 in-depth guides", "7 grant applications submitted", "5 entries submitted",
+        for line in ("28 lessons, each with a quick check", "5 in-depth guides", "11 grant applications submitted", "5 entries submitted",
                      "6 protocol reviews"):
             self.assertEqual(v.count(line), 1, line)
         for gone in ("does not own", "6 Learning Hub guides", "3 quizzes", "10 GitHub repositories", "more guides",
