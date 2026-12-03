@@ -85,6 +85,40 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotRegex(text, r"(?i)coming soon|proprietary|exclusive")
         self.assertNotRegex(h, r"(?i)token safety|safety check")
 
+    def test_what_this_check_covers(self):
+        # CEO 4 Dec: short, positively framed coverage list on the landing page.
+        # The five list items match the live terms "What is covered" copy (source: TIERS.md).
+        # The intro and the Solana/EVM paragraph come from the report-template methodology.
+        h = self.html
+        self.assertEqual(h.count("What this check covers"), 1)
+        self.assertIn('<h2 id="covers-title">What this check covers</h2>', h)
+        self.assertLess(h.index('id="covers"'), h.index('id="request"'))
+        self.assertGreater(h.index('id="covers"'), h.index('id="how-title"'))
+        items = [
+            "A line-by-line reading of the in-scope source code at the commit you name, by our review system, backed by standard analysis tools.",
+            "Common vulnerability classes for the stack, such as access control, signer and account validation, reentrancy, arithmetic and rounding, oracle exposure visible in code, upgrade and initialisation mistakes, and unsafe admin powers.",
+            "Running the project's own tests, and a small number of extra local tests where useful, on our own machines with no access to live systems.",
+            "A written report with findings rated Critical, High, Medium, Low or Informational, each with location, impact and a recommended fix.",
+            "One round of follow-up questions within 7 days of delivery, and one re-check of the listed findings, at no extra cost, if you send a fix commit within 14 days.",
+        ]
+        for item in items:
+            self.assertIn("<li>" + item + "</li>", h)
+        terms = (CC.parent / "terms" / "index.html").read_text()
+        tsec = terms.split("<h3>What is covered</h3>", 1)[1].split("<h3>", 1)[0]
+        for item in items:
+            self.assertIn("<li>" + item + "</li>", tsec)
+        self.assertIn("We check that the named commit builds and that the in-scope files and line counts match the agreed scope, then read every in-scope file.", h)
+        self.assertIn("The line-by-line reading follows value flows, authority checks and external calls.", h)
+        self.assertIn("For Solana programs it covers signer and owner checks, account validation, PDA seeds and bumps, CPI targets, and rent and close handling.", h)
+        self.assertIn("For EVM contracts it covers access control, reentrancy, external-call handling, rounding and arithmetic, upgrade and initialisation, and signature and replay handling.", h)
+        start = h.index('id="covers"')
+        end = h.index('id="request"')
+        covers = h[start:end]
+        self.assertNotIn("What is not covered", covers)
+        self.assertNotIn("<h3>Limits</h3>", covers)
+        self.assertNotRegex(covers, r"(?i)no guarantee|not a full audit|\bbeta\b|\bAI\b|\bfree\b")
+        self.assertNotRegex(covers, r"(?i)sol-shield|rugcheck|goplus|token.?sniffer")
+
     def test_csp_is_self_only(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("connect-src 'self' https://cloudflareinsights.com;", csp)

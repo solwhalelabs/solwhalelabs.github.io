@@ -135,6 +135,26 @@
       </div>
     </section>
 
+    <section id="covers" class="section section-soft" aria-labelledby="covers-title">
+      <div class="wrap-narrow">
+        <div class="section-head center">
+          <h2 id="covers-title">What this check covers</h2>
+          <p>We check that the named commit builds and that the in-scope files and line counts match the agreed scope, then read every in-scope file.</p>
+        </div>
+        <div class="prose">
+          <ul>
+            <li>A line-by-line reading of the in-scope source code at the commit you name, by our review system, backed by standard analysis tools.</li>
+            <li>Common vulnerability classes for the stack, such as access control, signer and account validation, reentrancy, arithmetic and rounding, oracle exposure visible in code, upgrade and initialisation mistakes, and unsafe admin powers.</li>
+            <li>Running the project's own tests, and a small number of extra local tests where useful, on our own machines with no access to live systems.</li>
+            <li>A written report with findings rated Critical, High, Medium, Low or Informational, each with location, impact and a recommended fix.</li>
+            <li>One round of follow-up questions within 7 days of delivery, and one re-check of the listed findings, at no extra cost, if you send a fix commit within 14 days.</li>
+          </ul>
+          <p>The line-by-line reading follows value flows, authority checks and external calls. For Solana programs it covers signer and owner checks, account validation, PDA seeds and bumps, CPI targets, and rent and close handling. For EVM contracts it covers access control, reentrancy, external-call handling, rounding and arithmetic, upgrade and initialisation, and signature and replay handling.</p>
+        </div>
+        <p class="center-text cc-more"><a href="/terms/#contract-check">Full scope and terms</a> &middot; <a href="/contract-check/report-template/">Report template</a></p>
+      </div>
+    </section>
+
     <section id="request" class="section" aria-labelledby="request-title">
       <div class="wrap-narrow">
         <div class="section-head center"><h2 id="request-title">Request a Contract Check</h2>
