@@ -9,7 +9,13 @@ INDEX = ROOT / "index.html"
 SITEMAP = ROOT / "sitemap.xml"
 BANNED = re.compile(r"\b(safe|safety|audit|proprietary|reliability|public)\b", re.I)
 # Phase A: the exact Contract Check line near the buy button is required wording, so it is not a banned-word hit.
-CC_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
+CC_LINES = (
+    "Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the items listed under What is covered below; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the items listed in the Contract Check terms; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm.",
+)
 
 class ServicesPage(unittest.TestCase):
     def setUp(self):
@@ -68,7 +74,9 @@ class ServicesPage(unittest.TestCase):
         self.assertNotRegex(self.html, r"email your order|order email|email to order", re.I)
 
     def test_banned_words(self):
-        h = self.html.replace(CC_LINE, "")
+        h = self.html
+        for line in CC_LINES:
+            h = h.replace(line, "")
         self.assertIsNone(BANNED.search(h), BANNED.search(h) and BANNED.search(h).group(0))
 
     def test_json_ld_no_ratings(self):

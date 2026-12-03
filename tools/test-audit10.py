@@ -7,7 +7,10 @@ import os, re, struct, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
+LINE = "Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm."
+LINE_TERMS = "Prepared by SolWhale Labs. This review covers the items listed under What is covered below; for a full independent security audit, engage a dedicated audit firm."
+LINE_PAGE = "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm."
+LINE_ENTRY = "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm."
 REDDIT = "https://www.reddit.com/user/SolWhaleLabs/"
 SKIP = ("autocall/app/", "_partials/")
 
@@ -124,13 +127,29 @@ class Audit10(unittest.TestCase):
         self.assertIn('<meta name="robots" content="noindex">', (ROOT / "security-reviews" / "index.html").read_text())
 
     def test_one_disclaimer_on_the_form_and_one_in_terms(self):
-        # r6 (CEO 03:00, REPORT-r5 P1-4): one AI line, worded the same everywhere it appears; the old wording is gone.
+        # CEO 4 Dec: the prepared-by line is adapted to each page; "AI review system" is gone.
         self.assertEqual([rel for rel, t in pages() if "AI review system" in t], [])
-        hits = {rel: t.count(LINE) for rel, t in pages() if LINE in t}
-        self.assertEqual(hits, {"contract-check/index.html": 1, "terms/index.html": 1, "contract-check/process/index.html": 1,
-                                "contract-check/sample-report/index.html": 1, "contract-check/registry/index.html": 1})
+        expected = {
+            "contract-check/index.html": LINE,
+            "terms/index.html": LINE_TERMS,
+            "contract-check/process/index.html": LINE_PAGE,
+            "contract-check/sample-report/index.html": LINE_PAGE,
+            "contract-check/registry/index.html": LINE_ENTRY,
+        }
+        self.assertEqual({rel: t.count(expected[rel]) for rel, t in pages() if rel in expected},
+                         {rel: 1 for rel in expected})
+        # No page carries a prepared-by variant that does not belong on it.
+        all_lines = (LINE, LINE_TERMS, LINE_PAGE, LINE_ENTRY)
+        for rel, t in pages():
+            if rel in expected:
+                for other in all_lines:
+                    if other != expected[rel]:
+                        self.assertNotIn(other, t, rel)
+            else:
+                for line in all_lines:
+                    self.assertNotIn(line, t, rel)
         self.assertIn("<li>%s</li>" % LINE, (ROOT / "contract-check" / "index.html").read_text())
-        self.assertIn("<p>%s</p>" % LINE, (ROOT / "terms" / "index.html").read_text())
+        self.assertIn("<p>%s</p>" % LINE_TERMS, (ROOT / "terms" / "index.html").read_text())
 
     def test_sweeper_leads(self):
         h = (ROOT / "_partials" / "header.html").read_text()

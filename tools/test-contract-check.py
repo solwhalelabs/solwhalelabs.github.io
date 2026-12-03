@@ -10,9 +10,10 @@ from pathlib import Path
 CC = Path(__file__).resolve().parent.parent / "contract-check"
 # Phase A wording: the exact AI-review line and the approved refund wording.
 DISCLAIMER = "I accept the Contract Check terms above."
-CC_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
+CC_LINE = "Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm."
+CC_ENTRY = "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm."
 TERMS = [
-    "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm.",
+    "Prepared by SolWhale Labs. This review covers the items listed in the Contract Check terms; for a full independent security audit, engage a dedicated audit firm.",
     "One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.",
     # r4 (CONTENT-AUDIT P0-4, P1-14): no accounts, no "handled by hand"; overpayments credited, as before.
     "If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.",
@@ -44,8 +45,10 @@ class ContractCheckPage(unittest.TestCase):
         blob = (CC / "config.json").read_text() + self.html
         for watch in ("No cash refunds", "credited as extra reports", "alert time"):
             self.assertNotIn(watch, blob)
-        for line in TERMS:
+        self.assertIn("I accept the Contract Check terms: " + TERMS[0], (CC / "config.json").read_text())
+        for line in TERMS[1:]:
             self.assertIn(line.replace("\u2019", "'"), self.html)
+        self.assertIn("<li>" + CC_LINE + "</li>", self.html)
 
     def test_request_by_email_not_by_form(self):
         # Report-removal pass (2 Dec): no order form and no order button until the CEO says the paid path is live.
@@ -162,7 +165,7 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotIn("AI review system", r)
         self.assertIn("4093f5b3628d7512a46bda1cac5f456f57055e12", r)
         self.assertIn('<a class="swl-reviewed" href="/contract-check/process/">Reviewed by SolWhale Labs</a>', r)
-        self.assertIn("Reviewed by SolWhale Labs</a></strong>. " + CC_LINE + "</p>", r)   # r6: the one AI line on the entry
+        self.assertIn("Reviewed by SolWhale Labs</a></strong>. " + CC_ENTRY + "</p>", r)   # r6: the one AI line on the entry
         self.assertNotIn("guarantee of safety", r)
         self.assertNotIn("EXAMPLE", r)
         self.assertNotIn("Sample, not a client", r)

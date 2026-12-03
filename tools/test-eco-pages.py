@@ -5,7 +5,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 SITEMAP = ROOT / "sitemap.xml"
-CC_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
+CC_LINES = (
+    "Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the items listed under What is covered below; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the items listed in the Contract Check terms; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm.",
+    "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm.",
+)
 BANNED = re.compile(
     r"\b(free|public|coming soon|proprietary|insider|exclusive|internal|"
     r"private|in development|safe|safety|safely|profits?|profitable|"
@@ -66,7 +72,9 @@ class EcoPages(unittest.TestCase):
     def test_copy_rules(self):
         for slug, html in self.html.items():
             with self.subTest(slug=slug):
-                body = visible(html).replace(CC_LINE, " ")
+                body = visible(html)
+                for line in CC_LINES:
+                    body = body.replace(line, " ")
                 body = re.sub(r"\bprivate keys?\b", "", body, flags=re.I)
                 m = BANNED.search(body)
                 self.assertIsNone(m, m and m.group(0))

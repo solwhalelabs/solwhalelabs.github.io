@@ -39,9 +39,9 @@ DOC_TITLES = {"TIERS.md": "the tiers page", "INTAKE.md": "the process page", "RE
 ROOT = Path(__file__).resolve().parent.parent
 # Phase A copy (29 Nov 2026) that replaces older wording in the approved Markdown for the registry entry.
 # r6 (CEO 03:00, REPORT-r5 P1-4): one AI line everywhere (checkout terms, Terms, process, sample, registry entry).
-AI_LINE = "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm."
+AI_LINE = "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm."
 REVIEWER = "SolWhale Labs"
-ENTRY_DISCLAIMER = AI_LINE[:-1]   # the entry template adds the full stop
+ENTRY_DISCLAIMER = "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm"   # the entry template adds the full stop
 OUT_OF_SCOPE_FIX = ("The reviewer is an AI agent that our team operates, not an independent firm.",
                     "The review was written by our AI review system.")
 # Older wording that must never come back on a page. The build stops instead of writing it.
@@ -226,7 +226,11 @@ OLD_PRODUCT_NAMES = (
 )
 EXEMPT_COPY = (
     "Written by our AI review system, not an independent audit firm",
-    "Prepared by SolWhale Labs with AI-assisted review. We are not an independent audit firm",
+    "Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm",
+    "Prepared by SolWhale Labs. This review covers the items listed under What is covered below; for a full independent security audit, engage a dedicated audit firm",
+    "Prepared by SolWhale Labs. This review covers the items listed in the Contract Check terms; for a full independent security audit, engage a dedicated audit firm",
+    "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm",
+    "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm",
 )
 # Exact sentences allowed only on the named page.
 EXEMPT_COPY_BY_SLUG = {
