@@ -74,9 +74,10 @@ class Audit10(unittest.TestCase):
         for part in ("header", "footer"):
             self.assertNotIn("/autocall/", (ROOT / "_partials" / ("%s.html" % part)).read_text(), part)
         self.assertNotIn("devnet demo", (ROOT / "_partials" / "header.html").read_text())
-        # audit-10 r2 P1-2: AutoCall is reachable by direct URL only: no card, no nav, no sitemap entry.
+        # audit-10 r2 P1-2, amended by CEO 5 Dec 2026: the /work/ AutoCall card is the only page linking AutoCall;
+        # no nav, header, footer or sitemap entry.
         linking = [rel for rel, t in pages() if "/autocall/" in t and not rel.startswith("autocall/")]
-        self.assertEqual(linking, [])
+        self.assertEqual(linking, ["work/index.html"])
         self.assertNotIn("/autocall/", (ROOT / "sitemap.xml").read_text())
 
     def test_third_party_rpc_disclosed(self):
