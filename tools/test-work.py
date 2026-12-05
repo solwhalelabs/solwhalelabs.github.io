@@ -49,7 +49,7 @@ class WorkPage(unittest.TestCase):
         self.assertIn('<meta property="og:image" content="https://solwhalelabs.com/og-work.png">', h)
         self.assertIn('<meta name="twitter:image" content="https://solwhalelabs.com/og-work.png">', h)
         self.assertNotIn("noindex", h)
-        self.assertIn("<title>Our work | SolWhale Labs</title>", h)
+        self.assertIn("<title>Open-Source Solana and EVM Tools We Built | SolWhale Labs</title>", h)
         png = (ROOT / "og-work.png").read_bytes()
         self.assertEqual(png[:8], b"\x89PNG\r\n\x1a\n")
         self.assertEqual(struct.unpack(">II", png[16:24]), (1200, 630))

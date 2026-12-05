@@ -59,6 +59,7 @@ def json_ld(name: str, description: str, canon: str) -> str:
                 "url": "https://solwhalelabs.com/",
                 "logo": "https://solwhalelabs.com/favicon.png",
                 "email": "support@solwhalelabs.com",
+                # description, contactPoint and the full sameAs list are written by tools/seo_org.py (run after this script).
                 "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs", "https://t.me/solwhalelabs_news", "https://www.instagram.com/solwhalelabs/"],
             },
             {

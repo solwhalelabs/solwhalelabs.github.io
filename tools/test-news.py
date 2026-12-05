@@ -7,7 +7,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "news" / "index.html").read_text(encoding="utf-8")
-TITLE = "News | SolWhale Labs"
+TITLE = "SolWhale Labs News: Releases, Articles and Grants"
 
 
 def items():
