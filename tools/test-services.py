@@ -23,7 +23,7 @@ class ServicesPage(unittest.TestCase):
 
     def test_one_h1_canonical_nfa(self):
         self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
-        self.assertIn('<h1>Every product and price in one place</h1>', self.html)
+        self.assertIn('<h1>Services and prices</h1>', self.html)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/services/">', self.html)
         self.assertEqual(len(re.findall(r"not financial advice", self.html, re.I)), 1)
         self.assertIn("Not financial advice.", self.html[self.html.find('<footer class="site-footer"'):])
