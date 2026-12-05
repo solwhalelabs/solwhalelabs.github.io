@@ -16,7 +16,7 @@ HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 # r4 (CONTENT-AUDIT P1-9, P1-10): report anchors, the scanner moved to Our work, the registry to Resources,
 # "Learn" group renamed "Resources" with Guides added.
 GROUPS = {
-    "Products": [("Dust Sweeper", "/dust-sweeper/"), ("Contract Check", "/contract-check/"), ("Prices", "/services/")],
+    "Products": [("Dust Sweeper", "/dust-sweeper/"), ("Contract Check", "/contract-check/"), ("Prices", "/services/"), ("Store packs", "/products/")],
     "Tools": [("Dust Sweeper", "/dust-sweeper/"), ("Token Check", "/sol-token-check/"), ("SolWhale Terminal", "/terminal/"),
               ("Crypto post checker", "/post-checker/"), ("All tools", "/tools/"), ("Request a tool", "/request/")],
     "Resources": [("Learn", "/learn/"), ("Guides", "/guides/"), ("Contract Check registry", "/contract-check/registry/")],
