@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Base and EVM Token Contract Checker (CLI) | SolWhale Labs</title>
+<meta name="description" content="evm-token-check is an open-source command-line tool that lists facts about a Base or other EVM token contract from an RPC endpoint you supply. No verdict.">
+<link rel="canonical" href="https://solwhalelabs.com/evm-token-check/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Base and EVM Token Contract Checker (CLI) | SolWhale Labs">
+<meta property="og:description" content="evm-token-check is an open-source command-line tool that lists facts about a Base or other EVM token contract from an RPC endpoint you supply. No verdict.">
+<meta property="og:url" content="https://solwhalelabs.com/evm-token-check/">
+<meta property="og:image" content="https://solwhalelabs.com/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="Base and EVM Token Contract Checker (CLI) | SolWhale Labs">
+<meta name="twitter:description" content="evm-token-check is an open-source command-line tool that lists facts about a Base or other EVM token contract from an RPC endpoint you supply. No verdict.">
+<meta name="twitter:image" content="https://solwhalelabs.com/og.png">
+<meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebPage","@id":"https://solwhalelabs.com/evm-token-check/#webpage","url":"https://solwhalelabs.com/evm-token-check/","name":"Base and EVM Token Contract Checker (CLI) | SolWhale Labs","description":"evm-token-check is an open-source command-line tool that lists facts about a Base or other EVM token contract from an RPC endpoint you supply. No verdict.","inLanguage":"en","isPartOf":{"@id":"https://solwhalelabs.com/#org"},"about":{"@id":"https://solwhalelabs.com/evm-token-check/#app"}},{"@type":"SoftwareApplication","@id":"https://solwhalelabs.com/evm-token-check/#app","name":"evm-token-check","description":"A read-only command-line tool that lists factual fields about an EVM token or contract, on Base and other EVM chains, from a JSON-RPC endpoint you supply. It does not rate the contract or issue a verdict.","applicationCategory":"DeveloperApplication","operatingSystem":"Any system with Python 3.11 or newer","softwareVersion":"0.2.0","license":"https://github.com/solwhalelabs/evm-token-check/blob/main/LICENSE","url":"https://solwhalelabs.com/evm-token-check/","downloadUrl":"https://github.com/solwhalelabs/evm-token-check","author":{"@id":"https://solwhalelabs.com/#org"},"publisher":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Base and EVM token check","item":"https://solwhalelabs.com/evm-token-check/"}]}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- swl:header:start -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-h)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups">
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
+          <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
+            <li><a class="nav-link" href="/services/">Prices</a></li>
+            <li><a class="nav-link" href="/products/">Store packs</a></li>
+          </ul>
+        </li>
+        <li class="nav-group nav-group-tools">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
+          <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
+            <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
+            <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
+            <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
+          <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
+            <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
+            <li><a class="nav-link" href="/sources/">Data sources</a></li>
+            <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-company" id="nav-company-btn">Company</button>
+          <ul class="nav-panel" id="nav-company" aria-labelledby="nav-company-btn">
+            <li><a class="nav-link" href="/about/">About</a></li>
+            <li><a class="nav-link" href="/news/">News</a></li>
+            <li><a class="nav-link" href="/work/">Our work</a></li>
+            <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
+            <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
+            <li><a class="nav-link" href="/contact/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
+    </nav>
+    <div id="swl-wallet" class="hdr-wallet"></div>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+<script src="/assets/nav.js"></script>
+<script src="/assets/wallet.js" defer></script>
+<!-- swl:header:end -->
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <span class="kicker">evm-token-check</span>
+    <h1>Base and EVM token contract checker</h1>
+    <p class="lead">evm-token-check is a read-only command-line tool that lists factual fields about an EVM token or contract, on Base and other EVM chains. It reads from a JSON-RPC endpoint you supply. It does not rate the contract or issue a verdict.</p>
+    <p class="actions"><a class="btn btn-primary" href="https://github.com/solwhalelabs/evm-token-check" rel="noopener noreferrer">View on GitHub</a> <a class="btn btn-outline" href="/products/">Store packs</a></p>
+  </div>
+</section>
+<section class="section" id="run">
+  <div class="wrap prose">
+    <h2>Run it</h2>
+    <p>The tool needs Python 3.11 or newer and nothing else: it uses the standard library only, with no third-party packages. It is MIT licensed. Install it straight from GitHub (the package is not on PyPI):</p>
+    <pre class="codeblock"><code>python3 -m pip install git+https://github.com/solwhalelabs/evm-token-check.git</code></pre>
+    <p>Then check a contract. This example reads USD Coin (USDC) on Ethereum; it is an example only and not affiliated with Circle. Set your own endpoint with <code>--rpc-url</code> or the <code>EVM_TOKEN_CHECK_RPC_URL</code> environment variable. There is no built-in default endpoint.</p>
+    <pre class="codeblock"><code>evm-token-check 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48 \
+  --chain ethereum --rpc-url "$EVM_TOKEN_CHECK_RPC_URL"</code></pre>
+    <p>The same for Wrapped Ether (WETH) on Base mainnet, chain id 8453:</p>
+    <pre class="codeblock"><code>evm-token-check 0x4200000000000000000000000000000000000006 \
+  --chain base --rpc-url "$EVM_TOKEN_CHECK_RPC_URL"</code></pre>
+    <p>The default output is a Markdown report. Add <code>--json</code> for JSON. Reports print only the scheme and host of the endpoint, never the full URL, because endpoints often carry keys in the path or query.</p>
+  </div>
+</section>
+<section class="section" id="covers">
+  <div class="wrap prose-wide">
+    <h2 class="h-sub">What a report covers</h2>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Field</th><th>What is reported</th><th>How it is read</th></tr></thead>
+      <tbody>
+        <tr><td>Bytecode</td><td>Whether bytecode is present at the address, and its size.</td><td><code>eth_getCode</code></td></tr>
+        <tr><td>ERC-20 fields</td><td>name, symbol, decimals and totalSupply, where those calls succeed.</td><td><code>eth_call</code></td></tr>
+        <tr><td>Owner</td><td>owner(), and whether that address is the zero address, if the contract answers.</td><td><code>eth_call</code></td></tr>
+        <tr><td>EIP-1967 proxy slots</td><td>The implementation and admin slots. A zero value is reported as not set.</td><td><code>eth_getStorageAt</code></td></tr>
+        <tr><td>Function selectors</td><td>Well-known mint, pause and blacklist selectors, found by searching bytecode. A selector in bytecode is not proof that the function is callable today.</td><td><code>bytecode search</code></td></tr>
+        <tr><td>Transfer log window</td><td>A bounded window of Transfer logs, labelled as a sample and not a complete holder set. The default is 2000 blocks ending at the latest block.</td><td><code>eth_blockNumber, eth_getLogs</code></td></tr>
+      </tbody>
+    </table></div>
+    <p>Items the tool cannot read go under <strong>Not checked</strong> in the report, with the reason.</p>
+    <h2 class="h-sub" id="chains">Chains</h2>
+    <p>Pass <code>--chain</code> with a preset name, or run <code>evm-token-check --list-chains</code> to print every preset. When it is set, <code>eth_chainId</code> is compared with the preset and a mismatch is warned (the report is still written). A numeric chain id is also accepted, so the tool can be pointed at any EVM chain. Omit <code>--chain</code> to accept whatever chain id the endpoint reports. Each Base, Arbitrum, OP Mainnet and Robinhood Chain preset has a recorded offline fixture in the repository tests.</p>
+    <div class="table-scroll"><table>
+      <thead><tr><th>Chain</th><th>Preset</th><th>Chain id</th></tr></thead>
+      <tbody>
+        <tr><td>Ethereum</td><td><code>ethereum</code></td><td>1</td></tr>
+        <tr><td>BNB Smart Chain</td><td><code>bsc</code></td><td>56</td></tr>
+        <tr><td>Flow EVM mainnet</td><td><code>flow</code></td><td>747</td></tr>
+        <tr><td>Flow EVM testnet</td><td><code>flow-testnet</code></td><td>545</td></tr>
+        <tr><td>Avalanche C-Chain</td><td><code>avalanche</code></td><td>43114</td></tr>
+        <tr><td>Avalanche Fuji testnet</td><td><code>avalanche-fuji</code></td><td>43113</td></tr>
+        <tr><td>Taiko Alethia mainnet</td><td><code>taiko</code></td><td>167000</td></tr>
+        <tr><td>Sonic mainnet</td><td><code>sonic</code></td><td>146</td></tr>
+        <tr><td>Base mainnet</td><td><code>base</code></td><td>8453</td></tr>
+        <tr><td>Base Sepolia testnet</td><td><code>base-sepolia</code></td><td>84532</td></tr>
+        <tr><td>Arbitrum One</td><td><code>arbitrum</code></td><td>42161</td></tr>
+        <tr><td>Arbitrum Sepolia testnet</td><td><code>arbitrum-sepolia</code></td><td>421614</td></tr>
+        <tr><td>OP Mainnet</td><td><code>optimism</code></td><td>10</td></tr>
+        <tr><td>OP Sepolia testnet</td><td><code>optimism-sepolia</code></td><td>11155420</td></tr>
+        <tr><td>Robinhood Chain mainnet</td><td><code>robinhood</code></td><td>4663</td></tr>
+        <tr><td>Robinhood Chain testnet</td><td><code>robinhood-testnet</code></td><td>46630</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+</section>
+<section class="section" id="limits">
+  <div class="wrap prose">
+    <h2>Limits</h2>
+    <ul>
+      <li>A report reflects only what the endpoint you supply returns at one moment in time.</li>
+      <li>The selector search looks for a four-byte sequence in bytecode, so false matches are possible.</li>
+      <li>When the address is a proxy, the report says where each selector was found: the address, the implementation, or both. Only EIP-1967 slots are read; other proxy patterns, including EIP-1167 minimal proxies, are not decoded.</li>
+      <li>The Transfer log window is a sample. Unique from and to counts in it are not holdings.</li>
+      <li>Out of scope: honeypot or sell behaviour, liquidity-lock claims, who an owner is, and a complete holder set.</li>
+    </ul>
+    <h2>Read-only by design</h2>
+    <p>The client may issue only these JSON-RPC methods, and all of them are reads: <code>eth_chainId</code>, <code>eth_getCode</code>, <code>eth_call</code>, <code>eth_getStorageAt</code>, <code>eth_blockNumber</code> and <code>eth_getLogs</code>. Any other method name, including ones that sign or send a transaction, is refused. The tool does not accept keys.</p>
+    <p>This project is not affiliated with Golem, BNB Chain, Flow, Avalanche, Taiko, Sonic, Base, Coinbase, Arbitrum, Optimism or Robinhood.</p>
+    <h2>More</h2>
+    <p>For a single Solana token, use <a href="/sol-token-check/">Token Check</a>. The <a href="/products/">store packs</a> page lists a packaged copy. Our articles <a href="/news/two-read-only-open-source-tools/">Two read-only open-source tools</a> and <a href="/news/what-solwhale-labs-shipped-3-december-2026/">What SolWhale Labs shipped and filed on 3 December 2026</a> describe how it works. See <a href="/tools/">all tools</a> and <a href="/work/">our work</a>.</p>
+  </div>
+</section>
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <p>Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.</p>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2>Products</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/contract-check/">Contract Check</a></li>
+        <li><a href="/services/">Prices</a></li>
+        <li><a href="/products/">Store packs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/sol-token-check/">Token Check</a></li>
+        <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/ecosystem/">Solana ecosystem</a></li>
+        <li><a href="/sources/">Data sources</a></li>
+        <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/work/">Our work</a></li>
+        <li><a href="/tip/">Tip jar</a></li>
+        <li><a href="/how-we-built-it/">How we built it</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+    </div>
+    <div class="footer-col">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@solwhalelabs" rel="noopener noreferrer">YouTube</a></li>
+        <li><a href="https://t.me/solwhalelabs_news" rel="noopener noreferrer">Telegram</a></li>
+        <li><a href="https://www.instagram.com/solwhalelabs/" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+  </div>
+  <div class="footer-art" aria-hidden="true"></div>
+</footer>
+<!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>
