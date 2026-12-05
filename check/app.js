@@ -1,0 +1,216 @@
+/* SolWhale Labs Check page. Read-only: reads go from this browser to one Solana RPC or the Base RPC.
+ * Never connects a wallet, never signs, stores nothing. All text is placed with textContent. */
+(function () {
+  "use strict";
+  var D = window.SWLCheckDetect, Sol = window.SWLCheckSol, Evm = window.SWLCheckEvm, Rules = window.SWLCheckRules,
+      Ex = window.SWLCheckExplain, Rep = window.SWLCheckReport, A = window.SWLAddr;
+  var form = document.getElementById("ck-form"), input = document.getElementById("ck-q"), go = document.getElementById("ck-go"),
+      status = document.getElementById("ck-status"), out = document.getElementById("ck-out");
+  if (!form || !input || !out) return;
+  if (!D || !Sol || !Rules || !Ex || !Rep || !window.STC) {
+    status.textContent = "Part of this page did not load. Reload the page to try again.";
+    status.className = "ck-status fine err";
+    return;
+  }
+  var RESULT = { flag: "Flag", pass: "Pass", info: "Info", not_checked: "Not checked" };
+  var STEP = { transaction: "Reading the transaction\u2026", account: "Reading the account\u2026", token: "Running Token Check on the mint\u2026",
+    "token:metadata": "Reading token metadata\u2026", "token:concentration": "Reading the largest holders\u2026", "token:age": "Paging history for the token's age\u2026",
+    holders: "Reading holder data\u2026", program: "Reading the program's upgrade authority\u2026", activity: "Reading recent transactions\u2026", contract: "Reading the contract on Base\u2026" };
+  var running = false;
+
+  function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
+  function withAddrs(tag, cls, text) { var n = el(tag, cls); if (A && A.fill) A.fill(document, n, String(text == null ? "" : text)); else n.textContent = text; return n; }
+  function setStatus(t, err) { status.textContent = t || ""; status.className = "ck-status fine" + (err ? " err" : ""); }
+  function link(href, text) { var a = el("a", null, text); a.href = href; if (/^https:/.test(href)) a.rel = "noopener noreferrer"; return a; }
+
+  function download(name, text, type) {
+    var blob = new Blob([text], { type: type });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url; a.download = name; a.rel = "noopener";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+  }
+
+  function factRows(f) {
+    var x = f.facts || {}, rows = [];
+    function add(k, v) { if (v !== null && v !== undefined && v !== "") rows.push([k, String(v)]); }
+    function sol(l) { return l == null ? null : (A ? A.formatAmount(A.fromBaseUnits(String(l), 9)) : String(l)) + " SOL"; }
+    add("Chain", f.chain === "base" ? "Base (chain id 8453)" : "Solana mainnet");
+    add("Type", Rules.KIND_NAMES[f.kind] || f.kind);
+    if (f.label) add("Label", f.label.name + " (source: " + f.label.source + ")");
+    if (f.chain === "solana") {
+      if (f.kind === "token" && x.token) {
+        var t = x.token, md = t.metadata || {};
+        add("Program", t.token && t.token.program);
+        if (md.name || md.symbol) add("Name / symbol", [Ex.clean(md.name), Ex.clean(md.symbol)].filter(Boolean).join(" / "));
+        add("Supply", t.token && (A ? A.formatLarge(t.token.supply_ui) : t.token.supply_ui));
+        add("Decimals", t.token && t.token.decimals);
+        add("Mint authority", t.authorities && (t.authorities.mint_authority || "none"));
+        add("Freeze authority", t.authorities && (t.authorities.freeze_authority || "none"));
+        if (x.holders) add("Holder data", x.holders.status === "ok" ? x.holders.source : "not available (" + (x.holders.reason || "") + ")");
+      } else if (f.kind === "program" && x.program) {
+        var p = x.program;
+        add("Loader", p.loader_name);
+        add("Upgrade authority", p.upgradeable ? p.upgrade_authority : (p.upgradeable === false ? "none" : null));
+        add("Program data", p.program_data);
+        add("Last deploy slot", p.last_deploy_slot);
+      } else if (f.kind === "token-account" && x.token_account) {
+        var ta = x.token_account;
+        add("Mint", ta.mint); add("Owner", ta.owner); add("Amount", ta.amount); add("State", ta.state);
+      } else if (f.kind === "tx") {
+        if (x.found) {
+          add("Result", x.succeeded ? "succeeded" : "failed");
+          add("Block time", x.block_time ? new Date(x.block_time * 1000).toISOString().replace("T", " ").slice(0, 19) + " UTC" : null);
+          add("Slot", x.slot); add("Version", x.version); add("Fee payer", x.fee_payer);
+          add("Fee", x.fee_lamports == null ? null : sol(x.fee_lamports));
+          add("Signers", (x.signers || []).length);
+          add("Programs", (x.programs || []).map(function (q) { return q.label || q.id; }).join(", "));
+        }
+      } else {
+        add("Account exists", x.exists === false ? "no" : "yes");
+        if (x.exists !== false) add("SOL balance", sol(x.lamports));
+        if (x.owner && f.kind !== "wallet") add("Owner program", x.owner_label ? x.owner_label + " (" + x.owner + ")" : x.owner);
+        if (x.activity) add("Recent transactions read", x.activity.count + (x.activity.window_full ? "+" : "") + " (" + x.activity.failed + " failed)");
+      }
+    } else {
+      if (f.kind === "contract" && x.contract) {
+        var c = x.contract, e = c.erc20 || {};
+        if (e.name || e.symbol) add("Name / symbol", [Ex.clean(e.name), Ex.clean(e.symbol)].filter(Boolean).join(" / "));
+        add("Decimals", e.decimals);
+        add("Bytecode", c.bytecode && c.bytecode.present ? c.bytecode.size_bytes + " bytes" : null);
+        add("Owner", c.owner && c.owner.answered ? c.owner.address : "no answer");
+        add("Implementation (EIP-1967)", c.eip1967 && c.eip1967.implementation);
+      } else if (f.kind === "wallet") {
+        add("ETH balance", x.balance_wei != null ? (A ? A.formatAmount(A.fromBaseUnits(x.balance_wei, 18)) : x.balance_wei) + " ETH" : null);
+        add("Sent transactions", x.nonce);
+        add("Code delegated to", x.delegated_to);
+      } else if (f.kind === "tx" && x.found) {
+        add("Result", x.status); add("From", x.from); add("To", x.to_label ? x.to_label + " (" + x.to + ")" : x.to);
+        add("Value", A ? A.formatAmount(A.fromBaseUnits(x.value_wei, 18)) + " ETH" : x.value_wei);
+        add("Block", x.block); add("Function selector", x.selector); add("Contract created", x.contract_created);
+      }
+    }
+    add("Read from", (f.rpc_host || "RPC") + ", " + (f.rpc_calls || 0) + " requests");
+    return rows;
+  }
+
+  function explorer(f) {
+    if (f.chain === "solana") return "https://solscan.io/" + (f.kind === "tx" ? "tx/" : (f.kind === "token" ? "token/" : "account/")) + encodeURIComponent(f.input);
+    return "https://basescan.org/" + (f.kind === "tx" ? "tx/" : "address/") + encodeURIComponent(f.input);
+  }
+
+  function render(f, ev, summary, report) {
+    out.replaceChildren();
+    out.hidden = false;
+    // headline
+    var head = el("section", "ck-card"); head.setAttribute("aria-labelledby", "ck-h");
+    var top = el("div", "ck-head");
+    var id = el("div", "ck-id");
+    var kind = el("span", "badge" + (f.chain === "solana" ? " mint" : ""), (f.chain === "base" ? "Base " : "Solana ") + (Rules.KIND_NAMES[f.kind] || f.kind));
+    id.appendChild(kind);
+    var h = el("h2", null, f.label ? f.label.name : (f.kind === "tx" ? "Transaction" : "Address")); h.id = "ck-h"; id.appendChild(h);
+    var ip = el("p", "mono"); if (A) A.addrNodes(document, f.input).forEach(function (n) { ip.appendChild(n); }); else ip.textContent = f.input;
+    id.appendChild(ip);
+    top.appendChild(id);
+    var tot = el("div", "ck-total");
+    tot.appendChild(el("span", "n", String(ev.total)));
+    tot.appendChild(el("span", "u", "risk points (of 100)"));
+    tot.appendChild(el("span", "b " + ev.band.key, ev.band.label));
+    top.appendChild(tot);
+    head.appendChild(top);
+    head.appendChild(el("p", "ck-counts", ev.flagged + " flagged \u00b7 " + ev.passed + " passed \u00b7 " + ev.info + " info \u00b7 " + ev.not_run + " could not run"));
+    if (ev.not_run) head.appendChild(el("p", "ck-gap", ev.not_run + " rule" + (ev.not_run === 1 ? "" : "s") + " could not run, worth up to " + ev.not_run_points + " points. The total only counts rules that ran."));
+    out.appendChild(head);
+    // plain English
+    var pe = el("section", "ck-card ck-plain");
+    pe.appendChild(el("h2", null, "In plain English"));
+    summary.forEach(function (s) { pe.appendChild(withAddrs("p", null, s)); });
+    out.appendChild(pe);
+    // checks
+    var ck = el("section", "ck-card");
+    ck.appendChild(el("h2", null, "Checks"));
+    var ul = el("ul", "ck-list");
+    var order = { flag: 0, not_checked: 1, info: 2, pass: 3 };
+    ev.checks.slice().sort(function (a, b) { return order[a.result] - order[b.result] || b.weight - a.weight; }).forEach(function (c) {
+      var li = el("li", "ck-row");
+      li.appendChild(el("span", "ck-pill " + c.result, c.result === "flag" ? "Flag +" + c.points : RESULT[c.result]));
+      var body = el("div");
+      var h3 = el("h3", null, c.name);
+      var rl = link("/check/method/#" + c.id, c.id); h3.appendChild(rl);
+      body.appendChild(h3);
+      if (c.detail) body.appendChild(withAddrs("p", null, c.detail));
+      body.appendChild(el("p", "src", "Looked at: " + c.source + (c.weight ? " \u00b7 weight " + c.weight : "")));
+      li.appendChild(body);
+      ul.appendChild(li);
+    });
+    ck.appendChild(ul);
+    out.appendChild(ck);
+    // not checked
+    var nc = el("section", "ck-card ck-nc");
+    nc.appendChild(el("h2", null, "Not checked"));
+    var nl = el("ul");
+    (f.not_checked || []).forEach(function (x) { var li = el("li"); li.appendChild(el("strong", null, x.check + ": ")); li.appendChild(document.createTextNode(x.reason)); nl.appendChild(li); });
+    if (!nl.children.length) nl.appendChild(el("li", null, "Nothing else listed for this type."));
+    nc.appendChild(nl);
+    out.appendChild(nc);
+    // facts
+    var fc = el("section", "ck-card");
+    fc.appendChild(el("h2", null, "What was read"));
+    var dl = el("dl", "ck-facts");
+    factRows(f).forEach(function (r) { dl.appendChild(el("dt", null, r[0])); dl.appendChild(withAddrs("dd", null, r[1])); });
+    fc.appendChild(dl);
+    out.appendChild(fc);
+    // actions
+    var ac = el("section", "ck-card");
+    ac.appendChild(el("h2", null, "Save or go further"));
+    var row = el("div", "ck-actions");
+    var b1 = el("button", "btn btn-primary", "Download report (HTML)"); b1.type = "button";
+    b1.addEventListener("click", function () { download(Rep.fileName(report, "html"), Rep.toHtml(report), "text/html;charset=utf-8"); });
+    var b2 = el("button", "btn btn-outline", "Download data (JSON)"); b2.type = "button";
+    b2.addEventListener("click", function () { download(Rep.fileName(report, "json"), Rep.toJson(report), "application/json"); });
+    row.appendChild(b1); row.appendChild(b2);
+    if (f.chain === "solana" && f.kind === "token") { var t = link("/sol-token-check/?mint=" + encodeURIComponent(f.input), "Open in Token Check"); t.className = "btn btn-outline"; row.appendChild(t); }
+    if (f.chain === "solana" && f.kind === "token-account" && f.facts.token_account && f.facts.token_account.mint) {
+      var m = link("/check/?q=" + encodeURIComponent(f.facts.token_account.mint), "Check its mint"); m.className = "btn btn-outline"; row.appendChild(m);
+    }
+    if (f.chain === "base" && f.kind === "contract") { var e = link("/evm-token-check/app/?chain=base", "Open EVM Token Check"); e.className = "btn btn-outline"; row.appendChild(e); }
+    var x = link(explorer(f), f.chain === "solana" ? "View on Solscan" : "View on Basescan"); x.className = "btn btn-outline"; row.appendChild(x);
+    ac.appendChild(row);
+    ac.appendChild(el("p", "fine", "The report is built in your browser from this result. Method: solwhalelabs.com/check/method/ (" + ev.method_version + ")."));
+    out.appendChild(ac);
+  }
+
+  async function run(value) {
+    if (running) return;
+    var d = D.detect(value);
+    out.hidden = true; out.replaceChildren();
+    if (!d.ok) { setStatus(d.message, true); input.setAttribute("aria-invalid", "true"); return; }
+    input.removeAttribute("aria-invalid");
+    input.value = d.value;
+    try { history.replaceState(null, "", "/check/?q=" + encodeURIComponent(d.value)); } catch (e) { /* file:// or sandbox */ }
+    running = true; go.disabled = true;
+    setStatus(d.chain === "base" ? "Reading Base\u2026" : "Reading Solana\u2026");
+    try {
+      var opts = { onProgress: function (s) { if (STEP[s]) setStatus(STEP[s]); } };
+      var f = d.chain === "solana" ? await Sol.inspect(d, opts) : await Evm.inspect(d, opts);
+      var ev = Rules.evaluate(f);
+      var summary = Ex.summarize(f, ev);
+      var report = Rep.build(f, ev, summary);
+      setStatus("");
+      render(f, ev, summary, report);
+      var h = document.getElementById("ck-h"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    } catch (e) {
+      setStatus("The check could not finish (" + String((e && e.message) || "no answer").slice(0, 140) + "). Nothing was stored. You can try again in a moment.", true);
+    } finally { running = false; go.disabled = false; }
+  }
+
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); run(input.value); });
+  input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-ck-try]"), function (b) {
+    b.addEventListener("click", function () { input.value = b.getAttribute("data-ck-try"); run(input.value); });
+  });
+  var q = null;
+  try { q = new URLSearchParams(location.search).get("q"); } catch (e) { q = null; }
+  if (q) { input.value = q; run(q); }
+})();

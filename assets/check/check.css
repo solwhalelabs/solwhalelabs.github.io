@@ -1,0 +1,59 @@
+/* SolWhale Labs Check page (/check/) and its method page. Uses the site.css variables only. */
+.ck-box { max-width: 46rem; }
+.ck-box input { font-size: .95rem; }
+.ck-try { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin: .9rem 0 0; font-size: var(--fs-sm); color: var(--muted); }
+.ck-try .btn { min-height: 40px; }
+.ck-out { margin-top: var(--s-6); display: grid; gap: var(--s-5); max-width: 54rem; }
+.ck-card { border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); padding: var(--s-5); box-shadow: var(--shadow-sm); min-width: 0; }
+.ck-card h2 { font-size: var(--fs-xl); margin: 0 0 var(--s-3); }
+.ck-head { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: flex-start; justify-content: space-between; }
+.ck-id { min-width: 0; }
+.ck-id p { margin: .25rem 0 0; overflow-wrap: anywhere; }
+.ck-total { text-align: right; }
+.ck-total .n { display: block; font-size: 2.4rem; font-weight: 800; line-height: 1; letter-spacing: -.03em; }
+.ck-total .u { display: block; font-size: var(--fs-sm); color: var(--muted); font-weight: 650; }
+.ck-total .b { display: inline-block; margin-top: .4rem; padding: 3px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800; background: var(--surface-2); border: 1px solid var(--line); }
+.ck-total .b.low { background: var(--ok-bg); border-color: var(--ok-line); }
+.ck-total .b.medium { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
+.ck-total .b.high { background: #fde8e6; border-color: #f3b8b1; color: var(--err); }
+.ck-counts { margin: var(--s-3) 0 0; font-size: var(--fs-sm); color: var(--text-2); }
+.ck-gap { margin: var(--s-3) 0 0; padding: .6rem .8rem; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
+.ck-plain p { margin: 0 0 .5rem; color: var(--text-2); }
+.ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.ck-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .25rem 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.ck-row:first-child { border-top: 0; }
+.ck-pill { align-self: start; display: inline-flex; justify-content: center; padding: 3px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
+.ck-pill.flag { background: #fde8e6; border-color: #f3b8b1; color: var(--err); }
+.ck-pill.pass { background: var(--ok-bg); border-color: var(--ok-line); color: #0b6b45; }
+.ck-pill.info { background: var(--purple-soft); }
+.ck-pill.not_checked { background: transparent; border-style: dashed; color: var(--muted); }
+.ck-row h3 { margin: 0; font-size: var(--fs-md); }
+.ck-row h3 a { font-size: var(--fs-xs); font-weight: 600; margin-left: .4rem; color: var(--muted); }
+.ck-row p { margin: .2rem 0 0; font-size: var(--fs-sm); color: var(--text-2); overflow-wrap: anywhere; }
+.ck-row .src { color: var(--muted); font-size: var(--fs-xs); }
+.ck-nc li { margin: 0 0 .45rem; color: var(--text-2); font-size: var(--fs-sm); }
+.ck-facts { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: .35rem 1rem; margin: 0; font-size: var(--fs-sm); }
+.ck-facts dt { color: var(--muted); }
+.ck-facts dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+.ck-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.ck-status { min-height: 1.4em; margin: .75rem 0 0; }
+.ck-status.err { color: var(--err); }
+.ck-method table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.ck-method th, .ck-method td { text-align: left; vertical-align: top; padding: .5rem .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.ck-method th { background: var(--surface-2); font-size: var(--fs-xs); color: var(--text-2); }
+.ck-method td:first-child { font-family: var(--mono); font-size: .8rem; white-space: nowrap; }
+.ck-method td.pts { font-weight: 800; text-align: right; white-space: nowrap; }
+.ck-method tr:target td { background: var(--purple-soft); }
+@media (max-width: 560px) {
+  .ck-head { flex-direction: column; }
+  .ck-total { text-align: left; }
+  .ck-row { grid-template-columns: minmax(0, 1fr); }
+  .ck-facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ck-facts dd { margin-bottom: .6rem; }
+  .ck-actions .btn { width: 100%; justify-content: center; }
+  .ck-method thead { display: none; }
+  .ck-method tr { display: block; border-bottom: 1px solid var(--line-strong); padding: .4rem 0; }
+  .ck-method td { display: block; border: 0; padding: .2rem 0; }
+  .ck-method td.pts { text-align: left; }
+  .ck-method td[data-label]::before { content: attr(data-label) ": "; font-weight: 700; color: var(--muted); font-family: var(--font); }
+}

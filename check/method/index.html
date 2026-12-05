@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>How Check Adds Up Risk Points | SolWhale Labs</title>
+<meta name="description" content="Every rule the SolWhale Labs Check page runs, with its weight in risk points, the condition that raises it and the on-chain data it reads.">
+<link rel="canonical" href="https://solwhalelabs.com/check/method/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="How Check adds up risk points | SolWhale Labs">
+<meta property="og:description" content="Every rule, its weight, the condition that raises it and the data it reads.">
+<meta property="og:url" content="https://solwhalelabs.com/check/method/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs Check: named checks and risk points">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="How Check adds up risk points | SolWhale Labs">
+<meta name="twitter:description" content="Every rule, its weight, the condition that raises it and the data it reads.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta name="twitter:image:alt" content="SolWhale Labs Check: named checks and risk points">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/check/check.css?v=c1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebPage","@id":"https://solwhalelabs.com/check/method/#page","url":"https://solwhalelabs.com/check/method/","name":"How Check adds up risk points","isPartOf":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- swl:header:start -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-h)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups">
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
+          <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
+            <li><a class="nav-link" href="/services/">Prices</a></li>
+            <li><a class="nav-link" href="/products/">Store packs</a></li>
+          </ul>
+        </li>
+        <li class="nav-group nav-group-tools">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
+          <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/check/">Check any address</a></li>
+            <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
+            <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
+            <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
+            <li><a class="nav-link" href="/evm-token-check/app/">EVM Token Check</a></li>
+            <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
+          <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
+            <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
+            <li><a class="nav-link" href="/sources/">Data sources</a></li>
+            <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-company" id="nav-company-btn">Company</button>
+          <ul class="nav-panel" id="nav-company" aria-labelledby="nav-company-btn">
+            <li><a class="nav-link" href="/about/">About</a></li>
+            <li><a class="nav-link" href="/news/">News</a></li>
+            <li><a class="nav-link" href="/work/">Our work</a></li>
+            <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
+            <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
+            <li><a class="nav-link" href="/contact/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
+    </nav>
+    <div id="swl-wallet" class="hdr-wallet"></div>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+<script src="/assets/nav.js"></script>
+<script src="/assets/wallet.js" defer></script>
+<!-- swl:header:end -->
+<main id="main">
+<section class="page-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/check/">Check</a><span aria-hidden="true">/</span><span aria-current="page">Method</span></nav>
+    <h1>How Check adds up risk points</h1>
+    <p class="lead">Every rule the <a href="/check/">Check page</a> runs, its weight, the condition that raises it and the data it reads. Method dated <!-- ck:version --><time datetime="2026-12-06">2026-12-06</time>.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap prose">
+    <h2>The short version</h2>
+    <ul>
+      <li>Each rule reads one fact from the chain and comes back as a <strong>flag</strong>, a <strong>pass</strong>, <strong>info</strong>, or <strong>not checked</strong>.</li>
+      <li>Only a flag adds points: the rule's weight below. Info rules show a fact and always add 0.</li>
+      <li>Risk points are the sum of flagged weights, capped at 100. Bands: 0 points, no rule raised a flag; 1 to 24, low; 25 to 49, medium; 50 and up, high.</li>
+      <li>A rule that could not run adds nothing. The page shows how many did not run and how many points they could have added, so a gap is never shown as a pass.</li>
+      <li>Weights are our judgement of how much each fact can affect a holder or signer. They are not a probability and not a verdict on a project. A low total does not mean a token or address is without risk, and a flag does not mean a scam.</li>
+      <li>The summary on each result is built from fixed templates filled with the values these rules read. No language model writes it.</li>
+    </ul>
+    <h2>Where the data comes from</h2>
+    <p>Solana reads go from your browser to PublicNode's Solana RPC. Token mints are read by the <a href="/sol-token-check/">Token Check</a> engine, which also reads metadata, the 20 largest holder accounts and the token's age. Base reads go from your browser to Base's own RPC, and contracts are read by the <a href="/evm-token-check/app/">EVM Token Check</a> engine. Holder data sits behind a provider that can be swapped; the one in use is the Token Check holder read, and some keyless RPC nodes refuse it, in which case the holder rules show as not checked. Labels come from a short list in which every entry names its source.</p>
+    <h2>What is not in the total</h2>
+    <p>Liquidity depth, sell tests, LP burn without a pool address, contract source code, token holdings of a wallet and matches against scam lists are not part of this method yet. Each result lists them under Not checked.</p>
+  </div>
+</section>
+<section class="section">
+  <div class="wrap ck-method">
+    <h2>The rule table</h2>
+    <table>
+      <thead><tr><th>Rule</th><th>Applies to</th><th>Check</th><th>Points</th><th>Flag when</th><th>Data it reads</th></tr></thead>
+      <tbody>
+<!-- ck:rules:start -->
+<tr id="SOL-T01"><td data-label="Rule">SOL-T01</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Mint authority</td><td class="pts" data-label="Points">25</td><td data-label="Flag when">A mint authority is set, so more tokens can be created.</td><td data-label="Data">getAccountInfo on the mint: mintAuthority</td></tr>
+<tr id="SOL-T02"><td data-label="Rule">SOL-T02</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Freeze authority</td><td class="pts" data-label="Points">20</td><td data-label="Flag when">A freeze authority is set, so holders' token accounts can be frozen.</td><td data-label="Data">getAccountInfo on the mint: freezeAuthority</td></tr>
+<tr id="SOL-T03"><td data-label="Rule">SOL-T03</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Permanent delegate</td><td class="pts" data-label="Points">30</td><td data-label="Flag when">A Token-2022 permanent delegate can move or burn tokens from any holder.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T04"><td data-label="Rule">SOL-T04</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Transfer hook program</td><td class="pts" data-label="Points">20</td><td data-label="Flag when">A transfer hook program runs on every transfer and can block it.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T05"><td data-label="Rule">SOL-T05</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Transfer hook can be set later</td><td class="pts" data-label="Points">8</td><td data-label="Flag when">No hook program now, but an authority can set one.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T06"><td data-label="Rule">SOL-T06</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Transfer fee</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">A Token-2022 transfer fee above 0 is set.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T07"><td data-label="Rule">SOL-T07</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Transfer fee can be turned on</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">The fee is 0 now, but an authority can raise it.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T08"><td data-label="Rule">SOL-T08</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">New accounts start frozen</td><td class="pts" data-label="Points">20</td><td data-label="Flag when">New token accounts are created frozen and need the freeze authority to thaw them.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T09"><td data-label="Rule">SOL-T09</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Non-transferable</td><td class="pts" data-label="Points">20</td><td data-label="Flag when">The token cannot be transferred at all.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T10"><td data-label="Rule">SOL-T10</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Pausable</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">An authority can pause all transfers.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T11"><td data-label="Rule">SOL-T11</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Mint close authority</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">An authority can close the mint account.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T12"><td data-label="Rule">SOL-T12</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Extensions not read</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">A Token-2022 extension is present that the Token Check engine does not interpret.</td><td data-label="Data">Token-2022 extensions on the mint</td></tr>
+<tr id="SOL-T13"><td data-label="Rule">SOL-T13</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Metadata can be changed</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">The name, symbol or image can still be changed by an update authority.</td><td data-label="Data">Metaplex metadata account or Token-2022 metadata</td></tr>
+<tr id="SOL-T14"><td data-label="Rule">SOL-T14</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Top 10 wallets' share</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">The 10 largest ordinary wallets hold more than 30% of supply (pools, programs and burn addresses left out).</td><td data-label="Data">Holder provider (default: getTokenLargestAccounts, 20 largest accounts)</td></tr>
+<tr id="SOL-T15"><td data-label="Rule">SOL-T15</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Largest wallet's share</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">One ordinary wallet holds more than 10% of supply.</td><td data-label="Data">Holder provider (default: getTokenLargestAccounts, 20 largest accounts)</td></tr>
+<tr id="SOL-T16"><td data-label="Rule">SOL-T16</td><td data-label="Applies to">Solana token mint</td><td data-label="Check">Token age</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">The mint's first transaction is under 48 hours old.</td><td data-label="Data">getSignaturesForAddress on the mint (oldest signature found)</td></tr>
+<tr id="SOL-P01"><td data-label="Rule">SOL-P01</td><td data-label="Applies to">Solana program</td><td data-label="Check">Upgradeable code</td><td class="pts" data-label="Points">20</td><td data-label="Flag when">An upgrade authority is set, so the program's code can be replaced.</td><td data-label="Data">Program data account (BPF Upgradeable Loader): upgrade authority</td></tr>
+<tr id="SOL-P02"><td data-label="Rule">SOL-P02</td><td data-label="Applies to">Solana program</td><td data-label="Check">Upgrade authority is one key</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">The upgrade authority is an ordinary key address, so one key can sign an upgrade.</td><td data-label="Data">Upgrade authority address: on the ed25519 curve or not</td></tr>
+<tr id="SOL-P03"><td data-label="Rule">SOL-P03</td><td data-label="Applies to">Solana program</td><td data-label="Check">Recent code change</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">The program was deployed or upgraded in the last 7 days.</td><td data-label="Data">Program data account: last deploy slot, against the current slot</td></tr>
+<tr id="SOL-W01"><td data-label="Rule">SOL-W01</td><td data-label="Applies to">Solana wallet</td><td data-label="Check">New wallet</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">Fewer than 100 transactions, and the oldest one is under 7 days old.</td><td data-label="Data">getSignaturesForAddress (last 100)</td></tr>
+<tr id="SOL-W02"><td data-label="Rule">SOL-W02</td><td data-label="Applies to">Solana wallet, program-owned account</td><td data-label="Check">Mostly failed transactions</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">At least 10 recent transactions and half or more of them failed.</td><td data-label="Data">getSignaturesForAddress (last 100): err field</td></tr>
+<tr id="SOL-W03"><td data-label="Rule">SOL-W03</td><td data-label="Applies to">Solana wallet, program-owned account</td><td data-label="Check">Key or program address</td><td class="pts" data-label="Points">0 (info)</td><td data-label="Flag when">Shows whether the address is an ordinary key address (on the curve) or program-derived.</td><td data-label="Data">ed25519 curve test on the address</td></tr>
+<tr id="SOL-A01"><td data-label="Rule">SOL-A01</td><td data-label="Applies to">Solana token account</td><td data-label="Check">Token account frozen</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">The token account is frozen and cannot send tokens.</td><td data-label="Data">getAccountInfo on the token account: state</td></tr>
+<tr id="SOL-A02"><td data-label="Rule">SOL-A02</td><td data-label="Applies to">Solana token account</td><td data-label="Check">Delegate on the token account</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">A delegate can move tokens out of this account.</td><td data-label="Data">getAccountInfo on the token account: delegate</td></tr>
+<tr id="SOL-A03"><td data-label="Rule">SOL-A03</td><td data-label="Applies to">Solana token account</td><td data-label="Check">Close authority set</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">Someone other than the owner can close this token account.</td><td data-label="Data">getAccountInfo on the token account: closeAuthority</td></tr>
+<tr id="SOL-A04"><td data-label="Rule">SOL-A04</td><td data-label="Applies to">Solana program-owned account</td><td data-label="Check">Owner program</td><td class="pts" data-label="Points">0 (info)</td><td data-label="Flag when">Shows which program owns this account.</td><td data-label="Data">getAccountInfo: owner</td></tr>
+<tr id="SOL-X01"><td data-label="Rule">SOL-X01</td><td data-label="Applies to">Solana transaction</td><td data-label="Check">Result</td><td class="pts" data-label="Points">0 (info)</td><td data-label="Flag when">Shows whether the transaction succeeded.</td><td data-label="Data">getTransaction: meta.err</td></tr>
+<tr id="SOL-X02"><td data-label="Rule">SOL-X02</td><td data-label="Applies to">Solana transaction</td><td data-label="Check">Token approval</td><td class="pts" data-label="Points">20</td><td data-label="Flag when">The transaction gives a delegate permission to move someone's tokens (SPL Token approve).</td><td data-label="Data">getTransaction (jsonParsed): spl-token approve and approveChecked, outer and inner</td></tr>
+<tr id="SOL-X03"><td data-label="Rule">SOL-X03</td><td data-label="Applies to">Solana transaction</td><td data-label="Check">Token account owner changed</td><td class="pts" data-label="Points">30</td><td data-label="Flag when">The owner of a token account is handed to another address (SPL Token setAuthority, accountOwner).</td><td data-label="Data">getTransaction (jsonParsed): spl-token setAuthority</td></tr>
+<tr id="SOL-X04"><td data-label="Rule">SOL-X04</td><td data-label="Applies to">Solana transaction</td><td data-label="Check">Mint or freeze authority changed</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">A token's mint or freeze authority is handed to another address or removed.</td><td data-label="Data">getTransaction (jsonParsed): spl-token setAuthority</td></tr>
+<tr id="SOL-X05"><td data-label="Rule">SOL-X05</td><td data-label="Applies to">Solana transaction</td><td data-label="Check">Signer's wallet handed to a program</td><td class="pts" data-label="Points">30</td><td data-label="Flag when">A signing wallet is assigned to a program other than the System Program (System assign).</td><td data-label="Data">getTransaction (jsonParsed): system assign</td></tr>
+<tr id="SOL-X06"><td data-label="Rule">SOL-X06</td><td data-label="Applies to">Solana transaction</td><td data-label="Check">Durable nonce</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">The transaction uses a durable nonce, so it could be signed long before it was sent.</td><td data-label="Data">getTransaction (jsonParsed): first instruction is advanceNonce</td></tr>
+<tr id="SOL-X07"><td data-label="Rule">SOL-X07</td><td data-label="Applies to">Solana transaction</td><td data-label="Check">Programs called</td><td class="pts" data-label="Points">0 (info)</td><td data-label="Flag when">Lists the programs the transaction called and how many are not on our label list.</td><td data-label="Data">getTransaction: program ids, against the label list</td></tr>
+<tr id="BASE-C01"><td data-label="Rule">BASE-C01</td><td data-label="Applies to">Base contract</td><td data-label="Check">Owner address</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">owner() returns a non-zero address that controls admin functions.</td><td data-label="Data">eth_call owner()</td></tr>
+<tr id="BASE-C02"><td data-label="Rule">BASE-C02</td><td data-label="Applies to">Base contract</td><td data-label="Check">Upgradeable proxy</td><td class="pts" data-label="Points">20</td><td data-label="Flag when">A proxy implementation slot is set (EIP-1967, or the older zos slot), so the code behind the address can be swapped.</td><td data-label="Data">eth_getStorageAt on the EIP-1967 and zos implementation slots</td></tr>
+<tr id="BASE-C03"><td data-label="Rule">BASE-C03</td><td data-label="Applies to">Base contract</td><td data-label="Check">Paused now</td><td class="pts" data-label="Points">25</td><td data-label="Flag when">paused() returns true.</td><td data-label="Data">eth_call paused()</td></tr>
+<tr id="BASE-C04"><td data-label="Rule">BASE-C04</td><td data-label="Applies to">Base contract</td><td data-label="Check">Mint function in code</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">A common mint selector is in the bytecode (or the proxy implementation's).</td><td data-label="Data">eth_getCode, selector scan</td></tr>
+<tr id="BASE-C05"><td data-label="Rule">BASE-C05</td><td data-label="Applies to">Base contract</td><td data-label="Check">Blacklist functions in code</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">A common blacklist selector is in the bytecode (or the proxy implementation's).</td><td data-label="Data">eth_getCode, selector scan</td></tr>
+<tr id="BASE-C06"><td data-label="Rule">BASE-C06</td><td data-label="Applies to">Base contract</td><td data-label="Check">Pause functions in code</td><td class="pts" data-label="Points">5</td><td data-label="Flag when">pause() or unpause() is in the bytecode (or the proxy implementation's).</td><td data-label="Data">eth_getCode, selector scan</td></tr>
+<tr id="BASE-W01"><td data-label="Rule">BASE-W01</td><td data-label="Applies to">Base wallet</td><td data-label="Check">Code delegation (EIP-7702)</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">The account has delegated its code to a contract, which runs whenever the account is called.</td><td data-label="Data">eth_getCode (0xef0100 prefix)</td></tr>
+<tr id="BASE-W02"><td data-label="Rule">BASE-W02</td><td data-label="Applies to">Base wallet</td><td data-label="Check">Sent transactions</td><td class="pts" data-label="Points">0 (info)</td><td data-label="Flag when">Shows how many transactions this address has sent.</td><td data-label="Data">eth_getTransactionCount</td></tr>
+<tr id="BASE-X01"><td data-label="Rule">BASE-X01</td><td data-label="Applies to">Base transaction</td><td data-label="Check">Result</td><td class="pts" data-label="Points">0 (info)</td><td data-label="Flag when">Shows whether the transaction succeeded.</td><td data-label="Data">eth_getTransactionReceipt: status</td></tr>
+<tr id="BASE-X02"><td data-label="Rule">BASE-X02</td><td data-label="Applies to">Base transaction</td><td data-label="Check">Unlimited token approval</td><td class="pts" data-label="Points">25</td><td data-label="Flag when">An ERC-20 approval of 2^255 or more (often the maximum) is given to a spender.</td><td data-label="Data">approve() call data and Approval events in the receipt</td></tr>
+<tr id="BASE-X03"><td data-label="Rule">BASE-X03</td><td data-label="Applies to">Base transaction</td><td data-label="Check">Token approval</td><td class="pts" data-label="Points">10</td><td data-label="Flag when">A limited ERC-20 approval is given to a spender.</td><td data-label="Data">approve() call data and Approval events in the receipt</td></tr>
+<tr id="BASE-X04"><td data-label="Rule">BASE-X04</td><td data-label="Applies to">Base transaction</td><td data-label="Check">Approval for a whole collection</td><td class="pts" data-label="Points">25</td><td data-label="Flag when">setApprovalForAll(true) lets an operator move every item in a collection.</td><td data-label="Data">setApprovalForAll call data and ApprovalForAll events</td></tr>
+<tr id="BASE-X05"><td data-label="Rule">BASE-X05</td><td data-label="Applies to">Base transaction</td><td data-label="Check">Permit call</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">The transaction calls permit(), which sets an allowance from an off-chain signature.</td><td data-label="Data">Call data selector 0xd505accf</td></tr>
+<tr id="BASE-X06"><td data-label="Rule">BASE-X06</td><td data-label="Applies to">Base transaction</td><td data-label="Check">Code delegation set (EIP-7702)</td><td class="pts" data-label="Points">15</td><td data-label="Flag when">The transaction carries an EIP-7702 authorization list that sets code on an account.</td><td data-label="Data">eth_getTransactionByHash: authorizationList</td></tr>
+<!-- ck:rules:end -->
+      </tbody>
+    </table>
+    <p class="fine">Changes to this table change the method date above. Questions: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>.</p>
+  </div>
+</section>
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <p>Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.</p>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2>Products</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/contract-check/">Contract Check</a></li>
+        <li><a href="/services/">Prices</a></li>
+        <li><a href="/products/">Store packs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/check/">Check any address</a></li>
+        <li><a href="/sol-token-check/">Token Check</a></li>
+        <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/evm-token-check/app/">EVM Token Check</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/ecosystem/">Solana ecosystem</a></li>
+        <li><a href="/sources/">Data sources</a></li>
+        <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/work/">Our work</a></li>
+        <li><a href="/tip/">Tip jar</a></li>
+        <li><a href="/how-we-built-it/">How we built it</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+    </div>
+    <div class="footer-col">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@solwhalelabs" rel="noopener noreferrer">YouTube</a></li>
+        <li><a href="https://t.me/solwhalelabs_news" rel="noopener noreferrer">Telegram</a></li>
+        <li><a href="https://www.instagram.com/solwhalelabs/" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+  </div>
+  <div class="footer-art" aria-hidden="true"></div>
+</footer>
+<!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>

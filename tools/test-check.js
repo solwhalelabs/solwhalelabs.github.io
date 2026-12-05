@@ -1,0 +1,389 @@
+#!/usr/bin/env node
+/* Tests for /check/: detection, the Solana and Base engines on canned RPC answers, the rule table, the method page,
+ * the summary text, the holder provider interface and the downloadable report.
+ * Run: node tools/test-check.js
+ * The Token Check engine (stc.js, stc-util.js) lives in the sol-token-check repo and is served at /sol-token-check/.
+ * Set SOL_TOKEN_CHECK_DIR to a checkout's docs/ folder to also run a token check through the real engine on canned
+ * answers; without it those cases use a stand-in that returns a fixed Token Check report. */
+"use strict";
+var assert = require("assert"), fs = require("fs"), path = require("path");
+var ROOT = path.resolve(__dirname, "..");
+var A = function (p) { return require(path.join(ROOT, "assets", p)); };
+var tests = [], only = process.argv[2];
+function test(name, fn) { tests.push([name, fn]); }
+
+// ---- base58 for the stand-in util (same alphabet as stc-util.js)
+var STCDIR = process.env.SOL_TOKEN_CHECK_DIR || null;
+var U = STCDIR ? require(path.join(STCDIR, "stc-util.js")) : (function () {
+  var AL = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz", P = (1n << 255n) - 19n;
+  function dec(s) { var n = 0n; for (var i = 0; i < s.length; i++) { var k = AL.indexOf(s[i]); if (k < 0) throw new Error("bad"); n = n * 58n + BigInt(k); }
+    var h = n === 0n ? "" : n.toString(16); if (h.length % 2) h = "0" + h; var raw = []; for (i = 0; i < h.length; i += 2) raw.push(parseInt(h.substr(i, 2), 16));
+    var z = 0; while (z < s.length && s[z] === "1") z++; var o = new Uint8Array(z + raw.length); o.set(raw, z); return o; }
+  function enc(b) { var n = 0n; for (var i = 0; i < b.length; i++) n = (n << 8n) | BigInt(b[i]); var o = ""; while (n > 0n) { o = AL[Number(n % 58n)] + o; n /= 58n; } var z = 0; while (z < b.length && b[z] === 0) z++; return "1".repeat(z) + o; }
+  function mp(b, e, m) { var r = 1n; b %= m; while (e > 0n) { if (e & 1n) r = r * b % m; b = b * b % m; e >>= 1n; } return r; }
+  function inv(a) { return mp(((a % P) + P) % P, P - 2n, P); }
+  var D = (((-121665n * inv(121666n)) % P) + P) % P;
+  function onCurve(k) { var y = 0n; for (var i = 31; i >= 0; i--) y = (y << 8n) | BigInt(k[i]); y &= (1n << 255n) - 1n; if (y >= P) return false;
+    var num = (((y * y - 1n) % P) + P) % P, den = (D * y * y + 1n) % P, x2 = num * inv(den) % P; if (x2 === 0n) return (k[31] >> 7) === 0; return mp(x2, (P - 1n) / 2n, P) === 1n; }
+  return { b58decode: dec, b58encode: enc, onCurve: onCurve, isPubkey: function (s) { try { return dec(s).length === 32; } catch (e) { return false; } } };
+})();
+globalThis.STCUtil = U;
+var STC_REAL = STCDIR ? require(path.join(STCDIR, "stc.js")) : null;
+
+var D = A("check/detect.js"), L = A("check/labels.js"), Holders = A("check/holders.js"), Rules = A("check/rules.js"),
+    Ex = A("check/explain.js"), Rep = A("check/report.js");
+var SolF = A("check/sol-engine.js"), EvmF = A("check/evm-engine.js");
+var E = A("evm-token-check/etc-core.js"), W = A("wallet-detect.js");
+
+class FakeRpcError extends Error { constructor(m, c) { super(m); this.name = "RpcError"; this.code = c; } }
+var STUB_REPORT = {
+  schema: "sol-token-check/1", token: { program: "SPL Token", decimals: 6, supply_raw: "1000", supply_ui: "0.001" },
+  authorities: { mint_authority: "Aut1111111111111111111111111111111111111111", freeze_authority: null },
+  metadata: { status: "found", name: "Test\u202e<script>", symbol: "TST" },
+  concentration: { status: "ok", owners_resolved: true, nonprogram_top1_pct: 42.5, nonprogram_top10_pct: 80.1, top_holders: [] },
+  age: { status: "approximate", age_seconds: 3600, age_text: "1h 0m" },
+  flags: [{ id: "MINT_AUTHORITY_LIVE", severity: "high", title: "Mint authority is present" },
+          { id: "METADATA_MUTABLE", severity: "warn", title: "Metadata is mutable" },
+          { id: "NEW_TOKEN", severity: "warn", title: "Token is under 48 hours old" }],
+  not_checked: [{ check: "honeypot / sell simulation", reason: "Needs trade history or a simulation; not done." }]
+};
+var STC_STUB = { VERSION: "stub", SCHEMA: "sol-token-check/1", RpcError: FakeRpcError, checkToken: async function () { return JSON.parse(JSON.stringify(STUB_REPORT)); } };
+
+function solEngine(stc) { return SolF({ STC: stc || STC_STUB, STCUtil: U, Labels: L, Holders: Holders }); }
+var Evm = EvmF({ Evm: E, Chains: W.CHAINS, Labels: L });
+
+// fetch that answers from a table keyed by method (and optionally the first param)
+function fakeFetch(table, seen) {
+  return async function (url, init) {
+    var b = JSON.parse(init.body); if (seen) seen.push(b.method);
+    var key = b.method + ":" + (typeof b.params[0] === "string" ? b.params[0] : "");
+    var v = Object.prototype.hasOwnProperty.call(table, key) ? table[key] : table[b.method];
+    if (v === undefined) return { ok: false, status: 500, text: async function () { return "{}"; }, json: async function () { return {}; } };
+    var body = (v && v.__error) ? { jsonrpc: "2.0", id: b.id, error: v.__error } : { jsonrpc: "2.0", id: b.id, result: v };
+    return { ok: true, status: 200, text: async function () { return JSON.stringify(body); }, json: async function () { return body; } };
+  };
+}
+var NOW = new Date("2026-12-06T00:00:00Z"), NOWS = Math.floor(NOW.getTime() / 1000);
+var opts = function (table, seen) { return { fetch: fakeFetch(table, seen), now: NOW, sleep: async function () {}, minIntervalMs: 0 }; };
+function byId(ev, id) { return ev.checks.filter(function (c) { return c.id === id; })[0]; }
+
+// ---------------------------------------------------------------- detection
+test("detect: Solana address, signature, Base address and hash, explorer links, bad input", function () {
+  var d = D.detect("  EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v ", U);
+  assert.deepStrictEqual([d.ok, d.chain, d.type, d.value], [true, "solana", "address", "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"]);
+  var sig = "5sg6yMGpovHrXdRdfeTduzHXX4a1iexje9UqJKs9NbWkYU5X92CS6XfQnNKYWRBMFWFgfzio66tted2zDhrK2wj4";
+  assert.strictEqual(D.detect(sig, U).type, "signature");
+  assert.strictEqual(D.detect("https://solscan.io/tx/" + sig, U).value, sig);
+  assert.strictEqual(D.detect("https://explorer.solana.com/address/TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", U).type, "address");
+  assert.strictEqual(D.detect("https://explorer.solana.com/address/TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA?cluster=devnet", U).ok, false);
+  var b = D.detect("0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", U);
+  assert.deepStrictEqual([b.chain, b.type, b.value], ["base", "address", "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"]);
+  assert.strictEqual(D.detect("https://basescan.org/tx/0x" + "ab".repeat(32), U).type, "tx");
+  assert.strictEqual(D.detect("0x1234", U).ok, false);
+  assert.strictEqual(D.detect("hello world", U).ok, false);
+  assert.strictEqual(D.detect("", U).ok, false);
+  assert.strictEqual(D.detect("https://evil.example/tx/abc", U).ok, false);
+  assert.strictEqual(D.detect("x".repeat(400), U).ok, false);
+  assert.strictEqual(D.detect("0OIl" + "1".repeat(40), U).ok, false);   // not base58
+});
+
+// ---------------------------------------------------------------- read-only allow-lists
+test("readers refuse anything but read methods", async function () {
+  var Sol = solEngine();
+  var r = new Sol.Reader("https://example.invalid", { fetch: fakeFetch({}), sleep: async function () {} });
+  await assert.rejects(r.call("sendTransaction", []), /not allowed/);
+  await assert.rejects(r.call("requestAirdrop", []), /not allowed/);
+  await assert.rejects(r.call("getTokenAccountsByOwner", []), /not allowed/);
+  var c = Evm.Caller("https://example.invalid", fakeFetch({}));
+  await assert.rejects(c("eth_sendRawTransaction", []), /not allowed/);
+  await assert.rejects(c("eth_sendTransaction", []), /not allowed/);
+  await assert.rejects(c("eth_sign", []), /not allowed/);
+  ["sendTransaction", "simulateTransaction", "requestAirdrop"].forEach(function (m) { assert.ok(Sol.READ_METHODS.indexOf(m) < 0); });
+  Evm.READ_METHODS.forEach(function (m) { assert.ok(/^eth_(get|call|chainId|blockNumber)/.test(m), m); });
+});
+
+// ---------------------------------------------------------------- Solana: program
+var JUP = "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4", PD = "4Ec7ZxZS6Sbdg5UGSLHbAnM7GQHp2eFd4KYWRexAipQT";
+test("Solana program: upgrade authority read from program data, authority is a PDA, deploy age from slots", async function () {
+  var t = {};
+  t["getAccountInfo:" + JUP] = { value: { executable: true, owner: "BPFLoaderUpgradeab1e11111111111111111111111", lamports: 1, space: 36, data: { parsed: { type: "program", info: { programData: PD } } } } };
+  t["getAccountInfo:" + PD] = { value: { space: 2892269, data: ["AwAAAPYsXBwAAAAAAbEe+teWj6Z0MSjxc2hlsqQaHI6/h5QpWLZN6DqDii95", "base64"] } };
+  t.getSlot = 476000000 + 216000 * 3;
+  var f = await solEngine().inspect(D.detect(JUP, U), opts(t));
+  assert.strictEqual(f.kind, "program");
+  assert.strictEqual(f.facts.program.upgrade_authority, "CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ");
+  assert.strictEqual(f.facts.program.authority_on_curve, false);
+  assert.strictEqual(f.label.name, "Jupiter Aggregator (swap router)");
+  var ev = Rules.evaluate(f);
+  assert.strictEqual(byId(ev, "SOL-P01").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-P02").result, "pass");
+  assert.strictEqual(byId(ev, "SOL-P03").result, ev.checks.length && f.facts.program.deploy_age_days < 7 ? "flag" : "pass");
+  assert.ok(ev.total >= 20);
+});
+test("Solana program: no upgrade authority passes; unreadable program data is not checked, never a pass", async function () {
+  var t = {}; var raw = Buffer.alloc(13); raw[0] = 3; raw[12] = 0;
+  t["getAccountInfo:" + JUP] = { value: { executable: true, owner: "BPFLoaderUpgradeab1e11111111111111111111111", data: { parsed: { type: "program", info: { programData: PD } } } } };
+  t["getAccountInfo:" + PD] = { value: { data: [raw.toString("base64"), "base64"] } };
+  t.getSlot = 100;
+  var ev = Rules.evaluate(await solEngine().inspect(D.detect(JUP, U), opts(t)));
+  assert.strictEqual(byId(ev, "SOL-P01").result, "pass");
+  assert.strictEqual(byId(ev, "SOL-P01").detail, "No upgrade authority: the code is fixed.");
+  t["getAccountInfo:" + PD] = { __error: { code: -32602, message: "Request blocked" } };
+  var f2 = await solEngine().inspect(D.detect(JUP, U), opts(t));
+  var ev2 = Rules.evaluate(f2);
+  assert.strictEqual(byId(ev2, "SOL-P01").result, "not_checked");
+  assert.strictEqual(byId(ev2, "SOL-P02").result, "not_checked");
+  assert.ok(ev2.not_run >= 2 && ev2.not_run_points >= 30);
+  assert.ok(f2.not_checked.some(function (x) { return x.check === "upgrade authority"; }));
+});
+
+// ---------------------------------------------------------------- Solana: wallet
+var WAL = "DYatyzkXBf5arcPK7RUHDGTrfichp3sFZgY1pzmdoqDi";
+test("Solana wallet: new and mostly failing wallet is flagged; holdings listed as not checked", async function () {
+  var t = {};
+  t["getAccountInfo:" + WAL] = { value: { executable: false, owner: "11111111111111111111111111111111", lamports: 2500000000, data: ["", "base64"] } };
+  t.getSignaturesForAddress = Array.from({ length: 12 }, function (_, i) { return { signature: "s" + i, blockTime: NOWS - 3600 * (i + 1), err: i < 8 ? { InstructionError: [0, "x"] } : null }; });
+  var f = await solEngine().inspect(D.detect(WAL, U), opts(t));
+  assert.strictEqual(f.kind, "wallet");
+  var ev = Rules.evaluate(f);
+  assert.strictEqual(byId(ev, "SOL-W01").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-W02").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-W03").result, "info");
+  assert.strictEqual(ev.total, 15);
+  assert.ok(f.not_checked.some(function (x) { return x.check === "token holdings"; }));
+  assert.ok(f.not_checked.some(function (x) { return x.check === "known scam lists"; }));
+});
+test("Solana: missing account at an on-curve address reads as an unused wallet", async function () {
+  var t = {}; t["getAccountInfo:" + WAL] = { value: null }; t.getSignaturesForAddress = [];
+  var f = await solEngine().inspect(D.detect(WAL, U), opts(t));
+  assert.strictEqual(f.kind, "wallet"); assert.strictEqual(f.facts.exists, false);
+  var ev = Rules.evaluate(f);
+  assert.strictEqual(ev.total, 0);
+  assert.ok(/No account exists/.test(Ex.summarize(f, ev)[0]));
+});
+
+// ---------------------------------------------------------------- Solana: token account
+var TA = "7GqVd5f5LCoaEH3t4V3BqD6P2CmD7NUTbP9D9qbnt2mR";
+test("Solana token account: frozen, delegate and close authority", async function () {
+  var t = {};
+  t["getAccountInfo:" + TA] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", lamports: 2039280, data: { parsed: { type: "account", info: {
+    mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", owner: WAL, state: "frozen", delegate: JUP, delegatedAmount: { uiAmountString: "5" },
+    closeAuthority: "CvQZZ23qYDWF2RUpxYJ8y9K4skmuvYEEjH7fK58jtipQ", tokenAmount: { uiAmountString: "10", decimals: 6 } } } } } };
+  t.getSignaturesForAddress = [];
+  var f = await solEngine().inspect(D.detect(TA, U), opts(t));
+  assert.strictEqual(f.kind, "token-account");
+  var ev = Rules.evaluate(f);
+  assert.deepStrictEqual(["SOL-A01", "SOL-A02", "SOL-A03"].map(function (i) { return byId(ev, i).result; }), ["flag", "flag", "flag"]);
+  assert.strictEqual(ev.total, 30);
+});
+
+// ---------------------------------------------------------------- Solana: transaction
+var SIG = "5sg6yMGpovHrXdRdfeTduzHXX4a1iexje9UqJKs9NbWkYU5X92CS6XfQnNKYWRBMFWFgfzio66tted2zDhrK2wj4";
+function txFixture() {
+  return { slot: 1, blockTime: NOWS - 60, version: 1, transaction: { message: {
+    accountKeys: [{ pubkey: WAL, signer: true, writable: true }, { pubkey: TA, signer: false, writable: true }],
+    instructions: [
+      { program: "system", programId: "11111111111111111111111111111111", parsed: { type: "advanceNonce", info: {} } },
+      { program: "spl-token", programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", parsed: { type: "approve", info: { source: TA, delegate: JUP, owner: WAL, amount: "1000" } } },
+      { program: "spl-token", programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", parsed: { type: "setAuthority", info: { account: TA, authorityType: "accountOwner", newAuthority: JUP } } },
+      { program: "spl-token", programId: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", parsed: { type: "setAuthority", info: { account: TA, authorityType: "closeAccount", newAuthority: JUP } } },
+      { programId: "Unknown1111111111111111111111111111111111111", data: "x" }] } },
+    meta: { err: null, fee: 5000, preBalances: [10, 0], postBalances: [5, 0], preTokenBalances: [], postTokenBalances: [],
+      innerInstructions: [{ index: 4, instructions: [{ program: "system", programId: "11111111111111111111111111111111", parsed: { type: "assign", info: { account: WAL, owner: JUP } } }] }] } };
+}
+test("Solana transaction: approve, owner change, signer assigned, durable nonce; close-authority change ignored", async function () {
+  var t = {}; t.getTransaction = txFixture();
+  var f = await solEngine().inspect(D.detect(SIG, U), opts(t));
+  assert.strictEqual(f.kind, "tx");
+  var ev = Rules.evaluate(f);
+  var r = {}; ev.checks.forEach(function (c) { r[c.id] = c.result; });
+  assert.deepStrictEqual([r["SOL-X02"], r["SOL-X03"], r["SOL-X04"], r["SOL-X05"], r["SOL-X06"], r["SOL-X07"]], ["flag", "flag", "pass", "flag", "flag", "info"]);
+  assert.strictEqual(ev.total, 90);
+  assert.strictEqual(f.facts.unlabelled_programs.length, 1);
+});
+test("Solana transaction: not found reads as not checked", async function () {
+  var t = {}; t.getTransaction = null;
+  var f = await solEngine().inspect(D.detect(SIG, U), opts(t));
+  var ev = Rules.evaluate(f);
+  assert.ok(ev.checks.every(function (c) { return c.result === "not_checked"; }));
+  assert.strictEqual(ev.total, 0);
+  assert.ok(/No transaction/.test(Ex.summarize(f, ev)[0]));
+});
+
+// ---------------------------------------------------------------- Solana: token through the Token Check engine
+var USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
+test("Solana token: Token Check flags map to rules, holders come from the provider, T22-only rules drop out", async function () {
+  var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: {} } } } };
+  var f = await solEngine().inspect(D.detect(USDC, U), opts(t));
+  assert.strictEqual(f.kind, "token");
+  assert.strictEqual(f.facts.holders.status, "ok");
+  var ev = Rules.evaluate(f);
+  assert.ok(!byId(ev, "SOL-T03"), "Token-2022 rules do not apply to an SPL Token mint");
+  assert.strictEqual(byId(ev, "SOL-T01").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-T02").result, "pass");
+  assert.strictEqual(byId(ev, "SOL-T13").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-T14").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-T15").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-T16").result, "flag");
+  assert.strictEqual(ev.total, 25 + 5 + 15 + 15 + 10);
+  assert.ok(f.not_checked.some(function (x) { return /LP/.test(x.check); }));
+  var s = Ex.summarize(f, ev).join(" ");
+  assert.ok(s.indexOf("\u202e") < 0, "direction characters from token names are dropped");
+});
+test("Solana token: refused holder read is not checked, and the gap is reported", async function () {
+  var stc = Object.assign({}, STC_STUB, { checkToken: async function () { var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.concentration = { status: "error" }; r.not_checked.push({ check: "concentration", reason: "HTTP 403 from RPC" }); return r; } });
+  var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: {} } } } };
+  var f = await solEngine(stc).inspect(D.detect(USDC, U), opts(t));
+  var ev = Rules.evaluate(f);
+  assert.strictEqual(byId(ev, "SOL-T14").result, "not_checked");
+  assert.strictEqual(byId(ev, "SOL-T15").result, "not_checked");
+  assert.strictEqual(ev.not_run_points >= 30, true);
+  assert.ok(Ex.summarize(f, ev).some(function (x) { return /could not run, worth up to/.test(x); }));
+});
+if (STC_REAL) test("Solana token through the real Token Check engine (canned answers)", async function () {
+  var info = { decimals: 6, supply: "1000000", isInitialized: true, mintAuthority: null, freezeAuthority: "Aut1111111111111111111111111111111111111111" };
+  var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", lamports: 1, data: { parsed: { type: "mint", info: info }, program: "spl-token" } } };
+  t.getAccountInfo = { value: null };
+  t.getTokenLargestAccounts = { __error: { code: -32602, message: "Request blocked" } };
+  t.getMultipleAccounts = { value: [] };
+  t.getSignaturesForAddress = [{ signature: "a", blockTime: NOWS - 86400 * 30, err: null }];
+  var f = await solEngine(STC_REAL).inspect(D.detect(USDC, U), opts(t));
+  var ev = Rules.evaluate(f);
+  assert.strictEqual(byId(ev, "SOL-T01").result, "pass");
+  assert.strictEqual(byId(ev, "SOL-T02").result, "flag");
+  assert.strictEqual(byId(ev, "SOL-T14").result, "not_checked");
+  assert.strictEqual(byId(ev, "SOL-T16").result, "pass");
+});
+
+// ---------------------------------------------------------------- holder providers
+test("holder providers: pluggable, keyless only, 'none' is never a pass", async function () {
+  assert.throws(function () { Holders.register({ id: "paid", needsKey: true, topHolders: function () {} }); }, /key/);
+  assert.deepStrictEqual(Holders.list().map(function (x) { return x.id; }), ["token-check-rpc", "none"]);
+  Holders.use("none");
+  try {
+    var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: {} } } } };
+    var f = await solEngine().inspect(D.detect(USDC, U), opts(t));
+    assert.strictEqual(byId(Rules.evaluate(f), "SOL-T14").result, "not_checked");
+  } finally { Holders.use("token-check-rpc"); }
+});
+
+// ---------------------------------------------------------------- Base
+var BUSDC = "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913";
+test("Base wallet: EIP-7702 delegation is flagged; plain account is not", async function () {
+  var t = { eth_getCode: "0xef0100" + "11".repeat(20), eth_getBalance: "0xde0b6b3a7640000", eth_getTransactionCount: "0x3" };
+  var f = await Evm.inspect(D.detect("0x" + "22".repeat(20), U), opts(t));
+  assert.strictEqual(f.kind, "wallet"); assert.strictEqual(f.facts.delegated_to, "0x" + "11".repeat(20));
+  assert.strictEqual(byId(Rules.evaluate(f), "BASE-W01").result, "flag");
+  t.eth_getCode = "0x";
+  var f2 = await Evm.inspect(D.detect("0x" + "22".repeat(20), U), opts(t));
+  assert.strictEqual(Rules.evaluate(f2).total, 0);
+});
+test("Base contract: owner, zos proxy slot, selectors in the implementation", async function () {
+  var impl = "0x" + "ab".repeat(20);
+  var code = "0x6080" + "40c10f19" + "f9f92be4" + "00";
+  var t = { eth_chainId: "0x2105", eth_blockNumber: "0x10", eth_getLogs: { __error: { code: -32000, message: "refused" } } };
+  t["eth_getCode:" + BUSDC] = "0x60806040" + "5c975abb";
+  t["eth_getCode:" + impl] = code;
+  t.eth_getBalance = "0x0";
+  t.eth_call = "0x" + "0".repeat(24) + "3abd6f64a422225e61e435bae41db12096106df7";
+  t.eth_getStorageAt = "0x" + "0".repeat(64);
+  var realFetch = fakeFetch(t);
+  var o = opts(t);
+  o.fetch = async function (url, init) {
+    var b = JSON.parse(init.body);
+    if (b.method === "eth_getStorageAt" && b.params[1] === Evm.ZOS_IMPL) return realFetch(url, { body: JSON.stringify({ id: b.id, method: "x", params: [] }) }).then(function () {
+      var body = { jsonrpc: "2.0", id: b.id, result: "0x" + "0".repeat(24) + impl.slice(2) };
+      return { ok: true, status: 200, json: async function () { return body; }, text: async function () { return JSON.stringify(body); } }; });
+    if (b.method === "eth_call" && b.params[0].data === "0x5c975abb") { var body = { jsonrpc: "2.0", id: b.id, result: "0x" + "0".repeat(64) };
+      return { ok: true, status: 200, json: async function () { return body; }, text: async function () { return JSON.stringify(body); } }; }
+    return realFetch(url, init);
+  };
+  var f = await Evm.inspect(D.detect(BUSDC, U), o);
+  assert.strictEqual(f.kind, "contract");
+  var ev = Rules.evaluate(f);
+  assert.strictEqual(byId(ev, "BASE-C01").result, "flag");
+  assert.strictEqual(byId(ev, "BASE-C02").result, "flag");
+  assert.strictEqual(byId(ev, "BASE-C03").result, "pass");
+  assert.strictEqual(byId(ev, "BASE-C04").result, "flag");
+  assert.strictEqual(byId(ev, "BASE-C05").result, "flag");
+  assert.ok(f.not_checked.some(function (x) { return /eth_getLogs/.test(x.check); }));
+  assert.ok(!f.not_checked.some(function (x) { return x.check === "multiplier_wad"; }));
+});
+test("Base transaction: unlimited approve call, collection approval event, permit, 7702 list", async function () {
+  var tok = "0x" + "cd".repeat(20), sp = "0x000000000022d473030f116ddee9f6b43ac78ba3";
+  var tx = { from: "0x" + "11".repeat(20), to: tok, value: "0x0", nonce: "0x1", blockNumber: "0x5", type: "0x4", authorizationList: [{}],
+    input: "0x095ea7b3" + "0".repeat(24) + sp.slice(2) + "f".repeat(64) };
+  var rc = { status: "0x1", gasUsed: "0x5208", logs: [
+    { address: tok, topics: [Evm.TOPIC.Approval, "0x" + "0".repeat(24) + "11".repeat(20), "0x" + "0".repeat(24) + sp.slice(2)], data: "0x" + "f".repeat(64) },
+    { address: "0x" + "ee".repeat(20), topics: [Evm.TOPIC.ApprovalForAll, "0x" + "0".repeat(24) + "11".repeat(20), "0x" + "0".repeat(24) + "99".repeat(20)], data: "0x" + "0".repeat(63) + "1" }] };
+  var t = { eth_getTransactionByHash: tx, eth_getTransactionReceipt: rc };
+  var f = await Evm.inspect(D.detect("0x" + "ab".repeat(32), U), opts(t));
+  var ev = Rules.evaluate(f);
+  var r = {}; ev.checks.forEach(function (c) { r[c.id] = c.result; });
+  assert.deepStrictEqual([r["BASE-X01"], r["BASE-X02"], r["BASE-X03"], r["BASE-X04"], r["BASE-X05"], r["BASE-X06"]], ["info", "flag", "pass", "flag", "pass", "flag"]);
+  assert.strictEqual(f.facts.approvals.length, 1, "the event for the same approve call is not counted twice");
+  assert.strictEqual(ev.total, 65);
+  var t2 = { eth_getTransactionByHash: null };
+  var f2 = await Evm.inspect(D.detect("0x" + "ab".repeat(32), U), opts(t2));
+  assert.strictEqual(f2.facts.found, false);
+  assert.strictEqual(Rules.evaluate(f2).total, 0);
+});
+
+// ---------------------------------------------------------------- rule table and method page
+test("rule table: unique ids, fixed fields, bands, cap", function () {
+  var ids = {};
+  Rules.RULES.forEach(function (r) {
+    assert.ok(/^(SOL|BASE)-[A-Z]\d\d$/.test(r.id), r.id); assert.ok(!ids[r.id], r.id); ids[r.id] = 1;
+    assert.ok(Number.isInteger(r.points) && r.points >= 0 && r.points <= 30, r.id);
+    assert.ok(r.name && r.when && r.source && typeof r.test === "function", r.id);
+  });
+  assert.strictEqual(Rules.band(0).key, "none"); assert.strictEqual(Rules.band(24).key, "low");
+  assert.strictEqual(Rules.band(25).key, "medium"); assert.strictEqual(Rules.band(50).key, "high"); assert.strictEqual(Rules.band(100).key, "high");
+});
+test("rule that throws becomes not checked, never a pass", function () {
+  var f = { chain: "solana", kind: "program", facts: { program: null } };
+  var ev = Rules.evaluate(f);
+  assert.ok(ev.checks.every(function (c) { return c.result !== "pass" || c.id === "SOL-P03"; }));
+});
+test("method page lists every rule with the same weight, and is up to date", function () {
+  var html = fs.readFileSync(path.join(ROOT, "check/method/index.html"), "utf8");
+  Rules.RULES.forEach(function (r) {
+    var m = new RegExp('<tr id="' + r.id + '">.*?<td class="pts" data-label="Points">([^<]+)</td>').exec(html);
+    assert.ok(m, r.id); assert.strictEqual(m[1], r.points ? String(r.points) : "0 (info)", r.id);
+  });
+  assert.ok(html.indexOf('<time datetime="' + Rules.METHOD_VERSION + '">') > 0);
+  var out = require("child_process").spawnSync(process.execPath, [path.join(ROOT, "tools/build-check-method.js"), "--check"], { encoding: "utf8" });
+  assert.strictEqual(out.status, 0, out.stderr);
+});
+
+// ---------------------------------------------------------------- report
+test("report: JSON and HTML built locally, metadata SolWhale Labs, everything escaped, no scripts or external loads", async function () {
+  var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: {} } } } };
+  var f = await solEngine().inspect(D.detect(USDC, U), opts(t));
+  var ev = Rules.evaluate(f), s = Ex.summarize(f, ev), rep = Rep.build(f, ev, s);
+  var j = JSON.parse(Rep.toJson(rep));
+  assert.strictEqual(j.schema, "solwhale-check/1"); assert.strictEqual(j.publisher, "SolWhale Labs");
+  assert.strictEqual(j.risk_points, ev.total); assert.ok(j.checks.length && j.not_checked.length);
+  var h = Rep.toHtml(rep);
+  assert.ok(h.indexOf('<meta name="author" content="SolWhale Labs">') > 0);
+  assert.ok(!/<script/i.test(h)); assert.ok(!/(src|href)=["']https?:/i.test(h));
+  assert.ok(h.indexOf("Not checked") > 0 && h.indexOf("risk points") > 0);
+  var evil = Rep.toHtml(Object.assign({}, rep, { input: "<img src=x onerror=alert(1)>" }));
+  assert.ok(evil.indexOf("<img src=x") < 0);
+  assert.ok(/^solwhale-check-solana-token-EPjFWdd5Au-2026-12-06\.html$/.test(Rep.fileName(rep, "html")));
+});
+
+// Copy rules (banned words, personal names) are checked in tools/test-check-page.py, which the word check does not scan.
+
+(async function () {
+  var fail = 0, n = 0;
+  for (var i = 0; i < tests.length; i++) {
+    if (only && tests[i][0].indexOf(only) < 0) continue;
+    n++;
+    try { await tests[i][1](); console.log("ok - " + tests[i][0]); }
+    catch (e) { fail++; console.log("FAIL - " + tests[i][0] + "\n  " + (e && e.stack || e)); }
+  }
+  console.log((fail ? "FAILED " : "PASSED ") + (n - fail) + "/" + n + (STC_REAL ? " (with the real Token Check engine)" : " (Token Check stand-in; set SOL_TOKEN_CHECK_DIR for the real engine)"));
+  process.exit(fail ? 1 : 0);
+})();

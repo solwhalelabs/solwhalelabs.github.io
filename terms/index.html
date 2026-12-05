@@ -53,6 +53,7 @@
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
           <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
             <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/check/">Check any address</a></li>
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
@@ -125,6 +126,8 @@
     <h2 id="token-check">3. Token Check</h2>
     <p>Token Check reads a token's on-chain facts from one Solana RPC node at one moment. It lists findings and flags only, with no verdict. Any check that cannot run is shown as not checked.</p>
 
+    <p id="check">The Check page (/check/) reads one Solana or Base address, signature or transaction hash from third-party RPC nodes at one moment and runs the rules listed on its method page (/check/method/). Its risk points are the sum of the weights of the rules it flagged, capped at 100. They are not a rating of a project, a verdict or advice to buy, sell or sign anything: a low total does not mean something is without risk, and a flag does not mean a scam. Rules that cannot run add no points and are shown as not checked.</p>
+
     <h2 id="contract-check">4. Contract Check</h2>
     <p>Contract Check is a written security review of the published or customer-provided Solana or EVM code you name, at one commit.</p>
     <p>Prepared by SolWhale Labs. This review covers the items listed under What is covered below; for a full independent security audit, engage a dedicated audit firm.</p>
@@ -171,7 +174,7 @@
 
     <h2 id="contact">7. Contact</h2>
     <p>Questions: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. We aim to reply within 1 business day.</p>
-    <p class="fine">Last updated 5 December 2026.</p>
+    <p class="fine">Last updated 6 December 2026.</p>
   </div>
 </section>
 </main>
@@ -195,6 +198,7 @@
       <h2>Tools</h2>
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/check/">Check any address</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
         <li><a href="/post-checker/">Crypto post checker</a></li>

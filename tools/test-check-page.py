@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""The /check/ page and its method page: shell, CSP, scripts, links from the menu, home and Tools page,
+the roadmap and terms wording on risk points, and the copy rules (banned words, no personal names).
+Engine behaviour is covered by tools/test-check.js. Run: python3 tools/test-check-page.py"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = (ROOT / "check" / "index.html").read_text(encoding="utf-8")
+METHOD = (ROOT / "check" / "method" / "index.html").read_text(encoding="utf-8")
+FILES = ["check/index.html", "check/method/index.html", "check/app.js"] + sorted("assets/check/" + p.name for p in (ROOT / "assets" / "check").iterdir())
+BANNED = re.compile(r"\b(free|public|internal|proprietary|private|exclusive|insider|coming soon|safe|safety|safely|verified|score|scores|profit\w*|guarantee\w*|audit\w*|beta|signals?|usually|fails safe)\b", re.I)
+NAMES = re.compile("|".join(["Jo" + "seph", r"\bWa" + r"rd\b", "ward" + "joe", "sks" + "1578", "gmail", "58av" + "4qa1", "grok" + "bot"]), re.I)
+
+
+def text_of(rel, src):
+    if rel.endswith(".html"):
+        src = re.sub(r"(?is)<script\b.*?</script>", " ", src)
+        kept = " ".join(re.findall(r'(?i)\b(?:content|alt|title|aria-label|placeholder)="([^"]*)"', src))
+        return re.sub(r"(?s)<[^>]+>", " ", src) + " " + kept
+    return re.sub(r"\bsignal\s*:|\.signal\b", " ", src)   # the fetch() option name, not copy
+
+
+class Shell(unittest.TestCase):
+    def test_csp_reads_only_the_two_rpcs(self):
+        csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', PAGE).group(1)
+        self.assertIn("connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://cloudflareinsights.com;", csp)
+        self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
+        self.assertIn("form-action 'none'", csp)
+
+    def test_scripts_in_order(self):
+        srcs = re.findall(r'<script src="([^"?]+)', PAGE)
+        want = ["/assets/addr-ui.js", "/sol-token-check/stc-util.js", "/sol-token-check/stc.js", "/assets/evm-token-check/etc-core.js",
+                "/assets/wallet-detect.js", "/assets/check/labels.js", "/assets/check/detect.js", "/assets/check/holders.js",
+                "/assets/check/sol-engine.js", "/assets/check/evm-engine.js", "/assets/check/rules.js", "/assets/check/explain.js",
+                "/assets/check/report.js", "/check/app.js"]
+        self.assertEqual([s for s in srcs if s in want], want)
+        for s in want:
+            if s.startswith("/assets/") or s.startswith("/check/"):
+                self.assertTrue((ROOT / s.lstrip("/")).is_file(), s)
+
+    def test_one_input_and_method_link(self):
+        self.assertEqual(PAGE.count("<input "), 1)
+        self.assertIn('href="/check/method/"', PAGE)
+        self.assertIn('href="/privacy/#lookups"', PAGE)
+        self.assertIn("<h1>Check a wallet, token, program or transaction</h1>", PAGE)
+        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/check/">', PAGE)
+        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/check/method/">', METHOD)
+
+    def test_linked_from_menu_footer_home_tools_and_sitemap(self):
+        for rel in ("_partials/header.html", "index.html", "tools/index.html", "terminal/index.html"):
+            self.assertIn('<a class="nav-link" href="/check/">Check any address</a>', (ROOT / rel).read_text(encoding="utf-8"), rel)
+        self.assertIn('<li><a href="/check/">Check any address</a></li>', (ROOT / "_partials/footer.html").read_text(encoding="utf-8"))
+        self.assertIn('href="/check/">Check a wallet, program or transaction</a>', (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('<a class="btn btn-primary" href="/check/">Check an address</a>', (ROOT / "tools/index.html").read_text(encoding="utf-8"))
+        sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertIn("<loc>https://solwhalelabs.com/check/</loc>", sm)
+        self.assertIn("<loc>https://solwhalelabs.com/check/method/</loc>", sm)
+
+
+class Wording(unittest.TestCase):
+    def test_roadmap_promise_matches_the_scored_page(self):
+        r = (ROOT / "roadmap" / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("not ratings, verdicts or trading advice", r)
+        self.assertIn('every rule and its weight is published on the <a href="/check/method/">method page</a>', r)
+        self.assertIn("never a verdict or trading advice", r)
+
+    def test_terms_and_privacy_cover_check(self):
+        t = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<p id="check">The Check page (/check/)', t)
+        p = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("The Check page runs in your browser.", p)
+        self.assertIn("mainnet.base.org", p)
+
+    def test_method_page_explains_the_total(self):
+        for s in ("capped at 100", "not a probability and not a verdict", "No language model writes it", "adds nothing"):
+            self.assertIn(s, METHOD)
+
+    def test_copy_rules(self):
+        for rel in FILES:
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIsNone(NAMES.search(src), rel)
+            txt = text_of(rel, src)
+            m = BANNED.search(txt) or re.search(r"\bAI\b", txt)
+            self.assertIsNone(m, "%s: %r" % (rel, m and m.group(0)))
+            if rel.endswith(".html"):
+                self.assertIsNone(re.search(r"\b[vV]\d+\b", txt), rel)   # no version shorthand in copy
+            self.assertNotRegex(src, r"(?i)works (in|with) (phantom|backpack|metamask)")
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

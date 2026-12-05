@@ -53,6 +53,7 @@
           <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
           <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
             <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/check/">Check any address</a></li>
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
@@ -112,6 +113,7 @@
     <ul>
       <li>Token Check runs in your browser. The token address you check goes from your browser to PublicNode's Solana RPC. For the Top holders list only, the token address goes through our server (api.solwhalelabs.com) to a Solana RPC provider. We don't store or log it.</li>
       <li>SolWhale Terminal and the Crypto post checker run in your browser. The addresses and transaction IDs you check go from your browser to PublicNode's Solana RPC. Nothing goes to our server.</li>
+      <li>The Check page runs in your browser. Solana addresses and signatures you check go from your browser to PublicNode's Solana RPC; Base addresses and transaction hashes go to Base's own RPC (mainnet.base.org), which Base runs. Nothing goes to our server, and the downloadable report is built in your browser.</li>
       <li>Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. If our server doesn't answer, a quick scan runs from your browser instead. Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.</li>
       <li>If you use Connect wallet, your browser may remember that choice on your device so you stay connected across pages. Connecting only shares your wallet address with the page; it never shares keys or signs anything.</li>
     </ul>
@@ -129,7 +131,7 @@
     <p>The <a href="/request/">Request a tool</a> form opens your own email app with a message to hello@solwhalelabs.com. We get what you send: the tool name, what it should do, who it is for, the cost model you chose and your email address. We use your email only to reply about the request. We never publish it, and we never publish a request as you wrote it: the <a href="/requests/">requests board</a> shows only entries we have reviewed and written up in our own words, without names or email addresses. To have a request deleted, email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>.</p>
     <h2>Keeping and deleting data</h2>
     <p>We keep order emails for as long as we need them to deliver, answer questions and keep business records. To ask what we hold about you, or to have it deleted, email <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. Records on the Solana blockchain cannot be deleted by anyone.</p>
-    <p class="fine">Last updated 3 December 2026.</p>
+    <p class="fine">Last updated 6 December 2026.</p>
   </div>
 </section>
 </main>
@@ -153,6 +155,7 @@
       <h2>Tools</h2>
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/check/">Check any address</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
         <li><a href="/post-checker/">Crypto post checker</a></li>
