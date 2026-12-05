@@ -59,8 +59,9 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js",
                            "/assets/dust-sweeper/dust-core.js?v=ds8",
                            "/assets/dust-sweeper/dust-rpc.js?v=ds6",
-                           "/assets/dust-sweeper/dust-wallet.js?v=ds5",
-                           "/assets/dust-sweeper/dust-app.js?v=ds10"])
+                           "/assets/wallet-detect.js?v=wd1",
+                           "/assets/dust-sweeper/dust-wallet.js?v=ds6",
+                           "/assets/dust-sweeper/dust-app.js?v=ds11"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():

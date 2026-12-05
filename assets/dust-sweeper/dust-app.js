@@ -276,9 +276,15 @@
   function connectAndScan() {
     W.connect().then(function (addr) { if (addr) runScan(addr, "wallet"); }, function (e) {
       if (W.address()) return;                             // already connected; nothing to report
-      if (!W.anyInstalled()) status("No Solana wallet found in this browser. Install Phantom, Solflare or Backpack, or check any address below.", "err");
-      else if (e && e.name === "DustError") status(e.message, "err");
-      else status("Your wallet didn't connect, so nothing was scanned. Try again, or check any address below.", "err");
+      // In a wallet's in-app browser the provider can arrive a moment late; look again before saying none was found.
+      (W.whenInstalled ? W.whenInstalled(1500) : Promise.resolve(W.anyInstalled())).then(function (found) {
+        if (W.address()) return;
+        var odd = W.unsupported ? W.unsupported() : [];
+        if (!found) status("No Solana wallet found in this browser. Install Phantom, Solflare or Backpack, or check any address below.", "err");
+        else if (odd.length) status(odd[0] + " was found, but it did not offer a Solana connection this page can use. Open this page in Phantom, Solflare or Backpack, or check any address below.", "err");
+        else if (e && e.name === "DustError") status(e.message, "err");
+        else status("Your wallet didn't connect, so nothing was scanned. Try again, or check any address below.", "err");
+      });
     });
   }
   function preview() {

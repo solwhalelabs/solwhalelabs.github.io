@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https: https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Solana Dust Sweeper: Close Empty Accounts | SolWhale Labs</title>
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds10">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"Get back the SOL locked in empty Solana token accounts. A 5% service fee is taken from recovered SOL, in the same transaction.","applicationCategory":"FinanceApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
-<body>
+<body class="swl-touch">
 <a class="skip" href="#main">Skip to content</a>
 <!-- swl:header:start -->
 <header class="site-header" id="top">
@@ -193,7 +193,7 @@
     </ol>
     <h3>Fees</h3>
     <ul class="ds-fees">
-      <li>A 5% service fee is taken from the SOL each account returns, rounded down to the lamport. You receive the other 95%, sent to your wallet in the same transaction, and the split is shown before you sign.</li>
+      <li>We keep 5% of the SOL each account returns, you keep 95%, same transaction.</li>
       <li>The fee is sent to SolWhale Labs in the same transaction as the closes. If a close does not go through, the whole transaction fails and nothing is paid.</li>
       <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
     </ul>
@@ -293,8 +293,9 @@
 <!-- swl:footer:end -->
 <script src="/assets/dust-sweeper/dust-core.js?v=ds8" defer></script>
 <script src="/assets/dust-sweeper/dust-rpc.js?v=ds6" defer></script>
-<script src="/assets/dust-sweeper/dust-wallet.js?v=ds5" defer></script>
-<script src="/assets/dust-sweeper/dust-app.js?v=ds10" defer></script>
+<script src="/assets/wallet-detect.js?v=wd1" defer></script>
+<script src="/assets/dust-sweeper/dust-wallet.js?v=ds6" defer></script>
+<script src="/assets/dust-sweeper/dust-app.js?v=ds11" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

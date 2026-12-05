@@ -1427,3 +1427,15 @@ a.swl-see-registry:hover { text-decoration-thickness: 2px; }
   .work-hero { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: var(--s-8); align-items: center; }
   .work-toc { display: block; }
 }
+
+/* ---- Wallet in-app browsers (pages with <body class="swl-touch">: /dust-sweeper/, /evm-token-check/) ----
+   Those pages set viewport-fit=cover, so content keeps clear of notches and the home bar through the
+   screen insets (CSS env()); header buttons get 44px touch targets; long values wrap instead of widening the page. */
+.swl-touch { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+.swl-touch .site-header { padding-top: env(safe-area-inset-top, 0px); }
+.swl-touch .site-footer { padding-bottom: calc(var(--s-6, 24px) + env(safe-area-inset-bottom, 0px)); }
+.swl-touch .nav-toggle { width: 44px; height: 44px; }
+.swl-touch .swlw-chip { min-height: 44px; }
+.swl-touch main { overflow-wrap: anywhere; }
+.swl-touch main input, .swl-touch main select, .swl-touch main textarea { font-size: 16px; }
+.swl-touch main summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
