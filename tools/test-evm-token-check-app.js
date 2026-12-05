@@ -138,7 +138,7 @@ t("walletCaller: refuses signing methods", async () => {
 
 // ---------- page source ----------
 t("page script: no signing method names, no innerHTML, no pop-ups or new tabs", () => {
-  for (const f of ["assets/evm-token-check/etc-app.js", "assets/evm-token-check/etc-core.js", "assets/wallet-detect.js"]) {
+  for (const f of ["assets/evm-token-check/etc-app.js", "assets/evm-token-check/etc-core.js", "assets/evm-token-check/hide-solana-header.js", "assets/wallet-detect.js"]) {
     const src = fs.readFileSync(path.join(ROOT, f), "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
     assert.ok(!/eth_sendTransaction|personal_sign|eth_sign\b|eth_signTypedData|signTransaction|sendRawTransaction/.test(src), f);
     assert.ok(!/innerHTML|outerHTML|insertAdjacentHTML|document\.write/.test(src), f);
@@ -148,7 +148,7 @@ t("page script: no signing method names, no innerHTML, no pop-ups or new tabs", 
 t("page: loads the scripts, links the manifest and icons, viewport-fit, nav and sitemap entries", () => {
   const html = fs.readFileSync(path.join(ROOT, "evm-token-check", "app", "index.html"), "utf8");
   for (const s of ['<link rel="manifest" href="/manifest.webmanifest">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
-    'viewport-fit=cover', '<body class="swl-touch">', '<meta name="theme-color" content="#000000">',
+    'viewport-fit=cover', '<body class="swl-touch et-app">', '<meta name="theme-color" content="#000000">',
     '/assets/wallet-detect.js', '/assets/evm-token-check/etc-core.js', '/assets/evm-token-check/etc-app.js',
     '<link rel="canonical" href="https://solwhalelabs.com/evm-token-check/app/">']) assert.ok(html.includes(s), s);
   const opts = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]).sort();
@@ -169,6 +169,37 @@ t("manifest and icons exist at the sizes the pages declare", () => {
   m.icons.forEach((i) => assert.deepStrictEqual(png(i.src.slice(1)), i.sizes.split("x").map(Number), i.src));
   assert.deepStrictEqual(png("apple-touch-icon.png"), [180, 180]);
 });
+
+t("app page: Solana header wallet chip is hidden; the page keeps its own EVM connect", () => {
+  const html = fs.readFileSync(path.join(ROOT, "evm-token-check", "app", "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(ROOT, "assets", "evm-token-check", "etc.css"), "utf8");
+  const hide = fs.readFileSync(path.join(ROOT, "assets", "evm-token-check", "hide-solana-header.js"), "utf8");
+  const header = fs.readFileSync(path.join(ROOT, "_partials", "header.html"), "utf8");
+  const landing = fs.readFileSync(path.join(ROOT, "evm-token-check", "index.html"), "utf8");
+  const dust = fs.readFileSync(path.join(ROOT, "dust-sweeper", "index.html"), "utf8");
+  // Shared header is unchanged, so other pages still get the Solana chip.
+  assert.ok(header.includes('id="swl-wallet"') && header.includes('class="hdr-wallet"'));
+  assert.ok(header.includes('<script src="/assets/wallet.js" defer></script>'));
+  // Page-scoped: a blocking script, immediately after the injected header, removes the mount
+  // before wallet.js (defer, in the header) runs, so the chip is never inserted.
+  const headerEnd = html.indexOf("<!-- swl:header:end -->");
+  const hideTag = '<script src="/assets/evm-token-check/hide-solana-header.js"></script>';
+  const hideAt = html.indexOf(hideTag);
+  const walletTagAt = html.indexOf('<script src="/assets/wallet.js" defer></script>');
+  assert.ok(headerEnd > 0 && hideAt > headerEnd, "hide script sits after the header");
+  assert.ok(walletTagAt > 0 && walletTagAt < headerEnd, "wallet.js stays in the shared header");
+  assert.ok(!/hide-solana-header\.js[^>]*defer/.test(html), "hide script must not be deferred");
+  assert.ok(hide.includes('getElementById("swl-wallet")') && hide.includes(".remove()"));
+  // CSS backup hides both the mount and the mobile bar wallet.js would insert; no size rules.
+  assert.ok(/\.hdr-wallet,\s*\.swlw-bar \{ display: none; \}/.test(css.replace(/\s+/g, " ")));
+  assert.ok(!/swlw-chip[^\n]*min-height|min-height[^\n]*swlw-chip/.test(css));
+  // The page's own EVM connect is still there.
+  assert.ok(html.includes('id="et-connect"') && html.includes("Connect an EVM wallet"));
+  // Not applied on the SEO landing page or Dust Sweeper.
+  assert.ok(!landing.includes("hide-solana-header.js") && !dust.includes("hide-solana-header.js"));
+  assert.ok(!landing.includes('class="swl-touch et-app"'));
+});
+
 
 (async () => {
   let n = 0;

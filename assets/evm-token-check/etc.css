@@ -47,3 +47,9 @@
   .et-table td::before { content: attr(data-label); color: var(--muted); font-family: var(--font, inherit); font-size: var(--fs-xs); font-weight: 600; }
 }
 .et-nc { margin: 0; padding-left: 1.1rem; font-size: var(--fs-sm); color: var(--text-2); display: grid; gap: .35rem; overflow-wrap: anywhere; }
+
+/* This page has its own EVM connect control. The shared header chip connects a Solana
+   wallet only, so it is hidden here. Size rules for .swlw-chip are left alone. */
+.hdr-wallet,
+.swlw-bar { display: none; }
+
