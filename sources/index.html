@@ -113,7 +113,7 @@
     <p>The wallet clean-up tool at <a href="/dust-sweeper/">Dust Sweeper</a>.</p>
     <ul>
       <li>Your wallet&rsquo;s token accounts on SPL Token and Token-2022. A full scan (the default) goes through our server (api.solwhalelabs.com) to a Solana RPC provider; we don&rsquo;t store or log the address. A quick scan reads them straight from your browser.</li>
-      <li>Prices only for USD stablecoins and staked-SOL tokens. Anything without a price is never burned.</li>
+      <li>The tool closes empty token accounts only. Accounts that still hold tokens are listed, but they are not closed here.</li>
       <li>Every transaction is test-run on Solana before your wallet asks you to sign.</li>
     </ul>
 

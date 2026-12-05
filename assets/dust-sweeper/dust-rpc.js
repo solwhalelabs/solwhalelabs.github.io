@@ -259,7 +259,7 @@
       });
     });
   }
-  // "You can reclaim X SOL": rent from every account that can be closed without a burn (empty accounts and empty wrapped SOL).
+  // "You receive X SOL": rent from every empty token account that can be closed (including empty wrapped SOL).
   function totals(items) {
     var emptyRent = 0n, emptyCount = 0, dustRent = 0n, dustCount = 0;
     items.forEach(function (it) {

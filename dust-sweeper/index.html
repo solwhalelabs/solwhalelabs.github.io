@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds9">
+<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds10">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"Get back the SOL locked in empty Solana token accounts. Recover SOL you didn’t know you had.","applicationCategory":"FinanceApplication","operatingSystem":"Web"}]}</script>
 </head>
 <body>
@@ -108,7 +108,7 @@
     <ul class="ds-points">
       <li><strong>Recover SOL you didn’t know you had.</strong> Close empty token accounts and the locked SOL comes back to your wallet.</li>
       <li>Every transaction is test-run before your wallet asks you to sign. You also pay the Solana network fee, about 0.000005 SOL.</li>
-      <li>Accounts that still hold tokens start unticked. You choose what closes.</li>
+      <li>Accounts that still hold tokens are listed, but they are not closed here.</li>
     </ul>
     <p class="fine">A 5% service fee is taken from recovered SOL; shown before you sign.</p>
     <p class="ds-cluster" id="ds-cluster" hidden></p>
@@ -145,13 +145,6 @@
     <div class="ds-figure" id="ds-figure"></div>
     <p class="fine ds-coverage" id="ds-coverage" hidden></p>
     <div id="ds-groups"></div>
-    <div class="ds-warn" id="ds-burn-warn" hidden>
-      <p><strong>Burning destroys tokens.</strong> An account that still holds tokens closes in two steps: the tokens are burned, then the account is closed. Burned tokens are gone for good and can't be recovered.</p>
-      <p class="ds-burn-h" id="ds-burn-h">These tokens will be burned:</p>
-      <ul class="ds-burn-list" id="ds-burn-list" aria-labelledby="ds-burn-h"></ul>
-      <label class="ds-check"><input type="checkbox" id="ds-burn-ok"> <span>I understand the tokens listed above will be burned and destroyed.</span></label>
-      <p class="fine ds-burn-note">Changing which tokens are ticked clears this box, so each set of burns is confirmed on its own.</p>
-    </div>
   </div>
 </section>
 
@@ -194,15 +187,14 @@
   <div class="wrap wrap-narrow">
     <h2 id="ds-how-h">How it works</h2>
     <ol class="ds-steps">
-      <li><strong>Scan.</strong> The page lists every token account the wallet holds and sorts them into empty accounts, small leftover balances, and anything that can't be closed, with the reason.</li>
-      <li><strong>Choose.</strong> Empty accounts start ticked. Accounts that still hold tokens start unticked; each one closes only after a burn you tick yourself and confirm.</li>
+      <li><strong>Scan.</strong> The page lists every token account the wallet holds and sorts them into empty accounts and anything that can't be closed, with the reason.</li>
+      <li><strong>Choose.</strong> Empty accounts start ticked. Accounts that still hold tokens stay listed so you can see them, but they aren't closed here.</li>
       <li><strong>Check, then sign.</strong> The page builds each transaction in your browser and shows the SOL recovered, our 5% and what you receive, then test-runs it. Your SOL always goes back to your own wallet. Then your wallet asks you to approve.</li>
     </ol>
     <h3>Fees</h3>
     <ul class="ds-fees">
       <li>A 5% service fee is taken from the SOL each account returns, rounded down to the lamport. You receive the other 95%, sent to your wallet in the same transaction, and the split is shown before you sign.</li>
       <li>The fee is sent to SolWhale Labs in the same transaction as the closes. If a close does not go through, the whole transaction fails and nothing is paid.</li>
-      <li>The same 5% applies to accounts that hold leftover tokens, which close only after a burn you tick and confirm. For wrapped SOL it applies only to the account's own rent, never to your wrapped balance.</li>
       <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
     </ul>
     <div class="next-step">
@@ -299,10 +291,10 @@
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
 <!-- swl:footer:end -->
-<script src="/assets/dust-sweeper/dust-core.js?v=ds7" defer></script>
-<script src="/assets/dust-sweeper/dust-rpc.js?v=ds5" defer></script>
+<script src="/assets/dust-sweeper/dust-core.js?v=ds8" defer></script>
+<script src="/assets/dust-sweeper/dust-rpc.js?v=ds6" defer></script>
 <script src="/assets/dust-sweeper/dust-wallet.js?v=ds5" defer></script>
-<script src="/assets/dust-sweeper/dust-app.js?v=ds9" defer></script>
+<script src="/assets/dust-sweeper/dust-app.js?v=ds10" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

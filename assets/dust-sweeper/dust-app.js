@@ -8,7 +8,7 @@
   if (!C || !R || !W) return;
   var $ = function (id) { return document.getElementById(id); };
   var cluster = R.clusterFromSearch(location.search);
-  var state = { scan: null, owner: null, mode: null, sel: {}, burnOk: false, burnKey: "", burnAckKey: null, built: null, busy: false, salesSnap: null };
+  var state = { scan: null, owner: null, mode: null, sel: {}, built: null, busy: false, salesSnap: null };
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function short(a) { return a ? a.slice(0, 4) + "\u2026" + a.slice(-4) : ""; }
@@ -43,7 +43,7 @@
       if (s === "partial") status("Checking common tokens and recent activity for " + short(owner) + "\u2026");
       if (s === "mints") status("Reading token names\u2026");
     } }).then(function (res) {
-      state.scan = res; state.sel = C.defaultSelection(res.items); state.burnOk = false; state.burnKey = ""; state.burnAckKey = null; $("ds-burn-ok").checked = false;
+      state.scan = res; state.sel = C.defaultSelection(res.items);
       status(res.items.length ? "" : "No token accounts found for " + short(owner) + ".");
       render();
       $("ds-results-h").scrollIntoView({ block: "start" });
@@ -66,10 +66,9 @@
 
   var GROUPS = [
     ["empty", "Empty accounts", "No tokens left. The SOL locked in each one goes back to your wallet, less our 5%."],
-    ["wsol", "Wrapped SOL", "Unwraps the whole balance back to plain SOL in your wallet. Our 5% applies only to the account's own rent, never to your wrapped balance."],
-    ["dust", "Small leftover balances", "Worth $1 or less. Tick each one you want to burn and close. Our 5% applies to the rent returned."],
-    ["balance", "Other balances", "Tokens worth more than $1, and well-known tokens we have no price for, are protected and can't be burned here. For the other tokens below we can't find a price, so they might be worth something. Only tick the ones you're sure you don't want."],
-    ["nft", "NFTs", "Shown for completeness. This tool never burns NFTs."],
+    ["wsol", "Wrapped SOL", "Accounts that still hold wrapped SOL are listed here. They aren't closed on this page."],
+    ["balance", "Accounts that still hold tokens", "These accounts still have a balance, so they can't be closed here. Send or swap the tokens first, or leave them."],
+    ["nft", "NFTs", "Shown for completeness. NFTs aren't closed here."],
     ["blocked", "Can't be closed here", "Each row says why."]
   ];
   function render() {
@@ -80,7 +79,6 @@
     fig.appendChild(el("span", "ds-figure-k", "You receive"));
     fig.appendChild(el("strong", "ds-figure-v", sol(net0)));
     var sub = "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s");
-    if (t.dustCount) sub += " \u00b7 plus " + sol(t.dustRent - C.feeOnRent(t.dustRent)) + " from " + t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s");
     if (res.solUsd && net0 > 0n) sub += " \u00b7 about $" + (Number(C.lamportsToSol(net0)) * res.solUsd).toFixed(2);
     fig.appendChild(el("span", "ds-figure-s", sub));
     if (t.emptyCount > 0) fig.appendChild(el("span", "fine ds-fee-note", "A 5% service fee is taken from recovered SOL; shown before you sign."));
@@ -94,8 +92,7 @@
       var fs = el("fieldset", "ds-group ds-group-" + g[0]);
       var lg = el("legend", null, g[1] + " (" + rows.length + ")"); fs.appendChild(lg);
       fs.appendChild(el("p", "ds-group-note", g[2]));
-      // "Tick all" only where nothing is burned: every burn is a tick on its own row.
-      if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; })) {
+      if (rows.some(function (r) { return r.closable; })) {
         var all = el("button", "linkish ds-all", "Tick all"); all.type = "button";
         all.addEventListener("click", function () {
           var on = !rows.filter(function (r) { return r.closable; }).every(function (r) { return state.sel[r.pubkey]; });
@@ -126,7 +123,7 @@
     var amt = it.amountRaw === 0n ? "Empty" : it.ui + (it.symbol ? " " + it.symbol : "");
     var val = it.amountRaw === 0n ? "" : it.usd === null ? " \u00b7 value unknown" : " \u00b7 " + (it.usdIsCap ? "up to $" : "$") + (it.usd < 0.01 ? "<0.01" : it.usd.toFixed(2));
     // A refused row closes nothing, so it shows no "returns" figure.
-    meta.textContent = amt + val + (it.closable ? " \u00b7 returns " + sol(it.lamports) + (it.needsBurn ? " after burn" : "") : "");
+    meta.textContent = amt + val + (it.closable ? " \u00b7 returns " + sol(it.lamports) : "");
     lab.appendChild(meta);
     if (it.disabledReason) lab.appendChild(el("span", "ds-row-why", it.disabledReason));
     var link = el("span", "ds-row-addr", "Account " + short(it.pubkey) + " \u00b7 mint " + short(it.mint));
@@ -136,26 +133,8 @@
   }
   function selected() { return state.scan ? state.scan.items.filter(function (it) { return it.closable && state.sel[it.pubkey]; }) : []; }
 
-  // The burn confirmation holds only for the exact set of burns it was ticked for. Any change (a row ticked or
-  // unticked, Tick all, a rescan) clears it, and the warning lists every burn by symbol, short mint and amount.
-  function burnConfirmed() { var k = C.burnSetKey(selected()); return !k || ($("ds-burn-ok").checked && state.burnAckKey === k); }
-  function renderBurnWarn(items) {
-    var key = C.burnSetKey(items), list = C.burnList(items);
-    if (key !== state.burnKey) { state.burnKey = key; state.burnOk = false; state.burnAckKey = null; $("ds-burn-ok").checked = false; }
-    $("ds-burn-warn").hidden = !list.length;
-    $("ds-burn-h").textContent = list.length === 1 ? "This token will be burned:" : "These " + list.length + " tokens will be burned:";
-    var ul = $("ds-burn-list"); ul.textContent = "";
-    list.forEach(function (b) {
-      var li = el("li", "ds-burn-item");
-      li.appendChild(el("strong", "ds-burn-sym", b.symbol));
-      li.appendChild(el("span", "ds-burn-amt", b.amount));
-      li.appendChild(el("span", "ds-burn-mint", "mint " + b.mint));
-      ul.appendChild(li);
-    });
-  }
   function renderSummary() {
-    var items = selected(), burns = items.filter(function (x) { return x.needsBurn; });
-    renderBurnWarn(items);
+    var items = selected();
     show("ds-summary", true); show("ds-sim", false); state.built = null;
     var box = $("ds-sum"); box.textContent = "";
     if (!items.length) {
@@ -168,7 +147,7 @@
     box.appendChild(el("p", "ds-sum-line", C.previewSplit(f, groups.length)));
     var dl = el("dl", "ds-dl");
     function pair(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
-    pair("Accounts to close", String(items.length) + (burns.length ? " (" + burns.length + " with a burn first)" : ""));
+    pair("Accounts to close", String(items.length));
     pair("SOL recovered", sol(gross));
     pair("Our 5%", fee > 0n ? sol(fee) + ", sent to SolWhale Labs in the same transaction" : skipped ? "waived" : "none");
     pair("You receive", sol(net) + (fee > 0n ? " (95%)" : ""));
@@ -182,8 +161,7 @@
       btn.textContent = "Connect this wallet to close"; btn.disabled = false;
     } else {
       btn.textContent = "Check transactions";
-      btn.disabled = !burnConfirmed();
-      if (btn.disabled) box.appendChild(el("p", "ds-inline-err", "Confirm the burn warning above to continue."));
+      btn.disabled = false;
     }
   }
 
@@ -199,7 +177,6 @@
     if (state.busy) return;
     var addr = W.address();
     if (!addr || addr !== state.owner) { status("The connected wallet changed. Scan again.", "err"); return; }
-    if (!burnConfirmed()) return;
     state.busy = true; $("ds-check").disabled = true;
     var r = rpc();
     status("Test-running transactions\u2026");
@@ -225,8 +202,7 @@
     split.textContent = C.previewSplit(splitFee, state.built.length);
     state.built.forEach(function (tx, i) {
       var li = el("li", "ds-tx " + (tx.sim.err ? "bad" : "good"));
-      var burns = tx.items.filter(function (x) { return x.needsBurn; }).length;
-      li.appendChild(el("strong", null, "Transaction " + (i + 1) + " of " + state.built.length + ": closes " + tx.items.length + " account" + (tx.items.length === 1 ? "" : "s") + (burns ? " (" + burns + " burned first)" : "")));
+      li.appendChild(el("strong", null, "Transaction " + (i + 1) + " of " + state.built.length + ": closes " + tx.items.length + " account" + (tx.items.length === 1 ? "" : "s")));
       li.appendChild(el("span", null, "You receive " + sol(tx.fee.net) + " (SOL recovered " + sol(tx.fee.gross) + (tx.fee.fee > 0n ? ", our 5% " + sol(tx.fee.fee) : ", our 5%: " + (tx.fee.skipped ? "waived" : "none")) + ")."));
       if (tx.sim.err) {
         ok = false;
@@ -247,7 +223,6 @@
   // ---- sign one at a time ----
   function signAll() {
     if (state.busy || !state.built) return;
-    if (!burnConfirmed()) { status("Confirm the burn warning above to continue.", "err"); return; }
     var r = rpc(), ep = r.endpoint, owner = state.owner, results = [];
     if (W.address() !== owner) { status("The connected wallet changed. Scan again.", "err"); return; }
     state.busy = true; $("ds-sign").disabled = true;
@@ -327,9 +302,6 @@
   $("ds-preview").addEventListener("click", preview);
   $("ds-addr").addEventListener("keydown", function (e) { if (e.key === "Enter") preview(); });
   $("ds-addr").addEventListener("input", function () { $("ds-addr-msg").hidden = true; });
-  $("ds-burn-ok").addEventListener("change", function () {
-    var on = $("ds-burn-ok").checked; state.burnOk = on; state.burnAckKey = on ? C.burnSetKey(selected()) : null; renderSummary();
-  });
   $("ds-check").addEventListener("click", checkAll);
   $("ds-sign").addEventListener("click", signAll);
   $("ds-again").addEventListener("click", function () { if (state.owner) runScan(state.owner, state.mode); });

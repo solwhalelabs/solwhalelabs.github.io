@@ -1,14 +1,14 @@
 /*! SolWhale Dust Sweeper core v1.0.0 (MIT, SolWhale Labs). Hand-written, no third-party code.
  *
  * Pure functions, no network, no wallet:
- *   - classify token accounts (what can be closed, what needs a burn first, what is disabled and why),
+ *   - classify token accounts (what can be closed: empty accounts only; what is disabled and why),
  *   - pick the default selection,
  *   - fee math: one rule for every close: 5% of the rent (lamports) the closed accounts return, integer lamports
  *     rounded down, taken in the SAME transaction as the closes (so a failed close fails the fee too); the user
  *     keeps 95%. Each transaction carries the fee for its own closes. A fee that rounds to 0 adds no instruction.
  *     previewSplit() turns those numbers plus the packed transaction count into the plain pre-sign line,
  *   - pack the chosen accounts into legacy transactions under the size limit,
- *   - build closeAccount / burnChecked / System transfer instructions,
+ *   - build closeAccount / System transfer instructions,
  *   - decode a built message again and check it against an instruction allow-list before any
  *     wallet prompt: rent always goes back to the owner, and the ONLY other destination allowed is the
  *     Sales address below, for exactly the computed fee (never more than 5% of the rent being returned).
@@ -24,18 +24,17 @@
 
   // ---- The one approved fee recipient. Any other non-owner destination is refused. ----
   var SALES_SOL = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H";
-  var FEE_BPS = 500n;           // 5% of the rent returned by every closed account (empty, wrapped SOL rent, burned-and-closed dust)
+  var FEE_BPS = 500n;           // 5% of the rent returned by every closed empty account
   var BPS = 10000n;
   // Lamports a 0-byte system account needs to exist, used only by the fee-waiver safety net. The page reads the live
   // value (getMinimumBalanceForRentExemption(0): 650,240 on mainnet on 29 Nov 2026) and passes it in; this older,
   // higher figure is only the fallback when that read fails, so an unreadable value can only waive more, never fail a tx.
   var RENT_EXEMPT_EMPTY_ACCOUNT = 890880n;
   var DUST_USD_MAX = 1;          // a balance worth at most $1 counts as dust
-  // ---- Widely held mints: checked directly by the quick scan, and never burned above $1 ----
-  // Any mint in this list with a balance is burnable only when its price is known at scan time AND the value is at
-  // most $1. No price, no burn (fail closed). Prices: $1 for the USD stablecoins; the staked-SOL tokens from the
+  // ---- Widely held mints: checked directly by the quick scan ----
+  // Prices (for display on listed balances only): $1 for the USD stablecoins; the staked-SOL tokens from the
   // SOL price times LST_SOL_RATE_MAX (an upper bound: each is worth a little more than 1 SOL, about 1.1-1.35 today);
-  // the rest have no price source on this page, so they are never burned.
+  // the rest have no price source on this page. Accounts that still hold tokens are never closed here.
   var COMMON_MINTS = [
     ["EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", "USDC", "USD Coin"], ["Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB", "USDT", "Tether USD"],
     ["So11111111111111111111111111111111111111112", "wSOL", "Wrapped SOL"], ["DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", "Bonk", "Bonk"],
@@ -84,7 +83,7 @@
   var NATIVE_MINT = "So11111111111111111111111111111111111111112";
   var IX_CLOSE = 9, IX_BURN_CHECKED = 15, IX_SYS_TRANSFER = 2;
 
-  // Token-2022 account extensions that hold no value and do not block closing or burning.
+  // Token-2022 account extensions that hold no value and do not block closing an empty account.
   var OK_ACCOUNT_EXT = { immutableOwner: 1, memoTransfer: 1, cpiGuard: 1, transferHookAccount: 1,
     transferFeeAmount: 1, nonTransferableAccount: 1, pausableAccount: 1 };
 
@@ -263,10 +262,13 @@
     var nonTransferable = !!(mint && mint.nonTransferable) || exts.some(function (x) { return x && x.extension === "nonTransferableAccount"; });
     item.isNative = info.isNative === true || item.mint === NATIVE_MINT;
     if (item.isNative) {
-      // Wrapped SOL: closing unwraps the whole balance (rent + wrapped SOL) to the owner. No burn; only its rent is in the fee base.
-      item.group = "wsol"; item.needsBurn = false; item.feeBase = true;
-      item.preselect = item.amountRaw === 0n;
-      return item;
+      // Empty wrapped SOL is an empty token account and can be closed. A wrapped balance is only listed.
+      if (item.amountRaw === 0n) {
+        item.group = "empty"; item.needsBurn = false; item.feeBase = true;
+        item.preselect = true;
+        return item;
+      }
+      return disable("wsol", "This account still holds wrapped SOL, so it isn't closed here.");
     }
     var nftLike = item.decimals === 0 && (item.amountRaw === 1n || (mint && String(mint.supply) === "1")) || !!(mint && mint.edition);
     item.isNft = !!nftLike;
@@ -275,43 +277,19 @@
       item.preselect = !item.isNft;    // empty NFT accounts can be closed but are never pre-selected
       return item;
     }
-    // Non-zero balance from here on: closing needs a burn first.
-    if (item.isNft) return disable("nft", "NFT: this tool never burns NFTs.");
-    if (nonTransferable) return disable("blocked", "Non-transferable token; this tool does not burn it.");
+    // Non-zero balance: listed, never closed here.
+    if (item.isNft) return disable("nft", "This is an NFT, so it isn't closed here.");
+    if (nonTransferable) return disable("blocked", "Non-transferable token; this tool does not close it while it still holds tokens.");
     if (mint && mint.paused) return disable("blocked", "The token issuer has paused this token.");
-    if (!mint || mint.decimals == null) return disable("blocked", "Mint could not be read, so the burn can't be built.");
-    item.needsBurn = true; item.feeBase = true;
-    // Widely held mints: the price comes from the rules above, never from the caller, and no price means no burn.
     if (COMMON[item.mint]) {
       priceUsd = USD_STABLES[item.mint] ? 1 : okPrice(priceUsd);
-      if (priceUsd === null) return disable("balance", (item.symbol || COMMON[item.mint]) + " is a widely traded token and this page has no price for it, so this tool won't burn it. Send or swap it instead.");
       item.usdIsCap = !!SOL_LSTS[item.mint];
     } else priceUsd = okPrice(priceUsd);
     item.unitUsd = priceUsd;
     if (priceUsd !== null) item.usd = Number(item.ui) * priceUsd;
-    // Dust (known value up to $1): burnable, but never pre-ticked; each burn is the visitor's own tick.
-    if (item.usd !== null && item.usd <= DUST_USD_MAX) { item.group = "dust"; item.preselect = false; }
-    // A known price over $1: never burnable here.
-    else if (item.usd !== null) return disable("balance", (item.usdIsCap ? "Worth up to about $" : "Worth about $") + item.usd.toFixed(2) + ". This tool never burns tokens worth more than $1; send or swap them instead.");
-    // No known price: may be worth anything. Closable only by an explicit tick on that row (never pre-ticked, no
-    // "Tick all"), after the burn warning; the page says the value is unknown.
-    else { item.group = "balance"; item.preselect = false; }
-    return item;
-  }
-  // ---- burn confirmation ----
-  // The rows in a selection that burn tokens first, as the warning lists them: symbol (or "Unknown token"),
-  // short mint, and the exact amount.
-  function isBurn(it) { var raw; try { raw = BigInt(it.amountRaw); } catch (e) { return true; } return raw > 0n && it.mint !== NATIVE_MINT && !it.isNative; }
-  function shortAddr(a) { return a ? String(a).slice(0, 4) + "\u2026" + String(a).slice(-4) : ""; }
-  function burnList(items) {
-    return items.filter(isBurn).map(function (it) {
-      return { pubkey: it.pubkey, symbol: displaySymbol(it) || "Unknown token", mint: shortAddr(it.mint), amount: uiAmount(it.amountRaw, it.decimals) };
-    });
-  }
-  // Identifies the exact set of ticked burns (account, mint and raw amount of each); the confirmation is valid only
-  // for the key it was given for, so a different amount after a rescan clears it too.
-  function burnSetKey(items) {
-    return items.filter(isBurn).map(function (it) { return it.pubkey + ":" + it.mint + ":" + String(it.amountRaw); }).sort().join(",");
+    var why = "This account still holds tokens, so it can't be closed here.";
+    if (item.usd !== null) why = (item.usdIsCap ? "Worth up to about $" : "Worth about $") + item.usd.toFixed(2) + ". This account still holds tokens, so it can't be closed here.";
+    return disable("balance", why);
   }
   function defaultSelection(items) {
     var s = {}; items.forEach(function (it) { if (it.closable && it.preselect) s[it.pubkey] = true; }); return s;
@@ -320,7 +298,7 @@
   // ---- fee math (BigInt lamports) ----
   // One rule for every close: fee = floor(5% of the rent lamports the closed accounts return). The rent of an account is its
   // lamports; for wrapped SOL the unwrapped balance is the user's own money, so only the account's rent (lamports minus
-  // the wrapped amount) counts. Empty accounts, wrapped-SOL rent and burned-and-closed dust all use the same 5%.
+  // the wrapped amount) counts. This page only closes empty accounts, which use the same 5%.
   // salesLamports: the Sales account's current balance. Safety net: if it is 0 and the fee alone is below the
   // rent-exempt minimum of a 0-byte account, the transfer would fail the whole transaction, so the fee is waived for it.
   // The page only says "Our 5% is waived on this transaction."
@@ -381,13 +359,6 @@
       { pubkey: it.pubkey, isSigner: false, isWritable: true },
       { pubkey: owner, isSigner: false, isWritable: true },
       { pubkey: owner, isSigner: true, isWritable: false }], data: Uint8Array.of(IX_CLOSE) };
-  }
-  function burnIx(it, owner) {
-    return { programId: it.program, keys: [
-      { pubkey: it.pubkey, isSigner: false, isWritable: true },
-      { pubkey: it.mint, isSigner: false, isWritable: true },
-      { pubkey: owner, isSigner: true, isWritable: false }],
-      data: concat([Uint8Array.of(IX_BURN_CHECKED), u64le(it.amountRaw), Uint8Array.of(it.decimals)]) };
   }
   function feeIx(owner, to, lamports) {
     assertFeeRecipient(to);
@@ -485,7 +456,7 @@
   // ---- packing ----
   function instructionsFor(group, owner, feeLamports) {
     var ixs = [];
-    group.forEach(function (it) { if (it.needsBurn) ixs.push(burnIx(it, owner)); ixs.push(closeIx(it, owner)); });
+    group.forEach(function (it) { ixs.push(closeIx(it, owner)); });
     if (feeLamports > 0n) ixs.push(feeIx(owner, SALES_SOL, feeLamports));
     return ixs;
   }
@@ -495,14 +466,14 @@
     var m = compileMessage(owner, instructionsFor(group, owner, 1n), DUMMY_BLOCKHASH);
     return 1 + 64 + m.length;
   }
-  // Pack the selected items: empty and wrapped-SOL closes first, dust burns after; each group carries the fee for its own closes.
+  // Pack the selected items; each group carries the fee for its own closes.
   function pack(items, owner, opts) {
     opts = opts || {};
     var budget = opts.sizeBudget || TX_SIZE_BUDGET, maxN = opts.maxPerTx || MAX_ACCOUNTS_PER_TX;
     items.forEach(function (it) {
       if (!it.closable) throw DustError("refusing to build: " + it.pubkey + " can't be closed (" + it.disabledReason + ")");
     });
-    var ordered = items.filter(function (x) { return !x.needsBurn; }).concat(items.filter(function (x) { return x.needsBurn; }));
+    var ordered = items.slice();
     var groups = [], cur = [];
     ordered.forEach(function (it) {
       var trial = cur.concat([it]);
@@ -513,24 +484,17 @@
     return groups;
   }
   // Build one unsigned message for a packed group, then check it against the allow-list.
-  // The $1 rule, worked out again from the mint, the raw amount and the price, without trusting the row's flags
-  // (closable, needsBurn, usd). Throws for any burn worth more than $1 and for a widely held mint with no price.
-  function assertBurnAllowed(it, solUsd) {
+  // Defence in depth: only empty token accounts are closed. The raw amount is checked here, without
+  // trusting the row's flags (closable, needsBurn).
+  function assertEmptyClose(it) {
     var raw; try { raw = BigInt(it.amountRaw); } catch (e) { throw DustError("refused: token amount could not be read"); }
-    if (raw === 0n || it.mint === NATIVE_MINT) return;          // nothing to burn (wrapped SOL is unwrapped, never burned)
-    var price = COMMON[it.mint] ? commonUnitPrice(it.mint, solUsd) : okPrice(it.unitUsd);
-    if (COMMON[it.mint] && price === null) throw DustError("refused: " + COMMON[it.mint] + " is a widely traded token with no price read, so it is never burned here");
-    if (price === null) return;                                  // unknown token: allowed only by its own tick, after the warning
-    var usd = Number(uiAmount(raw, Number(it.decimals))) * price;
-    if (!(usd <= DUST_USD_MAX)) throw DustError("refused: worth about $" + (isFinite(usd) ? usd.toFixed(2) : "?") + "; this tool never burns tokens worth more than $1");
+    if (raw !== 0n) throw DustError("refused: this tool only closes empty token accounts");
   }
   function buildTx(group, owner, recentBlockhash, salesLamports, rentFloor, solUsd) {
     if (!isPubkey(owner)) throw DustError("owner is not a Solana address");
-    // Defence in depth: a row the rules marked not closable (e.g. worth over $1, NFT, frozen) never gets an instruction,
-    // and the $1 rule is checked again here from the raw values.
     group.forEach(function (it) {
       if (!it.closable) throw DustError("refused: " + (it.disabledReason || "account can't be closed here"));
-      assertBurnAllowed(it, solUsd);
+      assertEmptyClose(it);
     });
     var f = feeFor(group, salesLamports, rentFloor);
     var ixs = instructionsFor(group, owner, f.fee);
@@ -558,14 +522,11 @@
           if (k(1) !== owner) throw DustError("closeAccount destination is not the owner", "allow-list");
           if (k(2) !== owner || !ix.accounts[2].isSigner) throw DustError("closeAccount authority is not the owner", "allow-list");
           if (closed[k(0)]) throw DustError("account closed twice", "allow-list");
-          if (it.needsBurn && !burned[k(0)]) throw DustError("balance account closed before its burn", "allow-list");
+          if (it.needsBurn || (function () { try { return BigInt(it.amountRaw) !== 0n; } catch (e) { return true; } })()) throw DustError("account with a balance cannot be closed here", "allow-list");
           closed[k(0)] = true;
-        } else if (ix.data[0] === IX_BURN_CHECKED && ix.data.length === 10) {
-          if (!it.needsBurn) throw DustError("burn on an account that has nothing to burn", "allow-list");
-          if (ix.accounts.length !== 3 || k(1) !== it.mint || k(2) !== owner) throw DustError("burn accounts do not match", "allow-list");
-          if (readU64le(ix.data, 1) !== it.amountRaw || ix.data[9] !== it.decimals) throw DustError("burn amount does not match the balance", "allow-list");
-          burned[k(0)] = true; burns++;
-        } else throw DustError("token instruction is not closeAccount or burnChecked", "allow-list");
+        } else if (ix.data[0] === IX_BURN_CHECKED) {
+          throw DustError("burn instructions are not allowed", "allow-list");
+        } else throw DustError("token instruction is not closeAccount", "allow-list");
       } else if (ix.programId === SYSTEM_PROGRAM) {
         if (ix.data.length !== 12 || ix.data[0] !== IX_SYS_TRANSFER || ix.data[1] || ix.data[2] || ix.data[3]) throw DustError("System instruction is not a transfer", "allow-list");
         if (ix.accounts.length !== 2 || k(0) !== owner) throw DustError("transfer is not from the owner", "allow-list");
@@ -583,13 +544,13 @@
     // Whatever the caller computed, the transfer can never exceed 5% of the rent these accounts return.
     var maxFee = feeOnRent(ctx.items.reduce(function (n, it) { return n + rentOf(it); }, 0n));
     if (transferred > maxFee) throw DustError("fee transfer is more than 5% of the rent returned", "allow-list");
-    // The fee transfer comes after every burn and close (a wallet may add compute-budget instructions around them).
+    // The fee transfer comes after every close (a wallet may add compute-budget instructions around them).
     var lastTok = -1, xferAt = -1;
     d.instructions.forEach(function (ix, n) { if (ix.programId === SYSTEM_PROGRAM) xferAt = n; else if (ix.programId === TOKEN_PROGRAM || ix.programId === TOKEN_2022_PROGRAM) lastTok = n; });
     if (transfers === 1 && xferAt < lastTok) throw DustError("the fee transfer must come after the closes", "allow-list");
-    // Every writable non-signer key must be a chosen account, a burned mint, the owner or Sales.
+    // Every writable non-signer key must be a chosen account, the owner or Sales.
     var okW = {}; okW[owner] = 1; if (fee > 0n) okW[SALES_SOL] = 1;
-    ctx.items.forEach(function (it) { okW[it.pubkey] = 1; if (it.needsBurn) okW[it.mint] = 1; });
+    ctx.items.forEach(function (it) { okW[it.pubkey] = 1; });
     d.instructions.forEach(function (ix) { ix.accounts.forEach(function (m) {
       if (m.isWritable && !okW[m.pubkey]) throw DustError("unexpected writable account " + m.pubkey, "allow-list");
     }); });
@@ -603,7 +564,7 @@
     PROGRAMS: { SYSTEM: SYSTEM_PROGRAM, TOKEN: TOKEN_PROGRAM, TOKEN_2022: TOKEN_2022_PROGRAM, ATA: ATA_PROGRAM,
       METADATA: METADATA_PROGRAM, COMPUTE_BUDGET: COMPUTE_BUDGET_PROGRAM },
     NATIVE_MINT: NATIVE_MINT, COMMON_MINTS: COMMON_MINTS, USD_STABLES: USD_STABLES, SOL_LSTS: SOL_LSTS, LST_SOL_RATE_MAX: LST_SOL_RATE_MAX,
-    commonUnitPrice: commonUnitPrice, assertBurnAllowed: assertBurnAllowed, burnList: burnList, burnSetKey: burnSetKey, displaySymbol: displaySymbol,
+    commonUnitPrice: commonUnitPrice, assertEmptyClose: assertEmptyClose, displaySymbol: displaySymbol,
     b58encode: b58encode, b58decode: b58decode, isPubkey: isPubkey, readAddressInput: readAddressInput,
     toBase64: toBase64, fromBase64: fromBase64, u64le: u64le, readU64le: readU64le,
     findProgramAddress: findProgramAddress, associatedTokenAddress: associatedTokenAddress,
@@ -611,7 +572,7 @@
     parseMetadataNameSymbol: parseMetadataNameSymbol, isEditionAccount: isEditionAccount,
     uiAmount: uiAmount, lamportsToSol: lamportsToSol, fmtSol: fmtSol,
     classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, feeAcross: feeAcross, feeOnRent: feeOnRent, rentOf: rentOf, previewSplit: previewSplit, assertFeeRecipient: assertFeeRecipient,
-    closeIx: closeIx, burnIx: burnIx, feeIx: feeIx,
+    closeIx: closeIx, feeIx: feeIx,
     compileMessage: compileMessage, decodeMessage: decodeMessage, serializeUnsigned: serializeUnsigned, messageFromTx: messageFromTx,
     pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, sameExceptBlockhash: sameExceptBlockhash, DustError: DustError
   };

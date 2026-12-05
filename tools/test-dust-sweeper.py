@@ -54,13 +54,13 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds9"])
+        self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds10"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js",
-                           "/assets/dust-sweeper/dust-core.js?v=ds7",
-                           "/assets/dust-sweeper/dust-rpc.js?v=ds5",
+                           "/assets/dust-sweeper/dust-core.js?v=ds8",
+                           "/assets/dust-sweeper/dust-rpc.js?v=ds6",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds5",
-                           "/assets/dust-sweeper/dust-app.js?v=ds9"])
+                           "/assets/dust-sweeper/dust-app.js?v=ds10"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -103,11 +103,14 @@ class DustSweeperPage(unittest.TestCase):
             self.assertNotIn(old, body, old)
         self.assertIn("got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.", body)   # S6, content audit P1-11
         self.assertNotIn("0.002 SOL", body)
-        self.assertIn("Burned tokens are gone for good", body)
-        self.assertIn("I understand the tokens listed above will be burned and destroyed.", body)   # F1
-        self.assertIn("These tokens will be burned:", body)
-        self.assertIn("Changing which tokens are ticked clears this box", body)
-        self.assertIn('id="ds-burn-list"', self.html)
+        self.assertNotIn("Burned tokens are gone for good", body)
+        self.assertNotIn("burned and destroyed", body)
+        self.assertNotIn("These tokens will be burned:", body)
+        self.assertNotIn('id="ds-burn-list"', self.html)
+        self.assertNotIn('id="ds-burn-warn"', self.html)
+        self.assertNotIn('id="ds-burn-ok"', self.html)
+        self.assertIn("Accounts that still hold tokens are listed, but they are not closed here.", body)
+        self.assertIn("Empty accounts start ticked. Accounts that still hold tokens stay listed so you can see them, but they aren't closed here.", body)
         self.assertEqual(len(re.findall(r"not financial advice", re.sub(r"<!--.*?-->", "", self.html, flags=re.S), re.I)), 1)
         app = self.js["dust-app.js"]
         # before-sign summary: plain split line plus accounts, SOL recovered, our 5%, you receive

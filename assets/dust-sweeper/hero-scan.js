@@ -58,7 +58,7 @@
         out.appendChild(el("span", "dsh-fee", "A 5% service fee (" + C.fmtSol(fee, 6) + " SOL) is taken from recovered SOL; shown before you sign."));
       } else {
         out.appendChild(el("span", "dsh-k", "No empty token accounts found"));
-        out.appendChild(el("span", "dsh-s", t.dustCount ? t.dustCount + " small balance" + (t.dustCount === 1 ? "" : "s") + " can be burned and closed." : "Open the sweeper to see every account and what it holds."));
+        out.appendChild(el("span", "dsh-s", "Open the sweeper to see every account and what it holds."));
       }
       out.appendChild(el("span", "dsh-note", res.full ? "Full scan of every token account in this wallet."
         : "Quick scan: we checked the most common tokens. Accounts for other tokens may not be listed."));

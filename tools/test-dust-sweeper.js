@@ -34,62 +34,65 @@ t("empty account: closable, pre-selected, no burn, in the 5% fee base", () => {
   const it = C.classify(acct({}), OWNER, MINT(), null);
   assert.strictEqual(it.group, "empty"); assert.ok(it.closable && it.preselect && !it.needsBurn && it.feeBase);
 });
-t("S3: dust with known value <= $1: closable, NOT pre-selected, needs burn, in the fee base", () => {
+t("S3: a known value of $1 or less is listed, not closable", () => {
   const it = C.classify(acct({ amount: "500000" }), OWNER, MINT(), 1); // 0.5 tokens at $1
-  assert.strictEqual(it.group, "dust"); assert.ok(it.closable && !it.preselect && it.needsBurn && it.feeBase);
+  assert.strictEqual(it.group, "balance"); assert.ok(!it.closable && !it.preselect && !it.needsBurn && !it.feeBase);
   assert.strictEqual(it.usd, 0.5);
+  assert.match(it.disabledReason, /This account still holds tokens, so it can't be closed here/);
 });
 t("S2: priced value over $1: never closable, with the reason", () => {
   const it = C.classify(acct({ amount: "1500000" }), OWNER, MINT(), 1);
   assert.strictEqual(it.group, "balance"); assert.ok(!it.closable && !it.preselect);
-  assert.match(it.disabledReason, /This tool never burns tokens worth more than \$1/);
+  assert.match(it.disabledReason, /This account still holds tokens, so it can't be closed here/);
+  assert.match(it.disabledReason, /Worth about \$1\.50/);
 });
 t("S2: the 991,212 USDC sample account is never closable or selectable", () => {
   const usdc = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
   const it = C.classify(acct({ i: 9, mint: usdc, amount: "991212000000" }), OWNER, MINT({ decimals: 6, symbol: "USDC" }), 1);
   assert.ok(!it.closable); assert.strictEqual(it.usd, 991212);
-  assert.match(it.disabledReason, /^Worth about \$991212\.00\. This tool never burns tokens worth more than \$1/);
+  assert.match(it.disabledReason, /^Worth about \$991212\.00\. This account still holds tokens, so it can't be closed here/);
   assert.deepStrictEqual(C.defaultSelection([it]), {});
-  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n));
+  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n), /can't be closed here|only closes empty/);
 });
-t("S2: unknown value with a balance: closable only by its own tick (not pre-selected), needs a burn", () => {
+t("S2: unknown value with a balance: never closable", () => {
   const it = C.classify(acct({ amount: "1500000" }), OWNER, MINT(), null);
-  assert.strictEqual(it.group, "balance"); assert.ok(it.closable && !it.preselect && it.needsBurn); assert.strictEqual(it.usd, null);
+  assert.strictEqual(it.group, "balance"); assert.ok(!it.closable && !it.preselect && !it.needsBurn); assert.strictEqual(it.usd, null);
+  assert.match(it.disabledReason, /This account still holds tokens, so it can't be closed here/);
 });
-// ---------- F2: widely held mints never burn above $1; no price, no burn ----------
+// ---------- F2: widely held mints with a balance are listed, never closed ----------
 const PYUSD = "2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo", JUP = "JUPyiwrYJFskUPiHa7hkeR8VUtAeFoSYbKedZNsDvCN";
 const MSOL = "mSoLzYCxHdYgdzU16g5QSh3i5K3z3KZK7ytfqcJm7So";
-t("F2: PYUSD is a $1 stablecoin; 5,000 PYUSD is refused with 'Worth about $5000.00'", () => {
+t("F2: PYUSD is a $1 stablecoin; any PYUSD balance is refused", () => {
   assert.strictEqual(C.USD_STABLES[PYUSD], "PYUSD");
   assert.strictEqual(R.priceFor(PYUSD, "mainnet", 150), 1);
   for (const passed of [1, null, 0, 0.0001]) {          // the caller's price is ignored for a stablecoin
     const it = C.classify(acct({ i: 700, program: T22, mint: PYUSD, amount: "5000000000" }), OWNER, MINT({ symbol: "PYUSD" }), passed);
     assert.ok(!it.closable, "passed " + passed); assert.strictEqual(it.usd, 5000);
-    assert.match(it.disabledReason, /^Worth about \$5000\.00\. This tool never burns tokens worth more than \$1/);
+    assert.match(it.disabledReason, /^Worth about \$5000\.00\. This account still holds tokens, so it can't be closed here/);
   }
-  const dust = C.classify(acct({ i: 701, program: T22, mint: PYUSD, amount: "400000" }), OWNER, MINT({ symbol: "PYUSD" }), null);
-  assert.ok(dust.closable && dust.group === "dust" && dust.usd === 0.4, "0.4 PYUSD is dust");
+  const small = C.classify(acct({ i: 701, program: T22, mint: PYUSD, amount: "400000" }), OWNER, MINT({ symbol: "PYUSD" }), null);
+  assert.ok(!small.closable && small.group === "balance" && small.usd === 0.4, "0.4 PYUSD is still not closable");
 });
-t("F2: an unpriced widely held token (JUP) is never burnable, even 0.000001 of it", () => {
+t("F2: an unpriced widely held token (JUP) is never closable, even 0.000001 of it", () => {
   assert.strictEqual(R.priceFor(JUP, "mainnet", 150), null);
   for (const amount of ["1", "1000000", "5000000000"]) {
     const it = C.classify(acct({ i: 702, mint: JUP, amount }), OWNER, MINT({ symbol: "JUP" }), null);
     assert.ok(!it.closable && it.group === "balance", amount);
-    assert.match(it.disabledReason, /^JUP is a widely traded token and this page has no price for it, so this tool won't burn it\./);
+    assert.match(it.disabledReason, /This account still holds tokens, so it can't be closed here/);
   }
 });
-t("F2: mSOL is priced from SOL (x1.5 upper bound): 0.001 mSOL at $150 = up to $0.23 (dust), 1 mSOL refused, no SOL price refused", () => {
+t("F2: mSOL is priced from SOL (x1.5 upper bound) for display; any mSOL balance is refused", () => {
   assert.strictEqual(R.priceFor(MSOL, "mainnet", 150), 225);
   assert.strictEqual(R.priceFor(MSOL, "mainnet", null), null);
   assert.strictEqual(R.priceFor(MSOL, "devnet", 150), null);
   const small = C.classify(acct({ i: 703, mint: MSOL, amount: "1000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), R.priceFor(MSOL, "mainnet", 150));
-  assert.ok(small.closable && small.group === "dust" && small.usdIsCap); assert.ok(Math.abs(small.usd - 0.225) < 1e-9);
+  assert.ok(!small.closable && small.group === "balance" && small.usdIsCap); assert.ok(Math.abs(small.usd - 0.225) < 1e-9);
   const big = C.classify(acct({ i: 704, mint: MSOL, amount: "1000000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), R.priceFor(MSOL, "mainnet", 150));
-  assert.ok(!big.closable); assert.match(big.disabledReason, /^Worth up to about \$225\.00\. This tool never burns/);
+  assert.ok(!big.closable); assert.match(big.disabledReason, /^Worth up to about \$225\.00\. This account still holds tokens/);
   const nop = C.classify(acct({ i: 705, mint: MSOL, amount: "1000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), null);
-  assert.ok(!nop.closable); assert.match(nop.disabledReason, /^mSOL is a widely traded token and this page has no price for it/);
+  assert.ok(!nop.closable); assert.match(nop.disabledReason, /This account still holds tokens, so it can't be closed here/);
 });
-t("F2: every entry of the common list is covered: never burnable above $1, never burnable without a price", () => {
+t("F2: every entry of the common list is covered: a balance is never closable", () => {
   assert.strictEqual(C.COMMON_MINTS.length, 19); assert.strictEqual(R.COMMON_MINTS, C.COMMON_MINTS);
   for (const [mint, sym] of C.COMMON_MINTS) {
     if (mint === C.NATIVE_MINT) continue;
@@ -97,35 +100,31 @@ t("F2: every entry of the common list is covered: never burnable above $1, never
     const big = C.classify(acct({ i: 710, mint, amount: "2000000000" }), OWNER, MINT({ symbol: sym }), price);   // 2,000 tokens
     assert.ok(!big.closable, sym + " 2,000 must be refused");
     const none = C.classify(acct({ i: 711, mint, amount: "1" }), OWNER, MINT({ symbol: sym }), null);
-    assert.strictEqual(none.closable, !!C.USD_STABLES[mint], sym + " with no price: only a stablecoin dust amount can burn");
+    assert.ok(!none.closable, sym + " with no price and a balance must be refused");
   }
 });
 
-// ---------- F4: buildTx works the $1 rule out again and ignores the row's flags ----------
-t("F4: 991,212 USDC with the row flags flipped (closable, dust, usd 0.5, price null) still throws in buildTx", () => {
+// ---------- F4: buildTx only closes empty accounts and ignores the row's flags ----------
+t("F4: 991,212 USDC with the row flags flipped (closable, empty, usd 0) still throws in buildTx", () => {
   const usdc = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
   const it = C.classify(acct({ i: 720, mint: usdc, amount: "991212000000" }), OWNER, MINT({ symbol: "USDC" }), 1);
-  Object.assign(it, { closable: true, group: "dust", usd: 0.5, unitUsd: null, needsBurn: true, disabledReason: null });
-  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$991212\.00; this tool never burns tokens worth more than \$1/);
-  Object.assign(it, { needsBurn: false, feeBase: false });   // even when the row claims no burn is needed
-  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$991212/);
+  Object.assign(it, { closable: true, group: "empty", usd: 0, unitUsd: null, needsBurn: false, disabledReason: null, feeBase: true });
+  assert.throws(() => C.buildTx([it], OWNER, BH, 5000000n, 650240n, 150), /refused: this tool only closes empty token accounts/);
 });
-t("F4: buildTx refuses unpriced common tokens and over-$1 LSTs whatever the row says; allows real dust", () => {
+t("F4: buildTx refuses every non-zero balance whatever the row says; allows empty accounts", () => {
   const jup = C.classify(acct({ i: 721, mint: JUP, amount: "1" }), OWNER, MINT({ symbol: "JUP" }), null);
-  Object.assign(jup, { closable: true, group: "dust", unitUsd: 0.000001, usd: 0 });
-  assert.throws(() => C.buildTx([jup], OWNER, BH, 5000000n, 650240n, 150), /refused: JUP is a widely traded token with no price read/);
+  Object.assign(jup, { closable: true, group: "empty", unitUsd: 0, usd: 0, disabledReason: null, needsBurn: false, feeBase: true });
+  assert.throws(() => C.buildTx([jup], OWNER, BH, 5000000n, 650240n, 150), /only closes empty token accounts/);
   const ms = C.classify(acct({ i: 722, mint: MSOL, amount: "1000000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), 225);
-  Object.assign(ms, { closable: true, unitUsd: 0 });
-  assert.throws(() => C.buildTx([ms], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$225\.00/);
-  assert.throws(() => C.buildTx([ms], OWNER, BH, 5000000n, 650240n, null), /no price read/);
-  const ok = C.classify(acct({ i: 723, mint: MSOL, amount: "1000000", decimals: 9 }), OWNER, MINT({ decimals: 9, symbol: "mSOL" }), 225);
+  Object.assign(ms, { closable: true, unitUsd: 0, disabledReason: null, needsBurn: false, feeBase: true });
+  assert.throws(() => C.buildTx([ms], OWNER, BH, 5000000n, 650240n, 150), /only closes empty token accounts/);
+  const ok = C.classify(acct({ i: 723 }), OWNER, MINT(), null);
   assert.ok(ok.closable); assert.ok(C.buildTx([ok], OWNER, BH, 5000000n, 650240n, 150).message);
-  const usdc = C.classify(acct({ i: 724, mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", amount: "500000" }), OWNER, MINT({ symbol: "USDC" }), 1);
-  assert.ok(C.buildTx([usdc], OWNER, BH, 5000000n, 650240n, null).message, "0.5 USDC builds even with no SOL price");
-  const unk = C.classify(acct({ i: 725, amount: "1500000" }), OWNER, MINT(), null);   // unknown, non-common: allowed by its own tick
-  assert.ok(C.buildTx([unk], OWNER, BH, 5000000n, 650240n, 150).message);
-  Object.assign(unk, { unitUsd: 10 });                                              // a known price over $1 on a non-common row
-  assert.throws(() => C.buildTx([unk], OWNER, BH, 5000000n, 650240n, 150), /refused: worth about \$15\.00/);
+  const usdc = C.classify(acct({ i: 724, mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" }), OWNER, MINT({ symbol: "USDC" }), 1);
+  assert.ok(C.buildTx([usdc], OWNER, BH, 5000000n, 650240n, null).message, "empty USDC account builds even with no SOL price");
+  const unk = C.classify(acct({ i: 725, amount: "1500000" }), OWNER, MINT(), null);
+  Object.assign(unk, { closable: true, disabledReason: null, needsBurn: false, feeBase: true });
+  assert.throws(() => C.buildTx([unk], OWNER, BH, 5000000n, 650240n, 150), /only closes empty token accounts/);
 });
 t("F4: the app passes the scan's SOL price to every buildTx call", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
@@ -133,42 +132,7 @@ t("F4: the app passes the scan's SOL price to every buildTx call", () => {
   assert.strictEqual(calls.length, 2); calls.forEach((c) => assert.ok(/state\.scan\.solUsd\)$/.test(c), c));
 });
 
-// ---------- F1: the burn warning lists each burn, and the confirmation is for one exact set ----------
-t("F1: burnList gives symbol (or 'Unknown token'), short mint and the exact amount for every burn, nothing else", () => {
-  const e = C.classify(acct({ i: 730 }), OWNER, MINT(), null);                                              // empty: no burn
-  const d = C.classify(acct({ i: 731, amount: "123456" }), OWNER, MINT({ symbol: "DUSTY" }), 1);            // 0.123456 DUSTY
-  const u = C.classify(acct({ i: 732, amount: "1500000000", decimals: 9 }), OWNER, MINT({ decimals: 9 }), null); // no symbol
-  const l = C.burnList([e, d, u]);
-  assert.strictEqual(l.length, 2);
-  assert.deepStrictEqual(l[0], { pubkey: d.pubkey, symbol: "DUSTY", mint: d.mint.slice(0, 4) + "\u2026" + d.mint.slice(-4), amount: "0.123456" });
-  assert.strictEqual(l[1].symbol, "Unknown token"); assert.strictEqual(l[1].amount, "1.5");
-});
-t("F1: burnSetKey changes when a burn is added or removed, not with empty rows or order", () => {
-  const e = C.classify(acct({ i: 733 }), OWNER, MINT(), null);
-  const a = C.classify(acct({ i: 734, amount: "100" }), OWNER, MINT(), 1), b = C.classify(acct({ i: 735, amount: "100" }), OWNER, MINT(), 1);
-  assert.strictEqual(C.burnSetKey([e]), "");
-  assert.strictEqual(C.burnSetKey([a, e]), C.burnSetKey([e, a]));
-  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([a, b]));
-  assert.strictEqual(C.burnSetKey([b, a]), C.burnSetKey([a, b]));
-});
-t("Hardening 1: the confirm key covers account + mint + raw amount (a rescan with a new amount clears the box)", () => {
-  const a = C.classify(acct({ i: 750, amount: "100" }), OWNER, MINT(), 1);
-  const sameAcctNewAmount = C.classify(acct({ i: 750, amount: "101" }), OWNER, MINT(), 1);
-  const sameAcctNewMint = C.classify(acct({ i: 750, amount: "100", mint: addr(1999) }), OWNER, MINT(), 1);
-  assert.strictEqual(a.pubkey, sameAcctNewAmount.pubkey);
-  assert.strictEqual(C.burnSetKey([a]), a.pubkey + ":" + a.mint + ":100");
-  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([sameAcctNewAmount]));
-  assert.notStrictEqual(C.burnSetKey([a]), C.burnSetKey([sameAcctNewMint]));
-  assert.strictEqual(C.burnSetKey([a]), C.burnSetKey([C.classify(acct({ i: 750, amount: "100" }), OWNER, MINT(), 1)]), "identical rescan: same key");
-  // the app's gate: an acknowledgement given for the old amount does not cover the new one
-  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
-  const gate = app.match(/function burnConfirmed\(\) \{([^\n]*)\}/)[1];
-  const ok = (sel, ack, ticked) => new Function("C", "selected", "$", "state", gate)(C, () => sel, () => ({ checked: ticked }), { burnAckKey: ack });
-  assert.strictEqual(ok([a], C.burnSetKey([a]), true), true);
-  assert.strictEqual(ok([sameAcctNewAmount], C.burnSetKey([a]), true), false);
-  assert.strictEqual(ok([a], C.burnSetKey([a]), false), false);
-});
-t("Hardening 2: a well-known symbol on another mint reads '(not the real X)' in the row and in the burn warning", () => {
+t("Hardening 2: a well-known symbol on another mint reads '(not the real X)' in the row", () => {
   const USDC = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
   const fake = C.classify(acct({ i: 760, amount: "42000000" }), OWNER, MINT({ symbol: "USDC", name: "USD Coin" }), null);
   const fakeLower = C.classify(acct({ i: 761, amount: "1" }), OWNER, MINT({ symbol: "bonk" }), null);
@@ -182,8 +146,7 @@ t("Hardening 2: a well-known symbol on another mint reads '(not the real X)' in 
   assert.strictEqual(C.displaySymbol(fakePy), "PYUSD (not the real PYUSD)");
   assert.strictEqual(C.displaySymbol(real), "USDC");
   assert.strictEqual(C.displaySymbol(plain), "LEFT");
-  assert.ok(fake.closable && fake.usd === null, "a lookalike is still an unknown token, never priced as the real one");
-  assert.deepStrictEqual(C.burnList([fake, real, plain]).map((b) => b.symbol), ["USDC (not the real USDC)", "USDC", "LEFT"]);
+  assert.ok(!fake.closable && fake.usd === null, "a lookalike is still an unknown token, never priced as the real one");
   // every common-list symbol is covered
   for (const [mint, sym] of C.COMMON_MINTS) {
     const it = C.classify(acct({ i: 766, amount: "1" }), OWNER, MINT({ symbol: sym }), null);
@@ -198,38 +161,18 @@ t("Hardening 2: a well-known symbol on another mint reads '(not the real X)' in 
   const row = new Function("el", "state", "C", "short", "sol", body + "; return row;")(el, { sel: {} }, C, (a) => a.slice(0, 4), (l) => String(l));
   row(fake); assert.strictEqual(made.find((o) => o.className === "ds-row-name").textContent, "USDC (not the real USDC)");
 });
-t("F1: the app clears the confirmation on any change of the burn set and gates Check and Sign on it", () => {
+t("the app has no burn confirmation UI or burn instruction path", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
-  // renderSummary (run after every tick, untick, Tick all and scan) re-keys the warning first
-  const rs = app.slice(app.indexOf("function renderSummary"), app.indexOf("// ---- build + simulate"));
-  assert.ok(rs.indexOf("renderBurnWarn(items)") > 0 && rs.indexOf("renderBurnWarn(items)") < rs.indexOf("$(\"ds-check\")"));
-  const rw = app.slice(app.indexOf("function renderBurnWarn"), app.indexOf("function renderSummary"));
-  assert.ok(/if \(key !== state\.burnKey\) \{ state\.burnKey = key; state\.burnOk = false; state\.burnAckKey = null; \$\("ds-burn-ok"\)\.checked = false; \}/.test(rw));
-  assert.ok(app.includes('state.burnAckKey = on ? C.burnSetKey(selected()) : null'));
-  assert.ok(app.includes('return !k || ($("ds-burn-ok").checked && state.burnAckKey === k);'));
-  assert.ok(app.includes("btn.disabled = !burnConfirmed();"));
-  const ca = app.slice(app.indexOf("function checkAll"), app.indexOf("function renderSim"));
-  assert.ok(ca.includes("if (!burnConfirmed()) return;"));
-  const sa = app.slice(app.indexOf("function signAll"));
-  assert.ok(sa.indexOf("if (!burnConfirmed())") > 0 && sa.indexOf("if (!burnConfirmed())") < sa.indexOf("W.signAndSend"));
-  // every selection change goes through render() -> renderSummary(); a rescan resets the key
-  assert.ok(app.includes('state.burnKey = ""; state.burnAckKey = null; $("ds-burn-ok").checked = false;'));
+  const html = fs.readFileSync(path.join(ROOT, "dust-sweeper", "index.html"), "utf8");
+  const css = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-sweeper.css"), "utf8");
+  const hero = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "hero-scan.js"), "utf8");
+  for (const [name, src] of [["app", app], ["html", html], ["css", css], ["hero", hero]]) {
+    assert.ok(!/ds-burn|burnConfirmed|burnList|burnSetKey|burnOk|burnChecked|needsBurn/.test(src), name + " still mentions a burn UI or path");
+  }
+  assert.ok(!C.burnIx && !C.burnList && !C.burnSetKey && !C.assertBurnAllowed);
   const tickAll = app.slice(app.indexOf('"Tick all"'), app.indexOf("var ul = el(\"ul\", \"ds-rows\")"));
   assert.ok(tickAll.includes("render();"));
-});
-
-t("L1: the burn list is never height-capped or scrolled; the heading carries the count", () => {
-  const css = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-sweeper.css"), "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
-  const rules = css.split("}").map((r) => r.split("{")).filter((r) => r.length === 2);
-  const warnRules = rules.filter(([sel]) => /ds-burn|ds-warn|#ds-results|ds-section/.test(sel));
-  assert.ok(warnRules.some(([sel]) => /\.ds-burn-list/.test(sel)));
-  for (const [sel, body] of warnRules) assert.ok(!/max-height|overflow(-y)?\s*:\s*(auto|scroll|hidden|clip)|height\s*:/.test(body), "capped/clipping rule: " + sel.trim());
-  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
-  const rw = app.slice(app.indexOf("function renderBurnWarn"), app.indexOf("function renderSummary"));
-  const head = (n) => new Function("list", 'return ' + rw.match(/\$\("ds-burn-h"\)\.textContent = ([^;]+);/)[1])({ length: n });
-  assert.strictEqual(head(1), "This token will be burned:");
-  assert.strictEqual(head(4), "These 4 tokens will be burned:");
-  assert.strictEqual(head(12), "These 12 tokens will be burned:");
+  assert.ok(app.includes("rows.some(function (r) { return r.closable; })"));
 });
 t("refused rows show no 'returns ... SOL' figure; closable rows do", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
@@ -239,15 +182,13 @@ t("refused rows show no 'returns ... SOL' figure; closable rows do", () => {
   const row = new Function("el", "state", "C", "short", "sol", body + "; return row;")(el, { sel: {} }, C, (a) => a.slice(0, 4), (l) => String(l) + " lamports");
   const usdc = C.classify(acct({ i: 740, mint: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", amount: "991212000000" }), OWNER, MINT({ symbol: "USDC" }), 1);
   const pyusd = C.classify(acct({ i: 741, program: T22, mint: PYUSD, amount: "5000000000" }), OWNER, MINT({ symbol: "PYUSD" }), 1);
-  const dust = C.classify(acct({ i: 742, amount: "500000" }), OWNER, MINT({ symbol: "D" }), 1);
+  const held = C.classify(acct({ i: 742, amount: "500000" }), OWNER, MINT({ symbol: "D" }), 1);
+  const empty = C.classify(acct({ i: 743 }), OWNER, MINT({ symbol: "D" }), null);
   const meta = (it) => { made.length = 0; row(it); return made.find((o) => o.className === "ds-row-meta").textContent; };
   assert.strictEqual(meta(usdc), "991212 USDC \u00b7 $991212.00");
   assert.strictEqual(meta(pyusd), "5000 PYUSD \u00b7 $5000.00");
-  assert.match(meta(dust), /returns 2039280 lamports after burn$/);
-});
-t("S2: no 'Tick all' on burn groups (dust, balance)", () => {
-  const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
-  assert.ok(app.includes('if (g[0] !== "dust" && g[0] !== "balance" && rows.some(function (r) { return r.closable; }))'));
+  assert.strictEqual(meta(held), "0.5 D \u00b7 $0.50");
+  assert.match(meta(empty), /returns 2039280 lamports$/);
 });
 t("Safety F1: a previewed address arrives only in #addr= and is cleared from the URL at once; no ?addr= reader", () => {
   const app = fs.readFileSync(path.join(ROOT, "assets", "dust-sweeper", "dust-app.js"), "utf8");
@@ -258,13 +199,14 @@ t("Safety F1: a previewed address arrives only in #addr= and is cleared from the
   for (const src of [app, hero]) assert.ok(!/[?&]addr=/.test(src.replace(/\/\/.*$/gm, "")), "no addr= in a query string");
   assert.ok(!/console\.(log|info|debug|warn)\([^)]*addr/i.test(app + hero), "the address is never logged");
 });
-t("unknown value with a balance: never pre-selected, never counted as dust", () => {
+t("unknown value with a balance: never pre-selected, never counted as dust, never closable", () => {
   const it = C.classify(acct({ amount: "1" }), OWNER, MINT(), null);
-  assert.strictEqual(it.group, "balance"); assert.strictEqual(it.usd, null); assert.ok(!it.preselect);
+  assert.strictEqual(it.group, "balance"); assert.strictEqual(it.usd, null); assert.ok(!it.preselect && !it.closable);
 });
 t("NFT (decimals 0, amount 1): disabled", () => {
   const it = C.classify(acct({ amount: "1", decimals: 0 }), OWNER, MINT({ decimals: 0, supply: "1" }), null);
   assert.strictEqual(it.group, "nft"); assert.ok(!it.closable && !it.preselect);
+  assert.match(it.disabledReason, /This is an NFT, so it isn't closed here/);
 });
 t("NFT by master edition: disabled even with decimals 0 and amount 3", () => {
   const it = C.classify(acct({ amount: "3", decimals: 0 }), OWNER, MINT({ decimals: 0, supply: "10", edition: true }), null);
@@ -310,25 +252,26 @@ t("non-transferable with a balance: disabled; empty non-transferable: closable",
 t("paused mint with a balance: disabled", () => {
   assert.ok(!C.classify(acct({ program: T22, amount: "5" }), OWNER, MINT({ paused: true }), null).closable);
 });
-t("balance with an unreadable mint: disabled (burn needs the decimals)", () => {
+t("balance with an unreadable mint: disabled", () => {
   assert.ok(!C.classify(acct({ amount: "5" }), OWNER, null, null).closable);
 });
-t("wrapped SOL: no burn, rent in the fee base; pre-selected only when empty", () => {
+t("wrapped SOL: a wrapped balance is listed, not closed; empty wrapped SOL is an empty account", () => {
   const w = C.classify(acct({ mint: C.NATIVE_MINT, isNative: true, amount: "47960720", decimals: 9, lamports: 50000000 }), OWNER, MINT({ decimals: 9 }), 150);
-  assert.strictEqual(w.group, "wsol"); assert.ok(w.closable && !w.needsBurn && w.feeBase && !w.preselect);
+  assert.strictEqual(w.group, "wsol"); assert.ok(!w.closable && !w.preselect);
+  assert.match(w.disabledReason, /still holds wrapped SOL/);
   const e = C.classify(acct({ mint: C.NATIVE_MINT, isNative: true, amount: "0", decimals: 9 }), OWNER, MINT({ decimals: 9 }), 150);
-  assert.ok(e.preselect);
+  assert.strictEqual(e.group, "empty"); assert.ok(e.closable && e.preselect && e.feeBase && !e.needsBurn);
 });
 t("defaultSelection picks only closable pre-selected rows", () => {
   const items = [C.classify(acct({ i: 1 }), OWNER, MINT(), null), C.classify(acct({ i: 2, amount: "9" }), OWNER, MINT(), null), C.classify(acct({ i: 3, state: "frozen" }), OWNER, MINT(), null)];
   assert.deepStrictEqual(Object.keys(C.defaultSelection(items)), [addr(1)]);
 });
-t("S3: defaultSelection never includes a burn (dust, unknown value, priced over $1)", () => {
+t("S3: defaultSelection never includes an account that still holds tokens", () => {
   const items = [C.classify(acct({ i: 1 }), OWNER, MINT(), null), C.classify(acct({ i: 2, amount: "500000" }), OWNER, MINT(), 1),
     C.classify(acct({ i: 3, amount: "500000" }), OWNER, MINT(), null), C.classify(acct({ i: 4, amount: "5000000" }), OWNER, MINT(), 1)];
   const sel = C.defaultSelection(items);
   assert.deepStrictEqual(Object.keys(sel), [addr(1)]);
-  assert.ok(items.every((it) => !(it.needsBurn && it.preselect)));
+  assert.ok(items.every((it) => !(it.amountRaw > 0n && it.preselect)));
 });
 
 // ---------- fee math ----------
@@ -375,7 +318,7 @@ t("fee rounds to 0 -> no fee instruction at all", () => {
   assert.ok(d.instructions.every((ix) => ix.programId !== C.PROGRAMS.SYSTEM), "no System transfer");
   assert.ok(!d.keys.includes(SALES), "Sales is not even in the account list");
 });
-t("dust accounts (burn and close) use the same 5% of their rent", () => {
+t("feeFor on accounts with a residual balance uses the same 5% of their rent", () => {
   const f = C.feeFor([Dt(1), Dt(2)], 5000000n);
   assert.strictEqual(f.feeBase, BigInt(2 * RENT)); assert.strictEqual(f.fee, 203928n); // 4078560 * 5% = 203928
   assert.strictEqual(f.net, BigInt(2 * RENT) - 203928n);
@@ -422,7 +365,7 @@ t("preview split, empty-only: 5% of rent, one transaction", () => {
   assert.strictEqual(C.previewSplit(f, 1),
     "You receive 0.005811948 SOL (95%) \u00b7 SolWhale fee 0.000305892 SOL (5%) \u00b7 one transaction");
 });
-t("preview split, dust-only: same 5% of rent, one transaction", () => {
+t("preview split, residual-balance items: same 5% of rent, one transaction", () => {
   const f = C.feeFor([Dt(1), Dt(2)], 5000000n);
   assert.strictEqual(f.fee, 203928n); assert.strictEqual(f.net, 3874632n);
   assert.strictEqual(C.previewSplit(f, 1),
@@ -497,16 +440,10 @@ t("empty-only tx: closeAccount x3 then ONE transfer of exactly 5% to Sales (3 x 
   d.instructions.slice(0, 3).forEach((ix) => assert.strictEqual(ix.accounts[1].pubkey, OWNER, "rent goes to the owner, never to Sales"));
   assert.strictEqual(C.verifyMessage(tx.message, { owner: OWNER, items: [E(1), E(2), E(3)], fee: tx.fee.fee }).fee, 305892n);
 });
-t("dust tx: burnChecked then closeAccount, one transfer of exactly the fee to Sales", () => {
-  const tx = C.buildTx([Dt(1), Dt(2)], OWNER, BH, 5000000n);
-  const d = C.decodeMessage(tx.message);
-  const kinds = d.instructions.map((ix) => ix.programId === C.PROGRAMS.SYSTEM ? "fee" : ix.data[0] === 15 ? "burn" : "close");
-  assert.deepStrictEqual(kinds, ["burn", "close", "burn", "close", "fee"]);
-  const fee = d.instructions[4];
-  assert.strictEqual(fee.accounts[1].pubkey, SALES); assert.strictEqual(C.readU64le(fee.data, 4), 203928n);
-  d.instructions.filter((ix) => ix.data[0] === 9 && ix.programId !== C.PROGRAMS.SYSTEM).forEach((ix) => {
-    assert.strictEqual(ix.accounts[1].pubkey, OWNER, "rent goes to the owner"); assert.strictEqual(ix.accounts[2].pubkey, OWNER);
-  });
+t("accounts that still hold tokens cannot be built into a transaction", () => {
+  assert.throws(() => C.buildTx([Dt(1), Dt(2)], OWNER, BH, 5000000n), /can't be closed here|only closes empty/);
+  assert.throws(() => C.pack([Dt(1)], OWNER), /can't be closed/);
+  assert.throws(() => C.buildTx([WS(3, 50000000)], OWNER, BH, 5000000n), /can't be closed here|only closes empty|wrapped SOL/);
 });
 function tamper(tx, items, fee, mutate) {
   const d = C.decodeMessage(tx.message);
@@ -515,8 +452,8 @@ function tamper(tx, items, fee, mutate) {
   return () => C.verifyMessage(C.compileMessage(OWNER, ixs, BH), { owner: OWNER, items, fee });
 }
 t("allow-list refuses a fee transfer to any other address", () => {
-  const items = [Dt(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
-  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs[2].keys[1].pubkey = OTHER; }), /approved Sales/);
+  const items = [E(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
+  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs[1].keys[1].pubkey = OTHER; }), /approved Sales/);
   assert.throws(() => C.feeIx(OWNER, OTHER, 1n), /approved Sales/);
   assert.throws(() => C.assertFeeRecipient(OTHER), /approved Sales/);
 });
@@ -529,21 +466,24 @@ t("allow-list refuses a transfer when no fee is due, a fee above 5% of the rent,
   assert.throws(tamper(tx2, it2, 101964n, (ixs) => { ixs[1] = C.feeIx(OWNER, SALES, 101964n); ixs[1].data[4] = 0; }), /computed fee/);
 });
 t("allow-list refuses a fee that differs from the computed amount, or a second transfer", () => {
-  const items = [Dt(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
-  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs[2] = C.feeIx(OWNER, SALES, tx.fee.fee - 1n); }), /computed fee/);
+  const items = [E(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
+  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs[1] = C.feeIx(OWNER, SALES, tx.fee.fee - 1n); }), /computed fee/);
   assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs.push(C.feeIx(OWNER, SALES, 1n)); }), /computed fee/);
 });
 t("allow-list refuses rent sent anywhere but the owner", () => {
   const items = [E(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
   assert.throws(tamper(tx, items, 0n, (ixs) => { ixs[0].keys[1] = { pubkey: OTHER, isSigner: false, isWritable: true }; }), /destination is not the owner/);
 });
-t("allow-list refuses unknown programs, a different fee payer, unchosen accounts and wrong burn amounts", () => {
-  const items = [Dt(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
+t("allow-list refuses unknown programs, a different fee payer, unchosen accounts and burn instructions", () => {
+  const items = [E(1)], tx = C.buildTx(items, OWNER, BH, 5000000n);
   assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs.push({ programId: "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr", keys: [], data: Uint8Array.of(1) }); }), /not allowed/);
   assert.throws(() => C.verifyMessage(C.compileMessage(OTHER, [C.closeIx(E(1), OWNER)], BH), { owner: OWNER, items: [E(1)], fee: 0n }), /fee payer|only the owner/);
   assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs.unshift(C.closeIx(E(9), OWNER)); }), /not chosen/);
-  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs[0].data[1] ^= 1; }), /burn amount/);
-  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { const b = ixs[0]; ixs[0] = ixs[1]; ixs[1] = b; }), /before its burn/);
+  const burnIx = { programId: items[0].program, keys: [
+    { pubkey: items[0].pubkey, isSigner: false, isWritable: true },
+    { pubkey: items[0].mint, isSigner: false, isWritable: true },
+    { pubkey: OWNER, isSigner: true, isWritable: false }], data: Uint8Array.of(15, 0, 0, 0, 0, 0, 0, 0, 0, 0) };
+  assert.throws(tamper(tx, items, tx.fee.fee, (ixs) => { ixs.unshift(burnIx); }), /burn instructions are not allowed/);
 });
 t("compute-budget instructions pass only on the wallet-signed path", () => {
   const items = [E(1)], tx = C.buildTx(items, OWNER, BH, null);
@@ -556,14 +496,12 @@ t("compute-budget instructions pass only on the wallet-signed path", () => {
 t("disabled rows are refused by the builder", () => {
   assert.throws(() => C.pack([C.classify(acct({ state: "frozen" }), OWNER, MINT(), null)], OWNER), /can't be closed/);
 });
-t("packing keeps every tx under the size limit and empties before dust", () => {
-  const items = []; for (let i = 1; i <= 30; i++) items.push(i % 3 ? E(i) : Dt(i));
+t("packing keeps every tx under the size limit", () => {
+  const items = []; for (let i = 1; i <= 30; i++) items.push(E(i));
   const groups = C.pack(items, OWNER);
   assert.ok(groups.length >= 2);
   groups.forEach((g) => { const tx = C.buildTx(g, OWNER, BH, 5000000n); assert.ok(tx.size <= C.TX_SIZE_BUDGET, "size " + tx.size); assert.ok(g.length <= C.MAX_ACCOUNTS_PER_TX); });
   assert.strictEqual(groups.reduce((s, g) => s + g.length, 0), 30);
-  const firstDust = groups.flat().findIndex((x) => x.needsBurn);
-  assert.ok(groups.flat().slice(firstDust).every((x) => x.needsBurn));
 });
 
 // ---------- addresses, copy and the old address ----------
@@ -597,9 +535,9 @@ t("refused indexed calls fall back to the quick scan", () => {
   assert.ok(R.isRefused({ httpStatus: 403, message: "x" }));
   assert.ok(!R.isRefused({ message: "timeout" }));
 });
-t("totals: 'You can reclaim' counts only accounts that close without a burn", () => {
+t("totals: 'You receive' counts only empty accounts that can be closed", () => {
   const tt = R.totals([E(1), E(2), Dt(3), WS(4, 50000000), C.classify(acct({ i: 5, state: "frozen" }), OWNER, MINT(), null)]);
-  assert.strictEqual(tt.emptyRent, BigInt(2 * RENT)); assert.strictEqual(tt.emptyCount, 2); assert.strictEqual(tt.dustCount, 1);
+  assert.strictEqual(tt.emptyRent, BigInt(2 * RENT)); assert.strictEqual(tt.emptyCount, 2); assert.strictEqual(tt.dustCount, 0);
 });
 
 t("full-scan proxy: one config spot, mainnet only; devnet, localnet and a custom RPC never use it", () => {
@@ -699,7 +637,7 @@ t("audit-10: scan errors and the invalid-address message are plain", () => {
 });
 
 t("S7c: waiver floor uses the live rent minimum when known (650,240), the 890,880 fallback otherwise", () => {
-  const big = (n) => C.classify(acct({ i: 600 + n, amount: "100000", lamports: 15000000 }), OWNER, MINT(), 1);   // 5% = 750,000: above the live floor (650,240), below the fallback (890,880)
+  const big = (n) => C.classify(acct({ i: 600 + n, lamports: 15000000 }), OWNER, MINT(), null);   // empty, 5% = 750,000: above the live floor (650,240), below the fallback (890,880)
   const items = [big(1)];
   assert.strictEqual(C.feeFor(items, 0n, 650240n).fee, 750000n, "above the live floor: charged even if Sales is at 0");
   assert.strictEqual(C.feeFor(items, 0n, null).skipped, "fee-waived", "unknown floor: conservative fallback waives");
@@ -712,17 +650,15 @@ t("S7c: waiver floor uses the live rent minimum when known (650,240), the 890,88
 // ---- S1: the fresh-blockhash rebuild must be the simulated message, and must pass a fresh simulation ----
 const BH2 = "9xQeWvG816bUx9EPjHmaT23yvVM2ZWbrrpZb9PusVFin";
 t("sameExceptBlockhash: same group with a new blockhash -> true", () => {
-  const a = C.buildTx([E(1), Dt(2)], OWNER, BH, 5000000n), b = C.buildTx([E(1), Dt(2)], OWNER, BH2, 5000000n);
+  const a = C.buildTx([E(1), E(2)], OWNER, BH, 5000000n), b = C.buildTx([E(1), E(2)], OWNER, BH2, 5000000n);
   assert.notDeepStrictEqual(Buffer.from(a.message), Buffer.from(b.message));
   assert.strictEqual(C.sameExceptBlockhash(a.message, b.message), true);
 });
-t("sameExceptBlockhash: changed burn amount, extra instruction, other fee or other order -> false", () => {
-  const a = C.buildTx([Dt(1), Dt(2)], OWNER, BH, 5000000n);
-  const amt = C.classify(acct({ i: 2, amount: "100001" }), OWNER, MINT(), 1);
-  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), amt], OWNER, BH2, 5000000n).message), false, "changed amount");
-  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), Dt(2), E(3)], OWNER, BH2, 5000000n).message), false, "extra close");
-  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(1), Dt(2)], OWNER, BH2, 0n).message), false, "fee waived vs charged");
-  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([Dt(2), Dt(1)], OWNER, BH2, 5000000n).message), false, "order");
+t("sameExceptBlockhash: extra instruction, other fee or other order -> false", () => {
+  const a = C.buildTx([E(1), E(2)], OWNER, BH, 5000000n);
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([E(1), E(2), E(3)], OWNER, BH2, 5000000n).message), false, "extra close");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([E(1), E(2)], OWNER, BH2, 0n).message), false, "fee waived vs charged");
+  assert.strictEqual(C.sameExceptBlockhash(a.message, C.buildTx([E(2), E(1)], OWNER, BH2, 5000000n).message), false, "order");
   const raw = Uint8Array.from(a.message); raw[raw.length - 1] ^= 1;
   assert.strictEqual(C.sameExceptBlockhash(a.message, raw), false, "one data byte");
   assert.strictEqual(C.sameExceptBlockhash(a.message, Uint8Array.of(1, 2, 3)), false, "garbage");
@@ -749,7 +685,7 @@ ta("recheck: mismatch -> rejects before any simulation, nothing sent", async () 
   assert.deepStrictEqual(r.calls, []);
 });
 ta("recheck: fresh simulation error -> rejects with the error, nothing sent", async () => {
-  const a = C.buildTx([Dt(1)], OWNER, BH, 5000000n), b = C.buildTx([Dt(1)], OWNER, BH2, 5000000n), r = simRpc({ InstructionError: [0, "InsufficientFunds"] });
+  const a = C.buildTx([E(1)], OWNER, BH, 5000000n), b = C.buildTx([E(1)], OWNER, BH2, 5000000n), r = simRpc({ InstructionError: [0, "InsufficientFunds"] });
   await assert.rejects(R.recheck(r, a.message, b.message, OWNER), /last check before signing failed .*InsufficientFunds.*Nothing was sent/);
 });
 function simRpcRaw(simResult) {
@@ -763,7 +699,7 @@ function simRpcRaw(simResult) {
   return R.makeRpc({ url: "https://rpc.test", chain: "solana:mainnet", label: "t", cluster: "mainnet" }, f);
 }
 ta("F3: a simulation answer with no value, no err field, an unreadable err or missing accounts fails: 'Nothing was sent.'", async () => {
-  const a = C.buildTx([Dt(1)], OWNER, BH, 5000000n), b = C.buildTx([Dt(1)], OWNER, BH2, 5000000n);
+  const a = C.buildTx([E(1)], OWNER, BH, 5000000n), b = C.buildTx([E(1)], OWNER, BH2, 5000000n);
   const two = [{ lamports: 2000 }, { lamports: 0 }];
   const bad = [{}, { value: null }, { value: {} }, { value: { logs: [] } }, { value: { err: null } }, { value: { err: null, accounts: [two[0]] } },
     { value: { accounts: two } }, { value: { err: 0, accounts: two } }, { value: { err: false, accounts: two } }, { value: { err: "", accounts: two } },
