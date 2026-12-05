@@ -1087,7 +1087,7 @@ h1, h2, h3, h4 { color: #fff; }
   .header-inner > .hdr-wallet { display: none; }
   .header-inner > .nav-toggle { margin-left: auto; }
   .has-swlw-bar > .nav-toggle { margin-left: 8px; }
-  .swlw-chip { min-height: 40px; border-radius: 999px; padding: 6px 14px; }
+  .swlw-chip { min-height: 44px; border-radius: 999px; padding: 6px 14px; }
 }
 /* wallet module on the dark theme */
 .swlw-btn.is-connected, .swlw-chip.is-connected { border-color: rgba(52,224,161,.6); background: rgba(52,224,161,.08); color: #fff; }
