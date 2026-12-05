@@ -43,6 +43,8 @@ class Audit10(unittest.TestCase):
                 self.assertNotIn(REDDIT, same, rel)
                 self.assertIn("https://github.com/solwhalelabs", same, rel)
                 self.assertIn("https://x.com/solwhalelabs", same, rel)
+                self.assertIn("https://t.me/solwhalelabs_news", same, rel)
+                self.assertIn("https://www.instagram.com/solwhalelabs/", same, rel)
             self.assertNotIn(REDDIT, t, rel)
         self.assertGreater(n, 50)
 
@@ -59,7 +61,7 @@ class Audit10(unittest.TestCase):
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "mailto:hello@solwhalelabs.com"])
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "https://t.me/solwhalelabs_news", "https://www.instagram.com/solwhalelabs/", "mailto:hello@solwhalelabs.com"])
         self.assertNotIn(REDDIT, f)
         self.assertIn("Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()
