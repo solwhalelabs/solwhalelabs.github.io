@@ -34,6 +34,7 @@ CSS_HREF = "/assets/site.css"
 # Page stylesheets allowed after site.css, each with its reason. Keep this list short.
 PAGE_CSS = {
     "/assets/dust-sweeper/dust-sweeper.css": "Dust Sweeper page and home scan module; kept out of site.css until the relaunch merge",
+    "/assets/evm-token-check/etc.css": "EVM Token Check page (report blocks and the stacked selector table); used by that page only",
 }
 
 # Cloudflare Web Analytics (cookieless). The token is public by design.

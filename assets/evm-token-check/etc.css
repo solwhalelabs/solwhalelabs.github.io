@@ -1,0 +1,49 @@
+/* SolWhale EVM Token Check page (/evm-token-check/). Uses the site.css variables only. */
+.et-hero h1 { max-width: 22ch; }
+.et-points { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; gap: .5rem; max-width: 46rem; }
+.et-points li { position: relative; padding-left: 1.6rem; color: var(--text-2); font-size: var(--fs-sm); line-height: 1.5; }
+.et-points li::before { content: ""; position: absolute; left: 0; top: .45em; width: .85rem; height: .85rem; border-radius: 50%; background: var(--accent); opacity: .85; }
+.et-section { padding-top: 1.75rem; padding-bottom: 1.75rem; }
+.et-page .page-hero + .et-section { border-top: 0; }
+.et-section h2 { margin: 0 0 .4rem; font-size: var(--fs-xl); scroll-margin-top: 5.5rem; }
+.et-card { margin-top: 1rem; padding: 1rem; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); display: grid; gap: .5rem; min-width: 0; }
+.et-card .oc-field { margin: .25rem 0; }
+.et-card .oc-field label { display: block; margin-bottom: .35rem; font-weight: 650; font-size: var(--fs-sm); }
+.et-card select { appearance: auto; }
+.et-actions { display: flex; flex-wrap: wrap; gap: .6rem; margin: .5rem 0 0; }
+.et-actions .btn { min-height: 48px; }
+@media (max-width: 480px) { .et-actions .btn { width: 100%; justify-content: center; } }
+.et-inline-err, .et-status.err, .et-wallet-msg.err { color: #ffb4a8; }
+.et-inline-err { margin: 0; font-size: var(--fs-sm); }
+.et-status, .et-wallet-msg { margin: .75rem 0 0; min-height: 1.4em; font-size: var(--fs-sm); color: var(--text-2); }
+.et-wallet-msg.ok, .et-connected { color: var(--accent); }
+.et-connected { margin: 0; font-size: var(--fs-sm); overflow-wrap: anywhere; }
+.et-options summary { font-weight: 650; color: var(--link); }
+.et-pick { list-style: none; margin: .25rem 0 0; padding: 0; display: grid; gap: .5rem; }
+.et-pick-btn { width: 100%; min-height: 52px; display: flex; align-items: center; gap: .75rem; padding: .6rem .9rem; border: 1px solid var(--line); border-radius: var(--radius-sm); background: var(--surface-2); color: var(--text); font: inherit; font-weight: 650; cursor: pointer; text-align: left; }
+.et-pick-btn:hover, .et-pick-btn:focus-visible { border-color: var(--primary); }
+.et-pick-btn img, .et-pick-ph { width: 28px; height: 28px; border-radius: 8px; flex: none; }
+.et-pick-ph { display: grid; place-items: center; background: var(--purple-soft); }
+.et-block { margin-top: 1.25rem; }
+.et-block h3 { margin: 0 0 .5rem; font-size: var(--fs-lg); }
+.et-dl { display: grid; grid-template-columns: minmax(8rem, 12rem) minmax(0, 1fr); gap: .35rem 1rem; margin: 0; font-size: var(--fs-sm); }
+.et-dl dt { color: var(--muted); }
+.et-dl dd { margin: 0; overflow-wrap: anywhere; font-variant-numeric: tabular-nums; }
+@media (max-width: 520px) { .et-dl { grid-template-columns: minmax(0, 1fr); gap: 0; } .et-dl dd { margin-bottom: .6rem; } }
+.mono { font-family: var(--mono); font-size: .85em; }
+.et-warn { margin: .75rem 0 0; padding: .6rem .8rem; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
+.et-table-wrap { max-width: 100%; }
+.et-table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); }
+.et-table th, .et-table td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+.et-table th { color: var(--text-2); background: var(--surface-2); font-size: var(--fs-xs); }
+.et-table tr.is-hit td { color: var(--text); font-weight: 650; }
+.et-table td:nth-child(2), .et-table td:nth-child(3) { font-family: var(--mono); font-size: .8rem; }
+/* Phones: each selector row becomes a small card with its labels. */
+@media (max-width: 640px) {
+  .et-table thead { display: none; }
+  .et-table, .et-table tbody, .et-table tr, .et-table td { display: block; width: auto; }
+  .et-table tr { border: 1px solid var(--line); border-radius: var(--radius-sm); margin: 0 0 .5rem; padding: .35rem .6rem; background: var(--surface); }
+  .et-table td { border: 0; padding: .2rem 0; display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .5rem; }
+  .et-table td::before { content: attr(data-label); color: var(--muted); font-family: var(--font, inherit); font-size: var(--fs-xs); font-weight: 600; }
+}
+.et-nc { margin: 0; padding-left: 1.1rem; font-size: var(--fs-sm); color: var(--text-2); display: grid; gap: .35rem; overflow-wrap: anywhere; }

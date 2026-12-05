@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https: https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>EVM Token Check web app: Base, Robinhood Chain | SolWhale Labs</title>
+<meta name="description" content="Read an EVM token contract on Base, Robinhood Chain, Arbitrum or OP: ERC-20 fields, owner, pause state, proxy slots and selectors. Read-only; no signing.">
+<link rel="canonical" href="https://solwhalelabs.com/evm-token-check/app/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="EVM Token Check web app: Base, Robinhood Chain | SolWhale Labs">
+<meta property="og:description" content="Read an EVM token contract on Base, Robinhood Chain, Arbitrum or OP: ERC-20 fields, owner, pause state, proxy slots and selectors. Read-only; no signing.">
+<meta property="og:url" content="https://solwhalelabs.com/evm-token-check/app/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/evm-token-check.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs EVM Token Check: read a token contract on Base or Robinhood Chain.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="EVM Token Check web app: Base, Robinhood Chain | SolWhale Labs">
+<meta name="twitter:description" content="Read an EVM token contract on Base, Robinhood Chain, Arbitrum or OP: ERC-20 fields, owner, pause state, proxy slots and selectors. Read-only; no signing.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/evm-token-check.png">
+<meta name="twitter:image:alt" content="SolWhale Labs EVM Token Check: read a token contract on Base or Robinhood Chain.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/evm-token-check/etc.css?v=et1">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale EVM Token Check (web)","url":"https://solwhalelabs.com/evm-token-check/app/","description":"Read an EVM token contract on Base, Robinhood Chain, Arbitrum or OP: ERC-20 fields, owner, pause state, proxy slots and selectors. Read-only; no signing.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+</head>
+<body class="swl-touch">
+<a class="skip" href="#main">Skip to content</a>
+<!-- swl:header:start -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-h)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups">
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-products" id="nav-products-btn">Products</button>
+          <ul class="nav-panel" id="nav-products" aria-labelledby="nav-products-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/contract-check/">Contract Check</a></li>
+            <li><a class="nav-link" href="/services/">Prices</a></li>
+            <li><a class="nav-link" href="/products/">Store packs</a></li>
+          </ul>
+        </li>
+        <li class="nav-group nav-group-tools">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-tools" id="nav-tools-btn">Tools</button>
+          <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
+            <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
+            <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
+            <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
+            <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
+            <li><a class="nav-link" href="/evm-token-check/app/">EVM Token Check</a></li>
+            <li><a class="nav-link" href="/tools/">All tools</a></li>
+            <li><a class="nav-link" href="/request/">Request a tool</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-learn" id="nav-learn-btn">Resources</button>
+          <ul class="nav-panel" id="nav-learn" aria-labelledby="nav-learn-btn">
+            <li><a class="nav-link" href="/learn/">Learn</a></li>
+            <li><a class="nav-link" href="/guides/">Guides</a></li>
+            <li><a class="nav-link" href="/ecosystem/">Solana ecosystem</a></li>
+            <li><a class="nav-link" href="/sources/">Data sources</a></li>
+            <li><a class="nav-link" href="/contract-check/sample-report/">Sample contract review</a></li>
+            <li><a class="nav-link" href="/contract-check/registry/">Contract Check registry</a></li>
+          </ul>
+        </li>
+        <li class="nav-group">
+          <button class="nav-group-btn" type="button" aria-expanded="false" aria-controls="nav-company" id="nav-company-btn">Company</button>
+          <ul class="nav-panel" id="nav-company" aria-labelledby="nav-company-btn">
+            <li><a class="nav-link" href="/about/">About</a></li>
+            <li><a class="nav-link" href="/news/">News</a></li>
+            <li><a class="nav-link" href="/work/">Our work</a></li>
+            <li><a class="nav-link" href="/how-we-built-it/">How we built it</a></li>
+            <li><a class="nav-link" href="/roadmap/">Roadmap</a></li>
+            <li><a class="nav-link" href="/contact/">Contact</a></li>
+          </ul>
+        </li>
+      </ul>
+      <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
+    </nav>
+    <div id="swl-wallet" class="hdr-wallet"></div>
+    <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+<script src="/assets/nav.js"></script>
+<script src="/assets/wallet.js" defer></script>
+<!-- swl:header:end -->
+<main id="main" class="et-page">
+<section class="page-hero et-hero">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><a href="/evm-token-check/">EVM Token Check</a><span aria-hidden="true">/</span><span aria-current="page">Web version</span></nav>
+    <span class="kicker">EVM Token Check</span>
+    <h1>Read an EVM token contract in your browser</h1>
+    <p class="lead">Paste a token contract address and pick its chain. The page reads the token&rsquo;s name, symbol, decimals and supply, its owner, whether it is paused, its proxy slots and the mint, pause and blacklist functions in its bytecode.</p>
+    <ul class="et-points">
+      <li>Read-only. It never asks your wallet to sign or send anything.</li>
+      <li>Connecting a wallet is optional and only reads your account and chain. Without one, reads go to the chain&rsquo;s own RPC.</li>
+      <li>Made to run inside a wallet app&rsquo;s own browser too: it looks for the wallet the app provides and fits small screens.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section et-section" id="et-start" aria-labelledby="et-start-h">
+  <div class="wrap wrap-narrow">
+    <h2 id="et-start-h">Check a token</h2>
+    <form class="et-card" id="et-form" action="#" method="get" novalidate>
+      <div class="oc-field">
+        <label for="et-chain">Chain</label>
+        <select id="et-chain" name="chain">
+          <optgroup label="Mainnets">
+            <option value="base" selected>Base (8453)</option>
+            <option value="robinhood">Robinhood Chain (4663)</option>
+            <option value="arbitrum">Arbitrum One (42161)</option>
+            <option value="optimism">OP Mainnet (10)</option>
+          </optgroup>
+          <optgroup label="Testnets">
+            <option value="base-sepolia">Base Sepolia (84532)</option>
+            <option value="robinhood-testnet">Robinhood Chain Testnet (46630)</option>
+            <option value="arbitrum-sepolia">Arbitrum Sepolia (421614)</option>
+            <option value="optimism-sepolia">OP Sepolia (11155420)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="oc-field">
+        <label for="et-addr">Token contract address</label>
+        <input id="et-addr" name="address" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="66" placeholder="0x followed by 40 hex characters">
+      </div>
+      <p class="et-inline-err" id="et-addr-msg" role="alert" hidden></p>
+      <details class="et-options" id="et-options">
+        <summary>Advanced</summary>
+        <div class="oc-field">
+          <label for="et-rpc">Your own RPC URL (https, optional)</label>
+          <input id="et-rpc" type="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="https://your-rpc.example">
+        </div>
+        <div class="oc-field">
+          <label for="et-window">Blocks to sample for Transfer logs (1 to 10000)</label>
+          <input id="et-window" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="2000">
+        </div>
+        <p class="fine">The URL stays in this tab and is not saved. Some default RPCs refuse log reads; the page then lists the sample as not checked.</p>
+      </details>
+      <p class="et-actions"><button class="btn btn-primary btn-big" type="submit" id="et-go">Run the check</button></p>
+    </form>
+    <p class="et-status" id="et-status" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<section class="section et-section" id="et-wallet-sec" aria-labelledby="et-wallet-h">
+  <div class="wrap wrap-narrow">
+    <h2 id="et-wallet-h">Wallet (optional)</h2>
+    <div class="et-card">
+      <p>Connect to read through your wallet&rsquo;s own RPC and to switch it to the chain you picked. The page reads only your account address and chain.</p>
+      <p class="et-actions"><button class="btn btn-secondary" type="button" id="et-connect">Connect an EVM wallet</button></p>
+      <ul class="et-pick" id="et-pick" hidden></ul>
+      <p class="et-connected" id="et-connected" hidden></p>
+      <p class="et-actions" id="et-switch-row" hidden><button class="btn btn-secondary" type="button" id="et-switch">Switch wallet to Base</button> <button class="btn btn-outline" type="button" id="et-forget">Stop using this wallet</button></p>
+      <p class="et-wallet-msg" id="et-wallet-msg" role="status" aria-live="polite"></p>
+    </div>
+  </div>
+</section>
+
+<section class="section et-section" id="et-results" aria-labelledby="et-results-h" hidden>
+  <div class="wrap wrap-narrow">
+    <h2 id="et-results-h">What the chain says</h2>
+    <div id="et-report"></div>
+  </div>
+</section>
+
+<section class="section section-soft et-section" id="et-how" aria-labelledby="et-how-h">
+  <div class="wrap wrap-narrow">
+    <h2 id="et-how-h">How it works</h2>
+    <ul class="et-points">
+      <li>The page sends read calls only: eth_chainId, eth_getCode, eth_call, eth_getStorageAt, eth_blockNumber and eth_getLogs. With a wallet connected it may also ask for your account and offer a chain switch.</li>
+      <li>The checks match the <a href="/evm-token-check/">evm-token-check command-line tool</a> by SolWhale Labs, plus a paused() read and the B20 multiplier() and pausedFeatures() reads used by tokenized stocks on Base.</li>
+      <li>A selector found in bytecode is not proof the function can be called today. The Transfer sample covers a bounded block window and is not a complete holder list.</li>
+      <li>Anything that could not be read is listed under Not checked, with the reason.</li>
+    </ul>
+    <p class="fine">This page reports facts read from on-chain data at one moment in time. It does not rate a contract or issue a verdict, and it is not a professional review. Source: <a class="tap" href="https://github.com/solwhalelabs/evm-token-check" rel="noopener noreferrer">evm-token-check on GitHub</a>.</p>
+  </div>
+</section>
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-top">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <p>Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.</p>
+  </div>
+  <div class="wrap footer-grid">
+    <div class="footer-col">
+      <h2>Products</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/contract-check/">Contract Check</a></li>
+        <li><a href="/services/">Prices</a></li>
+        <li><a href="/products/">Store packs</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Tools</h2>
+      <ul>
+        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/sol-token-check/">Token Check</a></li>
+        <li><a href="/terminal/">SolWhale Terminal</a></li>
+        <li><a href="/post-checker/">Crypto post checker</a></li>
+        <li><a href="/evm-token-check/app/">EVM Token Check</a></li>
+        <li><a href="/tools/">All tools</a></li>
+        <li><a href="/request/">Request a tool</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Resources</h2>
+      <ul>
+        <li><a href="/learn/">Learn</a></li>
+        <li><a href="/guides/">Guides</a></li>
+        <li><a href="/ecosystem/">Solana ecosystem</a></li>
+        <li><a href="/sources/">Data sources</a></li>
+        <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
+        <li><a href="/contract-check/registry/">Contract Check registry</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Company</h2>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/news/">News</a></li>
+        <li><a href="/work/">Our work</a></li>
+        <li><a href="/tip/">Tip jar</a></li>
+        <li><a href="/how-we-built-it/">How we built it</a></li>
+        <li><a href="/roadmap/">Roadmap</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
+    </div>
+    <div class="footer-col">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h2>Follow</h2>
+      <ul>
+        <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs on X</a></li>
+        <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+        <li><a href="https://www.youtube.com/@solwhalelabs" rel="noopener noreferrer">YouTube</a></li>
+        <li><a href="https://t.me/solwhalelabs_news" rel="noopener noreferrer">Telegram</a></li>
+        <li><a href="https://www.instagram.com/solwhalelabs/" rel="noopener noreferrer">Instagram</a></li>
+      </ul>
+      <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+  </div>
+  <div class="footer-art" aria-hidden="true"></div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/wallet-detect.js?v=wd1" defer></script>
+<script src="/assets/evm-token-check/etc-core.js?v=et1" defer></script>
+<script src="/assets/evm-token-check/etc-app.js?v=et1" defer></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>
