@@ -1,7 +1,7 @@
 /*! SolWhale Labs wallet detection helpers 1.0.0 (MIT, SolWhale Labs). Hand-written, no third-party code.
  *
- * Solana connections themselves go through the Wallet Standard in the header wallet (/assets/wallet.js), which is
- * how Phantom, Solflare, Backpack, Jupiter Mobile and Bitget in-app browsers register; this file only detects.
+ * Solana connections themselves go through the Wallet Standard in the header wallet (/assets/wallet.js),
+ * which Phantom, Solflare, Backpack, Jupiter Mobile and Bitget document for their in-app browsers (not yet checked on a device); this file only detects.
  * Pure helpers shared by /dust-sweeper/ (Solana) and /evm-token-check/ (EVM). Nothing here signs, sends or
  * holds a key. Every function takes the window object as an argument, so the tests run in node with mocks.
  *   - solanaProviders(win): injected Solana providers (Phantom, Solflare, Backpack, Coinbase, Bitget, Trust, and a
