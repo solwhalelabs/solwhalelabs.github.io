@@ -111,14 +111,8 @@
 #ck-h:focus:not(:focus-visible) { outline: none; }
 #ck-h:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
 
-.ck-id .mono, .ck-out .mono, .ck-out .stc-addr-full {
-  font-family: var(--mono);
-  overflow-wrap: anywhere;
-  word-break: break-all;
-  min-width: 0;
-  max-width: 100%;
-}
-#ck-form { max-width: 100%; min-width: 0; }
+.ck-id .mono, .ck-out .mono, .ck-out .stc-addr-full { font-family: var(--mono); }
+#ck-form { min-width: 0; }
 #ck-form #ck-q {
   flex: 1;
   min-width: 0;
@@ -142,11 +136,18 @@
   .ck-chains { padding: var(--s-3) var(--s-4); }
   .ck-chain-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ck-chain-row .ck-chain:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  #ck-form { max-width: 100%; }
   #ck-form #ck-q {
     width: 100%;
     min-height: 3.1em;
     white-space: pre-wrap;
     overflow-wrap: break-word;
     line-height: 1.4;
+  }
+  .ck-id .mono, .ck-out .mono, .ck-out .stc-addr-full {
+    overflow-wrap: anywhere;
+    word-break: break-all;
+    min-width: 0;
+    max-width: 100%;
   }
 }
