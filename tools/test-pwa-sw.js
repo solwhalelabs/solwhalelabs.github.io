@@ -79,7 +79,8 @@ const get = (url, init = {}) => {
   await fire(t.handlers, "fetch", rng); assert.ok(!rng.responded, "range intercepted");
   for (const u of ["/assets/checkout/pay.js", "/solwhale-watch-pay/", "/sw.js", "/data/labels.json", "/assets/x.js?cb=1&q=abc",
                     "/assets/dust-sweeper/", "/assets/dust-sweeper/dust-wallet.js?v=ds6", "/assets/wallet.js", "/assets/wallet-detect.js",
-                    "/assets/evm-token-check/", "/dust-sweeper/", "/autocall/", "/contract-check/", "/sol-token-check/"]) {
+                    "/assets/wallets/", "/assets/wallets/phantom.svg", "/assets/evm-token-check/",
+                    "/dust-sweeper", "/dust-sweeper/", "/autocall/", "/contract-check/", "/sol-token-check/"]) {
     const e = await call(t, ORIGIN + u); assert.ok(!e.responded, "should pass through: " + u);
   }
   assert.strictEqual(t.log.put.length, 0, "nothing stored by pass-through requests");

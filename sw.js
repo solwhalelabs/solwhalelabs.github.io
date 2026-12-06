@@ -8,17 +8,17 @@
  *  - static files (js, css, images, icons): a versioned address (?v=...) is served cache first; an
  *    unversioned one is network first with the stored copy as fallback; an address with any other query
  *    string is not intercepted;
- *  - checkout scripts, the watch-pay path, Dust Sweeper, AutoCall, Contract Check, Token Check,
- *    and the wallet scripts: not intercepted;
+ *  - checkout scripts, the watch-pay path, Dust Sweeper (with or without a trailing slash), AutoCall,
+ *    Contract Check, Token Check, the wallet scripts, and the wallet logos under /assets/wallets/: not intercepted;
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-06-r2";
+const VERSION = "2026-12-06-r3";
 const CACHE = "swl-pwa-" + VERSION;
 const SHELL = ["/", "/check/", "/assets/site.css", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
-const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/evm-token-check/", "/dust-sweeper/", "/autocall/", "/contract-check/", "/sol-token-check/"];
+const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper", "/autocall/", "/contract-check/", "/sol-token-check/"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(

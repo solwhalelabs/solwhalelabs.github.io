@@ -144,10 +144,12 @@ class ServiceWorker(unittest.TestCase):
     def test_checkout_and_payment_paths_pass_through(self):
         for path in ("/assets/checkout/", "/solwhale-watch-pay/", "/sw.js",
                      "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js",
-                     "/assets/evm-token-check/", "/dust-sweeper/", "/autocall/",
-                     "/contract-check/", "/sol-token-check/"):
+                     "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper",
+                     "/autocall/", "/contract-check/", "/sol-token-check/"):
             self.assertIn('"%s"' % path, SW, path)
         self.assertNotIn('"/dust-sweeper/"', SW.split("const SHELL", 1)[1].split("]", 1)[0])
+        # "/dust-sweeper" (no trailing slash) also matches /dust-sweeper/ via startsWith.
+        self.assertIn('url.pathname.startsWith(p)', SW)
 
     def test_privacy_mentions_device_copies(self):
         priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
