@@ -31,11 +31,13 @@
 .ck-tag.pass .ck-tick { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ck-tag.info { color: #c4b0ff; }
 .ck-tag.not_checked { color: var(--muted); font-weight: 600; }
-.ck-more { margin: 0; }
-.ck-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); font-weight: 650; color: var(--muted); }
+.ck-more { margin: 0; padding: 0; border: 0; background: transparent; border-radius: 0; box-shadow: none; }
+.ck-more[open] { box-shadow: none; }
+.ck-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: flex-start; gap: 8px; min-height: 44px; padding: 0; font-size: var(--fs-sm); font-weight: 650; color: var(--muted); }
 .ck-more summary::-webkit-details-marker { display: none; }
-.ck-more summary::before { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); margin-right: 8px; }
+.ck-more summary::before { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); margin-right: 0; }
 .ck-more[open] summary::before { transform: rotate(45deg); margin-top: -3px; }
+.ck-more summary::after { content: none; }
 .ck-more .ck-code, .ck-more .src { margin: 0 0 6px; font-size: var(--fs-xs); color: var(--muted); overflow-wrap: anywhere; }
 .ck-more .ck-code a { color: var(--muted); font-family: var(--mono); font-size: .8rem; }
 .ck-out { gap: var(--s-4); }
