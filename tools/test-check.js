@@ -86,8 +86,18 @@ test("detect: Solana address, signature, Base address and hash, explorer links, 
   assert.strictEqual(D.detect("https://explorer.solana.com/address/TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", U).type, "address");
   assert.strictEqual(D.detect("https://explorer.solana.com/address/TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA?cluster=devnet", U).ok, false);
   var b = D.detect("0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913", U);
-  assert.deepStrictEqual([b.chain, b.type, b.value], ["base", "address", "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"]);
+  assert.deepStrictEqual([b.chain, b.evmChain, b.type, b.value], ["evm", null, "address", "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913"]);
   assert.strictEqual(D.detect("https://basescan.org/tx/0x" + "ab".repeat(32), U).type, "tx");
+  // An explorer link names its chain; a bare 0x value does not, so the page reads every EVM chain.
+  var H = "0x" + "ab".repeat(32), AD = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48";
+  assert.strictEqual(D.detect("https://basescan.org/tx/" + H, U).evmChain, "base");
+  assert.strictEqual(D.detect("https://etherscan.io/address/" + AD, U).evmChain, "ethereum");
+  assert.strictEqual(D.detect("https://etherscan.io/token/" + AD, U).value, AD);
+  assert.strictEqual(D.detect("https://robinhoodchain.blockscout.com/address/" + AD, U).evmChain, "robinhood");
+  assert.strictEqual(D.detect("https://robinhoodchain.blockscout.com/tx/" + H, U).type, "tx");
+  assert.strictEqual(D.detect("https://etherscan.io.evil.example/address/" + AD, U).ok, false);
+  assert.strictEqual(D.detect(H, U).evmChain, null);
+  assert.ok(/Base, Ethereum or Robinhood Chain/.test(D.detect("hello world", U).message));
   assert.strictEqual(D.detect("0x1234", U).ok, false);
   assert.strictEqual(D.detect("hello world", U).ok, false);
   assert.strictEqual(D.detect("", U).ok, false);
@@ -846,11 +856,186 @@ test("Base transaction: unlimited approve call, collection approval event, permi
   assert.strictEqual(Rules.evaluate(f2).total, 0);
 });
 
+
+// ---------------------------------------------------------------- Ethereum and Robinhood Chain (same EVM engine, own rule ids)
+var WB = "https://check-api.example.test";
+var ETH_USDC = "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48", RH_USDG = "0x5fc5360d0400a0fd4f2af552add042d716f1d168";
+/** One fetch for all three chains: tables[chain] answers like fakeFetch; the URL says which chain was asked. */
+function chainFetch(tables, seen) {
+  var per = {}; Object.keys(tables).forEach(function (k) { per[k] = fakeFetch(tables[k]); });
+  return async function (url, init) {
+    var u = String(url), k = u.indexOf("chain=ethereum") >= 0 ? "ethereum" : u.indexOf("chain=robinhood") >= 0 ? "robinhood" : u.indexOf("mainnet.base.org") >= 0 ? "base" : null;
+    if (seen) seen.push({ url: u, chain: k, method: JSON.parse(init.body).method, body: init.body });
+    if (!k || !per[k]) return { ok: false, status: 503, text: async function () { return "{}"; }, json: async function () { return { status: "not_checked", reason: "This lookup is not switched on yet." }; } };
+    return per[k](url, init);
+  };
+}
+var NONE = "0x", CODE = "0x60806040" + "40c10f19";
+test("chains: ids and explorers match wallet-detect for Base and Robinhood Chain, Ethereum is chain id 1, ids are 1 / 8453 / 4663", function () {
+  assert.deepStrictEqual(Object.keys(Evm.CHAINS).sort(), ["base", "ethereum", "robinhood"]);
+  assert.deepStrictEqual([Evm.CHAINS.ethereum.id, Evm.CHAINS.base.id, Evm.CHAINS.robinhood.id], [1, 8453, 4663]);
+  assert.strictEqual(Evm.CHAINS.base.id, W.CHAINS.base.id); assert.strictEqual(Evm.CHAINS.robinhood.id, W.CHAINS.robinhood.id);
+  assert.strictEqual(Evm.CHAINS.robinhood.explorer, W.CHAINS.robinhood.explorer);
+  assert.deepStrictEqual([Evm.CHAINS.ethereum.prefix, Evm.CHAINS.base.prefix, Evm.CHAINS.robinhood.prefix], ["ETH", "BASE", "RH"]);
+  assert.deepStrictEqual([Evm.CHAINS.ethereum.via, Evm.CHAINS.base.via, Evm.CHAINS.robinhood.via], ["worker", "browser", "worker"]);
+  assert.deepStrictEqual(Evm.ORDER, ["ethereum", "base", "robinhood"]);
+});
+test("Ethereum and Robinhood contracts: read through the Worker URL with the chain name, same flags as Base, rule ids per chain", async function () {
+  for (var c of [["ethereum", "ETH", "Ethereum", 1, "0x1"], ["robinhood", "RH", "Robinhood Chain", 4663, "0x1237"]]) {
+    var impl = "0x" + "ab".repeat(20), seen = [];
+    var t = { eth_chainId: c[4], eth_blockNumber: "0x10", eth_getLogs: { __error: { code: -32000, message: "refused" } }, eth_getBalance: "0x0",
+      eth_call: "0x" + "0".repeat(24) + "3abd6f64a422225e61e435bae41db12096106df7", eth_getStorageAt: "0x" + "0".repeat(64) };
+    t["eth_getCode:" + ETH_USDC] = CODE; t["eth_getCode:" + impl] = CODE;
+    var f = await Evm.inspect(D.detect(ETH_USDC, U), { chain: c[0], workerBase: WB, fetch: chainFetch((function () { var o = {}; o[c[0]] = t; return o; })(), seen), now: NOW });
+    assert.strictEqual(f.kind, "contract"); assert.strictEqual(f.chain, c[0]); assert.strictEqual(f.chain_name, c[2]); assert.strictEqual(f.chain_id, c[3]);
+    assert.strictEqual(f.rpc_host, "check-api.example.test");
+    assert.ok(seen.length > 3 && seen.every(function (x) { return x.url === WB + "/v1/evm/rpc?chain=" + c[0]; }), "every read goes to the Worker URL for " + c[0]);
+    var ev = Rules.evaluate(f);
+    assert.ok(ev.checks.length === 6 && ev.checks.every(function (x) { return x.id.indexOf(c[1] + "-C") === 0; }), "rule ids carry the " + c[1] + " prefix");
+    assert.strictEqual(byId(ev, c[1] + "-C01").result, "flag");        // owner() answered non-zero
+    assert.strictEqual(byId(ev, c[1] + "-C04").result, "flag");        // mint selector in the code
+    var s = Ex.summarize(f, ev);
+    assert.ok(s[0].indexOf("This is a contract on " + c[2]) === 0, s[0]);
+    assert.ok(!seen.some(function (x) { return /alchemy|key/i.test(x.url + x.body); }), "no provider host or key in anything the page sends");
+    assert.ok(f.not_checked.some(function (x) { return x.reason.indexOf(c[2]) >= 0; }), "not-checked reasons name " + c[2]);
+  }
+});
+test("Ethereum and Robinhood transactions and wallets use their own ids and say which chain", async function () {
+  var tok = "0x" + "cd".repeat(20), sp = "0x000000000022d473030f116ddee9f6b43ac78ba3";
+  var tx = { from: "0x" + "11".repeat(20), to: tok, value: "0x0", nonce: "0x1", blockNumber: "0x5", type: "0x2", input: "0x095ea7b3" + "0".repeat(24) + sp.slice(2) + "f".repeat(64) };
+  for (var c of [["ethereum", "ETH", "Ethereum"], ["robinhood", "RH", "Robinhood Chain"]]) {
+    var tabs = {}; tabs[c[0]] = { eth_getTransactionByHash: tx, eth_getTransactionReceipt: { status: "0x1", gasUsed: "0x5208", logs: [] } };
+    var f = await Evm.inspect(D.detect("0x" + "ab".repeat(32), U), { chain: c[0], workerBase: WB, fetch: chainFetch(tabs), now: NOW });
+    var ev = Rules.evaluate(f);
+    assert.strictEqual(byId(ev, c[1] + "-X02").result, "flag"); assert.strictEqual(byId(ev, c[1] + "-X01").result, "info");
+    assert.ok(ev.checks.every(function (x) { return x.id.indexOf(c[1] + "-X") === 0; }));
+    assert.ok(Ex.what(f).indexOf("This is a " + c[2] + " transaction from ") === 0);
+    var none = {}; none[c[0]] = { eth_getTransactionByHash: null };
+    var f2 = await Evm.inspect(D.detect("0x" + "ab".repeat(32), U), { chain: c[0], workerBase: WB, fetch: chainFetch(none), now: NOW });
+    var ev2 = Rules.evaluate(f2);
+    assert.strictEqual(byId(ev2, c[1] + "-X01").detail, "Transaction not found on " + c[2] + ".");
+    assert.strictEqual(Ex.what(f2), "No transaction with this hash was found on " + c[2] + ".");
+    assert.ok(f2.not_checked.some(function (x) { return x.check === "other EVM chains" && x.reason.indexOf("Only " + c[2]) === 0; }));
+    var w = {}; w[c[0]] = { eth_getCode: "0xef0100" + "11".repeat(20), eth_getBalance: "0x0", eth_getTransactionCount: "0x3" };
+    var f3 = await Evm.inspect(D.detect("0x" + "22".repeat(20), U), { chain: c[0], workerBase: WB, fetch: chainFetch(w), now: NOW });
+    assert.strictEqual(byId(Rules.evaluate(f3), c[1] + "-W01").result, "flag");
+    assert.ok(Ex.what(f3).indexOf("This is an account on " + c[2] + " with no contract code") === 0);
+  }
+});
+test("a Worker chain with no Worker base fails with a plain sentence and sends nothing", async function () {
+  var seen = [];
+  await assert.rejects(Evm.inspect(D.detect(ETH_USDC, U), { chain: "ethereum", workerBase: "", fetch: chainFetch({}, seen) }), /lookup service for Ethereum is not set up/);
+  await assert.rejects(Evm.inspect(D.detect(ETH_USDC, U), { chain: "solana", workerBase: WB, fetch: chainFetch({}, seen) }), /Unknown chain/);
+  assert.strictEqual(seen.length, 0);
+});
+test("chain detection: probe asks every chain, reports contract / active / empty / unread, and pick follows the order", async function () {
+  var A = "0x" + "77".repeat(20), seen = [];
+  var tabs = function (e, b, r) { return { ethereum: e, base: b, robinhood: r }; };
+  var run = async function (tb) { seen.length = 0; return Evm.probe(D.detect(A, U), { workerBase: WB, fetch: chainFetch(tb, seen) }); };
+  var st = function (pr) { return pr.chains.map(function (r) { return r.chain + ":" + r.status; }).join(","); };
+  // contract on Base only -> Base, even though Ethereum is first in the order
+  var pr = await run(tabs({ eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: CODE }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }));
+  assert.strictEqual(st(pr), "ethereum:empty,base:contract,robinhood:empty"); assert.strictEqual(Evm.pick(pr), "base");
+  // contract on two chains -> the first in the order (Ethereum); a chosen chain wins
+  pr = await run(tabs({ eth_getCode: CODE }, { eth_getCode: CODE }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }));
+  assert.strictEqual(st(pr), "ethereum:contract,base:contract,robinhood:empty"); assert.strictEqual(Evm.pick(pr), "ethereum");
+  assert.strictEqual(Evm.pick(pr, "base"), "base"); assert.strictEqual(Evm.pick(pr, "robinhood"), "robinhood"); assert.strictEqual(Evm.pick(pr, "solana"), "ethereum");
+  // a plain wallet with sent transactions on Robinhood Chain only
+  pr = await run(tabs({ eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: NONE, eth_getTransactionCount: "0x4" }));
+  assert.strictEqual(st(pr), "ethereum:empty,base:empty,robinhood:active"); assert.strictEqual(Evm.pick(pr), "robinhood"); assert.strictEqual(pr.chains[2].nonce, 4);
+  // nothing anywhere -> Ethereum (first in the order)
+  pr = await run(tabs({ eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }));
+  assert.strictEqual(Evm.pick(pr), "ethereum");
+  // an EIP-7702 delegation is not a contract
+  pr = await run(tabs({ eth_getCode: "0xef0100" + "11".repeat(20), eth_getTransactionCount: "0x2" }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }));
+  assert.strictEqual(pr.chains[0].status, "active");
+  // the Worker is off: Ethereum and Robinhood Chain are "unread" with the Worker's sentence, never "empty"; Base still answers
+  pr = await run({ base: { eth_getCode: CODE } });
+  assert.strictEqual(st(pr), "ethereum:unread,base:contract,robinhood:unread");
+  assert.strictEqual(pr.chains[0].reason, "This lookup is not switched on yet."); assert.strictEqual(Evm.pick(pr), "base");
+  pr = await run({});
+  assert.ok(pr.chains.every(function (r) { return r.status === "unread"; })); assert.strictEqual(Evm.pick(pr), "base");
+  // no Worker base: the two Worker chains are unread, Base is read from the browser
+  seen.length = 0;
+  pr = await Evm.probe(D.detect(A, U), { workerBase: "", fetch: chainFetch({ base: { eth_getCode: NONE, eth_getTransactionCount: "0x0" } }, seen) });
+  assert.strictEqual(st(pr), "ethereum:unread,base:empty,robinhood:unread"); assert.ok(/not set up/.test(pr.chains[0].reason));
+  assert.ok(seen.every(function (x) { return x.chain === "base"; }));
+  // probes send only read methods, to the right URL per chain, and never anything else
+  await run(tabs({ eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }, { eth_getCode: NONE, eth_getTransactionCount: "0x0" }));
+  assert.deepStrictEqual(seen.map(function (x) { return x.chain + ":" + x.method; }).sort(), ["base:eth_getCode", "base:eth_getTransactionCount", "ethereum:eth_getCode", "ethereum:eth_getTransactionCount", "robinhood:eth_getCode", "robinhood:eth_getTransactionCount"]);
+});
+test("chain detection for a transaction hash: found on the chain that has it", async function () {
+  var H = "0x" + "ab".repeat(32), d = D.detect(H, U);
+  var pr = await Evm.probe(d, { workerBase: WB, fetch: chainFetch({ ethereum: { eth_getTransactionByHash: null }, base: { eth_getTransactionByHash: null }, robinhood: { eth_getTransactionByHash: { hash: H } } }) });
+  assert.strictEqual(pr.chains.map(function (r) { return r.chain + ":" + r.status; }).join(","), "ethereum:not_found,base:not_found,robinhood:found");
+  assert.strictEqual(Evm.pick(pr), "robinhood");
+  pr = await Evm.probe(d, { workerBase: WB, fetch: chainFetch({ ethereum: { eth_getTransactionByHash: null }, base: { eth_getTransactionByHash: null }, robinhood: { eth_getTransactionByHash: null } }) });
+  assert.strictEqual(Evm.pick(pr), "ethereum");
+});
+test("chain switching: the same address read on each chain gives that chain's facts and ids, and the explorers and labels match", async function () {
+  var seen = [];
+  var tabs = { ethereum: { eth_chainId: "0x1", eth_getCode: CODE, eth_blockNumber: "0x10", eth_getLogs: [], eth_getBalance: "0x0", eth_call: "0x", eth_getStorageAt: "0x" + "0".repeat(64) },
+               robinhood: { eth_chainId: "0x1237", eth_getCode: CODE, eth_blockNumber: "0x10", eth_getLogs: [], eth_getBalance: "0x0", eth_call: "0x", eth_getStorageAt: "0x" + "0".repeat(64) } };
+  var a = await Evm.inspect(D.detect(ETH_USDC, U), { chain: "ethereum", workerBase: WB, fetch: chainFetch(tabs, seen), now: NOW });
+  var b = await Evm.inspect(D.detect(ETH_USDC, U), { chain: "robinhood", workerBase: WB, fetch: chainFetch(tabs, seen), now: NOW });
+  assert.deepStrictEqual([a.chain, b.chain], ["ethereum", "robinhood"]);
+  assert.strictEqual(a.label.name, "USDC on Ethereum (Circle)"); assert.strictEqual(b.label, null);
+  assert.ok(!a.not_checked.some(function (x) { return x.check === "chain id"; }));
+  assert.ok(Rules.evaluate(a).checks.every(function (x) { return x.id.indexOf("ETH-") === 0; })); assert.ok(Rules.evaluate(b).checks.every(function (x) { return x.id.indexOf("RH-") === 0; }));
+  assert.strictEqual(L.get("robinhood", RH_USDG).name, "USDG on Robinhood Chain"); assert.strictEqual(L.get("ethereum", RH_USDG), null);
+  assert.strictEqual(L.get("base", ETH_USDC), null); assert.strictEqual(L.get("ethereum", ETH_USDC.toUpperCase().replace("0X", "0x")).name, "USDC on Ethereum (Circle)");
+  assert.strictEqual(Evm.CHAINS.ethereum.explorer, "https://etherscan.io"); assert.strictEqual(Evm.CHAINS.base.explorer, "https://basescan.org"); assert.strictEqual(Evm.CHAINS.robinhood.explorer, "https://robinhoodchain.blockscout.com");
+});
+test("every EVM rule exists once per chain with the same weights and the same sentences", function () {
+  var base = Rules.RULES.filter(function (r) { return r.chain === "base"; });
+  assert.strictEqual(base.length, 14);
+  ["ethereum:ETH", "robinhood:RH"].forEach(function (cp) {
+    var chain = cp.split(":")[0], px = cp.split(":")[1];
+    var mine = Rules.RULES.filter(function (r) { return r.chain === chain; });
+    assert.strictEqual(mine.length, base.length);
+    base.forEach(function (b, i) {
+      var r = mine[i];
+      assert.strictEqual(r.id, px + "-" + b.id.slice(5)); assert.strictEqual(r.points, b.points); assert.strictEqual(r.name, b.name); assert.deepStrictEqual(r.kinds, b.kinds);
+      ["flag", "pass", "not_checked"].forEach(function (res) {
+        var mk = function (id) { return Ex.sentence({ id: id, name: b.name, result: res, detail: "d", points: res === "flag" ? b.points : 0, weight: b.points, when: b.when, source: b.source }); };
+        assert.strictEqual(mk(r.id), mk(b.id), r.id + " " + res);
+      });
+    });
+  });
+});
+test("method page and page wiring: rows for every chain, try-chips use the official contracts, the page and engine hold no key", function () {
+  var html = fs.readFileSync(path.join(ROOT, "check/method/index.html"), "utf8");
+  ["ETH-C01", "ETH-X06", "RH-C01", "RH-W02", "BASE-C01"].forEach(function (id) { assert.ok(html.indexOf('<tr id="' + id + '">') > 0, id); });
+  assert.ok(/<tr id="RH-C01"><td data-label="Rule">RH-C01<\/td><td data-label="Applies to">Robinhood Chain contract<\/td>/.test(html));
+  assert.ok(/<tr id="ETH-X02"><td data-label="Rule">ETH-X02<\/td><td data-label="Applies to">Ethereum transaction<\/td>/.test(html));
+  var page = fs.readFileSync(path.join(ROOT, "check/index.html"), "utf8");
+  // Circle: https://developers.circle.com/stablecoins/usdc-contract-addresses (Ethereum). Robinhood: https://docs.robinhood.com/chain/contracts/ (USDG).
+  assert.ok(page.indexOf('data-ck-try="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48" data-ck-chain="ethereum">USDC on Ethereum<') > 0);
+  assert.ok(page.indexOf('data-ck-try="0x833589fcd6edb6e08f4c7c32d4f71b54bda02913" data-ck-chain="base">USDC on Base<') > 0);
+  assert.ok(page.indexOf('data-ck-try="0x5fc5360d0400a0fd4f2af552add042d716f1d168" data-ck-chain="robinhood">USDG on Robinhood Chain<') > 0);
+  assert.ok(/<p class="rf-lead">A wallet, token, program or transaction\. Solana, Base, Ethereum and Robinhood Chain\.<\/p>/.test(page));
+  var home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
+  assert.ok(/<p class="rf-lead">A wallet, token, program or transaction\. Solana, Base, Ethereum and Robinhood Chain\.<\/p>/.test(home));
+  assert.ok(home.indexOf("/check/?q=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&amp;chain=ethereum") > 0);
+  var app = fs.readFileSync(path.join(ROOT, "check/app.js"), "utf8");
+  assert.ok(app.indexOf("Evm.probe(d, {})") > 0 && app.indexOf("renderPicker") > 0 && app.indexOf('get("chain")') > 0 && app.indexOf("data-ck-chain") > 0);
+  assert.ok(app.indexOf('setAttribute("aria-pressed"') > 0);
+  // Every changed /check/ script is loaded with a newer ?v= than main had (the service worker serves them cache-first under ?v=).
+  var v = function (name) { return +new RegExp("/assets/check/" + name + "\\.js\\?v=c(\\d+)").exec(page)[1]; };
+  assert.ok(v("rules") >= 10 && v("sol-engine") >= 10 && v("evm-engine") >= 2 && v("labels") >= 2 && v("detect") >= 2 && v("holders") >= 2 && v("explain") >= 5);
+  assert.ok(/check\/app\.js\?v=c([5-9]|\d\d)/.test(page) && /check\.css\?v=c([6-9]|\d\d)/.test(page));
+  ["assets/check/evm-engine.js", "assets/check/holders.js", "assets/check/detect.js", "assets/check/labels.js", "check/app.js", "check/index.html", "index.html"].forEach(function (f) {
+    var t = fs.readFileSync(path.join(ROOT, f), "utf8");
+    assert.ok(!/alchemy\.com|\/v2\/[A-Za-z0-9_-]{16,}|ALCHEMY_KEY|api[_-]?key\s*[:=]/i.test(t), f + " names a provider URL or key");
+  });
+  assert.ok(!/wallet_switchEthereumChain|wallet_addEthereumChain|eth_requestAccounts|personal_sign/.test(fs.readFileSync(path.join(ROOT, "assets/check/evm-engine.js"), "utf8")));
+});
+
 // ---------------------------------------------------------------- rule table and method page
 test("rule table: unique ids, fixed fields, bands, cap", function () {
   var ids = {};
   Rules.RULES.forEach(function (r) {
-    assert.ok(/^(SOL|BASE)-[A-Z]\d\d$/.test(r.id), r.id); assert.ok(!ids[r.id], r.id); ids[r.id] = 1;
+    assert.ok(/^(SOL|BASE|ETH|RH)-[A-Z]\d\d$/.test(r.id), r.id); assert.ok(!ids[r.id], r.id); ids[r.id] = 1;
     assert.ok(Number.isInteger(r.points) && r.points >= 0 && r.points <= 30, r.id);
     assert.ok(r.name && r.when && r.source && typeof r.test === "function", r.id);
   });

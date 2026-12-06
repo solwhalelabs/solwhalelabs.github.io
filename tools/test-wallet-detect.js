@@ -221,6 +221,16 @@ t("dust page: the Fees sentence and the detector script order", () => {
   assert.ok(!/window\.open|_blank/.test(html));
 });
 
+t("Check's EVM chains agree with the chain table here: Base 8453, Robinhood Chain 4663 (0x1237), Ethereum is chain id 1 and is read-only, so it has no add-chain entry", () => {
+  const EvmF = require(path.join(__dirname, "..", "assets", "check", "evm-engine.js"));
+  const chains = EvmF({ Evm: EvmF, Chains: D.CHAINS, Labels: { get() { return null; } } }).CHAINS;
+  assert.ok(chains, "evm-engine exposes CHAINS");
+  assert.strictEqual(chains.base.id, parseInt(D.CHAINS.base.hex, 16)); assert.strictEqual(chains.base.id, 8453);
+  assert.strictEqual(chains.robinhood.id, parseInt(D.CHAINS.robinhood.hex, 16)); assert.strictEqual(chains.robinhood.id, 4663);
+  assert.strictEqual(chains.ethereum.id, 1);
+  assert.ok(!Object.keys(D.CHAINS).includes("ethereum"), "no switch or add-chain helper exists for Ethereum");
+});
+
 (async () => {
   for (const [name, fn] of tests) {
     try { await fn(); n++; } catch (e) { console.error("FAIL " + name + "\n", e); process.exit(1); }

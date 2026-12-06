@@ -87,7 +87,7 @@ class HomeSweeper(unittest.TestCase):
 
     def test_meta_leads_with_check(self):
         title = "Paste an Address. Get a Risk Result | SolWhale Labs"
-        desc = "Paste a Solana or Base wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked."
+        desc = "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain. Named checks, risk points, and what was not checked."
         self.assertLessEqual(len(title), 60)
         self.assertLessEqual(len(desc), 155)
         self.assertEqual(re.search(r"<title>([^<]+)</title>", self.html).group(1), title)
