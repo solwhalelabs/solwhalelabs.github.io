@@ -36,6 +36,7 @@ PAGE_CSS = {
     "/assets/dust-sweeper/dust-sweeper.css": "Dust Sweeper page and home scan module; kept out of site.css until the relaunch merge",
     "/assets/evm-token-check/etc.css": "EVM Token Check page (report blocks and the stacked selector table); used by that page only",
     "/assets/check/check.css": "Check page and its method page (result cards, rule table); used by /check/ only",
+    "/assets/gas/gas.css": "Gas Fee Calculator page (fee cards, estimate rows); used by /gas/ only",
 }
 
 # Cloudflare Web Analytics (cookieless). The token is public by design.

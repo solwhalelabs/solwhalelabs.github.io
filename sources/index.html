@@ -54,6 +54,7 @@
           <ul class="nav-panel" id="nav-tools" aria-labelledby="nav-tools-btn">
             <li><a class="nav-link" href="/dust-sweeper/">Dust Sweeper</a></li>
             <li><a class="nav-link" href="/check/">Check any address</a></li>
+            <li><a class="nav-link" href="/gas/">Gas Fee Calculator</a></li>
             <li><a class="nav-link" href="/sol-token-check/">Token Check</a></li>
             <li><a class="nav-link" href="/terminal/">SolWhale Terminal</a></li>
             <li><a class="nav-link" href="/post-checker/">Crypto post checker</a></li>
@@ -120,6 +121,14 @@
       <li>Every transaction is test-run on Solana before your wallet asks you to sign.</li>
     </ul>
 
+    <h2 id="gas">Gas Fee Calculator</h2>
+    <p>The fee reader at <a href="/gas/">Gas Fee Calculator</a>. It reads fees only, from your browser, and holds no prices.</p>
+    <ul>
+      <li>Solana: <code>getRecentPrioritizationFees</code> and <code>getMinimumBalanceForRentExemption</code> from PublicNode&rsquo;s Solana RPC. The 5,000 lamports for each signature is the rate set by the Solana protocol and is not read from the network.</li>
+      <li>Base: <code>eth_gasPrice</code> and <code>eth_feeHistory</code> (the last 10 blocks, at the 50th, 75th and 90th percentile) from Base&rsquo;s own RPC. Base&rsquo;s separate fee for posting to Ethereum is not read or included.</li>
+      <li>The compute units and gas used for each action are assumptions on the page, not readings.</li>
+    </ul>
+
     <h2>Token Check</h2>
     <p>The in-browser and command-line tool at <a href="/sol-token-check/">Token Check</a>. Default source: PublicNode's Solana RPC in the browser, Solana's official RPC on the command line. Open-source code, under the MIT License, on <a href="https://github.com/solwhalelabs/sol-token-check" rel="noopener noreferrer">GitHub</a>.</p>
     <ul>
@@ -173,6 +182,7 @@
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/check/">Check any address</a></li>
+        <li><a href="/gas/">Gas Fee Calculator</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
         <li><a href="/post-checker/">Crypto post checker</a></li>

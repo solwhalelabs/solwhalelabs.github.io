@@ -1,0 +1,109 @@
+#!/usr/bin/env python3
+"""The /gas/ page (Gas Fee Calculator): shell, CSP, scripts and ?v= cache-busting, menu/footer/Tools/sitemap links, the
+privacy, terms, sources and roadmap wording, and the copy rules (banned words, no personal names, no price data).
+Engine behaviour is covered by tools/test-gas.js. Run: python3 tools/test-gas-page.py"""
+import re
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+PAGE = (ROOT / "gas" / "index.html").read_text(encoding="utf-8")
+FILES = ["gas/index.html", "gas/app.js", "assets/gas/gas-engine.js", "assets/gas/gas.css"]
+BANNED = re.compile(r"\b(free|public|internal|proprietary|private|exclusive|insider|coming soon|safe|safety|safely|verified|score|scores|profit\w*|guarantee\w*|audit\w*|beta|signals?|usually|fails safe)\b", re.I)
+NAMES = re.compile("|".join(["Jo" + "seph", r"\bWa" + r"rd\b", "ward" + "joe", "sks" + "1578", "gmail", "58av" + "4qa1", "grok" + "bot"]), re.I)
+
+
+def text_of(rel, src):
+    if rel.endswith(".html"):
+        src = re.sub(r"(?is)<script\b.*?</script>", " ", src)
+        kept = " ".join(re.findall(r'(?i)\b(?:content|alt|title|aria-label|placeholder)="([^"]*)"', src))
+        return re.sub(r"(?s)<[^>]+>", " ", src) + " " + kept
+    return re.sub(r"\bsignal\s*:|\.signal\b", " ", src)   # the fetch() option name, not copy
+
+
+class Shell(unittest.TestCase):
+    def test_csp_reads_only_the_two_rpcs(self):
+        csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', PAGE).group(1)
+        self.assertIn("connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://cloudflareinsights.com;", csp)
+        self.assertNotIn("check-api", csp)          # no Worker route is used by this page
+        self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
+        self.assertIn("default-src 'none'", csp)
+        self.assertIn("form-action 'none'", csp)
+
+    def test_scripts_in_order_and_cache_busted(self):
+        srcs = re.findall(r'<script src="([^"]+)"', PAGE)
+        want = ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/gas/gas-engine.js?v=g1", "/gas/app.js?v=g1"]
+        self.assertEqual([s for s in srcs if s in want], want)
+        for s in want:
+            p = s.split("?")[0]
+            if not p.startswith("/sol-token-check/"):
+                self.assertTrue((ROOT / p.lstrip("/")).is_file(), s)
+        # the shared detect.js keeps the version the Check page uses
+        self.assertIn('<script src="/assets/check/detect.js?v=c2" defer></script>', (ROOT / "check" / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('<link rel="stylesheet" href="/assets/gas/gas.css?v=g1">', PAGE)
+
+    def test_head_and_headings(self):
+        self.assertEqual(PAGE.count("<h1"), 1)
+        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/gas/">', PAGE)
+        self.assertIn('<meta property="og:url" content="https://solwhalelabs.com/gas/">', PAGE)
+        self.assertIn("Read-only: no wallet, no signing, no price data. Nothing you type is stored.", PAGE)
+        self.assertIn('href="/privacy/#lookups"', PAGE)
+        self.assertIn("This page reads Solana and Base. It does not read Ethereum or Robinhood Chain.", PAGE)
+        self.assertEqual(len(re.findall(r"<input ", PAGE)), 1)     # the optional account box; the rest are built by the script
+        self.assertNotIn(' style="', PAGE)
+        self.assertEqual(len(re.findall(r"(?i)not financial advice", re.sub(r"<!--.*?-->", "", PAGE, flags=re.S))), 1)   # the footer's, once
+
+    def test_stylesheet_is_listed_with_a_reason(self):
+        site = (ROOT / "tools" / "site.py").read_text(encoding="utf-8")
+        self.assertIn('"/assets/gas/gas.css": "Gas Fee Calculator page', site)
+
+    def test_linked_from_menu_footer_tools_and_sitemap(self):
+        self.assertIn('<li><a class="nav-link" href="/gas/">Gas Fee Calculator</a></li>', (ROOT / "_partials" / "header.html").read_text(encoding="utf-8"))
+        self.assertIn('<li><a href="/gas/">Gas Fee Calculator</a></li>', (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8"))
+        n = 0
+        for p in ROOT.rglob("index.html"):
+            t = p.read_text(encoding="utf-8")
+            if "swl:header:start" in t:
+                n += 1
+                self.assertIn('<a class="nav-link" href="/gas/">Gas Fee Calculator</a>', t, p)
+        self.assertGreater(n, 40)
+        self.assertIn('<a class="btn btn-primary" href="/gas/">Open the Gas Fee Calculator</a>', (ROOT / "tools" / "index.html").read_text(encoding="utf-8"))
+        sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        self.assertEqual(sm.count("<loc>https://solwhalelabs.com/gas/</loc>"), 1)
+
+
+class Wording(unittest.TestCase):
+    def test_privacy_terms_sources_roadmap_cover_the_page(self):
+        p = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("The Gas Fee Calculator runs in your browser and reads only fee data.", p)
+        self.assertIn("If you type an account address to read the fees paid near it, that address goes to PublicNode with the request.", p)
+        self.assertIn("Nothing goes to our server", p)
+        t = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<p id="gas">The Gas Fee Calculator (/gas/)', t)
+        self.assertIn("An estimate is not a quote", t)
+        s = (ROOT / "sources" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("getRecentPrioritizationFees", s)
+        self.assertIn("eth_feeHistory", s)
+        r = (ROOT / "roadmap" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<a href="/gas/">Open the Gas Fee Calculator</a>', r)
+
+    def test_no_price_data_claims_or_sources(self):
+        for rel in FILES:
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertNotRegex(src, r"(?i)coingecko|coinmarketcap|\busd\b|dollar|exchange rate")
+
+    def test_copy_rules(self):
+        for rel in FILES:
+            src = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIsNone(NAMES.search(src), rel)
+            txt = text_of(rel, src)
+            m = BANNED.search(txt) or re.search(r"\bAI\b", txt)
+            self.assertIsNone(m, "%s: %r" % (rel, m and m.group(0)))
+            if rel.endswith(".html"):
+                self.assertIsNone(re.search(r"\b[vV]\d+\b", txt), rel)   # no version shorthand in copy
+            self.assertNotRegex(src, r"(?i)works (in|with) (phantom|backpack|metamask)")
+            self.assertNotRegex(txt, r"(?i)\b(should|recommend\w*|best time|cheapest time|hurry|act now|don't miss)\b", )
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
