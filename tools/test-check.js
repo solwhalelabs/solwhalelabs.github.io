@@ -537,6 +537,35 @@ async function inspectWithAge(age, stcInfo) {
     return { f: f, seen: seen.filter(function (u) { return /token-age/.test(u); }), ev: Rules.evaluate(f) };
   } finally { resetHolders(); }
 }
+test("plain copy: EVM not-checked reasons, chain sentences and host names stay plain, and raw method errors are rewritten", function () {
+  ["Ethereum", "Base", "Robinhood Chain"].forEach(function (n) {
+    [
+      "Token balances on " + n + " are not listed yet.",
+      n + " does not list a wallet's past transactions here; only the count of sent transactions is read.",
+      "No holder data source for " + n + " is switched on.",
+      "Selling is not simulated and pools are not read on " + n + " yet.",
+      "Only " + n + " was read for this result. A hash from another chain is not found here; use the chain buttons to read another.",
+      "The 24-block window on " + n + " was too large to pass on, so only the latest 6 blocks were read. It is a small sample, not a complete holder set.",
+      "The ETH balance could not be read (the data source took too long).",
+      "The count of sent transactions could not be read (the data source took too long).",
+      "This is a contract on " + n + ".",
+      "This is an account on " + n + " with no contract code.",
+      "No transaction with this hash was found on " + n + ".",
+      "The lookup service for " + n + " is not set up.",
+      "The answer was too large to pass on."
+    ].forEach(function (t) { assert.ok(!Ex.JARGON.test(t), t); });
+  });
+  assert.strictEqual(Ex.plainHost("mainnet.base.org"), "Base's own node");
+  assert.strictEqual(Ex.plainHost("check-api.solwhalelabs.com"), "SolWhale Labs' lookup service");
+  var r = Ex.plainReason("ETH balance", "eth_getBalance timed out");
+  assert.ok(!Ex.JARGON.test(r.text), r.text);
+  assert.strictEqual(r.detail, "eth_getBalance timed out");
+  r = Ex.plainReason("transfer log sample (eth_getLogs)", "eth_getLogs for Transfer in blocks 1-500 could not be read (HTTP 503)");
+  assert.ok(!Ex.JARGON.test(r.text) && r.detail, r.text);
+  assert.strictEqual(Ex.sentence({ id: "ETH-C01", result: "pass", name: "Owner address" }), Ex.sentence({ id: "BASE-C01", result: "pass", name: "Owner address" }));
+  assert.strictEqual(Ex.sentence({ id: "RH-X01", result: "not_checked", name: "Found on chain" }), Ex.sentence({ id: "BASE-X01", result: "not_checked", name: "Found on chain" }));
+});
+
 test("Worker token age: a busy or pruned mint gets its real age from the first transaction", async function () {
   var r = await inspectWithAge(ageAnswer(), prunedStc());
   assert.strictEqual(r.seen.length, 1);
@@ -1075,7 +1104,7 @@ test("method page and page wiring: rows for every chain, try-chips use the offic
   assert.ok(app.indexOf('setAttribute("aria-pressed"') > 0);
   // Every changed /check/ script is loaded with a newer ?v= than main had (the service worker serves them cache-first under ?v=).
   var v = function (name) { return +new RegExp("/assets/check/" + name + "\\.js\\?v=c(\\d+)").exec(page)[1]; };
-  assert.ok(v("rules") >= 10 && v("sol-engine") >= 10 && v("evm-engine") >= 3 && v("labels") >= 2 && v("detect") >= 2 && v("holders") >= 2 && v("explain") >= 5);
+  assert.ok(v("rules") >= 13 && v("sol-engine") >= 12 && v("evm-engine") >= 4 && v("labels") >= 2 && v("detect") >= 2 && v("holders") >= 3 && v("explain") >= 6);
   assert.ok(/check\/app\.js\?v=c([5-9]|\d\d)/.test(page) && /check\.css\?v=c([6-9]|\d\d)/.test(page));
   ["assets/check/evm-engine.js", "assets/check/holders.js", "assets/check/detect.js", "assets/check/labels.js", "check/app.js", "check/index.html", "index.html"].forEach(function (f) {
     var t = fs.readFileSync(path.join(ROOT, f), "utf8");

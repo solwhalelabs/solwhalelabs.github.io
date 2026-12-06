@@ -186,7 +186,7 @@
     if (/SolWhale Labs|Ankr/.test(s)) return "Read by SolWhale Labs' lookup service: the 20 largest token accounts";
     return s && !JARGON.test(s) ? s : "Read by this page";
   }
-  var HOSTS = { "solana-rpc.publicnode.com": "PublicNode (Solana)", "base-rpc.publicnode.com": "PublicNode (Base)", "mainnet.base.org": "Base's own node" };
+  var HOSTS = { "solana-rpc.publicnode.com": "PublicNode (Solana)", "base-rpc.publicnode.com": "PublicNode (Base)", "mainnet.base.org": "Base's own node", "check-api.solwhalelabs.com": "SolWhale Labs' lookup service" };
   function plainHost(h) { var s = String(h == null ? "" : h); return HOSTS[s] || (s && !/rpc/i.test(s) ? s : "the data source"); }
 
   function sentence(c) {
