@@ -67,7 +67,7 @@ const get = (url, init = {}) => {
 
   // not intercepted
   t = makeEnv();
-  for (const u of ["https://check-api.solwhalelabs.com/v1/check?q=abc", "https://solana-rpc.publicnode.com/", "https://api.coingecko.com/api/v3/x", "https://static.cloudflareinsights.com/beacon.min.js", "https://eth-mainnet.g.alchemy.com/v2/x"]) {
+  for (const u of ["https://check-api.solwhalelabs.com/api/check?q=abc", "https://solana-rpc.publicnode.com/", "https://api.coingecko.com/api/price", "https://static.cloudflareinsights.com/beacon.min.js", "https://eth-mainnet.g.alchemy.com/rpc/x"]) {
     const e = await call(t, u); assert.ok(!e.responded, "cross-origin intercepted: " + u);
   }
   for (const m of ["POST", "PUT", "DELETE"]) {
