@@ -51,6 +51,23 @@ class Shell(unittest.TestCase):
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/check/">', PAGE)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/check/method/">', METHOD)
 
+    def test_result_cards_are_plain(self):
+        app = (ROOT / "check" / "app.js").read_text(encoding="utf-8")
+        css = (ROOT / "assets" / "check" / "check.css").read_text(encoding="utf-8")
+        self.assertNotIn("ck-pill", app)
+        self.assertNotIn("Flag +", app)
+        self.assertIn('el("details", "ck-more")', app)
+        self.assertIn('el("summary", null, "Details")', app)
+        self.assertNotIn("det.open", app)
+        self.assertIn("ck-row-top", app)
+        self.assertIn("ck-say", app)
+        self.assertIn("ck-tag", css)
+        self.assertIn("min-height: 44px", css)
+        self.assertIn("Ex.card(c)", app)
+        ex = (ROOT / "assets" / "check" / "explain.js").read_text(encoding="utf-8")
+        self.assertIn('flag: "The creator can still mint more tokens, so supply can grow."', ex)
+        self.assertIn('The creator can freeze your tokens.', ex)
+
     def test_linked_from_menu_footer_home_tools_and_sitemap(self):
         for rel in ("_partials/header.html", "index.html", "tools/index.html", "terminal/index.html"):
             self.assertIn('<a class="nav-link" href="/check/">Check any address</a>', (ROOT / rel).read_text(encoding="utf-8"), rel)

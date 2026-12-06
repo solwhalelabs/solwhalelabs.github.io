@@ -531,6 +531,46 @@ test("report: JSON and HTML built locally, metadata SolWhale Labs, everything es
   assert.ok(/^solwhale-check-solana-token-EPjFWdd5Au-2026-12-06\.html$/.test(Rep.fileName(rep, "html")));
 });
 
+
+test("every rule has a short plain sentence for flag, pass and not_checked", function () {
+  Rules.RULES.forEach(function (r) {
+    ["flag", "pass", "not_checked"].forEach(function (res) {
+      var c = { id: r.id, name: r.name, result: res, detail: "Top 10 wallets hold 34.5% of supply.", points: res === "flag" ? r.points : 0, weight: r.points, when: r.when, source: r.source };
+      var s = Ex.sentence(c);
+      assert.ok(s && s.length > 8, r.id + " " + res);
+    });
+  });
+});
+
+test("card model: compact tag on the title row, details fields, no full-width flag label", function () {
+  var flag = Ex.card({ id: "SOL-T01", name: "Mint authority", result: "flag", detail: "", points: 25, weight: 25, when: "A mint authority is set, so more tokens can be created.", source: "getAccountInfo on the mint: mintAuthority" });
+  assert.strictEqual(flag.sentence, "The creator can still mint more tokens, so supply can grow.");
+  assert.strictEqual(flag.tag, "+25 risk points");
+  assert.strictEqual(flag.tone, "high");
+  assert.strictEqual(flag.id, "SOL-T01");
+  assert.ok(flag.lookedAt.indexOf("Looked at: getAccountInfo") === 0);
+  assert.ok(flag.tag.indexOf("Flag") < 0);
+  var pass = Ex.card({ id: "SOL-T01", name: "Mint authority", result: "pass", detail: "", points: 0, weight: 25, when: "", source: "getAccountInfo on the mint: mintAuthority" });
+  assert.strictEqual(pass.tag, "");
+  assert.strictEqual(pass.sentence, "No one can mint more of this token.");
+  var hold = Ex.card({ id: "SOL-T14", name: "Top 10 wallets' share", result: "flag", detail: "Top 10 wallets hold 34.5% of supply.", points: 15, weight: 15, when: "", source: "Holder provider" });
+  assert.strictEqual(hold.sentence, "Top 10 wallets hold 34.5% of supply.");
+  assert.strictEqual(hold.tone, "medium");
+  var low = Ex.card({ id: "SOL-T13", name: "Metadata can be changed", result: "flag", detail: "", points: 5, weight: 5, when: "", source: "Metaplex metadata account or Token-2022 metadata" });
+  assert.strictEqual(low.tone, "low");
+  assert.strictEqual(low.tag, "+5 risk points");
+  var nc = Ex.card({ id: "SOL-T14", name: "Top 10 wallets' share", result: "not_checked", detail: "No holder data.", points: 0, weight: 15, when: "", source: "Holder provider" });
+  assert.strictEqual(nc.tag, "Not checked");
+  var app = fs.readFileSync(path.join(ROOT, "check", "app.js"), "utf8");
+  assert.ok(app.indexOf("ck-pill") < 0);
+  assert.ok(app.indexOf("Flag +") < 0);
+  assert.ok(app.indexOf('el("details", "ck-more")') >= 0);
+  assert.ok(app.indexOf('el("summary", null, "Details")') >= 0);
+  assert.ok(app.indexOf("det.open") < 0);
+  assert.ok(app.indexOf("Ex.card(c)") >= 0);
+  assert.ok(app.indexOf("ck-row-top") >= 0);
+});
+
 // Copy rules (banned words, personal names) are checked in tools/test-check-page.py, which the word check does not scan.
 
 (async function () {
