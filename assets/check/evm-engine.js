@@ -22,18 +22,18 @@
   // own RPC from the visitor's browser; "worker" goes through the Worker. Ids and explorers: Base, Ethereum (id 1) and
   // Robinhood Chain (id 4663, https://docs.robinhood.com/chain/connecting/).
   var CHAINS = {
-    ethereum: { key: "ethereum", id: 1, name: "Ethereum", prefix: "ETH", via: "worker", explorer: "https://etherscan.io", logWindow: 24 },
+    ethereum: { key: "ethereum", id: 1, name: "Ethereum", prefix: "ETH", via: "worker", explorer: "https://etherscan.io", logWindow: 10 },
     base: { key: "base", id: BASE.id, name: BASE.name, prefix: "BASE", via: "browser", rpc: BASE.rpc, explorer: BASE.explorer, logWindow: 500 },
     robinhood: { key: "robinhood", id: (WC.robinhood && WC.robinhood.id) || 4663, name: "Robinhood Chain", prefix: "RH", via: "worker",
-      explorer: (WC.robinhood && WC.robinhood.explorer) || "https://robinhoodchain.blockscout.com", logWindow: 250 }
+      explorer: (WC.robinhood && WC.robinhood.explorer) || "https://robinhoodchain.blockscout.com", logWindow: 10 }
   };
   var ORDER = ["ethereum", "base", "robinhood"];    // default order when an address exists on more than one chain
   var READ_METHODS = ["eth_chainId", "eth_getCode", "eth_call", "eth_getStorageAt", "eth_blockNumber", "eth_getLogs",
     "eth_getBalance", "eth_getTransactionCount", "eth_getTransactionByHash", "eth_getTransactionReceipt"];
-  // Blocks of Transfer logs read for the sample, per chain. Ethereum has about 12 s blocks and a busy token such as USDC logs
-  // dozens of Transfers per block (41,973 logs, 26.7 MB, in 500 blocks), so its window is small; Base and Robinhood Chain are
-  // shorter-block chains. If the node's answer is still too large to pass on, the window is cut to a quarter, up to three times,
-  // and the result says how many blocks were really read.
+  // Blocks of Transfer logs read for the sample, per chain. Ethereum and Robinhood Chain go through Alchemy; a window over
+  // 10 blocks is not returned, so those windows are 10. Base is read from its own node in the browser and keeps 500. If the
+  // answer is still too large to pass on, or the data source returns an error for the window, it is cut to a quarter, up to
+  // three times, and the result says how many blocks were really read. If it still cannot be read, there is no sample.
   var LOG_WINDOW = 500;
   var SEL = {
     approve: "0x095ea7b3", setApprovalForAll: "0xa22cb465", permit: "0xd505accf", increaseAllowance: "0x39509351",
@@ -197,7 +197,7 @@
         var p = [Object.assign({}, params[0], { fromBlock: "0x" + from.toString(16) })];
         return call(method, p).then(function (v) { logRange = { from: from, to: t0 }; return v; }, function (e) {
           var span = t0 - from + 1;
-          if (tries < 3 && span > 2 && /too large|too many|exceed|limit/i.test(errText(e))) return go(t0 - Math.max(2, Math.floor(span / 4)) + 1, tries + 1);
+          if (tries < 3 && span > 2 && /too large|too many|exceed|limit|data source returned an error/i.test(errText(e))) return go(t0 - Math.max(2, Math.floor(span / 4)) + 1, tries + 1);
           throw e;
         });
       }

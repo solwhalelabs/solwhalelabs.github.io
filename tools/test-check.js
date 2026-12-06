@@ -1001,16 +1001,17 @@ test("chain detection for a transaction hash: found on the chain that has it", a
   pr = await Evm.probe(d, { workerBase: WB, fetch: chainFetch({ ethereum: { eth_getTransactionByHash: null }, base: { eth_getTransactionByHash: null }, robinhood: { eth_getTransactionByHash: null } }) });
   assert.strictEqual(Evm.pick(pr), "ethereum");
 });
-test("log window per chain: Ethereum reads a small window, Base and Robinhood Chain keep theirs; a too-large answer cuts it to a quarter and the result says so", async function () {
+test("log window per chain: Ethereum and Robinhood Chain cap at 10 blocks; Base keeps 500; a too-large or data-source error cuts the window and the result says so; a persistent failure leaves no sample", async function () {
   var span = function (p) { return parseInt(p.toBlock, 16) - parseInt(p.fromBlock, 16) + 1; };
-  var mk = function (chain, tooLargeFirst) {
+  var mk = function (chain, tooLargeFirst, reason) {
     var spans = [], calls = 0;
+    var why = reason || "The answer was too large to pass on.";
     var f = async function (url, init) {
       var b = JSON.parse(init.body), m = b.method, p = b.params || [], r = null;
       var ok = function (x) { return { ok: true, status: 200, json: async function () { return { jsonrpc: "2.0", id: b.id, result: x }; } }; };
       if (m === "eth_getLogs") {
         spans.push(span(p[0])); calls++;
-        if (calls <= tooLargeFirst) return { ok: false, status: 503, json: async function () { return { status: "not_checked", reason: "The answer was too large to pass on." }; } };
+        if (calls <= tooLargeFirst) return { ok: false, status: 503, json: async function () { return { status: "not_checked", reason: why }; } };
         return ok([]);
       }
       if (m === "eth_blockNumber") return ok("0x186a0");                       // 100000
@@ -1022,31 +1023,43 @@ test("log window per chain: Ethereum reads a small window, Base and Robinhood Ch
     };
     return { f: f, spans: spans };
   };
-  var run = async function (chain, n) { var x = mk(chain, n); var f = await Evm.inspect(D.detect(ETH_USDC, U), { chain: chain, workerBase: WB, fetch: x.f, now: NOW }); return { f: f, spans: x.spans }; };
-  assert.deepStrictEqual([Evm.CHAINS.ethereum.logWindow, Evm.CHAINS.base.logWindow, Evm.CHAINS.robinhood.logWindow], [24, 500, 250]);
-  assert.ok(Evm.CHAINS.ethereum.logWindow <= 30, "a much smaller window than Base");
+  var run = async function (chain, n, reason) { var x = mk(chain, n, reason); var f = await Evm.inspect(D.detect(ETH_USDC, U), { chain: chain, workerBase: WB, fetch: x.f, now: NOW }); return { f: f, spans: x.spans }; };
+  assert.deepStrictEqual([Evm.CHAINS.ethereum.logWindow, Evm.CHAINS.base.logWindow, Evm.CHAINS.robinhood.logWindow], [10, 500, 10]);
+  assert.ok(Evm.CHAINS.ethereum.logWindow <= 10 && Evm.CHAINS.robinhood.logWindow <= 10, "Alchemy windows stay at or under 10 blocks");
+  assert.strictEqual(Evm.CHAINS.base.logWindow, 500);
   var a = await run("ethereum", 0);
-  assert.deepStrictEqual(a.spans, [24]); assert.strictEqual(a.f.facts.contract.transfer_log_sample.window_blocks_used, 24);
+  assert.deepStrictEqual(a.spans, [10]); assert.strictEqual(a.f.facts.contract.transfer_log_sample.window_blocks_used, 10);
   assert.ok(!a.f.not_checked.some(function (x) { return /window/.test(x.check); }));
-  assert.deepStrictEqual((await run("base", 0)).spans, [500]); assert.deepStrictEqual((await run("robinhood", 0)).spans, [250]);
+  assert.deepStrictEqual((await run("base", 0)).spans, [500]); assert.deepStrictEqual((await run("robinhood", 0)).spans, [10]);
   // Too large once: the second try reads a quarter and the sample reports the blocks really read.
   var b = await run("ethereum", 1);
-  assert.deepStrictEqual(b.spans, [24, 6]);
+  assert.deepStrictEqual(b.spans, [10, 2]);
   var ts = b.f.facts.contract.transfer_log_sample;
-  assert.strictEqual(ts.window_blocks_used, 6); assert.strictEqual(ts.window_blocks_requested, 24); assert.strictEqual(ts.shortened, true);
-  assert.strictEqual(ts.to_block, 100000); assert.strictEqual(ts.from_block, 100000 - 6 + 1);
-  assert.ok(b.f.not_checked.some(function (x) { return x.check === "transfer log sample (window)" && /only the latest 6 blocks/.test(x.reason) && /not a complete holder set/.test(x.reason); }));
+  assert.strictEqual(ts.window_blocks_used, 2); assert.strictEqual(ts.window_blocks_requested, 10); assert.strictEqual(ts.shortened, true);
+  assert.strictEqual(ts.to_block, 100000); assert.strictEqual(ts.from_block, 100000 - 2 + 1);
+  assert.ok(b.f.not_checked.some(function (x) { return x.check === "transfer log sample (window)" && /only the latest 2 blocks/.test(x.reason) && /not a complete holder set/.test(x.reason); }));
+  // The same shrink for the data-source error Alchemy returns on a window over 10 blocks.
+  var d = await run("ethereum", 1, "The data source returned an error.");
+  assert.deepStrictEqual(d.spans, [10, 2]);
+  assert.strictEqual(d.f.facts.contract.transfer_log_sample.window_blocks_used, 2);
+  assert.strictEqual(d.f.facts.contract.transfer_log_sample.shortened, true);
   // Too large every time: three cuts at most, then the plain "could not be read" line, never a pretend sample.
   var c = await run("ethereum", 99);
-  assert.deepStrictEqual(c.spans, [24, 6, 2]);
+  assert.deepStrictEqual(c.spans, [10, 2]);
   assert.strictEqual(c.f.facts.contract.transfer_log_sample == null, true);
   assert.ok(c.f.not_checked.some(function (x) { return /eth_getLogs/.test(x.check) && /too large/.test(x.reason); }));
+  var e = await run("ethereum", 99, "The data source returned an error.");
+  assert.deepStrictEqual(e.spans, [10, 2]);
+  assert.strictEqual(e.f.facts.contract.transfer_log_sample == null, true);
+  assert.ok(e.f.not_checked.some(function (x) { return /eth_getLogs/.test(x.check) && /data source returned an error/.test(x.reason); }));
+  assert.ok(!e.f.not_checked.some(function (x) { return /window/.test(x.check); }), "no shortened-window line when no sample was taken");
   // Any other error is not retried.
   var calls = 0, f2 = async function (url, init) { var bb = JSON.parse(init.body); if (bb.method === "eth_getLogs") { calls++; return { ok: false, status: 503, json: async function () { return { status: "not_checked", reason: "The data source refused the request." }; } }; }
     return { ok: true, status: 200, json: async function () { return { jsonrpc: "2.0", id: bb.id, result: bb.method === "eth_blockNumber" ? "0x186a0" : bb.method === "eth_getCode" ? CODE : "0x" + "0".repeat(64) }; } }; };
   await Evm.inspect(D.detect(ETH_USDC, U), { chain: "ethereum", workerBase: WB, fetch: f2, now: NOW });
   assert.strictEqual(calls, 1);
 });
+
 test("chain switching: the same address read on each chain gives that chain's facts and ids, and the explorers and labels match", async function () {
   var seen = [];
   var tabs = { ethereum: { eth_chainId: "0x1", eth_getCode: CODE, eth_blockNumber: "0x10", eth_getLogs: [], eth_getBalance: "0x0", eth_call: "0x", eth_getStorageAt: "0x" + "0".repeat(64) },
