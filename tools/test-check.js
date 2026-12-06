@@ -326,6 +326,46 @@ test("Solana token: a failed history-wall read leaves the Token Check age unchan
   assert.ok((f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
   assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "flag");
 });
+test("Solana token: a cleaned first block still uses the signature-history probe as the wall", async function () {
+  var wall = NOWS - 36 * 3600;
+  var stc = Object.assign({}, STC_STUB, { checkToken: async function () {
+    var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.age = { status: "approximate", age_seconds: 36 * 3600 - 600, age_text: "1d 11h",
+      oldest_block_time: new Date((wall + 600) * 1000).toISOString().slice(0, 19) + "Z" };
+    return r;
+  } });
+  var Eng = solEngine(stc);
+  var t = mintTable();
+  t.getFirstAvailableBlock = 100;
+  t.getBlockTime = { __error: { code: -32001, message: "Block 100 cleaned up, does not exist on node. First available block: 120" } };
+  t["getSignaturesForAddress:" + Eng.SIG_HISTORY_PROBE] = [
+    { signature: "new", blockTime: wall + 2000 },
+    { signature: "old", blockTime: wall }
+  ];
+  var f = await Eng.inspect(D.detect(USDC, U), opts(t));
+  assert.strictEqual(f.facts.token.age.history_truncated, true);
+  assert.strictEqual(f.facts.token.age.rpc_signature_probe_complete, true);
+  assert.ok(!(f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+  assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "info");
+});
+test("Solana token: a mint younger than the signature wall is still flagged as new", async function () {
+  var wall = NOWS - 36 * 3600;
+  var stc = Object.assign({}, STC_STUB, { checkToken: async function () {
+    var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.age = { status: "approximate", age_seconds: 12 * 3600, age_text: "12h 0m",
+      oldest_block_time: new Date((NOWS - 12 * 3600) * 1000).toISOString().slice(0, 19) + "Z" };
+    return r;
+  } });
+  var Eng = solEngine(stc);
+  var t = mintTable();
+  t.getFirstAvailableBlock = 100;
+  t.getBlockTime = wall;
+  t["getSignaturesForAddress:" + Eng.SIG_HISTORY_PROBE] = [{ signature: "old", blockTime: wall }];
+  var f = await Eng.inspect(D.detect(USDC, U), opts(t));
+  assert.ok(!f.facts.token.age.history_truncated);
+  assert.ok((f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+  assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "flag");
+});
 
 // ---------------------------------------------------------------- holder providers
 test("holder providers: pluggable, keyless only, 'none' is never a pass", async function () {

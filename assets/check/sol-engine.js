@@ -18,7 +18,9 @@
   var DEFAULT_RPC_URL = "https://solana-rpc.publicnode.com";
   var READ_METHODS = ["getAccountInfo", "getMultipleAccounts", "getTokenLargestAccounts", "getSignaturesForAddress",
     "getBalance", "getTransaction", "getSlot", "getFirstAvailableBlock", "getBlockTime"];
-  var HISTORY_WALL_SECS = 3 * 3600; // if the oldest signature sits this close to the node's first stored block, the RPC has likely pruned older history
+  var HISTORY_WALL_SECS = 3 * 3600; // if the oldest signature sits this close to the node's signature or block wall, older history has likely been pruned
+  // Long-lived Metaplex metadata account (USDC). One page of its signatures often reaches this node's signature wall.
+  var SIG_HISTORY_PROBE = "5x38Kp4hvdomTCnCrAny4UtMUt5rQBdB6px2K1Ui45Wq";
   var P = {
     SYSTEM: "11111111111111111111111111111111",
     TOKEN: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
@@ -96,29 +98,69 @@
   function errText(e) { return String((e && e.message) || e || "error").slice(0, 200); }
   function isoFromUnix(sec) { return new Date(sec * 1000).toISOString().slice(0, 19) + "Z"; }
 
+  function nearWall(oldest, wall) {
+    return oldest != null && typeof wall === "number" && isFinite(wall) && oldest >= wall - 60 && (oldest - wall) < HISTORY_WALL_SECS;
+  }
+  function oldestFromAge(age, nowSec) {
+    if (typeof age.oldest_block_time === "string") {
+      var ms = Date.parse(age.oldest_block_time);
+      if (!isNaN(ms)) return ms / 1000;
+    }
+    if (typeof age.age_seconds === "number") return nowSec - age.age_seconds;
+    return null;
+  }
+
+  /** The node's first stored block can be cleaned between reads; retry and try a slightly later slot. */
+  async function blockHistoryWall(r, age) {
+    var lastSlot = null;
+    for (var i = 0; i < 3; i++) {
+      try {
+        var slot = await r.call("getFirstAvailableBlock", []);
+        if (typeof slot === "string" && /^\d+$/.test(slot)) slot = Number(slot);
+        if (typeof slot !== "number" || !isFinite(slot)) continue;
+        lastSlot = slot;
+        age.rpc_first_available_slot = slot;
+        var bt = null;
+        try { bt = await r.call("getBlockTime", [slot]); } catch (e) { bt = null; }
+        if (typeof bt !== "number" || !isFinite(bt)) {
+          try { bt = await r.call("getBlockTime", [slot + 64]); } catch (e) { bt = null; }
+        }
+        if (typeof bt === "number" && isFinite(bt)) {
+          age.rpc_history_from = isoFromUnix(bt);
+          return bt;
+        }
+      } catch (e) { /* try again; the wall slot moves as the node prunes */ }
+    }
+    return null;
+  }
+
+  /** How far back this RPC still keeps signatures, measured on a long-lived, short-history account. */
+  async function signatureHistoryWall(r, age) {
+    try {
+      var sigs = await r.call("getSignaturesForAddress", [SIG_HISTORY_PROBE, { limit: 1000, commitment: "finalized" }]);
+      if (!Array.isArray(sigs) || !sigs.length) return null;
+      var last = sigs[sigs.length - 1];
+      var t = last && last.blockTime;
+      if (typeof t !== "number" || !isFinite(t)) return null;
+      age.rpc_signature_history_from = isoFromUnix(t);
+      age.rpc_signature_probe_complete = sigs.length < 1000;
+      // A complete page on this long-lived account is the node's signature wall
+      // (or the account's true start, which is years earlier). A full page only
+      // says history goes at least this far, so it is not used as a wall.
+      if (sigs.length < 1000) return t;
+      return null;
+    } catch (e) { return null; }
+  }
+
   /** Mark age.history_truncated when the oldest signature sits against the RPC's stored-history wall.
    *  Optional: a failed read leaves the Token Check age as it is, and never turns a missing age into a pass. */
   async function annotateAge(r, rep, nowSec) {
     if (!rep || !rep.age) return;
     var age = rep.age;
-    try {
-      var slot = await r.call("getFirstAvailableBlock", []);
-      if (typeof slot === "string" && /^\d+$/.test(slot)) slot = Number(slot);
-      if (typeof slot !== "number" || !isFinite(slot)) return;
-      age.rpc_first_available_slot = slot;
-      var wall = null;
-      try { wall = await r.call("getBlockTime", [slot]); } catch (e) { wall = null; }
-      if (typeof wall === "number" && isFinite(wall)) age.rpc_history_from = isoFromUnix(wall);
-      var oldest = null;
-      if (typeof age.oldest_block_time === "string") {
-        var ms = Date.parse(age.oldest_block_time);
-        if (!isNaN(ms)) oldest = ms / 1000;
-      }
-      if (oldest == null && typeof age.age_seconds === "number") oldest = nowSec - age.age_seconds;
-      if (oldest != null && typeof wall === "number" && oldest >= wall - 60 && (oldest - wall) < HISTORY_WALL_SECS) {
-        age.history_truncated = true;
-      }
-    } catch (e) { /* annotation is optional */ }
+    var oldest = oldestFromAge(age, nowSec);
+    var blockWall = await blockHistoryWall(r, age);
+    var sigWall = await signatureHistoryWall(r, age);
+    if (nearWall(oldest, blockWall) || nearWall(oldest, sigWall)) age.history_truncated = true;
     if (age.history_truncated && Array.isArray(rep.flags)) {
       rep.flags = rep.flags.filter(function (x) { return x.id !== "NEW_TOKEN" && x.id !== "RECENT_TOKEN"; });
     }
@@ -373,5 +415,6 @@
   }
 
   return { DEFAULT_RPC_URL: DEFAULT_RPC_URL, READ_METHODS: READ_METHODS, PROGRAMS: P, SIG_WINDOW: SIG_WINDOW,
+           SIG_HISTORY_PROBE: SIG_HISTORY_PROBE, HISTORY_WALL_SECS: HISTORY_WALL_SECS,
            Reader: Reader, RpcError: RpcError, inspect: inspect, txFacts: txFacts, onCurve: onCurve };
 });
