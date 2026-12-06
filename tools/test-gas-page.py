@@ -32,7 +32,7 @@ class Shell(unittest.TestCase):
 
     def test_scripts_in_order_and_cache_busted(self):
         srcs = re.findall(r'<script src="([^"]+)"', PAGE)
-        want = ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/gas/gas-engine.js?v=g2", "/gas/app.js?v=g2"]
+        want = ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/gas/gas-engine.js?v=g2", "/gas/app.js?v=g3"]
         self.assertEqual([s for s in srcs if s in want], want)
         for s in want:
             p = s.split("?")[0]
@@ -40,7 +40,14 @@ class Shell(unittest.TestCase):
                 self.assertTrue((ROOT / p.lstrip("/")).is_file(), s)
         # the shared detect.js keeps the version the Check page uses
         self.assertIn('<script src="/assets/check/detect.js?v=c2" defer></script>', (ROOT / "check" / "index.html").read_text(encoding="utf-8"))
-        self.assertIn('<link rel="stylesheet" href="/assets/gas/gas.css?v=g2">', PAGE)
+        self.assertIn('<link rel="stylesheet" href="/assets/gas/gas.css?v=g3">', PAGE)
+        self.assertIn('class="gc-toolbar"', PAGE)
+        # Read again sits outside the chain group, so it is not a fifth chain button in the 2x2 grid.
+        import re as _re
+        m = _re.search(r'<div class="gc-chains"[^>]*>(.*?)</div>', PAGE, _re.S)
+        self.assertIsNotNone(m)
+        self.assertNotIn("gc-refresh", m.group(1))
+        self.assertIn('id="gc-refresh"', PAGE)
 
     def test_head_and_headings(self):
         self.assertEqual(PAGE.count("<h1"), 1)

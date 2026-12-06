@@ -41,7 +41,7 @@
       dl.appendChild(stat("Priority fee, 90th", G.fmtInt(f.p90), "micro-lamports per compute unit"));
       dl.appendChild(stat("Priority fee, highest", G.fmtInt(f.max), "micro-lamports per compute unit"));
     } else {
-      dl.appendChild(stat("Base fee, next block", G.gwei(f.base_fee_next_wei), "gwei per gas, set by the network"));
+      dl.appendChild(stat("Base fee,\nnext block", G.gwei(f.base_fee_next_wei), "gwei per gas, set by the network"));
       dl.appendChild(stat("Node gas price", G.gwei(f.gas_price_wei), "gwei per gas, what the node suggests"));
       dl.appendChild(stat("Tip, median", G.gwei(f.tip_p50_wei), "gwei per gas, last " + f.blocks + " blocks"));
       dl.appendChild(stat("Tip, 75th", G.gwei(f.tip_p75_wei), "gwei per gas, last " + f.blocks + " blocks"));
