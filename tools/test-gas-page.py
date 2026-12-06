@@ -24,15 +24,15 @@ def text_of(rel, src):
 class Shell(unittest.TestCase):
     def test_csp_reads_only_the_two_rpcs(self):
         csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', PAGE).group(1)
-        self.assertIn("connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://cloudflareinsights.com;", csp)
-        self.assertNotIn("check-api", csp)          # no Worker route is used by this page
+        self.assertIn("connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://check-api.solwhalelabs.com https://cloudflareinsights.com;", csp)
+        self.assertIn("check-api.solwhalelabs.com", csp)
         self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
         self.assertIn("default-src 'none'", csp)
         self.assertIn("form-action 'none'", csp)
 
     def test_scripts_in_order_and_cache_busted(self):
         srcs = re.findall(r'<script src="([^"]+)"', PAGE)
-        want = ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/gas/gas-engine.js?v=g1", "/gas/app.js?v=g1"]
+        want = ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/gas/gas-engine.js?v=g2", "/gas/app.js?v=g2"]
         self.assertEqual([s for s in srcs if s in want], want)
         for s in want:
             p = s.split("?")[0]
@@ -40,7 +40,7 @@ class Shell(unittest.TestCase):
                 self.assertTrue((ROOT / p.lstrip("/")).is_file(), s)
         # the shared detect.js keeps the version the Check page uses
         self.assertIn('<script src="/assets/check/detect.js?v=c2" defer></script>', (ROOT / "check" / "index.html").read_text(encoding="utf-8"))
-        self.assertIn('<link rel="stylesheet" href="/assets/gas/gas.css?v=g1">', PAGE)
+        self.assertIn('<link rel="stylesheet" href="/assets/gas/gas.css?v=g2">', PAGE)
 
     def test_head_and_headings(self):
         self.assertEqual(PAGE.count("<h1"), 1)
@@ -48,7 +48,8 @@ class Shell(unittest.TestCase):
         self.assertIn('<meta property="og:url" content="https://solwhalelabs.com/gas/">', PAGE)
         self.assertIn("Read-only: no wallet, no signing, no price data. Nothing you type is stored.", PAGE)
         self.assertIn('href="/privacy/#lookups"', PAGE)
-        self.assertIn("This page reads Solana and Base. It does not read Ethereum or Robinhood Chain.", PAGE)
+        self.assertIn("An Arbitrum Layer-2 that posts its data to Ethereum as blobs", PAGE)
+        self.assertNotIn("It does not read Ethereum or Robinhood Chain", PAGE)
         self.assertEqual(len(re.findall(r"<input ", PAGE)), 1)     # the optional account box; the rest are built by the script
         self.assertNotIn(' style="', PAGE)
         self.assertEqual(len(re.findall(r"(?i)not financial advice", re.sub(r"<!--.*?-->", "", PAGE, flags=re.S))), 1)   # the footer's, once
@@ -76,14 +77,20 @@ class Wording(unittest.TestCase):
     def test_privacy_terms_sources_roadmap_cover_the_page(self):
         p = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
         self.assertIn("The Gas Fee Calculator runs in your browser and reads only fee data.", p)
+        self.assertIn("For Ethereum and Robinhood Chain the same two fee reads go to our Worker at check-api.solwhalelabs.com", p)
         self.assertIn("If you type an account address to read the fees paid near it, that address goes to PublicNode with the request.", p)
         self.assertIn("Nothing goes to our server", p)
+        self.assertIn("The Worker keeps that fee answer for 12 seconds so a repeat read needs no new call; it holds no address or visitor detail.", p)
+        self.assertIn("the Gas Fee Calculator's two fee reads are, for 12 seconds, and they carry no address", p)
         t = (ROOT / "terms" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<p id="gas">The Gas Fee Calculator (/gas/)', t)
+        self.assertIn("On Robinhood Chain the estimate uses L2 execution sizes only", t)
         self.assertIn("An estimate is not a quote", t)
         s = (ROOT / "sources" / "index.html").read_text(encoding="utf-8")
         self.assertIn("getRecentPrioritizationFees", s)
         self.assertIn("eth_feeHistory", s)
+        self.assertIn("keeps each answer for 12 seconds", s)
+        self.assertIn("keeps each answer for 12 seconds", PAGE)
         r = (ROOT / "roadmap" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<a href="/gas/">Open the Gas Fee Calculator</a>', r)
 

@@ -8,7 +8,7 @@
   if (!out || !status) return;
   if (!G) { status.textContent = "Part of this page did not load. Reload the page to try again."; status.className = "gc-status fine err"; return; }
 
-  var HOSTS = { "solana-rpc.publicnode.com": "PublicNode (Solana)", "mainnet.base.org": "Base's own node" };
+  var HOSTS = { "solana-rpc.publicnode.com": "PublicNode (Solana)", "mainnet.base.org": "Base's own node", "check-api.solwhalelabs.com": "SolWhale Labs' lookup service" };
   var state = { chain: "solana", level: "p75", price: "", account: null, facts: null, units: { solana: {}, base: {} }, run: 0 };
   var view = null;   // the nodes the estimate part updates in place
 
@@ -52,12 +52,16 @@
     var src = "Read at " + when.toLocaleTimeString() + " (your device's time) from " + (HOSTS[f.rpc_host] || "the data source") + ", " + f.rpc_calls + " requests. ";
     if (f.chain === "solana") {
       src += "Window: " + f.slots + " recent slots" + (f.account ? " where " + short(f.account) + " was used" : "") + "; " + f.nonzero + " of them had a priority fee above zero.";
-    } else {
+    } else if (f.chain === "base") {
       src += "Base also charges a separate fee for posting the transaction to Ethereum. It is not included.";
+    } else if (f.chain === "robinhood") {
+      src += "Robinhood Chain also charges an L1 data fee for posting the transaction to Ethereum, bundled into the gas used. It is not included in the assumed sizes below.";
+    } else {
+      src += "On Ethereum this is the network fee (base fee plus tip) at the sizes below.";
     }
     card.appendChild(el("p", "gc-meta fine", src));
     if (f.chain === "solana" && f.p50 === 0 && !f.account)
-      card.appendChild(el("p", "gc-gap", "A median of zero means the lowest-paying transaction in most recent slots paid no priority fee. It does not mean a busy pool or a popular mint works without one. Type its address above to read the fees paid near it."));
+      card.appendChild(el("p", "gc-gap", "A median of 0 means that in at least half of these slots the lowest-paying transaction paid no priority fee, so this window says little about busy times. Busy pools and popular mints can need a priority fee. Type an address above to read the fees paid near it."));
     return card;
   }
 
@@ -105,10 +109,14 @@
       rows[a.id] = { total: total, sub: sub, fiat: fiat };
     });
     card.appendChild(ul);
-    var rent = null;
     if (f.chain === "solana" && f.token_account_rent_lamports) {
-      rent = el("p", "gc-gap gc-rent", "If the person you send a token to has no account for it, the transfer also locks " + G.fmtInt(f.token_account_rent_lamports) + " lamports (" + G.lamportsToSol(f.token_account_rent_lamports) + " SOL) as rent in the new account. It comes back when the account is closed. It is not part of the totals above.");
-      card.appendChild(rent);
+      card.appendChild(el("p", "gc-gap gc-rent", "If the person you send a token to has no account for it, the transfer also locks " + G.fmtInt(f.token_account_rent_lamports) + " lamports (" + G.lamportsToSol(f.token_account_rent_lamports) + " SOL) as rent in the new account. It comes back when the account is closed. It is not part of the totals above."));
+    }
+    if (f.chain === "base") {
+      card.appendChild(el("p", "gc-gap", "Base's separate Ethereum posting fee is not included."));
+    }
+    if (f.chain === "robinhood") {
+      card.appendChild(el("p", "gc-gap", "The L1 data fee for posting the transaction to Ethereum is not included. It is bundled into the gas a transaction actually uses; the sizes above are L2 execution sizes only."));
     }
     view = { rows: rows, card: card };
     return card;

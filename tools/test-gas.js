@@ -101,13 +101,20 @@ var FH = { oldestBlock: "0x10", baseFeePerGas: ["0x64", "0x6e", "0x78", "0x82"],
     log.forEach(function (x) { assert.strictEqual(x.url, "https://mainnet.base.org"); assert.strictEqual(x.init.credentials, "omit"); });
     assert.deepStrictEqual(log.filter(function (x) { return x.body.method === "eth_feeHistory"; })[0].body.params, ["0xa", "latest", [50, 75, 90]]);
   });
-  await t("readEvm: only chains in the table; bad answers are errors", async function () {
-    await assert.rejects(G.readEvm("ethereum", { fetch: net({}, []) }), /Unknown chain/);
-    await assert.rejects(G.readEvm("robinhood", { fetch: net({}, []) }), /Unknown chain/);
+  await t("readEvm: Ethereum and Robinhood Chain go to the lookup service, never to Alchemy directly", async function () {
+    var log = [];
+    var f = await G.readEvm("ethereum", { fetch: net({ eth_gasPrice: "0x5b9d7a", eth_feeHistory: FH }, log) });
+    assert.strictEqual(f.chain, "ethereum"); assert.strictEqual(f.chain_id, 1); assert.strictEqual(f.rpc_host, "check-api.solwhalelabs.com");
+    log.forEach(function (x) { assert.strictEqual(x.url, "https://check-api.solwhalelabs.com/v1/evm/rpc?chain=ethereum"); });
+    var log2 = [];
+    var f2 = await G.readEvm("robinhood", { fetch: net({ eth_gasPrice: "0x1", eth_feeHistory: FH }, log2), workerBase: "https://lookup.example.test/" });
+    assert.strictEqual(f2.chain, "robinhood"); assert.strictEqual(f2.chain_id, 4663);
+    log2.forEach(function (x) { assert.strictEqual(x.url, "https://lookup.example.test/v1/evm/rpc?chain=robinhood"); });
+    await assert.rejects(G.readEvm("polygon", { fetch: net({}, []) }), /Unknown chain/);
     await assert.rejects(G.readEvm("base", { fetch: net({ eth_gasPrice: "nope", eth_feeHistory: FH }, []) }), /could not read/);
     await assert.rejects(G.readEvm("base", { fetch: net({ eth_gasPrice: "0x1", eth_feeHistory: { baseFeePerGas: ["0x1", "0x2"] } }, []) }), /could not read/);
     await assert.rejects(G.readEvm("base", { fetch: net({ eth_gasPrice: { __status: 500 }, eth_feeHistory: FH }, []) }), /HTTP 500/);
-    assert.deepStrictEqual(G.ORDER, ["solana", "base"]); assert.deepStrictEqual(Object.keys(G.CHAINS), ["solana", "base"]);
+    assert.deepStrictEqual(G.ORDER, ["solana", "base", "ethereum", "robinhood"]); assert.deepStrictEqual(Object.keys(G.CHAINS), ["solana", "base", "ethereum", "robinhood"]);
   });
   await t("estimateEvm: gas x (next base fee + tip), exact", function () {
     var f = { chain: "base", base_fee_next_wei: "5000000", tip_p50_wei: "1000000", tip_p75_wei: "2000000", tip_p90_wei: "6000000" };
@@ -139,7 +146,7 @@ var FH = { oldestBlock: "0x10", baseFeePerGas: ["0x64", "0x6e", "0x78", "0x82"],
       var src = fs.readFileSync(path.join(ROOT, rel), "utf8");
       assert.ok(!/coingecko|coinmarketcap|binance|pyth|jup\.ag|price\.jup|api\.coin|usd|\$\{?price|eur\b/i.test(src.replace(/<script type="application\/ld\+json">.*<\/script>/, "")), rel);
       var hosts = (src.match(/https?:\/\/[a-z0-9.-]+/gi) || []).filter(function (h) { return !/solwhalelabs\.com|schema\.org|static\.cloudflareinsights|cloudflareinsights\.com|github\.com|x\.com|t\.me|instagram|youtube|hashnode|medium\.com|gumroad|w3\.org/.test(h); });
-      hosts.forEach(function (h) { assert.ok(/solana-rpc\.publicnode\.com|mainnet\.base\.org/.test(h), rel + " " + h); });
+      hosts.forEach(function (h) { assert.ok(/solana-rpc\.publicnode\.com|mainnet\.base\.org|check-api\.solwhalelabs\.com/.test(h), rel + " " + h); });
     });
     assert.ok(!/\bfetch\(/.test(fs.readFileSync(path.join(ROOT, "gas/app.js"), "utf8")), "the page script reads only through the engine");
     assert.ok(!/localStorage|sessionStorage|document\.cookie|indexedDB/.test(fs.readFileSync(path.join(ROOT, "gas/app.js"), "utf8")), "nothing is stored");

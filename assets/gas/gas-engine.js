@@ -3,8 +3,8 @@
  * PublicNode's Solana RPC, and on Base (eth_gasPrice and eth_feeHistory) from Base's own RPC. Both reads go straight from the
  * visitor's browser. Nothing here asks a price source for anything: every amount is in the chain's own units (lamports and
  * SOL, wei, gwei and ETH). A fiat figure exists only if the visitor types their own price (see fiatText).
- * Ethereum and Robinhood Chain are not in CHAINS: eth_gasPrice and eth_feeHistory are not on the Worker's read list yet
- * (see the review note). Adding a chain here is one more entry in EVM_CHAINS.
+ * Ethereum and Robinhood Chain are read through the SolWhale Labs Worker (POST /v1/evm/rpc?chain=ethereum|robinhood),
+ * which holds the provider key as a Worker secret and relays only these two fee reads; no key is in this file.
  * Works in a browser (window.SWLGas) and in node (module.exports). Pass { fetch } to use a stand-in network.
  */
 (function (root, factory) {
@@ -37,16 +37,34 @@
   };
   var EVM_CHAINS = {
     base: {
-      key: "base", name: "Base", id: 8453, unit: "ETH", decimals: 18, rpc: "https://mainnet.base.org", unitsName: "gas", maxUnits: 30000000,
+      key: "base", name: "Base", id: 8453, unit: "ETH", decimals: 18, via: "browser", rpc: "https://mainnet.base.org", unitsName: "gas", maxUnits: 30000000,
       actions: [
         { id: "transfer", name: "Send ETH", units: 21000, hint: "A plain ETH transfer uses exactly 21,000 gas." },
         { id: "token", name: "Send a token", units: 65000, hint: "A token transfer often uses 45,000 to 65,000 gas." },
         { id: "swap", name: "Swap on a DEX", units: 180000, hint: "A swap through a DEX router often uses 120,000 to 250,000 gas." }
       ]
+    },
+    ethereum: {
+      key: "ethereum", name: "Ethereum", id: 1, unit: "ETH", decimals: 18, via: "worker", unitsName: "gas", maxUnits: 30000000,
+      actions: [
+        { id: "transfer", name: "Send ETH", units: 21000, hint: "A plain ETH transfer uses exactly 21,000 gas." },
+        { id: "token", name: "Send a token", units: 65000, hint: "A token transfer often uses 45,000 to 65,000 gas." },
+        { id: "swap", name: "Swap on a DEX", units: 180000, hint: "A swap through a DEX router often uses 120,000 to 250,000 gas." }
+      ]
+    },
+    robinhood: {
+      key: "robinhood", name: "Robinhood Chain", id: 4663, unit: "ETH", decimals: 18, via: "worker", unitsName: "gas", maxUnits: 30000000,
+      actions: [
+        { id: "transfer", name: "Send ETH", units: 21000, hint: "A plain ETH transfer uses 21,000 gas for L2 execution. The L1 data fee is not included." },
+        { id: "token", name: "Send a token", units: 65000, hint: "A token transfer often uses 45,000 to 65,000 gas for L2 execution. The L1 data fee is not included." },
+        { id: "swap", name: "Swap on a DEX", units: 180000, hint: "A swap through a DEX router often uses 120,000 to 250,000 gas for L2 execution. The L1 data fee is not included." }
+      ]
     }
   };
-  var CHAINS = { solana: SOLANA, base: EVM_CHAINS.base };
-  var ORDER = ["solana", "base"];
+  var CHAINS = { solana: SOLANA, base: EVM_CHAINS.base, ethereum: EVM_CHAINS.ethereum, robinhood: EVM_CHAINS.robinhood };
+  var ORDER = ["solana", "base", "ethereum", "robinhood"];
+  // Must match CHECK_WORKER_BASE in assets/check/holders.js and this page's connect-src. No key is stored here.
+  var WORKER_BASE = "https://check-api.solwhalelabs.com";
 
   // ---- small helpers -------------------------------------------------------------------------------
   function hostOf(url) { try { return new URL(url).hostname; } catch (e) { return ""; } }
@@ -156,12 +174,22 @@
     return out;
   }
 
-  /** readEvm(chainKey, { fetch, rpcUrl }) -> facts. */
+  function evmUrl(c, o) {
+    if (o.rpcUrl) return o.rpcUrl;
+    if (c.via === "worker") {
+      var b = String(o.workerBase != null ? o.workerBase : WORKER_BASE).replace(/\/+$/, "");
+      if (!b) throw new Error("The lookup service for " + c.name + " is not set up.");
+      return b + "/v1/evm/rpc?chain=" + c.key;
+    }
+    return c.rpc;
+  }
+
+  /** readEvm(chainKey, { fetch, rpcUrl, workerBase }) -> facts. */
   function readEvm(chainKey, o) {
     o = o || {};
     var c = EVM_CHAINS[chainKey];
     if (!c) return Promise.reject(new Error("Unknown chain: " + String(chainKey).slice(0, 20)));
-    var url = o.rpcUrl || c.rpc;
+    var url = evmUrl(c, o);
     var call = Caller(url, ["eth_gasPrice", "eth_feeHistory"], o.fetch);
     return Promise.all([call("eth_gasPrice", []), call("eth_feeHistory", ["0x" + FEE_BLOCKS.toString(16), "latest", PERCENTILES])]).then(function (r) {
       var gp = hexBig(r[0]);

@@ -3,35 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://check-api.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Gas Fee Calculator: Solana and Base Fees | SolWhale Labs</title>
-<meta name="description" content="Read the current network fee on Solana and Base, and estimate a transfer, token transfer or swap in the chain's own units. Read-only, no price data.">
+<title>Gas Fee Calculator: Solana and EVM Fees | SolWhale Labs</title>
+<meta name="description" content="Read the current network fee on Solana, Base, Ethereum and Robinhood Chain, and estimate a transfer or swap in native units. Read-only, no price data.">
 <link rel="canonical" href="https://solwhalelabs.com/gas/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Gas Fee Calculator: Solana and Base fees | SolWhale Labs">
-<meta property="og:description" content="Current network fees on Solana and Base, with estimates for a transfer, a token transfer and a swap in lamports, SOL, gwei and ETH. Read-only, no price data.">
+<meta property="og:title" content="Gas Fee Calculator: Solana and EVM fees | SolWhale Labs">
+<meta property="og:description" content="Current network fees on Solana, Base, Ethereum and Robinhood Chain, with estimates in the chain's own units. Read-only, no price data.">
 <meta property="og:url" content="https://solwhalelabs.com/gas/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SolWhale Labs Gas Fee Calculator: network fees on Solana and Base">
+<meta property="og:image:alt" content="SolWhale Labs Gas Fee Calculator: network fees on Solana and EVM chains">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
-<meta name="twitter:title" content="Gas Fee Calculator: Solana and Base fees | SolWhale Labs">
-<meta name="twitter:description" content="Current network fees on Solana and Base, with estimates for a transfer, a token transfer and a swap in lamports, SOL, gwei and ETH. Read-only, no price data.">
+<meta name="twitter:title" content="Gas Fee Calculator: Solana and EVM fees | SolWhale Labs">
+<meta name="twitter:description" content="Current network fees on Solana, Base, Ethereum and Robinhood Chain, with estimates in the chain's own units. Read-only, no price data.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
-<meta name="twitter:image:alt" content="SolWhale Labs Gas Fee Calculator: network fees on Solana and Base">
+<meta name="twitter:image:alt" content="SolWhale Labs Gas Fee Calculator: network fees on Solana and EVM chains">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/gas/gas.css?v=g1">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Labs Gas Fee Calculator","url":"https://solwhalelabs.com/gas/","description":"Reads the current network fee on Solana and Base and estimates a transfer, a token transfer and a swap in the chain's own units. Read-only; no signing; no price data.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<link rel="stylesheet" href="/assets/gas/gas.css?v=g2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Labs Gas Fee Calculator","url":"https://solwhalelabs.com/gas/","description":"Reads the current network fee on Solana, Base, Ethereum and Robinhood Chain and estimates a transfer, a token transfer and a swap in the chain's own units. Read-only; no signing; no price data.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -107,10 +107,12 @@
   <div class="wrap">
     <span class="kicker">Gas Fee Calculator</span>
     <h1 id="gc-title">What does a transaction <span class="grad">cost right now?</span></h1>
-    <p class="rf-lead">The network fee on Solana and Base, read from the chain when you open this page, and what a transfer, a token transfer and a swap would cost at that fee.</p>
+    <p class="rf-lead">The network fee on Solana, Base, Ethereum and Robinhood Chain, read when you open this page, and what a transfer, a token transfer and a swap would cost at that fee.</p>
     <div class="gc-chains" role="group" aria-label="Chain">
       <button class="btn btn-outline gc-chain" type="button" data-gc-chain="solana" aria-pressed="true">Solana</button>
       <button class="btn btn-outline gc-chain" type="button" data-gc-chain="base" aria-pressed="false">Base</button>
+      <button class="btn btn-outline gc-chain" type="button" data-gc-chain="ethereum" aria-pressed="false">Ethereum</button>
+      <button class="btn btn-outline gc-chain" type="button" data-gc-chain="robinhood" aria-pressed="false">Robinhood Chain</button>
       <button class="btn btn-secondary gc-refresh" type="button" id="gc-refresh">Read again</button>
     </div>
     <form class="paste-box gc-acct" id="gc-acct-form" novalidate hidden>
@@ -132,12 +134,13 @@
       <ul class="rf-list">
         <li><strong>Solana.</strong> A transaction pays 5,000 lamports for each signature, a rate set by the Solana protocol, plus an optional priority fee. The priority fee is the price per compute unit (in micro-lamports, millionths of a lamport) times the compute-unit limit the transaction asks for. This page reads about the last 150 slots with <code>getRecentPrioritizationFees</code>; each slot reports the lowest priority fee seen in it, so the median over all slots is often zero. Type an account above to read the slots where that account was used.</li>
         <li><strong>Base.</strong> A transaction pays gas used times (base fee plus tip). This page reads the next block&rsquo;s base fee and the tips paid in the last 10 blocks with <code>eth_feeHistory</code>, and the node&rsquo;s own gas price with <code>eth_gasPrice</code>. Base also charges a separate fee for posting the transaction to Ethereum. That fee is not included here.</li>
+        <li><strong>Ethereum.</strong> The same reads as Base, through SolWhale Labs&rsquo; lookup service, which keeps each answer for 12 seconds, so a figure can be up to 12 seconds older than the node. On Ethereum the figure is the full network fee (base fee plus tip) at the sizes above. It does not include builder tips or exchange fees.</li>
+        <li><strong>Robinhood Chain.</strong> An Arbitrum Layer-2 that posts its data to Ethereum as blobs, with ETH as the gas token. A fee has two parts, both paid as gas: the L2 execution fee (gas used times the L2 gas price) and an L1 data fee for posting the transaction to Ethereum, which varies with Ethereum congestion and with the size of the call data (Robinhood&rsquo;s Gas &amp; Fees page, read 6 Dec 2026). This page reads the L2 gas price and tip through the lookup service. The assumed gas figures are L2 execution sizes and do not include the extra gas that covers the L1 data fee. Wallet fee previews and <code>eth_estimateGas</code> include both; this page does not call <code>eth_estimateGas</code>. Arrival time, not the tip, decides order on this chain, so the tip is often zero.</li>
         <li><strong>Levels.</strong> Median, 75th and 90th percentile are points in the fees the network took recently. They are not a promise that a transaction paying that much will be included.</li>
         <li><strong>Sizes.</strong> The compute units and gas for each action are assumptions. A real transaction can use more or less. Change a number and the estimate follows.</li>
         <li><strong>Not included.</strong> Tips to block builders, exchange or pool fees, price impact and the cost of tokens you swap. Estimates are not quotes.</li>
         <li><strong>Your price.</strong> This page never looks up a price. If you want a figure in your own currency, type the price of one coin yourself.</li>
-        <li><strong>Other chains.</strong> This page reads Solana and Base. It does not read Ethereum or Robinhood Chain.</li>
-      </ul>
+              </ul>
     </div>
     <p class="rf-more"><a href="/check/">Check an address or transaction</a> &middot; <a href="/sources/">Data sources</a></p>
   </div>
@@ -227,8 +230,8 @@
 <!-- swl:footer:end -->
 <script src="/sol-token-check/stc-util.js" defer></script>
 <script src="/assets/check/detect.js?v=c2" defer></script>
-<script src="/assets/gas/gas-engine.js?v=g1" defer></script>
-<script src="/gas/app.js?v=g1" defer></script>
+<script src="/assets/gas/gas-engine.js?v=g2" defer></script>
+<script src="/gas/app.js?v=g2" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
