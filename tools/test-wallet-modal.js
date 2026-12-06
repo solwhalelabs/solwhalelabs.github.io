@@ -87,7 +87,8 @@ t("connect stays address-only: no signing or chain-switch methods in wallet.js",
 
 t("modal copy names both chains and keeps the no-sign line", () => {
   assert.ok(src.includes("Nothing is signed or sent"));
-  assert.ok(src.includes("Solana and Base wallets. Wallet names and logos belong to their owners; SolWhale Labs is not affiliated with them."));
+  assert.ok(src.includes("Solana, Base, Ethereum and Robinhood Chain wallets. Wallet names and logos belong to their owners; SolWhale Labs is not affiliated with them."));
+  assert.ok(src.includes("EVM (Base, Ethereum, Robinhood Chain)"));
   assert.ok(src.includes("Backpack Wallet"));
   assert.ok(src.includes("Detected"));
 });
@@ -155,7 +156,7 @@ t("Detected wallets are listed first, using announced icons, ahead of the catalo
   return Promise.resolve().then(async () => {
     await new Promise((r) => setTimeout(r, 30));
     assert.ok(methods.includes("eth_requestAccounts"), "should call eth_requestAccounts, called " + methods);
-    assert.ok(methods.every((m) => m === "eth_requestAccounts" || m === "eth_accounts"), "unexpected method " + methods);
+    assert.ok(methods.every((m) => m === "eth_requestAccounts" || m === "eth_accounts" || m === "eth_chainId"), "unexpected method " + methods);
   });
 });
 
@@ -187,14 +188,96 @@ t("Open in app drops the page query so a pasted address is not sent, and brand m
     assert.ok(!/q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/.test(h) && !/q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/.test(decoded), "pasted address leaked in " + h);
     assert.ok(/swl-open=/.test(decoded), "missing swl-open in " + h);
   });
-  // A wallet whose name only contains a brand as a substring must not take that brand's logo.
-  const names = (api.catalog || []).map((k) => k.name);
-  assert.ok(names.includes("Backpack Wallet"));
-  assert.ok(!names.includes("Backpack"));
-  const fake = { name: "MyTrustDesk", rdns: "com.example.mytrustdesk" };
-  const byName = names.some((n) => fake.name.toLowerCase().indexOf(n.toLowerCase()) >= 0);
-  // catalogue contains "Trust Wallet"; substring would match "trust" inside MyTrustDesk — we only want exact/rdns
-  assert.ok(src.includes("===n.id||") && src.includes("n.name.toLowerCase()"));
+});
+
+// ---- helpers that boot the real bundle in the mock DOM and open the picker ----
+function bootWallet(ua) {
+  const { window, document } = makeDom();
+  if (ua) window.navigator = { userAgent: ua, maxTouchPoints: 0 };
+  const vm = require("vm");
+  const ctx = { window, document, navigator: window.navigator, localStorage: window.localStorage, location: window.location,
+    console, setTimeout, clearTimeout, setInterval, clearInterval, URL, Event, CustomEvent, EventTarget, HTMLElement: class HTMLElement {} };
+  ctx.window = window; ctx.globalThis = ctx;
+  vm.runInNewContext(src, ctx, { filename: "wallet.js" });
+  const api = ctx.SWLWallet || ctx.window.SWLWallet;
+  const announce = (info, provider) => window.dispatchEvent(new window.CustomEvent("eip6963:announceProvider", { detail: { info, provider } }));
+  return { window, document, api, announce };
+}
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const evmProvider = (methods, chainId, accounts) => ({
+  request: async ({ method }) => {
+    methods.push(method);
+    if (method === "eth_requestAccounts" || method === "eth_accounts") return accounts || ["0x1111111111111111111111111111111111111111"];
+    if (method === "eth_chainId") { if (chainId instanceof Error) throw chainId; return chainId; }
+    throw new Error("blocked " + method);
+  },
+  on() {}, removeListener() {},
+});
+
+t("brand match is exact name or rdns: a lookalike name or rdns does not take another wallet's logo, the real one does", () => {
+  const { document, api, announce } = bootWallet();
+  const noop = { request: async () => [], on() {}, removeListener() {} };
+  announce({ uuid: "a", name: "MyTrustDesk", rdns: "com.example.mytrustdesk" }, Object.assign({}, noop));                 // contains "trust" only as a substring
+  announce({ uuid: "b", name: "Trust Wallet", rdns: "com.trustwallet.app" }, Object.assign({}, noop));                     // real: rdns and name
+  announce({ uuid: "c", name: "Totally New Wallet", rdns: "io.metamask.evil" }, Object.assign({}, noop));                  // rdns that starts like MetaMask's but is not it
+  announce({ uuid: "d", name: "Rabby Wallet Lookalike", rdns: "xyz.rabby" }, Object.assign({}, noop));
+  void api.connect().catch(() => {});
+  const row = (label) => [...document.querySelectorAll("button.swlw-row")].find((b) => (b.getAttribute("aria-label") || "") === "Connect " + label);
+  const logo = (label) => { const img = row(label) && row(label).querySelector("img.swlw-logo"); return img ? img.getAttribute("src") : null; };
+  assert.strictEqual(logo("Trust Wallet"), "/assets/wallets/trust.svg", "the real Trust Wallet takes the local Trust logo");
+  assert.strictEqual(logo("MyTrustDesk"), null, "a name that only contains Trust must not take the Trust logo");
+  assert.ok(row("MyTrustDesk").querySelector("span.swlw-initial"), "it falls back to the letter tile");
+  assert.strictEqual(logo("Rabby Wallet Lookalike"), null);
+  // rdns must equal a listed id: "io.metamask.evil" is not MetaMask, so it gets no MetaMask logo and keeps its own name.
+  assert.ok(row("Totally New Wallet"), "the row keeps the name the wallet announced");
+  assert.strictEqual(logo("Totally New Wallet"), null);
+});
+
+t("modal groups: Solana, then EVM (Base, Ethereum, Robinhood Chain); footer names all four chains and keeps the not-affiliated sentence", () => {
+  const { document, api } = bootWallet();
+  void api.connect().catch(() => {});
+  const labels = [...document.querySelectorAll(".swlw-label")].map((el) => el.textContent);
+  assert.strictEqual(JSON.stringify(labels), JSON.stringify(["Solana", "EVM (Base, Ethereum, Robinhood Chain)"]));
+  assert.ok(!labels.includes("Base"), "the old Base-only group is gone");
+  const foot = document.querySelector(".swlw-foot");
+  assert.strictEqual(foot.textContent, "Solana, Base, Ethereum and Robinhood Chain wallets. Wallet names and logos belong to their owners; SolWhale Labs is not affiliated with them.");
+  const evmNames = (api.catalog || []).filter((k) => k.chain === "evm").map((k) => k.name);
+  assert.strictEqual(JSON.stringify(evmNames), JSON.stringify(["MetaMask", "Trust Wallet", "Rabby", "Bitget Wallet"]));
+});
+
+t("Robinhood Wallet is not in the catalog: no documented deep link or EIP-6963 id from Robinhood", () => {
+  const names = bootWallet().api.catalog.map((k) => k.name.toLowerCase());
+  assert.ok(!names.some((n) => /robinhood/.test(n)));
+  assert.ok(!/robinhood-wallet:\/\//i.test(src) && !/com\.robinhood/i.test(src), "no guessed deep link or rdns");
+  assert.ok(!/robinhood\.com/i.test(src.replace(/docs\.robinhood\.com\/chain\/connecting/g, "")), "no Robinhood wallet link");
+});
+
+t("EVM connect shows which network the wallet is on from eth_chainId, and sends nothing else: no switch, no add, no signing", async () => {
+  const cases = [["0x1", "Ethereum"], ["0x2105", "Base"], ["0x1237", "Robinhood Chain"], ["0x89", "other network"], ["0x00000001", "Ethereum"]];
+  for (const [hex, want] of cases) {
+    const methods = [];
+    const { document, api, announce } = bootWallet();
+    announce({ uuid: "u", name: "MetaMask", rdns: "io.metamask" }, evmProvider(methods, hex));
+    void api.connect().catch(() => {});
+    [...document.querySelectorAll("button.swlw-row")].find((b) => /MetaMask/.test(b.getAttribute("aria-label") || "")).click();
+    await sleep(40);
+    const st = document.querySelector(".swlw-status").textContent;
+    assert.ok(st.indexOf("Network: " + want + ".") >= 0, hex + " -> " + st);
+    assert.strictEqual(api.getWallet().network, want);
+    assert.strictEqual(JSON.stringify(methods), JSON.stringify(["eth_requestAccounts", "eth_chainId"]), "only the address and the chain id are asked for");
+  }
+  // A wallet that cannot answer eth_chainId still connects, with no network shown.
+  const methods = [];
+  const { document, api, announce } = bootWallet();
+  announce({ uuid: "u", name: "MetaMask", rdns: "io.metamask" }, evmProvider(methods, new Error("nope")));
+  void api.connect().catch(() => {});
+  [...document.querySelectorAll("button.swlw-row")].find((b) => /MetaMask/.test(b.getAttribute("aria-label") || "")).click();
+  await sleep(40);
+  const st = document.querySelector(".swlw-status").textContent;
+  assert.ok(/^Connected 0x11…1111\.$/.test(st), st);
+  assert.strictEqual(api.getWallet().network, null);
+  // Source guard: the bundle never names a switch, add or signing method.
+  ["wallet_switchEthereumChain", "wallet_addEthereumChain", "personal_sign", "eth_signTypedData", "eth_sendTransaction", "eth_sign"].forEach((m) => assert.ok(!src.includes(m), m));
 });
 
 function makeStandardWallet(name, icon) {
