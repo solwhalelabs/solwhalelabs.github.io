@@ -41,7 +41,9 @@ class Shell(unittest.TestCase):
                 self.assertTrue((ROOT / s.lstrip("/")).is_file(), s)
 
     def test_one_input_and_method_link(self):
-        self.assertEqual(PAGE.count("<input "), 1)
+        self.assertEqual(PAGE.count("<input "), 0)
+        self.assertIn('<textarea id="ck-q"', PAGE)
+        self.assertIn('rows="1"', PAGE)
         self.assertIn('href="/check/method/"', PAGE)
         self.assertIn('href="/privacy/#lookups"', PAGE)
         self.assertIn("the check never connects a wallet or asks it to sign", PAGE)
@@ -63,6 +65,8 @@ class Shell(unittest.TestCase):
         self.assertIn("ck-say", app)
         self.assertIn("ck-tag", css)
         self.assertIn("min-height: 44px", css)
+        self.assertIn("#ck-h:focus:not(:focus-visible)", css)
+        self.assertIn("grid-template-columns: repeat(2, minmax(0, 1fr))", css)
         self.assertIn("Ex.card(c)", app)
         self.assertIn('"Found: " + c.detail', app)
         self.assertNotIn(".ck-tag.flag.low { color: #9fdcbf; }", css)

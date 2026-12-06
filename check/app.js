@@ -309,7 +309,13 @@
   }
 
   form.addEventListener("submit", function (ev) { ev.preventDefault(); run(input.value); });
-  input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); });
+  input.addEventListener("keydown", function (ev) {
+    if (ev.key === "Enter") { ev.preventDefault(); form.requestSubmit(); }
+  });
+  input.addEventListener("input", function () {
+    input.removeAttribute("aria-invalid");
+    if (/[\r\n]/.test(input.value)) input.value = input.value.replace(/[\r\n]+/g, "");
+  });
   Array.prototype.forEach.call(document.querySelectorAll("[data-ck-try]"), function (b) {
     b.addEventListener("click", function () { input.value = b.getAttribute("data-ck-try"); run(input.value, b.getAttribute("data-ck-chain")); });
   });

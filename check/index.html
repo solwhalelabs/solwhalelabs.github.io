@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/check/check.css?v=c6">
+<link rel="stylesheet" href="/assets/check/check.css?v=c7">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Labs Check","url":"https://solwhalelabs.com/check/","description":"Paste a Solana wallet, token, program or transaction, or a Base, Ethereum or Robinhood Chain address or transaction hash, and read named checks with risk points from a published rule table. Read-only; no signing.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
@@ -110,7 +110,7 @@
     <p class="rf-lead">A wallet, token, program or transaction. Solana, Base, Ethereum and Robinhood Chain.</p>
     <form class="paste-box ck-box" id="ck-form" role="search" novalidate>
       <label class="sr-only" for="ck-q">Address, signature or transaction hash</label>
-      <input id="ck-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste an address, signature or tx hash" aria-describedby="ck-status">
+      <textarea id="ck-q" name="q" rows="1" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste an address, signature or tx hash" aria-describedby="ck-status"></textarea>
       <button class="btn btn-primary" type="submit" id="ck-go">Check</button>
     </form>
     <p class="ck-status fine" id="ck-status" role="status" aria-live="polite"></p>
@@ -241,7 +241,7 @@
 <script src="/assets/check/rules.js?v=c13" defer></script>
 <script src="/assets/check/explain.js?v=c6" defer></script>
 <script src="/assets/check/report.js?v=c1" defer></script>
-<script src="/check/app.js?v=c7" defer></script>
+<script src="/check/app.js?v=c8" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

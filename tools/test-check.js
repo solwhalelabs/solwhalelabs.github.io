@@ -1111,7 +1111,7 @@ test("method page and page wiring: rows for every chain, try-chips use the offic
   assert.ok(/<p class="rf-lead">A wallet, token, program or transaction\. Solana, Base, Ethereum and Robinhood Chain\.<\/p>/.test(home));
   assert.ok(home.indexOf("/check/?q=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&amp;chain=ethereum") > 0);
   var mpage = fs.readFileSync(path.join(ROOT, "check/method/index.html"), "utf8");
-  assert.ok(mpage.indexOf("/assets/check/check.css?v=c6") > 0, "the method page loads the same check.css version as the check page");
+  assert.ok(mpage.indexOf("/assets/check/check.css?v=c7") > 0, "the method page loads the same check.css version as the check page");
   var app = fs.readFileSync(path.join(ROOT, "check/app.js"), "utf8");
   assert.ok(app.indexOf("Evm.probe(d, {})") > 0 && app.indexOf("renderPicker") > 0 && app.indexOf('get("chain")') > 0 && app.indexOf("data-ck-chain") > 0);
   assert.ok(app.indexOf('setAttribute("aria-pressed"') > 0);
