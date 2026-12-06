@@ -158,8 +158,11 @@
     if (!rep || !rep.age) return;
     var age = rep.age;
     var oldest = oldestFromAge(age, nowSec);
-    var blockWall = await blockHistoryWall(r, age);
+    // Signature history is the reliable wall (one page). The first-block slot is often
+    // already cleaned, and repeated getBlockTime calls on it can trip a rate limit, so
+    // it is only used when the signature probe does not complete.
     var sigWall = await signatureHistoryWall(r, age);
+    var blockWall = sigWall == null ? await blockHistoryWall(r, age) : null;
     if (nearWall(oldest, blockWall) || nearWall(oldest, sigWall)) age.history_truncated = true;
     if (age.history_truncated && Array.isArray(rep.flags)) {
       rep.flags = rep.flags.filter(function (x) { return x.id !== "NEW_TOKEN" && x.id !== "RECENT_TOKEN"; });
