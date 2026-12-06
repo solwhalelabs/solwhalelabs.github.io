@@ -56,6 +56,8 @@ class Shell(unittest.TestCase):
         self.assertIn("Read-only: no wallet, no signing, no price data. Nothing you type is stored.", PAGE)
         self.assertIn('href="/privacy/#lookups"', PAGE)
         self.assertIn("An Arbitrum Layer-2 that posts its data to Ethereum as blobs", PAGE)
+        self.assertIn('href="https://docs.robinhood.com/chain/connecting/"', PAGE)
+        self.assertIn('href="https://docs.robinhood.com/chain/gas-and-fees/"', PAGE)
         self.assertNotIn("It does not read Ethereum or Robinhood Chain", PAGE)
         self.assertEqual(len(re.findall(r"<input ", PAGE)), 1)     # the optional account box; the rest are built by the script
         self.assertNotIn(' style="', PAGE)
@@ -97,6 +99,8 @@ class Wording(unittest.TestCase):
         self.assertIn("getRecentPrioritizationFees", s)
         self.assertIn("eth_feeHistory", s)
         self.assertIn("keeps each answer for 12 seconds", s)
+        self.assertIn('href="https://docs.robinhood.com/chain/connecting/"', s)
+        self.assertIn('href="https://docs.robinhood.com/chain/gas-and-fees/"', s)
         self.assertIn("keeps each answer for 12 seconds", PAGE)
         r = (ROOT / "roadmap" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<a href="/gas/">Open the Gas Fee Calculator</a>', r)
