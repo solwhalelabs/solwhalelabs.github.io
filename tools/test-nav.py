@@ -119,7 +119,7 @@ class HomeTools(unittest.TestCase):
     def test_tool_cards(self):
         for label, href in TOOL_CARDS[1:]:   # Dust Sweeper is the hero; Token Check, Terminal and Post checker are cards
             short = {"SolWhale Terminal": "Terminal", "Crypto post checker": "Post checker"}.get(label, label)
-            self.assertRegex(self.sec, r'<a class="x-card" href="%s">(?:<svg.*?</svg>)?<h3>%s</h3>' %
+            self.assertRegex(self.sec, r'<a class="x-card swl-lift" href="%s">(?:<svg.*?</svg>)?<h3>%s</h3>' %
                              (re.escape(href), re.escape(short)))
 
     def test_product_prices_match_config(self):
@@ -182,7 +182,7 @@ class PhonePass(unittest.TestCase):
 
     def test_check_box_is_in_the_hero_and_token_check_is_a_card(self):
         hero = self.hero()
-        self.assertIn('<a class="x-card" href="/sol-token-check/">', hero)
+        self.assertIn('<a class="x-card swl-lift" href="/sol-token-check/">', hero)
         self.assertIn('id="home-q" name="q"', HOME)
         self.assertEqual(HOME.count('<form'), 1)
 
@@ -217,7 +217,7 @@ class PhonePass(unittest.TestCase):
         self.assertNotIn("within about 12 hours", HOME + terms)
 
     def test_trust_row_links_map_to_their_labels(self):
-        ul = re.search(r'<ul class="hv2-trust-grid">(.*?)</ul>', HOME, re.S).group(1)
+        ul = re.search(r'<ul class="hv2-trust-grid"( data-reveal-group)?>(.*?)</ul>', HOME, re.S).group(2)
         self.assertEqual(ul.count("<a "), ul.count("</a>"))
         items = re.findall(r"<li>(.*?)</li>", ul, re.S)
         self.assertEqual(len(items), 3)

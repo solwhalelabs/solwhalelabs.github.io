@@ -105,30 +105,31 @@
 <main id="main">
 <section class="rf-hero hv2-check" id="check" aria-labelledby="home-title">
   <div class="wrap">
-    <span class="kicker">SolWhale Labs Check</span>
+    <span class="kicker">Look before you ape in.</span>
     <h1 id="home-title">Paste an address. <span class="grad">Get a risk result.</span></h1>
     <p class="rf-lead">A wallet, token, program or transaction. Solana, Base, Ethereum and Robinhood Chain.</p>
     <form class="paste-box" id="home-check" action="/check/" method="get" role="search" novalidate>
       <label class="sr-only" for="home-q">Address, signature or transaction hash</label>
-      <input id="home-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste an address, signature or tx hash">
+      <input id="home-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Address, signature or tx hash">
       <button class="btn btn-primary" type="submit">Check</button>
     </form>
-    <p class="rf-try">Try:
-      <a class="btn btn-outline btn-small" href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>
-      <a class="btn btn-outline btn-small" href="/check/?q=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&amp;chain=ethereum">USDC on Ethereum</a>
-      <a class="btn btn-outline btn-small" href="/check/?q=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&amp;chain=base">USDC on Base</a>
+    <p class="rf-hint" id="home-hint" role="status" aria-live="polite"></p>
+    <p class="rf-try swl-chips"><span class="swl-chips-label">Try:</span>
+      <a class="swl-chip" href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>
+      <a class="swl-chip" href="/check/?q=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&amp;chain=ethereum">USDC on Ethereum</a>
+      <a class="swl-chip" href="/check/?q=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&amp;chain=base">USDC on Base</a>
     </p>
-    <p class="rf-fine">Read-only: the check never connects a wallet or asks it to sign. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
+    <p class="rf-fine">Read-only: the check never asks for a wallet or a signature. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
   </div>
 </section>
 
 <section class="rf-sec-tight hv2-how" aria-labelledby="steps-title">
   <div class="wrap">
-    <h2 class="rf-h2" id="steps-title">Paste, Check, Report</h2>
-    <ol class="rf-steps">
-      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V4a1 1 0 011-1h4a1 1 0 011 1v1"/><path d="M9.5 11h5M9.5 15h3"/></svg></span><h3><span class="rf-n">1</span>Paste</h3><p>An address or a transaction.</p></li>
-      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8 3.2-3.4"/></svg></span><h3><span class="rf-n">2</span>Check</h3><p>Your browser reads the chain and runs the rules.</p></li>
-      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a1 1 0 01-1 1H7a1 1 0 01-1-1V4.5a1 1 0 011-1z"/><path d="M14 3.5V8h4"/><path d="M9 13h6M9 16.5h4"/></svg></span><h3><span class="rf-n">3</span>Report</h3><p>Risk points and what was not checked.</p></li>
+    <h2 class="rf-h2" id="steps-title">Three steps, no fuss</h2>
+    <ol class="rf-steps" data-reveal-group>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V4a1 1 0 011-1h4a1 1 0 011 1v1"/><path d="M9.5 11h5M9.5 15h3"/></svg></span><h3><span class="rf-n">1</span>Paste</h3><p>An address or transaction.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8 3.2-3.4"/></svg></span><h3><span class="rf-n">2</span>Check</h3><p>Runs in your browser.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a1 1 0 01-1 1H7a1 1 0 01-1-1V4.5a1 1 0 011-1z"/><path d="M14 3.5V8h4"/><path d="M9 13h6M9 16.5h4"/></svg></span><h3><span class="rf-n">3</span>Report</h3><p>Risk points, plus what was not checked.</p></li>
     </ol>
     <p class="rf-more"><a href="/check/method/">How it works</a></p>
   </div>
@@ -136,23 +137,22 @@
 
 <section class="rf-sec-tight hv2-dust" id="dust-sweeper" aria-labelledby="sweep-title">
   <div class="wrap hv2-dust-grid">
-    <div class="hv2-dust-copy">
+    <div class="hv2-dust-copy" data-reveal>
       <span class="kicker">Dust Sweeper</span>
       <h2 class="rf-h2" id="sweep-title">Get back the SOL in your empty token accounts</h2>
-      <p class="rf-sub">Scan any wallet in seconds and see what you can recover.</p>
     </div>
-    <div class="hv2-scan" aria-labelledby="scan-title">
+    <div class="hv2-scan" aria-labelledby="scan-title" data-reveal>
       <h3 id="scan-title" class="hv2-scan-title">Scan a wallet</h3>
-      <div class="dsh dsh-inline" id="swl-hero-scan" data-href="/dust-sweeper/" data-inline="1"><div class="dsh-addr" id="dsh-addr-row"><label class="sr-only" for="dsh-addr">Solana wallet address</label><div class="dsh-addr-line"><input class="dsh-addr-in" id="dsh-addr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="Paste a Solana wallet address"><button class="btn btn-primary dsh-addr-go" type="button" id="dsh-addr-go">Scan</button></div></div><div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div></div>
-      <p class="fine dsh-fine">Read-only. We never store your address. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
-      <p class="fine dsh-fee-note">A 5% service fee is taken from recovered SOL; shown before you sign.</p>
+      <div class="dsh dsh-inline" id="swl-hero-scan" data-href="/dust-sweeper/" data-inline="1"><div class="dsh-addr" id="dsh-addr-row"><label class="sr-only" for="dsh-addr">Solana wallet address</label><div class="dsh-addr-line"><input class="dsh-addr-in" id="dsh-addr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="Solana wallet address"><button class="btn btn-primary dsh-addr-go" type="button" id="dsh-addr-go">Scan</button></div></div><div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div></div>
+      <p class="fine dsh-fine">Read-only. Your address is never stored.</p>
+      <p class="fine dsh-fee-note">5% fee on the SOL you recover, shown before you sign.</p>
     </div>
   </div>
 </section>
 
 <section class="rf-sec-tight hv2-cc" id="contract-check" aria-labelledby="cc-title">
   <div class="wrap">
-    <div class="hv2-cc-card">
+    <div class="hv2-cc-card" data-reveal>
       <div class="hv2-cc-intro">
         <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg></div>
         <h2 id="cc-title" class="hl">Contract Check</h2>
@@ -174,24 +174,24 @@
       <h2 class="rf-h2" id="tools-title">More tools</h2>
       <a class="btn btn-outline" href="/tools/">All tools</a>
     </div>
-    <div class="x-cards hv2-tool-cards">
-      <a class="x-card" href="/sol-token-check/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10.5h6M9 13.5h6"/></svg><h3>Token Check</h3><p>Mint, freeze and metadata flags</p></a>
-      <a class="x-card" href="/terminal/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg><h3>Terminal</h3><p>Plain-English token and wallet summaries</p></a>
-      <a class="x-card" href="/post-checker/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.5h14v10H11l-4 3.5v-3.5H5z"/><path d="M8.5 9h7M8.5 12h4"/></svg><h3>Post checker</h3><p>Every address in a post, at once</p></a>
+    <div class="x-cards hv2-tool-cards" data-reveal>
+      <a class="x-card swl-lift" href="/sol-token-check/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10.5h6M9 13.5h6"/></svg><h3>Token Check</h3><p>Mint, freeze and metadata flags</p></a>
+      <a class="x-card swl-lift" href="/terminal/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M7 10l3 2.5L7 15M12.5 15H17"/></svg><h3>Terminal</h3><p>Plain-English token and wallet summaries</p></a>
+      <a class="x-card swl-lift" href="/post-checker/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 5.5h14v10H11l-4 3.5v-3.5H5z"/><path d="M8.5 9h7M8.5 12h4"/></svg><h3>Post checker</h3><p>Every address in a post, at once</p></a>
     </div>
-    <p class="fine hv2-more">Also from SolWhale Labs: <a class="tap" href="/solana-whale-tracker/">Solana whale tracker</a> &middot; <a class="tap" href="/evm-token-check/">Base and EVM token check</a></p>
+    <p class="fine hv2-more">Also try: <a class="tap" href="/solana-whale-tracker/">Solana whale tracker</a> &middot; <a class="tap" href="/gas/">Gas Fee Calculator</a> &middot; <a class="tap" href="/evm-token-check/">Base and EVM token check</a></p>
   </div>
 </section>
 
 <section class="section x-trust hv2-trust" aria-label="How we work">
   <div class="wrap">
-    <ul class="hv2-trust-grid"><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span>No token approvals, ever</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l7 2.8v5.4c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.3z"/><path d="M8.8 12l2.3 2.3 4.3-4.6"/></svg><span>Every transaction test-run</span></li><li><a href="/work/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M15 21v-3.2a2.8 2.8 0 00-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.6 2.9 5.6 3.2 5.6 3.2a4.3 4.3 0 00-.1 3.2 4.6 4.6 0 00-1.3 3.2c0 4.6 2.8 5.7 5.5 6a2.8 2.8 0 00-.8 2.2V21"/></svg><span>Open source, MIT</span></a></li></ul>
+    <ul class="hv2-trust-grid" data-reveal-group><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.5V8a4 4 0 018 0v2.5"/></svg><span>No token approvals, ever</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l7 2.8v5.4c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.3z"/><path d="M8.8 12l2.3 2.3 4.3-4.6"/></svg><span>Every transaction test-run</span></li><li><a href="/work/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 19c-4 1.3-4-2-5.5-2.5M15 21v-3.2a2.8 2.8 0 00-.8-2.2c2.7-.3 5.5-1.3 5.5-6a4.6 4.6 0 00-1.3-3.2 4.3 4.3 0 00-.1-3.2s-1-.3-3.4 1.3a11.6 11.6 0 00-6 0C6.6 2.9 5.6 3.2 5.6 3.2a4.3 4.3 0 00-.1 3.2 4.6 4.6 0 00-1.3 3.2c0 4.6 2.8 5.7 5.5 6a2.8 2.8 0 00-.8 2.2V21"/></svg><span>Open source, MIT</span></a></li></ul>
   </div>
 </section>
 
 <section class="x-cta" aria-labelledby="cta-title">
-  <div class="wrap">
-    <h2 id="cta-title" class="hl">Check an address.</h2>
+  <div class="wrap" data-reveal>
+    <h2 id="cta-title" class="hl">Got an address on your clipboard?</h2>
     <div class="x-actions">
       <a class="btn btn-light btn-hero" href="/check/">Check an address <span class="btn-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
@@ -202,6 +202,9 @@
 <script src="/assets/dust-sweeper/dust-rpc.js?v=ds6" defer></script>
 <script src="/assets/dust-sweeper/dust-wallet.js?v=ds5" defer></script>
 <script src="/assets/dust-sweeper/hero-scan.js?v=ds9" defer></script>
+<script src="/sol-token-check/stc-util.js" defer></script>
+<script src="/assets/check/detect.js?v=c2" defer></script>
+<script src="/assets/home.js?v=h1" defer></script>
 <!-- swl:footer:start -->
 <footer class="site-footer">
   <div class="wrap footer-top">

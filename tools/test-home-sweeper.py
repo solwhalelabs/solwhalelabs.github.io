@@ -23,7 +23,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn('<input id="home-q" name="q" type="text"', hero)
         self.assertIn('<button class="btn btn-primary" type="submit">Check</button>', hero)
         self.assertIn('href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>', hero)
-        self.assertIn('<p class="rf-fine">Read-only: the check never connects a wallet or asks it to sign. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
+        self.assertIn('<p class="rf-fine">Read-only: the check never asks for a wallet or a signature. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
         # three step cards, then the method link
         how = main.split('aria-labelledby="steps-title"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(re.findall(r"</span>([A-Z][a-z]+)</h3>", how), ["Paste", "Check", "Report"])
@@ -33,13 +33,14 @@ class HomeSweeper(unittest.TestCase):
         # Dust Sweeper keeps the DOM hero-scan.js builds in inline mode (no layout shift when it runs)
         sw = main.split('id="dust-sweeper"', 1)[1].split("</section>", 1)[0]
         self.assertIn('<h2 class="rf-h2" id="sweep-title">Get back the SOL in your empty token accounts</h2>', sw)
+        self.assertNotIn("rf-sub", sw)   # the line under the heading repeated the heading and the scan title
         self.assertIn('<div class="dsh dsh-inline" id="swl-hero-scan" data-href="/dust-sweeper/" data-inline="1">', sw)
         self.assertIn('<div class="dsh-addr" id="dsh-addr-row"><label class="sr-only" for="dsh-addr">Solana wallet address</label>', sw)
         self.assertIn('<button class="btn btn-primary dsh-addr-go" type="button" id="dsh-addr-go">Scan</button>', sw)
         self.assertIn('<div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div>', sw)
         self.assertLess(sw.index('id="dsh-addr"'), sw.index('id="dsh-cta"'))
-        self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', sw)
-        self.assertIn('A 5% service fee is taken from recovered SOL; shown before you sign.', sw)
+        self.assertIn('<p class="fine dsh-fine">Read-only. Your address is never stored.</p>', sw)
+        self.assertIn('5% fee on the SOL you recover, shown before you sign.', sw)
         self.assertNotIn('You keep 95%', sw)
         text = re.sub(r"<[^>]+>", " ", sw)
         for jargon in ("RPC", "PublicNode", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat", "preview any address"):
@@ -48,12 +49,12 @@ class HomeSweeper(unittest.TestCase):
         self.assertNotIn("Where your scan goes", main)
         self.assertNotIn("PublicNode", main)
         self.assertNotIn("x-home-fine", self.html)
-        self.assertEqual(self.html.count("We never store your address."), 1)
+        self.assertEqual(self.html.count("Your address is never stored."), 1)
         self.assertNotIn('class="price">5%', self.html)
         # the Check box lives in the hero only; tools are cards
         self.assertEqual(self.html.count('id="home-mint"'), 0)
         tools = main.split('id="more-tools"', 1)[1].split("</section>", 1)[0]
-        self.assertEqual(re.findall(r'<a class="x-card" href="([^"]+)"', tools), ["/sol-token-check/", "/terminal/", "/post-checker/"])
+        self.assertEqual(re.findall(r'<a class="x-card swl-lift" href="([^"]+)"', tools), ["/sol-token-check/", "/terminal/", "/post-checker/"])
         self.assertIn('<h2 class="rf-h2" id="tools-title">More tools</h2>', tools)
         # the fee rule is stated in one place on home: the scan card and the scan result (JS)
         for old in ("keep 100%", "has no fee", "1% fee"):
@@ -71,7 +72,7 @@ class HomeSweeper(unittest.TestCase):
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
         words = re.sub(r"<[^>]+>", " ", main).split()
-        self.assertLess(len(words), 240, len(words))
+        self.assertLess(len(words), 228, len(words))   # home polish trimmed it from 239 to 224
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]
@@ -124,7 +125,7 @@ class HomeSweeper(unittest.TestCase):
 
     def test_links_everywhere(self):
         self.assertIn('href="/dust-sweeper/"', self.html)
-        self.assertIn('<a class="x-card" href="/sol-token-check/">', self.html)
+        self.assertIn('<a class="x-card swl-lift" href="/sol-token-check/">', self.html)
         header = (ROOT / "_partials" / "header.html").read_text()
         tools = header.split('id="nav-tools"', 1)[1].split("</ul>", 1)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"', tools)[0], "/dust-sweeper/")
@@ -139,6 +140,67 @@ class HomeSweeper(unittest.TestCase):
         low = self.html.lower()
         for w in ("incinerator", "sol-cleaner", "solmoon", "keep 100%"):
             self.assertNotIn(w, low)
+
+
+class HomePolish(unittest.TestCase):
+    """Home polish: short copy with no repeated lines, the live paste-box hint, and the shared motion and chips."""
+    def setUp(self):
+        self.html = (ROOT / "index.html").read_text()
+        self.main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
+
+    def visible_lines(self):
+        m = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", self.main)
+        return [re.sub(r"\s+", " ", t).strip() for t in re.findall(r">([^<>]+)<", m) if t.strip()]
+
+    def test_no_repeated_lines(self):
+        # no visible text node appears twice in main, apart from the two button labels that are the same action
+        lines = [l for l in self.visible_lines() if l not in ("Check", "Scan", "USDC", "&middot;")]
+        dupes = sorted({l for l in lines if lines.count(l) > 1})
+        self.assertEqual(dupes, [])
+        # the hero headline, the steps heading and the closing heading are three different lines
+        self.assertNotIn("Paste, Check, Report", self.html)
+        self.assertEqual(self.html.count("Look before you ape in."), 1)
+        self.assertEqual(self.html.count("Check an address"), 1)   # the closing button only
+        self.assertEqual(self.html.count("Where lookups go"), 1)   # one privacy link, in the hero
+
+    def test_copy_voice_and_honest_claims(self):
+        text = " ".join(self.visible_lines())
+        for w in ("Look before you ape in.", "Three steps, no fuss", "Got an address on your clipboard?", "Also try:"):
+            self.assertIn(w, text)
+        # claims kept: read-only, nothing stored, no approvals, fee shown before signing
+        for w in ("Read-only: the check never asks for a wallet or a signature.", "Nothing you paste is stored.", "No token approvals, ever", "shown before you sign"):
+            self.assertIn(w, text)
+        banned = r"scams?|guarantee[ds]?|guarantees|safe|safely|safety|verified|unverified|beta|usually|free|scores?|profits?|profitable|audits?|audited|auditable|signals?|private|public|exclusive|insider|proprietary|internal|coming soon"
+        self.assertIsNone(re.search(r"\b(?:%s)\b" % banned, text.lower()))
+        self.assertIsNone(re.search(r"\bAI\b", text))
+        self.assertIsNone(re.search(r"\bonly\b", text.lower().replace("read-only", "")))   # 'only' as a superlative is out; 'read-only' is the product's word
+        # the SEO title, description and H1 are unchanged by the polish
+        self.assertIn("<title>Paste an Address. Get a Risk Result | SolWhale Labs</title>", self.html)
+        self.assertIn('content="Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain. Named checks, risk points, and what was not checked."', self.html)
+
+    def test_every_tool_link_kept(self):
+        for href in ("/check/method/", "/dust-sweeper/", "/contract-check/sample-report/", "/sol-token-check/", "/terminal/", "/post-checker/",
+                     "/solana-whale-tracker/", "/evm-token-check/", "/gas/", "/tools/", "/work/", "/privacy/#lookups"):
+            self.assertIn('href="%s"' % href, self.html, href)
+        self.assertEqual(len(re.findall(r'class="swl-chip" href="/check/\?q=', self.html)), 3)
+
+    def test_motion_and_hint_wiring(self):
+        for hook in ("data-reveal-group", "data-reveal>", "swl-lift", "swl-chips", 'id="home-hint"'):
+            self.assertIn(hook, self.main)
+        # the hint line reads from a live region and has room reserved, so nothing jumps
+        self.assertIn('<p class="rf-hint" id="home-hint" role="status" aria-live="polite"></p>', self.main)
+        css = (ROOT / "assets" / "site.css").read_text()
+        self.assertRegex(css, r"\.rf-hint \{[^}]*min-height")
+        self.assertIn('<link rel="stylesheet" href="/assets/site.css">', self.html)   # pinned href, no query
+        order = [m for m in re.findall(r'<script src="([^"]+)" defer>', self.html)]
+        self.assertEqual(order[-3:], ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/home.js?v=h1"])
+        self.assertIn('<script src="/assets/ui.js?v=u1" defer></script>', self.html)
+        js = (ROOT / "assets" / "home.js").read_text()
+        for bad in ("fetch(", "XMLHttpRequest", "localStorage", "sessionStorage", "innerHTML", "eval(", "document.cookie"):
+            self.assertNotIn(bad, js, bad)
+        self.assertIn("textContent", js)
+        # CSP unchanged: same-origin scripts only
+        self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", self.html)
 
 
 if __name__ == "__main__":
