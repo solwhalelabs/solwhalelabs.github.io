@@ -277,7 +277,7 @@ test("SOL-T16: busy or pruned mint is Info, not Not checked; a year-plus bound i
   ev = Rules.evaluate(tokenFact({ status: "lower_bound", capped: true, age_seconds: 140400, age_text: "1d 15h", source: "metadata account" }));
   c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
-  assert.ok(/Not available for this token/.test(c.detail));
+  assert.ok(/^We couldn't find when this token was created\./.test(c.detail));
   assert.ok(/too many recent transactions/.test(c.detail));
   assert.ok(/The token could be under 48 hours old or much older\./.test(c.detail));
   assert.ok(c.detail.indexOf("1d 15h") < 0, "must not quote a short window as the age");
@@ -302,7 +302,7 @@ test("SOL-T16: busy or pruned mint is Info, not Not checked; a year-plus bound i
   ev = Rules.evaluate(tokenFact({ status: "approximate", age_seconds: 36 * 3600, age_text: "1d 12h", history_truncated: true }, [{ id: "NEW_TOKEN", title: "Token is under 48 hours old" }]));
   c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
-  assert.ok(/short window of history/.test(c.detail));
+  assert.ok(/only keeps recent history/.test(c.detail));
   assert.ok(/The token could be under 48 hours old or much older\./.test(c.detail));
   assert.ok(c.detail.indexOf("too many recent transactions") < 0);
 });
@@ -324,7 +324,7 @@ test("Solana token: history truncated at the RPC wall is not treated as a new-to
   var ev = Rules.evaluate(f);
   var c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
-  assert.ok(/short window of history/.test(c.detail));
+  assert.ok(/only keeps recent history/.test(c.detail));
   assert.ok(/The token could be under 48 hours old or much older\./.test(c.detail));
 });
 test("Solana token: a failed history-wall read leaves the Token Check age unchanged", async function () {
@@ -370,7 +370,7 @@ test("Solana token: a complete history a few minutes older than the signature wa
   var f = await Eng.inspect(D.detect(USDC, U), opts(t));
   assert.strictEqual(f.facts.token.age.history_truncated, true);
   assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "info");
-  assert.ok(/short window of history/.test(byId(Rules.evaluate(f), "SOL-T16").detail));
+  assert.ok(/only keeps recent history/.test(byId(Rules.evaluate(f), "SOL-T16").detail));
   assert.ok(/The token could be under 48 hours old or much older\./.test(byId(Rules.evaluate(f), "SOL-T16").detail));
 });
 test("Solana token: a mint younger than the signature wall is still flagged as new", async function () {
@@ -427,6 +427,72 @@ test("Solana token: oldest at the wall plus 25 minutes is truncated; at plus 2 h
   var b = await run(wall + 2 * 3600);
   assert.ok(!b.facts.token.age.history_truncated);
   assert.ok((b.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+});
+
+// ---------------------------------------------------------------- plain copy
+var RAW_ERRORS = [
+  "Token Check holder read (visitor's Solana RPC): HTTP 403 from RPC: Request blocked. Keyless Solana RPC nodes often restrict getTokenLargestAccounts; try another endpoint with --rpc-url. SolWhale Labs holder service (Alchemy): The service did not answer.",
+  "HTTP 429 from RPC: Too many requests", "RPC request failed (HTTP 500)", "unexpected getSignaturesForAddress response", "eth_getBalance timed out",
+  "Program data could not be read (HTTP 503 from RPC: upstream unavailable)."
+];
+test("plain copy: reasons that talk about servers, methods or status codes become one plain sentence, the original goes to details", function () {
+  RAW_ERRORS.forEach(function (raw) {
+    var r = Ex.plainReason("concentration", raw);
+    assert.ok(!Ex.JARGON.test(r.text), r.text);
+    assert.ok(/^We couldn't read who holds this token( because the data source [a-z' ]+)?\.$/.test(r.text), r.text);
+    assert.strictEqual(r.detail, raw);
+  });
+  assert.strictEqual(Ex.plainReason("concentration", RAW_ERRORS[0]).text, "We couldn't read who holds this token because the data source refused the request.");
+  assert.strictEqual(Ex.plainReason("age", "HTTP 429 from RPC").text, "We couldn't find when this token was created because the data source was limiting requests.");
+  assert.strictEqual(Ex.plainReason("age", "").text, "We couldn't find when this token was created.");
+  assert.strictEqual(Ex.plainReason("something else", "HTTP 500").text, "We couldn't read this part because the data source did not answer.");
+  var plain = Ex.plainReason("wallet age", "Only the last 100 transactions are read; older history is not.");
+  assert.deepStrictEqual(plain, { text: "Only the last 100 transactions are read; older history is not.", detail: "" });
+  assert.strictEqual(Ex.plainCheck("concentration"), "Holder concentration");
+  assert.strictEqual(Ex.plainCheck("what each instruction does in full"), "What each instruction does in full");
+  assert.strictEqual(Ex.plainHost("solana-rpc.publicnode.com"), "PublicNode (Solana)");
+  assert.strictEqual(Ex.plainHost("some-rpc.example.org"), "the data source");
+  assert.ok(!Ex.JARGON.test(Ex.plainSource("Token Check holder read (visitor's Solana RPC)")));
+  assert.ok(!Ex.JARGON.test(Ex.plainSource("SolWhale Labs holder service (Alchemy)")));
+});
+test("plain copy: no rule sentence, Info text or built-in Not checked reason names a server, method or status code", function () {
+  var bad = [];
+  Object.keys(Ex.SAY).forEach(function (id) {
+    var s = Ex.SAY[id];
+    Object.keys(s).forEach(function (k) { if (typeof s[k] === "string" && Ex.JARGON.test(s[k])) bad.push(id + "." + k + ": " + s[k]); });
+  });
+  // every literal handed to FLAG( PASS( INFO( NC( in the rules, and every built-in Not checked reason in the engines
+  ["rules.js", "sol-engine.js", "evm-engine.js"].forEach(function (file) {
+    var src = fs.readFileSync(path.join(ROOT, "assets/check", file), "utf8"), re = /\b(?:FLAG|PASS|INFO|NC|nc)\((?:"[^"]*",\s*)?"((?:[^"\\\n]|\\.)*)"/g, m;
+    while ((m = re.exec(src))) if (Ex.JARGON.test(m[1])) bad.push(file + ": " + m[1]);
+  });
+  assert.deepStrictEqual(bad, []);
+});
+test("plain copy: the visible age wording keeps the 48-hour disclosure and says nothing about the data source's inner workings", function () {
+  var walls = [{ status: "approximate", history_truncated: true, age_seconds: 42, age_text: "0m" }, { status: "capped", capped: true, age_seconds: 42, age_text: "0m" },
+    { status: "lower_bound", capped: true, age_seconds: 140400, age_text: "1d 15h" }];
+  walls.forEach(function (a) {
+    var row = Ex.card(byId(Rules.evaluate(tokenFact(a)), "SOL-T16"));
+    assert.strictEqual(row.result, "info");
+    assert.ok(/^We couldn't find when this token was created\./.test(row.sentence), row.sentence);
+    assert.ok(/The token could be under 48 hours old or much older\.$/.test(row.sentence), row.sentence);
+    assert.ok(!Ex.JARGON.test(row.sentence) && !/Not available/.test(row.sentence));
+  });
+  var old = Ex.card(byId(Rules.evaluate(tokenFact({ status: "approximate", capped: true, age_seconds: 3 * 86400, age_text: "3d" })), "SOL-T16"));
+  assert.ok(old.sentence.length > 0);
+  var ge48 = Rules.evaluate(tokenFact({ status: "capped", capped: true, age_seconds: 60 * 3600, age_text: "2d 12h" }));
+  assert.strictEqual(byId(ge48, "SOL-T16").detail, "We couldn't find when this token was created, but it is at least 48 hours old.");
+  // an engine reason that is raw goes to Details and the card says the plain thing
+  var raw = byId(Rules.evaluate(tokenFact({ status: "error", reason: "HTTP 403 from RPC: Request blocked" })), "SOL-T16");
+  assert.strictEqual(raw.result, "not_checked");
+  var card = Ex.card(raw);
+  assert.ok(!Ex.JARGON.test(card.sentence), card.sentence);
+});
+test("plain copy: a sentence that still names a server or method is replaced, never shown", function () {
+  var c = { id: "SOL-T14", result: "flag", detail: "HTTP 403 from RPC: getTokenLargestAccounts is blocked" };
+  var s = Ex.sentence(c);
+  assert.ok(!Ex.JARGON.test(s), s);
+  assert.ok(!Ex.JARGON.test(Ex.sentence({ id: "SOL-T14", result: "not_checked", detail: "getTokenLargestAccounts" })));
 });
 
 // ---------------------------------------------------------------- Worker token age

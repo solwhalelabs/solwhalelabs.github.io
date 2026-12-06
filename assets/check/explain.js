@@ -140,10 +140,56 @@
     "BASE-X06": { flag: "This transaction sets code on an account through an authorization list.", pass: "This transaction does not set code on an account.", not_checked: "This page could not find the transaction." }
   };
 
+  // Words about how the page talks to its data sources. None of them belong in a sentence a visitor reads;
+  // the exact text goes behind a Details toggle instead.
+  var JARGON = /\bRPCs?\b|\bHTTP(?:S)?\b|\b(?:status|error|code) [45]\d\d\b|\b(?:get[A-Z]\w*|eth_\w+)\b|--[a-z][\w-]*|PublicNode|Alchemy|Ankr|\bWorkers?\b|\bJSON\b|\bendpoints?\b|\bkeyless\b|holder service|holder read|\bAPI\b|\bnodes?\b/;
+
+  var CHECK_NAMES = {
+    concentration: "Holder concentration", "holder concentration": "Holder concentration", "eth balance": "ETH balance", "sent transactions": "Sent transactions",
+    "upgrade authority": "Upgrade authority", "last deploy age": "Last deployment", "recent activity": "Recent activity", "wallet age": "Wallet age", age: "Token age", metadata: "Token details", lp: "Liquidity pool", "token holdings": "Token holdings",
+    "wallet history": "Wallet history", "token accounts": "Token accounts", "program data": "Program data", "transaction details": "Transaction details"
+  };
+  var SUBJECTS = {
+    concentration: "We couldn't read who holds this token", "holder concentration": "We couldn't read who holds this token",
+    "eth balance": "We couldn't read this address's ETH balance", "sent transactions": "We couldn't read how many transactions this address has sent",
+    "upgrade authority": "We couldn't read who can upgrade this program", "last deploy age": "We couldn't read when this program was last deployed",
+    "recent activity": "We couldn't read this wallet's recent activity", age: "We couldn't find when this token was created", metadata: "We couldn't read this token's name and image",
+    lp: "We couldn't read this token's liquidity pools", "token holdings": "We couldn't read this wallet's token holdings", "wallet history": "We couldn't read this wallet's history",
+    "token accounts": "We couldn't read this wallet's token accounts", "program data": "We couldn't read this program's data", "transaction details": "We couldn't read this transaction"
+  };
+  function plainCheck(name) { var n = String(name == null ? "" : name); return CHECK_NAMES[n.toLowerCase()] || (n ? n.charAt(0).toUpperCase() + n.slice(1) : n); }
+  function causeOf(raw) {
+    if (/\b429\b|rate.?limit|limiting requests|too many requests|busy/i.test(raw)) return "the data source was limiting requests";
+    if (/\b40[13]\b|blocked|forbidden|not allowed|refus|restrict|denied/i.test(raw)) return "the data source refused the request";
+    if (/time.?out|timed out|abort|too long/i.test(raw)) return "the data source took too long to answer";
+    if (/pruned|short window|only keeps|history/i.test(raw)) return "the data source only keeps recent history";
+    if (/\b5\d\d\b|did not answer|no answer|unavailable|network|fetch|failed|offline|unexpected/i.test(raw)) return "the data source did not answer";
+    return null;
+  }
+  /** plainReason(check, raw) -> { text, detail }. A reason that is already plain passes through; one that talks about
+   *  servers, methods or status codes becomes one plain sentence and the original moves to `detail` (shown under Details). */
+  function plainReason(check, raw) {
+    var r = String(raw == null ? "" : raw).replace(/\s+/g, " ").trim();
+    if (r && !JARGON.test(r)) return { text: r, detail: "" };
+    var subject = SUBJECTS[String(check || "").toLowerCase()] || "We couldn't read this part";
+    var cause = r ? causeOf(r) : null;
+    return { text: subject + (cause ? " because " + cause : "") + ".", detail: r };
+  }
+  /** Where a holder list came from, in plain words. */
+  function plainSource(src) {
+    var s = String(src == null ? "" : src);
+    if (/Token Check holder read/.test(s)) return "Read in your browser: the 20 largest token accounts";
+    if (/SolWhale Labs|Ankr/.test(s)) return "Read by SolWhale Labs' lookup service: the 20 largest token accounts";
+    return s && !JARGON.test(s) ? s : "Read by this page";
+  }
+  var HOSTS = { "solana-rpc.publicnode.com": "PublicNode (Solana)", "base-rpc.publicnode.com": "PublicNode (Base)", "mainnet.base.org": "Base's own node" };
+  function plainHost(h) { var s = String(h == null ? "" : h); return HOSTS[s] || (s && !/rpc/i.test(s) ? s : "the data source"); }
+
   function sentence(c) {
     var t = SAY[c && c.id];
-    var out = pick(t, c);
-    return String(out || NC_GENERIC);
+    var out = String(pick(t, c) || NC_GENERIC);
+    if (JARGON.test(out)) return c && c.result === "not_checked" ? NC_GENERIC : (c && c.result === "flag" ? "This check found something. Details has the exact wording." : "Details has the exact wording for this check.");
+    return out;
   }
 
   function tone(c) {
@@ -167,5 +213,5 @@
     return { title: c.name, sentence: sentence(c), result: c.result, tone: tone(c), tag: tagText(c), id: c.id, lookedAt: lookedAt(c), weight: c.weight || 0 };
   }
 
-  return { what: what, summarize: summarize, clean: clean, sentence: sentence, card: card, SAY: SAY };
+  return { what: what, summarize: summarize, clean: clean, sentence: sentence, card: card, SAY: SAY, JARGON: JARGON, plainReason: plainReason, plainCheck: plainCheck, plainSource: plainSource, plainHost: plainHost };
 });

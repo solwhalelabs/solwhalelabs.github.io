@@ -14,7 +14,7 @@
   }
   var RESULT = { flag: "Flag", pass: "Pass", info: "Info", not_checked: "Not checked" };
   var STEP = { transaction: "Reading the transaction\u2026", account: "Reading the account\u2026", token: "Running Token Check on the mint\u2026",
-    "token:metadata": "Reading token metadata\u2026", "token:concentration": "Reading the largest holders\u2026", "token:age": "Paging history for the token's age\u2026",
+    "token:metadata": "Reading token metadata\u2026", "token:concentration": "Reading the largest holders\u2026", "token:age": "Looking up when the token was created\u2026",
     holders: "Reading holder data\u2026", "wallet-tokens": "Reading the wallet's token accounts\u2026", program: "Reading the program's upgrade authority\u2026", activity: "Reading recent transactions\u2026", contract: "Reading the contract on Base\u2026" };
   var running = false;
 
@@ -48,7 +48,7 @@
         add("Decimals", t.token && t.token.decimals);
         add("Mint authority", t.authorities && (t.authorities.mint_authority || "none"));
         add("Freeze authority", t.authorities && (t.authorities.freeze_authority || "none"));
-        if (x.holders) add("Holder data", x.holders.status === "ok" ? x.holders.source : "not available (" + (x.holders.reason || "") + ")");
+        if (x.holders) add("Holder data", x.holders.status === "ok" ? Ex.plainSource(x.holders.source) : "not available. " + Ex.plainReason("concentration", x.holders.reason).text);
       } else if (f.kind === "program" && x.program) {
         var p = x.program;
         add("Loader", p.loader_name);
@@ -72,7 +72,7 @@
         if (x.exists !== false) add("SOL balance", sol(x.lamports));
         if (x.owner && f.kind !== "wallet") add("Owner program", x.owner_label ? x.owner_label + " (" + x.owner + ")" : x.owner);
         if (x.activity) add("Recent transactions read", x.activity.count + (x.activity.window_full ? "+" : "") + " (" + x.activity.failed + " failed)");
-        if (x.wallet_tokens) add("Token account data", x.wallet_tokens.status === "ok" ? x.wallet_tokens.source : "not available (" + (x.wallet_tokens.reason || "") + ")");
+        if (x.wallet_tokens) add("Token account data", x.wallet_tokens.status === "ok" ? Ex.plainSource(x.wallet_tokens.source) : "not available. " + Ex.plainReason("token holdings", x.wallet_tokens.reason).text);
       }
     } else {
       if (f.kind === "contract" && x.contract) {
@@ -92,7 +92,8 @@
         add("Block", x.block); add("Function selector", x.selector); add("Contract created", x.contract_created);
       }
     }
-    add("Read from", (f.rpc_host || "RPC") + ", " + (f.rpc_calls || 0) + " requests");
+    if (f.age_source === "worker") add("Token age from", "SolWhale Labs' lookup service: the token's first transaction");
+    add("Read from", Ex.plainHost(f.rpc_host) + ", " + (f.rpc_calls || 0) + " requests");
     return rows;
   }
 
@@ -169,7 +170,12 @@
     var nc = el("section", "ck-card ck-nc");
     nc.appendChild(el("h2", null, "Not checked"));
     var nl = el("ul");
-    (f.not_checked || []).forEach(function (x) { var li = el("li"); li.appendChild(el("strong", null, x.check + ": ")); li.appendChild(document.createTextNode(x.reason)); nl.appendChild(li); });
+    (f.not_checked || []).forEach(function (x) {
+      var li = el("li"), pr = Ex.plainReason(x.check, x.reason);
+      li.appendChild(el("strong", null, Ex.plainCheck(x.check) + ": ")); li.appendChild(document.createTextNode(pr.text));
+      if (pr.detail) { var d = el("details", "ck-more"); d.appendChild(el("summary", null, "Details")); d.appendChild(el("p", "src", pr.detail)); li.appendChild(d); }
+      nl.appendChild(li);
+    });
     if (!nl.children.length) nl.appendChild(el("li", null, "Nothing else listed for this type."));
     nc.appendChild(nl);
     out.appendChild(nc);
@@ -220,7 +226,8 @@
       render(f, ev, summary, report);
       var h = document.getElementById("ck-h"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
     } catch (e) {
-      setStatus("The check could not finish (" + String((e && e.message) || "no answer").slice(0, 140) + "). Nothing was stored. You can try again in a moment.", true);
+      var why = String((e && e.message) || "").slice(0, 140);
+      setStatus("The check could not finish" + (why && !Ex.JARGON.test(why) ? " (" + why + ")" : "") + ". Nothing was stored. You can try again in a moment.", true);
     } finally { running = false; go.disabled = false; }
   }
 
