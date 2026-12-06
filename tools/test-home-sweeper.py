@@ -87,7 +87,7 @@ class HomeSweeper(unittest.TestCase):
             self.assertNotIn(bad, self.html)
 
     def test_meta_leads_with_check(self):
-        title = "Paste an Address. Get a Risk Result | SolWhale Labs"
+        title = "Check a Solana or EVM Token or Wallet | SolWhale Labs"
         desc = "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain. Named checks, risk points, and what was not checked."
         self.assertLessEqual(len(title), 60)
         self.assertLessEqual(len(desc), 155)
@@ -179,8 +179,8 @@ class HomePolish(unittest.TestCase):
         self.assertIsNone(re.search(r"\b(?:%s)\b" % banned, text.lower()))
         self.assertIsNone(re.search(r"\bAI\b", text))
         self.assertIsNone(re.search(r"\bonly\b", text.lower().replace("read-only", "")))   # 'only' as a superlative is out; 'read-only' is the product's word
-        # the SEO title, description and H1 are unchanged by the polish
-        self.assertIn("<title>Paste an Address. Get a Risk Result | SolWhale Labs</title>", self.html)
+        # title, description and H1: description and H1 stay as they are; title is pinned here
+        self.assertIn("<title>Check a Solana or EVM Token or Wallet | SolWhale Labs</title>", self.html)
         self.assertIn('content="Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain. Named checks, risk points, and what was not checked."', self.html)
 
     def test_every_tool_link_kept(self):
