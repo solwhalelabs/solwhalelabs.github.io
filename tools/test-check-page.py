@@ -44,6 +44,8 @@ class Shell(unittest.TestCase):
         self.assertEqual(PAGE.count("<input "), 1)
         self.assertIn('href="/check/method/"', PAGE)
         self.assertIn('href="/privacy/#lookups"', PAGE)
+        self.assertIn("never connects a wallet or asks it to sign", PAGE)
+        self.assertIn("Nothing you paste is stored", PAGE)
         self.assertIn('<h1 id="ck-title">Paste an address. <span class="grad">Get a risk result.</span></h1>', PAGE)
         self.assertEqual(PAGE.count("<h1"), 1)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/check/">', PAGE)
@@ -72,6 +74,7 @@ class Wording(unittest.TestCase):
         self.assertIn('<p id="check">The Check page (/check/)', t)
         p = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
         self.assertIn("The Check page runs in your browser.", p)
+        self.assertIn("An address you paste into the home or /check/ box goes into the page URL (?q=), so it appears in your browser history and in the page address our web analytics see.", p)
         self.assertIn("mainnet.base.org", p)
 
     def test_holder_service_is_disclosed_and_matches_the_config(self):
@@ -87,7 +90,7 @@ class Wording(unittest.TestCase):
         self.assertNotRegex(h, r"(?i)ALCHEMY_KEY|api_?key|/v2/[A-Za-z0-9]")
 
     def test_method_page_explains_the_total(self):
-        for s in ("capped at 100", "not a probability and not a verdict", "No language model writes it", "adds nothing"):
+        for s in ("capped at 100", "not a probability and not a verdict", "No language model writes them", "adds nothing"):
             self.assertIn(s, METHOD)
 
     def test_copy_rules(self):

@@ -49,7 +49,7 @@ class Audit10(unittest.TestCase):
         self.assertGreater(n, 50)
 
     def test_og_images_1200x630_with_text(self):
-        expect = {"index.html": "og.png", "tools/index.html": "assets/og/tools.png",
+        expect = {"index.html": "assets/og/tools.png", "tools/index.html": "assets/og/tools.png",
                   "contract-check/index.html": "assets/og/contract-check.png"}
         for rel, img in expect.items():
             self.assertIn('content="https://solwhalelabs.com/%s"' % img, (ROOT / rel).read_text(), rel)

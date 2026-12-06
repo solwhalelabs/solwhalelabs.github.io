@@ -23,7 +23,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn('<input id="home-q" name="q" type="text"', hero)
         self.assertIn('<button class="btn btn-primary" type="submit">Check</button>', hero)
         self.assertIn('href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>', hero)
-        self.assertIn('<a class="tap" href="/privacy/#lookups">Where lookups go</a>', hero)
+        self.assertIn('<p class="rf-fine">Read-only: never connects a wallet or asks it to sign. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
         # three step cards, then the method link
         how = main.split('aria-labelledby="steps-title"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(re.findall(r"</span>([A-Z][a-z]+)</h3>", how), ["Paste", "Check", "Report"])
@@ -67,11 +67,11 @@ class HomeSweeper(unittest.TestCase):
             self.assertNotIn(w, main)
 
     def test_copy_is_short(self):
-        # The page's own copy (main, visible text) was 563 words; it stays under 40% of that.
+        # The page's own copy (main, visible text) was 563 words. The Check-led rewrite stayed under 225 until the no-connect line was restored on the hero (Safety FIX 1), which adds about 10 words.
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
         words = re.sub(r"<[^>]+>", " ", main).split()
-        self.assertLess(len(words), 225, len(words))
+        self.assertLess(len(words), 240, len(words))
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]
@@ -98,8 +98,9 @@ class HomeSweeper(unittest.TestCase):
             self.assertEqual(re.search(pat, self.html).group(1), title)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/">', self.html)
         self.assertIn('<meta property="og:url" content="https://solwhalelabs.com/">', self.html)
-        self.assertIn('<meta property="og:image" content="https://solwhalelabs.com/og.png">', self.html)
-        self.assertIn('<meta name="twitter:image" content="https://solwhalelabs.com/og.png">', self.html)
+        self.assertIn('<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">', self.html)
+        self.assertIn('<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">', self.html)
+        self.assertEqual(self.html.count('content="SolWhale Labs: Solana tools. No account needed."'), 2)
         ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S).group(1))
         site = next(it for it in ld["@graph"] if it.get("@type") == "WebSite")
         self.assertEqual(site["description"], desc)
