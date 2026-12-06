@@ -125,6 +125,8 @@ class ServiceWorker(unittest.TestCase):
         self.assertNotIn('"/dust-sweeper/"', SW.split("const SHELL", 1)[1].split("]", 1)[0])
 
 
+    def test_manifest_description(self):
+        self.assertEqual(MANIFEST["description"], "Paste a Solana or Base wallet, token, program or transaction and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned.")
 
     def test_register_script_is_quiet(self):
         self.assertIn('"serviceWorker" in navigator', REG)
