@@ -9,7 +9,8 @@
   if (!G) { status.textContent = "Part of this page did not load. Reload the page to try again."; status.className = "gc-status fine err"; return; }
 
   var HOSTS = { "solana-rpc.publicnode.com": "PublicNode (Solana)", "mainnet.base.org": "Base's own node", "check-api.solwhalelabs.com": "SolWhale Labs' lookup service" };
-  var state = { chain: "solana", level: "p75", price: "", account: null, facts: null, units: { solana: {}, base: {} }, run: 0 };
+  var state = { chain: "solana", level: "p75", price: "", account: null, facts: null, units: { solana: {}, base: {}, ethereum: {}, robinhood: {} }, run: 0 };
+  function unitsFor(chain) { if (!state.units[chain]) state.units[chain] = {}; return state.units[chain]; }
   var view = null;   // the nodes the estimate part updates in place
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -99,8 +100,8 @@
       var uid = "gc-u-" + a.id;
       var ul2 = el("label", "gc-unit-l", "Assumed " + c.unitsName); ul2.setAttribute("for", uid);
       var inp = document.createElement("input"); inp.type = "text"; inp.inputMode = "numeric"; inp.autocomplete = "off"; inp.maxLength = 10; inp.id = uid;
-      inp.value = String(state.units[f.chain][a.id] != null ? state.units[f.chain][a.id] : a.units); inp.className = "gc-unit";
-      inp.addEventListener("input", function () { state.units[f.chain][a.id] = inp.value.trim() === "" ? a.units : inp.value; update(); });
+      inp.value = String(unitsFor(f.chain)[a.id] != null ? unitsFor(f.chain)[a.id] : a.units); inp.className = "gc-unit";
+      inp.addEventListener("input", function () { unitsFor(f.chain)[a.id] = inp.value.trim() === "" ? a.units : inp.value; update(); });
       var total = el("p", "gc-total"), sub = el("p", "gc-sub2 fine"), fiat = el("p", "gc-fiat fine");
       li.appendChild(ul2); li.appendChild(inp);
       li.appendChild(total); li.appendChild(sub); li.appendChild(fiat);
@@ -125,7 +126,7 @@
   function update() {
     var f = state.facts; if (!f || !view) return;
     var c = G.CHAINS[f.chain], p = G.parsePrice(state.price);
-    var est = G.estimate(f, state.level, state.units[f.chain]);
+    var est = G.estimate(f, state.level, unitsFor(f.chain));
     est.forEach(function (r) {
       var v = view.rows[r.id]; if (!v) return;
       if (f.chain === "solana") {

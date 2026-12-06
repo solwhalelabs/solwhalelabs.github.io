@@ -1,7 +1,7 @@
 /* Gas Fee Calculator engine (assets/gas/gas-engine.js) and the page script's wiring (gas/app.js).
  * No network: every read goes through a stand-in fetch. Run: node tools/test-gas.js */
 "use strict";
-var assert = require("assert"), fs = require("fs"), path = require("path");
+var assert = require("assert"), fs = require("fs"), path = require("path"), vm = require("vm");
 var ROOT = path.resolve(__dirname, "..");
 var G = require(path.join(ROOT, "assets/gas/gas-engine.js"));
 var pass = 0;
@@ -161,6 +161,84 @@ var FH = { oldestBlock: "0x10", baseFeePerGas: ["0x64", "0x6e", "0x78", "0x82"],
     });
     ["solana", "base"].forEach(function (c) { assert.ok(html.indexOf('data-gc-chain="' + c + '"') >= 0, c); });
     assert.deepStrictEqual(Array.from(html.matchAll(/data-gc-chain="([a-z]+)"/g)).map(function (m) { return m[1]; }), G.ORDER);
+    // F1: a units bucket is set up for every chain the engine lists, and a missing one is created on first use.
+    G.ORDER.forEach(function (c) {
+      assert.ok(new RegExp("\\b" + c + "\\s*:\\s*\\{\\s*\\}").test(app), "units bucket for " + c);
+    });
+    assert.ok(/function unitsFor\(chain\)\s*\{\s*if\s*\(!state\.units\[chain\]\)\s*state\.units\[chain\]\s*=\s*\{\}/.test(app));
+  });
+  await t("F1: the estimates card renders for Ethereum and Robinhood Chain, and Read-again is enabled afterwards", async function () {
+    function node(tag) {
+      var n = { tagName: String(tag).toUpperCase(), children: [], className: "", hidden: false, disabled: false, value: "",
+        id: "", type: "", name: "", checked: false, tabIndex: 0, attrs: {}, listeners: {}, _t: "", style: {},
+        classList: { toggle: function (c, on) { var p = n.className.split(/\s+/).filter(Boolean), i = p.indexOf(c);
+          if (on === false || (on == null && i >= 0)) { if (i >= 0) p.splice(i, 1); } else if (i < 0) p.push(c);
+          n.className = p.join(" "); } },
+        get textContent() { return n._t + n.children.map(function (c) { return c.textContent; }).join(""); },
+        set textContent(v) { n._t = String(v); n.children = []; },
+        appendChild: function (c) { n.children.push(c); return c; },
+        replaceChildren: function () { n.children = []; n._t = ""; },
+        setAttribute: function (k, v) { n.attrs[k] = String(v); },
+        getAttribute: function (k) { return Object.prototype.hasOwnProperty.call(n.attrs, k) ? n.attrs[k] : null; },
+        addEventListener: function (e, f) { (n.listeners[e] = n.listeners[e] || []).push(f); },
+        focus: function () {}
+      };
+      return n;
+    }
+    function walk(n, acc) { acc.push(n); (n.children || []).forEach(function (c) { walk(c, acc); }); return acc; }
+    function findId(root, id) { return walk(root, []).filter(function (x) { return x.id === id; })[0] || null; }
+    function evmFacts(chain) {
+      return { chain: chain, name: G.CHAINS[chain].name, chain_id: G.CHAINS[chain].id, blocks: 10,
+        base_fee_latest_wei: "100", base_fee_next_wei: "110", gas_price_wei: "200",
+        tip_p50_wei: "1", tip_p75_wei: "2", tip_p90_wei: "3",
+        rpc_host: "check-api.solwhalelabs.com", rpc_calls: 2, read_at: Date.now() };
+    }
+    async function runFor(chain) {
+      var body = node("body");
+      var out = node("div"); out.id = "gc-out"; out.hidden = true;
+      var status = node("p"); status.id = "gc-status";
+      var refresh = node("button"); refresh.id = "gc-refresh"; refresh.disabled = false;
+      var acctForm = node("form"); acctForm.id = "gc-acct-form";
+      var acctInput = node("input"); acctInput.id = "gc-acct";
+      var acctGo = node("button"); acctGo.id = "gc-acct-go";
+      G.ORDER.forEach(function (c) {
+        var b = node("button"); b.setAttribute("data-gc-chain", c); b.setAttribute("aria-pressed", "false");
+        body.appendChild(b);
+      });
+      [out, status, refresh, acctForm, acctInput, acctGo].forEach(function (n) { body.appendChild(n); });
+      var doc = {
+        body: body,
+        getElementById: function (id) { return findId(body, id); },
+        createElement: node,
+        querySelectorAll: function (sel) {
+          var m = /^\[([a-z0-9-]+)\]$/i.exec(sel);
+          return walk(body, []).filter(function (x) { return m && x.getAttribute(m[1]) != null; });
+        }
+      };
+      var ctx = {
+        window: null, document: doc, location: { search: "?chain=" + chain },
+        history: { replaceState: function () {} }, URLSearchParams: URLSearchParams, Date: Date, console: console
+      };
+      ctx.window = ctx;
+      var api = Object.assign({}, G, { read: function (c) { return Promise.resolve(evmFacts(c)); } });
+      ctx.window.SWLGas = api; ctx.SWLGas = api;
+      vm.runInNewContext(fs.readFileSync(path.join(ROOT, "gas/app.js"), "utf8"), ctx);
+      assert.equal(refresh.disabled, true, chain + " disables Read-again while reading");
+      await new Promise(function (r) { setImmediate(r); });
+      await new Promise(function (r) { setImmediate(r); });
+      assert.equal(refresh.disabled, false, chain + " re-enables Read-again after the estimates card is drawn");
+      var heading = findId(body, "gc-e");
+      assert.ok(heading, chain + " estimates heading");
+      assert.equal(heading.textContent, "Estimated cost of common actions");
+      var totals = walk(body, []).filter(function (x) { return x.className === "gc-total"; });
+      assert.equal(totals.length, G.CHAINS[chain].actions.length, chain + " action rows");
+      totals.forEach(function (row) { assert.ok(/ETH|gwei/.test(row.textContent + (row.parent || {}).textContent || row.textContent), row.textContent); });
+      var gap = walk(body, []).filter(function (x) { return /\bgc-gap\b/.test(x.className); }).map(function (x) { return x.textContent; });
+      if (chain === "robinhood") assert.ok(gap.some(function (s) { return /L1 data fee/.test(s); }), "Robinhood L1 caveat");
+      return { body: body, refresh: refresh, ctx: ctx };
+    }
+    await runFor("ethereum");
+    await runFor("robinhood");
   });
   console.log("OK: test-gas.js (" + pass + " checks)");
 })().catch(function (e) { console.error(e); process.exit(1); });
