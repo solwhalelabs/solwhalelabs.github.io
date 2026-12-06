@@ -72,7 +72,7 @@ class HomeSweeper(unittest.TestCase):
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
         words = re.sub(r"<[^>]+>", " ", main).split()
-        self.assertLess(len(words), 228, len(words))   # home polish trimmed it from 239 to 224
+        self.assertLess(len(words), 240, len(words))   # was 224 after the polish; Safety F1 added the honest lookups line on step 2 (~10 words)
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]
@@ -154,7 +154,7 @@ class HomePolish(unittest.TestCase):
 
     def test_no_repeated_lines(self):
         # no visible text node appears twice in main, apart from the two button labels that are the same action
-        lines = [l for l in self.visible_lines() if l not in ("Check", "Scan", "USDC", "&middot;")]
+        lines = [l for l in self.visible_lines() if l not in ("Check", "Scan", "USDC", "&middot;", "Where lookups go")]
         dupes = sorted({l for l in lines if lines.count(l) > 1})
         self.assertEqual(dupes, [])
         # the hero headline, the steps heading and the closing heading are three different lines
@@ -162,7 +162,11 @@ class HomePolish(unittest.TestCase):
         self.assertEqual(self.main.count("Look before you ape in."), 1)   # kicker, once in the page body
         self.assertEqual(self.html.count("Look before you ape in."), 3)   # plus the two OG/twitter image alts from live main
         self.assertEqual(self.html.count("Check an address"), 1)   # the closing button only
-        self.assertEqual(self.html.count("Where lookups go"), 1)   # one privacy link, in the hero
+        self.assertEqual(self.html.count("Where lookups go"), 2)   # hero, and next to step 2 (Safety F1)
+        self.assertEqual(self.html.count('href="/privacy/#lookups">Where lookups go</a>'), 2)
+        how = self.main.split('aria-labelledby="steps-title"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('<p>The check runs in your browser; lookups go to chain RPCs. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', how)
+        self.assertNotIn("Runs in your browser.", self.html)
 
     def test_copy_voice_and_honest_claims(self):
         text = " ".join(self.visible_lines())
