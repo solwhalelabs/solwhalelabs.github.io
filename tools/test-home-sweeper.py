@@ -72,7 +72,7 @@ class HomeSweeper(unittest.TestCase):
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
         words = re.sub(r"<[^>]+>", " ", main).split()
-        self.assertLess(len(words), 250, len(words))   # was 224 after the polish; the lookups line on step 2 added about 10 words; the sweeper honesty line adds about 10 more
+        self.assertLess(len(words), 240, len(words))
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]
