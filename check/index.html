@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/check/check.css?v=c1">
+<link rel="stylesheet" href="/assets/check/check.css?v=c2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Labs Check","url":"https://solwhalelabs.com/check/","description":"Paste a Solana wallet, token, program or transaction, or a Base address or transaction hash, and read named checks with risk points from a published rule table. Read-only; no signing.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
@@ -97,37 +97,44 @@
 <script src="/assets/wallet.js" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="page-hero">
+<section class="rf-hero" aria-labelledby="ck-title">
   <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Check</span></nav>
-    <h1>Check a wallet, token, program or transaction</h1>
-    <p class="lead">Paste a Solana wallet, token mint, program id or transaction signature, or a Base address or transaction hash. You get named checks, risk points from a <a href="/check/method/">published rule table</a>, and a list of what this page did not check.</p>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap">
+    <span class="kicker">Check</span>
+    <h1 id="ck-title">Paste an address. <span class="grad">Get a risk result.</span></h1>
+    <p class="rf-lead">A wallet, token, program or transaction. Solana and Base.</p>
     <form class="paste-box ck-box" id="ck-form" role="search" novalidate>
       <label class="sr-only" for="ck-q">Address, signature or transaction hash</label>
       <input id="ck-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste an address, signature or tx hash" aria-describedby="ck-status">
       <button class="btn btn-primary" type="submit" id="ck-go">Check</button>
     </form>
     <p class="ck-status fine" id="ck-status" role="status" aria-live="polite"></p>
-    <p class="ck-try">Try:
+    <p class="rf-try">Try:
       <button class="btn btn-outline btn-small" type="button" data-ck-try="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</button>
       <button class="btn btn-outline btn-small" type="button" data-ck-try="JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4">A Solana program</button>
       <button class="btn btn-outline btn-small" type="button" data-ck-try="0x833589fcd6edb6e08f4c7c32d4f71b54bda02913">USDC on Base</button>
     </p>
-    <p class="paste-hint">Read-only: this page never connects a wallet or asks it to sign, and it never stores what you paste. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
+    <p class="rf-fine ck-privacy">Read-only. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
     <div id="ck-out" class="ck-out" hidden></div>
   </div>
 </section>
-<section class="section">
-  <div class="wrap prose">
-    <h2>How the check works</h2>
-    <p>The page works out what you pasted, reads it from the chain in your browser, and runs every rule in the <a href="/check/method/">method table</a> that fits it. Each rule shows what it looked at and comes back as a flag, a pass, info, or not checked.</p>
-    <p>Risk points are the sum of the flagged rules, capped at 100. A rule that could not run adds nothing and is counted on its own line, so a missing read never looks like a pass. The total is a count of what the rules found at one moment, not a verdict on a project, and a low total does not mean something is without risk.</p>
-    <p>Token mints on Solana are read by the same engine as <a href="/sol-token-check/">Token Check</a>. Base contracts are read by the <a href="/evm-token-check/app/">EVM Token Check</a> engine. The summary is written from fixed templates filled with what the rules read.</p>
-    <p>You can download each result as an HTML report (print it to PDF if you need one) or as JSON. Both are built in your browser.</p>
+<section class="rf-sec" aria-labelledby="ck-how">
+  <div class="wrap">
+    <h2 class="rf-h2" id="ck-how">How the check works</h2>
+    <ol class="rf-steps">
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V4a1 1 0 011-1h4a1 1 0 011 1v1"/><path d="M9.5 11h5M9.5 15h3"/></svg></span><h3><span class="rf-n">1</span>Paste</h3><p>An address, or a transaction signature or hash.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8 3.2-3.4"/></svg></span><h3><span class="rf-n">2</span>Check</h3><p>Your browser reads the chain and runs the rules that fit.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a1 1 0 01-1 1H7a1 1 0 01-1-1V4.5a1 1 0 011-1z"/><path d="M14 3.5V8h4"/><path d="M9 13h6M9 16.5h4"/></svg></span><h3><span class="rf-n">3</span>Report</h3><p>Named checks, risk points, and what was not checked.</p></li>
+    </ol>
+    <div class="rf-card ck-notes">
+      <h3>Good to know</h3>
+      <ul class="rf-list">
+        <li>Every rule and its weight is in the <a href="/check/method/">method table</a>.</li>
+        <li>Solana tokens use the <a href="/sol-token-check/">Token Check</a> engine. Base contracts use the <a href="/evm-token-check/app/">EVM Token Check</a> engine.</li>
+        <li>Summaries are written from fixed templates.</li>
+        <li>Download a result as HTML (print it to PDF) or JSON. Both are built in your browser.</li>
+      </ul>
+    </div>
+    <p class="rf-more"><a href="/check/method/">How it works: the method</a></p>
   </div>
 </section>
 </main>

@@ -1511,3 +1511,4 @@ a.swl-see-registry:hover { text-decoration-thickness: 2px; }
 .rf-band.medium { background: var(--warn-bg); border-color: var(--warn-line); }
 .rf-band.high { background: #2a0f0d; border-color: #6e2a24; }
 @media (min-width: 760px) { .rf-band-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (min-width: 760px) { .rf-hero h1 { max-width: 20ch; } }
