@@ -17,7 +17,8 @@
 
   var DEFAULT_RPC_URL = "https://solana-rpc.publicnode.com";
   var READ_METHODS = ["getAccountInfo", "getMultipleAccounts", "getTokenLargestAccounts", "getSignaturesForAddress",
-    "getBalance", "getTransaction", "getSlot"];
+    "getBalance", "getTransaction", "getSlot", "getFirstAvailableBlock", "getBlockTime"];
+  var HISTORY_WALL_SECS = 3 * 3600; // if the oldest signature sits this close to the node's first stored block, the RPC has likely pruned older history
   var P = {
     SYSTEM: "11111111111111111111111111111111",
     TOKEN: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
@@ -93,6 +94,35 @@
   };
 
   function errText(e) { return String((e && e.message) || e || "error").slice(0, 200); }
+  function isoFromUnix(sec) { return new Date(sec * 1000).toISOString().slice(0, 19) + "Z"; }
+
+  /** Mark age.history_truncated when the oldest signature sits against the RPC's stored-history wall.
+   *  Optional: a failed read leaves the Token Check age as it is, and never turns a missing age into a pass. */
+  async function annotateAge(r, rep, nowSec) {
+    if (!rep || !rep.age) return;
+    var age = rep.age;
+    try {
+      var slot = await r.call("getFirstAvailableBlock", []);
+      if (typeof slot === "string" && /^\d+$/.test(slot)) slot = Number(slot);
+      if (typeof slot !== "number" || !isFinite(slot)) return;
+      age.rpc_first_available_slot = slot;
+      var wall = null;
+      try { wall = await r.call("getBlockTime", [slot]); } catch (e) { wall = null; }
+      if (typeof wall === "number" && isFinite(wall)) age.rpc_history_from = isoFromUnix(wall);
+      var oldest = null;
+      if (typeof age.oldest_block_time === "string") {
+        var ms = Date.parse(age.oldest_block_time);
+        if (!isNaN(ms)) oldest = ms / 1000;
+      }
+      if (oldest == null && typeof age.age_seconds === "number") oldest = nowSec - age.age_seconds;
+      if (oldest != null && typeof wall === "number" && oldest >= wall - 60 && (oldest - wall) < HISTORY_WALL_SECS) {
+        age.history_truncated = true;
+      }
+    } catch (e) { /* annotation is optional */ }
+    if (age.history_truncated && Array.isArray(rep.flags)) {
+      rep.flags = rep.flags.filter(function (x) { return x.id !== "NEW_TOKEN" && x.id !== "RECENT_TOKEN"; });
+    }
+  }
   function label(addr) { return Labels ? Labels.get("solana", addr) : null; }
   function onCurve(addr) { try { return U.onCurve(U.b58decode(addr)); } catch (e) { return null; } }
   function b64(s) {
@@ -294,6 +324,7 @@
       if (!STC || !STC.checkToken) throw new Error("The Token Check engine did not load.");
       out.token_engine = { name: "sol-token-check", version: STC.VERSION, schema: STC.SCHEMA };
       var rep = await STC.checkToken(r, addr, { now: now, onProgress: function (s) { progress("token:" + s); } });
+      await annotateAge(r, rep, nowSec);
       out.facts.token = rep;
       (rep.not_checked || []).forEach(function (x) { nc(x.check, x.reason); });
       nc("liquidity pool (LP) burn", "Needs the pool's address. Token Check reads LP burn when you give it the LP mint or a Raydium pool.");

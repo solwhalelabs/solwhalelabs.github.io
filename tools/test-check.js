@@ -267,6 +267,65 @@ if (STC_REAL) test("Solana token through the real Token Check engine (canned ans
   assert.strictEqual(byId(ev, "SOL-T14").result, "not_checked");
   assert.strictEqual(byId(ev, "SOL-T16").result, "pass");
 });
+function tokenFact(age, flags, nc) {
+  return { chain: "solana", kind: "token", input: USDC, facts: { token: { age: age, flags: flags || [], not_checked: nc || [] } } };
+}
+test("SOL-T16: busy or pruned mint is Info, not Not checked; a year-plus bound is a Pass", function () {
+  var ev, c;
+  ev = Rules.evaluate(tokenFact({ status: "lower_bound", capped: true, age_seconds: 140400, age_text: "1d 15h", source: "metadata account" }));
+  c = byId(ev, "SOL-T16");
+  assert.strictEqual(c.result, "info");
+  assert.ok(/Not available for this token/.test(c.detail));
+  assert.ok(c.detail.indexOf("1d 15h") < 0, "must not quote a short window as the age");
+  ev = Rules.evaluate(tokenFact({ status: "capped", capped: true, age_seconds: 42, age_text: "0m" }));
+  assert.strictEqual(byId(ev, "SOL-T16").result, "info");
+  ev = Rules.evaluate(tokenFact({ status: "capped", capped: true, age_seconds: 5 * 86400, age_text: "5d 0h" }));
+  c = byId(ev, "SOL-T16");
+  assert.strictEqual(c.result, "info");
+  assert.ok(/at least 48 hours old/.test(c.detail));
+  assert.ok(c.detail.indexOf("5d") < 0);
+  ev = Rules.evaluate(tokenFact({ status: "lower_bound", capped: true, age_seconds: 4 * 31557600 + 86400, age_text: "4y 1d" }));
+  c = byId(ev, "SOL-T16");
+  assert.strictEqual(c.result, "pass");
+  assert.ok(/Over 4 years/.test(c.detail));
+  ev = Rules.evaluate(tokenFact({ status: "approximate", age_seconds: 3600, age_text: "1h 0m" }, [{ id: "NEW_TOKEN", title: "Token is under 48 hours old" }]));
+  assert.strictEqual(byId(ev, "SOL-T16").result, "flag");
+  ev = Rules.evaluate(tokenFact({ status: "approximate", age_seconds: 30 * 86400, age_text: "30d 0h" }));
+  assert.strictEqual(byId(ev, "SOL-T16").result, "pass");
+  ev = Rules.evaluate(tokenFact({ status: "error", reason: "HTTP 429 from RPC" }, [], [{ check: "age", reason: "HTTP 429 from RPC" }]));
+  assert.strictEqual(byId(ev, "SOL-T16").result, "not_checked");
+  ev = Rules.evaluate(tokenFact({ status: "approximate", age_seconds: 36 * 3600, age_text: "1d 12h", history_truncated: true }, [{ id: "NEW_TOKEN", title: "Token is under 48 hours old" }]));
+  c = byId(ev, "SOL-T16");
+  assert.strictEqual(c.result, "info");
+  assert.ok(/Not available for this token/.test(c.detail));
+});
+test("Solana token: history truncated at the RPC wall is not treated as a new-token flag", async function () {
+  var wall = NOWS - 36 * 3600;
+  var stc = Object.assign({}, STC_STUB, { checkToken: async function () {
+    var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.age = { status: "approximate", age_seconds: 36 * 3600 - 600, age_text: "1d 11h",
+      oldest_block_time: new Date((wall + 600) * 1000).toISOString().slice(0, 19) + "Z" };
+    return r;
+  } });
+  var t = mintTable();
+  t.getFirstAvailableBlock = 100;
+  t.getBlockTime = wall;
+  var f = await solEngine(stc).inspect(D.detect(USDC, U), opts(t));
+  assert.strictEqual(f.facts.token.age.history_truncated, true);
+  assert.strictEqual(f.facts.token.age.rpc_first_available_slot, 100);
+  assert.ok(!(f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+  var ev = Rules.evaluate(f);
+  var c = byId(ev, "SOL-T16");
+  assert.strictEqual(c.result, "info");
+  assert.ok(/Not available for this token/.test(c.detail));
+});
+test("Solana token: a failed history-wall read leaves the Token Check age unchanged", async function () {
+  var t = mintTable();
+  var f = await solEngine().inspect(D.detect(USDC, U), opts(t));
+  assert.ok(!f.facts.token.age.history_truncated);
+  assert.ok((f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+  assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "flag");
+});
 
 // ---------------------------------------------------------------- holder providers
 test("holder providers: pluggable, keyless only, 'none' is never a pass", async function () {
