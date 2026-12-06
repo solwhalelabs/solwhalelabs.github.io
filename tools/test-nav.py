@@ -106,15 +106,15 @@ class Footer(unittest.TestCase):
 
 
 class HomeTools(unittest.TestCase):
-    # The Tools block is the token check plus three tool cards under it.
+    # The Tools block is three tool cards (Token Check, Terminal, Post checker); the Check box is in the hero.
     def setUp(self):
-        m = re.search(r'<section class="section hv2-tools".*?</section>', HOME, re.S)
+        m = re.search(r'<section class="rf-sec-tight hv2-tools".*?</section>', HOME, re.S)
         self.assertIsNotNone(m)
         self.sec = m.group(0)
 
     def test_directly_below_cc_card(self):
-        cc_end = HOME.index("</section>", HOME.index('class="section hv2-cc"'))
-        self.assertEqual(HOME.index('<section class="section hv2-tools"'), HOME.index("<section", cc_end))
+        cc_end = HOME.index("</section>", HOME.index('class="rf-sec-tight hv2-cc"'))
+        self.assertEqual(HOME.index('<section class="rf-sec-tight hv2-tools"'), HOME.index("<section", cc_end))
 
     def test_tool_cards(self):
         for label, href in TOOL_CARDS[1:]:   # Dust Sweeper is the hero; Token Check, Terminal and Post checker are cards
@@ -177,13 +177,13 @@ class AuditFixes(unittest.TestCase):
 
 class PhonePass(unittest.TestCase):
     def hero(self):
-        # The Token Check block (third section, after the Dust Sweeper hero and the Contract Check card).
-        return re.search(r'<section class="section hv2-tools".*?</section>', HOME, re.S).group(0)
+        # The tools block (after the Check hero, the steps, Dust Sweeper and the Contract Check card).
+        return re.search(r'<section class="rf-sec-tight hv2-tools".*?</section>', HOME, re.S).group(0)
 
-    def test_token_check_is_on_home(self):
+    def test_check_box_is_in_the_hero_and_token_check_is_a_card(self):
         hero = self.hero()
-        self.assertIn('id="token-check"', hero)
-        self.assertIn('href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a>', hero)
+        self.assertIn('<a class="x-card" href="/sol-token-check/">', hero)
+        self.assertIn('id="home-q" name="q"', HOME)
         self.assertEqual(HOME.count('<form'), 1)
 
     def test_safety_l2_to_l6_and_h1(self):
@@ -198,7 +198,7 @@ class PhonePass(unittest.TestCase):
         # L4: no order buttons, no report offers; the Contract Check card leads with Request a check
         self.assertNotIn("how-title", HOME)
         self.assertNotIn("Order in two steps", HOME)
-        card = HOME[HOME.index('id="contract-check"'):HOME.index('class="section hv2-tools"')]
+        card = HOME[HOME.index('id="contract-check"'):HOME.index('class="rf-sec-tight hv2-tools"')]
         self.assertIn('href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a>', card)
         # L5, L6
         services = (ROOT / "services" / "index.html").read_text(encoding="utf-8")
@@ -254,10 +254,11 @@ class PhonePass(unittest.TestCase):
             self.assertNotIn('content="noindex', html, rel)
         self.assertFalse((ROOT / "_headers").exists())
 
-    def test_step_strip_right_after_the_sweeper_hero(self):
+    def test_check_hero_then_steps_then_sweeper(self):
         self.assertEqual(HOME.count('class="x-chips"'), 0)
-        self.assertLess(HOME.index('id="dust-sweeper"'), HOME.index('class="hv2-steps"'))
-        self.assertLess(HOME.index('class="hv2-steps"'), HOME.index('id="contract-check"'))
+        self.assertLess(HOME.index('id="check"'), HOME.index('class="rf-steps"'))
+        self.assertLess(HOME.index('class="rf-steps"'), HOME.index('id="dust-sweeper"'))
+        self.assertLess(HOME.index('id="dust-sweeper"'), HOME.index('id="contract-check"'))
 
     def test_tools_group_first_on_phones(self):
         self.assertIn('class="nav-group nav-group-tools"', HEADER)

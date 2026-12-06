@@ -10,58 +10,61 @@ class HomeSweeper(unittest.TestCase):
     def setUp(self):
         self.html = (ROOT / "index.html").read_text()
 
-    def test_hero_first_token_check_second(self):
-        # Short hero with the inline scan, step strip, Contract Check card, token check, trust row, closing CTA.
+    def test_check_hero_first_then_steps_sweeper_card_tools(self):
+        # Check hero with the paste box, Paste/Check/Report cards, Dust Sweeper scan, Contract Check card, tools, trust row, one closing CTA.
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         ids = re.findall(r'<section class="([^"]+)"(?: id="([^"]+)")?', main)
-        self.assertEqual([i[1] for i in ids if i[1]], ["dust-sweeper", "contract-check", "token-check"])
-        self.assertEqual(ids[0], ("x-hero x-sweep hv2-hero", "dust-sweeper"))
+        self.assertEqual([i[1] for i in ids if i[1]], ["check", "dust-sweeper", "contract-check", "more-tools"])
+        self.assertEqual(ids[0], ("rf-hero hv2-check", "check"))
         self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
-        self.assertIn('<h1 id="sweep-title" class="hl">Get back the SOL locked in', self.html)
-        self.assertIn('<div class="dsh dsh-inline" id="swl-hero-scan" data-href="/dust-sweeper/" data-inline="1">', self.html)
-        hero = self.html.split('id="dust-sweeper"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('<p class="lead">Scan any wallet in seconds and see what you can recover.</p>', hero)
-        # The HTML already holds the DOM hero-scan.js builds in inline mode (no layout shift when it runs): address box open, then wallet button, then the result slot.
-        self.assertIn('<div class="dsh-addr" id="dsh-addr-row"><label class="sr-only" for="dsh-addr">Solana wallet address</label>', hero)
-        self.assertIn('<button class="btn btn-primary dsh-addr-go" type="button" id="dsh-addr-go">Scan</button>', hero)
-        self.assertIn('<div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div>', hero)
-        self.assertLess(hero.index('id="dsh-addr"'), hero.index('id="dsh-cta"'))
-        self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
-        self.assertIn('A 5% service fee is taken from recovered SOL; shown before you sign.', hero)
-        self.assertNotIn('You keep 95%', hero)
-        self.assertNotIn('What Token Check reads', self.html)
-        self.assertNotIn('id="tc-title"', self.html)
-        self.assertNotIn('class="price">5%', self.html)
-        text = re.sub(r"<[^>]+>", " ", hero)
+        self.assertIn('<h1 id="home-title">Paste an address. <span class="grad">Get a risk result.</span></h1>', self.html)
+        hero = main.split('id="check"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('<form class="paste-box" id="home-check" action="/check/" method="get" role="search" novalidate>', hero)
+        self.assertIn('<input id="home-q" name="q" type="text"', hero)
+        self.assertIn('<button class="btn btn-primary" type="submit">Check</button>', hero)
+        self.assertIn('href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>', hero)
+        self.assertIn('<a class="tap" href="/privacy/#lookups">Where lookups go</a>', hero)
+        # three step cards, then the method link
+        how = main.split('aria-labelledby="steps-title"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(re.findall(r"</span>([A-Z][a-z]+)</h3>", how), ["Paste", "Check", "Report"])
+        self.assertEqual(how.count("<svg"), 3)
+        self.assertIn('<a href="/check/method/">How it works</a>', how)
+        self.assertLess(main.index('id="steps-title"'), main.index('id="dust-sweeper"'))
+        # Dust Sweeper keeps the DOM hero-scan.js builds in inline mode (no layout shift when it runs)
+        sw = main.split('id="dust-sweeper"', 1)[1].split("</section>", 1)[0]
+        self.assertIn('<h2 class="rf-h2" id="sweep-title">Get back the SOL in your empty token accounts</h2>', sw)
+        self.assertIn('<div class="dsh dsh-inline" id="swl-hero-scan" data-href="/dust-sweeper/" data-inline="1">', sw)
+        self.assertIn('<div class="dsh-addr" id="dsh-addr-row"><label class="sr-only" for="dsh-addr">Solana wallet address</label>', sw)
+        self.assertIn('<button class="btn btn-primary dsh-addr-go" type="button" id="dsh-addr-go">Scan</button>', sw)
+        self.assertIn('<div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div>', sw)
+        self.assertLess(sw.index('id="dsh-addr"'), sw.index('id="dsh-cta"'))
+        self.assertIn('<p class="fine dsh-fine">Read-only. We never store your address. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', sw)
+        self.assertIn('A 5% service fee is taken from recovered SOL; shown before you sign.', sw)
+        self.assertNotIn('You keep 95%', sw)
+        text = re.sub(r"<[^>]+>", " ", sw)
         for jargon in ("RPC", "PublicNode", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat", "preview any address"):
             self.assertNotIn(jargon, text, jargon)
-        # no scan-routing paragraph in the main UI; provider detail lives on /privacy/#lookups
         self.assertNotIn("full scans go through our server", main)
         self.assertNotIn("Where your scan goes", main)
         self.assertNotIn("PublicNode", main)
         self.assertNotIn("x-home-fine", self.html)
         self.assertEqual(self.html.count("We never store your address."), 1)
-        # step strip, then the Contract Check card
-        self.assertLess(self.html.index('class="hv2-steps"'), self.html.index('id="contract-check"'))
-        self.assertEqual(re.findall(r"<b>([^<]+)</b>", main.split('class="hv2-steps"', 1)[1].split("</section>", 1)[0]), ["Scan", "Review", "Approve"])
-        # token box keeps its message and its own Where lookups go link
-        tc = self.html.split('id="token-check"', 1)[1].split("</section>", 1)[0]
-        form_end, msg = tc.index("</form>"), tc.index('id="home-mint-msg"')
-        link = tc.index('id="home-mint-lookups"')
-        self.assertTrue(form_end < msg < link)
-        self.assertIn('<p class="fine">Read-only. Nothing is stored.</p>', tc)
-        self.assertIn('<p class="paste-hint-actions">', tc)
-        self.assertIn('<a class="btn btn-outline btn-small" href="/privacy/#lookups">Where lookups go</a>', tc)
-        self.assertIn('<a class="btn btn-outline btn-small" href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a>', tc)
-        self.assertIn('<h2 id="tools-title" class="hl">Check any token</h2>', tc)
-        # the fee rule is stated in one place on home: the hero lead and the scan result (JS)
+        self.assertNotIn('class="price">5%', self.html)
+        # the Check box lives in the hero only; tools are cards
+        self.assertEqual(self.html.count('id="home-mint"'), 0)
+        tools = main.split('id="more-tools"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(re.findall(r'<a class="x-card" href="([^"]+)"', tools), ["/sol-token-check/", "/terminal/", "/post-checker/"])
+        self.assertIn('<h2 class="rf-h2" id="tools-title">More tools</h2>', tools)
+        # the fee rule is stated in one place on home: the scan card and the scan result (JS)
         for old in ("keep 100%", "has no fee", "1% fee"):
             self.assertNotIn(old, self.html, old)
-        # closing CTA
+        # one closing CTA
         cta = self.html.split('id="cta-title"', 1)[1].split("</section>", 1)[0]
-        self.assertIn("Get your SOL back.", cta)
-        self.assertEqual(re.findall(r'<a class="btn[^"]*" href="([^"]+)"', cta), ["/dust-sweeper/", "mailto:support@solwhalelabs.com?subject=Contract%20Check%20request"])
+        self.assertEqual(re.findall(r'<a class="btn[^"]*" href="([^"]+)"', cta), ["/check/"])
         self.assertNotIn("/autocall/", main)
+        # the risk-result caveats live on the method page, not on home
+        for w in ("verdict", "could not run", "never looks"):
+            self.assertNotIn(w, main)
 
     def test_copy_is_short(self):
         # The page's own copy (main, visible text) was 563 words; it stays under 40% of that.
@@ -98,7 +101,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. If our server doesn't answer, a quick scan runs from your browser instead. Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.", priv)   # audit-10 r2: provider named on /privacy/#lookups
         srcs = re.findall(r'<script[^>]+src="(/assets/dust-sweeper/[^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js?v=ds6", "/assets/dust-sweeper/dust-rpc.js?v=ds6", "/assets/dust-sweeper/dust-wallet.js?v=ds5", "/assets/dust-sweeper/hero-scan.js?v=ds9"])
-        self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds10">', self.html)
+        self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds11">', self.html)
         self.assertNotIn("<script>", self.html.replace('<script type="application/ld+json">', ""))   # CSP: script-src 'self', no inline scripts, no hashes
         self.assertNotIn(" onclick=", self.html)
         self.assertNotIn("style=", self.html)

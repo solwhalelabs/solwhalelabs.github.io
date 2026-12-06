@@ -53,7 +53,7 @@ class Shell(unittest.TestCase):
         for rel in ("_partials/header.html", "index.html", "tools/index.html", "terminal/index.html"):
             self.assertIn('<a class="nav-link" href="/check/">Check any address</a>', (ROOT / rel).read_text(encoding="utf-8"), rel)
         self.assertIn('<li><a href="/check/">Check any address</a></li>', (ROOT / "_partials/footer.html").read_text(encoding="utf-8"))
-        self.assertIn('href="/check/">Check a wallet, program or transaction</a>', (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('action="/check/" method="get" role="search"', (ROOT / "index.html").read_text(encoding="utf-8"))
         self.assertIn('<a class="btn btn-primary" href="/check/">Check an address</a>', (ROOT / "tools/index.html").read_text(encoding="utf-8"))
         sm = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
         self.assertIn("<loc>https://solwhalelabs.com/check/</loc>", sm)

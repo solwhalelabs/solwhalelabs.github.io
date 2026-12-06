@@ -171,3 +171,25 @@
   .hv2-tiers li { padding: 12px 10px; }
   .hv2-scan { padding: 18px; min-height: 0; }
 }
+
+/* Home refresh (6 Dec): Check hero first, then steps, Dust Sweeper, Contract Check, tools */
+.hv2-check .paste-box { margin-bottom: 0; }
+.hv2-how .rf-more { margin-top: var(--s-4); }
+.hv2-dust-grid { display: grid; gap: var(--s-5); align-items: start; }
+.hv2-dust .rf-h2 { max-width: 20ch; }
+.hv2-dust .rf-sub { margin-top: 0; margin-bottom: 0; }
+.hv2-dust .hv2-scan, .hv2-cc-card { border-color: var(--rf-border); background: var(--rf-card); }
+.hv2-tools .sec-head { margin-bottom: var(--s-5); align-items: center; }
+.hv2-tools .sec-head .rf-h2 { margin: 0; }
+.hv2-tool-cards .x-card { border: 1px solid var(--rf-border-soft); }
+.hv2-trust.section { padding: var(--s-5) 0; }
+.hv2-trust-grid li, .hv2-trust-grid a { color: #f0f0f5; }
+.x-cta { padding: var(--s-8) 0; }
+.x-cta .x-actions .btn-hero { min-height: 56px; }
+@media (min-width: 960px) {
+  .hv2-dust-grid { grid-template-columns: 1.1fr .9fr; gap: var(--s-8); align-items: center; }
+}
+@media (max-width: 760px) {
+  .x-cta { padding: var(--s-7) 0; }
+  .x-cta .hl { font-size: 2rem; }
+}

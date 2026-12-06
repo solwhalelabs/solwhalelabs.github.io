@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds10">
+<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds11">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebSite","@id":"https://solwhalelabs.com/#website","name":"SolWhale Labs","url":"https://solwhalelabs.com/","inLanguage":"en","publisher":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
@@ -97,16 +97,45 @@
 <script src="/assets/wallet.js" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="x-hero x-sweep hv2-hero" id="dust-sweeper" aria-labelledby="sweep-title">
-  <div class="x-aurora" aria-hidden="true"></div>
-  <div class="wrap hv2-hero-grid">
-    <div class="hv2-hero-copy">
+<section class="rf-hero hv2-check" id="check" aria-labelledby="home-title">
+  <div class="wrap">
+    <span class="kicker">SolWhale Labs Check</span>
+    <h1 id="home-title">Paste an address. <span class="grad">Get a risk result.</span></h1>
+    <p class="rf-lead">A wallet, token, program or transaction. Solana and Base.</p>
+    <form class="paste-box" id="home-check" action="/check/" method="get" role="search" novalidate>
+      <label class="sr-only" for="home-q">Address, signature or transaction hash</label>
+      <input id="home-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste an address, signature or tx hash">
+      <button class="btn btn-primary" type="submit">Check</button>
+    </form>
+    <p class="rf-try">Try:
+      <a class="btn btn-outline btn-small" href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>
+      <a class="btn btn-outline btn-small" href="/check/?q=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913">USDC on Base</a>
+    </p>
+    <p class="rf-fine">Read-only. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
+  </div>
+</section>
+
+<section class="rf-sec-tight hv2-how" aria-labelledby="steps-title">
+  <div class="wrap">
+    <h2 class="rf-h2" id="steps-title">Paste, Check, Report</h2>
+    <ol class="rf-steps">
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V4a1 1 0 011-1h4a1 1 0 011 1v1"/><path d="M9.5 11h5M9.5 15h3"/></svg></span><h3><span class="rf-n">1</span>Paste</h3><p>An address or a transaction.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8 3.2-3.4"/></svg></span><h3><span class="rf-n">2</span>Check</h3><p>Your browser reads the chain and runs the rules.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a1 1 0 01-1 1H7a1 1 0 01-1-1V4.5a1 1 0 011-1z"/><path d="M14 3.5V8h4"/><path d="M9 13h6M9 16.5h4"/></svg></span><h3><span class="rf-n">3</span>Report</h3><p>Risk points and what was not checked.</p></li>
+    </ol>
+    <p class="rf-more"><a href="/check/method/">How it works</a></p>
+  </div>
+</section>
+
+<section class="rf-sec-tight hv2-dust" id="dust-sweeper" aria-labelledby="sweep-title">
+  <div class="wrap hv2-dust-grid">
+    <div class="hv2-dust-copy">
       <span class="kicker">Dust Sweeper</span>
-      <h1 id="sweep-title" class="hl">Get back the SOL locked in <span class="l2">your empty token accounts.</span></h1>
-      <p class="lead">Scan any wallet in seconds and see what you can recover.</p>
+      <h2 class="rf-h2" id="sweep-title">Get back the SOL in your empty token accounts</h2>
+      <p class="rf-sub">Scan any wallet in seconds and see what you can recover.</p>
     </div>
     <div class="hv2-scan" aria-labelledby="scan-title">
-      <h2 id="scan-title" class="hv2-scan-title">Scan a wallet</h2>
+      <h3 id="scan-title" class="hv2-scan-title">Scan a wallet</h3>
       <div class="dsh dsh-inline" id="swl-hero-scan" data-href="/dust-sweeper/" data-inline="1"><div class="dsh-addr" id="dsh-addr-row"><label class="sr-only" for="dsh-addr">Solana wallet address</label><div class="dsh-addr-line"><input class="dsh-addr-in" id="dsh-addr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" inputmode="text" enterkeyhint="go" placeholder="Paste a Solana wallet address"><button class="btn btn-primary dsh-addr-go" type="button" id="dsh-addr-go">Scan</button></div></div><div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div></div>
       <p class="fine dsh-fine">Read-only. We never store your address. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
       <p class="fine dsh-fee-note">A 5% service fee is taken from recovered SOL; shown before you sign.</p>
@@ -114,17 +143,7 @@
   </div>
 </section>
 
-<section class="hv2-steps" aria-label="How Dust Sweeper works">
-  <div class="wrap">
-    <ol class="hv2-steps-list">
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><span><b>Scan</b>Read-only</span></li>
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l7 2.8v5.4c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.3z"/><path d="M8.8 12l2.3 2.3 4.3-4.6"/></svg><span><b>Review</b>Test-run first</span></li>
-      <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 9.5h14.5M16 13.5h2"/><path d="M6 6l9-2.5 1.2 2.5"/></svg><span><b>Approve</b>In your wallet</span></li>
-    </ol>
-  </div>
-</section>
-
-<section class="section hv2-cc" id="contract-check" aria-labelledby="cc-title">
+<section class="rf-sec-tight hv2-cc" id="contract-check" aria-labelledby="cc-title">
   <div class="wrap">
     <div class="hv2-cc-card">
       <div class="hv2-cc-intro">
@@ -142,25 +161,11 @@
   </div>
 </section>
 
-<section class="section hv2-tools" id="token-check" aria-labelledby="tools-title">
+<section class="rf-sec-tight hv2-tools" id="more-tools" aria-labelledby="tools-title">
   <div class="wrap">
     <div class="sec-head">
-      <h2 id="tools-title" class="hl">Check any token</h2>
+      <h2 class="rf-h2" id="tools-title">More tools</h2>
       <a class="btn btn-outline" href="/tools/">All tools</a>
-    </div>
-    <form class="paste-box x-check hv2-token" action="/sol-token-check/" method="get" role="search" novalidate data-swl-address="home-mint-msg">
-      <label class="sr-only" for="home-mint">Token address</label>
-      <input id="home-mint" name="mint" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="128" placeholder="Paste a Solana token address" aria-describedby="home-mint-msg">
-      <button class="btn btn-primary" type="submit">Check token</button>
-    </form>
-    <p id="home-mint-msg" class="msg err" aria-live="polite"></p>
-    <div class="paste-hint" id="home-mint-lookups">
-      <p class="fine">Read-only. Nothing is stored.</p>
-      <p class="paste-hint-actions">
-        <a class="btn btn-outline btn-small" href="/privacy/#lookups">Where lookups go</a>
-        <a class="btn btn-outline btn-small" href="/sol-token-check/?mint=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">Try it with USDC</a>
-        <a class="btn btn-outline btn-small" href="/check/">Check a wallet, program or transaction</a>
-      </p>
     </div>
     <div class="x-cards hv2-tool-cards">
       <a class="x-card" href="/sol-token-check/"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M9 10.5h6M9 13.5h6"/></svg><h3>Token Check</h3><p>Mint, freeze and metadata flags</p></a>
@@ -179,15 +184,13 @@
 
 <section class="x-cta" aria-labelledby="cta-title">
   <div class="wrap">
-    <h2 id="cta-title" class="hl">Get your SOL back.</h2>
+    <h2 id="cta-title" class="hl">Check an address.</h2>
     <div class="x-actions">
-      <a class="btn btn-light btn-hero" href="/dust-sweeper/">Scan my wallet <span class="btn-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
-      <a class="btn btn-outline btn-hero-2" href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a>
+      <a class="btn btn-light btn-hero" href="/check/">Check an address <span class="btn-arrow" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
     </div>
   </div>
 </section>
 </main>
-<script src="/assets/address-check.js"></script>
 <script src="/assets/dust-sweeper/dust-core.js?v=ds6" defer></script>
 <script src="/assets/dust-sweeper/dust-rpc.js?v=ds6" defer></script>
 <script src="/assets/dust-sweeper/dust-wallet.js?v=ds5" defer></script>
