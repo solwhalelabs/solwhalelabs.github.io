@@ -67,7 +67,7 @@ class HomeSweeper(unittest.TestCase):
             self.assertNotIn(w, main)
 
     def test_copy_is_short(self):
-        # The page's own copy (main, visible text) was 563 words. The Check-led rewrite stayed under 225 until the no-connect line was restored on the hero (Safety FIX 1), which adds about 10 words.
+        # The page's own copy (main, visible text) was 563 words. The Check-led rewrite stayed under 225 until the no-connect line was restored on the hero (review item 1), which adds about 10 words.
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
         words = re.sub(r"<[^>]+>", " ", main).split()
