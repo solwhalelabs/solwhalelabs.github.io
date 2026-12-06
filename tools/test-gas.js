@@ -166,6 +166,21 @@ var FH = { oldestBlock: "0x10", baseFeePerGas: ["0x64", "0x6e", "0x78", "0x82"],
       assert.ok(new RegExp("\\b" + c + "\\s*:\\s*\\{\\s*\\}").test(app), "units bucket for " + c);
     });
     assert.ok(/function unitsFor\(chain\)\s*\{\s*if\s*\(!state\.units\[chain\]\)\s*state\.units\[chain\]\s*=\s*\{\}/.test(app));
+    // reduced-motion: reveal() uses instant scroll when the visitor asked for less motion
+    assert.ok(/function reveal\s*\(/.test(app), "reveal() is defined");
+    assert.ok(app.indexOf('matchMedia("(prefers-reduced-motion: reduce)")') > 0, "reveal reads prefers-reduced-motion");
+    assert.ok(/behavior:\s*calm\s*\?\s*"auto"\s*:\s*"smooth"/.test(app), "reveal uses auto scroll when reduce is set");
+    // try-an-example buttons: well-known tokens or programs already on the site, never a team address
+    assert.ok(html.indexOf('data-gc-try="So11111111111111111111111111111111111111112">Wrapped SOL<') > 0);
+    assert.ok(html.indexOf('data-gc-try="JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4">Jupiter<') > 0);
+    assert.ok(html.indexOf('data-gc-try="675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8">Raydium<') > 0);
+    assert.ok(html.indexOf("EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H") < 0);
+    var css = fs.readFileSync(path.join(ROOT, "assets/gas/gas.css"), "utf8");
+    var motion = css.split("@media (prefers-reduced-motion: no-preference)");
+    assert.ok(motion.length === 2, "motion is wrapped in prefers-reduced-motion: no-preference");
+    assert.ok(motion[1].indexOf("@keyframes gc-rise") > 0 && motion[0].indexOf("@keyframes") < 0);
+    assert.ok(css.indexOf(".gc-try .btn:last-of-type:nth-of-type(odd)") > 0);
+
   });
   await t("F1: the estimates card renders for Ethereum and Robinhood Chain, and Read-again is enabled afterwards", async function () {
     function node(tag) {

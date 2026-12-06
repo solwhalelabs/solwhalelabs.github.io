@@ -47,3 +47,32 @@
 }
 @media (max-width: 560px) { .gc-card { padding: var(--s-4); } }
 @media (max-width: 559px) { .gc-stat.gc-wide { grid-column: 1 / -1; } }
+
+.gc-acct #gc-acct {
+  flex: 1; min-width: 0; max-width: 100%; border: 0; outline: 0; background: transparent;
+  font: 500 1rem/1.4 var(--mono); padding: 12px; color: var(--text); margin: 0;
+  resize: none; overflow-x: auto; overflow-y: hidden; overflow-wrap: anywhere; white-space: nowrap;
+}
+/* polish: example buttons are 44px tall, two across on phones; the result scrolls clear of the sticky header */
+.gc-try .btn { min-height: 44px; }
+.gc-out { scroll-margin-top: 80px; }
+@media (max-width: 560px) {
+  .gc-try { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); align-items: stretch; }
+  .gc-try-l { grid-column: 1 / -1; }
+  .gc-try .btn { width: 100%; line-height: 1.2; text-align: center; }
+  .gc-try .btn:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--s-2)) / 2); }
+  .gc-acct #gc-acct { width: 100%; min-height: calc(2.8em + 28px); white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.4; }
+}
+
+/* polish: motion only for visitors who have not asked for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes gc-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes gc-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes gc-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  .gc-out > * { animation: gc-rise .34s ease-out both; }
+  .gc-out > :nth-child(2) { animation-delay: .06s; }
+  .gc-try .btn, #gc-refresh, #gc-acct-go, .gc-chain { transition: transform .12s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .gc-try .btn:active, #gc-refresh:active, #gc-acct-go:active, .gc-chain:active { transform: scale(.97); }
+  #gc-refresh:disabled, #gc-acct-go:disabled { background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); background-size: 200% 100%; animation: gc-shimmer 1.3s linear infinite; }
+  .gc-status:not(:empty):not(.err)::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent, #7b3fe4); animation: gc-pulse 1s ease-in-out infinite; }
+}

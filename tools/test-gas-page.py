@@ -32,7 +32,7 @@ class Shell(unittest.TestCase):
 
     def test_scripts_in_order_and_cache_busted(self):
         srcs = re.findall(r'<script src="([^"]+)"', PAGE)
-        want = ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/gas/gas-engine.js?v=g2", "/gas/app.js?v=g3"]
+        want = ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/gas/gas-engine.js?v=g2", "/gas/app.js?v=g4"]
         self.assertEqual([s for s in srcs if s in want], want)
         for s in want:
             p = s.split("?")[0]
@@ -40,7 +40,7 @@ class Shell(unittest.TestCase):
                 self.assertTrue((ROOT / p.lstrip("/")).is_file(), s)
         # the shared detect.js keeps the version the Check page uses
         self.assertIn('<script src="/assets/check/detect.js?v=c2" defer></script>', (ROOT / "check" / "index.html").read_text(encoding="utf-8"))
-        self.assertIn('<link rel="stylesheet" href="/assets/gas/gas.css?v=g3">', PAGE)
+        self.assertIn('<link rel="stylesheet" href="/assets/gas/gas.css?v=g4">', PAGE)
         self.assertIn('class="gc-toolbar"', PAGE)
         # Read again sits outside the chain group, so it is not a fifth chain button in the 2x2 grid.
         import re as _re
@@ -59,7 +59,8 @@ class Shell(unittest.TestCase):
         self.assertIn('href="https://docs.robinhood.com/chain/connecting/"', PAGE)
         self.assertIn('href="https://docs.robinhood.com/chain/gas-and-fees/"', PAGE)
         self.assertNotIn("It does not read Ethereum or Robinhood Chain", PAGE)
-        self.assertEqual(len(re.findall(r"<input ", PAGE)), 1)     # the optional account box; the rest are built by the script
+        self.assertEqual(len(re.findall(r"<input ", PAGE)), 0)     # the optional account box is a textarea; the rest are built by the script
+        self.assertIn('<textarea id="gc-acct"', PAGE)
         self.assertNotIn(' style="', PAGE)
         self.assertEqual(len(re.findall(r"(?i)not financial advice", re.sub(r"<!--.*?-->", "", PAGE, flags=re.S))), 1)   # the footer's, once
 

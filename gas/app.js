@@ -166,7 +166,7 @@
       if (run !== state.run) return;
       setStatus("");
       render(f);
-      if (focus) { var h = document.getElementById("gc-h"); if (h) h.focus({ preventScroll: true }); }
+      if (focus) { var h = document.getElementById("gc-h"); if (h) h.focus({ preventScroll: true }); reveal(); }
     }, function (e) {
       if (run !== state.run) return;
       out.replaceChildren(); out.hidden = true; state.facts = null; view = null;
@@ -175,6 +175,13 @@
     }).then(function () { if (run === state.run) { refresh.disabled = false; acctGo.disabled = false; } });
   }
 
+  // After a result is drawn from a visitor action, bring it into view (smoothly unless they asked for less motion).
+  function reveal() {
+    try {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (out.scrollIntoView) out.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    } catch (e) { /* older browsers: the result stays where it is */ }
+  }
   function choose(chain) {
     if (!G.CHAINS[chain]) return;
     state.chain = chain; state.account = chain === "solana" ? state.account : null;
@@ -203,6 +210,27 @@
     load(true);
   });
   acctInput.addEventListener("input", function () { acctInput.removeAttribute("aria-invalid"); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-gc-try]"), function (b) {
+    b.addEventListener("click", function () {
+      var v = (b.getAttribute("data-gc-try") || "").trim();
+      state.chain = "solana";
+      acctInput.value = v;
+      acctInput.removeAttribute("aria-invalid");
+      syncButtons();
+      try { history.replaceState(null, "", "/gas/"); } catch (e) { /* file:// or sandbox */ }
+      if (!v) { state.account = null; load(true); return; }
+      if (!D) { setStatus("Part of this page did not load. Reload the page to try again.", true); return; }
+      var d = D.detect(v);
+      if (!d.ok || d.chain !== "solana" || d.type !== "address") {
+        acctInput.setAttribute("aria-invalid", "true");
+        setStatus("That is not a Solana address. Paste a token mint, pool or program address, or leave the box empty.", true);
+        return;
+      }
+      state.account = d.value;
+      load(true);
+    });
+  });
+
 
   var q = null;
   try { q = new URLSearchParams(location.search).get("chain"); } catch (e) { q = null; }
