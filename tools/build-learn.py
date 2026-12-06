@@ -76,6 +76,30 @@ def json_ld(name: str, description: str, canon: str) -> str:
     return '<script type="application/ld+json">%s</script>' % json.dumps(data, separators=(",", ":"), ensure_ascii=True)
 
 
+# Search-result <title> text for topics whose heading alone is too short or too generic to rank.
+# The page heading (H1), the breadcrumb and the JSON-LD name keep the topic title; only <title>,
+# og:title and twitter:title use these. Each is at most 60 characters with " | SolWhale Labs".
+META_TITLES = {
+    "fees": "Solana Transaction Fees Explained",
+    "compute-units": "Solana Compute Units Explained",
+    "rent-and-account-deposits": "Solana Rent and Account Deposits Explained",
+    "token-accounts": "Solana Token Accounts Explained",
+    "mint-and-freeze-authority": "Solana Mint and Freeze Authority Explained",
+    "holder-concentration": "Token Holder Concentration on Solana",
+    "solana-pay": "What Is Solana Pay? How It Works",
+    "whales-and-on-chain-flows": "Solana Whales and On-Chain Flows Explained",
+    "solana-programs": "Solana Programs: Smart Contracts Explained",
+    "upgrade-authority": "Solana Upgrade Authority Explained",
+    "oracles": "What Is an Oracle on Solana?",
+    "staking": "How Staking SOL Works",
+    "rug-pull-warning-signs": "Rug Pull Warning Signs on Solana",
+    "scams-and-drainers": "Solana Drainers and Scams: How They Work",
+    "phishing": "Crypto Phishing on Solana: What to Look For",
+    "approvals": "Solana Token Approvals and Delegates",
+    "usdc-on-solana": "USDC on Solana: Check the Mint Address",
+}
+
+
 def page(title: str, description: str, path: str, main: str, scripts: list[str], og="article", name: str | None = None) -> str:
     canon = SITE + path
     extra = "".join('<script src="%s" defer></script>\n' % esc(s) for s in scripts)
@@ -1381,6 +1405,12 @@ def main():
     all_topics = topics()
     validate(all_topics)
     by_slug = {t["slug"]: t for t in all_topics}
+    for s in META_TITLES:
+        if s not in by_slug:
+            raise SystemExit("META_TITLES slug missing: %s" % s)
+    for s, mt in META_TITLES.items():
+        if len(mt + " | SolWhale Labs") > 60:
+            raise SystemExit("META_TITLES too long: %s" % s)
 
     learn = ROOT / "learn"
     if learn.exists():
@@ -1403,8 +1433,8 @@ def main():
         d = learn / t["slug"]
         d.mkdir(exist_ok=True)
         path = "/learn/%s/" % t["slug"]
-        title = "%s | SolWhale Labs" % t["title"]
-        html_out = page(title, t["summary"], path, topic_main(t, by_slug), ["/assets/learn-quiz.js"])
+        title = "%s | SolWhale Labs" % META_TITLES.get(t["slug"], t["title"])
+        html_out = page(title, t["summary"], path, topic_main(t, by_slug), ["/assets/learn-quiz.js"], name=t["title"])
         (d / "index.html").write_text(html_out)
         urls.append(SITE + path)
 
