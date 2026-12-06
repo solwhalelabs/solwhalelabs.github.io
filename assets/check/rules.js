@@ -123,7 +123,7 @@
       } },
     { id: "SOL-T16", chain: "solana", kinds: ["token"], name: "Token age", points: 10,
       when: "The mint's first transaction is under 48 hours old.",
-      source: "getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long. It also reads how far back the RPC keeps signatures. If the first transaction sits at that limit, the SolWhale Labs Worker is asked: it reads the mint's first successful transaction from Alchemy, oldest first (getTransactionsForAddress, one call, cached once found). If that gives no answer either, the age is shown as Info (We couldn't find when this token was created) and this rule does not flag.",
+      source: "getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long. It also reads how far back the RPC keeps signatures. If that read does not reach the first transaction (it sits at the history limit, the mint has too many recent transactions to page to the start, or the read errors), the SolWhale Labs Worker is asked: it reads the mint's first successful transaction from Alchemy, oldest first (getTransactionsForAddress, one call, cached once found). If that gives no answer either, the age is shown as Info (We couldn't find when this token was created) and this rule does not flag.",
       test: function (f) {
         if (!tok(f)) return NC("The token report did not load.");
         if (stcSkipped(f, "age")) return NC("The age read did not run.");
