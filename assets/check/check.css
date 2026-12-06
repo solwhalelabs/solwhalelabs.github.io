@@ -163,6 +163,8 @@
   .ck-try { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); align-items: stretch; }
   .ck-try-l { grid-column: 1 / -1; }
   .ck-try .btn { width: 100%; line-height: 1.2; text-align: center; }
+  /* odd last example: same width as a column, centred, not left-aligned alone */
+  .ck-try .btn:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--s-2)) / 2); }
 }
 
 /* polish: motion only for visitors who have not asked for less of it */
