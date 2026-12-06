@@ -39,7 +39,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn('<button class="btn btn-primary dsh-addr-go" type="button" id="dsh-addr-go">Scan</button>', sw)
         self.assertIn('<div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div>', sw)
         self.assertLess(sw.index('id="dsh-addr"'), sw.index('id="dsh-cta"'))
-        self.assertIn('<p class="fine dsh-fine">Read-only. Your address is never stored.</p>', sw)
+        self.assertIn('<p class="fine dsh-fine">The check is read-only; sweeping asks you to sign each transaction. Your address is never stored.</p>', sw)
         self.assertIn('5% fee on the SOL you recover, shown before you sign.', sw)
         self.assertNotIn('You keep 95%', sw)
         text = re.sub(r"<[^>]+>", " ", sw)
@@ -72,7 +72,7 @@ class HomeSweeper(unittest.TestCase):
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
         words = re.sub(r"<[^>]+>", " ", main).split()
-        self.assertLess(len(words), 240, len(words))   # was 224 after the polish; Safety F1 added the honest lookups line on step 2 (~10 words)
+        self.assertLess(len(words), 250, len(words))   # was 224 after the polish; the lookups line on step 2 added about 10 words; the sweeper honesty line adds about 10 more
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]

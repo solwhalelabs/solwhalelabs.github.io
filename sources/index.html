@@ -17,14 +17,14 @@
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<meta property="og:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts. A 5% service fee is taken from recovered SOL, shown before you sign.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Data sources | SolWhale Labs">
 <meta name="twitter:description" content="The data sources SolWhale Labs products use: Solana RPC, Raydium AMM v4 pool addresses, Solscan links, and USDC on Solana for payments.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
-<meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
+<meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts. A 5% service fee is taken from recovered SOL, shown before you sign.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
@@ -112,7 +112,7 @@
 <section class="section">
   <div class="wrap prose">
     <h2>The shared method</h2>
-    <p>Our tools talk to a Solana JSON-RPC endpoint and call read-only methods only: they fetch accounts, signatures, token balances and, for the SolWhale Watch scanner, recent finalized blocks. They never hold a key, never sign, and never send a transaction.</p>
+    <p>Our tools talk to a Solana JSON-RPC endpoint and call read-only methods: they fetch accounts, signatures, token balances and, for the SolWhale Watch scanner, recent finalized blocks. They never hold a key. Dust Sweeper asks you to sign each close transaction in your wallet; the other tools listed here do not sign or send a transaction.</p>
     <p>Each Token Check result names the data source it used: Solana on-chain data, read via Solana RPC.</p>
     <p id="browser-lookups">Browser lookups: Token Check, SolWhale Terminal, the Crypto post checker and Dust Sweeper quick scans read the chain from your browser through PublicNode's Solana RPC (solana-rpc.publicnode.com), a third-party service. See <a href="/privacy/#lookups">where lookups go</a>. The Token Check command-line tool uses Solana's official RPC by default and can be pointed at another Solana RPC endpoint you choose.</p>
     <p>Payment confirmation and scanner block reads use the finalized commitment. <a href="/ecosystem/">The Solana tools our products relate to</a> lists the programs and sites behind these reads.</p>

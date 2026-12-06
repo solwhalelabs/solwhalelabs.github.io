@@ -73,7 +73,7 @@ class DustSweeperPage(unittest.TestCase):
     def test_required_lines(self):
         body = visible(self.html)
         # audit-10 P0-1: one plain line on the page; the technical detail once, in a closed <details> at the very bottom
-        self.assertEqual(body.count("Read-only. We never store your address, and nothing moves until you approve it in your wallet."), 1)
+        self.assertEqual(body.count("The check is read-only; sweeping asks you to sign each transaction. We never store your address, and nothing moves until you approve it in your wallet."), 1)
         self.assertNotIn("Where your scan goes", body)
         main = self.html.split("<main", 1)[1].split("</main>", 1)[0]
         tech = re.search(r'<details class="ds-tech" id="ds-tech">(.*?)</details>', main, re.S)
