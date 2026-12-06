@@ -75,5 +75,97 @@
     return out;
   }
 
-  return { what: what, summarize: summarize, clean: clean };
+
+  // One short sentence per check, from a fixed template filled with values the rules already read.
+  function pick(t, c) {
+    var v = t && t[c.result];
+    if (typeof v === "function") return v(c);
+    if (typeof v === "string") return v;
+    if (c.detail) return c.detail;
+    if (c.result === "flag" && c.when) return c.when;
+    return "";
+  }
+  function useDetail(c) { return c.detail || ""; }
+  var NC_GENERIC = "This page could not run this check.";
+  var SAY = {
+    "SOL-T01": { flag: "The creator can still mint more tokens, so supply can grow.", pass: "No one can mint more of this token.", not_checked: "This page could not tell whether more tokens can be minted." },
+    "SOL-T02": { flag: "The creator can freeze your tokens.", pass: "No one can freeze holders' token accounts.", not_checked: "This page could not tell whether accounts can be frozen." },
+    "SOL-T03": { flag: "A permanent delegate can move or burn tokens from any holder.", pass: "No permanent delegate is set.", not_checked: "This page could not tell whether a permanent delegate is set." },
+    "SOL-T04": { flag: "A transfer hook program can block every transfer.", pass: "No transfer hook program is set.", not_checked: "This page could not tell whether a transfer hook is set." },
+    "SOL-T05": { flag: "No hook program is set now, but an authority can add one later.", pass: "No one can add a transfer hook later.", not_checked: "This page could not tell whether a hook can be added later." },
+    "SOL-T06": { flag: "A transfer fee is taken on each transfer.", pass: "No transfer fee is set.", not_checked: "This page could not tell whether a transfer fee is set." },
+    "SOL-T07": { flag: "The transfer fee is 0 now, but an authority can raise it.", pass: "No one can turn on a transfer fee later.", not_checked: "This page could not tell whether a fee can be turned on later." },
+    "SOL-T08": { flag: "New token accounts start frozen and need to be thawed before they can send.", pass: "New accounts are not frozen by default.", not_checked: "This page could not tell how new accounts start." },
+    "SOL-T09": { flag: "This token cannot be transferred.", pass: "Transfers are allowed.", not_checked: "This page could not tell whether transfers are allowed." },
+    "SOL-T10": { flag: "An authority can pause all transfers.", pass: "No pause control is set.", not_checked: "This page could not tell whether transfers can be paused." },
+    "SOL-T11": { flag: "An authority can close the mint account.", pass: "No one can close the mint account.", not_checked: "This page could not tell whether the mint can be closed." },
+    "SOL-T12": { flag: "This mint has an extension this page does not interpret, so some behaviour may be hidden.", pass: "Every extension present was read.", not_checked: "This page could not read the mint's extensions." },
+    "SOL-T13": { flag: "The name, symbol or image can still be changed.", pass: "The name, symbol and image are fixed.", info: "No metadata account was found, so there is no name to change.", not_checked: "This page could not tell whether metadata can be changed." },
+    "SOL-T14": { flag: useDetail, pass: useDetail, not_checked: "This page could not read how supply is spread among wallets." },
+    "SOL-T15": { flag: useDetail, pass: useDetail, not_checked: "This page could not read the largest wallet's share of supply." },
+    "SOL-T16": { flag: useDetail, pass: useDetail, info: useDetail, not_checked: "This page could not read the mint's age." },
+    "SOL-P01": { flag: "An upgrade authority is set, so this program's code can be replaced.", pass: "This program's code cannot be replaced.", not_checked: "This page could not tell whether the code can be replaced." },
+    "SOL-P02": { flag: "One ordinary key can sign an upgrade.", pass: useDetail, not_checked: "This page could not tell who can sign an upgrade." },
+    "SOL-P03": { flag: useDetail, pass: useDetail, not_checked: "This page could not read when the program was last deployed." },
+    "SOL-W01": { flag: "This wallet is new: fewer than 100 transactions, and the oldest is under 7 days old.", pass: "This wallet has a longer history than the new-wallet rule looks for.", info: useDetail, not_checked: "This page could not read this wallet's recent transactions." },
+    "SOL-W02": { flag: useDetail, pass: useDetail, info: useDetail, not_checked: "This page could not read recent transactions." },
+    "SOL-W03": { info: useDetail, not_checked: "This page could not tell whether this is a key address or a program-derived one." },
+    "SOL-W04": { info: useDetail, not_checked: "This page could not read the wallet's token accounts." },
+    "SOL-W05": { flag: useDetail, pass: "No token account has a delegate with an amount above zero.", not_checked: "This page could not read whether any token account has a delegate." },
+    "SOL-W06": { flag: useDetail, pass: "No frozen token accounts were found.", not_checked: "This page could not read whether any token account is frozen." },
+    "SOL-A01": { flag: "This token account is frozen and cannot send tokens.", pass: "This token account is not frozen.", not_checked: "This page could not read whether the account is frozen." },
+    "SOL-A02": { flag: useDetail, pass: "No delegate can move tokens out of this account.", not_checked: "This page could not tell whether a delegate is set." },
+    "SOL-A03": { flag: "Someone other than the owner can close this token account.", pass: "Only the owner can close this token account.", not_checked: "This page could not tell who can close this account." },
+    "SOL-A04": { info: useDetail },
+    "SOL-X01": { info: useDetail, not_checked: "This page could not find the transaction." },
+    "SOL-X02": { flag: "This transaction gives a delegate permission to move someone's tokens.", pass: "This transaction does not give a token approval.", not_checked: "This page could not find the transaction." },
+    "SOL-X03": { flag: "This transaction hands the owner of a token account to another address.", pass: "This transaction does not change a token account's owner.", not_checked: "This page could not find the transaction." },
+    "SOL-X04": { flag: "This transaction changes a token's mint or freeze authority.", pass: "This transaction does not change a mint or freeze authority.", not_checked: "This page could not find the transaction." },
+    "SOL-X05": { flag: "A signing wallet is handed to a program other than the System Program.", pass: "No signer was assigned to a program.", not_checked: "This page could not find the transaction." },
+    "SOL-X06": { flag: "This transaction uses a durable nonce, so it could have been signed long before it was sent.", pass: "This transaction uses a recent blockhash.", not_checked: "This page could not find the transaction." },
+    "SOL-X07": { info: useDetail, not_checked: "This page could not find the transaction." },
+    "BASE-C01": { flag: "An owner address is set and can run admin functions.", pass: "The owner address is the zero address (renounced).", info: "owner() did not answer; the contract may use another access pattern.", not_checked: "This page could not read the contract." },
+    "BASE-C02": { flag: "This address is a proxy, so the code behind it can be swapped.", pass: "No implementation was found in the common proxy slots. Other proxy patterns are not read.", not_checked: "This page could not tell whether this is a proxy." },
+    "BASE-C03": { flag: "Transfers or other actions are paused right now.", pass: "The contract is not paused, or it has no pause flag.", info: useDetail, not_checked: "This page could not tell whether the contract is paused." },
+    "BASE-C04": { flag: "The bytecode includes a common mint function, so new tokens may be creatable.", pass: "No common mint function was found in the bytecode.", not_checked: "This page could not read the bytecode." },
+    "BASE-C05": { flag: "The bytecode includes a common blacklist function, so some addresses may be blocked.", pass: "No common blacklist function was found in the bytecode.", not_checked: "This page could not read the bytecode." },
+    "BASE-C06": { flag: "The bytecode includes pause or unpause functions.", pass: "No common pause function was found in the bytecode.", not_checked: "This page could not read the bytecode." },
+    "BASE-W01": { flag: "This account has delegated its code to a contract, which runs whenever the account is called.", pass: "This account has not delegated its code.", not_checked: "This page could not tell whether code is delegated." },
+    "BASE-W02": { info: useDetail, not_checked: "This page could not read how many transactions this address has sent." },
+    "BASE-X01": { info: useDetail, not_checked: "This page could not find the transaction." },
+    "BASE-X02": { flag: "This transaction gives a spender an unlimited token approval.", pass: "This transaction does not give an unlimited token approval.", not_checked: "This page could not find the transaction." },
+    "BASE-X03": { flag: "This transaction gives a spender a limited token approval.", pass: "This transaction does not give a limited token approval.", not_checked: "This page could not find the transaction." },
+    "BASE-X04": { flag: "This transaction lets an operator move every item in a collection.", pass: "This transaction does not approve an operator for a whole collection.", not_checked: "This page could not find the transaction." },
+    "BASE-X05": { flag: "This transaction calls permit(), which sets an allowance from an off-chain signature.", pass: "This transaction does not call permit().", not_checked: "This page could not find the transaction." },
+    "BASE-X06": { flag: "This transaction sets code on an account through an authorization list.", pass: "This transaction does not set code on an account.", not_checked: "This page could not find the transaction." }
+  };
+
+  function sentence(c) {
+    var t = SAY[c && c.id];
+    var out = pick(t, c);
+    return String(out || NC_GENERIC);
+  }
+
+  function tone(c) {
+    if (c.result === "flag") return c.weight >= 25 ? "high" : (c.weight >= 10 ? "medium" : "low");
+    return c.result;
+  }
+
+  function tagText(c) {
+    if (c.result === "flag") return "+" + c.points + " risk points";
+    if (c.result === "pass") return "";
+    if (c.result === "info") return "Info";
+    return "Not checked";
+  }
+
+  function lookedAt(c) {
+    return "Looked at: " + c.source + (c.weight ? " \u00b7 weight " + c.weight : "");
+  }
+
+  /** card(check) -> fields the result row renders: title, sentence, tag, id, looked-at line. */
+  function card(c) {
+    return { title: c.name, sentence: sentence(c), result: c.result, tone: tone(c), tag: tagText(c), id: c.id, lookedAt: lookedAt(c), weight: c.weight || 0 };
+  }
+
+  return { what: what, summarize: summarize, clean: clean, sentence: sentence, card: card, SAY: SAY };
 });
