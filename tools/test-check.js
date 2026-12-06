@@ -260,6 +260,8 @@ if (STC_REAL) test("Solana token through the real Token Check engine (canned ans
   t.getTokenLargestAccounts = { __error: { code: -32602, message: "Request blocked" } };
   t.getMultipleAccounts = { value: [] };
   t.getSignaturesForAddress = [{ signature: "a", blockTime: NOWS - 86400 * 30, err: null }];
+  // The history-wall probe must not reuse the mint's 30-day signature, or a complete history looks truncated.
+  t["getSignaturesForAddress:" + solEngine(STC_REAL).SIG_HISTORY_PROBE] = [{ signature: "probe", blockTime: NOWS - 86400 * 365 * 5, err: null }];
   var f = await solEngine(STC_REAL).inspect(D.detect(USDC, U), opts(t));
   var ev = Rules.evaluate(f);
   assert.strictEqual(byId(ev, "SOL-T01").result, "pass");
