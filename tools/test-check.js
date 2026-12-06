@@ -349,6 +349,22 @@ test("Solana token: a cleaned first block still uses the signature-history probe
   assert.ok(!(f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
   assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "info");
 });
+test("Solana token: a complete history a few minutes older than the signature wall is still truncated", async function () {
+  var wall = NOWS - 36 * 3600;
+  var stc = Object.assign({}, STC_STUB, { checkToken: async function () {
+    var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.age = { status: "approximate", age_seconds: 36 * 3600 + 600, age_text: "1d 12h",
+      oldest_block_time: new Date((wall - 600) * 1000).toISOString().slice(0, 19) + "Z" };
+    return r;
+  } });
+  var Eng = solEngine(stc);
+  var t = mintTable();
+  t["getSignaturesForAddress:" + Eng.SIG_HISTORY_PROBE] = [{ signature: "old", blockTime: wall }];
+  var f = await Eng.inspect(D.detect(USDC, U), opts(t));
+  assert.strictEqual(f.facts.token.age.history_truncated, true);
+  assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "info");
+  assert.ok(/short window of history/.test(byId(Rules.evaluate(f), "SOL-T16").detail));
+});
 test("Solana token: a mint younger than the signature wall is still flagged as new", async function () {
   var wall = NOWS - 36 * 3600;
   var stc = Object.assign({}, STC_STUB, { checkToken: async function () {

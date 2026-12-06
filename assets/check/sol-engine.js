@@ -18,7 +18,7 @@
   var DEFAULT_RPC_URL = "https://solana-rpc.publicnode.com";
   var READ_METHODS = ["getAccountInfo", "getMultipleAccounts", "getTokenLargestAccounts", "getSignaturesForAddress",
     "getBalance", "getTransaction", "getSlot", "getFirstAvailableBlock", "getBlockTime"];
-  var HISTORY_WALL_SECS = 3 * 3600; // if the oldest signature sits this close to the node's signature or block wall, older history has likely been pruned
+  var HISTORY_WALL_SECS = 6 * 3600; // if the oldest signature sits this close to the node's signature or block wall (either side), older history has likely been pruned
   // Long-lived Metaplex metadata account (USDC). One page of its signatures often reaches this node's signature wall.
   var SIG_HISTORY_PROBE = "5x38Kp4hvdomTCnCrAny4UtMUt5rQBdB6px2K1Ui45Wq";
   var P = {
@@ -99,7 +99,9 @@
   function isoFromUnix(sec) { return new Date(sec * 1000).toISOString().slice(0, 19) + "Z"; }
 
   function nearWall(oldest, wall) {
-    return oldest != null && typeof wall === "number" && isFinite(wall) && oldest >= wall - 60 && (oldest - wall) < HISTORY_WALL_SECS;
+    // A quiet mint's last retained signature can sit a few minutes older than the probe's.
+    // That is still the prune edge, not the mint's first transaction.
+    return oldest != null && typeof wall === "number" && isFinite(wall) && Math.abs(oldest - wall) < HISTORY_WALL_SECS;
   }
   function oldestFromAge(age, nowSec) {
     if (typeof age.oldest_block_time === "string") {
