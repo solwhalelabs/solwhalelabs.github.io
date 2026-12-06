@@ -29,10 +29,9 @@
   "use strict";
 
   // ---- the one config constant -------------------------------------------------------------------------
-  // Base URL of the deployed solwhale-check-worker, for example "https://check-api.solwhalelabs.com" (the host named in
-  // that repo's wrangler.toml; it must also be in this page's connect-src). Empty until the Worker is deployed and
-  // the secret is set. While empty, or when the Worker fails, the holder and wallet-token rules show Not checked.
-  var CHECK_WORKER_BASE = "";
+  // Base URL of the solwhale-check-worker (the host named in that repo's wrangler.toml; it must also be in this
+  // page's connect-src). When the Worker is unreachable or fails, the holder and wallet-token rules show Not checked.
+  var CHECK_WORKER_BASE = "https://check-api.solwhalelabs.com";
   // Base URL of a second deployment that reads Ankr instead (documented fallback). Empty: not switched on.
   var CHECK_FALLBACK_BASE = "";
   var ORDER = ["token-check-rpc", "alchemy-worker", "ankr-fallback"];

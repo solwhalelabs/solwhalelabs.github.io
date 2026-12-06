@@ -32,6 +32,15 @@ var STC_REAL = STCDIR ? require(path.join(STCDIR, "stc.js")) : null;
 
 var D = A("check/detect.js"), L = A("check/labels.js"), Holders = A("check/holders.js"), Rules = A("check/rules.js"),
     Ex = A("check/explain.js"), Rep = A("check/report.js");
+
+// Tests set the Worker base and fetch themselves. They must not depend on the shipped CHECK_WORKER_BASE and must not
+// call the live host (which may not resolve). resetHolders() restores a known empty base after each Worker test.
+function resetHolders() {
+  Holders.configure({ baseUrl: "", fallbackBaseUrl: "", fetch: null, timeoutMs: 12000 });
+  Holders.setOrder(["token-check-rpc", "alchemy-worker", "ankr-fallback"]);
+}
+resetHolders();
+
 var SolF = A("check/sol-engine.js"), EvmF = A("check/evm-engine.js");
 var E = A("evm-token-check/etc-core.js"), W = A("wallet-detect.js");
 
@@ -140,6 +149,7 @@ test("Solana program: no upgrade authority passes; unreadable program data is no
 // ---------------------------------------------------------------- Solana: wallet
 var WAL = "DYatyzkXBf5arcPK7RUHDGTrfichp3sFZgY1pzmdoqDi";
 test("Solana wallet: new and mostly failing wallet is flagged; holdings listed as not checked", async function () {
+  resetHolders();
   var t = {};
   t["getAccountInfo:" + WAL] = { value: { executable: false, owner: "11111111111111111111111111111111", lamports: 2500000000, data: ["", "base64"] } };
   t.getSignaturesForAddress = Array.from({ length: 12 }, function (_, i) { return { signature: "s" + i, blockTime: NOWS - 3600 * (i + 1), err: i < 8 ? { InstructionError: [0, "x"] } : null }; });
@@ -231,6 +241,7 @@ test("Solana token: Token Check flags map to rules, holders come from the provid
   assert.ok(s.indexOf("\u202e") < 0, "direction characters from token names are dropped");
 });
 test("Solana token: refused holder read is not checked, and the gap is reported", async function () {
+  resetHolders();
   var stc = Object.assign({}, STC_STUB, { checkToken: async function () { var r = JSON.parse(JSON.stringify(STUB_REPORT));
     r.concentration = { status: "error" }; r.not_checked.push({ check: "concentration", reason: "HTTP 403 from RPC" }); return r; } });
   var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: {} } } } };
@@ -242,6 +253,7 @@ test("Solana token: refused holder read is not checked, and the gap is reported"
   assert.ok(Ex.summarize(f, ev).some(function (x) { return /could not run, worth up to/.test(x); }));
 });
 if (STC_REAL) test("Solana token through the real Token Check engine (canned answers)", async function () {
+  resetHolders();
   var info = { decimals: 6, supply: "1000000", isInitialized: true, mintAuthority: null, freezeAuthority: "Aut1111111111111111111111111111111111111111" };
   var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", lamports: 1, data: { parsed: { type: "mint", info: info }, program: "spl-token" } } };
   t.getAccountInfo = { value: null };
@@ -283,7 +295,6 @@ function workerFetch(answer, seen) {
 var WORKER_HOLDERS = { status: "ok", endpoint: "holders", mint: USDC, source: "Alchemy Solana RPC via SolWhale Labs Worker (getTokenLargestAccounts: the 20 largest token accounts)", accounts_seen: 20,
   owners_resolved: true, top1_pct: 4.2, top10_pct: 12.5, all_top1_pct: 20, all_top10_pct: 50, program_controlled_pct: 31, burned_pct: 1.5,
   holders: [{ owner: "Own1111111111111111111111111111111111111111", kind: "wallet", label: null, pct: 4.2 }], note: "Covers the 20 largest token accounts only.", cached: false };
-function resetHolders() { Holders.configure({ baseUrl: "", fallbackBaseUrl: "", fetch: null, timeoutMs: 12000 }); Holders.setOrder(["token-check-rpc", "alchemy-worker", "ankr-fallback"]); }
 
 test("alchemy-worker provider: used when the visitor's RPC refuses; reads only the fixed endpoint; stale 'not read' line dropped", async function () {
   var seen = []; Holders.configure({ baseUrl: WORKER + "/", fetch: workerFetch(WORKER_HOLDERS, seen) });
@@ -387,6 +398,30 @@ test("Solana wallet: token accounts from the Worker feed the token-account rules
     Holders.configure({ baseUrl: "" });
     f = await solEngine().inspect(D.detect(WAL, U), opts(walletTable()));
     assert.strictEqual(byId(Rules.evaluate(f), "SOL-W04").result, "not_checked");
+  } finally { resetHolders(); }
+});
+
+test("with the Worker base set and the Worker unreachable, holder and wallet-token rules stay not checked", async function () {
+  var seen = [];
+  Holders.configure({
+    baseUrl: "https://check-api.solwhalelabs.com",
+    fetch: async function (url) { seen.push(String(url)); throw new Error("getaddrinfo ENOTFOUND check-api.solwhalelabs.com"); }
+  });
+  try {
+    var f = await solEngine(refusedStc()).inspect(D.detect(USDC, U), opts(mintTable()));
+    var ev = Rules.evaluate(f);
+    assert.strictEqual(byId(ev, "SOL-T14").result, "not_checked");
+    assert.strictEqual(byId(ev, "SOL-T15").result, "not_checked");
+    assert.ok(/did not answer/.test(f.facts.holders.reason));
+    assert.ok(f.not_checked.some(function (x) { return x.check === "concentration"; }));
+    assert.strictEqual(seen[0], "https://check-api.solwhalelabs.com/v1/sol/holders?mint=" + USDC);
+    f = await solEngine().inspect(D.detect(WAL, U), opts(walletTable()));
+    ev = Rules.evaluate(f);
+    assert.strictEqual(byId(ev, "SOL-W04").result, "not_checked");
+    assert.strictEqual(byId(ev, "SOL-W05").result, "not_checked");
+    assert.ok(f.not_checked.some(function (x) { return x.check === "token holdings"; }));
+    assert.ok(/did not answer/.test(f.facts.wallet_tokens.reason));
+    assert.ok(seen.some(function (u) { return u === "https://check-api.solwhalelabs.com/v1/sol/wallet-tokens?owner=" + WAL; }));
   } finally { resetHolders(); }
 });
 
