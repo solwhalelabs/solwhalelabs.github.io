@@ -109,12 +109,12 @@
   function str(x, n) { return typeof x === "string" ? x.slice(0, n) : null; }
 
   // One call to a Worker deployment; any failure becomes not_available with a plain reason.
-  async function askWorker(id, base, path, param, value) {
+  async function askWorker(id, base, path, param, value, timeoutMs) {
     if (!base) return { status: "not_available", provider: id, reason: "Not set up." };
     var f = cfg.fetch || (typeof fetch === "function" ? fetch : null);
     if (!f) return { status: "not_available", provider: id, reason: "This browser cannot make the request." };
     var ctl = typeof AbortController === "function" ? new AbortController() : null;
-    var timer = ctl ? setTimeout(function () { ctl.abort(); }, cfg.timeoutMs) : null;
+    var timer = ctl ? setTimeout(function () { ctl.abort(); }, timeoutMs || cfg.timeoutMs) : null;
     var j;
     try {
       var res = await f(base.replace(/\/+$/, "") + path + "?" + param + "=" + encodeURIComponent(value),
@@ -162,6 +162,30 @@
       }
     };
   }
+  // ---- token age ----------------------------------------------------------------------------------------
+  // When a mint's first successful transaction happened, from the Worker (/v1/sol/token-age). The Worker reads the
+  // oldest transaction directly, so a busy mint such as USDC has a real age. Not a holder provider: it is asked
+  // alongside the Token Check read, and any failure just leaves the browser's own age read in charge.
+  var AGE_TIMEOUT_MS = 8000;
+  var MIN_UNIX = 1584000000; // 12 March 2020, before Solana's mainnet launched
+  var AGE_REASONS = { page_cap: "The history was too long to reach its start.", no_history: "No transactions were found.", no_block_time: "The first transaction has no recorded time.", unreadable: "The answer could not be read." };
+  async function tokenAge(ctx) {
+    var id = "alchemy-worker";
+    if (!cfg.base) return { status: "not_available", provider: id, reason: "Not set up." };
+    var mint = ctx && ctx.mint;
+    if (typeof mint !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(mint)) return { status: "not_available", provider: id, reason: "Not a token address." };
+    var a = await askWorker(id, cfg.base, "/v1/sol/token-age", "mint", mint, AGE_TIMEOUT_MS);
+    if (a.status !== "ok") return a;
+    var j = a.json;
+    if (j.endpoint !== "token-age" || typeof j.complete !== "boolean") return { status: "not_available", provider: id, reason: "The service sent an answer this page cannot read." };
+    if (j.complete !== true) return { status: "not_available", provider: id, reason: AGE_REASONS[j.reason] || "The first transaction was not reached.", incomplete: true, pages: cnt(j.pages) ? j.pages : null };
+    var t = j.first_block_time, nowSec = Math.floor((ctx && typeof ctx.now === "number" ? ctx.now : Date.now()) / 1000);
+    if (typeof t !== "number" || Math.floor(t) !== t || t < MIN_UNIX || t > nowSec + 300)
+      return { status: "not_available", provider: id, reason: "The answer could not be read." };
+    return { status: "ok", provider: id, complete: true, first_block_time: t, first_signature: str(j.first_signature, 100), first_slot: cnt(j.first_slot) ? j.first_slot : null,
+      pages: cnt(j.pages) ? j.pages : null, as_of: str(j.as_of, 40), cached: j.cached === true };
+  }
+
   register(workerProvider("alchemy-worker", "SolWhale Labs holder service (Alchemy)", function () { return cfg.base; }));
   register(workerProvider("ankr-fallback", "Fallback holder service (Ankr)", function () { return cfg.fallbackBase; }));
   register({
@@ -170,5 +194,5 @@
     walletTokens: function () { return Promise.resolve({ status: "not_available", provider: "none", source: null, reason: "No wallet token source is switched on." }); }
   });
 
-  return { register: register, use: use, setOrder: setOrder, configure: configure, current: current, list: list, CONFIG_NAMES: ["CHECK_WORKER_BASE", "CHECK_FALLBACK_BASE"] };
+  return { register: register, use: use, setOrder: setOrder, configure: configure, current: current, list: list, tokenAge: tokenAge, CONFIG_NAMES: ["CHECK_WORKER_BASE", "CHECK_FALLBACK_BASE"] };
 });
