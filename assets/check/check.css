@@ -113,6 +113,10 @@
 
 .ck-id .mono, .ck-out .mono, .ck-out .stc-addr-full { font-family: var(--mono); }
 #ck-form { min-width: 0; }
+@media (min-width: 561px) {
+  .ck-id { flex: 1 1 0; min-width: 0; }
+  .ck-total { flex: 0 0 auto; }
+}
 #ck-form #ck-q {
   flex: 1;
   min-width: 0;
