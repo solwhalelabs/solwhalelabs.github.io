@@ -113,20 +113,31 @@
         return h.top1_pct > 10 ? FLAG("The largest wallet holds " + pct(h.top1_pct) + " of supply.") : PASS("The largest wallet holds " + pct(h.top1_pct) + " of supply.");
       } },
     { id: "SOL-T16", chain: "solana", kinds: ["token"], name: "Token age", points: 10,
-      when: "The mint's first transaction is under 48 hours old.", source: "getSignaturesForAddress on the mint (oldest signature found)",
+      when: "The mint's first transaction is under 48 hours old.",
+      source: "getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long",
       test: function (f) {
         if (!tok(f)) return NC("The token report did not load.");
         if (stcSkipped(f, "age")) return NC("The age read did not run.");
         var a = tok(f).age || {};
-        if (a.status === "unknown" || typeof a.age_seconds !== "number") return NC(a.reason || "The age could not be read.");
-        var hit = stcFlags(f, ["NEW_TOKEN"]);
-        if (hit.length) return FLAG(hit[0].title + " (oldest signature " + a.age_text + " ago).");
-        if (a.status === "approximate") {
+        if (a.status === "unknown" || a.status === "error") return NC(a.reason || "The age could not be read.");
+        var years = typeof a.age_seconds === "number" ? Math.floor(a.age_seconds / 31557600) : 0;
+        var bound = a.status === "lower_bound" || a.status === "capped" || a.status === "truncated" || a.capped || a.history_truncated;
+        if (!bound && a.status === "approximate" && typeof a.age_seconds === "number") {
+          var hit = stcFlags(f, ["NEW_TOKEN"]);
+          if (hit.length) return FLAG(hit[0].title + " (oldest signature " + a.age_text + " ago).");
           if (stcFlags(f, ["RECENT_TOKEN"]).length) return INFO("Under 7 days old (oldest signature " + a.age_text + " ago).");
           return PASS("About " + a.age_text + " old, from the oldest signature.");
         }
-        if (a.age_seconds >= 48 * 3600) return PASS("At least " + a.age_text + " old (history was too long to page in full).");
-        return NC("Paging stopped on a busy mint, so the age could not be fixed.");
+        if (years >= 1) {
+          return PASS("Over " + years + " year" + (years === 1 ? "" : "s") + " old. The first transaction is further back than this check could reach.");
+        }
+        if (typeof a.age_seconds === "number" && a.age_seconds >= 48 * 3600) {
+          return INFO("Not available for this token. The first transaction is further back than this check could reach, and is at least 48 hours old.");
+        }
+        if (typeof a.age_seconds === "number" || a.status === "capped" || a.status === "lower_bound" || a.status === "truncated" || a.capped || a.history_truncated) {
+          return INFO("Not available for this token. This mint has too many recent transactions to reach its first one in this check.");
+        }
+        return NC(a.reason || "The age could not be read.");
       } },
 
     // ------------------------------------------------------------ Solana program
