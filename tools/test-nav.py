@@ -66,7 +66,7 @@ class Footer(unittest.TestCase):
 
     def test_no_duplicate_links(self):
         hrefs = re.findall(r'href="([^"]+)"', FOOTER)
-        dup = sorted({h for h in hrefs if hrefs.count(h) > 1} - {"/dust-sweeper/", "/tip/"})   # Dust Sweeper leads Products and is also a tool; /tip/ is also the floating Tip button
+        dup = sorted({h for h in hrefs if hrefs.count(h) > 1} - {"/dust-sweeper/"})   # Dust Sweeper leads Products and is also a tool
         self.assertEqual(dup, [])
 
     def test_nfa_once(self):

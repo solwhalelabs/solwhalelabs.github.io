@@ -1532,20 +1532,18 @@ a.swl-see-registry:hover { text-decoration-thickness: 2px; }
 .swl-chip[aria-pressed="true"] { border-color: #34e0a1; background: rgba(52,224,161,.12); }
 .swl-chip:focus-visible { outline: 3px solid #9b7bff; outline-offset: 2px; }
 
-/* tip button: header on desktop, a small floating button on phones */
+/* tip button: header from 1100px up; on phones, a Tip link in the menu sheet */
 .nav-tip { min-height: 40px; padding: 6px 14px; font-size: var(--fs-sm); gap: 6px; }
-.nav-tip .ico, .tip-fab .ico { width: 18px; height: 18px; }
+.nav-tip .ico { width: 18px; height: 18px; }
 .header-inner > .nav-tip { margin-left: 10px; }
 .header-inner > .nav-tip + .nav-cta { margin-left: 8px; }
-.tip-fab { display: none; }
-/* below 1100px the header has no room for another button, so the floating one takes over */
+.nav-sheet-tip { display: none; }
+/* below 1100px the header has no room for another button; below 920px the menu sheet shows Tip instead */
 @media (max-width: 1099px) {
   .header-inner > .nav-tip { display: none; }
-  .tip-fab { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(135deg, #7b3fe4 0%, #10c983 100%); color: #fff; font-weight: 700; font-size: var(--fs-sm); text-decoration: none; box-shadow: 0 10px 24px -8px rgba(0,0,0,.7); }
-  .tip-fab:hover { color: #fff; text-decoration: none; }
-  .tip-fab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
-  html:has(.site-header.is-open) .tip-fab { display: none; }
-  .footer-bottom { padding-bottom: 72px; }
+}
+@media (max-width: 919px) {
+  .nav-sheet-tip { display: inline-flex; width: 100%; min-height: 52px; }
 }
 
 /* tip modal (same panel look as the wallet picker) */
@@ -1586,8 +1584,6 @@ html.tipm-lock { overflow: hidden; }
   /* press and hover */
   @media (hover: hover) { .btn:hover { transform: translateY(-1px); } }
   .btn:active, .swl-chip:active, .tipm-tab:active { transform: scale(.97); }
-  .tip-fab { transition: transform .15s ease, box-shadow .15s ease; }
-  .tip-fab:active { transform: scale(.95); }
   /* card lift: add class swl-lift to a card that links somewhere */
   .swl-lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
   @media (hover: hover) { .swl-lift:hover, .x-tools .x-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgba(0,0,0,.8); } }
@@ -1603,4 +1599,4 @@ html.tipm-lock { overflow: hidden; }
   @keyframes tipm-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
   @keyframes tipm-fade { from { opacity: 0; } }
 }
-@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } .tip-fab, .nav-tip, .tipm { display: none !important; } }
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } .nav-tip, .nav-sheet-tip, .tipm { display: none !important; } }

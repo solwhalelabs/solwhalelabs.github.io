@@ -133,7 +133,7 @@ class PostCheckerPage(unittest.TestCase):
             "/assets/wallet.js",
             "/assets/sw-register.js",  # PWA: registers /sw.js
             "/assets/ui.js?v=u1",  # shared motion and example chips
-            "/assets/tip/tip-modal.js?v=t1",  # tip button and modal, every page
+            "/assets/tip/tip-modal.js?v=t2",  # tip button and modal, every page
             "/assets/addr-ui.js",  # audit-10 r3: display helpers
             "https://static.cloudflareinsights.com/beacon.min.js",
         }

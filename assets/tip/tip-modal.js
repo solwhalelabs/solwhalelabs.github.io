@@ -1,9 +1,10 @@
 /* Tip button and tip modal, on every page. A click on any [data-tip-open] element opens the modal;
  * without this file the same element is a plain link to /tip/.
  *
- * Addresses: this file holds none. When the modal opens it reads the two receive addresses from the
- * /tip/ page itself (#tip-sol-addr and #tip-evm-addr), the same strings that page shows, so the
- * modal and /tip/ cannot differ. If /tip/ cannot be read, the modal says so and links to it.
+ * Addresses: when the modal opens it reads the two receive addresses from the /tip/ page itself
+ * (#tip-sol-addr and #tip-evm-addr). After a shape check, both must match the Sales addresses
+ * listed below, which are the same strings /tip/ shows. If /tip/ cannot be read or the values
+ * differ, the modal says so and links to it.
  *
  * Sending: this file never signs and never sends. "Open in your wallet" is a Solana Pay link
  * (address, amount, label) that the visitor's own wallet app handles. "Connect a wallet" uses the
@@ -12,6 +13,9 @@
 (function () {
   "use strict";
   var SOL_RE = /^[1-9A-HJ-NP-Za-km-z]{32,44}$/, EVM_RE = /^0x[0-9a-fA-F]{40}$/;
+  /* The Sales wallet, as written on /tip/ (tip/index.html #tip-sol-addr and #tip-evm-addr). */
+  var SALES_SOL = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H";
+  var SALES_EVM = "0x672791c02ff009e8ba37A4C59ed9E2e0F67D201d";
   var PRESETS = ["0.05", "0.1", "0.5"];
   var dlg = null, built = false, addrs = null, loading = null, opener = null, amount = "0.1", net = "sol", copyTimer = 0;
   var ref = {};
@@ -23,11 +27,12 @@
   }
   function short(a) { return a.length > 12 ? a.slice(0, 4) + "\u2026" + a.slice(-4) : a; }
 
-  // ---- addresses: read from /tip/, never typed here ----
+  // ---- addresses: read from /tip/, then required to match the Sales strings above ----
   function readFrom(doc) {
     var s = doc.getElementById("tip-sol-addr"), e = doc.getElementById("tip-evm-addr");
     var sol = s && s.textContent.trim(), evm = e && e.textContent.trim();
     if (!sol || !evm || !SOL_RE.test(sol) || !EVM_RE.test(evm)) return null;
+    if (sol !== SALES_SOL || evm !== SALES_EVM) return null;
     return { sol: sol, evm: evm };
   }
   function loadAddrs() {
@@ -186,8 +191,17 @@
     if (opener && opener.focus) { try { opener.focus(); } catch (e) { /* gone from the page */ } }
     opener = null;
   }
+  function closeMenu() {
+    var header = document.querySelector(".site-header");
+    var btn = header && header.querySelector(".nav-toggle");
+    if (!header || !header.classList.contains("is-open") || !btn) return;
+    header.classList.remove("is-open");
+    btn.setAttribute("aria-expanded", "false");
+    btn.setAttribute("aria-label", "Menu");
+  }
   function open(from) {
     build();
+    closeMenu();
     opener = from || document.activeElement;
     var w = window.SWLWallet && window.SWLWallet.getWallet && window.SWLWallet.getWallet();
     setNet(w && w.chain === "evm" ? "evm" : "sol");
