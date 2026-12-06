@@ -45,11 +45,22 @@
     "0x4200000000000000000000000000000000000006": L("WETH on Base (OP Stack predeploy)", "token contract", "https://docs.base.org/base-chain/network-information/base-contracts"),
     "0x000000000022d473030f116ddee9f6b43ac78ba3": L("Permit2 (Uniswap)", "approval router", "https://docs.uniswap.org/contracts/v4/deployments")
   });
+  // Ethereum and Robinhood Chain: only addresses an official page lists.
+  var ETHEREUM = Object.freeze({
+    "0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48": L("USDC on Ethereum (Circle)", "token contract", "https://developers.circle.com/stablecoins/usdc-contract-addresses"),
+    "0x000000000022d473030f116ddee9f6b43ac78ba3": L("Permit2 (Uniswap)", "approval router", "https://docs.uniswap.org/contracts/v4/deployments")
+  });
+  var ROBINHOOD = Object.freeze({
+    "0x5fc5360d0400a0fd4f2af552add042d716f1d168": L("USDG on Robinhood Chain", "token contract", "https://docs.robinhood.com/chain/contracts/"),
+    "0x0bd7d308f8e1639fab988df18a8011f41eacad73": L("WETH on Robinhood Chain", "token contract", "https://docs.robinhood.com/chain/contracts/")
+  });
+  var BY_CHAIN = { base: BASE, ethereum: ETHEREUM, robinhood: ROBINHOOD };
   function get(chain, address) {
     if (!address) return null;
     if (chain === "solana") return Object.prototype.hasOwnProperty.call(SOLANA, address) ? SOLANA[address] : null;
     var a = String(address).toLowerCase();
-    return Object.prototype.hasOwnProperty.call(BASE, a) ? BASE[a] : null;
+    var t = Object.prototype.hasOwnProperty.call(BY_CHAIN, chain) ? BY_CHAIN[chain] : null;
+    return t && Object.prototype.hasOwnProperty.call(t, a) ? t[a] : null;
   }
-  return { SOLANA: SOLANA, BASE: BASE, get: get };
+  return { SOLANA: SOLANA, BASE: BASE, ETHEREUM: ETHEREUM, ROBINHOOD: ROBINHOOD, get: get };
 });
