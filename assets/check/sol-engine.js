@@ -18,7 +18,8 @@
   var DEFAULT_RPC_URL = "https://solana-rpc.publicnode.com";
   var READ_METHODS = ["getAccountInfo", "getMultipleAccounts", "getTokenLargestAccounts", "getSignaturesForAddress",
     "getBalance", "getTransaction", "getSlot", "getFirstAvailableBlock", "getBlockTime"];
-  var HISTORY_WALL_SECS = 6 * 3600; // if the oldest signature sits this close to the node's signature or block wall (either side), older history has likely been pruned
+  var WALL_BEFORE_SECS = 6 * 3600; // truncated if the oldest signature is after wall minus this (same prune edge, slightly older than the probe)
+  var WALL_AFTER_SECS = 30 * 60;   // truncated if the oldest signature is at most this much newer than the probe; a larger gap is a real first transaction
   // Long-lived Metaplex metadata account (USDC). One page of its signatures often reaches this node's signature wall.
   var SIG_HISTORY_PROBE = "5x38Kp4hvdomTCnCrAny4UtMUt5rQBdB6px2K1Ui45Wq";
   var P = {
@@ -99,9 +100,11 @@
   function isoFromUnix(sec) { return new Date(sec * 1000).toISOString().slice(0, 19) + "Z"; }
 
   function nearWall(oldest, wall) {
-    // A quiet mint's last retained signature can sit a few minutes older than the probe's.
-    // That is still the prune edge, not the mint's first transaction.
-    return oldest != null && typeof wall === "number" && isFinite(wall) && Math.abs(oldest - wall) < HISTORY_WALL_SECS;
+    // Truncated only when wall - 6 h < oldest <= wall + 30 min.
+    // Newer than wall + 30 min is the mint's real first transaction (the node kept earlier history and found nothing earlier).
+    return oldest != null && typeof wall === "number" && isFinite(wall)
+      && oldest > wall - WALL_BEFORE_SECS
+      && oldest <= wall + WALL_AFTER_SECS;
   }
   function oldestFromAge(age, nowSec) {
     if (typeof age.oldest_block_time === "string") {
@@ -420,6 +423,6 @@
   }
 
   return { DEFAULT_RPC_URL: DEFAULT_RPC_URL, READ_METHODS: READ_METHODS, PROGRAMS: P, SIG_WINDOW: SIG_WINDOW,
-           SIG_HISTORY_PROBE: SIG_HISTORY_PROBE, HISTORY_WALL_SECS: HISTORY_WALL_SECS,
+           SIG_HISTORY_PROBE: SIG_HISTORY_PROBE, WALL_BEFORE_SECS: WALL_BEFORE_SECS, WALL_AFTER_SECS: WALL_AFTER_SECS,
            Reader: Reader, RpcError: RpcError, inspect: inspect, txFacts: txFacts, onCurve: onCurve };
 });

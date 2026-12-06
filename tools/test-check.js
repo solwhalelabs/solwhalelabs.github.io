@@ -385,6 +385,43 @@ test("Solana token: a mint younger than the signature wall is still flagged as n
   assert.ok((f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
   assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "flag");
 });
+test("Solana token: a 33-hour-old mint against a 36-hour wall keeps the new-token flag", async function () {
+  var wall = NOWS - 36 * 3600;
+  var stc = Object.assign({}, STC_STUB, { checkToken: async function () {
+    var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.age = { status: "approximate", age_seconds: 33 * 3600, age_text: "1d 9h",
+      oldest_block_time: new Date((NOWS - 33 * 3600) * 1000).toISOString().slice(0, 19) + "Z" };
+    return r;
+  } });
+  var Eng = solEngine(stc);
+  var t = mintTable();
+  t["getSignaturesForAddress:" + Eng.SIG_HISTORY_PROBE] = [{ signature: "old", blockTime: wall }];
+  var f = await Eng.inspect(D.detect(USDC, U), opts(t));
+  assert.ok(!f.facts.token.age.history_truncated);
+  assert.ok((f.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+  assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "flag");
+});
+test("Solana token: oldest at the wall plus 25 minutes is truncated; at plus 2 hours it is not", async function () {
+  var wall = NOWS - 36 * 3600;
+  function run(oldest) {
+    var stc = Object.assign({}, STC_STUB, { checkToken: async function () {
+      var r = JSON.parse(JSON.stringify(STUB_REPORT));
+      r.age = { status: "approximate", age_seconds: Math.max(0, NOWS - oldest), age_text: "x",
+        oldest_block_time: new Date(oldest * 1000).toISOString().slice(0, 19) + "Z" };
+      return r;
+    } });
+    var Eng = solEngine(stc);
+    var t = mintTable();
+    t["getSignaturesForAddress:" + Eng.SIG_HISTORY_PROBE] = [{ signature: "old", blockTime: wall }];
+    return Eng.inspect(D.detect(USDC, U), opts(t));
+  }
+  var a = await run(wall + 25 * 60);
+  assert.strictEqual(a.facts.token.age.history_truncated, true);
+  assert.ok(!(a.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+  var b = await run(wall + 2 * 3600);
+  assert.ok(!b.facts.token.age.history_truncated);
+  assert.ok((b.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
+});
 
 // ---------------------------------------------------------------- holder providers
 test("holder providers: pluggable, keyless only, 'none' is never a pass", async function () {
