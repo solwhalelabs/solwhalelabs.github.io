@@ -49,6 +49,7 @@
       hideAll();
     } else {
       window.addEventListener("beforeinstallprompt", function (e) {
+        if (iosSafari()) return; // iOS Safari has no install event; keep the Home Screen hint
         e.preventDefault();
         deferred = e;
         showInstall();

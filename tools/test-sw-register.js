@@ -80,6 +80,10 @@ t = load({ ua: IOS_SAFARI });
 assert.ok(!visible(t.btn), "no button on iOS Safari");
 assert.ok(visible(t.hint), "hint shows on iOS Safari");
 
+// 3b. iOS Safari ignores a beforeinstallprompt (real iOS Safari never fires one)
+t.fire("beforeinstallprompt");
+assert.ok(!visible(t.btn) && visible(t.hint), "iOS Safari keeps the hint if an install event is seen");
+
 // 4. iOS WebView (no Safari token) and iOS Chrome: no hint, no button (no install event)
 t = load({ ua: IOS_WEBVIEW });
 assert.ok(!visible(t.btn) && !visible(t.hint), "iOS in-app browser gets no hint");
