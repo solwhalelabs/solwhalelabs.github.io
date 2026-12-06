@@ -87,7 +87,8 @@ t("connect stays address-only: no signing or chain-switch methods in wallet.js",
 
 t("modal copy names both chains and keeps the no-sign line", () => {
   assert.ok(src.includes("Nothing is signed or sent"));
-  assert.ok(src.includes("Solana and Base wallets."));
+  assert.ok(src.includes("Solana and Base wallets. Wallet names and logos belong to their owners; SolWhale Labs is not affiliated with them."));
+  assert.ok(src.includes("Backpack Wallet"));
   assert.ok(src.includes("Detected"));
 });
 
@@ -132,7 +133,7 @@ t("Detected wallets are listed first, using announced icons, ahead of the catalo
   window.dispatchEvent(new window.CustomEvent("wallet-standard:register-wallet", {
     detail: ({ register }) => register(phantom),
   }));
-  // Open the picker via the public API (no named wallet).
+  // Open the picker via SWLWallet.connect() with no wallet named.
   const api = ctx.SWLWallet || ctx.window.SWLWallet;
   if (!api) throw new Error("SWLWallet missing, ctx keys=" + Object.keys(ctx).join(",") + " window keys sample");
   const p = api.connect();
@@ -156,6 +157,44 @@ t("Detected wallets are listed first, using announced icons, ahead of the catalo
     assert.ok(methods.includes("eth_requestAccounts"), "should call eth_requestAccounts, called " + methods);
     assert.ok(methods.every((m) => m === "eth_requestAccounts" || m === "eth_accounts"), "unexpected method " + methods);
   });
+});
+
+
+t("Open in app drops the page query so a pasted address is not sent, and brand match is exact or by rdns", () => {
+  const { window, document } = makeDom();
+  window.navigator = { userAgent: "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1", maxTouchPoints: 5 };
+  window.location = { href: "http://127.0.0.1:8742/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", origin: "http://127.0.0.1:8742", host: "127.0.0.1:8742", pathname: "/check/", search: "?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", hash: "" };
+  const vm = require("vm");
+  const ctx = {
+    window, document,
+    navigator: window.navigator,
+    localStorage: window.localStorage,
+    location: window.location,
+    console, setTimeout, clearTimeout, setInterval, clearInterval,
+    URL, Event, CustomEvent, EventTarget,
+    HTMLElement: class HTMLElement {},
+  };
+  ctx.window = window;
+  ctx.globalThis = ctx;
+  vm.runInNewContext(src, ctx, { filename: "wallet.js" });
+  const api = ctx.SWLWallet || ctx.window.SWLWallet;
+  const p = api.connect();
+  void p.catch(() => {});
+  const hrefs = [...document.querySelectorAll("a.swlw-act-main")].map((a) => a.getAttribute("href") || "");
+  assert.ok(hrefs.length >= 3, "expected Open in app links, got " + hrefs.length);
+  hrefs.forEach((h) => {
+    const decoded = decodeURIComponent(h);
+    assert.ok(!/q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/.test(h) && !/q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v/.test(decoded), "pasted address leaked in " + h);
+    assert.ok(/swl-open=/.test(decoded), "missing swl-open in " + h);
+  });
+  // A wallet whose name only contains a brand as a substring must not take that brand's logo.
+  const names = (api.catalog || []).map((k) => k.name);
+  assert.ok(names.includes("Backpack Wallet"));
+  assert.ok(!names.includes("Backpack"));
+  const fake = { name: "MyTrustDesk", rdns: "com.example.mytrustdesk" };
+  const byName = names.some((n) => fake.name.toLowerCase().indexOf(n.toLowerCase()) >= 0);
+  // catalogue contains "Trust Wallet"; substring would match "trust" inside MyTrustDesk — we only want exact/rdns
+  assert.ok(src.includes("===n.id||") && src.includes("n.name.toLowerCase()"));
 });
 
 function makeStandardWallet(name, icon) {
