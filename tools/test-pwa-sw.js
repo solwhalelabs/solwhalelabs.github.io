@@ -5,6 +5,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), assert = r
 const ORIGIN = "https://solwhalelabs.com";
 class SwRequest extends Request { constructor(u, i) { super(typeof u === "string" && u.startsWith("/") ? ORIGIN + u : u, i); } } // relative addresses resolve against the worker address
 const src = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
+const CACHE_NAME = "swl-pwa-" + src.match(/const VERSION = "([^"]+)"/)[1];
 
 function makeEnv(opts = {}) {
   const stores = new Map(); // cache name -> Map(url -> Response)
@@ -15,7 +16,7 @@ function makeEnv(opts = {}) {
     const m = stores.get(name);
     return {
       match: async (k) => { const r = m.get(keyOf(k)); return r ? r.clone() : undefined; },
-      put: async (k, r) => { log.put.push(keyOf(k)); m.set(keyOf(k), r); },
+      put: async (k, r) => { log.put.push(keyOf(k)); if (opts.putFails) throw new Error("quota"); m.set(keyOf(k), r); },
       add: async (k) => { const r = await env.fetch(k); if (!r.ok) throw new Error("bad"); m.set(keyOf(k), r); },
     };
   };
@@ -58,9 +59,9 @@ const get = (url, init = {}) => {
   t.stores.set("swl-2026-11-30-r19", new Map()); t.stores.set("other", new Map());
   await fire(t.handlers, "install");
   assert.ok(t.log.skip, "skipWaiting");
-  assert.ok([...t.stores.keys()].includes("swl-pwa-2026-12-06-r1"), "versioned cache created");
+  assert.ok([...t.stores.keys()].includes(CACHE_NAME), "versioned cache created");
   await fire(t.handlers, "activate");
-  assert.deepStrictEqual([...t.stores.keys()], ["swl-pwa-2026-12-06-r1"], "old caches deleted");
+  assert.deepStrictEqual([...t.stores.keys()], [CACHE_NAME], "old caches deleted");
   assert.ok(t.log.claimed);
 
   const call = async (tt, url, init) => { const ev = get(url, init); return fire(tt.handlers, "fetch", ev).then((e) => { e.request = ev.request; return e; }); };
@@ -76,7 +77,9 @@ const get = (url, init = {}) => {
   }
   const rng = { request: { url: ORIGIN + "/assets/x.js", method: "GET", mode: "no-cors", headers: new Headers({ range: "bytes=0-9" }) } };
   await fire(t.handlers, "fetch", rng); assert.ok(!rng.responded, "range intercepted");
-  for (const u of ["/assets/checkout/pay.js", "/solwhale-watch-pay/", "/sw.js", "/data/labels.json", "/assets/x.js?cb=1&q=abc"]) {
+  for (const u of ["/assets/checkout/pay.js", "/solwhale-watch-pay/", "/sw.js", "/data/labels.json", "/assets/x.js?cb=1&q=abc",
+                    "/assets/dust-sweeper/", "/assets/dust-sweeper/dust-wallet.js?v=ds6", "/assets/wallet.js", "/assets/wallet-detect.js",
+                    "/assets/evm-token-check/", "/dust-sweeper/", "/autocall/", "/contract-check/", "/sol-token-check/"]) {
     const e = await call(t, ORIGIN + u); assert.ok(!e.responded, "should pass through: " + u);
   }
   assert.strictEqual(t.log.put.length, 0, "nothing stored by pass-through requests");
@@ -93,7 +96,7 @@ const get = (url, init = {}) => {
 
   // offline: a query page falls back to the stored query-less shell; an unknown page falls back to /check/
   const off = makeEnv({ offline: true });
-  await off.env.caches.open("swl-pwa-2026-12-06-r1").then((c) => c.put(ORIGIN + "/check/", new Response("shell", { status: 200 })));
+  await off.env.caches.open(CACHE_NAME).then((c) => c.put(ORIGIN + "/check/", new Response("shell", { status: 200 })));
   off.log.put.length = 0;
   e = await call(off, ORIGIN + "/check/?q=abc", { navigate: true });
   assert.strictEqual(await e.result.text(), "shell"); assert.strictEqual(off.log.put.length, 0);
@@ -120,5 +123,15 @@ const get = (url, init = {}) => {
     await call(t, ORIGIN + "/learn/", { navigate: true });
     assert.strictEqual(t.log.put.length, 0, "stored a response it should not have");
   }
-  console.log("ok: test-pwa-sw (install, activate, pass-through, query pages, offline, static files, unstorable responses)");
+  // a failed cache write must still return the network response, not the stored copy
+  t = makeEnv({ putFails: true, respond: () => new Response("fresh", { status: 200, headers: { "content-type": "text/html" } }) });
+  t.stores.set(CACHE_NAME, new Map([[ORIGIN + "/check/", new Response("stale", { status: 200 })]]));
+  e = await call(t, ORIGIN + "/check/", { navigate: true });
+  assert.ok(e.responded);
+  assert.strictEqual(await e.result.text(), "fresh");
+  assert.ok(t.log.put.includes(ORIGIN + "/check/"), "put was attempted");
+  const still = await (await t.env.caches.open(CACHE_NAME)).match(ORIGIN + "/check/");
+  assert.strictEqual(await still.text(), "stale", "failed put must not overwrite the stored copy");
+
+  console.log("ok: test-pwa-sw (install, activate, pass-through, query pages, offline, static files, unstorable responses, failed put)");
 })().catch((e) => { console.error(e); process.exit(1); });

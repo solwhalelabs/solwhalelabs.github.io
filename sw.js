@@ -8,16 +8,17 @@
  *  - static files (js, css, images, icons): a versioned address (?v=...) is served cache first; an
  *    unversioned one is network first with the stored copy as fallback; an address with any other query
  *    string is not intercepted;
- *  - checkout scripts and the watch-pay path: not intercepted;
+ *  - checkout scripts, the watch-pay path, Dust Sweeper, AutoCall, Contract Check, Token Check,
+ *    and the wallet scripts: not intercepted;
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-06-r1";
+const VERSION = "2026-12-06-r2";
 const CACHE = "swl-pwa-" + VERSION;
-const SHELL = ["/", "/check/", "/dust-sweeper/", "/assets/site.css", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
+const SHELL = ["/", "/check/", "/assets/site.css", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
-const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js"];
+const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/evm-token-check/", "/dust-sweeper/", "/autocall/", "/contract-check/", "/sol-token-check/"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -46,6 +47,10 @@ function storable(res) {
   return !/no-store/i.test(res.headers.get("cache-control") || "");
 }
 
+async function putSafe(cache, key, res) {
+  try { await cache.put(key, res); } catch (e) {}
+}
+
 function shellKey(url) {
   return url.origin + url.pathname;
 }
@@ -54,7 +59,7 @@ async function pageNetworkFirst(req, url) {
   const cache = await caches.open(CACHE);
   try {
     const res = await fetch(req, { cache: "no-store" });
-    if (url.search === "" && storable(res)) await cache.put(shellKey(url), res.clone());
+    if (url.search === "" && storable(res)) await putSafe(cache, shellKey(url), res.clone());
     return res;
   } catch (e) {
     const hit = (await cache.match(shellKey(url))) || (await cache.match(self.location.origin + "/check/"));
@@ -67,7 +72,7 @@ async function staticNetworkFirst(req, url) {
   const cache = await caches.open(CACHE);
   try {
     const res = await fetch(req);
-    if (storable(res)) await cache.put(shellKey(url), res.clone());
+    if (storable(res)) await putSafe(cache, shellKey(url), res.clone());
     return res;
   } catch (e) {
     const hit = await cache.match(shellKey(url));
@@ -81,7 +86,7 @@ async function staticCacheFirst(req) {
   const hit = await cache.match(req.url);
   if (hit) return hit;
   const res = await fetch(req);
-  if (storable(res)) await cache.put(req.url, res.clone());
+  if (storable(res)) await putSafe(cache, req.url, res.clone());
   return res;
 }
 

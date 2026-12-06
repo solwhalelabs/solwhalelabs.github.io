@@ -111,14 +111,20 @@ class ServiceWorker(unittest.TestCase):
         self.assertNotIn("no-cors", code)
 
     def test_query_pages_never_stored(self):
-        self.assertIn('if (url.search === "" && storable(res)) await cache.put(shellKey(url), res.clone());', SW)
+        self.assertIn('if (url.search === "" && storable(res)) await putSafe(cache, shellKey(url), res.clone());', SW)
         self.assertIn("return url.origin + url.pathname;", SW)
-        puts = re.findall(r"cache\.put\(([^,]+),", SW)
+        puts = re.findall(r"await putSafe\(cache, ([^,]+),", SW)
         self.assertEqual(sorted(puts), ["req.url", "shellKey(url)", "shellKey(url)"])
 
     def test_checkout_and_payment_paths_pass_through(self):
-        self.assertIn('"/assets/checkout/"', SW)
-        self.assertIn('"/solwhale-watch-pay/"', SW)
+        for path in ("/assets/checkout/", "/solwhale-watch-pay/", "/sw.js",
+                     "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js",
+                     "/assets/evm-token-check/", "/dust-sweeper/", "/autocall/",
+                     "/contract-check/", "/sol-token-check/"):
+            self.assertIn('"%s"' % path, SW, path)
+        self.assertNotIn('"/dust-sweeper/"', SW.split("const SHELL", 1)[1].split("]", 1)[0])
+
+
 
     def test_register_script_is_quiet(self):
         self.assertIn('"serviceWorker" in navigator', REG)
