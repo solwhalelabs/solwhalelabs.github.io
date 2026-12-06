@@ -101,13 +101,13 @@
         return PASS("Metadata is fixed.");
       } },
     { id: "SOL-T14", chain: "solana", kinds: ["token"], name: "Top 10 wallets' share", points: 15,
-      when: "The 10 largest ordinary wallets hold more than 30% of supply (pools, programs and burn addresses left out).", source: "Holder provider (your RPC first, then the SolWhale Labs Worker): getTokenLargestAccounts, 20 largest accounts",
+      when: "The 10 largest ordinary wallets hold more than 30% of supply (pools, programs and burn addresses left out).", source: "Holder provider (PublicNode from your browser first, then the SolWhale Labs Worker): getTokenLargestAccounts, 20 largest accounts",
       test: function (f) {
         var h = holders(f); if (!h || h.status !== "ok" || h.top10_pct == null) return NC((h && h.reason) || "No holder data.");
         return h.top10_pct > 30 ? FLAG("Top 10 wallets hold " + pct(h.top10_pct) + " of supply.") : PASS("Top 10 wallets hold " + pct(h.top10_pct) + " of supply.");
       } },
     { id: "SOL-T15", chain: "solana", kinds: ["token"], name: "Largest wallet's share", points: 15,
-      when: "One ordinary wallet holds more than 10% of supply.", source: "Holder provider (your RPC first, then the SolWhale Labs Worker): getTokenLargestAccounts, 20 largest accounts",
+      when: "One ordinary wallet holds more than 10% of supply.", source: "Holder provider (PublicNode from your browser first, then the SolWhale Labs Worker): getTokenLargestAccounts, 20 largest accounts",
       test: function (f) {
         var h = holders(f); if (!h || h.status !== "ok" || h.top1_pct == null) return NC((h && h.reason) || "No holder data.");
         return h.top1_pct > 10 ? FLAG("The largest wallet holds " + pct(h.top1_pct) + " of supply.") : PASS("The largest wallet holds " + pct(h.top1_pct) + " of supply.");

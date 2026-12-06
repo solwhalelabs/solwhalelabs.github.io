@@ -126,7 +126,7 @@
     <h2 id="token-check">3. Token Check</h2>
     <p>Token Check reads a token's on-chain facts from one Solana RPC node at one moment. It lists findings and flags only, with no verdict. Any check that cannot run is shown as not checked.</p>
 
-    <p id="check">The Check page (/check/) reads one Solana or Base address, signature or transaction hash from third-party RPC nodes at one moment and runs the rules listed on its method page (/check/method/). Its risk points are the sum of the weights of the rules it flagged, capped at 100. They are not a rating of a project, a verdict or advice to buy, sell or sign anything: a low total does not mean something is without risk, and a flag does not mean a scam. Rules that cannot run add no points and are shown as not checked.</p>
+    <p id="check">The Check page (/check/) reads one Solana or Base address, signature or transaction hash from third-party RPC nodes at one moment and runs the rules listed on its method page (/check/method/). Its risk points are the sum of the weights of the rules it flagged, capped at 100. They are not a rating of a project, a verdict or advice to buy, sell or sign anything: a low total does not mean something is without risk, and a flag does not mean a scam. Rules that cannot run add no points and are shown as not checked. Some holder and wallet token reads go through our own holder service, which reads Alchemy's Solana RPC within a monthly allowance. When the allowance is used up or a data source does not answer, those rules show as not checked.</p>
 
     <h2 id="contract-check">4. Contract Check</h2>
     <p>Contract Check is a written security review of the published or customer-provided Solana or EVM code you name, at one commit.</p>
