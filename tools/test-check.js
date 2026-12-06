@@ -278,9 +278,12 @@ test("SOL-T16: busy or pruned mint is Info, not Not checked; a year-plus bound i
   c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
   assert.ok(/Not available for this token/.test(c.detail));
+  assert.ok(/too many recent transactions/.test(c.detail));
+  assert.ok(/The token could be under 48 hours old or much older\./.test(c.detail));
   assert.ok(c.detail.indexOf("1d 15h") < 0, "must not quote a short window as the age");
   ev = Rules.evaluate(tokenFact({ status: "capped", capped: true, age_seconds: 42, age_text: "0m" }));
   assert.strictEqual(byId(ev, "SOL-T16").result, "info");
+  assert.ok(/The token could be under 48 hours old or much older\./.test(byId(ev, "SOL-T16").detail));
   ev = Rules.evaluate(tokenFact({ status: "capped", capped: true, age_seconds: 5 * 86400, age_text: "5d 0h" }));
   c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
@@ -300,6 +303,7 @@ test("SOL-T16: busy or pruned mint is Info, not Not checked; a year-plus bound i
   c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
   assert.ok(/short window of history/.test(c.detail));
+  assert.ok(/The token could be under 48 hours old or much older\./.test(c.detail));
   assert.ok(c.detail.indexOf("too many recent transactions") < 0);
 });
 test("Solana token: history truncated at the RPC wall is not treated as a new-token flag", async function () {
@@ -321,6 +325,7 @@ test("Solana token: history truncated at the RPC wall is not treated as a new-to
   var c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
   assert.ok(/short window of history/.test(c.detail));
+  assert.ok(/The token could be under 48 hours old or much older\./.test(c.detail));
 });
 test("Solana token: a failed history-wall read leaves the Token Check age unchanged", async function () {
   var t = mintTable();
@@ -366,6 +371,7 @@ test("Solana token: a complete history a few minutes older than the signature wa
   assert.strictEqual(f.facts.token.age.history_truncated, true);
   assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "info");
   assert.ok(/short window of history/.test(byId(Rules.evaluate(f), "SOL-T16").detail));
+  assert.ok(/The token could be under 48 hours old or much older\./.test(byId(Rules.evaluate(f), "SOL-T16").detail));
 });
 test("Solana token: a mint younger than the signature wall is still flagged as new", async function () {
   var wall = NOWS - 36 * 3600;
