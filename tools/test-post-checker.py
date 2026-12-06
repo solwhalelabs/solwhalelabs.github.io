@@ -131,6 +131,7 @@ class PostCheckerPage(unittest.TestCase):
             "/post-checker/post-checker.js",
             "/assets/nav.js",
             "/assets/wallet.js",
+            "/assets/sw-register.js",  # PWA: registers /sw.js
             "/assets/addr-ui.js",  # audit-10 r3: display helpers
             "https://static.cloudflareinsights.com/beacon.min.js",
         }

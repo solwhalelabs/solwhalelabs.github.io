@@ -56,7 +56,7 @@ class DustSweeperPage(unittest.TestCase):
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
         self.assertEqual(hrefs, ["/assets/site.css", "/assets/dust-sweeper/dust-sweeper.css?v=ds10"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
-        self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js",
+        self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js", "/assets/sw-register.js",
                            "/assets/dust-sweeper/dust-core.js?v=ds8",
                            "/assets/dust-sweeper/dust-rpc.js?v=ds6",
                            "/assets/wallet-detect.js?v=wd1",

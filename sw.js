@@ -1,16 +1,31 @@
-/* SolWhale Labs service worker.
- * No page registers this file today. It stays at /sw.js because browsers that kept a worker from an
- * older version of the site check this address for updates, and this version must replace that worker.
- * Rules, so a new deploy shows on the next load and no page is ever stale:
- *  - pages (navigations and HTML): network first; the cached copy is used only when the network fails;
- *  - hub static files under /assets/ (not /assets/checkout/): served from cache when the URL is
- *    versioned (?v=...), otherwise stale-while-revalidate;
- *  - everything else (checkout scripts, /sol-token-check/, /solwhale-watch-pay/, other hosts): untouched.
- * Installing skips waiting, activating claims open pages and deletes every older cache.
+/* SolWhale Labs service worker. Caches the same-origin static shell only, so the pages open again offline.
+ * Lookup results are never cached and never touched. The rules:
+ *  - other hosts (check-api.solwhalelabs.com, RPC nodes, price sources): not intercepted at all;
+ *  - any request that is not a GET, or that carries a Range header: not intercepted;
+ *  - pages (HTML): network first. The page is stored under its address without any query string; a page
+ *    opened with a query string (for example ?q=) is fetched from the network and never stored, and
+ *    the stored shell is used only when the network fails;
+ *  - static files (js, css, images, icons): a versioned address (?v=...) is served cache first; an
+ *    unversioned one is network first with the stored copy as fallback; an address with any other query
+ *    string is not intercepted;
+ *  - checkout scripts and the watch-pay path: not intercepted;
+ *  - only complete, same-origin, non-redirected 200 responses are stored.
+ * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const CACHE = "swl-2026-11-30-r19";
+const VERSION = "2026-12-06-r1";
+const CACHE = "swl-pwa-" + VERSION;
+const SHELL = ["/", "/check/", "/dust-sweeper/", "/assets/site.css", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
+const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
+const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
+const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js"];
 
-self.addEventListener("install", () => self.skipWaiting());
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE)
+      .then((cache) => Promise.all(SHELL.map((p) => cache.add(new Request(p, { cache: "reload" })).catch(() => {}))))
+      .then(() => self.skipWaiting())
+  );
+});
 
 self.addEventListener("activate", (event) => {
   event.waitUntil(
@@ -20,51 +35,65 @@ self.addEventListener("activate", (event) => {
   );
 });
 
-function isPage(req) {
-  return req.mode === "navigate" || (req.headers.get("accept") || "").includes("text/html");
+function isPage(req, url) {
+  if (req.mode === "navigate") return true;
+  const last = url.pathname.split("/").pop();
+  return (req.headers.get("accept") || "").includes("text/html") && (last === "" || !last.includes(".") || last.endsWith(".html"));
 }
 
-async function networkFirst(req) {
+function storable(res) {
+  if (!res || res.status !== 200 || res.type !== "basic" || res.redirected) return false;
+  return !/no-store/i.test(res.headers.get("cache-control") || "");
+}
+
+function shellKey(url) {
+  return url.origin + url.pathname;
+}
+
+async function pageNetworkFirst(req, url) {
   const cache = await caches.open(CACHE);
   try {
     const res = await fetch(req, { cache: "no-store" });
-    if (res && res.ok && res.type === "basic") cache.put(req, res.clone());
+    if (url.search === "" && storable(res)) await cache.put(shellKey(url), res.clone());
     return res;
   } catch (e) {
-    const hit = await cache.match(req, { ignoreSearch: true });
+    const hit = (await cache.match(shellKey(url))) || (await cache.match(self.location.origin + "/check/"));
+    if (hit) return hit;
+    return new Response("You are offline. Open SolWhale Labs again when you are back online.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
+  }
+}
+
+async function staticNetworkFirst(req, url) {
+  const cache = await caches.open(CACHE);
+  try {
+    const res = await fetch(req);
+    if (storable(res)) await cache.put(shellKey(url), res.clone());
+    return res;
+  } catch (e) {
+    const hit = await cache.match(shellKey(url));
     if (hit) return hit;
     throw e;
   }
 }
 
-async function cacheFirst(req) {
+async function staticCacheFirst(req) {
   const cache = await caches.open(CACHE);
-  const hit = await cache.match(req);
+  const hit = await cache.match(req.url);
   if (hit) return hit;
   const res = await fetch(req);
-  if (res && res.ok && res.type === "basic") cache.put(req, res.clone());
+  if (storable(res)) await cache.put(req.url, res.clone());
   return res;
-}
-
-async function staleWhileRevalidate(event, req) {
-  const cache = await caches.open(CACHE);
-  const hit = await cache.match(req);
-  const update = fetch(req).then((res) => {
-    if (res && res.ok && res.type === "basic") cache.put(req, res.clone());
-    return res;
-  });
-  if (hit) { event.waitUntil(update.catch(() => {})); return hit; }
-  return update;
 }
 
 self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
+  if (req.headers.has("range")) return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
-  if (url.pathname.startsWith("/sol-token-check/") || url.pathname.startsWith("/solwhale-watch-pay/")) return;
-  if (isPage(req)) { event.respondWith(networkFirst(req)); return; }
-  if (url.pathname.startsWith("/assets/") && !url.pathname.startsWith("/assets/checkout/")) {
-    event.respondWith(url.searchParams.has("v") ? cacheFirst(req) : staleWhileRevalidate(event, req));
-  }
+  if (PASS_THROUGH.some((p) => url.pathname.startsWith(p))) return;
+  if (isPage(req, url)) { event.respondWith(pageNetworkFirst(req, url)); return; }
+  if (!STATIC_FILE.test(url.pathname)) return;
+  if (url.search === "") { event.respondWith(staticNetworkFirst(req, url)); return; }
+  if (VERSIONED.test(url.search)) event.respondWith(staticCacheFirst(req));
 });

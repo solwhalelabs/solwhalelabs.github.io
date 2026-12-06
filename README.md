@@ -34,9 +34,11 @@ RPC: `https://api.devnet.solana.com` (CORS checked from Origin `https://solwhale
 
 `/dust-sweeper/` and the home hero scan module run in the browser only: `assets/dust-sweeper/dust-core.js` (rules, fees, builder, allow-list), `dust-rpc.js` (reads, scan, simulation), `dust-wallet.js` (header wallet bridge), `dust-app.js` (page), `hero-scan.js` (home hero) and `dust-sweeper.css`. One fee rule: 5% of the rent (lamports) the closed accounts return, floored to integer lamports, sent to the Sales address in the same transaction as the closes (each transaction carries the fee for its own closes; a fee that rounds to 0 adds no instruction). The user keeps 95%. Every transaction is checked against the allow-list and simulated before the wallet prompt.
 
-## Service worker
+## Installable app and service worker
 
-`sw.js` is not registered by any page. It stays at `/sw.js` so browsers that kept a worker from an older site version replace it: pages are network-first (cache only when offline), unversioned `/assets/` files are stale-while-revalidate, checkout and the token-check and watch-pay paths pass straight through, and old caches are deleted on activate. Bump `CACHE` when the rules change.
+`manifest.webmanifest` makes the site installable: it opens on `/check/`, scope `/`, standalone display, white theme and background (the same value as the `theme-color` meta on every page), icons in `icons/` (192 and 512, plus a maskable 192 and 512, from the SolWhale Labs logo). `assets/sw-register.js` (loaded from the shared header) registers `/sw.js` and shows the footer Install app button only when the browser offers installation; it fails quietly where service workers are missing.
+
+`sw.js` caches the same-origin static shell only. It never intercepts other hosts (the check API, RPC nodes, price sources), non-GET requests, Range requests, `/assets/checkout/` or `/solwhale-watch-pay/`. Pages are network first and stored without any query string, so a `?q=` page load is never stored; versioned static files (`?v=`) are cache first; unversioned static files are network first with the stored copy as fallback. Activating deletes every other cache. Bump `VERSION` in `sw.js` when its rules change. `tools/test-pwa.py` and `tools/test-pwa-sw.js` check all of this.
 
 ## Tests
 
