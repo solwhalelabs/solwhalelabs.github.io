@@ -362,7 +362,7 @@
       if (!tx) { out.facts.found = false; return finish(); }
       out.facts.found = true;
       Object.assign(out.facts, txFacts(tx));
-      nc("what each instruction does in full", "Only instructions the RPC decodes (System, SPL Token and a few others) are read; other programs' instructions are listed by program only.");
+      nc("what each instruction does in full", "Only instructions this page can decode (System, SPL Token and a few others) are read; other programs' instructions are listed by program only.");
       nc("simulation", "The transaction is read as it landed; it is not re-run.");
       return finish();
     }

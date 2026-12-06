@@ -123,7 +123,7 @@
       } },
     { id: "SOL-T16", chain: "solana", kinds: ["token"], name: "Token age", points: 10,
       when: "The mint's first transaction is under 48 hours old.",
-      source: "The SolWhale Labs Worker asks Alchemy for the mint's first successful transaction, oldest first (getTransactionsForAddress, one call, answered from its cache once found). When that gives no answer: getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long. It also reads how far back the RPC keeps signatures; if the first transaction sits at that limit the age is shown as Not available and this rule does not flag.",
+      source: "getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long. It also reads how far back the RPC keeps signatures. If the first transaction sits at that limit, the SolWhale Labs Worker is asked: it reads the mint's first successful transaction from Alchemy, oldest first (getTransactionsForAddress, one call, cached once found). If that gives no answer either, the age is shown as Info (We couldn't find when this token was created) and this rule does not flag.",
       test: function (f) {
         if (!tok(f)) return NC("The token report did not load.");
         if (stcSkipped(f, "age")) return NC("The age read did not run.");
@@ -143,13 +143,13 @@
           return PASS("Over " + years + " year" + (years === 1 ? "" : "s") + " old. The first transaction is further back than this check could reach.");
         }
         if (typeof a.age_seconds === "number" && a.age_seconds >= 48 * 3600) {
-          return INFO("Not available for this token. The first transaction is further back than this check could reach, and is at least 48 hours old.");
+          return INFO("We couldn't find when this token was created, but it is at least 48 hours old.");
         }
         if (a.history_truncated) {
-          return INFO("Not available for this token. The RPC this page uses only keeps a short window of history, so this check could not reach the first transaction. The token could be under 48 hours old or much older.");
+          return INFO("We couldn't find when this token was created. The data source we read only keeps recent history. The token could be under 48 hours old or much older.");
         }
         if (typeof a.age_seconds === "number" || a.status === "capped" || a.status === "lower_bound" || a.status === "truncated" || a.capped) {
-          return INFO("Not available for this token. This mint has too many recent transactions to reach its first one in this check. The token could be under 48 hours old or much older.");
+          return INFO("We couldn't find when this token was created. It has too many recent transactions for us to reach its first one. The token could be under 48 hours old or much older.");
         }
         return NC(a.reason || "The age could not be read.");
       } },

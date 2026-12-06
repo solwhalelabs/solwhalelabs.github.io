@@ -142,15 +142,15 @@
     var hex = String(code || "0x").toLowerCase();
     var bytes = Math.max(0, (hex.length - 2) / 2);
     try { out.facts.balance_wei = (big(await call("eth_getBalance", [addr, "latest"])) || 0n).toString(); }
-    catch (e) { nc("ETH balance", "eth_getBalance could not be read (" + errText(e) + ")."); }
+    catch (e) { nc("ETH balance", "The ETH balance could not be read (" + errText(e) + ")."); }
     if (bytes === 0 || (hex.indexOf("0xef0100") === 0 && bytes === 23)) {
       out.kind = "wallet";
       out.facts.delegated_to = bytes === 23 ? "0x" + hex.slice(8, 48) : null;
       var dl = label(out.facts.delegated_to); out.facts.delegated_label = dl ? dl.name : null;
       try { out.facts.nonce = Number(big(await call("eth_getTransactionCount", [addr, "latest"]))); }
-      catch (e) { nc("sent transactions", "eth_getTransactionCount could not be read (" + errText(e) + ")."); }
+      catch (e) { nc("sent transactions", "The count of sent transactions could not be read (" + errText(e) + ")."); }
       nc("token holdings", "Token balances on Base are not listed yet.");
-      nc("wallet history", "Base RPC has no address history call; only the count of sent transactions is read.");
+      nc("wallet history", "Base does not list a wallet's past transactions here; only the count of sent transactions is read.");
       nc("known scam lists", "Not matched yet. Lists are added only after their licence terms are read.");
       return finish();
     }
