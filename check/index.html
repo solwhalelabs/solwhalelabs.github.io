@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://check-api.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Check a Wallet, Token, Program or Transaction | SolWhale Labs</title>
-<meta name="description" content="Paste a Solana or Base address or transaction. Named checks, risk points from a published rule table, and a list of what was not checked. Read-only.">
+<meta name="description" content="Paste a Solana, Base, Ethereum or Robinhood Chain address or transaction. Named checks, risk points from a published rule table, and a list of what was not checked. Read-only.">
 <link rel="canonical" href="https://solwhalelabs.com/check/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Check a wallet, token, program or transaction | SolWhale Labs">
-<meta property="og:description" content="Named checks, risk points from a published rule table, and a list of what was not checked. Solana first, Base too. Read-only.">
+<meta property="og:description" content="Named checks, risk points from a published rule table, and a list of what was not checked. Solana, Base, Ethereum and Robinhood Chain. Read-only.">
 <meta property="og:url" content="https://solwhalelabs.com/check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Check a wallet, token, program or transaction | SolWhale Labs">
-<meta name="twitter:description" content="Named checks, risk points from a published rule table, and a list of what was not checked. Solana first, Base too. Read-only.">
+<meta name="twitter:description" content="Named checks, risk points from a published rule table, and a list of what was not checked. Solana, Base, Ethereum and Robinhood Chain. Read-only.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta name="twitter:image:alt" content="SolWhale Labs Check: named checks and risk points">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -30,8 +30,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/check/check.css?v=c5">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Labs Check","url":"https://solwhalelabs.com/check/","description":"Paste a Solana wallet, token, program or transaction, or a Base address or transaction hash, and read named checks with risk points from a published rule table. Read-only; no signing.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<link rel="stylesheet" href="/assets/check/check.css?v=c6">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Labs Check","url":"https://solwhalelabs.com/check/","description":"Paste a Solana wallet, token, program or transaction, or a Base, Ethereum or Robinhood Chain address or transaction hash, and read named checks with risk points from a published rule table. Read-only; no signing.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -102,7 +102,7 @@
   <div class="wrap">
     <span class="kicker">Check</span>
     <h1 id="ck-title">Paste an address. <span class="grad">Get a risk result.</span></h1>
-    <p class="rf-lead">A wallet, token, program or transaction. Solana and Base.</p>
+    <p class="rf-lead">A wallet, token, program or transaction. Solana, Base, Ethereum and Robinhood Chain.</p>
     <form class="paste-box ck-box" id="ck-form" role="search" novalidate>
       <label class="sr-only" for="ck-q">Address, signature or transaction hash</label>
       <input id="ck-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste an address, signature or tx hash" aria-describedby="ck-status">
@@ -112,7 +112,9 @@
     <p class="rf-try">Try:
       <button class="btn btn-outline btn-small" type="button" data-ck-try="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</button>
       <button class="btn btn-outline btn-small" type="button" data-ck-try="JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4">A Solana program</button>
-      <button class="btn btn-outline btn-small" type="button" data-ck-try="0x833589fcd6edb6e08f4c7c32d4f71b54bda02913">USDC on Base</button>
+      <button class="btn btn-outline btn-small" type="button" data-ck-try="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48" data-ck-chain="ethereum">USDC on Ethereum</button>
+      <button class="btn btn-outline btn-small" type="button" data-ck-try="0x833589fcd6edb6e08f4c7c32d4f71b54bda02913" data-ck-chain="base">USDC on Base</button>
+      <button class="btn btn-outline btn-small" type="button" data-ck-try="0x5fc5360d0400a0fd4f2af552add042d716f1d168" data-ck-chain="robinhood">USDG on Robinhood Chain</button>
     </p>
     <p class="rf-fine ck-privacy">Read-only: the check never connects a wallet or asks it to sign. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
     <div id="ck-out" class="ck-out" hidden></div>
@@ -130,7 +132,7 @@
       <h3>Good to know</h3>
       <ul class="rf-list">
         <li>Every rule and its weight is in the <a href="/check/method/">method table</a>.</li>
-        <li>Solana tokens use the <a href="/sol-token-check/">Token Check</a> engine. Base contracts use the <a href="/evm-token-check/app/">EVM Token Check</a> engine.</li>
+        <li>Solana tokens use the <a href="/sol-token-check/">Token Check</a> engine. Contracts on Base, Ethereum and Robinhood Chain use the <a href="/evm-token-check/app/">EVM Token Check</a> engine.</li>
         <li>Summaries are written from fixed templates.</li>
         <li>Download a result as HTML (print it to PDF) or JSON. Both are built in your browser.</li>
       </ul>
@@ -225,15 +227,15 @@
 <script src="/sol-token-check/stc.js" defer></script>
 <script src="/assets/evm-token-check/etc-core.js?v=et1" defer></script>
 <script src="/assets/wallet-detect.js?v=wd1" defer></script>
-<script src="/assets/check/labels.js?v=c1" defer></script>
-<script src="/assets/check/detect.js?v=c1" defer></script>
-<script src="/assets/check/holders.js?v=c2" defer></script>
+<script src="/assets/check/labels.js?v=c2" defer></script>
+<script src="/assets/check/detect.js?v=c2" defer></script>
+<script src="/assets/check/holders.js?v=c3" defer></script>
 <script src="/assets/check/sol-engine.js?v=c12" defer></script>
-<script src="/assets/check/evm-engine.js?v=c2" defer></script>
-<script src="/assets/check/rules.js?v=c12" defer></script>
+<script src="/assets/check/evm-engine.js?v=c4" defer></script>
+<script src="/assets/check/rules.js?v=c13" defer></script>
 <script src="/assets/check/explain.js?v=c5" defer></script>
 <script src="/assets/check/report.js?v=c1" defer></script>
-<script src="/check/app.js?v=c5" defer></script>
+<script src="/check/app.js?v=c6" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

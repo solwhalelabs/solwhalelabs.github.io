@@ -1,4 +1,4 @@
-/* SolWhale Labs Check page. Read-only: reads go from this browser to one Solana RPC or the Base RPC.
+/* SolWhale Labs Check page. Read-only: reads go from this browser to one Solana RPC or the Base RPC, or through the SolWhale Labs Worker for Ethereum and Robinhood Chain.
  * Never connects a wallet, never signs, stores nothing. All text is placed with textContent. */
 (function () {
   "use strict";
@@ -15,7 +15,7 @@
   var RESULT = { flag: "Flag", pass: "Pass", info: "Info", not_checked: "Not checked" };
   var STEP = { transaction: "Reading the transaction\u2026", account: "Reading the account\u2026", token: "Running Token Check on the mint\u2026",
     "token:metadata": "Reading token metadata\u2026", "token:concentration": "Reading the largest holders\u2026", "token:age": "Looking up when the token was created\u2026",
-    holders: "Reading holder data\u2026", "wallet-tokens": "Reading the wallet's token accounts\u2026", program: "Reading the program's upgrade authority\u2026", activity: "Reading recent transactions\u2026", contract: "Reading the contract on Base\u2026" };
+    holders: "Reading holder data\u2026", "wallet-tokens": "Reading the wallet's token accounts\u2026", program: "Reading the program's upgrade authority\u2026", activity: "Reading recent transactions\u2026" };
   var running = false;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -36,7 +36,7 @@
     var x = f.facts || {}, rows = [];
     function add(k, v) { if (v !== null && v !== undefined && v !== "") rows.push([k, String(v)]); }
     function sol(l) { return l == null ? null : (A ? A.formatAmount(A.fromBaseUnits(String(l), 9)) : String(l)) + " SOL"; }
-    add("Chain", f.chain === "base" ? "Base (chain id 8453)" : "Solana mainnet");
+    add("Chain", f.chain === "solana" ? "Solana mainnet" : (f.chain_name || f.chain) + " (chain id " + f.chain_id + ")");
     add("Type", Rules.KIND_NAMES[f.kind] || f.kind);
     if (f.label) add("Label", f.label.name + " (source: " + f.label.source + ")");
     if (f.chain === "solana") {
@@ -99,8 +99,10 @@
 
   function explorer(f) {
     if (f.chain === "solana") return "https://solscan.io/" + (f.kind === "tx" ? "tx/" : (f.kind === "token" ? "token/" : "account/")) + encodeURIComponent(f.input);
-    return "https://basescan.org/" + (f.kind === "tx" ? "tx/" : "address/") + encodeURIComponent(f.input);
+    var ch = Evm && Evm.CHAINS && Evm.CHAINS[f.chain];
+    return ((ch && ch.explorer) || "https://basescan.org") + "/" + (f.kind === "tx" ? "tx/" : "address/") + encodeURIComponent(f.input);
   }
+  var EXPLORER_NAME = { base: "Basescan", ethereum: "Etherscan", robinhood: "Blockscout" };
 
   function render(f, ev, summary, report) {
     out.replaceChildren();
@@ -109,7 +111,7 @@
     var head = el("section", "ck-card"); head.setAttribute("aria-labelledby", "ck-h");
     var top = el("div", "ck-head");
     var id = el("div", "ck-id");
-    var kind = el("span", "badge" + (f.chain === "solana" ? " mint" : ""), (f.chain === "base" ? "Base " : "Solana ") + (Rules.KIND_NAMES[f.kind] || f.kind));
+    var kind = el("span", "badge" + (f.chain === "solana" ? " mint" : ""), (f.chain === "solana" ? "Solana " : (f.chain_name || "EVM") + " ") + (Rules.KIND_NAMES[f.kind] || f.kind));
     id.appendChild(kind);
     var h = el("h2", null, f.label ? f.label.name : (f.kind === "tx" ? "Transaction" : "Address")); h.id = "ck-h"; id.appendChild(h);
     var ip = el("p", "mono"); if (A) A.addrNodes(document, f.input).forEach(function (n) { ip.appendChild(n); }); else ip.textContent = f.input;
@@ -199,26 +201,99 @@
     if (f.chain === "solana" && f.kind === "token-account" && f.facts.token_account && f.facts.token_account.mint) {
       var m = link("/check/?q=" + encodeURIComponent(f.facts.token_account.mint), "Check its mint"); m.className = "btn btn-outline"; row.appendChild(m);
     }
-    if (f.chain === "base" && f.kind === "contract") { var e = link("/evm-token-check/app/?chain=base", "Open EVM Token Check"); e.className = "btn btn-outline"; row.appendChild(e); }
-    var x = link(explorer(f), f.chain === "solana" ? "View on Solscan" : "View on Basescan"); x.className = "btn btn-outline"; row.appendChild(x);
+    // The EVM Token Check page has Base and Robinhood Chain in its chain list, not Ethereum.
+    if ((f.chain === "base" || f.chain === "robinhood") && f.kind === "contract") { var e = link("/evm-token-check/app/?chain=" + f.chain, "Open EVM Token Check"); e.className = "btn btn-outline"; row.appendChild(e); }
+    var x = link(explorer(f), "View on " + (f.chain === "solana" ? "Solscan" : (EXPLORER_NAME[f.chain] || "the explorer"))); x.className = "btn btn-outline"; row.appendChild(x);
     ac.appendChild(row);
     ac.appendChild(el("p", "fine", "The report is built in your browser from this result. Method: solwhalelabs.com/check/method/ (" + ev.method_version + ")."));
     out.appendChild(ac);
   }
 
-  async function run(value) {
+  // ---- EVM chain picker: which chains an 0x address or hash is on, and a button for each ----
+  var PROBE_TEXT = { contract: "Contract found", active: "Has sent transactions", empty: "No contract or activity seen", found: "Transaction found", not_found: "Not found", unread: "Not read" };
+  function chainNote(pr, d) {
+    var names = function (st) { return pr.chains.filter(function (r) { return r.status === st; }).map(function (r) { return r.name; }); };
+    function list(a) { return a.length > 1 ? a.slice(0, -1).join(", ") + " and " + a[a.length - 1] : a[0]; }
+    var c = names("contract"), t = names("found"), w = names("active"), u = pr.chains.filter(function (r) { return r.status === "unread"; });
+    var note = c.length ? "Contract code found on " + list(c) + "." : t.length ? "This transaction was found on " + list(t) + "." :
+      w.length ? "Sent transactions seen on " + list(w) + "; no contract code on the chains that could be read." :
+      u.length === pr.chains.length ? "No chain could be read right now." :
+      d.type === "tx" ? "This hash was not found on the chains that could be read." : "No contract code or sent transactions seen on the chains that could be read.";
+    if (u.length && u.length < pr.chains.length) note += " Not read: " + list(u.map(function (r) { return r.name; })) + ".";
+    return note;
+  }
+  function renderPicker(pr, d, selected) {
+    var box = el("section", "ck-card ck-chains"); box.setAttribute("aria-label", "Chain");
+    box.appendChild(el("h2", null, "Chain"));
+    var grp = el("div", "ck-chain-row"); grp.setAttribute("role", "group"); grp.setAttribute("aria-label", "Read on which chain");
+    pr.chains.forEach(function (r) {
+      var b = el("button", "ck-chain" + (r.chain === selected ? " is-on" : ""));
+      b.type = "button"; b.setAttribute("aria-pressed", r.chain === selected ? "true" : "false"); b.setAttribute("data-chain", r.chain);
+      b.appendChild(el("span", "ck-chain-n", r.name));
+      b.appendChild(el("span", "ck-chain-s" + (r.status === "contract" || r.status === "found" ? " yes" : ""), PROBE_TEXT[r.status] || ""));
+      if (r.reason) b.title = r.reason;
+      b.addEventListener("click", function () { if (!running && r.chain !== selected) readChain(d, pr, r.chain); });
+      grp.appendChild(b);
+    });
+    box.appendChild(grp);
+    box.appendChild(el("p", "ck-chain-note fine", chainNote(pr, d)));
+    return box;
+  }
+  function setUrl(d, chainKey) {
+    try { history.replaceState(null, "", "/check/?q=" + encodeURIComponent(d.value) + (chainKey ? "&chain=" + encodeURIComponent(chainKey) : "")); } catch (e) { /* file:// or sandbox */ }
+  }
+
+  async function readChain(d, pr, chainKey) {
+    if (running) return;
+    running = true; go.disabled = true;
+    var C = Evm.CHAINS[chainKey];
+    out.hidden = true; out.replaceChildren();
+    setUrl(d, chainKey);
+    setStatus((d.type === "tx" ? "Reading the transaction on " : "Reading ") + C.name + "\u2026");
+    try {
+      var opts = { chain: chainKey, onProgress: function (s) { if (s === "contract") setStatus("Reading the contract on " + C.name + "\u2026"); else if (STEP[s]) setStatus(STEP[s]); } };
+      var f = await Evm.inspect(d, opts);
+      var ev = Rules.evaluate(f), summary = Ex.summarize(f, ev), report = Rep.build(f, ev, summary);
+      setStatus("");
+      render(f, ev, summary, report);
+      out.insertBefore(renderPicker(pr, d, chainKey), out.firstChild);
+      var h = document.getElementById("ck-h"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    } catch (e) {
+      out.hidden = false; out.replaceChildren(renderPicker(pr, d, chainKey));
+      setStatus("The check on " + C.name + " could not finish (" + String((e && e.message) || "no answer").slice(0, 140) + "). Nothing was stored. You can try again or pick another chain.", true);
+    } finally { running = false; go.disabled = false; }
+  }
+
+  async function run(value, wantChain) {
     if (running) return;
     var d = D.detect(value);
     out.hidden = true; out.replaceChildren();
     if (!d.ok) { setStatus(d.message, true); input.setAttribute("aria-invalid", "true"); return; }
     input.removeAttribute("aria-invalid");
     input.value = d.value;
+    if (d.chain === "evm") {
+      if (!Evm || !Evm.probe) { setStatus("Part of this page did not load. Reload the page to try again.", true); return; }
+      setUrl(d, null);
+      running = true; go.disabled = true;
+      setStatus("Looking for it on Base, Ethereum and Robinhood Chain\u2026");
+      var pr;
+      try { pr = await Evm.probe(d, {}); }
+      catch (e) { running = false; go.disabled = false; setStatus("The check could not finish (" + String((e && e.message) || "no answer").slice(0, 140) + "). Nothing was stored. You can try again in a moment.", true); return; }
+      running = false; go.disabled = false;
+      if (pr.chains.every(function (r) { return r.status === "unread"; })) {
+        out.hidden = false; out.appendChild(renderPicker(pr, d, null));
+        setStatus("No chain could be read right now. Nothing was stored. You can try again in a moment.", true);
+        return;
+      }
+      var wanted = wantChain || d.evmChain || null;
+      return readChain(d, pr, Evm.pick(pr, wanted && Evm.CHAINS[wanted] ? wanted : null));
+    }
     try { history.replaceState(null, "", "/check/?q=" + encodeURIComponent(d.value)); } catch (e) { /* file:// or sandbox */ }
     running = true; go.disabled = true;
-    setStatus(d.chain === "base" ? "Reading Base\u2026" : "Reading Solana\u2026");
+    setStatus("Reading Solana\u2026");
     try {
       var opts = { onProgress: function (s) { if (STEP[s]) setStatus(STEP[s]); } };
-      var f = d.chain === "solana" ? await Sol.inspect(d, opts) : await Evm.inspect(d, opts);
+      var f = await Sol.inspect(d, opts);
       var ev = Rules.evaluate(f);
       var summary = Ex.summarize(f, ev);
       var report = Rep.build(f, ev, summary);
@@ -234,9 +309,11 @@
   form.addEventListener("submit", function (ev) { ev.preventDefault(); run(input.value); });
   input.addEventListener("input", function () { input.removeAttribute("aria-invalid"); });
   Array.prototype.forEach.call(document.querySelectorAll("[data-ck-try]"), function (b) {
-    b.addEventListener("click", function () { input.value = b.getAttribute("data-ck-try"); run(input.value); });
+    b.addEventListener("click", function () { input.value = b.getAttribute("data-ck-try"); run(input.value, b.getAttribute("data-ck-chain")); });
   });
   var q = null;
   try { q = new URLSearchParams(location.search).get("q"); } catch (e) { q = null; }
-  if (q) { input.value = q; run(q); }
+  var qc = null;
+  try { qc = new URLSearchParams(location.search).get("chain"); } catch (e) { qc = null; }
+  if (q) { input.value = q; run(q, qc); }
 })();
