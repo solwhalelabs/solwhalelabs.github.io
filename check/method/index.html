@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/check/check.css?v=c1">
+<link rel="stylesheet" href="/assets/check/check.css?v=c2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebPage","@id":"https://solwhalelabs.com/check/method/#page","url":"https://solwhalelabs.com/check/method/","name":"How Check adds up risk points","isPartOf":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
@@ -97,34 +97,74 @@
 <script src="/assets/wallet.js" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="page-hero">
+<section class="rf-hero">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/check/">Check</a><span aria-hidden="true">/</span><span aria-current="page">Method</span></nav>
-    <h1>How Check adds up risk points</h1>
-    <p class="lead">Every rule the <a href="/check/">Check page</a> runs, its weight, the condition that raises it and the data it reads. Method dated <!-- ck:version --><time datetime="2026-12-06">2026-12-06</time>.</p>
+    <h1>How Check adds up <span class="grad">risk points</span></h1>
+    <p class="rf-lead">Every rule, its weight, and the data it reads. Method dated <!-- ck:version --><time datetime="2026-12-06">2026-12-06</time>.</p>
+    <a class="btn btn-primary" href="/check/">Check an address</a>
   </div>
 </section>
-<section class="section">
-  <div class="wrap prose">
-    <h2>The short version</h2>
-    <ul>
-      <li>Each rule reads one fact from the chain and comes back as a <strong>flag</strong>, a <strong>pass</strong>, <strong>info</strong>, or <strong>not checked</strong>.</li>
-      <li>Only a flag adds points: the rule's weight below. Info rules show a fact and always add 0.</li>
-      <li>Risk points are the sum of flagged weights, capped at 100. Bands: 0 points, no rule raised a flag; 1 to 24, low; 25 to 49, medium; 50 and up, high.</li>
-      <li>A rule that could not run adds nothing. The page shows how many did not run and how many points they could have added, so a gap is never shown as a pass.</li>
-      <li>Weights are our judgement of how much each fact can affect a holder or signer. They are not a probability and not a verdict on a project. A low total does not mean a token or address is without risk, and a flag does not mean a scam.</li>
-      <li>The summary on each result is built from fixed templates filled with the values these rules read. No language model writes it.</li>
+<section class="rf-sec-tight" aria-labelledby="m-points">
+  <div class="wrap rf-wrap-narrow">
+    <h2 class="rf-h2" id="m-points">How points add up</h2>
+    <ul class="rf-list">
+      <li>Each rule reads one fact and returns <strong>flag</strong>, <strong>pass</strong>, <strong>info</strong> or <strong>not checked</strong>.</li>
+      <li>Only a flag adds points: the rule's weight in the table below. Info adds 0.</li>
+      <li>Risk points are the sum of flagged weights, capped at 100.</li>
+      <li>Summaries are written from fixed templates filled with the values the rules read. No language model writes it.</li>
     </ul>
-    <h2>Where the data comes from</h2>
-    <p>Solana reads go from your browser to PublicNode's Solana RPC. Token mints are read by the <a href="/sol-token-check/">Token Check</a> engine, which also reads metadata, the 20 largest holder accounts and the token's age. Base reads go from your browser to Base's own RPC, and contracts are read by the <a href="/evm-token-check/app/">EVM Token Check</a> engine. Holder and wallet token data sits behind a provider that can be swapped. The page first runs the Token Check holder read from your browser on PublicNode's Solana RPC. Some keyless RPC nodes refuse it; when they do, and the SolWhale Labs holder service is switched on, the page asks that service instead. The service is a small Cloudflare Worker that reads Alchemy's Solana RPC with a key kept as a Worker secret. It answers with computed numbers only (shares of supply, counts of token accounts, delegates), never the raw RPC answer, and it works within a monthly allowance, so it can answer not checked when that is used up. If neither source answers, the holder rules and the wallet token rules show as not checked. Labels come from a short list in which every entry names its source.</p>
-    <h2>What is not in the total</h2>
-    <p>Liquidity depth, sell tests, LP burn without a pool address, contract source code, the amounts and prices of a wallet's tokens, and matches against scam lists are not part of this method yet. Each result lists them under Not checked.</p>
+    <ul class="rf-band-row" aria-label="Risk point bands">
+      <li class="rf-band"><b>0 points</b>No rule flagged</li>
+      <li class="rf-band low"><b>1 to 24</b>Low</li>
+      <li class="rf-band medium"><b>25 to 49</b>Medium</li>
+      <li class="rf-band high"><b>50 and up</b>High</li>
+    </ul>
   </div>
 </section>
-<section class="section">
+<section class="rf-sec-tight" aria-labelledby="m-read">
+  <div class="wrap rf-wrap-narrow">
+    <div class="rf-card ck-callout">
+      <h2 class="rf-h2" id="m-read">Read this once</h2>
+      <ul class="rf-list">
+        <li>A rule that could not run adds nothing. The page counts those rules and the points they could have added, so a gap never reads as a pass.</li>
+        <li>Weights are our judgement, not a probability and not a verdict on a project.</li>
+        <li>A low total does not mean no risk, and a flag does not mean a scam.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section class="rf-sec-tight" aria-labelledby="m-data">
+  <div class="wrap rf-wrap-narrow">
+    <h2 class="rf-h2" id="m-data">Where the data comes from</h2>
+    <ul class="rf-list">
+      <li><strong>Solana:</strong> your browser reads PublicNode's Solana RPC. Token mints also use the <a href="/sol-token-check/">Token Check</a> engine for metadata, the 20 largest holder accounts and token age.</li>
+      <li><strong>Base:</strong> your browser reads Base's own RPC. Contracts use the <a href="/evm-token-check/app/">EVM Token Check</a> engine.</li>
+      <li><strong>Holders:</strong> read from your browser first. If a keyless RPC node refuses and the SolWhale Labs holder service is switched on, the page asks that service instead.</li>
+      <li>The holder service is a small Cloudflare Worker. It reads Alchemy's Solana RPC with a key kept as a Worker secret, and returns computed numbers only: shares of supply and counts of token accounts and delegates, and never the raw RPC answer.</li>
+      <li>It has a monthly allowance. When that is used up, or no source answers, the holder and wallet token rules show as not checked.</li>
+      <li><strong>Labels</strong> come from a short list. Every entry names its source.</li>
+    </ul>
+  </div>
+</section>
+<section class="rf-sec-tight" aria-labelledby="m-not">
+  <div class="wrap rf-wrap-narrow">
+    <h2 class="rf-h2" id="m-not">Not in the total</h2>
+    <p class="rf-sub">Each result lists these under Not checked.</p>
+    <ul class="rf-list">
+      <li>Liquidity depth and sell tests</li>
+      <li>LP burn without a pool address</li>
+      <li>Contract source code</li>
+      <li>Amounts and prices of a wallet's tokens</li>
+      <li>Matches against scam lists</li>
+    </ul>
+  </div>
+</section>
+<section class="rf-sec-tight">
   <div class="wrap ck-method">
-    <h2>The rule table</h2>
-    <table>
+    <h2 class="rf-h2" id="m-table">The rule table</h2>
+    <div class="ck-table">
+    <table aria-labelledby="m-table">
       <thead><tr><th>Rule</th><th>Applies to</th><th>Check</th><th>Points</th><th>Flag when</th><th>Data it reads</th></tr></thead>
       <tbody>
 <!-- ck:rules:start -->
@@ -181,7 +221,8 @@
 <!-- ck:rules:end -->
       </tbody>
     </table>
-    <p class="fine">Changes to this table change the method date above. Questions: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>.</p>
+    </div>
+    <p class="rf-fine">Changes to this table change the method date above. Questions: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>.</p>
   </div>
 </section>
 </main>
