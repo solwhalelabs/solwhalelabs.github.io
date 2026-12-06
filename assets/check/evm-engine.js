@@ -1,18 +1,33 @@
-/*! SolWhale Labs Check: Base (EVM) engine (MIT). Read-only.
+/*! SolWhale Labs Check: EVM engine for Base, Ethereum and Robinhood Chain (MIT). Read-only.
  * Contracts are read by the EVM Token Check engine (window.SWLEvmCheck, /assets/evm-token-check/etc-core.js), with the
  * Base chain entry from /assets/wallet-detect.js. This file adds the reads that engine does not make: whether an
  * address holds code (and EIP-7702 delegation), an account's ETH balance and nonce, and one transaction with its receipt.
- * Network: only the read methods in READ_METHODS, sent to the Base RPC from the visitor's browser. No wallet, no signing.
+ * Network: only the read methods in READ_METHODS. Base is read from the visitor's browser (the Base RPC). Ethereum and
+ * Robinhood Chain are read through the SolWhale Labs Worker (POST /v1/evm/rpc?chain=...), which holds the provider key as a
+ * Worker secret and relays the same fixed list of reads; no key is in this file. No wallet, no signing.
+ * probe() finds out which chains an address or hash exists on; inspect() then reads one chain.
  * Works in a browser (window.SWLCheckEvm) and in node (module.exports is the factory; pass deps).
  */
 (function (root, factory) {
   "use strict";
   if (typeof module === "object" && module.exports) module.exports = factory;
-  else root.SWLCheckEvm = factory({ Evm: root.SWLEvmCheck, Chains: root.SWLWalletDetect && root.SWLWalletDetect.CHAINS, Labels: root.SWLCheckLabels });
+  else root.SWLCheckEvm = factory({ Evm: root.SWLEvmCheck, Chains: root.SWLWalletDetect && root.SWLWalletDetect.CHAINS, Labels: root.SWLCheckLabels,
+    workerBase: function () { return root.SWLCheckHolders && root.SWLCheckHolders.workerBase ? root.SWLCheckHolders.workerBase() : ""; } });
 })(typeof globalThis !== "undefined" ? globalThis : this, function (deps) {
   "use strict";
   var E = deps.Evm, Labels = deps.Labels;
-  var BASE = (deps.Chains && deps.Chains.base) || { key: "base", id: 8453, name: "Base", rpc: "https://mainnet.base.org", explorer: "https://basescan.org" };
+  var WC = deps.Chains || {};
+  var BASE = WC.base || { key: "base", id: 8453, name: "Base", rpc: "https://mainnet.base.org", explorer: "https://basescan.org" };
+  // The chains this page reads. prefix is the rule-id prefix (BASE-C01, ETH-C01, RH-C01). via: "browser" reads the chain's
+  // own RPC from the visitor's browser; "worker" goes through the Worker. Ids and explorers: Base, Ethereum (id 1) and
+  // Robinhood Chain (id 4663, https://docs.robinhood.com/chain/connecting/).
+  var CHAINS = {
+    ethereum: { key: "ethereum", id: 1, name: "Ethereum", prefix: "ETH", via: "worker", explorer: "https://etherscan.io" },
+    base: { key: "base", id: BASE.id, name: BASE.name, prefix: "BASE", via: "browser", rpc: BASE.rpc, explorer: BASE.explorer },
+    robinhood: { key: "robinhood", id: (WC.robinhood && WC.robinhood.id) || 4663, name: "Robinhood Chain", prefix: "RH", via: "worker",
+      explorer: (WC.robinhood && WC.robinhood.explorer) || "https://robinhoodchain.blockscout.com" }
+  };
+  var ORDER = ["ethereum", "base", "robinhood"];    // default order when an address exists on more than one chain
   var READ_METHODS = ["eth_chainId", "eth_getCode", "eth_call", "eth_getStorageAt", "eth_blockNumber", "eth_getLogs",
     "eth_getBalance", "eth_getTransactionCount", "eth_getTransactionByHash", "eth_getTransactionReceipt"];
   var LOG_WINDOW = 500;
@@ -56,7 +71,10 @@
           .then(function (r) {
             if (timer) clearTimeout(timer);
             if (r.status === 429 && n < 2) return new Promise(function (ok) { setTimeout(ok, 800 * (n + 1)); }).then(function () { return attempt(n + 1); });
-            if (!r.ok) throw new Error("HTTP " + r.status);
+            if (!r.ok) {
+              // The Worker answers { status: "not_checked", reason } with a plain sentence; show that instead of a bare status.
+              return r.json().then(function (j) { throw new Error(j && typeof j.reason === "string" ? j.reason.slice(0, 140) : "HTTP " + r.status); }, function () { throw new Error("HTTP " + r.status); });
+            }
             return r.json().then(function (j) { if (j && j.error) throw new Error(String(j.error.message || "RPC error").slice(0, 120)); return j ? j.result : null; });
           }, function (e) { if (timer) clearTimeout(timer); throw e; });
       }
@@ -69,9 +87,17 @@
   function errText(e) { return String((e && e.message) || e || "error").slice(0, 160); }
   function big(hex) { try { return BigInt(hex); } catch (e) { return null; } }
   function addrFromWord(w) { var h = String(w || "").replace(/^0x/, ""); return h.length >= 40 ? "0x" + h.slice(-40).toLowerCase() : null; }
-  function label(a) { return Labels ? Labels.get("base", a) : null; }
+  function label(a, chainKey) { return Labels ? Labels.get(chainKey || "base", a) : null; }
+  function relayUrl(c, o) {
+    if (o.rpcUrl) return o.rpcUrl;
+    if (c.via === "browser") return c.rpc;
+    var b = String(o.workerBase != null ? o.workerBase : (deps.workerBase ? deps.workerBase() : "")).replace(/\/+$/, "");
+    if (!b) throw new Error("The lookup service for " + c.name + " is not set up.");
+    return b + "/v1/evm/rpc?chain=" + c.key;
+  }
+  function chainFor(o) { var k = o.chain || "base"; if (!CHAINS[k]) throw new Error("Unknown chain: " + String(k).slice(0, 20)); return CHAINS[k]; }
 
-  function decodeTx(tx, rc) {
+  function decodeTx(tx, rc, chainKey) {
     var input = String(tx.input || "0x");
     var sel = input.slice(0, 10).toLowerCase();
     var f = { found: true, from: (tx.from || "").toLowerCase(), to: tx.to ? tx.to.toLowerCase() : null, value_wei: (big(tx.value) || 0n).toString(),
@@ -82,7 +108,7 @@
       contract_created: rc && rc.contractAddress ? rc.contractAddress.toLowerCase() : null,
       log_count: rc && Array.isArray(rc.logs) ? rc.logs.length : null,
       to_label: null, approvals: [], approval_for_all: [], permit_call: sel === SEL.permit, authorization_list: Array.isArray(tx.authorizationList) ? tx.authorizationList.length : 0 };
-    var tl = label(f.to); f.to_label = tl ? tl.name : null;
+    var tl = label(f.to, chainKey); f.to_label = tl ? tl.name : null;
     // direct calls
     if (sel === SEL.approve && input.length >= 138) {
       var amt = big("0x" + input.slice(74, 138));
@@ -109,28 +135,29 @@
     return f;
   }
 
-  /** inspect(detected, opts) -> facts. opts: { fetch, now, onProgress, rpcUrl } */
+  /** inspect(detected, opts) -> facts. opts: { chain: "base" | "ethereum" | "robinhood" (default "base"), fetch, now, onProgress, rpcUrl, workerBase } */
   async function inspect(detected, opts) {
     opts = opts || {};
-    var call = Caller(opts.rpcUrl || BASE.rpc, opts.fetch);
+    var C = chainFor(opts), url = relayUrl(C, opts);
+    var call = Caller(url, opts.fetch);
     var now = opts.now || new Date();
     var progress = opts.onProgress || function () {};
     var notChecked = [];
     function nc(check, reason) { notChecked.push({ check: check, reason: reason }); }
-    var host; try { host = new URL(opts.rpcUrl || BASE.rpc).hostname; } catch (e) { host = null; }
-    var out = { chain: "base", chain_name: BASE.name, chain_id: BASE.id, input: detected.value, input_type: detected.type, kind: null,
-      label: label(detected.value), facts: {}, rpc_host: host, generated_at: now.toISOString().slice(0, 19) + "Z", not_checked: notChecked };
+    var host; try { host = new URL(url).hostname; } catch (e) { host = null; }
+    var out = { chain: C.key, chain_name: C.name, chain_id: C.id, input: detected.value, input_type: detected.type, kind: null,
+      label: label(detected.value, C.key), facts: {}, rpc_host: host, generated_at: now.toISOString().slice(0, 19) + "Z", not_checked: notChecked };
     function finish() { out.reads = call.log.slice(); out.rpc_calls = call.log.length; return out; }
 
     if (detected.type === "tx") {
       out.kind = "tx";
       progress("transaction");
       var tx = await call("eth_getTransactionByHash", [detected.value]);
-      if (!tx) { out.facts.found = false; nc("other EVM chains", "Only Base was searched. A hash from another chain is not found here."); return finish(); }
+      if (!tx) { out.facts.found = false; nc("other EVM chains", "Only " + C.name + " was read for this result. A hash from another chain is not found here; use the chain buttons to read another."); return finish(); }
       var rc = null;
       try { rc = await call("eth_getTransactionReceipt", [detected.value]); } catch (e) { nc("receipt", "The receipt could not be read (" + errText(e) + ")."); }
       if (!rc && tx.blockNumber == null) nc("receipt", "The transaction is still pending, so there is no receipt yet.");
-      Object.assign(out.facts, decodeTx(tx, rc));
+      Object.assign(out.facts, decodeTx(tx, rc, C.key));
       nc("calls into other contracts", "Calls this transaction made into other contracts are not traced; approval events in the receipt are read.");
       nc("simulation", "The transaction is read as it landed; it is not re-run.");
       return finish();
@@ -146,11 +173,11 @@
     if (bytes === 0 || (hex.indexOf("0xef0100") === 0 && bytes === 23)) {
       out.kind = "wallet";
       out.facts.delegated_to = bytes === 23 ? "0x" + hex.slice(8, 48) : null;
-      var dl = label(out.facts.delegated_to); out.facts.delegated_label = dl ? dl.name : null;
+      var dl = label(out.facts.delegated_to, C.key); out.facts.delegated_label = dl ? dl.name : null;
       try { out.facts.nonce = Number(big(await call("eth_getTransactionCount", [addr, "latest"]))); }
       catch (e) { nc("sent transactions", "The count of sent transactions could not be read (" + errText(e) + ")."); }
-      nc("token holdings", "Token balances on Base are not listed yet.");
-      nc("wallet history", "Base does not list a wallet's past transactions here; only the count of sent transactions is read.");
+      nc("token holdings", "Token balances on " + C.name + " are not listed yet.");
+      nc("wallet history", C.name + " does not list a wallet's past transactions here; only the count of sent transactions is read.");
       nc("known scam lists", "Not matched yet. Lists are added only after their licence terms are read.");
       return finish();
     }
@@ -158,7 +185,7 @@
     progress("contract");
     if (!E || !E.inspect) throw new Error("The EVM Token Check engine did not load.");
     out.token_engine = { name: "evm-token-check (web)" };
-    var rep = await E.inspect(call, addr, { chain: BASE, logWindow: LOG_WINDOW });
+    var rep = await E.inspect(call, addr, { chain: C, logWindow: LOG_WINDOW });
     out.facts.contract = rep;
     out.facts.is_token = !!(rep.erc20 && (rep.erc20.symbol || rep.erc20.total_supply));
     // Older OpenZeppelin (zos) proxies, such as USDC's FiatTokenProxy, keep the implementation in another slot.
@@ -183,11 +210,54 @@
     });
     if (groups.erc20) nc("ERC-20 fields (" + groups.erc20.join(", ") + ")", "The contract did not answer these calls, so it may not be an ERC-20 token.");
     nc("source code", "Contract source is not read; only bytecode, storage slots and simple calls.");
-    nc("sell test and liquidity", "Selling is not simulated and pools are not read on Base yet.");
-    nc("holder concentration", "No holder data source for Base is switched on.");
+    nc("sell test and liquidity", "Selling is not simulated and pools are not read on " + C.name + " yet.");
+    nc("holder concentration", "No holder data source for " + C.name + " is switched on.");
     nc("known scam lists", "Not matched yet. Lists are added only after their licence terms are read.");
     return finish();
   }
 
-  return { BASE: BASE, ZOS_IMPL: ZOS_IMPL, scanHex: scanHex, READ_METHODS: READ_METHODS, SEL: SEL, TOPIC: TOPIC, UNLIMITED: UNLIMITED, Caller: Caller, decodeTx: decodeTx, inspect: inspect };
+  /** probe(detected, opts) -> { chains: [{ chain, status, reason? }], order }. Asks every supported chain, in parallel, whether the
+   *  address holds code (status "contract"), has sent transactions ("active") or neither ("empty"), or whether the hash is a
+   *  transaction there ("found" / "not_found"). A chain that could not be read is "unread" with a short reason; it never counts as empty. */
+  async function probe(detected, opts) {
+    opts = opts || {};
+    var keys = opts.chains || ORDER;
+    var rows = await Promise.all(keys.map(async function (k) {
+      var row = { chain: k, name: CHAINS[k].name, status: "unread", reason: null };
+      try {
+        var call = Caller(relayUrl(CHAINS[k], Object.assign({}, opts, { rpcUrl: null })), opts.fetch);
+        if (detected.type === "tx") {
+          row.status = (await call("eth_getTransactionByHash", [detected.value])) ? "found" : "not_found";
+        } else {
+          var hex = String(await call("eth_getCode", [detected.value, "latest"]) || "0x").toLowerCase();
+          var bytes = Math.max(0, (hex.length - 2) / 2);
+          if (bytes > 0 && !(hex.indexOf("0xef0100") === 0 && bytes === 23)) { row.status = "contract"; row.code_bytes = bytes; }
+          else {
+            var n = big(await call("eth_getTransactionCount", [detected.value, "latest"]));
+            if (n == null) throw new Error("no answer");
+            row.status = n > 0n ? "active" : "empty";
+            if (n > 0n) row.nonce = Number(n);
+          }
+        }
+      } catch (e) { row.status = "unread"; row.reason = errText(e); }
+      return row;
+    }));
+    return { chains: rows, order: keys.slice() };
+  }
+
+  /** pick(probeResult, wanted) -> chain key. A valid wanted chain wins; otherwise the first chain (in ORDER) that holds a contract,
+   *  then the transaction, then an active wallet, then any chain that could be read; Base is the last resort (it needs no Worker). */
+  function pick(pr, wanted) {
+    if (wanted && CHAINS[wanted]) return wanted;
+    var rows = (pr && pr.chains) || [];
+    var by = {}; rows.forEach(function (r) { by[r.chain] = r; });
+    var order = (pr && pr.order) || ORDER;
+    var wantStatus = ["contract", "found", "active", "empty", "not_found"];
+    for (var i = 0; i < wantStatus.length; i++) {
+      for (var j = 0; j < order.length; j++) if (by[order[j]] && by[order[j]].status === wantStatus[i]) return order[j];
+    }
+    return "base";
+  }
+
+  return { BASE: BASE, CHAINS: CHAINS, ORDER: ORDER, probe: probe, pick: pick, ZOS_IMPL: ZOS_IMPL, scanHex: scanHex, READ_METHODS: READ_METHODS, SEL: SEL, TOPIC: TOPIC, UNLIMITED: UNLIMITED, Caller: Caller, decodeTx: decodeTx, inspect: inspect };
 });

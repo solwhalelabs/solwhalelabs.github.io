@@ -194,5 +194,7 @@
     walletTokens: function () { return Promise.resolve({ status: "not_available", provider: "none", source: null, reason: "No wallet token source is switched on." }); }
   });
 
-  return { register: register, use: use, setOrder: setOrder, configure: configure, current: current, list: list, tokenAge: tokenAge, CONFIG_NAMES: ["CHECK_WORKER_BASE", "CHECK_FALLBACK_BASE"] };
+  // The Worker base the EVM engine reads Ethereum and Robinhood Chain through (the same host and the same page setting).
+  function workerBase() { return cfg.base; }
+  return { register: register, use: use, setOrder: setOrder, configure: configure, current: current, list: list, tokenAge: tokenAge, workerBase: workerBase, CONFIG_NAMES: ["CHECK_WORKER_BASE", "CHECK_FALLBACK_BASE"] };
 });
