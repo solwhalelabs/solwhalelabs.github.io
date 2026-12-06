@@ -159,7 +159,8 @@ class HomePolish(unittest.TestCase):
         self.assertEqual(dupes, [])
         # the hero headline, the steps heading and the closing heading are three different lines
         self.assertNotIn("Paste, Check, Report", self.html)
-        self.assertEqual(self.html.count("Look before you ape in."), 1)
+        self.assertEqual(self.main.count("Look before you ape in."), 1)   # kicker, once in the page body
+        self.assertEqual(self.html.count("Look before you ape in."), 3)   # plus the two OG/twitter image alts from live main
         self.assertEqual(self.html.count("Check an address"), 1)   # the closing button only
         self.assertEqual(self.html.count("Where lookups go"), 1)   # one privacy link, in the hero
 
