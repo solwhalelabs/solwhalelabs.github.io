@@ -114,7 +114,7 @@
       } },
     { id: "SOL-T16", chain: "solana", kinds: ["token"], name: "Token age", points: 10,
       when: "The mint's first transaction is under 48 hours old.",
-      source: "getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long",
+      source: "getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long. It also reads how far back the RPC keeps signatures; if the first transaction sits at that limit the age is shown as Not available and this rule does not flag.",
       test: function (f) {
         if (!tok(f)) return NC("The token report did not load.");
         if (stcSkipped(f, "age")) return NC("The age read did not run.");
