@@ -807,7 +807,10 @@ button.swlw-row { cursor: pointer; transition: border-color .15s ease, backgroun
 button.swlw-row:hover { border-color: #9b7bff; background: #241c55; transform: translateY(-1px); }
 button.swlw-row:disabled { opacity: .6; cursor: progress; transform: none; }
 .swlw-row.is-missing { background: transparent; }
-.swlw-logo { width: 32px; height: 32px; flex: none; border-radius: 9px; }
+.swlw-logo { width: 32px; height: 32px; flex: none; border-radius: 9px; object-fit: contain; background: #fff; padding: 2px; }
+.swlw-label { list-style: none; margin: 10px 8px 0; padding: 0; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8f89b8; }
+.swlw-label:first-child { margin-top: 0; }
+.swlw-label p { margin: 0; }
 .swlw-initial { display: inline-flex; align-items: center; justify-content: center; background: var(--swlw-c, #6a2ee0); color: #fff; font-weight: 800; font-size: 1rem; }
 .swlw-name { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .swlw-sub { font-size: .8125rem; font-weight: 600; color: #a9a4cc; text-decoration: underline; text-underline-offset: .2em; align-self: flex-start; min-height: 24px; display: inline-flex; align-items: center; }
