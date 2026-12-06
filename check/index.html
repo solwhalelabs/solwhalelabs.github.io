@@ -30,7 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
-<link rel="stylesheet" href="/assets/check/check.css?v=c10">
+<link rel="stylesheet" href="/assets/check/check.css?v=c11">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Labs Check","url":"https://solwhalelabs.com/check/","description":"Paste a Solana wallet, token, program or transaction, or a Base, Ethereum or Robinhood Chain address or transaction hash, and read named checks with risk points from a published rule table. Read-only; no signing.","applicationCategory":"DeveloperApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
@@ -114,8 +114,9 @@
       <button class="btn btn-primary" type="submit" id="ck-go">Check</button>
     </form>
     <p class="ck-status fine" id="ck-status" role="status" aria-live="polite"></p>
-    <p class="rf-try">Try:
+    <p class="rf-try ck-try"><span class="ck-try-l">Try:</span>
       <button class="btn btn-outline btn-small" type="button" data-ck-try="EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</button>
+      <button class="btn btn-outline btn-small" type="button" data-ck-try="EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H">A Solana wallet</button>
       <button class="btn btn-outline btn-small" type="button" data-ck-try="JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4">A Solana program</button>
       <button class="btn btn-outline btn-small" type="button" data-ck-try="0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48" data-ck-chain="ethereum">USDC on Ethereum</button>
       <button class="btn btn-outline btn-small" type="button" data-ck-try="0x833589fcd6edb6e08f4c7c32d4f71b54bda02913" data-ck-chain="base">USDC on Base</button>
@@ -129,20 +130,19 @@
   <div class="wrap">
     <h2 class="rf-h2" id="ck-how">How the check works</h2>
     <ol class="rf-steps">
-      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V4a1 1 0 011-1h4a1 1 0 011 1v1"/><path d="M9.5 11h5M9.5 15h3"/></svg></span><h3><span class="rf-n">1</span>Paste</h3><p>An address, or a transaction signature or hash.</p></li>
-      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8 3.2-3.4"/></svg></span><h3><span class="rf-n">2</span>Check</h3><p>Your browser reads the chain and runs the rules that fit.</p></li>
-      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a1 1 0 01-1 1H7a1 1 0 01-1-1V4.5a1 1 0 011-1z"/><path d="M14 3.5V8h4"/><path d="M9 13h6M9 16.5h4"/></svg></span><h3><span class="rf-n">3</span>Report</h3><p>Named checks, risk points, and what was not checked.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="5" width="12" height="16" rx="2.5"/><path d="M9 5V4a1 1 0 011-1h4a1 1 0 011 1v1"/><path d="M9.5 11h5M9.5 15h3"/></svg></span><h3><span class="rf-n">1</span>Paste</h3><p>An address, signature or hash.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/><path d="M8.5 11l1.8 1.8 3.2-3.4"/></svg></span><h3><span class="rf-n">2</span>Check</h3><p>Rules run in your browser on chain data.</p></li>
+      <li class="rf-step"><span class="rf-ico"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a1 1 0 01-1 1H7a1 1 0 01-1-1V4.5a1 1 0 011-1z"/><path d="M14 3.5V8h4"/><path d="M9 13h6M9 16.5h4"/></svg></span><h3><span class="rf-n">3</span>Report</h3><p>Named checks, risk points, what was not checked.</p></li>
     </ol>
     <div class="rf-card ck-notes">
       <h3>Good to know</h3>
       <ul class="rf-list">
         <li>Every rule and its weight is in the <a href="/check/method/">method table</a>.</li>
-        <li>Solana tokens use the <a href="/sol-token-check/">Token Check</a> engine. Contracts on Base, Ethereum and Robinhood Chain use the <a href="/evm-token-check/app/">EVM Token Check</a> engine.</li>
+        <li>Solana tokens use <a href="/sol-token-check/">Token Check</a>. Contracts on Base, Ethereum and Robinhood Chain use <a href="/evm-token-check/app/">EVM Token Check</a>.</li>
         <li>Summaries are written from fixed templates.</li>
-        <li>Download a result as HTML (print it to PDF) or JSON. Both are built in your browser.</li>
+        <li>Download a result as HTML or JSON, built in your browser.</li>
       </ul>
     </div>
-    <p class="rf-more"><a href="/check/method/">How it works: the method</a></p>
   </div>
 </section>
 </main>
@@ -241,7 +241,7 @@
 <script src="/assets/check/rules.js?v=c13" defer></script>
 <script src="/assets/check/explain.js?v=c6" defer></script>
 <script src="/assets/check/report.js?v=c1" defer></script>
-<script src="/check/app.js?v=c8" defer></script>
+<script src="/check/app.js?v=c9" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

@@ -74,7 +74,7 @@ ok(/<code class="tip-addr" id="tip-sol-addr">EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsU
    /<code class="tip-addr" id="tip-evm-addr">0x672791c02ff009e8ba37A4C59ed9E2e0F67D201d<\/code>/.test(read("tip/index.html")), "/tip/ still holds the two approved addresses");
 const check = read("check/app.js");
 ok(/el\("button", "btn btn-outline ck-tip", "Tip SolWhale Labs"\)[^\n]*data-tip-open/.test(check), "/check/ result card has a tip button");
-ok(read("check/index.html").includes("/check/app.js?v=c8"), "check/app.js ?v= bumped");
+ok(read("check/index.html").includes("/check/app.js?v=c9"), "check/app.js ?v= bumped");
 const css = read("assets/site.css");
 ok(/@media \(prefers-reduced-motion: no-preference\) \{\n  \/\* page transition/.test(css), "page transition sits inside no-preference");
 ok(/@media \(prefers-reduced-motion: reduce\) \{[^}]*animation: none !important/.test(css.replace(/\n/g, " ")), "global reduced-motion rule is still there");

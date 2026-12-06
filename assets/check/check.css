@@ -143,7 +143,7 @@
   #ck-form { max-width: 100%; }
   #ck-form #ck-q {
     width: 100%;
-    min-height: 3.1em;
+    min-height: calc(2.8em + 28px);
     white-space: pre-wrap;
     overflow-wrap: break-word;
     line-height: 1.4;
@@ -154,4 +154,33 @@
     min-width: 0;
     max-width: 100%;
   }
+}
+
+/* polish: example buttons are 44px tall, laid out two across on phones; the result scrolls clear of the sticky header */
+.ck-try .btn { min-height: 44px; }
+.ck-out { scroll-margin-top: 80px; }
+@media (max-width: 560px) {
+  .ck-try { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); align-items: stretch; }
+  .ck-try-l { grid-column: 1 / -1; }
+  .ck-try .btn { width: 100%; line-height: 1.2; text-align: center; }
+}
+
+/* polish: motion only for visitors who have not asked for less of it */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes ck-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes ck-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes ck-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  /* result cards ease in one after another */
+  .ck-out > * { animation: ck-rise .34s ease-out both; }
+  .ck-out > :nth-child(2) { animation-delay: .06s; }
+  .ck-out > :nth-child(3) { animation-delay: .12s; }
+  .ck-out > :nth-child(n+4) { animation-delay: .18s; }
+  /* press and hover states */
+  .ck-try .btn, #ck-go, .ck-out .btn, .ck-chain { transition: transform .12s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .ck-try .btn:active, #ck-go:active, .ck-out .btn:active, .ck-chain:active { transform: scale(.97); }
+  .ck-box { transition: border-color .2s ease, box-shadow .2s ease; }
+  /* loading: a light sweep over the Check button and a pulsing dot on the status line while a read runs */
+  #ck-go:disabled { background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); background-size: 200% 100%; animation: ck-shimmer 1.3s linear infinite; }
+  .ck-status:not(:empty):not(.err)::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent); animation: ck-pulse 1s ease-in-out infinite; }
+  .ck-more summary { transition: color .15s ease; }
 }

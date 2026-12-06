@@ -241,6 +241,13 @@
     box.appendChild(el("p", "ck-chain-note fine", chainNote(pr, d)));
     return box;
   }
+  // After a result is drawn, bring it into view (smoothly unless the visitor asked for less motion).
+  function reveal() {
+    try {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (out.scrollIntoView) out.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    } catch (e) { /* older browsers: the result stays where it is */ }
+  }
   function setUrl(d, chainKey) {
     try { history.replaceState(null, "", "/check/?q=" + encodeURIComponent(d.value) + (chainKey ? "&chain=" + encodeURIComponent(chainKey) : "")); } catch (e) { /* file:// or sandbox */ }
   }
@@ -259,7 +266,7 @@
       setStatus("");
       render(f, ev, summary, report);
       out.insertBefore(renderPicker(pr, d, chainKey), out.firstChild);
-      var h = document.getElementById("ck-h"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      var h = document.getElementById("ck-h"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } reveal();
     } catch (e) {
       out.hidden = false; out.replaceChildren(renderPicker(pr, d, chainKey));
       setStatus("The check on " + C.name + " could not finish (" + String((e && e.message) || "no answer").slice(0, 140) + "). Nothing was stored. You can try again or pick another chain.", true);
@@ -301,7 +308,7 @@
       var report = Rep.build(f, ev, summary);
       setStatus("");
       render(f, ev, summary, report);
-      var h = document.getElementById("ck-h"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      var h = document.getElementById("ck-h"); if (h) { h.tabIndex = -1; h.focus({ preventScroll: true }); } reveal();
     } catch (e) {
       var why = String((e && e.message) || "").slice(0, 140);
       setStatus("The check could not finish" + (why && !Ex.JARGON.test(why) ? " (" + why + ")" : "") + ". Nothing was stored. You can try again in a moment.", true);
