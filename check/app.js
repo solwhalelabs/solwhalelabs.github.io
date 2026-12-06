@@ -129,20 +129,35 @@
     summary.forEach(function (s) { pe.appendChild(withAddrs("p", null, s)); });
     out.appendChild(pe);
     // checks
-    var ck = el("section", "ck-card");
+    var ck = el("section", "ck-card ck-checks");
     ck.appendChild(el("h2", null, "Checks"));
     var ul = el("ul", "ck-list");
     var order = { flag: 0, not_checked: 1, info: 2, pass: 3 };
     ev.checks.slice().sort(function (a, b) { return order[a.result] - order[b.result] || b.weight - a.weight; }).forEach(function (c) {
+      var row = Ex.card(c);
       var li = el("li", "ck-row");
-      li.appendChild(el("span", "ck-pill " + c.result, c.result === "flag" ? "Flag +" + c.points : RESULT[c.result]));
-      var body = el("div");
-      var h3 = el("h3", null, c.name);
-      var rl = link("/check/method/#" + c.id, c.id); h3.appendChild(rl);
-      body.appendChild(h3);
-      if (c.detail) body.appendChild(withAddrs("p", null, c.detail));
-      body.appendChild(el("p", "src", "Looked at: " + c.source + (c.weight ? " \u00b7 weight " + c.weight : "")));
-      li.appendChild(body);
+      var top = el("div", "ck-row-top");
+      top.appendChild(el("h3", null, row.title));
+      var tag = el("span", "ck-tag " + row.result + (row.result === "flag" ? " " + row.tone : ""));
+      if (row.result === "pass") {
+        tag.setAttribute("aria-label", "Passed");
+        var svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+        svg.setAttribute("class", "ck-tick"); svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("aria-hidden", "true");
+        var path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        path.setAttribute("d", "M5 12.5l5 5 9-11"); svg.appendChild(path); tag.appendChild(svg);
+      } else {
+        if (row.result === "flag") tag.appendChild(el("span", "ck-dot"));
+        tag.appendChild(document.createTextNode(row.tag));
+      }
+      top.appendChild(tag);
+      li.appendChild(top);
+      li.appendChild(withAddrs("p", "ck-say", row.sentence));
+      var det = el("details", "ck-more");
+      det.appendChild(el("summary", null, "Details"));
+      var code = el("p", "ck-code"); code.appendChild(link("/check/method/#" + row.id, row.id));
+      det.appendChild(code);
+      det.appendChild(el("p", "src", row.lookedAt));
+      li.appendChild(det);
       ul.appendChild(li);
     });
     ck.appendChild(ul);
