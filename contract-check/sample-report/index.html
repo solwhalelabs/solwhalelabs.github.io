@@ -89,6 +89,7 @@
       <a class="btn btn-light nav-sheet-cta" href="/dust-sweeper/">Scan my wallet</a>
     </nav>
     <div id="swl-wallet" class="hdr-wallet"></div>
+    <a class="btn btn-secondary nav-tip" href="/tip/" data-tip-open aria-haspopup="dialog"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7 2.2C19 15.6 12 20 12 20z"/></svg><span>Tip</span></a>
     <a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
@@ -96,6 +97,8 @@
 <script src="/assets/nav.js"></script>
 <script src="/assets/wallet.js" defer></script>
 <script src="/assets/sw-register.js" defer></script>
+<script src="/assets/ui.js?v=u1" defer></script>
+<script src="/assets/tip/tip-modal.js?v=t1" defer></script>
 <!-- swl:header:end -->
 <main id="main">
 <section class="page-hero"><div class="wrap"><span class="kicker">Sample report</span><h1>Sample Contract Check report: Aave V4 position managers</h1><p class="lead">An example of the report you receive, in the same format every Contract Check follows. Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm.</p></div></section>
@@ -244,6 +247,7 @@
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
+<a class="tip-fab" href="/tip/" data-tip-open aria-haspopup="dialog" aria-label="Tip SolWhale Labs"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 8.2a3.9 3.9 0 0 1 7 2.2C19 15.6 12 20 12 20z"/></svg><span>Tip</span></a>
 <!-- swl:footer:end -->
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->

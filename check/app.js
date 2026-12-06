@@ -204,6 +204,8 @@
     // The EVM Token Check page has Base and Robinhood Chain in its chain list, not Ethereum.
     if ((f.chain === "base" || f.chain === "robinhood") && f.kind === "contract") { var e = link("/evm-token-check/app/?chain=" + f.chain, "Open EVM Token Check"); e.className = "btn btn-outline"; row.appendChild(e); }
     var x = link(explorer(f), "View on " + (f.chain === "solana" ? "Solscan" : (EXPLORER_NAME[f.chain] || "the explorer"))); x.className = "btn btn-outline"; row.appendChild(x);
+    var tp = el("button", "btn btn-outline ck-tip", "Tip SolWhale Labs"); tp.type = "button"; tp.setAttribute("data-tip-open", ""); tp.setAttribute("aria-haspopup", "dialog");
+    row.appendChild(tp);
     ac.appendChild(row);
     ac.appendChild(el("p", "fine", "The report is built in your browser from this result. Method: solwhalelabs.com/check/method/ (" + ev.method_version + ")."));
     out.appendChild(ac);

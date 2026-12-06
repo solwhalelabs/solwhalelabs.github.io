@@ -1517,3 +1517,90 @@ a.swl-see-registry:hover { text-decoration-thickness: 2px; }
 .rf-band.high { background: #2a0f0d; border-color: #6e2a24; }
 @media (min-width: 760px) { .rf-band-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (min-width: 760px) { .rf-hero h1 { max-width: 20ch; } }
+
+/* ==========================================================================
+   Shared motion, example chips, and the tip button and modal.
+   Motion rules sit inside prefers-reduced-motion: no-preference, so reduced motion gets none of them.
+   JS side: assets/ui.js (scroll reveal, chips) and assets/tip/tip-modal.js (the modal).
+   ========================================================================== */
+
+/* example chips: <div class="swl-chips"><button class="swl-chip" ...>Label</button></div> */
+.swl-chips { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.swl-chips-label { margin: 0 4px 0 0; color: var(--muted); font-size: var(--fs-sm); font-weight: 600; }
+.swl-chip { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: rgba(255,255,255,.04); color: #fff; font: inherit; font-size: var(--fs-sm); font-weight: 600; line-height: 1.2; cursor: pointer; transition: border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.swl-chip:hover { border-color: #9b7bff; background: rgba(155,123,255,.14); }
+.swl-chip[aria-pressed="true"] { border-color: #34e0a1; background: rgba(52,224,161,.12); }
+.swl-chip:focus-visible { outline: 3px solid #9b7bff; outline-offset: 2px; }
+
+/* tip button: header on desktop, a small floating button on phones */
+.nav-tip { min-height: 40px; padding: 6px 14px; font-size: var(--fs-sm); gap: 6px; }
+.nav-tip .ico, .tip-fab .ico { width: 18px; height: 18px; }
+.header-inner > .nav-tip { margin-left: 10px; }
+.header-inner > .nav-tip + .nav-cta { margin-left: 8px; }
+.tip-fab { display: none; }
+/* below 1100px the header has no room for another button, so the floating one takes over */
+@media (max-width: 1099px) {
+  .header-inner > .nav-tip { display: none; }
+  .tip-fab { position: fixed; right: 14px; bottom: 14px; z-index: 40; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 8px 16px 8px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.18); background: linear-gradient(135deg, #7b3fe4 0%, #10c983 100%); color: #fff; font-weight: 700; font-size: var(--fs-sm); text-decoration: none; box-shadow: 0 10px 24px -8px rgba(0,0,0,.7); }
+  .tip-fab:hover { color: #fff; text-decoration: none; }
+  .tip-fab:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+  html:has(.site-header.is-open) .tip-fab { display: none; }
+  .footer-bottom { padding-bottom: 72px; }
+}
+
+/* tip modal (same panel look as the wallet picker) */
+html.tipm-lock { overflow: hidden; }
+.tipm { width: min(420px, calc(100vw - 24px)); max-height: calc(100vh - 24px); max-height: calc(100dvh - 24px); margin: auto; padding: 0; border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-lg, 24px); background: var(--ink, #0f0b26); color: #e7e5f5; box-shadow: 0 30px 80px -20px rgba(15,11,38,.6); font-family: var(--font); overflow: auto; overscroll-behavior: contain; }
+.tipm::backdrop { background: rgba(15,11,38,.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
+.tipm-box { padding: 20px 20px 18px; display: grid; gap: 14px; }
+.tipm-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.tipm-head h2 { margin: 0; font-size: 1.25rem; color: #fff; letter-spacing: -.02em; }
+.tipm-x .ico { width: 20px; height: 20px; }
+.tipm-desc { margin: -6px 0 0; color: #a9a4cc; font-size: var(--fs-sm); line-height: 1.45; }
+.tipm-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,.06); }
+.tipm-tab { min-height: 40px; padding: 6px 10px; border: 0; border-radius: 999px; background: transparent; color: #c9c6e0; font: inherit; font-size: var(--fs-sm); font-weight: 650; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.tipm-tab[aria-pressed="true"] { background: #fff; color: #000; }
+.tipm-label { margin: 0 0 6px; font-size: .75rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #8f89b8; }
+.tipm-presets { gap: 8px; }
+.tipm-presets .swl-chip { flex: 1 1 0; justify-content: center; min-height: 44px; }
+.tipm-note { margin: 0; color: #c9c6e0; font-size: var(--fs-sm); }
+.tipm-actions { display: grid; gap: 8px; }
+.tipm-actions .btn { width: 100%; }
+.tipm-open[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.tipm-status { margin: -4px 0 0; min-height: 0; color: #c9c6e0; font-size: var(--fs-xs); line-height: 1.45; }
+.tipm-status:empty { display: none; }
+.tipm-status a { color: #fff; }
+.tipm-addr { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.1); }
+.tipm-qr { width: 132px; height: 132px; flex: none; border-radius: 12px; background: #fff; padding: 6px; }
+.tipm-addr-side { flex: 1 1 160px; min-width: 0; }
+.tipm-code { display: block; margin: 0 0 10px; font-family: var(--mono); font-size: .8125rem; line-height: 1.4; color: #fff; overflow-wrap: anywhere; word-break: break-all; user-select: all; }
+.tipm-copy { width: 100%; }
+.tipm-fine { margin: 0; color: #8f89b8; font-size: var(--fs-xs); line-height: 1.45; }
+.tipm-fine a { color: #c9c6e0; }
+.tipm :focus-visible { outline: 3px solid #9b7bff; outline-offset: 2px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  /* page transition: the content eases in on every page load */
+  main { animation: swl-page-in .28s ease-out backwards; }
+  @keyframes swl-page-in { from { opacity: 0; transform: translateY(6px); } }
+  /* press and hover */
+  @media (hover: hover) { .btn:hover { transform: translateY(-1px); } }
+  .btn:active, .swl-chip:active, .tipm-tab:active { transform: scale(.97); }
+  .tip-fab { transition: transform .15s ease, box-shadow .15s ease; }
+  .tip-fab:active { transform: scale(.95); }
+  /* card lift: add class swl-lift to a card that links somewhere */
+  .swl-lift { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  @media (hover: hover) { .swl-lift:hover, .x-tools .x-card:hover { transform: translateY(-3px); box-shadow: 0 14px 30px -14px rgba(0,0,0,.8); } }
+  .x-tools .x-card { transition: background-color .15s ease, transform .2s ease, box-shadow .2s ease; }
+  /* scroll reveal (assets/ui.js) */
+  .js-reveal [data-reveal]:not(.is-in) { opacity: 0; transform: translateY(16px); }
+  [data-reveal] { transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); }
+  [data-reveal-i="1"] { transition-delay: .06s; } [data-reveal-i="2"] { transition-delay: .12s; } [data-reveal-i="3"] { transition-delay: .18s; }
+  [data-reveal-i="4"] { transition-delay: .24s; } [data-reveal-i="5"] { transition-delay: .3s; } [data-reveal-i="6"] { transition-delay: .36s; }
+  /* modal */
+  .tipm[open] { animation: tipm-in .18s ease-out; }
+  .tipm[open]::backdrop { animation: tipm-fade .18s ease-out; }
+  @keyframes tipm-in { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+  @keyframes tipm-fade { from { opacity: 0; } }
+}
+@media print { [data-reveal] { opacity: 1 !important; transform: none !important; } .tip-fab, .nav-tip, .tipm { display: none !important; } }
