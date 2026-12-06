@@ -148,7 +148,7 @@ t("page script: no signing method names, no innerHTML, no pop-ups or new tabs", 
 t("page: loads the scripts, links the manifest and icons, viewport-fit, nav and sitemap entries", () => {
   const html = fs.readFileSync(path.join(ROOT, "evm-token-check", "app", "index.html"), "utf8");
   for (const s of ['<link rel="manifest" href="/manifest.webmanifest">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
-    'viewport-fit=cover', '<body class="swl-touch et-app">', '<meta name="theme-color" content="#000000">',
+    'viewport-fit=cover', '<body class="swl-touch et-app">', '<meta name="theme-color" content="#ffffff">',
     '/assets/wallet-detect.js', '/assets/evm-token-check/etc-core.js', '/assets/evm-token-check/etc-app.js',
     '<link rel="canonical" href="https://solwhalelabs.com/evm-token-check/app/">']) assert.ok(html.includes(s), s);
   const opts = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]).sort();

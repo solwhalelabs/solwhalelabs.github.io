@@ -265,7 +265,7 @@ def head(title, desc, slug):
         "<title>%s</title>" % html.escape(full, quote=True),
         '<meta name="description" content="%s">' % html.escape(desc, quote=True),
         '<link rel="canonical" href="%s">' % url,
-        '<meta name="theme-color" content="#000000">',
+        '<meta name="theme-color" content="#ffffff">',
         '<meta property="og:type" content="website">',
         '<meta property="og:site_name" content="SolWhale Labs">',
         '<meta property="og:title" content="%s">' % html.escape(full, quote=True),
