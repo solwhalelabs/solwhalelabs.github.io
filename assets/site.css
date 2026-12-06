@@ -1049,7 +1049,8 @@ h1, h2, h3, h4 { color: #fff; }
 .site-footer { position: relative; overflow: hidden; background: #000; border-top: 1px solid var(--line); padding: 72px 0 0; color: var(--muted); font-size: .9375rem; }
 .footer-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-bottom: 40px; border-bottom: 1px solid var(--line); }
 .footer-top p { margin: 0; max-width: 30rem; color: var(--muted); font-size: .9375rem; }
-.install-app[hidden] { display: none; }
+.install-app[hidden], .install-hint[hidden] { display: none; }
+.install-hint { flex-basis: 100%; margin: 0; color: var(--muted); font-size: .875rem; }
 .footer-grid { grid-template-columns: repeat(2, 1fr); gap: 40px 24px; padding: 48px 0; }
 @media (min-width: 760px) { .footer-grid { grid-template-columns: repeat(3, 1fr); } }
 @media (min-width: 1040px) { .footer-grid { grid-template-columns: repeat(6, 1fr); } }
