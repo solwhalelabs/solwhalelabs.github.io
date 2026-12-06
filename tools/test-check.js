@@ -259,13 +259,135 @@ if (STC_REAL) test("Solana token through the real Token Check engine (canned ans
 // ---------------------------------------------------------------- holder providers
 test("holder providers: pluggable, keyless only, 'none' is never a pass", async function () {
   assert.throws(function () { Holders.register({ id: "paid", needsKey: true, topHolders: function () {} }); }, /key/);
-  assert.deepStrictEqual(Holders.list().map(function (x) { return x.id; }), ["token-check-rpc", "none"]);
+  assert.deepStrictEqual(Holders.list().map(function (x) { return x.id; }), ["token-check-rpc", "alchemy-worker", "ankr-fallback", "none"]);
   Holders.use("none");
   try {
     var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: {} } } } };
     var f = await solEngine().inspect(D.detect(USDC, U), opts(t));
     assert.strictEqual(byId(Rules.evaluate(f), "SOL-T14").result, "not_checked");
-  } finally { Holders.use("token-check-rpc"); }
+  } finally { Holders.setOrder(["token-check-rpc", "alchemy-worker", "ankr-fallback"]); }
+});
+
+// ---------------------------------------------------------------- Worker-backed holder provider
+var WORKER = "https://check-api.example.test";
+function refusedStc() { return Object.assign({}, STC_STUB, { checkToken: async function () { var r = JSON.parse(JSON.stringify(STUB_REPORT));
+  r.concentration = { status: "error" }; r.not_checked.push({ check: "concentration", reason: "HTTP 403 from RPC" }); return r; } }); }
+function mintTable() { var t = {}; t["getAccountInfo:" + USDC] = { value: { owner: "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA", data: { parsed: { type: "mint", info: {} } } } }; return t; }
+function workerFetch(answer, seen) {
+  return async function (url, init) {
+    seen.push({ url: String(url), init: init });
+    if (answer instanceof Error) throw answer;
+    return { ok: true, status: 200, json: async function () { return answer; } };
+  };
+}
+var WORKER_HOLDERS = { status: "ok", endpoint: "holders", mint: USDC, source: "Alchemy Solana RPC via SolWhale Labs Worker (getTokenLargestAccounts: the 20 largest token accounts)", accounts_seen: 20,
+  owners_resolved: true, top1_pct: 4.2, top10_pct: 12.5, all_top1_pct: 20, all_top10_pct: 50, program_controlled_pct: 31, burned_pct: 1.5,
+  holders: [{ owner: "Own1111111111111111111111111111111111111111", kind: "wallet", label: null, pct: 4.2 }], note: "Covers the 20 largest token accounts only.", cached: false };
+function resetHolders() { Holders.configure({ baseUrl: "", fallbackBaseUrl: "", fetch: null, timeoutMs: 12000 }); Holders.setOrder(["token-check-rpc", "alchemy-worker", "ankr-fallback"]); }
+
+test("alchemy-worker provider: used when the visitor's RPC refuses; reads only the fixed endpoint; stale 'not read' line dropped", async function () {
+  var seen = []; Holders.configure({ baseUrl: WORKER + "/", fetch: workerFetch(WORKER_HOLDERS, seen) });
+  try {
+    var f = await solEngine(refusedStc()).inspect(D.detect(USDC, U), opts(mintTable()));
+    assert.strictEqual(f.facts.holders.status, "ok");
+    assert.strictEqual(f.facts.holders.provider, "alchemy-worker");
+    assert.strictEqual(seen.length, 1);
+    assert.strictEqual(seen[0].url, WORKER + "/v1/sol/holders?mint=" + USDC);
+    assert.strictEqual(seen[0].init.method, "GET");
+    assert.strictEqual(seen[0].init.credentials, "omit");
+    assert.strictEqual(seen[0].init.referrerPolicy, "no-referrer");
+    assert.ok(!f.not_checked.some(function (x) { return x.check === "concentration"; }));
+    var ev = Rules.evaluate(f);
+    assert.strictEqual(byId(ev, "SOL-T14").result, "pass");
+    assert.strictEqual(byId(ev, "SOL-T15").result, "pass");
+    assert.ok(/12\.5/.test(byId(ev, "SOL-T14").detail));
+  } finally { resetHolders(); }
+});
+test("alchemy-worker provider: not used when the visitor's RPC already answered (no Worker allowance spent)", async function () {
+  var seen = []; Holders.configure({ baseUrl: WORKER, fetch: workerFetch(WORKER_HOLDERS, seen) });
+  try {
+    var f = await solEngine().inspect(D.detect(USDC, U), opts(mintTable()));
+    assert.strictEqual(f.facts.holders.provider, "token-check-rpc");
+    assert.strictEqual(seen.length, 0);
+  } finally { resetHolders(); }
+});
+test("alchemy-worker provider: unset, failing, not_checked or unreadable answers all end as Not checked, never a pass", async function () {
+  async function run(base, answer) {
+    var seen = []; Holders.configure({ baseUrl: base, fetch: workerFetch(answer, seen) });
+    var f = await solEngine(refusedStc()).inspect(D.detect(USDC, U), opts(mintTable()));
+    return { f: f, seen: seen, ev: Rules.evaluate(f) };
+  }
+  try {
+    var r = await run("", WORKER_HOLDERS);                                   // placeholder not set
+    assert.strictEqual(r.seen.length, 0);
+    assert.strictEqual(byId(r.ev, "SOL-T14").result, "not_checked");
+    assert.ok(r.f.not_checked.some(function (x) { return x.check === "concentration"; }));
+    r = await run(WORKER, new Error("network down"));
+    assert.strictEqual(byId(r.ev, "SOL-T14").result, "not_checked");
+    assert.ok(/did not answer/.test(r.f.facts.holders.reason));
+    r = await run(WORKER, { status: "not_checked", reason: "The data source is limiting requests right now. Try again in a minute." });
+    assert.strictEqual(byId(r.ev, "SOL-T15").result, "not_checked");
+    assert.ok(/limiting requests/.test(r.f.facts.holders.reason));
+    assert.ok(/limiting requests/.test(r.f.not_checked.filter(function (x) { return x.check === "concentration"; })[0].reason));
+    r = await run(WORKER, Object.assign({}, WORKER_HOLDERS, { top10_pct: 140 }));
+    assert.strictEqual(byId(r.ev, "SOL-T14").result, "not_checked");
+    r = await run(WORKER, Object.assign({}, WORKER_HOLDERS, { owners_resolved: false }));
+    assert.strictEqual(byId(r.ev, "SOL-T14").result, "not_checked");
+    r = await run(WORKER, null);
+    assert.strictEqual(byId(r.ev, "SOL-T14").result, "not_checked");
+  } finally { resetHolders(); }
+});
+test("holder providers: the Ankr fallback is documented but off until its own base is set", async function () {
+  var seen = []; Holders.configure({ baseUrl: "", fetch: workerFetch(WORKER_HOLDERS, seen) });
+  try {
+    assert.deepStrictEqual(Holders.list().filter(function (x) { return x.on; }).map(function (x) { return x.id; }), ["token-check-rpc", "none"]);
+    var f = await solEngine(refusedStc()).inspect(D.detect(USDC, U), opts(mintTable()));
+    assert.strictEqual(f.facts.holders.status, "not_available");
+    assert.strictEqual(seen.length, 0);
+    Holders.configure({ fallbackBaseUrl: "https://fallback.example.test" });
+    f = await solEngine(refusedStc()).inspect(D.detect(USDC, U), opts(mintTable()));
+    assert.strictEqual(f.facts.holders.provider, "ankr-fallback");
+    assert.strictEqual(seen[0].url.indexOf("https://fallback.example.test/v1/sol/holders?mint="), 0);
+  } finally { resetHolders(); }
+  assert.ok(!/ALCHEMY_KEY|apikey|api_key|\/v2\/[A-Za-z0-9]/i.test(fs.readFileSync(path.join(ROOT, "assets/check/holders.js"), "utf8")), "no key or key-style URL in the provider file");
+});
+
+var WORKER_WALLET = { status: "ok", endpoint: "wallet-tokens", owner: WAL, source: "Alchemy Solana RPC via SolWhale Labs Worker (getTokenAccountsByOwner, both token programs)",
+  token_accounts: 8, token_2022_accounts: 2, with_balance: 6, empty_accounts: 2, nft_like: 1, frozen_accounts: 1, delegated_accounts: 1,
+  delegates: [{ mint: USDC, delegate: "Dele111111111111111111111111111111111111111" }], empty_rent_sol: 0.0041, note: "Counts only.", cached: false };
+function walletTable() {
+  var t = {};
+  t["getAccountInfo:" + WAL] = { value: { executable: false, owner: "11111111111111111111111111111111", lamports: 2500000000, data: ["", "base64"] } };
+  t.getSignaturesForAddress = Array.from({ length: 30 }, function (_, i) { return { signature: "s" + i, blockTime: NOWS - 86400 * (i + 10), err: null }; });
+  return t;
+}
+test("Solana wallet: token accounts from the Worker feed the token-account rules; no answer means Not checked", async function () {
+  var seen = []; Holders.configure({ baseUrl: WORKER, fetch: workerFetch(WORKER_WALLET, seen) });
+  try {
+    var f = await solEngine().inspect(D.detect(WAL, U), opts(walletTable()));
+    assert.strictEqual(f.facts.wallet_tokens.status, "ok");
+    assert.strictEqual(seen[0].url, WORKER + "/v1/sol/wallet-tokens?owner=" + WAL);
+    assert.ok(!f.not_checked.some(function (x) { return x.check === "token holdings"; }));
+    var ev = Rules.evaluate(f);
+    assert.strictEqual(byId(ev, "SOL-W04").result, "info");
+    assert.ok(/8 token accounts: 6 with a balance, 2 empty \(about 0\.0041 SOL/.test(byId(ev, "SOL-W04").detail));
+    assert.strictEqual(byId(ev, "SOL-W05").result, "flag");
+    assert.strictEqual(byId(ev, "SOL-W06").result, "flag");
+    assert.strictEqual(ev.total, 15);
+    var clean = Object.assign({}, WORKER_WALLET, { delegated_accounts: 0, delegates: [], frozen_accounts: 0 });
+    Holders.configure({ fetch: workerFetch(clean, []) });
+    ev = Rules.evaluate(await solEngine().inspect(D.detect(WAL, U), opts(walletTable())));
+    assert.strictEqual(byId(ev, "SOL-W05").result, "pass");
+    assert.strictEqual(byId(ev, "SOL-W06").result, "pass");
+    Holders.configure({ fetch: workerFetch(Object.assign({}, WORKER_WALLET, { token_accounts: "8" }), []) });
+    f = await solEngine().inspect(D.detect(WAL, U), opts(walletTable()));
+    ev = Rules.evaluate(f);
+    assert.strictEqual(byId(ev, "SOL-W05").result, "not_checked");
+    assert.ok(f.not_checked.some(function (x) { return x.check === "token holdings"; }));
+    Holders.configure({ baseUrl: "" });
+    f = await solEngine().inspect(D.detect(WAL, U), opts(walletTable()));
+    assert.strictEqual(byId(Rules.evaluate(f), "SOL-W04").result, "not_checked");
+  } finally { resetHolders(); }
 });
 
 // ---------------------------------------------------------------- Base

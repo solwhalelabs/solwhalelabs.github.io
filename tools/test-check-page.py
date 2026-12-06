@@ -23,9 +23,9 @@ def text_of(rel, src):
 
 
 class Shell(unittest.TestCase):
-    def test_csp_reads_only_the_two_rpcs(self):
+    def test_csp_reads_only_the_two_rpcs_and_our_holder_service(self):
         csp = re.search(r'http-equiv="Content-Security-Policy" content="([^"]+)"', PAGE).group(1)
-        self.assertIn("connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://cloudflareinsights.com;", csp)
+        self.assertIn("connect-src 'self' https://solana-rpc.publicnode.com https://mainnet.base.org https://check-api.solwhalelabs.com https://cloudflareinsights.com;", csp)
         self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
         self.assertIn("form-action 'none'", csp)
 
@@ -72,6 +72,18 @@ class Wording(unittest.TestCase):
         p = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
         self.assertIn("The Check page runs in your browser.", p)
         self.assertIn("mainnet.base.org", p)
+
+    def test_holder_service_is_disclosed_and_matches_the_config(self):
+        h = (ROOT / "assets" / "check" / "holders.js").read_text(encoding="utf-8")
+        base = re.search(r'var CHECK_WORKER_BASE = "([^"]*)";', h).group(1)
+        self.assertTrue(base == "" or base == "https://check-api.solwhalelabs.com", base)  # the host the CSP allows
+        p = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("check-api.solwhalelabs.com", p)
+        self.assertIn("Alchemy", p)
+        self.assertIn("Last updated 6 December 2026", p)
+        self.assertIn("reads Alchemy's Solana RPC with a key kept as a Worker secret", METHOD)
+        self.assertIn("never the raw RPC answer", METHOD)
+        self.assertNotRegex(h, r"(?i)ALCHEMY_KEY|api_?key|/v2/[A-Za-z0-9]")
 
     def test_method_page_explains_the_total(self):
         for s in ("capped at 100", "not a probability and not a verdict", "No language model writes it", "adds nothing"):

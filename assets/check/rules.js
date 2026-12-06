@@ -50,6 +50,7 @@
     };
   }
   function holders(f) { return f.facts && f.facts.holders; }
+  function wtok(f) { return f.facts && f.facts.wallet_tokens; }
 
   var RULES = [
     // ------------------------------------------------------------ Solana token mint
@@ -100,13 +101,13 @@
         return PASS("Metadata is fixed.");
       } },
     { id: "SOL-T14", chain: "solana", kinds: ["token"], name: "Top 10 wallets' share", points: 15,
-      when: "The 10 largest ordinary wallets hold more than 30% of supply (pools, programs and burn addresses left out).", source: "Holder provider (default: getTokenLargestAccounts, 20 largest accounts)",
+      when: "The 10 largest ordinary wallets hold more than 30% of supply (pools, programs and burn addresses left out).", source: "Holder provider (your RPC first, then the SolWhale Labs Worker): getTokenLargestAccounts, 20 largest accounts",
       test: function (f) {
         var h = holders(f); if (!h || h.status !== "ok" || h.top10_pct == null) return NC((h && h.reason) || "No holder data.");
         return h.top10_pct > 30 ? FLAG("Top 10 wallets hold " + pct(h.top10_pct) + " of supply.") : PASS("Top 10 wallets hold " + pct(h.top10_pct) + " of supply.");
       } },
     { id: "SOL-T15", chain: "solana", kinds: ["token"], name: "Largest wallet's share", points: 15,
-      when: "One ordinary wallet holds more than 10% of supply.", source: "Holder provider (default: getTokenLargestAccounts, 20 largest accounts)",
+      when: "One ordinary wallet holds more than 10% of supply.", source: "Holder provider (your RPC first, then the SolWhale Labs Worker): getTokenLargestAccounts, 20 largest accounts",
       test: function (f) {
         var h = holders(f); if (!h || h.status !== "ok" || h.top1_pct == null) return NC((h && h.reason) || "No holder data.");
         return h.top1_pct > 10 ? FLAG("The largest wallet holds " + pct(h.top1_pct) + " of supply.") : PASS("The largest wallet holds " + pct(h.top1_pct) + " of supply.");
@@ -171,6 +172,24 @@
       when: "Shows whether the address is an ordinary key address (on the curve) or program-derived.", source: "ed25519 curve test on the address",
       test: function (f) { var c = f.facts.on_curve;
         return c == null ? NC("The address could not be decoded.") : INFO(c ? "Ordinary key address: someone can hold its key." : "Program-derived address: no one holds a key; a program signs for it."); } },
+    { id: "SOL-W04", chain: "solana", kinds: ["wallet"], name: "Token accounts", points: 0,
+      when: "Shows how many token accounts the wallet has, how many hold a balance, and the rent sitting in empty ones.", source: "Holder provider: getTokenAccountsByOwner on both token programs (counts only)",
+      test: function (f) { var w = wtok(f); if (!w || w.status !== "ok") return NC((w && w.reason) || "Token accounts were not read.");
+        var s = w.token_accounts + " token account" + (w.token_accounts === 1 ? "" : "s") + ": " + w.with_balance + " with a balance, " + w.empty_accounts + " empty";
+        if (w.empty_accounts) s += " (about " + w.empty_rent_sol + " SOL of rent could be reclaimed)";
+        if (w.nft_like) s += "; " + w.nft_like + " with a single whole token (often an NFT)";
+        if (w.token_2022_accounts) s += "; " + w.token_2022_accounts + " on Token-2022";
+        return INFO(s + "."); } },
+    { id: "SOL-W05", chain: "solana", kinds: ["wallet"], name: "Delegates on token accounts", points: 10,
+      when: "At least one token account lets another address move tokens (a delegate with an amount above zero).", source: "Holder provider: getTokenAccountsByOwner (delegate and delegated amount)",
+      test: function (f) { var w = wtok(f); if (!w || w.status !== "ok") return NC((w && w.reason) || "Token accounts were not read.");
+        if (!w.delegated_accounts) return PASS("No token account has a delegate with an amount above zero.");
+        var names = (w.delegates || []).slice(0, 3).map(function (d) { return "delegate " + short(d.delegate) + " on mint " + short(d.mint); }).join("; ");
+        return FLAG(w.delegated_accounts + " token account" + (w.delegated_accounts === 1 ? "" : "s") + " let another address move tokens" + (names ? " (" + names + (w.delegated_accounts > 3 ? "; more not shown" : "") + ")" : "") + "."); } },
+    { id: "SOL-W06", chain: "solana", kinds: ["wallet"], name: "Frozen token accounts", points: 5,
+      when: "At least one token account is frozen by a token's freeze authority.", source: "Holder provider: getTokenAccountsByOwner (account state)",
+      test: function (f) { var w = wtok(f); if (!w || w.status !== "ok") return NC((w && w.reason) || "Token accounts were not read.");
+        return w.frozen_accounts ? FLAG(w.frozen_accounts + " token account" + (w.frozen_accounts === 1 ? " is" : "s are") + " frozen.") : PASS("No frozen token accounts."); } },
     { id: "SOL-A01", chain: "solana", kinds: ["token-account"], name: "Token account frozen", points: 10,
       when: "The token account is frozen and cannot send tokens.", source: "getAccountInfo on the token account: state",
       test: function (f) { var t = f.facts.token_account || {}; return t.state ? (t.state === "frozen" ? FLAG("Frozen.") : PASS("State: " + t.state + ".")) : NC("State not read."); } },

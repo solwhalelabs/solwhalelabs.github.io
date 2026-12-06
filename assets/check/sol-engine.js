@@ -301,8 +301,14 @@
       var hp = Holders ? Holders.current() : null;
       out.facts.holders = hp ? await hp.topHolders({ chain: "solana", mint: addr, token: rep, reader: r })
                              : { status: "not_available", provider: "none", reason: "No holder data provider is set." };
-      if (out.facts.holders.status !== "ok" && !notChecked.some(function (x) { return x.check === "concentration"; }))
+      if (out.facts.holders.status === "ok") {
+        // A provider answered, so the Token Check engine's own "could not read the holders" line no longer applies.
+        for (var ni = notChecked.length - 1; ni >= 0; ni--) if (notChecked[ni].check === "concentration") notChecked.splice(ni, 1);
+      } else if (!notChecked.some(function (x) { return x.check === "concentration"; })) {
         nc("holder concentration", out.facts.holders.reason || "No holder data.");
+      } else {
+        notChecked.forEach(function (x) { if (x.check === "concentration") x.reason = out.facts.holders.reason || x.reason; });
+      }
       return finish();
     }
     if (out.kind === "program") {
@@ -317,7 +323,12 @@
       catch (e) { nc("recent activity", "Recent signatures could not be read (" + errText(e) + ")."); }
     }
     if (out.kind === "wallet") {
-      nc("token holdings", "The RPC this page uses refuses getTokenAccountsByOwner, so the tokens this wallet holds are not listed. The Dust Sweeper lists empty token accounts.");
+      progress("wallet-tokens");
+      var wp = Holders ? Holders.current() : null;
+      out.facts.wallet_tokens = wp && wp.walletTokens ? await wp.walletTokens({ chain: "solana", owner: addr })
+                                                       : { status: "not_available", provider: "none", reason: "No wallet token source is set." };
+      if (out.facts.wallet_tokens.status !== "ok")
+        nc("token holdings", (out.facts.wallet_tokens.reason || "No wallet token data.") + " The Dust Sweeper lists empty token accounts.");
       nc("wallet age", "Only the last " + SIG_WINDOW + " transactions are read; older history is not.");
     }
     nc("known scam lists", "Not matched yet. Lists are added only after their licence terms are read.");

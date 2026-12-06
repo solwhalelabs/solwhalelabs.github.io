@@ -15,7 +15,7 @@
   var RESULT = { flag: "Flag", pass: "Pass", info: "Info", not_checked: "Not checked" };
   var STEP = { transaction: "Reading the transaction\u2026", account: "Reading the account\u2026", token: "Running Token Check on the mint\u2026",
     "token:metadata": "Reading token metadata\u2026", "token:concentration": "Reading the largest holders\u2026", "token:age": "Paging history for the token's age\u2026",
-    holders: "Reading holder data\u2026", program: "Reading the program's upgrade authority\u2026", activity: "Reading recent transactions\u2026", contract: "Reading the contract on Base\u2026" };
+    holders: "Reading holder data\u2026", "wallet-tokens": "Reading the wallet's token accounts\u2026", program: "Reading the program's upgrade authority\u2026", activity: "Reading recent transactions\u2026", contract: "Reading the contract on Base\u2026" };
   var running = false;
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
@@ -72,6 +72,7 @@
         if (x.exists !== false) add("SOL balance", sol(x.lamports));
         if (x.owner && f.kind !== "wallet") add("Owner program", x.owner_label ? x.owner_label + " (" + x.owner + ")" : x.owner);
         if (x.activity) add("Recent transactions read", x.activity.count + (x.activity.window_full ? "+" : "") + " (" + x.activity.failed + " failed)");
+        if (x.wallet_tokens) add("Token account data", x.wallet_tokens.status === "ok" ? x.wallet_tokens.source : "not available (" + (x.wallet_tokens.reason || "") + ")");
       }
     } else {
       if (f.kind === "contract" && x.contract) {
