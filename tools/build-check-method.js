@@ -7,10 +7,11 @@ var ROOT = path.resolve(__dirname, "..");
 var R = require(path.join(ROOT, "assets/check/rules.js"));
 var FILE = path.join(ROOT, "check/method/index.html");
 var KIND = { token: "token mint", wallet: "wallet", program: "program", "token-account": "token account", account: "program-owned account", tx: "transaction", contract: "contract" };
+var CHAIN_NAME = { solana: "Solana", base: "Base", ethereum: "Ethereum", robinhood: "Robinhood Chain" };
 function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
 function rows() {
   return R.RULES.map(function (r) {
-    var applies = (r.chain === "solana" ? "Solana " : "Base ") + r.kinds.map(function (k) { return KIND[k] || k; }).join(", ");
+    var applies = (CHAIN_NAME[r.chain] || r.chain) + " " + r.kinds.map(function (k) { return KIND[k] || k; }).join(", ");
     return '<tr id="' + esc(r.id) + '"><td data-label="Rule">' + esc(r.id) + '</td><td data-label="Applies to">' + esc(applies) +
       '</td><td data-label="Check">' + esc(r.name) + '</td><td class="pts" data-label="Points">' + (r.points ? r.points : "0 (info)") +
       '</td><td data-label="Flag when">' + esc(r.when) + '</td><td data-label="Data">' + esc(r.source) + "</td></tr>";

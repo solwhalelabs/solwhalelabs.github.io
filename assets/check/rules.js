@@ -293,26 +293,34 @@
     // ------------------------------------------------------------ Base transaction
     { id: "BASE-X01", chain: "base", kinds: ["tx"], name: "Result", points: 0,
       when: "Shows whether the transaction succeeded.", source: "eth_getTransactionReceipt: status",
-      test: function (f) { if (!f.facts.found) return NC("Transaction not found on Base."); return f.facts.status ? INFO(f.facts.status === "success" ? "Succeeded." : "Failed (reverted).") : NC("No receipt yet."); } },
+      test: function (f) { if (!f.facts.found) return NC("Transaction not found on " + (f.chain_name || "this chain") + "."); return f.facts.status ? INFO(f.facts.status === "success" ? "Succeeded." : "Failed (reverted).") : NC("No receipt yet."); } },
     { id: "BASE-X02", chain: "base", kinds: ["tx"], name: "Unlimited token approval", points: 25,
       when: "An ERC-20 approval of 2^255 or more (often the maximum) is given to a spender.", source: "approve() call data and Approval events in the receipt",
-      test: function (f) { if (!f.facts.found) return NC("Transaction not found on Base."); var a = (f.facts.approvals || []).filter(function (x) { return x.unlimited; });
+      test: function (f) { if (!f.facts.found) return NC("Transaction not found on " + (f.chain_name || "this chain") + "."); var a = (f.facts.approvals || []).filter(function (x) { return x.unlimited; });
         return a.length ? FLAG(a.map(function (x) { return "Spender " + x.spender + " on token " + short(x.token); }).join("; ")) : PASS("No unlimited approvals."); } },
     { id: "BASE-X03", chain: "base", kinds: ["tx"], name: "Token approval", points: 10,
       when: "A limited ERC-20 approval is given to a spender.", source: "approve() call data and Approval events in the receipt",
-      test: function (f) { if (!f.facts.found) return NC("Transaction not found on Base."); var a = (f.facts.approvals || []).filter(function (x) { return !x.unlimited; });
+      test: function (f) { if (!f.facts.found) return NC("Transaction not found on " + (f.chain_name || "this chain") + "."); var a = (f.facts.approvals || []).filter(function (x) { return !x.unlimited; });
         return a.length ? FLAG(a.map(function (x) { return "Spender " + x.spender + " on token " + short(x.token); }).join("; ")) : PASS("No limited approvals."); } },
     { id: "BASE-X04", chain: "base", kinds: ["tx"], name: "Approval for a whole collection", points: 25,
       when: "setApprovalForAll(true) lets an operator move every item in a collection.", source: "setApprovalForAll call data and ApprovalForAll events",
-      test: function (f) { if (!f.facts.found) return NC("Transaction not found on Base."); var a = f.facts.approval_for_all || [];
+      test: function (f) { if (!f.facts.found) return NC("Transaction not found on " + (f.chain_name || "this chain") + "."); var a = f.facts.approval_for_all || [];
         return a.length ? FLAG(a.map(function (x) { return "Operator " + x.operator + " on " + short(x.collection); }).join("; ")) : PASS("No collection-wide approvals."); } },
     { id: "BASE-X05", chain: "base", kinds: ["tx"], name: "Permit call", points: 15,
       when: "The transaction calls permit(), which sets an allowance from an off-chain signature.", source: "Call data selector 0xd505accf",
-      test: function (f) { if (!f.facts.found) return NC("Transaction not found on Base."); return f.facts.permit_call ? FLAG("permit() called on " + f.facts.to + ".") : PASS("No direct permit() call."); } },
+      test: function (f) { if (!f.facts.found) return NC("Transaction not found on " + (f.chain_name || "this chain") + "."); return f.facts.permit_call ? FLAG("permit() called on " + f.facts.to + ".") : PASS("No direct permit() call."); } },
     { id: "BASE-X06", chain: "base", kinds: ["tx"], name: "Code delegation set (EIP-7702)", points: 15,
       when: "The transaction carries an EIP-7702 authorization list that sets code on an account.", source: "eth_getTransactionByHash: authorizationList",
-      test: function (f) { if (!f.facts.found) return NC("Transaction not found on Base."); return f.facts.authorization_list ? FLAG(f.facts.authorization_list + " authorization(s).") : PASS("No authorization list."); } }
+      test: function (f) { if (!f.facts.found) return NC("Transaction not found on " + (f.chain_name || "this chain") + "."); return f.facts.authorization_list ? FLAG(f.facts.authorization_list + " authorization(s).") : PASS("No authorization list."); } }
   ];
+  // Ethereum and Robinhood Chain run the same EVM rules as Base. Each chain has its own id prefix (BASE-, ETH-, RH-), so a
+  // result and the method page name the chain the rule ran on.
+  [["ETH", "ethereum"], ["RH", "robinhood"]].forEach(function (c) {
+    RULES.filter(function (r) { return r.chain === "base"; }).forEach(function (r) {
+      var copy = {}; Object.keys(r).forEach(function (k) { copy[k] = r[k]; });
+      copy.id = c[0] + "-" + r.id.slice(5); copy.chain = c[1]; RULES.push(copy);
+    });
+  });
 
   function selRule(group, skip) {
     skip = skip || [];

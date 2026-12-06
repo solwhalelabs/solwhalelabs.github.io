@@ -9,7 +9,7 @@
   else root.SWLCheckExplain = api;
 })(typeof globalThis !== "undefined" ? globalThis : this, function () {
   "use strict";
-  var CHAIN = { solana: "Solana", base: "Base" };
+  var CHAIN = { solana: "Solana", base: "Base", ethereum: "Ethereum", robinhood: "Robinhood Chain" };
   // Names and symbols come from the token itself: drop control and direction characters, keep it short.
   function clean(v) { return String(v == null ? "" : v).replace(/[\u0000-\u001f\u007f-\u009f\u200b-\u200f\u2028-\u202e\u2066-\u2069\ufeff]/g, "").trim().slice(0, 40); }
   function plural(n, one, many) { return n + " " + (n === 1 ? one : (many || one + "s")); }
@@ -41,15 +41,15 @@
         if (!x.found) return "No transaction with this signature was found on Solana mainnet.";
         return "This is a Solana transaction that " + (x.succeeded ? "succeeded" : "failed") + ". It called " + plural((x.programs || []).length, "program") +
           " and was paid for by " + x.fee_payer + ".";
-      case "base:contract": {
+      case "base:contract": case "ethereum:contract": case "robinhood:contract": {
         var c = x.contract || {}, e = c.erc20 || {};
-        return "This is a contract on Base" + (e.symbol ? " that answers as the token " + [clean(e.name), clean(e.symbol)].filter(Boolean).join(" / ") : "") + "." + lab;
+        return "This is a contract on " + CHAIN[f.chain] + (e.symbol ? " that answers as the token " + [clean(e.name), clean(e.symbol)].filter(Boolean).join(" / ") : "") + "." + lab;
       }
-      case "base:wallet":
-        return "This is an account on Base with no contract code" + (x.delegated_to ? ", but it delegates its code to " + x.delegated_to : "") + "." + lab;
-      case "base:tx":
-        if (!x.found) return "No transaction with this hash was found on Base.";
-        return "This is a Base transaction from " + x.from + (x.to ? " to " + (x.to_label || x.to) : " that created a contract") + (x.status ? " that " + (x.status === "success" ? "succeeded" : "failed") : "") + ".";
+      case "base:wallet": case "ethereum:wallet": case "robinhood:wallet":
+        return "This is an account on " + CHAIN[f.chain] + " with no contract code" + (x.delegated_to ? ", but it delegates its code to " + x.delegated_to : "") + "." + lab;
+      case "base:tx": case "ethereum:tx": case "robinhood:tx":
+        if (!x.found) return "No transaction with this hash was found on " + CHAIN[f.chain] + ".";
+        return "This is a " + CHAIN[f.chain] + " transaction from " + x.from + (x.to ? " to " + (x.to_label || x.to) : " that created a contract") + (x.status ? " that " + (x.status === "success" ? "succeeded" : "failed") : "") + ".";
     }
     return "This is a " + (CHAIN[f.chain] || f.chain) + " " + f.kind + ".";
   }
@@ -139,6 +139,10 @@
     "BASE-X05": { flag: "This transaction calls permit(), which sets an allowance from an off-chain signature.", pass: "This transaction does not call permit().", not_checked: "This page could not find the transaction." },
     "BASE-X06": { flag: "This transaction sets code on an account through an authorization list.", pass: "This transaction does not set code on an account.", not_checked: "This page could not find the transaction." }
   };
+  // Ethereum and Robinhood Chain run the same EVM rules as Base, so they use the same sentences under their own ids.
+  Object.keys(SAY).filter(function (k) { return k.indexOf("BASE-") === 0; }).forEach(function (k) {
+    SAY["ETH-" + k.slice(5)] = SAY[k]; SAY["RH-" + k.slice(5)] = SAY[k];
+  });
 
   // Words about how the page talks to its data sources. None of them belong in a sentence a visitor reads;
   // the exact text goes behind a Details toggle instead.
