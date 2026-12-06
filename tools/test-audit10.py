@@ -165,6 +165,11 @@ class Audit10(unittest.TestCase):
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Solana tools. No account needed.</h1>", t)
         self.assertIn("<title>Solana Tools: Dust Sweeper and Token Check | SolWhale Labs</title>", t)
+        tools_desc = "The Dust Sweeper gets SOL back from empty token accounts. A 5% service fee is taken from recovered SOL, shown before you sign. Token Check reads on-chain facts."
+        self.assertIn('<meta name="description" content="%s">' % tools_desc, t)
+        self.assertIn('<meta property="og:description" content="%s">' % tools_desc, t)
+        self.assertIn('<meta name="twitter:description" content="%s">' % tools_desc, t)
+        self.assertIn('"description":"%s"' % tools_desc, t)
         self.assertLess(t.index(">Dust Sweeper</h2>"), t.index(">Token Check</h2>"))
         nf = (ROOT / "404.html").read_text()
         self.assertIn('<a class="btn btn-primary" href="/dust-sweeper/">Scan my wallet</a>', nf)
