@@ -6,13 +6,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://solana-rpc.publicnode.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Paste an Address. Get a Risk Result | SolWhale Labs</title>
-<meta name="description" content="Paste a Solana or Base wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.">
+<meta name="description" content="Paste a Solana, Base, Ethereum or Robinhood Chain wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.">
 <link rel="canonical" href="https://solwhalelabs.com/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Paste an Address. Get a Risk Result | SolWhale Labs">
-<meta property="og:description" content="Paste a Solana or Base wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.">
+<meta property="og:description" content="Paste a Solana, Base, Ethereum or Robinhood Chain wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.">
 <meta property="og:url" content="https://solwhalelabs.com/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/check.png">
 <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Paste an Address. Get a Risk Result | SolWhale Labs">
-<meta name="twitter:description" content="Paste a Solana or Base wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.">
+<meta name="twitter:description" content="Paste a Solana, Base, Ethereum or Robinhood Chain wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/check.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: paste an address and get a risk result.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -31,7 +31,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
 <link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds11">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebSite","@id":"https://solwhalelabs.com/#website","name":"SolWhale Labs","url":"https://solwhalelabs.com/","description":"Paste a Solana or Base wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.","inLanguage":"en","publisher":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebSite","@id":"https://solwhalelabs.com/#website","name":"SolWhale Labs","url":"https://solwhalelabs.com/","description":"Paste a Solana, Base, Ethereum or Robinhood Chain wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked.","inLanguage":"en","publisher":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -102,7 +102,7 @@
   <div class="wrap">
     <span class="kicker">SolWhale Labs Check</span>
     <h1 id="home-title">Paste an address. <span class="grad">Get a risk result.</span></h1>
-    <p class="rf-lead">A wallet, token, program or transaction. Solana and Base.</p>
+    <p class="rf-lead">A wallet, token, program or transaction. Solana, Base, Ethereum and Robinhood Chain.</p>
     <form class="paste-box" id="home-check" action="/check/" method="get" role="search" novalidate>
       <label class="sr-only" for="home-q">Address, signature or transaction hash</label>
       <input id="home-q" name="q" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300" placeholder="Paste an address, signature or tx hash">
@@ -110,7 +110,8 @@
     </form>
     <p class="rf-try">Try:
       <a class="btn btn-outline btn-small" href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>
-      <a class="btn btn-outline btn-small" href="/check/?q=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913">USDC on Base</a>
+      <a class="btn btn-outline btn-small" href="/check/?q=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&amp;chain=ethereum">USDC on Ethereum</a>
+      <a class="btn btn-outline btn-small" href="/check/?q=0x833589fcd6edb6e08f4c7c32d4f71b54bda02913&amp;chain=base">USDC on Base</a>
     </p>
     <p class="rf-fine">Read-only: the check never connects a wallet or asks it to sign. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
   </div>
