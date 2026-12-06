@@ -1,0 +1,122 @@
+#!/usr/bin/env python3
+"""Each listed page points at a 1200x630 link-preview PNG under assets/og/.
+
+/gas/ is not on this branch; gas.png is built and checked, but no page is
+wired to it here.
+Run: python3 tools/test-og-images.py
+"""
+import struct
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+ABS = "https://solwhalelabs.com/assets/og/%s.png"
+
+# page path (site-relative), slug, Marketing-approved line (exact)
+PAGES = [
+    ("/", "home", "Look before you ape in."),
+    ("/check/", "check", "Paste an address. See who still holds the strings."),
+    ("/dust-sweeper/", "dust-sweeper", "Sweep the crumbs out of your wallet."),
+    ("/post-checker/", "post-checker", "Too good to be true? Check the post first."),
+    ("/evm-token-check/", "evm-token-check", "Who can still change this token?"),
+    ("/contract-check/", "contract-check", "What's really in this contract?"),
+    ("/health-check/", "health-check", "How's your wallet doing, really?"),
+    ("/solana-whale-tracker/", "solana-whale-tracker", "See where the big fish swim."),
+    ("/terminal/", "terminal", "Big Solana moves, at a glance."),
+    ("/tools/", "tools", "Small tools for big on-chain questions."),
+]
+# Built now; meta tags ship with the gas-calc branch via a separate patch.
+GAS = ("gas", "What will it cost? Find out before you hit send.")
+
+# Also keep sibling pages in step with the image they share.
+SIBLINGS = [
+    ("/check/method/", "check", "Paste an address. See who still holds the strings."),
+    ("/evm-token-check/app/", "evm-token-check", "Who can still change this token?"),
+]
+
+
+def png_size(path: Path):
+    data = path.read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        return None, None, data
+    w, h = struct.unpack(">II", data[16:24])
+    return w, h, data
+
+
+def text_chunks(data: bytes):
+    import zlib
+    out = []
+    i = 8
+    while i < len(data):
+        ln = struct.unpack(">I", data[i : i + 4])[0]
+        typ = data[i + 4 : i + 8]
+        chunk = data[i + 8 : i + 8 + ln]
+        if typ == b"tEXt":
+            k, _, v = chunk.partition(b"\x00")
+            out.append((k.decode("latin-1"), v.decode("latin-1")))
+        i += 12 + ln
+        if typ == b"IEND":
+            break
+    return out
+
+
+def page_html(url_path: str) -> tuple[str, str]:
+    rel = "index.html" if url_path == "/" else url_path.strip("/") + "/index.html"
+    return rel, (ROOT / rel).read_text(encoding="utf-8")
+
+
+class OgImages(unittest.TestCase):
+    def assert_wired(self, url_path, slug, line):
+        rel, html = page_html(url_path)
+        img = ABS % slug
+        alt = "SolWhale Labs: " + line
+        self.assertIn('<meta property="og:image" content="%s">' % img, html, rel)
+        self.assertIn('<meta property="og:image:width" content="1200">', html, rel)
+        self.assertIn('<meta property="og:image:height" content="630">', html, rel)
+        self.assertIn('<meta property="og:image:alt" content="%s">' % alt, html, rel)
+        self.assertIn('<meta name="twitter:card" content="summary_large_image">', html, rel)
+        self.assertIn('<meta name="twitter:image" content="%s">' % img, html, rel)
+        self.assertIn('<meta name="twitter:image:alt" content="%s">' % alt, html, rel)
+        # One of each image URL tag (not leftover prior images).
+        self.assertEqual(html.count('property="og:image" content='), 1, rel)
+        self.assertEqual(html.count('name="twitter:image" content='), 1, rel)
+
+    def test_listed_pages_point_at_their_image(self):
+        for url_path, slug, line in PAGES:
+            with self.subTest(url_path):
+                self.assert_wired(url_path, slug, line)
+
+    def test_sibling_pages_share_the_same_image(self):
+        for url_path, slug, line in SIBLINGS:
+            with self.subTest(url_path):
+                self.assert_wired(url_path, slug, line)
+
+    def test_images_are_1200x630_with_lab_metadata(self):
+        slugs = [s for _, s, _ in PAGES] + [GAS[0]]
+        for slug in slugs:
+            path = ROOT / "assets" / "og" / ("%s.png" % slug)
+            with self.subTest(slug):
+                self.assertTrue(path.is_file(), path)
+                w, h, data = png_size(path)
+                self.assertEqual((w, h), (1200, 630), slug)
+                self.assertLess(len(data), 300_000, slug)
+                texts = dict(text_chunks(data))
+                self.assertEqual(texts.get("Author"), "SolWhale Labs", slug)
+                self.assertEqual(texts.get("Creator"), "SolWhale Labs", slug)
+                self.assertEqual(set(texts), {"Author", "Creator"}, slug)
+
+    def test_gas_image_exists_but_is_not_wired_on_this_branch(self):
+        path = ROOT / "assets" / "og" / "gas.png"
+        self.assertTrue(path.is_file())
+        w, h, _ = png_size(path)
+        self.assertEqual((w, h), (1200, 630))
+        self.assertFalse((ROOT / "gas" / "index.html").exists())
+
+    def test_home_no_longer_uses_the_check_image(self):
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertNotIn("assets/og/check.png", html)
+        self.assertIn("assets/og/home.png", html)
+
+
+if __name__ == "__main__":
+    unittest.main()

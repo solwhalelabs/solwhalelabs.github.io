@@ -49,11 +49,14 @@ class Audit10(unittest.TestCase):
         self.assertGreater(n, 50)
 
     def test_og_images_1200x630_with_text(self):
-        expect = {"index.html": "assets/og/check.png", "tools/index.html": "assets/og/tools.png",
+        expect = {"index.html": "assets/og/home.png", "tools/index.html": "assets/og/tools.png",
                   "contract-check/index.html": "assets/og/contract-check.png"}
         for rel, img in expect.items():
             self.assertIn('content="https://solwhalelabs.com/%s"' % img, (ROOT / rel).read_text(), rel)
-        for img in ["og.png"] + ["assets/og/%s.png" % n for n in ("dust-sweeper", "token-check", "reports", "contract-check", "order", "tools", "check")]:
+        for img in ["og.png"] + ["assets/og/%s.png" % n for n in (
+                "dust-sweeper", "token-check", "reports", "contract-check", "order", "tools", "check",
+                "home", "gas", "post-checker", "evm-token-check", "health-check",
+                "solana-whale-tracker", "terminal")]:
             b = (ROOT / img).read_bytes()
             self.assertEqual(struct.unpack(">II", b[16:24]), (1200, 630), img)
             self.assertLess(len(b), 120_000, img)
