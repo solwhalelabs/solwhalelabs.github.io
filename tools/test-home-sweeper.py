@@ -23,7 +23,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn('<input id="home-q" name="q" type="text"', hero)
         self.assertIn('<button class="btn btn-primary" type="submit">Check</button>', hero)
         self.assertIn('href="/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v">USDC on Solana</a>', hero)
-        self.assertIn('<p class="rf-fine">Read-only: never connects a wallet or asks it to sign. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
+        self.assertIn('<p class="rf-fine">Read-only: the check never connects a wallet or asks it to sign. Nothing you paste is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', hero)
         # three step cards, then the method link
         how = main.split('aria-labelledby="steps-title"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(re.findall(r"</span>([A-Z][a-z]+)</h3>", how), ["Paste", "Check", "Report"])

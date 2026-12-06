@@ -544,7 +544,7 @@ test("every rule has a short plain sentence for flag, pass and not_checked", fun
 
 test("card model: compact tag on the title row, details fields, no full-width flag label", function () {
   var flag = Ex.card({ id: "SOL-T01", name: "Mint authority", result: "flag", detail: "", points: 25, weight: 25, when: "A mint authority is set, so more tokens can be created.", source: "getAccountInfo on the mint: mintAuthority" });
-  assert.strictEqual(flag.sentence, "The creator can still mint more tokens, so supply can grow.");
+  assert.strictEqual(flag.sentence, "A mint authority is set, so more tokens can be created.");
   assert.strictEqual(flag.tag, "+25 risk points");
   assert.strictEqual(flag.tone, "high");
   assert.strictEqual(flag.id, "SOL-T01");
@@ -569,6 +569,16 @@ test("card model: compact tag on the title row, details fields, no full-width fl
   assert.ok(app.indexOf("det.open") < 0);
   assert.ok(app.indexOf("Ex.card(c)") >= 0);
   assert.ok(app.indexOf("ck-row-top") >= 0);
+  assert.ok(app.indexOf('"Found: " + c.detail') >= 0);
+  assert.ok(app.indexOf("String(c.detail) !== row.sentence") >= 0);
+  assert.strictEqual(Ex.sentence({ id: "SOL-T04", result: "flag", detail: "", points: 20, weight: 20 }), "A transfer hook program runs on every transfer and can block it.");
+  assert.strictEqual(Ex.sentence({ id: "SOL-T05", result: "pass", detail: "", points: 0, weight: 10 }), "No authority-only hook was found. A hook program already set is counted under Transfer hook program.");
+  assert.strictEqual(Ex.sentence({ id: "SOL-T07", result: "pass", detail: "", points: 0, weight: 10 }), "No zero fee with a fee authority was found. A fee already set is counted under Transfer fee.");
+  assert.strictEqual(Ex.sentence({ id: "SOL-T02", result: "flag", detail: "", points: 20, weight: 20 }), "A freeze authority is set, so holders' token accounts can be frozen.");
+  assert.strictEqual(Ex.sentence({ id: "SOL-T12", result: "flag", detail: "", points: 5, weight: 5 }), "This mint has an extension this page does not interpret, so its effect is not counted.");
+  assert.strictEqual(Ex.sentence({ id: "BASE-C01", result: "flag", detail: "", points: 25, weight: 25 }), "owner() returns a non-zero address, which may control admin functions.");
+  assert.strictEqual(Ex.sentence({ id: "BASE-C03", result: "pass", detail: "", points: 0, weight: 15 }), "paused() returned false.");
+  assert.strictEqual(Ex.sentence({ id: "BASE-X01", result: "not_checked", detail: "No receipt yet.", points: 0, weight: 10 }), "This page could not read the transaction's result.");
 });
 
 // Copy rules (banned words, personal names) are checked in tools/test-check-page.py, which the word check does not scan.

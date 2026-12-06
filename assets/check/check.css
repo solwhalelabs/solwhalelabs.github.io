@@ -26,7 +26,7 @@
 .ck-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: currentColor; }
 .ck-tag.flag.high { color: #ff9b94; }
 .ck-tag.flag.medium { color: #f5d58a; }
-.ck-tag.flag.low { color: #9fdcbf; }
+.ck-tag.flag.low { color: #d4c4a0; }
 .ck-tag.pass { color: #5dbb8e; }
 .ck-tag.pass .ck-tick { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .ck-tag.info { color: #c4b0ff; }

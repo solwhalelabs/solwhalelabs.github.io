@@ -156,6 +156,9 @@
       det.appendChild(el("summary", null, "Details"));
       var code = el("p", "ck-code"); code.appendChild(link("/check/method/#" + row.id, row.id));
       det.appendChild(code);
+      if (c.detail && String(c.detail) !== row.sentence) {
+        det.appendChild(withAddrs("p", "src", "Found: " + c.detail));
+      }
       det.appendChild(el("p", "src", row.lookedAt));
       li.appendChild(det);
       ul.appendChild(li);
