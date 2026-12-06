@@ -28,6 +28,15 @@
   function R(r, s) { return { r: r, s: s || "" }; }
   var FLAG = function (s) { return R("flag", s); }, PASS = function (s) { return R("pass", s); },
       INFO = function (s) { return R("info", s); }, NC = function (s) { return R("not_checked", s); };
+  var MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function plainAge(secs) {
+    var days = Math.floor(secs / 86400), years = Math.floor(secs / 31557600);
+    if (years >= 1) { var months = Math.floor((secs - years * 31557600) / 2629800); return years + " year" + (years === 1 ? "" : "s") + (months ? " and " + months + " month" + (months === 1 ? "" : "s") : ""); }
+    if (days >= 60) return Math.floor(days / 30) + " months";
+    if (days >= 2) return days + " days";
+    var h = Math.floor(secs / 3600); return h >= 2 ? h + " hours" : "about an hour";
+  }
+  function dateText(iso) { var d = new Date(iso); return isNaN(d.getTime()) ? null : d.getUTCDate() + " " + MONTHS[d.getUTCMonth()] + " " + d.getUTCFullYear(); }
   function pct(x) { return x == null ? "?" : (Math.round(x * 10) / 10).toFixed(1) + "%"; }
   function short(a) { a = String(a || ""); return a.length > 14 ? a.slice(0, 6) + "\u2026" + a.slice(-4) : a; }
 
@@ -114,7 +123,7 @@
       } },
     { id: "SOL-T16", chain: "solana", kinds: ["token"], name: "Token age", points: 10,
       when: "The mint's first transaction is under 48 hours old.",
-      source: "getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long. It also reads how far back the RPC keeps signatures; if the first transaction sits at that limit the age is shown as Not available and this rule does not flag.",
+      source: "The SolWhale Labs Worker asks Alchemy for the mint's first successful transaction, oldest first (getTransactionsForAddress, one call, answered from its cache once found). When that gives no answer: getSignaturesForAddress on the mint (up to 5,000 signatures), then on the metadata account if the mint history is too long. It also reads how far back the RPC keeps signatures; if the first transaction sits at that limit the age is shown as Not available and this rule does not flag.",
       test: function (f) {
         if (!tok(f)) return NC("The token report did not load.");
         if (stcSkipped(f, "age")) return NC("The age read did not run.");
@@ -123,9 +132,11 @@
         var years = typeof a.age_seconds === "number" ? Math.floor(a.age_seconds / 31557600) : 0;
         var bound = a.status === "lower_bound" || a.status === "capped" || a.status === "truncated" || a.capped || a.history_truncated;
         if (!bound && a.status === "approximate" && typeof a.age_seconds === "number") {
+          var from = a.worker_age ? "first transaction " : "oldest signature ";
           var hit = stcFlags(f, ["NEW_TOKEN"]);
-          if (hit.length) return FLAG(hit[0].title + " (oldest signature " + a.age_text + " ago).");
-          if (stcFlags(f, ["RECENT_TOKEN"]).length) return INFO("Under 7 days old (oldest signature " + a.age_text + " ago).");
+          if (hit.length) return FLAG(hit[0].title + " (" + from + a.age_text + " ago).");
+          if (stcFlags(f, ["RECENT_TOKEN"]).length) return INFO("Under 7 days old (" + from + a.age_text + " ago).");
+          if (a.worker_age) { var when = dateText(a.oldest_block_time); return PASS("About " + plainAge(a.age_seconds) + " old." + (when ? " Its first transaction was on " + when + "." : "")); }
           return PASS("About " + a.age_text + " old, from the oldest signature.");
         }
         if (years >= 1) {
