@@ -208,5 +208,28 @@ class HomePolish(unittest.TestCase):
         self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", self.html)
 
 
+    def test_phone_closing_sections_center(self):
+        css = (ROOT / "assets" / "site.css").read_text()
+        self.assertIn('<link rel="stylesheet" href="/assets/site.css">', self.html)   # still pinned, no query
+        # the new rules live inside a 560px query, so desktop stays the same
+        blocks = re.findall(r"@media \(max-width: 560px\) \{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", css)
+        joined = "\n".join(blocks)
+        for needle in (
+            ".x-cta { text-align: center; }",
+            ".x-cta .x-actions { justify-content: center; }",
+            ".hv2-tools .sec-head { flex-direction: column; align-items: center; justify-content: center; text-align: center;",
+            ".hv2-tool-cards .x-card { align-items: center; text-align: center; }",
+            ".hv2-more { text-align: center; }",
+            ".footer-top { flex-direction: column; align-items: center; justify-content: center; text-align: center; }",
+            ".footer-top .brand { justify-content: center; }",
+            ".footer-bottom { justify-content: center; text-align: center; }",
+        ):
+            self.assertIn(needle, joined, needle)
+        outside = re.sub(r"@media[^{]+\{(?:[^{}]|\{[^{}]*\})*\}", "", css)
+        self.assertNotIn(".x-cta { text-align: center; }", outside)
+        self.assertNotIn(".hv2-more { text-align: center; }", outside)
+        self.assertNotIn(".footer-bottom { justify-content: center; text-align: center; }", outside)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

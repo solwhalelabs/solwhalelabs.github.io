@@ -1605,3 +1605,16 @@ html.tipm-lock { overflow: hidden; }
   @keyframes tipm-fade { from { opacity: 0; } }
 }
 @media print { [data-reveal] { opacity: 1 !important; transform: none !important; } .nav-tip, .nav-sheet-tip, .tipm { display: none !important; } }
+
+/* Home phone centering (6 Dec): tools, closing CTA, also-try and footer brand match the centered trust row. Desktop is unchanged. */
+@media (max-width: 560px) {
+  .x-cta { text-align: center; }
+  .x-cta .x-actions { justify-content: center; }
+  .hv2-tools .sec-head { flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: var(--s-3); }
+  .hv2-tool-cards .x-card { align-items: center; text-align: center; }
+  .hv2-more { text-align: center; }
+  .footer-top { flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+  .footer-top .brand { justify-content: center; }
+  .footer-top p { margin-inline: auto; }
+  .footer-bottom { justify-content: center; text-align: center; }
+}
