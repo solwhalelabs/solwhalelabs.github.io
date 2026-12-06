@@ -429,6 +429,138 @@ test("Solana token: oldest at the wall plus 25 minutes is truncated; at plus 2 h
   assert.ok((b.facts.token.flags || []).some(function (x) { return x.id === "NEW_TOKEN"; }));
 });
 
+// ---------------------------------------------------------------- Worker token age
+var AGE_WORKER = "https://check-api.example.test";
+function ageAnswer(over) {
+  return Object.assign({ status: "ok", endpoint: "token-age", mint: USDC, complete: true, reason: "first_transaction", pages: 1, first_block_time: 1611000000,
+    first_block_time_iso: "2021-01-18T20:00:00.000Z", first_signature: "Sig1111111111111111111111111111111111111111111111111111111111111111", first_slot: 100, cu: 100, cached: false }, over || {});
+}
+// answers /v1/sol/token-age from `age` (an answer, or an Error to throw) and anything else with a plain not_checked
+function ageFetch(age, seen) {
+  return async function (url, init) {
+    seen.push(String(url));
+    if (/\/v1\/sol\/token-age\?/.test(String(url))) { if (age instanceof Error) throw age; return { ok: true, status: 200, json: async function () { return age; } }; }
+    return { ok: true, status: 200, json: async function () { return { status: "not_checked", reason: "off" }; } };
+  };
+}
+// a Token Check report whose age is the pruned edge of the node's history (the busy-mint and quiet-old-mint case)
+function prunedStc(extra) {
+  var wall = NOWS - 36 * 3600;
+  return { wall: wall, stc: Object.assign({}, STC_STUB, { checkToken: async function () {
+    var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.age = Object.assign({ status: "approximate", age_seconds: 36 * 3600 + 600, age_text: "1d 12h", oldest_block_time: new Date((wall - 600) * 1000).toISOString().slice(0, 19) + "Z" }, extra || {});
+    return r;
+  } }) };
+}
+async function inspectWithAge(age, stcInfo) {
+  var seen = [], Eng = solEngine(stcInfo.stc);
+  Holders.configure({ baseUrl: AGE_WORKER, fetch: ageFetch(age, seen) });
+  try {
+    var tb = mintTable(); tb["getSignaturesForAddress:" + Eng.SIG_HISTORY_PROBE] = [{ signature: "old", blockTime: stcInfo.wall }];
+    var f = await Eng.inspect(D.detect(USDC, U), opts(tb));
+    return { f: f, seen: seen.filter(function (u) { return /token-age/.test(u); }), ev: Rules.evaluate(f) };
+  } finally { resetHolders(); }
+}
+test("Worker token age: a busy or pruned mint gets its real age from the first transaction", async function () {
+  var r = await inspectWithAge(ageAnswer(), prunedStc());
+  assert.strictEqual(r.seen.length, 1);
+  assert.strictEqual(r.seen[0], AGE_WORKER + "/v1/sol/token-age?mint=" + USDC);
+  var a = r.f.facts.token.age;
+  assert.strictEqual(a.worker_age, true); assert.strictEqual(a.status, "approximate"); assert.strictEqual(a.capped, false); assert.ok(!a.history_truncated);
+  assert.strictEqual(a.oldest_block_time, "2021-01-18T20:00:00Z");
+  assert.strictEqual(r.f.age_source, "worker");
+  var ids = r.f.facts.token.flags.map(function (x) { return x.id; });
+  assert.ok(ids.indexOf("NEW_TOKEN") < 0 && ids.indexOf("AGE") >= 0);
+  var c = byId(r.ev, "SOL-T16");
+  assert.strictEqual(c.result, "pass");
+  assert.strictEqual(c.detail, "About 5 years and 10 months old. Its first transaction was on 18 Jan 2021.");
+  assert.ok(!/signature|window|RPC/.test(c.detail));
+});
+test("Worker token age: a mint the Worker finds under 48 hours old is flagged, even though the browser's window hid it", async function () {
+  var born = NOWS - 20 * 3600;
+  var r = await inspectWithAge(ageAnswer({ first_block_time: born }), prunedStc());
+  var c = byId(r.ev, "SOL-T16");
+  assert.strictEqual(c.result, "flag"); assert.strictEqual(c.points, 10);
+  assert.strictEqual(c.detail, "Token is under 48 hours old (first transaction 20h 0m ago).");
+  assert.ok(r.f.facts.token.flags.some(function (x) { return x.id === "NEW_TOKEN"; }));
+  var d = await inspectWithAge(ageAnswer({ first_block_time: NOWS - 3 * 86400 }), prunedStc());
+  assert.strictEqual(byId(d.ev, "SOL-T16").result, "info");
+  assert.strictEqual(byId(d.ev, "SOL-T16").detail, "Under 7 days old (first transaction 3d 0h ago).");
+  var e = await inspectWithAge(ageAnswer({ first_block_time: NOWS - 20 * 86400 }), prunedStc());
+  assert.strictEqual(byId(e.ev, "SOL-T16").detail, "About 20 days old. Its first transaction was on 16 Nov 2026.");
+});
+test("Worker token age: an age error in the browser read is replaced when the Worker has the first transaction", async function () {
+  var stc = Object.assign({}, STC_STUB, { checkToken: async function () {
+    var r = JSON.parse(JSON.stringify(STUB_REPORT));
+    r.age = { status: "error", reason: "HTTP 500 from RPC" };
+    r.flags = r.flags.concat([{ id: "AGE_NOT_CHECKED", severity: "info", title: "Age could not be checked" }]);
+    r.not_checked.push({ check: "age", reason: "HTTP 500 from RPC" });
+    return r;
+  } });
+  var r = await inspectWithAge(ageAnswer(), { wall: NOWS - 36 * 3600, stc: stc });
+  assert.ok(!r.f.not_checked.some(function (x) { return x.check === "age"; }));
+  assert.ok(!r.f.facts.token.flags.some(function (x) { return x.id === "AGE_NOT_CHECKED" || x.id === "NEW_TOKEN"; }));
+  assert.strictEqual(byId(r.ev, "SOL-T16").result, "pass");
+});
+test("Worker token age: no answer, an incomplete answer or an unreadable one leaves the browser's wording", async function () {
+  var bad = [new Error("offline"), ageAnswer({ complete: false, reason: "page_cap", first_block_time: null }), { status: "not_checked", reason: "The data source is limiting requests right now." },
+    ageAnswer({ endpoint: "holders" }), ageAnswer({ complete: "yes" }), ageAnswer({ first_block_time: 5 }), ageAnswer({ first_block_time: NOWS + 3600 }),
+    ageAnswer({ first_block_time: 1611000000.5 }), ageAnswer({ first_block_time: "1611000000" }), null, "text"];
+  for (var i = 0; i < bad.length; i++) {
+    var r = await inspectWithAge(bad[i], prunedStc());
+    var a = r.f.facts.token.age;
+    assert.ok(!a.worker_age, "case " + i);
+    assert.strictEqual(a.history_truncated, true, "case " + i);
+    var c = byId(r.ev, "SOL-T16");
+    assert.strictEqual(c.result, "info", "case " + i);
+    assert.ok(/The token could be under 48 hours old or much older\./.test(c.detail));
+    assert.ok(!r.f.facts.token.flags.some(function (x) { return x.id === "NEW_TOKEN"; }));
+  }
+});
+test("Worker token age: not asked when the browser already reached a real age, or when no Worker is set", async function () {
+  var seen = [];
+  Holders.configure({ baseUrl: AGE_WORKER, fetch: ageFetch(ageAnswer(), seen) });
+  try {
+    var f = await solEngine().inspect(D.detect(USDC, U), opts(mintTable()));          // stub age: approximate, 1 hour old, no wall
+    assert.ok(!f.facts.token.age.worker_age);
+    assert.strictEqual(seen.filter(function (u) { return /token-age/.test(u); }).length, 0);
+    assert.strictEqual(byId(Rules.evaluate(f), "SOL-T16").result, "flag");
+  } finally { resetHolders(); }
+  var none = await inspectWithAge(ageAnswer(), prunedStc());                          // sanity: the same fetch does answer when asked
+  assert.strictEqual(none.seen.length, 1);
+  var seen2 = [], info = prunedStc();
+  Holders.configure({ baseUrl: "", fetch: ageFetch(ageAnswer(), seen2) });
+  try {
+    var tb = mintTable(), Eng = solEngine(info.stc); tb["getSignaturesForAddress:" + Eng.SIG_HISTORY_PROBE] = [{ signature: "old", blockTime: info.wall }];
+    var g = await Eng.inspect(D.detect(USDC, U), opts(tb));
+    assert.strictEqual(seen2.length, 0); assert.strictEqual(g.facts.token.age.history_truncated, true);
+  } finally { resetHolders(); }
+});
+test("Worker token age: tokenAge() asks one fixed route with only the address, and reads a plain answer", async function () {
+  var seen = [], init;
+  Holders.configure({ baseUrl: AGE_WORKER + "/", fetch: async function (u, i) { seen.push(String(u)); init = i; return { ok: true, status: 200, json: async function () { return ageAnswer(); } }; } });
+  try {
+    var r = await Holders.tokenAge({ mint: USDC, now: NOWS * 1000 });
+    assert.strictEqual(r.status, "ok"); assert.strictEqual(r.complete, true); assert.strictEqual(r.first_block_time, 1611000000); assert.strictEqual(r.first_slot, 100);
+    assert.deepStrictEqual(seen, [AGE_WORKER + "/v1/sol/token-age?mint=" + USDC]);
+    assert.strictEqual(init.method, "GET"); assert.strictEqual(init.credentials, "omit"); assert.strictEqual(init.referrerPolicy, "no-referrer");
+    for (var bad of ["", "abc", "0x" + "a".repeat(40), USDC + "&x=1", "O" + USDC.slice(1), null, undefined, 5]) {
+      var n = seen.length, x = await Holders.tokenAge({ mint: bad });
+      assert.strictEqual(x.status, "not_available"); assert.strictEqual(seen.length, n);
+    }
+    var inc = await Holders.tokenAge({ mint: USDC });
+    assert.strictEqual(inc.status, "ok");
+  } finally { resetHolders(); }
+  var off = await Holders.tokenAge({ mint: USDC });
+  assert.strictEqual(off.status, "not_available");
+  Holders.configure({ baseUrl: AGE_WORKER, fetch: async function () { return { ok: true, status: 200, json: async function () { return ageAnswer({ complete: false, reason: "page_cap", first_block_time: null, pages: 3 }); } }; } });
+  try {
+    var cap = await Holders.tokenAge({ mint: USDC });
+    assert.strictEqual(cap.status, "not_available"); assert.strictEqual(cap.incomplete, true); assert.strictEqual(cap.pages, 3);
+    assert.ok(!/RPC|HTTP|get[A-Z]/.test(cap.reason));
+  } finally { resetHolders(); }
+});
+
 // ---------------------------------------------------------------- holder providers
 test("holder providers: pluggable, keyless only, 'none' is never a pass", async function () {
   assert.throws(function () { Holders.register({ id: "paid", needsKey: true, topHolders: function () {} }); }, /key/);

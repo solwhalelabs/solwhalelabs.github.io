@@ -157,6 +157,30 @@
     } catch (e) { return null; }
   }
 
+  var AGE_FLAG_IDS = ["NEW_TOKEN", "RECENT_TOKEN", "AGE", "AGE_LOWER_BOUND", "AGE_CAPPED", "AGE_NOT_CHECKED"];
+  function plainDuration(secs) {
+    secs = Math.max(0, Math.trunc(secs));
+    var d = Math.floor(secs / 86400), h = Math.floor((secs % 86400) / 3600), m = Math.floor((secs % 3600) / 60);
+    return d ? d + "d " + h + "h" : h ? h + "h " + m + "m" : m + "m";
+  }
+
+  /** The Worker read the mint's first successful transaction directly, so it is the age. It replaces the Token Check
+   *  age, its age flags and any "age not checked" line, and needs no history-wall guess. */
+  function applyWorkerAge(rep, wa, nowSec) {
+    var secs = Math.max(0, nowSec - wa.first_block_time);
+    var text = STC && typeof STC.ageText === "function" ? STC.ageText(secs) : plainDuration(secs);
+    rep.age = { status: "approximate", capped: false, age_seconds: Math.trunc(secs), age_text: text, oldest_block_time: isoFromUnix(wa.first_block_time),
+      oldest_signature: wa.first_signature || null, first_slot: wa.first_slot == null ? null : wa.first_slot, source: "first transaction, read oldest first", worker_age: true,
+      note: "Age is measured from the mint's first successful transaction, read oldest first by the SolWhale Labs lookup service." };
+    var flags = (Array.isArray(rep.flags) ? rep.flags : []).filter(function (x) { return AGE_FLAG_IDS.indexOf(x.id) < 0; });
+    var hrs = secs / 3600;
+    if (hrs < 48) flags.push({ id: "NEW_TOKEN", severity: "warn", title: "Token is under 48 hours old", explanation: "The first transaction is " + text + " old. New tokens have little history to judge." });
+    else if (secs / 86400 < 7) flags.push({ id: "RECENT_TOKEN", severity: "info", title: "Token is under 7 days old", explanation: "The first transaction is " + text + " old." });
+    else flags.push({ id: "AGE", severity: "info", title: "First transaction is " + text + " old", explanation: "Measured from the mint's first successful transaction." });
+    rep.flags = flags;
+    rep.not_checked = (Array.isArray(rep.not_checked) ? rep.not_checked : []).filter(function (x) { return x.check !== "age"; });
+  }
+
   /** Mark age.history_truncated when the oldest signature sits against the RPC's stored-history wall.
    *  Optional: a failed read leaves the Token Check age as it is, and never turns a missing age into a pass. */
   async function annotateAge(r, rep, nowSec) {
@@ -375,6 +399,17 @@
       out.token_engine = { name: "sol-token-check", version: STC.VERSION, schema: STC.SCHEMA };
       var rep = await STC.checkToken(r, addr, { now: now, onProgress: function (s) { progress("token:" + s); } });
       await annotateAge(r, rep, nowSec);
+      // The browser's own read gives a real age only when it paged to the mint's first transaction and that is not the
+      // edge of the node's stored history. Otherwise (a busy mint, or a pruned window) the Worker is asked for the first
+      // transaction directly. Its allowance is spent only then, and any failure leaves the browser's read as it is.
+      var ag = rep.age || {};
+      var realAge = ag.status === "approximate" && !ag.capped && !ag.history_truncated && typeof ag.age_seconds === "number";
+      if (!realAge && Holders && Holders.tokenAge) {
+        progress("token:age-lookup");
+        var wa = null;
+        try { wa = await Holders.tokenAge({ chain: "solana", mint: addr, now: now.getTime() }); } catch (e) { wa = null; }
+        if (wa && wa.status === "ok" && wa.complete === true) { applyWorkerAge(rep, wa, nowSec); out.age_source = "worker"; }
+      }
       out.facts.token = rep;
       (rep.not_checked || []).forEach(function (x) { nc(x.check, x.reason); });
       nc("liquidity pool (LP) burn", "Needs the pool's address. Token Check reads LP burn when you give it the LP mint or a Raydium pool.");
