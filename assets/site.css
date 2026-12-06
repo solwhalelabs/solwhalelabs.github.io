@@ -1439,3 +1439,75 @@ a.swl-see-registry:hover { text-decoration-thickness: 2px; }
 .swl-touch main { overflow-wrap: anywhere; }
 .swl-touch main input, .swl-touch main select, .swl-touch main textarea { font-size: 16px; }
 .swl-touch main summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
+
+/* ==========================================================================
+   REFRESH LAYER (6 Dec): brighter body text, one spacing scale, card, step and
+   hero parts (rf-*). Pages opt in with the rf- classes; the token values below
+   lift text on every page. Body text on black: --text-2 about 14:1, --muted about 11:1.
+   ========================================================================== */
+:root {
+  --text-2: #d8d8e0; --muted: #bcbcc7;
+  --rf-border: rgba(167,139,250,.30); --rf-border-soft: rgba(167,139,250,.18);
+  --rf-card: linear-gradient(155deg, rgba(139,92,246,.16) 0%, rgba(11,11,16,.94) 52%, rgba(52,224,161,.09) 100%);
+  --rf-grad: linear-gradient(135deg, #7b3fe4 0%, #10c983 100%);
+  --rf-sec: var(--s-7);
+}
+@media (min-width: 760px) { :root { --rf-sec: var(--s-8); } }
+.rf-sec { padding: var(--rf-sec) 0; }
+.rf-sec-tight { padding: var(--s-6) 0 var(--rf-sec); }
+.rf-wrap-narrow { max-width: 46rem; }
+.rf-h2 { font-size: clamp(1.5rem, 2.2vw + 1rem, 2.25rem); font-weight: 700; letter-spacing: -.03em; line-height: 1.12; margin: 0 0 var(--s-5); }
+.rf-sub { color: var(--text-2); font-size: 1.0625rem; line-height: 1.5; margin: calc(-1 * var(--s-3)) 0 var(--s-5); max-width: 36rem; }
+.rf-fine { color: var(--muted); font-size: var(--fs-sm); line-height: 1.45; margin: 0; }
+.rf-fine a, .rf-sub a { color: var(--link); }
+
+/* hero */
+.rf-hero { position: relative; overflow: hidden; isolation: isolate; padding: var(--s-5) 0 var(--s-6); border-bottom: 1px solid var(--line);
+  background: radial-gradient(560px 340px at 88% -12%, rgba(139,92,246,.34), transparent 70%), radial-gradient(520px 320px at -4% 108%, rgba(52,224,161,.18), transparent 70%), #000; }
+.rf-hero .kicker { margin-bottom: var(--s-3); }
+.rf-hero h1 { font-size: clamp(2.2rem, 7vw + .4rem, 4rem); font-weight: 700; line-height: 1.04; letter-spacing: -.04em; max-width: 14ch; margin: 0 0 var(--s-3); color: #fff; }
+.rf-hero h1 .grad { background: linear-gradient(90deg, #b9a4ff 0%, #6f9bff 50%, #34e0a1 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.rf-hero .rf-lead { font-size: 1.125rem; line-height: 1.45; color: #ececf2; max-width: 32rem; margin: 0 0 var(--s-5); }
+.rf-hero .paste-box { max-width: 44rem; margin: 0; background: #07070c; border: 1.5px solid rgba(167,139,250,.55); border-radius: 18px; box-shadow: 0 0 0 4px rgba(139,92,246,.12); padding: 8px; }
+.rf-hero .paste-box:focus-within { border-color: #a78bfa; box-shadow: 0 0 0 4px rgba(139,92,246,.35); }
+.rf-hero .paste-box input { color: #fff; font-size: 1rem; padding: 14px 12px; }
+.rf-hero .paste-box input::placeholder { color: #9d9da8; }
+.rf-hero .paste-box .btn { min-height: 52px; }
+.rf-hero .rf-fine { margin-top: var(--s-3); }
+.rf-try { display: flex; flex-wrap: wrap; gap: var(--s-2); align-items: center; margin: var(--s-4) 0 0; color: var(--muted); font-size: var(--fs-sm); }
+.rf-try .btn { min-height: 40px; padding: 6px 14px; font-size: var(--fs-sm); }
+@media (min-width: 760px) { .rf-hero { padding: var(--s-7) 0 var(--s-8); } .rf-hero .rf-lead { font-size: 1.25rem; } }
+
+/* Paste, Check, Report cards */
+.rf-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
+.rf-step { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 2px var(--s-4); align-items: center; padding: var(--s-4); border: 1px solid var(--rf-border); border-radius: var(--radius-lg); background: var(--rf-card); }
+.rf-step .rf-ico { grid-row: 1 / span 2; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--rf-grad); color: #fff; }
+.rf-step .rf-ico svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.rf-step h3 { margin: 0; font-size: 1.1875rem; font-weight: 650; letter-spacing: -.01em; color: #fff; align-self: end; }
+.rf-step h3 .rf-n { color: var(--accent); font-size: var(--fs-sm); font-weight: 700; margin-right: 6px; font-variant-numeric: tabular-nums; }
+.rf-step p { margin: 0; color: var(--text-2); font-size: var(--fs-md); line-height: 1.4; align-self: start; }
+@media (min-width: 760px) {
+  .rf-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); }
+  .rf-step { grid-template-columns: minmax(0, 1fr); padding: var(--s-5); gap: var(--s-2); align-items: start; }
+  .rf-step .rf-ico { grid-row: auto; margin-bottom: var(--s-3); }
+}
+
+/* cards and bullets */
+.rf-card { border: 1px solid var(--rf-border); border-radius: var(--radius-lg); background: var(--rf-card); padding: var(--s-5); min-width: 0; }
+.rf-card > h3 { margin: 0 0 var(--s-3); font-size: 1.1875rem; font-weight: 650; color: #fff; }
+.rf-cards { display: grid; gap: var(--s-3); grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 760px) { .rf-cards.rf-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); } }
+.rf-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
+.rf-list li { position: relative; padding-left: 26px; margin: 0; color: var(--text-2); line-height: 1.45; }
+.rf-list li::before { content: ""; position: absolute; left: 2px; top: .5em; width: 10px; height: 10px; border-radius: 50%; background: var(--rf-grad); }
+.rf-list strong, .rf-list b { color: #fff; font-weight: 650; }
+.rf-list a { color: var(--link); }
+.rf-more { margin: var(--s-5) 0 0; }
+.rf-more a { font-weight: 650; }
+.rf-band-row { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.rf-band { display: grid; gap: 2px; padding: var(--s-3) var(--s-4); border: 1px solid var(--line-strong); border-radius: var(--radius); background: var(--surface-2); color: var(--text-2); font-size: var(--fs-sm); }
+.rf-band b { color: #fff; font-size: var(--fs-md); }
+.rf-band.low { background: var(--ok-bg); border-color: var(--ok-line); }
+.rf-band.medium { background: var(--warn-bg); border-color: var(--warn-line); }
+.rf-band.high { background: #2a0f0d; border-color: #6e2a24; }
+@media (min-width: 760px) { .rf-band-row { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
