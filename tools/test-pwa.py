@@ -45,8 +45,8 @@ class Manifest(unittest.TestCase):
         self.assertEqual(m["start_url"], "/check/")
         self.assertEqual(m["scope"], "/")
         self.assertEqual(m["display"], "standalone")
-        self.assertEqual(m["theme_color"], "#ffffff")
-        self.assertEqual(m["background_color"], "#ffffff")
+        self.assertEqual(m["theme_color"], "#000000")
+        self.assertEqual(m["background_color"], "#000000")
         self.assertTrue((ROOT / "check" / "index.html").exists())
         self.assertTrue(m["start_url"].startswith(m["scope"]))
 

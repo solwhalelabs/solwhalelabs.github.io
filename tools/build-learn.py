@@ -91,7 +91,7 @@ def page(title: str, description: str, path: str, main: str, scripts: list[str],
 <title>%s</title>
 <meta name="description" content="%s">
 <link rel="canonical" href="%s">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="%s">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="%s">
