@@ -134,7 +134,10 @@
         if (typeof a.age_seconds === "number" && a.age_seconds >= 48 * 3600) {
           return INFO("Not available for this token. The first transaction is further back than this check could reach, and is at least 48 hours old.");
         }
-        if (typeof a.age_seconds === "number" || a.status === "capped" || a.status === "lower_bound" || a.status === "truncated" || a.capped || a.history_truncated) {
+        if (a.history_truncated) {
+          return INFO("Not available for this token. The RPC this page uses only keeps a short window of history, so this check could not reach the first transaction.");
+        }
+        if (typeof a.age_seconds === "number" || a.status === "capped" || a.status === "lower_bound" || a.status === "truncated" || a.capped) {
           return INFO("Not available for this token. This mint has too many recent transactions to reach its first one in this check.");
         }
         return NC(a.reason || "The age could not be read.");

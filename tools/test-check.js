@@ -297,7 +297,8 @@ test("SOL-T16: busy or pruned mint is Info, not Not checked; a year-plus bound i
   ev = Rules.evaluate(tokenFact({ status: "approximate", age_seconds: 36 * 3600, age_text: "1d 12h", history_truncated: true }, [{ id: "NEW_TOKEN", title: "Token is under 48 hours old" }]));
   c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
-  assert.ok(/Not available for this token/.test(c.detail));
+  assert.ok(/short window of history/.test(c.detail));
+  assert.ok(c.detail.indexOf("too many recent transactions") < 0);
 });
 test("Solana token: history truncated at the RPC wall is not treated as a new-token flag", async function () {
   var wall = NOWS - 36 * 3600;
@@ -317,7 +318,7 @@ test("Solana token: history truncated at the RPC wall is not treated as a new-to
   var ev = Rules.evaluate(f);
   var c = byId(ev, "SOL-T16");
   assert.strictEqual(c.result, "info");
-  assert.ok(/Not available for this token/.test(c.detail));
+  assert.ok(/short window of history/.test(c.detail));
 });
 test("Solana token: a failed history-wall read leaves the Token Check age unchanged", async function () {
   var t = mintTable();
