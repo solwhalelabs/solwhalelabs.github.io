@@ -22,14 +22,18 @@
   // own RPC from the visitor's browser; "worker" goes through the Worker. Ids and explorers: Base, Ethereum (id 1) and
   // Robinhood Chain (id 4663, https://docs.robinhood.com/chain/connecting/).
   var CHAINS = {
-    ethereum: { key: "ethereum", id: 1, name: "Ethereum", prefix: "ETH", via: "worker", explorer: "https://etherscan.io" },
-    base: { key: "base", id: BASE.id, name: BASE.name, prefix: "BASE", via: "browser", rpc: BASE.rpc, explorer: BASE.explorer },
+    ethereum: { key: "ethereum", id: 1, name: "Ethereum", prefix: "ETH", via: "worker", explorer: "https://etherscan.io", logWindow: 24 },
+    base: { key: "base", id: BASE.id, name: BASE.name, prefix: "BASE", via: "browser", rpc: BASE.rpc, explorer: BASE.explorer, logWindow: 500 },
     robinhood: { key: "robinhood", id: (WC.robinhood && WC.robinhood.id) || 4663, name: "Robinhood Chain", prefix: "RH", via: "worker",
-      explorer: (WC.robinhood && WC.robinhood.explorer) || "https://robinhoodchain.blockscout.com" }
+      explorer: (WC.robinhood && WC.robinhood.explorer) || "https://robinhoodchain.blockscout.com", logWindow: 250 }
   };
   var ORDER = ["ethereum", "base", "robinhood"];    // default order when an address exists on more than one chain
   var READ_METHODS = ["eth_chainId", "eth_getCode", "eth_call", "eth_getStorageAt", "eth_blockNumber", "eth_getLogs",
     "eth_getBalance", "eth_getTransactionCount", "eth_getTransactionByHash", "eth_getTransactionReceipt"];
+  // Blocks of Transfer logs read for the sample, per chain. Ethereum has about 12 s blocks and a busy token such as USDC logs
+  // dozens of Transfers per block (41,973 logs, 26.7 MB, in 500 blocks), so its window is small; Base and Robinhood Chain are
+  // shorter-block chains. If the node's answer is still too large to pass on, the window is cut to a quarter, up to three times,
+  // and the result says how many blocks were really read.
   var LOG_WINDOW = 500;
   var SEL = {
     approve: "0x095ea7b3", setApprovalForAll: "0xa22cb465", permit: "0xd505accf", increaseAllowance: "0x39509351",
@@ -185,7 +189,26 @@
     progress("contract");
     if (!E || !E.inspect) throw new Error("The EVM Token Check engine did not load.");
     out.token_engine = { name: "evm-token-check (web)" };
-    var rep = await E.inspect(call, addr, { chain: C, logWindow: LOG_WINDOW });
+    var logRange = null;
+    function logCall(method, params) {
+      if (method !== "eth_getLogs") return call(method, params);
+      var f0 = parseInt(params[0].fromBlock, 16), t0 = parseInt(params[0].toBlock, 16);
+      function go(from, tries) {
+        var p = [Object.assign({}, params[0], { fromBlock: "0x" + from.toString(16) })];
+        return call(method, p).then(function (v) { logRange = { from: from, to: t0 }; return v; }, function (e) {
+          var span = t0 - from + 1;
+          if (tries < 3 && span > 2 && /too large|too many|exceed|limit/i.test(errText(e))) return go(t0 - Math.max(2, Math.floor(span / 4)) + 1, tries + 1);
+          throw e;
+        });
+      }
+      return go(f0, 0);
+    }
+    var rep = await E.inspect(logCall, addr, { chain: C, logWindow: C.logWindow || LOG_WINDOW });
+    var ts = rep.transfer_log_sample;
+    if (ts && logRange && logRange.from !== ts.from_block) {
+      ts.from_block = logRange.from; ts.window_blocks_used = logRange.to - logRange.from + 1; ts.shortened = true;
+      nc("transfer log sample (window)", "The " + ts.window_blocks_requested + "-block window on " + C.name + " was too large to pass on, so only the latest " + ts.window_blocks_used + " blocks were read. It is a small sample, not a complete holder set.");
+    }
     out.facts.contract = rep;
     out.facts.is_token = !!(rep.erc20 && (rep.erc20.symbol || rep.erc20.total_supply));
     // Older OpenZeppelin (zos) proxies, such as USDC's FiatTokenProxy, keep the implementation in another slot.

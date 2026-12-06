@@ -1,7 +1,7 @@
 {
   "name": "SolWhale Labs",
   "short_name": "SolWhale",
-  "description": "Paste a Solana or Base wallet, token, program or transaction and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned.",
+  "description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned.",
   "lang": "en",
   "id": "/",
   "start_url": "/check/",

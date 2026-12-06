@@ -157,7 +157,7 @@ class Audit10(unittest.TestCase):
     def test_sweeper_leads(self):
         h = (ROOT / "_partials" / "header.html").read_text()
         self.assertIn('<a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>', h)
-        self.assertIn('"description": "Paste a Solana or Base wallet, token, program or transaction and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned."', (ROOT / "manifest.webmanifest").read_text())
+        self.assertIn('"description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned."', (ROOT / "manifest.webmanifest").read_text())
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Solana tools. No account needed.</h1>", t)
         self.assertIn("<title>Solana Tools: Dust Sweeper and Token Check | SolWhale Labs</title>", t)

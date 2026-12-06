@@ -972,6 +972,52 @@ test("chain detection for a transaction hash: found on the chain that has it", a
   pr = await Evm.probe(d, { workerBase: WB, fetch: chainFetch({ ethereum: { eth_getTransactionByHash: null }, base: { eth_getTransactionByHash: null }, robinhood: { eth_getTransactionByHash: null } }) });
   assert.strictEqual(Evm.pick(pr), "ethereum");
 });
+test("log window per chain: Ethereum reads a small window, Base and Robinhood Chain keep theirs; a too-large answer cuts it to a quarter and the result says so", async function () {
+  var span = function (p) { return parseInt(p.toBlock, 16) - parseInt(p.fromBlock, 16) + 1; };
+  var mk = function (chain, tooLargeFirst) {
+    var spans = [], calls = 0;
+    var f = async function (url, init) {
+      var b = JSON.parse(init.body), m = b.method, p = b.params || [], r = null;
+      var ok = function (x) { return { ok: true, status: 200, json: async function () { return { jsonrpc: "2.0", id: b.id, result: x }; } }; };
+      if (m === "eth_getLogs") {
+        spans.push(span(p[0])); calls++;
+        if (calls <= tooLargeFirst) return { ok: false, status: 503, json: async function () { return { status: "not_checked", reason: "The answer was too large to pass on." }; } };
+        return ok([]);
+      }
+      if (m === "eth_blockNumber") return ok("0x186a0");                       // 100000
+      if (m === "eth_getCode") return ok(CODE);
+      if (m === "eth_chainId") return ok("0x1");
+      if (m === "eth_getBalance") return ok("0x0");
+      if (m === "eth_getStorageAt") return ok("0x" + "0".repeat(64));
+      return ok("0x" + "0".repeat(64));
+    };
+    return { f: f, spans: spans };
+  };
+  var run = async function (chain, n) { var x = mk(chain, n); var f = await Evm.inspect(D.detect(ETH_USDC, U), { chain: chain, workerBase: WB, fetch: x.f, now: NOW }); return { f: f, spans: x.spans }; };
+  assert.deepStrictEqual([Evm.CHAINS.ethereum.logWindow, Evm.CHAINS.base.logWindow, Evm.CHAINS.robinhood.logWindow], [24, 500, 250]);
+  assert.ok(Evm.CHAINS.ethereum.logWindow <= 30, "a much smaller window than Base");
+  var a = await run("ethereum", 0);
+  assert.deepStrictEqual(a.spans, [24]); assert.strictEqual(a.f.facts.contract.transfer_log_sample.window_blocks_used, 24);
+  assert.ok(!a.f.not_checked.some(function (x) { return /window/.test(x.check); }));
+  assert.deepStrictEqual((await run("base", 0)).spans, [500]); assert.deepStrictEqual((await run("robinhood", 0)).spans, [250]);
+  // Too large once: the second try reads a quarter and the sample reports the blocks really read.
+  var b = await run("ethereum", 1);
+  assert.deepStrictEqual(b.spans, [24, 6]);
+  var ts = b.f.facts.contract.transfer_log_sample;
+  assert.strictEqual(ts.window_blocks_used, 6); assert.strictEqual(ts.window_blocks_requested, 24); assert.strictEqual(ts.shortened, true);
+  assert.strictEqual(ts.to_block, 100000); assert.strictEqual(ts.from_block, 100000 - 6 + 1);
+  assert.ok(b.f.not_checked.some(function (x) { return x.check === "transfer log sample (window)" && /only the latest 6 blocks/.test(x.reason) && /not a complete holder set/.test(x.reason); }));
+  // Too large every time: three cuts at most, then the plain "could not be read" line, never a pretend sample.
+  var c = await run("ethereum", 99);
+  assert.deepStrictEqual(c.spans, [24, 6, 2]);
+  assert.strictEqual(c.f.facts.contract.transfer_log_sample == null, true);
+  assert.ok(c.f.not_checked.some(function (x) { return /eth_getLogs/.test(x.check) && /too large/.test(x.reason); }));
+  // Any other error is not retried.
+  var calls = 0, f2 = async function (url, init) { var bb = JSON.parse(init.body); if (bb.method === "eth_getLogs") { calls++; return { ok: false, status: 503, json: async function () { return { status: "not_checked", reason: "The data source refused the request." }; } }; }
+    return { ok: true, status: 200, json: async function () { return { jsonrpc: "2.0", id: bb.id, result: bb.method === "eth_blockNumber" ? "0x186a0" : bb.method === "eth_getCode" ? CODE : "0x" + "0".repeat(64) }; } }; };
+  await Evm.inspect(D.detect(ETH_USDC, U), { chain: "ethereum", workerBase: WB, fetch: f2, now: NOW });
+  assert.strictEqual(calls, 1);
+});
 test("chain switching: the same address read on each chain gives that chain's facts and ids, and the explorers and labels match", async function () {
   var seen = [];
   var tabs = { ethereum: { eth_chainId: "0x1", eth_getCode: CODE, eth_blockNumber: "0x10", eth_getLogs: [], eth_getBalance: "0x0", eth_call: "0x", eth_getStorageAt: "0x" + "0".repeat(64) },
@@ -1014,15 +1060,22 @@ test("method page and page wiring: rows for every chain, try-chips use the offic
   assert.ok(page.indexOf('data-ck-try="0x833589fcd6edb6e08f4c7c32d4f71b54bda02913" data-ck-chain="base">USDC on Base<') > 0);
   assert.ok(page.indexOf('data-ck-try="0x5fc5360d0400a0fd4f2af552add042d716f1d168" data-ck-chain="robinhood">USDG on Robinhood Chain<') > 0);
   assert.ok(/<p class="rf-lead">A wallet, token, program or transaction\. Solana, Base, Ethereum and Robinhood Chain\.<\/p>/.test(page));
+  var terms = fs.readFileSync(path.join(ROOT, "terms/index.html"), "utf8"), priv = fs.readFileSync(path.join(ROOT, "privacy/index.html"), "utf8");
+  assert.ok(terms.indexOf("reads one Solana, Base, Ethereum or Robinhood Chain address, signature or transaction hash from third-party RPC nodes") > 0);
+  assert.ok(/Reads on Ethereum and Robinhood Chain go through the same service[^<]*own share of the monthly allowance[^<]*limit on calls per connection/.test(terms));
+  assert.ok(priv.indexOf("; an 0x address or transaction hash") > 0 && priv.indexOf("; An 0x") < 0);
+  assert.ok(/Solana, Base, Ethereum or Robinhood Chain/.test(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8")) && fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8").indexOf("Solana or Base") < 0);
   var home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(/<p class="rf-lead">A wallet, token, program or transaction\. Solana, Base, Ethereum and Robinhood Chain\.<\/p>/.test(home));
   assert.ok(home.indexOf("/check/?q=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&amp;chain=ethereum") > 0);
+  var mpage = fs.readFileSync(path.join(ROOT, "check/method/index.html"), "utf8");
+  assert.ok(mpage.indexOf("/assets/check/check.css?v=c6") > 0, "the method page loads the same check.css version as the check page");
   var app = fs.readFileSync(path.join(ROOT, "check/app.js"), "utf8");
   assert.ok(app.indexOf("Evm.probe(d, {})") > 0 && app.indexOf("renderPicker") > 0 && app.indexOf('get("chain")') > 0 && app.indexOf("data-ck-chain") > 0);
   assert.ok(app.indexOf('setAttribute("aria-pressed"') > 0);
   // Every changed /check/ script is loaded with a newer ?v= than main had (the service worker serves them cache-first under ?v=).
   var v = function (name) { return +new RegExp("/assets/check/" + name + "\\.js\\?v=c(\\d+)").exec(page)[1]; };
-  assert.ok(v("rules") >= 10 && v("sol-engine") >= 10 && v("evm-engine") >= 2 && v("labels") >= 2 && v("detect") >= 2 && v("holders") >= 2 && v("explain") >= 5);
+  assert.ok(v("rules") >= 10 && v("sol-engine") >= 10 && v("evm-engine") >= 3 && v("labels") >= 2 && v("detect") >= 2 && v("holders") >= 2 && v("explain") >= 5);
   assert.ok(/check\/app\.js\?v=c([5-9]|\d\d)/.test(page) && /check\.css\?v=c([6-9]|\d\d)/.test(page));
   ["assets/check/evm-engine.js", "assets/check/holders.js", "assets/check/detect.js", "assets/check/labels.js", "check/app.js", "check/index.html", "index.html"].forEach(function (f) {
     var t = fs.readFileSync(path.join(ROOT, f), "utf8");
