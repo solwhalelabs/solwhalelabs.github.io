@@ -16,18 +16,33 @@
 .ck-counts { margin: var(--s-3) 0 0; font-size: var(--fs-sm); color: var(--text-2); }
 .ck-gap { margin: var(--s-3) 0 0; padding: .6rem .8rem; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
 .ck-plain p { margin: 0 0 .5rem; color: var(--text-2); }
-.ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
-.ck-row { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: .25rem 1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
-.ck-row:first-child { border-top: 0; }
-.ck-pill { align-self: start; display: inline-flex; justify-content: center; padding: 3px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800; border: 1px solid var(--line); background: var(--surface-2); white-space: nowrap; }
-.ck-pill.flag { background: #fde8e6; border-color: #f3b8b1; color: var(--err); }
-.ck-pill.pass { background: var(--ok-bg); border-color: var(--ok-line); color: #0b6b45; }
-.ck-pill.info { background: var(--purple-soft); }
-.ck-pill.not_checked { background: transparent; border-style: dashed; color: var(--muted); }
-.ck-row h3 { margin: 0; font-size: var(--fs-md); }
-.ck-row h3 a { font-size: var(--fs-xs); font-weight: 600; margin-left: .4rem; color: var(--muted); }
-.ck-row p { margin: .2rem 0 0; font-size: var(--fs-sm); color: var(--text-2); overflow-wrap: anywhere; }
-.ck-row .src { color: var(--muted); font-size: var(--fs-xs); }
+.ck-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ck-row { display: grid; gap: 2px; padding: 10px 0; border-top: 1px solid var(--line); min-width: 0; }
+.ck-row:first-child { border-top: 0; padding-top: 0; }
+.ck-row-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.ck-row h3 { margin: 0; font-size: 1rem; font-weight: 650; line-height: 1.3; flex: 1; min-width: 0; }
+.ck-row .ck-say { margin: 2px 0 0; font-size: var(--fs-sm); color: var(--text-2); line-height: 1.4; overflow-wrap: anywhere; }
+.ck-tag { display: inline-flex; align-items: center; gap: 6px; flex: none; margin-top: 1px; font-size: .8125rem; font-weight: 700; letter-spacing: -.01em; white-space: nowrap; color: var(--muted); line-height: 1.2; }
+.ck-dot { width: 8px; height: 8px; border-radius: 50%; flex: none; background: currentColor; }
+.ck-tag.flag.high { color: #ff9b94; }
+.ck-tag.flag.medium { color: #f5d58a; }
+.ck-tag.flag.low { color: #9fdcbf; }
+.ck-tag.pass { color: #5dbb8e; }
+.ck-tag.pass .ck-tick { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ck-tag.info { color: #c4b0ff; }
+.ck-tag.not_checked { color: var(--muted); font-weight: 600; }
+.ck-more { margin: 0; }
+.ck-more summary { list-style: none; cursor: pointer; display: flex; align-items: center; min-height: 44px; font-size: var(--fs-sm); font-weight: 650; color: var(--muted); }
+.ck-more summary::-webkit-details-marker { display: none; }
+.ck-more summary::before { content: ""; width: 8px; height: 8px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(-45deg); margin-right: 8px; }
+.ck-more[open] summary::before { transform: rotate(45deg); margin-top: -3px; }
+.ck-more .ck-code, .ck-more .src { margin: 0 0 6px; font-size: var(--fs-xs); color: var(--muted); overflow-wrap: anywhere; }
+.ck-more .ck-code a { color: var(--muted); font-family: var(--mono); font-size: .8rem; }
+.ck-out { gap: var(--s-4); }
+@media (max-width: 560px) {
+  .ck-card.ck-checks { padding: 14px 14px 8px; }
+  .ck-row { padding: 8px 0; }
+}
 .ck-nc li { margin: 0 0 .45rem; color: var(--text-2); font-size: var(--fs-sm); }
 .ck-facts { display: grid; grid-template-columns: minmax(8rem, 13rem) minmax(0, 1fr); gap: .35rem 1rem; margin: 0; font-size: var(--fs-sm); }
 .ck-facts dt { color: var(--muted); }
@@ -45,7 +60,6 @@
 @media (max-width: 560px) {
   .ck-head { flex-direction: column; }
   .ck-total { text-align: left; }
-  .ck-row { grid-template-columns: minmax(0, 1fr); }
   .ck-facts { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .ck-facts dd { margin-bottom: .6rem; }
   .ck-actions .btn { width: 100%; justify-content: center; }
