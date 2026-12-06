@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Each listed page points at a 1200x630 link-preview PNG under assets/og/.
 
-/gas/ is not on this branch; gas.png is built and checked, but no page is
-wired to it here.
+health-check.png is built and checked, but /health-check/ is a redirect stub
+and is not wired.
 Run: python3 tools/test-og-images.py
 """
 import struct
@@ -16,17 +16,18 @@ ABS = "https://solwhalelabs.com/assets/og/%s.png"
 PAGES = [
     ("/", "home", "Look before you ape in."),
     ("/check/", "check", "Paste an address. See who still holds the strings."),
+    ("/gas/", "gas", "What will it cost? Find out before you hit send."),
     ("/dust-sweeper/", "dust-sweeper", "Sweep the crumbs out of your wallet."),
     ("/post-checker/", "post-checker", "Too good to be true? Check the post first."),
     ("/evm-token-check/", "evm-token-check", "Who can still change this token?"),
     ("/contract-check/", "contract-check", "What's really in this contract?"),
-    ("/health-check/", "health-check", "How's your wallet doing, really?"),
     ("/solana-whale-tracker/", "solana-whale-tracker", "See where the big fish swim."),
-    ("/terminal/", "terminal", "Big Solana moves, at a glance."),
+    ("/terminal/", "terminal", "Look up a Solana token or wallet."),
     ("/tools/", "tools", "Small tools for big on-chain questions."),
 ]
-# Built now; meta tags ship with the gas-calc branch via a separate patch.
-GAS = ("gas", "What will it cost? Find out before you hit send.")
+
+# Built, kept in assets/og/, not wired on the /health-check/ redirect stub.
+UNWIRED = ("health-check",)
 
 # Also keep sibling pages in step with the image they share.
 SIBLINGS = [
@@ -44,7 +45,6 @@ def png_size(path: Path):
 
 
 def text_chunks(data: bytes):
-    import zlib
     out = []
     i = 8
     while i < len(data):
@@ -81,6 +81,17 @@ class OgImages(unittest.TestCase):
         self.assertEqual(html.count('property="og:image" content='), 1, rel)
         self.assertEqual(html.count('name="twitter:image" content='), 1, rel)
 
+    def assert_png(self, slug):
+        path = ROOT / "assets" / "og" / ("%s.png" % slug)
+        self.assertTrue(path.is_file(), path)
+        w, h, data = png_size(path)
+        self.assertEqual((w, h), (1200, 630), slug)
+        self.assertLess(len(data), 300_000, slug)
+        texts = dict(text_chunks(data))
+        self.assertEqual(texts.get("Author"), "SolWhale Labs", slug)
+        self.assertEqual(texts.get("Creator"), "SolWhale Labs", slug)
+        self.assertEqual(set(texts), {"Author", "Creator"}, slug)
+
     def test_listed_pages_point_at_their_image(self):
         for url_path, slug, line in PAGES:
             with self.subTest(url_path):
@@ -92,25 +103,19 @@ class OgImages(unittest.TestCase):
                 self.assert_wired(url_path, slug, line)
 
     def test_images_are_1200x630_with_lab_metadata(self):
-        slugs = [s for _, s, _ in PAGES] + [GAS[0]]
+        slugs = [s for _, s, _ in PAGES] + list(UNWIRED)
         for slug in slugs:
-            path = ROOT / "assets" / "og" / ("%s.png" % slug)
             with self.subTest(slug):
-                self.assertTrue(path.is_file(), path)
-                w, h, data = png_size(path)
-                self.assertEqual((w, h), (1200, 630), slug)
-                self.assertLess(len(data), 300_000, slug)
-                texts = dict(text_chunks(data))
-                self.assertEqual(texts.get("Author"), "SolWhale Labs", slug)
-                self.assertEqual(texts.get("Creator"), "SolWhale Labs", slug)
-                self.assertEqual(set(texts), {"Author", "Creator"}, slug)
+                self.assert_png(slug)
 
-    def test_gas_image_exists_but_is_not_wired_on_this_branch(self):
-        path = ROOT / "assets" / "og" / "gas.png"
-        self.assertTrue(path.is_file())
-        w, h, _ = png_size(path)
-        self.assertEqual((w, h), (1200, 630))
-        self.assertFalse((ROOT / "gas" / "index.html").exists())
+    def test_health_check_stub_is_not_wired(self):
+        html = (ROOT / "health-check" / "index.html").read_text(encoding="utf-8")
+        self.assertIn('content="redirect"', html)
+        self.assertNotIn("og:image", html)
+        self.assertNotIn("twitter:image", html)
+        self.assertNotIn("twitter:card", html)
+        self.assertNotIn("health-check.png", html)
+        self.assert_png("health-check")
 
     def test_home_no_longer_uses_the_check_image(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")

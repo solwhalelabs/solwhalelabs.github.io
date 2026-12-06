@@ -48,8 +48,13 @@ MASCOT_SHARE = 0.30
 NAVY_KEY = (11, 18, 32)
 
 # slug, path shown in the footer, Marketing-approved headline (exact).
+# Voice is still with the CEO. Keep the current home line, or set this
+# to "Look before you jump in." and rebuild to swap home.png in one place
+# (then match the home alts and tests).
+HOME_LINE = "Look before you ape in."
+
 PAGES = [
-    ("home", "/", "Look before you ape in."),
+    ("home", "/", HOME_LINE),
     ("check", "/check/", "Paste an address. See who still holds the strings."),
     ("gas", "/gas/", "What will it cost? Find out before you hit send."),
     ("dust-sweeper", "/dust-sweeper/", "Sweep the crumbs out of your wallet."),
@@ -58,7 +63,7 @@ PAGES = [
     ("contract-check", "/contract-check/", "What's really in this contract?"),
     ("health-check", "/health-check/", "How's your wallet doing, really?"),
     ("solana-whale-tracker", "/solana-whale-tracker/", "See where the big fish swim."),
-    ("terminal", "/terminal/", "Big Solana moves, at a glance."),
+    ("terminal", "/terminal/", "Look up a Solana token or wallet."),
     ("tools", "/tools/", "Small tools for big on-chain questions."),
 ]
 
@@ -100,13 +105,18 @@ PREFERRED = {
         "See where the",
         "big fish swim.",
     ),
-    "Big Solana moves, at a glance.": (
-        "Big Solana moves,",
-        "at a glance.",
+    "Look up a Solana token or wallet.": (
+        "Look up a Solana",
+        "token or wallet.",
     ),
+    # Both voice options, so swapping HOME_LINE keeps the wrap.
     "Look before you ape in.": (
         "Look before you",
         "ape in.",
+    ),
+    "Look before you jump in.": (
+        "Look before you",
+        "jump in.",
     ),
 }
 
@@ -278,7 +288,7 @@ def render_one(slug: str, page: str, headline: str, brico: Path, inter: Path) ->
     cx = mx + (content[0] + content[2]) // 2
     cy = my + (content[1] + content[3]) // 2
 
-    # Soft teal glow behind the mascot, plus a fainter wash toward the type.
+    # Soft teal glow behind the mascot, plus a fainter wash over the headline.
     canvas = Image.alpha_composite(canvas, glow_layer((W, H), cx, cy, 280, 240, (14, 180, 170), 50, 90))
     canvas = Image.alpha_composite(canvas, glow_layer((W, H), cx, cy, 170, 150, MINT, 70, 55))
     canvas = Image.alpha_composite(canvas, glow_layer((W, H), 820, 300, 420, 260, (16, 201, 131), 22, 120))

@@ -50,7 +50,8 @@ class Audit10(unittest.TestCase):
 
     def test_og_images_1200x630_with_text(self):
         expect = {"index.html": "assets/og/home.png", "tools/index.html": "assets/og/tools.png",
-                  "contract-check/index.html": "assets/og/contract-check.png"}
+                  "contract-check/index.html": "assets/og/contract-check.png",
+                  "gas/index.html": "assets/og/gas.png"}
         for rel, img in expect.items():
             self.assertIn('content="https://solwhalelabs.com/%s"' % img, (ROOT / rel).read_text(), rel)
         for img in ["og.png"] + ["assets/og/%s.png" % n for n in (
