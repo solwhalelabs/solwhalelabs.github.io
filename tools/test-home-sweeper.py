@@ -85,12 +85,26 @@ class HomeSweeper(unittest.TestCase):
         for bad in ("uarantee", "not a full audit", "AI agents", "beta"):
             self.assertNotIn(bad, self.html)
 
-    def test_meta_leads_with_sweeper(self):
-        for pat in (r"<title>([^<]+)</title>", r'<meta name="description" content="([^"]+)"', r'<meta property="og:title" content="([^"]+)"',
-                    r'<meta property="og:description" content="([^"]+)"', r'<meta name="twitter:title" content="([^"]+)"', r'<meta name="twitter:description" content="([^"]+)"'):
-            v = re.search(pat, self.html).group(1)
-            self.assertRegex(v[:90], r"(?i)SOL from empty token accounts|empty Solana token accounts|^Empty token accounts,", v)
-            self.assertLessEqual(len(v), 160, v)
+    def test_meta_leads_with_check(self):
+        title = "Paste an Address. Get a Risk Result | SolWhale Labs"
+        desc = "Paste a Solana or Base wallet, token, program or transaction. Named checks, risk points from a published rule table, and a list of what was not checked."
+        self.assertLessEqual(len(title), 60)
+        self.assertLessEqual(len(desc), 155)
+        self.assertEqual(re.search(r"<title>([^<]+)</title>", self.html).group(1), title)
+        for pat in (r'<meta name="description" content="([^"]+)"', r'<meta property="og:description" content="([^"]+)"',
+                    r'<meta name="twitter:description" content="([^"]+)"'):
+            self.assertEqual(re.search(pat, self.html).group(1), desc)
+        for pat in (r'<meta property="og:title" content="([^"]+)"', r'<meta name="twitter:title" content="([^"]+)"'):
+            self.assertEqual(re.search(pat, self.html).group(1), title)
+        self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/">', self.html)
+        self.assertIn('<meta property="og:url" content="https://solwhalelabs.com/">', self.html)
+        self.assertIn('<meta property="og:image" content="https://solwhalelabs.com/og.png">', self.html)
+        self.assertIn('<meta name="twitter:image" content="https://solwhalelabs.com/og.png">', self.html)
+        ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html, re.S).group(1))
+        site = next(it for it in ld["@graph"] if it.get("@type") == "WebSite")
+        self.assertEqual(site["description"], desc)
+        org = next(it for it in ld["@graph"] if it.get("@type") == "Organization")
+        self.assertEqual(org["description"], "SolWhale Labs builds Solana tools and writes smart contract reviews.")
 
     def test_scripts_csp_css(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
