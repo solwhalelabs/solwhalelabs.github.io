@@ -77,6 +77,11 @@ class Pages(unittest.TestCase):
             self.assertEqual(t.count('<link rel="manifest" href="/manifest.webmanifest">'), 1, rel)
             self.assertIn('<link rel="apple-touch-icon"', t, rel)
             self.assertIn('<meta name="theme-color" content="%s">' % MANIFEST["theme_color"], t, rel)
+            self.assertIn('<meta name="color-scheme" content="dark">', t, rel)
+            self.assertTrue(
+                t.index('<meta charset="utf-8">') < t.index('<meta name="color-scheme" content="dark">') < t.index('<meta name="theme-color"'),
+                rel + " color-scheme must sit after charset and before theme-color",
+            )
             self.assertIn("manifest-src 'self'", t, rel)
             self.assertEqual(t.count('<script src="/assets/sw-register.js" defer></script>'), 1, rel)
             csp = re.search(r'Content-Security-Policy" content="([^"]+)"', t).group(1)

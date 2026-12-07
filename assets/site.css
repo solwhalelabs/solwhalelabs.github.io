@@ -3,7 +3,7 @@
  * System fonts only. No external CSS, fonts, images or trackers. One dark theme.
  */
 :root {
-  color-scheme: light;
+  color-scheme: dark;
   /* palette */
   --bg: #ffffff; --bg-soft: #f6f5fd; --bg-tint: #f1fbf7;
   --surface: #ffffff; --surface-2: #f7f7fb;

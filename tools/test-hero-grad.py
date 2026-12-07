@@ -182,6 +182,29 @@ class HeroGrad(unittest.TestCase):
         self.assertIn("background-clip: text", rule)
         self.assertIn("-webkit-text-fill-color: transparent", rule)
 
+    def test_color_scheme_is_dark_in_every_root_and_in_the_page_head(self):
+        """Chrome Auto Dark skips pages that declare dark. The first :root must
+        not say light, and the four heading pages must declare it in the head
+        before any stylesheet loads."""
+        src = strip_comments(CSS)
+        schemes = re.findall(r"color-scheme\s*:\s*([^;]+);", src)
+        self.assertTrue(schemes, "expected color-scheme in site.css")
+        for i, value in enumerate(schemes):
+            self.assertEqual(value.strip().lower(), "dark", "color-scheme[%s] is %s" % (i, value))
+        for rel, _hero in PAGES:
+            html = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn('<meta name="color-scheme" content="dark">', html, rel)
+            self.assertLess(
+                html.index('<meta charset="utf-8">'),
+                html.index('<meta name="color-scheme" content="dark">'),
+                rel,
+            )
+            self.assertLess(
+                html.index('<meta name="color-scheme" content="dark">'),
+                html.lower().index("stylesheet") if "stylesheet" in html.lower() else len(html),
+                rel + " color-scheme must precede the stylesheet",
+            )
+
     def test_no_earlier_heading_rule_sets_a_hard_coded_gradient(self):
         src = strip_comments(CSS)
         # The three heading selectors must not keep a hard-coded gradient or a transparent color
