@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Heading accent (.grad) on /check/, home, /check/method/ and /gas/:
-the live canvas is black, so every --hero-text-grad and --hero-grad-fallback
-assignment (including the first :root) must meet a 3:1 contrast ratio vs #000.
+solid colour only (no clipped gradient text), at least 7:1 on #000.
 Run: python3 tools/test-hero-grad.py
 """
 import re
@@ -10,7 +9,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
-MIN_RATIO = 3.0
+MIN_RATIO = 7.0
+CSS_HREF = '/assets/site.css?v=hc4'
 PAGES = [
     ("index.html", "rf-hero"),
     ("check/index.html", "rf-hero"),
@@ -86,35 +86,12 @@ def merge(blocks):
     return out
 
 
-def hex_stops(gradient):
-    stops = re.findall(r"#(?:[0-9a-fA-F]{3}|[0-9a-fA-F]{6})\b", gradient)
-    if not stops:
-        raise ValueError("no hex stops in " + gradient)
-    return stops
-
-
-def is_light_bg(hex_color):
-    return relative_luminance(hex_color) > 0.5
-
-
-def themes():
-    blocks = root_blocks(CSS)
-    if len(blocks) < 2:
-        raise AssertionError("expected at least two :root blocks, got %s" % len(blocks))
-    first = decls(blocks[0])
-    winning = merge(blocks)
-    return {"first": first, "winning": winning}
-
-
-def all_grad_assignments(css):
-    """Every --hero-text-grad / --hero-grad-fallback declaration in each :root block."""
+def all_accent_assignments(css):
     found = []
     for i, block in enumerate(root_blocks(css)):
         tok = decls(block)
-        if "--hero-text-grad" in tok:
-            found.append((":root[%s] --hero-text-grad" % i, "grad", tok["--hero-text-grad"]))
-        if "--hero-grad-fallback" in tok:
-            found.append((":root[%s] --hero-grad-fallback" % i, "fallback", tok["--hero-grad-fallback"]))
+        if "--hero-accent" in tok:
+            found.append((":root[%s] --hero-accent" % i, tok["--hero-accent"]))
     return found
 
 
@@ -132,8 +109,8 @@ def rule_for_grad(css):
 class HeroGrad(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.themes = themes()
         cls.rule = rule_for_grad(CSS)
+        cls.assignments = all_accent_assignments(CSS)
 
     def test_pages_use_rf_hero_and_grad_span(self):
         for rel, hero in PAGES:
@@ -141,51 +118,61 @@ class HeroGrad(unittest.TestCase):
             self.assertIn('class="' + hero, html, rel + " hero class")
             self.assertRegex(html, r"<span class=\"grad\">[^<]+</span>", rel + " grad span")
 
-    def test_first_root_and_winning_root_define_the_same_bright_tokens(self):
-        first, winning = self.themes["first"], self.themes["winning"]
+    def test_first_root_and_winning_root_define_the_same_solid_accent(self):
+        blocks = root_blocks(CSS)
+        first, winning = decls(blocks[0]), merge(blocks)
         for tok in (first, winning):
-            self.assertIn("--hero-text-grad", tok)
-            self.assertIn("--hero-grad-fallback", tok)
-            self.assertTrue(tok["--hero-text-grad"].startswith("linear-gradient"))
-            self.assertRegex(tok["--hero-grad-fallback"], r"^#[0-9a-fA-F]{3,6}$")
-        self.assertEqual(first["--hero-text-grad"], winning["--hero-text-grad"])
-        self.assertEqual(first["--hero-grad-fallback"], winning["--hero-grad-fallback"])
-        self.assertFalse(is_light_bg(winning["--bg"]))
+            self.assertIn("--hero-accent", tok)
+            self.assertRegex(tok["--hero-accent"], r"^#[0-9a-fA-F]{3,6}$")
+        self.assertEqual(first["--hero-accent"], winning["--hero-accent"])
+        self.assertNotIn("--hero-text-grad", first)
+        self.assertNotIn("--hero-text-grad", winning)
+        self.assertNotIn("--hero-grad-fallback", first)
+        self.assertNotIn("--hero-grad-fallback", winning)
         self.assertEqual(winning["--bg"].lower(), "#000")
 
-    def test_every_token_assignment_meets_three_to_one_on_black(self):
-        """No dark (low-contrast-on-black) stop may be reachable, including the first :root."""
+    def test_every_accent_assignment_meets_seven_to_one_on_black(self):
         shown = "#000"
-        rows = []
-        assignments = all_grad_assignments(CSS)
-        self.assertGreaterEqual(len(assignments), 2, "expected tokens in at least two :root blocks")
-        for where, kind, value in assignments:
-            colours = hex_stops(value) if kind == "grad" else [value]
-            self.assertTrue(colours, where)
-            for colour in colours:
-                ratio = contrast_ratio(colour, shown)
-                rows.append((where, kind, colour, shown, ratio))
-                self.assertGreaterEqual(
-                    ratio,
-                    MIN_RATIO,
-                    "%s %s %s vs %s is %.3f:1 (need %.1f:1)" % (where, kind, colour, shown, ratio, MIN_RATIO),
-                )
-        for where, kind, colour, bg, ratio in rows:
-            print("%s %s %s vs %s  %.3f:1" % (where, kind, colour, bg, ratio))
+        self.assertGreaterEqual(len(self.assignments), 2, "expected --hero-accent in at least two :root blocks")
+        for where, colour in self.assignments:
+            ratio = contrast_ratio(colour, shown)
+            print("%s %s vs %s  %.3f:1" % (where, colour, shown, ratio))
+            self.assertGreaterEqual(
+                ratio,
+                MIN_RATIO,
+                "%s %s vs %s is %.3f:1 (need %.1f:1)" % (where, colour, shown, ratio, MIN_RATIO),
+            )
 
-    def test_grouped_rule_has_solid_color_and_clip_and_fill(self):
+    def test_grouped_rule_is_solid_color_with_no_clipped_fill(self):
         rule = re.sub(r"\s+", " ", self.rule)
-        self.assertIn("color: var(--hero-grad-fallback)", rule)
+        self.assertIn("color: var(--hero-accent)", rule)
+        self.assertNotIn("background-image", rule)
+        self.assertNotIn("background-clip", rule)
+        self.assertNotIn("-webkit-text-fill-color", rule)
         self.assertIsNone(re.search(r"(?<![-\w])color:\s*transparent", rule))
-        self.assertIn("background-image: var(--hero-text-grad)", rule)
-        self.assertIn("-webkit-background-clip: text", rule)
-        self.assertIn("background-clip: text", rule)
-        self.assertIn("-webkit-text-fill-color: transparent", rule)
+
+    def test_no_clipped_gradient_text_on_heading_grad_rules(self):
+        src = strip_comments(CSS)
+        for sel in (".hero h1 .grad", ".home-hero h1 .grad", ".rf-hero h1 .grad"):
+            pattern = re.escape(sel) + r"\s*\{([^}]+)\}"
+            for m in re.finditer(pattern, src):
+                body = m.group(1)
+                self.assertNotRegex(body, r"background(?:-image)?:\s*linear-gradient")
+                self.assertNotIn("background-clip", body)
+                self.assertNotIn("-webkit-text-fill-color", body)
+                self.assertIsNone(re.search(r"(?<![-\w])color:\s*transparent", body))
+
+    def test_forced_colors_media_sets_canvas_text(self):
+        src = strip_comments(CSS)
+        m = re.search(r"@media\s*\(\s*forced-colors\s*:\s*active\s*\)\s*\{([^{}]*\{[^}]*\}[^{}]*)\}", src)
+        self.assertIsNotNone(m, "missing @media (forced-colors: active) block")
+        body = m.group(1)
+        self.assertIn("color: CanvasText", body)
+        self.assertIn("forced-color-adjust: auto", body)
+        for sel in (".hero h1 .grad", ".home-hero h1 .grad", ".rf-hero h1 .grad"):
+            self.assertIn(sel, body)
 
     def test_color_scheme_is_dark_in_every_root_and_in_the_page_head(self):
-        """Chrome Auto Dark skips pages that declare dark. The first :root must
-        not say light, and the four heading pages must declare it in the head
-        before any stylesheet loads."""
         src = strip_comments(CSS)
         schemes = re.findall(r"color-scheme\s*:\s*([^;]+);", src)
         self.assertTrue(schemes, "expected color-scheme in site.css")
@@ -205,16 +192,11 @@ class HeroGrad(unittest.TestCase):
                 rel + " color-scheme must precede the stylesheet",
             )
 
-    def test_no_earlier_heading_rule_sets_a_hard_coded_gradient(self):
-        src = strip_comments(CSS)
-        # The three heading selectors must not keep a hard-coded gradient or a transparent color
-        # outside the grouped rule that uses the tokens.
-        for sel in (".hero h1 .grad", ".home-hero h1 .grad", ".rf-hero h1 .grad"):
-            pattern = re.escape(sel) + r"\s*\{([^}]+)\}"
-            for m in re.finditer(pattern, src):
-                body = m.group(1)
-                self.assertIsNone(re.search(r"(?<![-\w])color:\s*transparent", body))
-                self.assertNotRegex(body, r"background(?:-image)?:\s*linear-gradient")
+    def test_pages_load_versioned_site_css(self):
+        for rel, _hero in PAGES:
+            html = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn('<link rel="stylesheet" href="%s">' % CSS_HREF, html, rel)
+            self.assertNotIn('href="/assets/site.css"', html.replace(CSS_HREF, ""), rel)
 
 
 if __name__ == "__main__":

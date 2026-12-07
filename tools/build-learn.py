@@ -136,7 +136,7 @@ def page(title: str, description: str, path: str, main: str, scripts: list[str],
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=hc4">
 %s
 </head>
 <body>
