@@ -196,7 +196,7 @@ class HomePolish(unittest.TestCase):
         self.assertIn('<p class="rf-hint" id="home-hint" role="status" aria-live="polite"></p>', self.main)
         css = (ROOT / "assets" / "site.css").read_text()
         self.assertRegex(css, r"\.rf-hint \{[^}]*min-height")
-        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc4">', self.html)   # pinned href with cache-bust
+        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc5">', self.html)   # pinned href with cache-bust
         order = [m for m in re.findall(r'<script src="([^"]+)" defer>', self.html)]
         self.assertEqual(order[-3:], ["/sol-token-check/stc-util.js", "/assets/check/detect.js?v=c2", "/assets/home.js?v=h1"])
         self.assertIn('<script src="/assets/ui.js?v=u1" defer></script>', self.html)
@@ -210,7 +210,7 @@ class HomePolish(unittest.TestCase):
 
     def test_phone_closing_sections_center(self):
         css = (ROOT / "assets" / "site.css").read_text()
-        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc4">', self.html)   # still pinned with cache-bust
+        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc5">', self.html)   # still pinned with cache-bust
         # the new rules live inside a 560px query, so desktop stays the same
         blocks = re.findall(r"@media \(max-width: 560px\) \{([^{}]*(?:\{[^{}]*\}[^{}]*)*)\}", css)
         joined = "\n".join(blocks)

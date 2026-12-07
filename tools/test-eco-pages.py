@@ -67,7 +67,7 @@ class EcoPages(unittest.TestCase):
                 self.assertIsNone(re.search(r'\sstyle="', html))
                 sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', html)
                 hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-                self.assertEqual(hrefs, ["/assets/site.css?v=hc4"])
+                self.assertEqual(hrefs, ["/assets/site.css?v=hc5"])
 
     def test_copy_rules(self):
         for slug, html in self.html.items():

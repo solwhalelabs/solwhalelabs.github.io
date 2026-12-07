@@ -78,8 +78,8 @@ class Pages(unittest.TestCase):
             self.assertIn('<link rel="apple-touch-icon"', t, rel)
             self.assertIn('<meta name="theme-color" content="%s">' % MANIFEST["theme_color"], t, rel)
             self.assertIn('<meta name="color-scheme" content="dark">', t, rel)
-            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc4">', t, rel)
-            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=hc4', ''), rel)
+            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc5">', t, rel)
+            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=hc5', ''), rel)
             self.assertTrue(
                 t.index('<meta charset="utf-8">') < t.index('<meta name="color-scheme" content="dark">') < t.index('<meta name="theme-color"'),
                 rel + " color-scheme must sit after charset and before theme-color",

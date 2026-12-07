@@ -12,7 +12,7 @@
 .ck-total .b { display: inline-block; margin-top: .4rem; padding: 3px 10px; border-radius: 999px; font-size: var(--fs-xs); font-weight: 800; background: var(--surface-2); border: 1px solid var(--line); }
 .ck-total .b.low { background: var(--ok-bg); border-color: var(--ok-line); }
 .ck-total .b.medium { background: var(--warn-bg); border-color: var(--warn-line); color: var(--warn-text); }
-.ck-total .b.high { background: #fde8e6; border-color: #f3b8b1; color: var(--err); }
+.ck-total .b.high { background: #2a0f0d; border-color: #6b2a24; color: var(--err); }
 .ck-counts { margin: var(--s-3) 0 0; font-size: var(--fs-sm); color: var(--text-2); }
 .ck-gap { margin: var(--s-3) 0 0; padding: .6rem .8rem; border: 1px solid var(--warn-line); background: var(--warn-bg); color: var(--warn-text); border-radius: var(--radius-sm); font-size: var(--fs-sm); }
 .ck-plain p { margin: 0 0 .5rem; color: var(--text-2); }

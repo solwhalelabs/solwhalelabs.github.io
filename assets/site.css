@@ -823,8 +823,8 @@ button.swlw-row:disabled { opacity: .6; cursor: progress; transform: none; }
 .swlw-act { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,255,255,.22); color: #e7e5f5;
   font-size: .875rem; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .swlw-act:hover { border-color: #fff; color: #fff; text-decoration: none; }
-.swlw-act-main { background: var(--primary, #6a2ee0); border-color: var(--primary, #6a2ee0); color: #fff; }
-.swlw-act-main:hover { background: #7b3fe4; }
+.swlw-act-main { background: #7c3aed; border-color: #7c3aed; color: #fff; }
+.swlw-act-main:hover { background: #6d28d9; border-color: #6d28d9; }
 /* Phone entries added for Trust, Bitget, Coinbase, OKX and Jupiter: 44px tap targets. */
 .swlw-tap { min-height: 44px; }
 .swlw-status { min-height: 1.5em; margin: 14px 22px 0; font-size: var(--fs-sm, .9375rem); line-height: 1.5; color: #c9c6e0; }
