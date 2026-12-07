@@ -1639,3 +1639,65 @@ html.tipm-lock { overflow: hidden; }
   .footer-top p { margin-inline: auto; }
   .footer-bottom { justify-content: center; text-align: center; }
 }
+
+/* ==========================================================================
+   FOOTER TIDY (7 Dec): same links and text, calmer layout.
+   Desktop: brand row, five link columns, one small bottom row with Legal and the copyright line.
+   Phones (below 760px): each link column is a native <details> section, closed by default, so the
+   footer is a short stack of labelled rows instead of a long wall. Legal stays open in the bottom row.
+   On wider screens the closed sections are shown open with ::details-content (no script needed).
+   ========================================================================== */
+.site-footer { padding-top: 56px; }
+.footer-top { padding-bottom: 28px; gap: 12px 32px; }
+.footer-top p { font-size: .875rem; line-height: 1.6; color: var(--muted); }
+.footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 24px; padding: 8px 0; }
+.site-footer .footer-col { border: 0; border-radius: 0; background: none; padding: 0; margin: 0; box-shadow: none; }
+.site-footer .footer-col h2 { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: #a3a3ad; margin: 0 0 10px; line-height: 1.4; }
+.site-footer .footer-col ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 0; }
+.site-footer .footer-col li a, .site-footer .footer-note a { display: inline-flex; align-items: center; min-height: 30px; font-size: .875rem; line-height: 1.4; color: #c9c9d2; text-decoration: none; }
+.site-footer .footer-col li a:hover, .site-footer .footer-note a:hover { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+.site-footer .footer-note { margin: 8px 0 0; font-size: .8125rem; line-height: 1.5; color: var(--muted); }
+.site-footer summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 0; cursor: pointer; font-weight: 600; list-style: none; }
+.site-footer summary::-webkit-details-marker { display: none; }
+.site-footer summary::marker { content: ""; }
+.site-footer summary::after { content: ""; flex: none; width: 8px; height: 8px; margin: -4px 6px 0 0; border-right: 1.5px solid #a3a3ad; border-bottom: 1.5px solid #a3a3ad; transform: rotate(45deg); font-size: 0; }
+.site-footer details[open] > summary::after { transform: rotate(-135deg); margin-top: 4px; }
+.site-footer summary:focus-visible { outline: 2px solid #9b7bff; outline-offset: 2px; border-radius: 6px; }
+/* bottom row: Legal links and the copyright line */
+.footer-bottom { margin-top: 0; padding: 20px 0 24px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; color: var(--muted); font-size: .8125rem; line-height: 1.6; }
+.footer-bottom .footer-legal { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+.footer-bottom .footer-legal h2 { margin: 0; }
+.footer-bottom .footer-legal ul { display: flex; flex-wrap: wrap; gap: 2px 18px; }
+.footer-bottom .footer-legal li a { min-height: 28px; }
+.footer-bottom p { margin: 0; }
+.footer-art { height: 96px; opacity: .7; }
+
+/* Tablet (760 to 1099px): the five open columns sit three across, then two, so each column is wide
+   enough for the email addresses on one line. */
+@media (min-width: 760px) and (max-width: 1099.98px) {
+  .footer-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 28px 28px; padding: 32px 0 28px; }
+  .footer-grid > details { grid-column: span 2; }
+  .footer-grid > details:nth-of-type(4) { grid-column: 1 / span 2; }
+  .footer-grid > details:nth-of-type(5) { grid-column: 3 / span 2; }
+}
+@media (min-width: 1100px) { .footer-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 760px) {
+  .site-footer .footer-grid > details::details-content { content-visibility: visible; display: block; }
+  .site-footer .footer-grid > details > summary { cursor: default; pointer-events: none; }
+  .site-footer .footer-grid > details > summary::after { display: none; }
+}
+@media (max-width: 759.98px) {
+  .site-footer { padding-top: 32px; }
+  .footer-top { padding-bottom: 20px; }
+  .footer-grid { grid-template-columns: minmax(0, 1fr); padding: 4px 0; }
+  .site-footer .footer-grid > details { border-bottom: 1px solid var(--line); }
+  .site-footer .footer-grid > details > summary { min-height: 48px; }
+  .site-footer .footer-grid > details > summary h2 { margin: 0; }
+  .site-footer .footer-grid > details[open] { padding-bottom: 12px; }
+  .site-footer .footer-col li a, .site-footer .footer-note a { min-height: 40px; }
+  .footer-bottom { flex-direction: column; align-items: flex-start; padding: 16px 0 20px; }
+  .footer-art { height: 56px; }
+}
+/* Footer tidy: five columns from 760px leave less room per column, so the Support and General email
+   addresses may break after the @ instead of running past the column edge. Same text. */
+.site-footer .footer-col .footer-note, .site-footer .footer-note a { white-space: normal; overflow-wrap: anywhere; }

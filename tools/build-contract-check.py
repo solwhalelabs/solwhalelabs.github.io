@@ -286,7 +286,7 @@ def head(title, desc, slug):
         '<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">',
         '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
         '<link rel="manifest" href="/manifest.webmanifest">',
-        '<link rel="stylesheet" href="/assets/site.css?v=hc5">',
+        '<link rel="stylesheet" href="/assets/site.css?v=hc6">',
         '<script type="application/ld+json">%s</script>' % ld,
         "</head>",
         "",

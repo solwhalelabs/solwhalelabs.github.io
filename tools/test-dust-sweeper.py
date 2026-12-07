@@ -54,7 +54,7 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css?v=hc5", "/assets/dust-sweeper/dust-sweeper.css?v=ds10"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=hc6", "/assets/dust-sweeper/dust-sweeper.css?v=ds10"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js", "/assets/sw-register.js",
                            "/assets/ui.js?v=u1", "/assets/tip/tip-modal.js?v=t2",

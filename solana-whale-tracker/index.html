@@ -30,7 +30,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=hc5">
+<link rel="stylesheet" href="/assets/site.css?v=hc6">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebPage","@id":"https://solwhalelabs.com/solana-whale-tracker/#webpage","url":"https://solwhalelabs.com/solana-whale-tracker/","name":"Solana Whale Tracker: SolWhale Watch | SolWhale Labs","description":"SolWhale Watch reads finalized Solana blocks and lists large SOL and token transfers. Run the open-source scanner, or order a wallet or token report.","inLanguage":"en","isPartOf":{"@id":"https://solwhalelabs.com/#org"},"about":{"@id":"https://solwhalelabs.com/solana-whale-tracker/#scanner"}},{"@type":"SoftwareApplication","@id":"https://solwhalelabs.com/solana-whale-tracker/#scanner","name":"SolWhale Watch scanner","description":"A read-only scanner for large SOL and SPL-token transfers on Solana. It reads finalized blocks from a Solana RPC endpoint and writes a JSONL feed, a Markdown summary and an HTML report.","applicationCategory":"DeveloperApplication","operatingSystem":"Any system with Python 3.9 or newer","softwareVersion":"0.1","license":"https://github.com/solwhalelabs/solwhale-watch/blob/main/LICENSE","url":"https://solwhalelabs.com/solana-whale-tracker/","downloadUrl":"https://github.com/solwhalelabs/solwhale-watch","author":{"@id":"https://solwhalelabs.com/#org"},"publisher":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"Product","name":"Wallet report","description":"One wallet in plain English: balances, recent activity, large moves and who it deals with. Delivered by email.","brand":{"@id":"https://solwhalelabs.com/#org"},"offers":{"@type":"Offer","price":"5.00","priceCurrency":"USDC","url":"https://solwhalelabs.com/solwhale-watch-pay/","seller":{"@id":"https://solwhalelabs.com/#org"}}},{"@type":"Product","name":"Token report","description":"One token: who can mint or freeze it, its top holders, its age and their recent big moves. Delivered by email.","brand":{"@id":"https://solwhalelabs.com/#org"},"offers":{"@type":"Offer","price":"3.00","priceCurrency":"USDC","url":"https://solwhalelabs.com/solwhale-watch-pay/","seller":{"@id":"https://solwhalelabs.com/#org"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Solana whale tracker","item":"https://solwhalelabs.com/solana-whale-tracker/"}]}]}</script>
 </head>
 <body>
@@ -177,17 +177,17 @@ python3 whalewatch.py --price-source none --slots 20 --out out</code></pre>
     <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
   </div>
   <div class="wrap footer-grid">
-    <div class="footer-col">
-      <h2>Products</h2>
+    <details class="footer-col">
+      <summary><h2>Products</h2></summary>
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/services/">Prices</a></li>
         <li><a href="/products/">Store packs</a></li>
       </ul>
-    </div>
-    <div class="footer-col">
-      <h2>Tools</h2>
+    </details>
+    <details class="footer-col">
+      <summary><h2>Tools</h2></summary>
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
         <li><a href="/check/">Check any address</a></li>
@@ -199,9 +199,9 @@ python3 whalewatch.py --price-source none --slots 20 --out out</code></pre>
         <li><a href="/tools/">All tools</a></li>
         <li><a href="/request/">Request a tool</a></li>
       </ul>
-    </div>
-    <div class="footer-col">
-      <h2>Resources</h2>
+    </details>
+    <details class="footer-col">
+      <summary><h2>Resources</h2></summary>
       <ul>
         <li><a href="/learn/">Learn</a></li>
         <li><a href="/guides/">Guides</a></li>
@@ -210,9 +210,9 @@ python3 whalewatch.py --price-source none --slots 20 --out out</code></pre>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
       </ul>
-    </div>
-    <div class="footer-col">
-      <h2>Company</h2>
+    </details>
+    <details class="footer-col">
+      <summary><h2>Company</h2></summary>
       <ul>
         <li><a href="/about/">About</a></li>
         <li><a href="/news/">News</a></li>
@@ -223,17 +223,9 @@ python3 whalewatch.py --price-source none --slots 20 --out out</code></pre>
         <li><a href="/contact/">Contact</a></li>
       </ul>
       <p class="footer-note">Support: <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>
-    </div>
-    <div class="footer-col">
-      <h2>Legal</h2>
-      <ul>
-        <li><a href="/terms/">Terms</a></li>
-        <li><a href="/privacy/">Privacy</a></li>
-        <li><a href="/refunds/">Refunds</a></li>
-      </ul>
-    </div>
-    <div class="footer-col">
-      <h2>Follow</h2>
+    </details>
+    <details class="footer-col">
+      <summary><h2>Follow</h2></summary>
       <ul>
         <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs on X</a></li>
         <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
@@ -242,9 +234,17 @@ python3 whalewatch.py --price-source none --slots 20 --out out</code></pre>
         <li><a href="https://www.instagram.com/solwhalelabs/" rel="noopener noreferrer">Instagram</a></li>
       </ul>
       <p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>
-    </div>
+    </details>
   </div>
   <div class="wrap footer-bottom">
+    <div class="footer-col footer-legal">
+      <h2>Legal</h2>
+      <ul>
+        <li><a href="/terms/">Terms</a></li>
+        <li><a href="/privacy/">Privacy</a></li>
+        <li><a href="/refunds/">Refunds</a></li>
+      </ul>
+    </div>
     <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>

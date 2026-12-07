@@ -81,3 +81,31 @@
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
 })();
+
+/* Footer link columns (7 Dec). On screens 760px and wider the five columns are always open and their
+ * headings are not controls; on phones each column is a closed <details> section that opens on tap,
+ * Enter or Space. Without this script the CSS still shows every column on wide screens. */
+(function () {
+  function start() {
+    var cols = document.querySelectorAll(".site-footer .footer-grid > details.footer-col");
+    if (!cols.length) return;
+    var wide = window.matchMedia ? window.matchMedia("(min-width: 760px)") : { matches: true };
+    function sync() {
+      for (var i = 0; i < cols.length; i++) {
+        var s = cols[i].querySelector("summary");
+        cols[i].open = wide.matches;
+        if (s) { if (wide.matches) s.setAttribute("tabindex", "-1"); else s.removeAttribute("tabindex"); }
+      }
+    }
+    function block(e) { if (wide.matches) e.preventDefault(); }
+    for (var i = 0; i < cols.length; i++) {
+      var s = cols[i].querySelector("summary");
+      if (!s) continue;
+      s.addEventListener("click", block);
+      s.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") block(e); });
+    }
+    sync();
+    if (wide.addEventListener) wide.addEventListener("change", sync); else if (wide.addListener) wide.addListener(sync);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
+})();

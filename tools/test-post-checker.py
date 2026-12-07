@@ -111,7 +111,7 @@ class PostCheckerPage(unittest.TestCase):
     def test_stylesheet_and_no_inline_style_or_script(self):
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        self.assertEqual(hrefs, ["/assets/site.css?v=hc5", "/assets/post-checker/post-checker.css?v=pc1"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=hc6", "/assets/post-checker/post-checker.css?v=pc1"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         # Scripts: JSON-LD, the shared header files, and this page's script. No inline JS.
