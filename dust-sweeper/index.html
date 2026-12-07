@@ -107,7 +107,7 @@
   <div class="wrap">
     <span class="kicker">Dust Sweeper</span>
     <h1>Get back the SOL locked in empty token accounts</h1>
-    <p class="lead">Every token you&rsquo;ve ever held got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.</p>
+    <p class="lead">Every token you&rsquo;ve ever held got its own small account on Solana, and a standard token account holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.</p>
     <div class="ds-hero-cta">
       <button class="btn btn-primary btn-big" type="button" id="ds-hero-go">Scan my wallet</button>
       <a class="ds-hero-alt" href="#ds-start">Or check any address</a>
@@ -202,8 +202,9 @@
     <h3>Fees</h3>
     <ul class="ds-fees">
       <li>We keep 5% of the SOL each account returns, you keep 95%, same transaction.</li>
-      <li>The fee is sent to SolWhale Labs in the same transaction as the closes. If a close does not go through, the whole transaction fails and nothing is paid.</li>
+      <li>The fee is sent to SolWhale Labs in the same transaction as the closes. If a close does not go through, the whole transaction fails and our 5% is not taken; the Solana network fee still applies.</li>
       <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
+      <li>A standard token account holds about 0.0015 SOL. Accounts with extra token extensions can need more.</li>
     </ul>
     <div class="next-step">
       <p>Ready to see what your wallet holds?</p>
@@ -308,7 +309,7 @@
 <script src="/assets/dust-sweeper/dust-rpc.js?v=ds6" defer></script>
 <script src="/assets/wallet-detect.js?v=wd1" defer></script>
 <script src="/assets/dust-sweeper/dust-wallet.js?v=ds6" defer></script>
-<script src="/assets/dust-sweeper/dust-app.js?v=ds11" defer></script>
+<script src="/assets/dust-sweeper/dust-app.js?v=ds12" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

@@ -154,7 +154,7 @@
     pair("Transactions", String(groups.length) + " \u00b7 network fee about " + sol(BigInt(groups.length) * 5000n) + (groups.length > 1 ? ". Each one carries the 5% for its own accounts." : ""));
     pair("SOL goes to", state.mode === "wallet" ? "your connected wallet " + short(state.owner) : "the wallet that owns them, " + short(state.owner));
     box.appendChild(dl);
-    if (fee > 0n) box.appendChild(el("p", "fine ds-fee-note", "Our 5% is part of the same transaction as the closes. If a close doesn't go through, the whole transaction fails and nothing is paid."));
+    if (fee > 0n) box.appendChild(el("p", "fine ds-fee-note", "Our 5% is part of the same transaction as the closes. If a close doesn't go through, the whole transaction fails and our 5% is not taken; the Solana network fee still applies."));
     if (skipped) box.appendChild(el("p", "fine ds-waived", groups.length === 1 ? "Our 5% is waived on this transaction." : "Our 5% is waived on these transactions."));
     var btn = $("ds-check");
     if (state.mode !== "wallet") {

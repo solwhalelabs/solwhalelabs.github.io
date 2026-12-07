@@ -62,7 +62,7 @@ class DustSweeperPage(unittest.TestCase):
                            "/assets/dust-sweeper/dust-rpc.js?v=ds6",
                            "/assets/wallet-detect.js?v=wd1",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds6",
-                           "/assets/dust-sweeper/dust-app.js?v=ds11"])
+                           "/assets/dust-sweeper/dust-app.js?v=ds12"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -99,11 +99,11 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
         for line in ("A 5% service fee is taken from recovered SOL; shown before you sign.",
-                     "If a close does not go through, the whole transaction fails and nothing is paid."):
+                     "If a close does not go through, the whole transaction fails and our 5% is not taken; the Solana network fee still applies."):
             self.assertIn(line, body, line)
         for old in ("Keep 100%", "keep 100%", "No service fee", "no service fee", "No fee on empty", "1%"):
             self.assertNotIn(old, body, old)
-        self.assertIn("got its own small account on Solana, and each one holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.", body)   # S6, content audit P1-11
+        self.assertIn("got its own small account on Solana, and a standard token account holds about 0.0015 SOL. Close the empty ones and that SOL comes back to you.", body)   # S6, content audit P1-11
         self.assertNotIn("0.002 SOL", body)
         self.assertNotIn("Burned tokens are gone for good", body)
         self.assertNotIn("burned and destroyed", body)
