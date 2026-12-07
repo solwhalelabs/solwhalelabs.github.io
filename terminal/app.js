@@ -124,6 +124,14 @@
   var out = document.getElementById("term-out");
   if (!addrInput || !go || !status || !out) return;
 
+
+  function reveal() {
+    try {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (out.scrollIntoView) out.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    } catch (e) { /* older browsers: the result stays where it is */ }
+  }
+
   function setStatus(text) {
     status.textContent = text || "";
   }
@@ -138,6 +146,7 @@
     p.appendChild(Object.assign(el("a", null, "Open Token Check"), { href: "/sol-token-check/" }));
     p.appendChild(document.createTextNode("."));
     out.appendChild(p);
+    reveal();
   }
 
   function showLines(title, lines, footnote, addr) {
@@ -152,6 +161,7 @@
       out.appendChild(a);
     }
     if (footnote) para(out, footnote);
+    reveal();
   }
 
   function lookup() {
@@ -221,17 +231,14 @@
         out.replaceChildren();
         out.appendChild(el("h2", null, "Lookup could not run"));
         para(out, "The request did not complete, so no account data is shown. You can try again, or use Token Check or a written report.");
+        reveal();
       })
       .then(function () {
         go.disabled = false;
       });
   }
 
-  go.addEventListener("click", lookup);
-  addrInput.addEventListener("keydown", function (ev) {
-    if (ev.key === "Enter") {
-      ev.preventDefault();
-      lookup();
-    }
-  });
+  var form = document.getElementById("term-form");
+  if (form) form.addEventListener("submit", function (ev) { ev.preventDefault(); lookup(); });
+  else go.addEventListener("click", lookup);
 })();

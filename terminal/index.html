@@ -30,6 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/terminal/terminal.css?v=tm1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]}]}</script>
 </head>
 <body>
@@ -106,16 +107,21 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span aria-current="page">SolWhale Terminal</span></nav>
     <h1>Look up a Solana token or wallet</h1>
-    <p class="lead">Paste any token or wallet address and get a plain-English summary. For every risk flag on one token, use <a href="/sol-token-check/">Token Check</a>. The lookup never connects a wallet or asks it to sign.</p>
+    <p class="lead">Paste a token or wallet address and get a plain-English summary. For every risk flag on one token, use <a href="/sol-token-check/">Token Check</a>. The lookup never connects a wallet or asks it to sign.</p>
   </div>
 </section>
 <section class="section">
   <div class="wrap">
-    <div class="paste-box" role="search">
+    <form class="paste-box" id="term-form" role="search" novalidate>
       <label class="sr-only" for="term-addr">Token or wallet address</label>
       <input id="term-addr" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="44" placeholder="Paste a Solana token or wallet address">
-      <button class="btn btn-primary" type="button" id="term-go">Look up</button>
-    </div>
+      <button class="btn btn-primary" type="submit" id="term-go">Look up</button>
+    </form>
+    <p class="rf-try term-try"><span class="term-try-l">Try:</span>
+      <button class="btn btn-outline btn-small" type="button" data-try="So11111111111111111111111111111111111111112" data-try-target="#term-addr" data-try-submit>Wrapped SOL</button>
+      <button class="btn btn-outline btn-small" type="button" data-try="JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4" data-try-target="#term-addr" data-try-submit>Jupiter</button>
+      <button class="btn btn-outline btn-small" type="button" data-try="675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8" data-try-target="#term-addr" data-try-submit>Raydium</button>
+    </p>
     <p class="term-get"><strong>What you get:</strong> type of address &middot; balances or supply &middot; who controls it, in plain English.</p>
     <p class="paste-hint">Read-only: this page never asks your wallet to sign, and it never stores the address.</p>
     <p class="fine" id="term-privacy"><a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
@@ -212,7 +218,7 @@
 </footer>
 <!-- swl:footer:end -->
 <script src="/assets/addr-ui.js" defer></script>
-<script src="/terminal/app.js" defer></script>
+<script src="/terminal/app.js?v=tm1" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

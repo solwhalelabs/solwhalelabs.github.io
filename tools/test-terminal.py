@@ -52,10 +52,10 @@ class TerminalPage(unittest.TestCase):
         self.assertEqual(csp.count("https://"), 3)
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        self.assertEqual(hrefs, ["/assets/site.css"])
+        self.assertEqual(hrefs, ["/assets/site.css", "/assets/terminal/terminal.css?v=tm1"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
-        self.assertIn('src="/terminal/app.js"', self.html)
+        self.assertIn('src="/terminal/app.js?v=tm1"', self.html)
 
     def test_url_not_in_visible_copy(self):
         title = re.search(r"<title>([^<]+)</title>", self.html).group(1)
@@ -120,6 +120,21 @@ class TerminalPage(unittest.TestCase):
         self.assertNotIn("aggregateRating", blob)
         types = {n.get("@type") for n in data["@graph"]}
         self.assertIn("Organization", types)
+
+    def test_reduced_motion_reveal_and_examples(self):
+        self.assertRegex(self.js, r"function reveal\s*\(")
+        self.assertIn('matchMedia("(prefers-reduced-motion: reduce)")', self.js)
+        self.assertRegex(self.js, r'behavior:\s*calm\s*\?\s*"auto"\s*:\s*"smooth"')
+        css = (ROOT / "assets" / "terminal" / "terminal.css").read_text(encoding="utf-8")
+        parts = css.split("@media (prefers-reduced-motion: no-preference)")
+        self.assertEqual(len(parts), 2)
+        self.assertNotIn("@keyframes", parts[0])
+        self.assertIn("@keyframes term-rise", parts[1])
+        self.assertIn(".term-try .btn:last-of-type:nth-of-type(odd)", css)
+        self.assertIn('data-try="So11111111111111111111111111111111111111112"', self.html)
+        self.assertIn('data-try="JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"', self.html)
+        self.assertIn('data-try="675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"', self.html)
+        self.assertNotIn("EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H", self.html)
 
 
 if __name__ == "__main__":

@@ -120,9 +120,9 @@ const all = (n, tag, acc = []) => { if (n.tagName === tag) acc.push(n); (n.child
 
   // --- pages: helper loaded before each tool script; Roadmap line plain with the link ---
   const term = fs.readFileSync(path.join(ROOT, "terminal", "index.html"), "utf8");
-  assert.ok(term.indexOf('<script src="/assets/addr-ui.js" defer></script>') > 0 && term.indexOf('<script src="/assets/addr-ui.js" defer></script>') < term.indexOf('<script src="/terminal/app.js" defer></script>'));
+  assert.ok(term.indexOf('<script src="/assets/addr-ui.js" defer></script>') > 0 && term.indexOf('<script src="/assets/addr-ui.js" defer></script>') < term.indexOf('<script src="/terminal/app.js?v=tm1" defer></script>'));
   const pch = fs.readFileSync(path.join(ROOT, "post-checker", "index.html"), "utf8");
-  assert.ok(pch.indexOf('<script src="/assets/addr-ui.js"></script>') > 0 && pch.indexOf('<script src="/assets/addr-ui.js"></script>') < pch.indexOf('<script src="/post-checker/post-checker.js"></script>'));
+  assert.ok(pch.indexOf('<script src="/assets/addr-ui.js"></script>') > 0 && pch.indexOf('<script src="/assets/addr-ui.js"></script>') < pch.indexOf('<script src="/post-checker/post-checker.js?v=pc1"></script>'));
   const road = fs.readFileSync(path.join(ROOT, "roadmap", "index.html"), "utf8");
   assert.ok(road.includes('<p><strong>SolWhale Terminal.</strong> Paste a token or wallet address and read the findings in plain words. It never asks your wallet to sign. <a href="/terminal/">Open the Terminal</a>.</p>'));   // r5 REPORT-r4 16: boilerplate dropped
   const roadMain = road.split('<main id="main">')[1].split("</main>")[0];

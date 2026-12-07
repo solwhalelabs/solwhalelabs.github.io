@@ -1,0 +1,19 @@
+/* SolWhale Labs Terminal (/terminal/). Uses the site.css variables only. */
+.term-try .btn { min-height: 44px; }
+#term-out { scroll-margin-top: 80px; }
+@media (max-width: 560px) {
+  .term-try { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); align-items: stretch; }
+  .term-try-l { grid-column: 1 / -1; }
+  .term-try .btn { width: 100%; line-height: 1.2; text-align: center; }
+  .term-try .btn:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--s-2)) / 2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes term-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes term-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  @keyframes term-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+  #term-out > * { animation: term-rise .34s ease-out both; }
+  .term-try .btn, #term-go { transition: transform .12s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .term-try .btn:active, #term-go:active { transform: scale(.97); }
+  #term-go:disabled { background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); background-size: 200% 100%; animation: term-shimmer 1.3s linear infinite; }
+  #term-status:not(:empty)::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--accent, #7b3fe4); animation: term-pulse 1s ease-in-out infinite; }
+}
