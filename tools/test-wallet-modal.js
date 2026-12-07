@@ -23,6 +23,10 @@ const BROWSE = [
   "https://solflare.com/ul/v1/browse/",
   "https://backpack.app/ul/v1/browse/",
   "https://link.metamask.io/dapp/",
+  // Trust Wallet: https://github.com/trustwallet/tw-agent-skills/blob/main/skills/sdk/references/trust-developer.md (Trust Wallet org, "Open a dApp inside Trust Wallet browser")
+  "https://link.trustwallet.com/open_url?coin_id=60&url=",
+  // Bitget Wallet: https://web3.bitget.com/en/docs/configuration/deeplink ("Open DApp", action=dapp)
+  "https://bkcode.vip?action=dapp&url=",
 ];
 const ALLOWED_HTTP = [
   ...BROWSE,
@@ -33,6 +37,9 @@ const ALLOWED_HTTP = [
   "https://trustwallet.com/download",
   "https://rabby.io",
   "https://web3.bitget.com/download",
+  "https://jup.ag/mobile",
+  "https://wallet.coinbase.com",
+  "https://web3.okx.com/download",
   "http://www.w3.org/2000/svg",
 ];
 const SIGN = [
@@ -70,10 +77,12 @@ t("deep links in the bundle are only the documented list", () => {
     assert.ok(ok, "unexpected URL " + u);
   }
   for (const b of BROWSE) assert.ok(src.includes(b), "missing documented link " + b);
-  // Trust, Rabby and Bitget have no documented dapp-browser deep link in this commit.
-  assert.ok(!src.includes("link.trustwallet.com"), "Trust must not have a guessed deep link");
+  // Rabby, Coinbase Wallet, OKX Wallet and Jupiter Mobile have no dapp-browser link in their own current developer docs: Get the app link alone.
   assert.ok(!src.includes("go.cb-w.com"), "Coinbase must not have a guessed deep link");
-  assert.ok(!src.includes("okx://"), "OKX must not have a guessed deep link");
+  assert.ok(!src.includes("okx://") && !src.includes("okx.com/download?deeplink"), "OKX must not have a guessed deep link");
+  assert.ok(!/jup\.ag\/ul|jupiter:\/\//i.test(src), "Jupiter must not have a guessed deep link");
+  assert.ok((src.match(/link\.trustwallet\.com/g) || []).length === 1, "one Trust link host, the documented open_url");
+  assert.ok((src.match(/bkcode\.vip/g) || []).length === 1, "one Bitget link host, the documented dapp action");
 });
 
 t("connect stays address-only: no signing or chain-switch methods in wallet.js", () => {
@@ -242,7 +251,105 @@ t("modal groups: Solana, then EVM (Base, Ethereum, Robinhood Chain); footer name
   const foot = document.querySelector(".swlw-foot");
   assert.strictEqual(foot.textContent, "Solana, Base, Ethereum and Robinhood Chain wallets. Wallet names and logos belong to their owners; SolWhale Labs is not affiliated with them.");
   const evmNames = (api.catalog || []).filter((k) => k.chain === "evm").map((k) => k.name);
-  assert.strictEqual(JSON.stringify(evmNames), JSON.stringify(["MetaMask", "Trust Wallet", "Rabby", "Bitget Wallet"]));
+  assert.strictEqual(JSON.stringify(evmNames), JSON.stringify(["MetaMask", "Trust Wallet", "Rabby", "Bitget Wallet", "Coinbase Wallet", "OKX Wallet"]));
+});
+
+// ---- phone entries: Trust, Bitget (documented Open in app) and Coinbase, OKX, Jupiter (Get the app link alone) ----
+const IPHONE = "Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1";
+const PAGE = "http://127.0.0.1:8742/check/";
+function bootAt(ua, query) {
+  const b = bootWallet();
+  if (ua) { b.window.navigator.userAgent = ua; b.window.navigator.maxTouchPoints = 5; }
+  if (query) { b.window.location.search = query; b.window.location.href = PAGE + query; }
+  return b;
+}
+function rowsOf(document) {
+  const out = {};
+  [...document.querySelectorAll(".swlw-row")].filter((r) => (r.className || "").includes("is-missing")).forEach((r) => {
+    const name = r.querySelector(".swlw-name").childNodes[0].textContent;
+    out[name] = { links: [...r.querySelectorAll("a")].map((a) => ({ text: a.textContent, href: a.getAttribute("href"), cls: a.className })) };
+  });
+  return out;
+}
+
+t("phone: Trust Wallet and Bitget Wallet get Open in app with the documented link format, the page URL encoded, and no ?q=", () => {
+  const { document, api } = bootAt(IPHONE, "?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v");
+  void api.connect().catch(() => {});
+  const rows = rowsOf(document);
+  const page = encodeURIComponent(PAGE + "?swl-open=");
+  const open = (name) => rows[name].links.find((l) => l.text === "Open in app");
+  assert.strictEqual(open("Trust Wallet").href, "https://link.trustwallet.com/open_url?coin_id=60&url=" + page + "trust");
+  assert.strictEqual(open("Bitget Wallet").href, "https://bkcode.vip?action=dapp&url=" + page + "bitget");
+  assert.strictEqual(decodeURIComponent(open("Trust Wallet").href).includes("EPjFWdd5"), false, "pasted address must not be sent to the link host");
+  assert.strictEqual(decodeURIComponent(open("Bitget Wallet").href).includes("EPjFWdd5"), false);
+  // the existing four are unchanged
+  assert.strictEqual(open("Phantom").href, "https://phantom.com/ul/browse/" + encodeURIComponent(PAGE + "?swl-open=phantom") + "?ref=" + encodeURIComponent("http://127.0.0.1:8742"));
+  assert.strictEqual(open("MetaMask").href, "https://link.metamask.io/dapp/127.0.0.1:8742/check/?swl-open=metamask");
+  // the Get the app link beside each stays on the wallet's own download page
+  assert.strictEqual(rows["Trust Wallet"].links.find((l) => l.text === "Get the app").href, "https://trustwallet.com/download");
+  assert.strictEqual(rows["Bitget Wallet"].links.find((l) => l.text === "Get the app").href, "https://web3.bitget.com/download");
+});
+
+t("phone: Coinbase Wallet, OKX Wallet and Jupiter Mobile have a single Get the app link (no documented dapp-browser link)", () => {
+  const { document, api } = bootAt(IPHONE);
+  void api.connect().catch(() => {});
+  const rows = rowsOf(document);
+  const want = { "Coinbase Wallet": "https://wallet.coinbase.com", "OKX Wallet": "https://web3.okx.com/download", "Jupiter Mobile": "https://jup.ag/mobile" };
+  for (const [name, href] of Object.entries(want)) {
+    assert.ok(rows[name], name + " row missing on a phone");
+    assert.strictEqual(rows[name].links.length, 1, name + " must have exactly one link");
+    assert.strictEqual(rows[name].links[0].text, "Get the app");
+    assert.strictEqual(rows[name].links[0].href, href);
+    assert.ok(!/swlw-act-main/.test(rows[name].links[0].cls), name + " must not look like an Open in app button");
+  }
+  assert.ok(!rows["Rabby"], "Rabby is not listed on a phone");
+  const labels = [...document.querySelectorAll(".swlw-label")].map((el) => el.textContent);
+  assert.strictEqual(JSON.stringify(labels), JSON.stringify(["Solana", "EVM (Base, Ethereum, Robinhood Chain)"]));
+  assert.strictEqual(JSON.stringify(Object.keys(rows)), JSON.stringify(["Phantom", "Solflare", "Backpack Wallet", "Jupiter Mobile", "MetaMask", "Trust Wallet", "Bitget Wallet", "Coinbase Wallet", "OKX Wallet"]));
+});
+
+t("phone: every new link and button carries swlw-tap, and the CSS makes it 44px", () => {
+  const { document, api } = bootAt(IPHONE);
+  void api.connect().catch(() => {});
+  const rows = rowsOf(document);
+  ["Trust Wallet", "Bitget Wallet", "Coinbase Wallet", "OKX Wallet", "Jupiter Mobile"].forEach((n) => {
+    rows[n].links.forEach((l) => assert.ok(/(^|\s)swlw-tap(\s|$)/.test(l.cls), n + " / " + l.text + " needs swlw-tap, got " + l.cls));
+  });
+  assert.ok(/\.swlw-tap \{ min-height: 44px; \}/.test(css), "swlw-tap must be 44px");
+  assert.ok(/@media \(prefers-reduced-motion: reduce\) \{ \.swlw-dialog\[open\] \{ animation: none; \} button\.swlw-row:hover \{ transform: none; \} \}/.test(css), "reduced-motion rule for the modal is untouched; this change adds no motion");
+});
+
+t("desktop is unchanged: the three phone-list wallets are absent, Trust, Rabby and Bitget still show Install with their own pages, no Open in app", () => {
+  const { document, api } = bootAt(null);
+  void api.connect().catch(() => {});
+  const rows = rowsOf(document);
+  assert.strictEqual(JSON.stringify(Object.keys(rows)), JSON.stringify(["Phantom", "Solflare", "Backpack Wallet", "MetaMask", "Trust Wallet", "Rabby", "Bitget Wallet"]));
+  assert.strictEqual(document.querySelectorAll("a.swlw-act-main").length, 0);
+  const inst = (n) => rows[n].links.map((l) => l.text + "|" + l.href).join(",");
+  assert.strictEqual(inst("Trust Wallet"), "Install|https://trustwallet.com/download");
+  assert.strictEqual(inst("Rabby"), "Install|https://rabby.io");
+  assert.strictEqual(inst("Bitget Wallet"), "Install|https://web3.bitget.com/download");
+  assert.strictEqual(inst("MetaMask"), "Install|https://metamask.io/download");
+  rows["Trust Wallet"].links.forEach((l) => assert.ok(!/swlw-tap/.test(l.cls), "desktop rows keep their size"));
+  const cat = Object.fromEntries(api.catalog.map((k) => [k.id, k]));
+  assert.deepStrictEqual(["jupiter", "coinbase", "okx"].map((id) => cat[id].phoneOnly), [true, true, true]);
+  assert.strictEqual(cat.rabby.desktopOnly, true);
+});
+
+t("detection and Detected order do not change: announcing Coinbase Wallet or OKX Wallet does not jump ahead of known wallets, and it hides that phone row", () => {
+  const noop = { request: async () => ["0x1111111111111111111111111111111111111111"], on() {}, removeListener() {} };
+  for (const ua of [null, IPHONE]) {
+    const { document, api, announce } = bootAt(ua);
+    announce({ uuid: "1", name: "Coinbase Wallet", rdns: "com.coinbase.wallet" }, Object.assign({}, noop));
+    announce({ uuid: "2", name: "Zed Wallet", rdns: "xyz.zed" }, Object.assign({}, noop));
+    announce({ uuid: "3", name: "OKX Wallet", rdns: "com.okex.wallet" }, Object.assign({}, noop));
+    announce({ uuid: "4", name: "MetaMask", rdns: "io.metamask" }, Object.assign({}, noop));
+    void api.connect().catch(() => {});
+    const det = [...document.querySelectorAll("button.swlw-row")].map((b) => b.getAttribute("aria-label"));
+    assert.deepStrictEqual(det, ["Connect MetaMask", "Connect Coinbase Wallet", "Connect Zed Wallet", "Connect OKX Wallet"]);
+    const rows = rowsOf(document);
+    assert.ok(!rows["Coinbase Wallet"] && !rows["OKX Wallet"], "an installed wallet is not offered as Get the app");
+  }
 });
 
 t("Robinhood Wallet is not in the catalog: no documented deep link or EIP-6963 id from Robinhood", () => {

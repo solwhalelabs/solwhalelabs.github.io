@@ -822,6 +822,8 @@ button.swlw-row:disabled { opacity: .6; cursor: progress; transform: none; }
 .swlw-act:hover { border-color: #fff; color: #fff; text-decoration: none; }
 .swlw-act-main { background: var(--primary, #6a2ee0); border-color: var(--primary, #6a2ee0); color: #fff; }
 .swlw-act-main:hover { background: #7b3fe4; }
+/* Phone entries added for Trust, Bitget, Coinbase, OKX and Jupiter: 44px tap targets. */
+.swlw-tap { min-height: 44px; }
 .swlw-status { min-height: 1.5em; margin: 14px 22px 0; font-size: var(--fs-sm, .9375rem); line-height: 1.5; color: #c9c6e0; }
 .swlw-status:empty { margin-top: 6px; }
 .swlw-status.is-ok { color: #7ff0c0; }
