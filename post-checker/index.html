@@ -108,6 +108,11 @@
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Crypto post checker</span></nav>
     <h1>Crypto post checker</h1>
     <p class="lead">Paste an X or Telegram post and check every wallet, token mint and transaction signature in it. The check never connects a wallet or asks it to sign.</p>
+    <p class="rf-try pc-try"><span class="pc-try-l">Try:</span>
+      <button class="btn btn-outline btn-small" type="button" data-try="USDC mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" data-try-target="#pc-text" data-try-submit>USDC</button>
+      <button class="btn btn-outline btn-small" type="button" data-try="Jupiter program: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4" data-try-target="#pc-text" data-try-submit>Jupiter</button>
+      <button class="btn btn-outline btn-small" type="button" data-try="Raydium AMM: 675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8" data-try-target="#pc-text" data-try-submit>Raydium</button>
+    </p>
   </div>
 </section>
 <section class="section">
@@ -120,11 +125,6 @@
       <p class="actions spaced"><button class="btn btn-primary" type="submit" id="pc-submit">Check post</button></p>
       <p class="msg err" id="pc-error" hidden></p>
     </form>
-    <p class="rf-try pc-try"><span class="pc-try-l">Try:</span>
-      <button class="btn btn-outline btn-small" type="button" data-try="USDC mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" data-try-target="#pc-text" data-try-submit>USDC</button>
-      <button class="btn btn-outline btn-small" type="button" data-try="Jupiter program: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4" data-try-target="#pc-text" data-try-submit>Jupiter</button>
-      <button class="btn btn-outline btn-small" type="button" data-try="Raydium AMM: 675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8" data-try-target="#pc-text" data-try-submit>Raydium</button>
-    </p>
     <p class="fine" id="pc-privacy">Read-only. Nothing is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
     <div id="pc-results" aria-live="polite"></div>
     <div class="prose after-band">

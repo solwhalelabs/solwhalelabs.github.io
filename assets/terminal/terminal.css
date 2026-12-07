@@ -1,3 +1,11 @@
+#term-form #term-addr {
+  flex: 1; min-width: 0; max-width: 100%; border: 0; outline: 0; background: transparent;
+  font: 500 1rem/1.4 var(--mono); padding: 12px; color: var(--text); margin: 0;
+  resize: none; overflow-x: auto; overflow-y: hidden; overflow-wrap: anywhere; white-space: nowrap;
+}
+@media (max-width: 560px) {
+  #term-form #term-addr { width: 100%; min-height: calc(2.8em + 28px); white-space: pre-wrap; overflow-wrap: break-word; line-height: 1.4; }
+}
 /* SolWhale Labs Terminal (/terminal/). Uses the site.css variables only. */
 .term-try .btn { min-height: 44px; }
 #term-out { scroll-margin-top: 80px; }
