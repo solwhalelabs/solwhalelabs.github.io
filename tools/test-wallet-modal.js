@@ -17,6 +17,8 @@ const LOGO = {
   trust: "assets/wallets/trust.svg",
   rabby: "assets/wallets/rabby.svg",
   bitget: "assets/wallets/bitget.svg",
+  jupiter: "assets/wallets/jupiter.svg",
+  coinbase: "assets/wallets/coinbase.svg",
 };
 const BROWSE = [
   "https://phantom.com/ul/browse/",
@@ -334,6 +336,27 @@ t("desktop is unchanged: the three phone-list wallets are absent, Trust, Rabby a
   const cat = Object.fromEntries(api.catalog.map((k) => [k.id, k]));
   assert.deepStrictEqual(["jupiter", "coinbase", "okx"].map((id) => cat[id].phoneOnly), [true, true, true]);
   assert.strictEqual(cat.rabby.desktopOnly, true);
+});
+
+t("phone: Jupiter Mobile and Coinbase Wallet use the official local logos; OKX Wallet keeps the letter tile (no official brand kit found)", () => {
+  const { document, api } = bootAt(IPHONE);
+  void api.connect().catch(() => {});
+  const row = (name) => [...document.querySelectorAll(".swlw-row")].find((r) => (r.querySelector(".swlw-name") || {}).textContent && (r.querySelector(".swlw-name").childNodes[0] || {}).textContent === name);
+  const src = (name) => { const img = row(name) && row(name).querySelector("img.swlw-logo"); return img ? img.getAttribute("src") : null; };
+  assert.strictEqual(src("Jupiter Mobile"), "/assets/wallets/jupiter.svg");
+  assert.strictEqual(src("Coinbase Wallet"), "/assets/wallets/coinbase.svg");
+  assert.strictEqual(src("OKX Wallet"), null);
+  assert.ok(row("OKX Wallet").querySelector("span.swlw-initial"), "OKX stays on the letter tile");
+  assert.ok(!src("OKX Wallet"));
+  // official files are local, non-empty, and not hotlinked
+  const fs = require("fs");
+  const path = require("path");
+  for (const rel of ["assets/wallets/jupiter.svg", "assets/wallets/coinbase.svg"]) {
+    const st = fs.statSync(path.join(root, rel));
+    assert.ok(st.size > 200, rel + " looks empty");
+  }
+  assert.ok(!src("Jupiter Mobile").startsWith("http"));
+  assert.ok(!src("Coinbase Wallet").startsWith("http"));
 });
 
 t("detection and Detected order do not change: announcing Coinbase Wallet or OKX Wallet does not jump ahead of known wallets, and it hides that phone row", () => {
