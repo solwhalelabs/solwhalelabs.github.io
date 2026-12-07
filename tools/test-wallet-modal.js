@@ -38,7 +38,7 @@ const ALLOWED_HTTP = [
   "https://metamask.io/download",
   "https://trustwallet.com/download",
   "https://rabby.io",
-  "https://web3.bitget.com/download",
+  "https://web3.bitget.com/wallet-download",
   "https://jup.ag/mobile",
   "https://wallet.coinbase.com",
   "https://web3.okx.com/download",
@@ -289,7 +289,7 @@ t("phone: Trust Wallet and Bitget Wallet get Open in app with the documented lin
   assert.strictEqual(open("MetaMask").href, "https://link.metamask.io/dapp/127.0.0.1:8742/check/?swl-open=metamask");
   // the Get the app link beside each stays on the wallet's own download page
   assert.strictEqual(rows["Trust Wallet"].links.find((l) => l.text === "Get the app").href, "https://trustwallet.com/download");
-  assert.strictEqual(rows["Bitget Wallet"].links.find((l) => l.text === "Get the app").href, "https://web3.bitget.com/download");
+  assert.strictEqual(rows["Bitget Wallet"].links.find((l) => l.text === "Get the app").href, "https://web3.bitget.com/wallet-download");
 });
 
 t("phone: Coinbase Wallet, OKX Wallet and Jupiter Mobile have a single Get the app link (no documented dapp-browser link)", () => {
@@ -330,7 +330,7 @@ t("desktop is unchanged: the three phone-list wallets are absent, Trust, Rabby a
   const inst = (n) => rows[n].links.map((l) => l.text + "|" + l.href).join(",");
   assert.strictEqual(inst("Trust Wallet"), "Install|https://trustwallet.com/download");
   assert.strictEqual(inst("Rabby"), "Install|https://rabby.io");
-  assert.strictEqual(inst("Bitget Wallet"), "Install|https://web3.bitget.com/download");
+  assert.strictEqual(inst("Bitget Wallet"), "Install|https://web3.bitget.com/wallet-download");
   assert.strictEqual(inst("MetaMask"), "Install|https://metamask.io/download");
   rows["Trust Wallet"].links.forEach((l) => assert.ok(!/swlw-tap/.test(l.cls), "desktop rows keep their size"));
   const cat = Object.fromEntries(api.catalog.map((k) => [k.id, k]));
