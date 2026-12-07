@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
 MIN_RATIO = 7.0
-CSS_HREF = '/assets/site.css?v=hc6'
+CSS_HREF = '/assets/site.css?v=hc7'
 PAGES = [
     ("index.html", "rf-hero"),
     ("check/index.html", "rf-hero"),

@@ -65,7 +65,7 @@ class Audit10(unittest.TestCase):
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "https://t.me/solwhalelabs_news", "https://www.instagram.com/solwhalelabs/", "mailto:hello@solwhalelabs.com"])
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "https://t.me/solwhalelabs_news", "https://www.instagram.com/solwhalelabs/", "https://solwhalelabs.gumroad.com/", "https://medium.com/@solwhalelabs", "https://solwhalelabs.hashnode.dev/", "https://dev.to/solwhalelabs", "https://superteam.fun/earn/t/solwhalelabs", "https://devpost.com/solwhalelabs", "https://dao.rocketpool.net/u/solwhalelabs", "mailto:hello@solwhalelabs.com"])
         self.assertNotIn(REDDIT, f)
         self.assertIn("Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()

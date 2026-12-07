@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
-"""Footer tidy (7 Dec): every footer link and text item is the same as at the base commit 3f8f9507.
+"""Footer parity: footer links and text items compared with the base commit fb09cb24 (live main).
 
-Correction relayed by CEO: keep EVERY existing footer link and item; remove nothing and move nothing
-off the footer; keep the text as it is. This test compares, for every page, the footer's
+Footer tidy (7 Dec, base 3f8f9507): keep EVERY existing footer link and item.
+Follow column (7 Dec, base fb09cb24): the only allowed difference is the seven new profile links in the
+Follow column listed in ALLOWED_NEW_LINKS. This test compares, for every page, the footer's
   - links (as a multiset, so a moved block is fine): the list of (href, visible link text, aria-label) of every <a>
   - text items: the ordered list of visible text nodes (whitespace collapsed)
-against the same page at 3f8f9507 (read with git show). Pages without a footer at the base must still
+against the same page at the base (read with git show). When the base commit is not available
+(for example outside a git checkout, or a shallow clone), the test prints SKIP and exits 0. Pages without a footer at the base must still
 have none. It also checks the must-stay items on every footer: Terms and Privacy links,
 "(c) 2026 SolWhale Labs", "Not financial advice."; and that no Watch badge or Wallet Health Check link
 was added.
@@ -17,12 +19,34 @@ from collections import Counter
 import os
 import re
 import subprocess
+import sys
 import unittest
 from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-BASE = "3f8f95075668b40ff08ba2d5fc38da891660c9a5"
+BASE = "fb09cb24a642d1f41ea3a3036472f02560d5f20c"
+# Follow column additions (7 Dec): (href, visible link text, aria-label)
+ALLOWED_NEW_LINKS = [
+    ("https://solwhalelabs.gumroad.com/", "Gumroad shop", ""),
+    ("https://medium.com/@solwhalelabs", "Medium", ""),
+    ("https://solwhalelabs.hashnode.dev/", "Hashnode", ""),
+    ("https://dev.to/solwhalelabs", "dev.to", ""),
+    ("https://superteam.fun/earn/t/solwhalelabs", "Superteam Earn", ""),
+    ("https://devpost.com/solwhalelabs", "Devpost", ""),
+    ("https://dao.rocketpool.net/u/solwhalelabs", "Rocket Pool forum", ""),
+]
+ALLOWED_NEW_TEXTS = [x[1] for x in ALLOWED_NEW_LINKS]
+
+
+def base_available():
+    try:
+        r = subprocess.run(["git", "-C", str(ROOT), "cat-file", "-e", BASE + "^{commit}"], capture_output=True, text=True)
+        return r.returncode == 0
+    except OSError:
+        return False
+
+
 FOOTER_RE = re.compile(r"<!-- swl:footer:start -->\n?(.*?)\n?<!-- swl:footer:end -->", re.S)
 
 
@@ -71,7 +95,9 @@ class FooterParity(unittest.TestCase):
                 if fn.endswith(".html"):
                     yield os.path.relpath(os.path.join(d, fn), ROOT)
 
-    def test_every_page_same_links_and_text_as_base(self):
+    def test_every_page_same_links_and_text_as_base_except_new_follow_links(self):
+        if not base_available():
+            self.skipTest("base commit %s not available (not a git checkout or shallow clone)" % BASE[:8])
         checked = 0
         for rel in self.pages():
             now = footers((ROOT / rel).read_text(encoding="utf-8"))
@@ -80,8 +106,10 @@ class FooterParity(unittest.TestCase):
             for a, b in zip(base, now):
                 ia, ib = items(a), items(b)
                 # Sets with counts: moving the Legal block into the bottom row changes the order, not the content.
-                self.assertEqual(Counter(ia["links"]), Counter(ib["links"]), rel + ": footer links changed")
-                self.assertEqual(Counter(ia["texts"]), Counter(ib["texts"]), rel + ": footer text items changed")
+                want_links = Counter(ia["links"]) + Counter(ALLOWED_NEW_LINKS)
+                want_texts = Counter(ia["texts"]) + Counter(ALLOWED_NEW_TEXTS)
+                self.assertEqual(want_links, Counter(ib["links"]), rel + ": footer links changed beyond the new Follow links")
+                self.assertEqual(want_texts, Counter(ib["texts"]), rel + ": footer text items changed beyond the new Follow links")
                 checked += 1
         self.assertGreaterEqual(checked, 79)
 
@@ -102,4 +130,7 @@ class FooterParity(unittest.TestCase):
 
 
 if __name__ == "__main__":
+    if not base_available():
+        print("SKIP tools/test-footer-parity.py: base commit %s not available (not a git checkout or shallow clone)" % BASE[:8])
+        sys.exit(0)
     unittest.main(verbosity=2)

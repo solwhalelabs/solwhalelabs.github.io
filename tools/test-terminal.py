@@ -52,7 +52,7 @@ class TerminalPage(unittest.TestCase):
         self.assertEqual(csp.count("https://"), 3)
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        self.assertEqual(hrefs, ["/assets/site.css?v=hc6", "/assets/terminal/terminal.css?v=tm1"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=hc7", "/assets/terminal/terminal.css?v=tm1"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         self.assertIn('src="/terminal/app.js?v=tm1"', self.html)

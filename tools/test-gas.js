@@ -145,7 +145,7 @@ var FH = { oldestBlock: "0x10", baseFeePerGas: ["0x64", "0x6e", "0x78", "0x82"],
     ["assets/gas/gas-engine.js", "gas/app.js", "gas/index.html"].forEach(function (rel) {
       var src = fs.readFileSync(path.join(ROOT, rel), "utf8");
       assert.ok(!/coingecko|coinmarketcap|binance|pyth|jup\.ag|price\.jup|api\.coin|usd|\$\{?price|eur\b/i.test(src.replace(/<script type="application\/ld\+json">.*<\/script>/, "")), rel);
-      var hosts = (src.match(/https?:\/\/[a-z0-9.-]+/gi) || []).filter(function (h) { return !/solwhalelabs\.com|schema\.org|static\.cloudflareinsights|cloudflareinsights\.com|github\.com|x\.com|t\.me|instagram|youtube|hashnode|medium\.com|gumroad|w3\.org|docs\.robinhood\.com/.test(h); });
+      var hosts = (src.match(/https?:\/\/[a-z0-9.-]+/gi) || []).filter(function (h) { return !/solwhalelabs\.com|schema\.org|static\.cloudflareinsights|cloudflareinsights\.com|github\.com|x\.com|t\.me|instagram|youtube|hashnode|medium\.com|gumroad|dev\.to|superteam\.fun|devpost\.com|dao\.rocketpool\.net|w3\.org|docs\.robinhood\.com/.test(h); });
       hosts.forEach(function (h) { assert.ok(/solana-rpc\.publicnode\.com|mainnet\.base\.org|check-api\.solwhalelabs\.com/.test(h), rel + " " + h); });
     });
     assert.ok(!/\bfetch\(/.test(fs.readFileSync(path.join(ROOT, "gas/app.js"), "utf8")), "the page script reads only through the engine");
