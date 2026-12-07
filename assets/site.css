@@ -20,9 +20,10 @@
   --hero-grad: radial-gradient(900px 480px at 85% 0%, rgba(153,69,255,.16), transparent 60%),
                radial-gradient(800px 420px at 0% 30%, rgba(20,241,149,.16), transparent 60%);
   --band-grad: linear-gradient(135deg, #f3edff 0%, #ecfbf4 100%);
-  /* Heading accent on a light canvas (first :root). The v5 :root overwrites these on the live site. */
-  --hero-text-grad: linear-gradient(90deg, #6a2ee0 0%, #2b4cdb 50%, #0b8f5c 100%);
-  --hero-grad-fallback: #2b4cdb;
+  /* Heading accent: bright stops are the single source. The live canvas is black,
+     so these values must read on #000 even if a later :root does not apply. */
+  --hero-text-grad: linear-gradient(90deg, #d2c4ff 0%, #9dbcff 50%, #5eefc0 100%);
+  --hero-grad-fallback: #9dbcff;
   --code-bg: #f3f2f9;
   /* type scale (1.25) */
   --fs-xs: .8125rem; --fs-sm: .9375rem; --fs-md: 1rem; --fs-lg: 1.125rem; --fs-xl: 1.375rem;
@@ -874,7 +875,7 @@ button.swlw-row:disabled { opacity: .6; cursor: progress; transform: none; }
   --shadow-sm: none; --shadow-md: none;
   --hero-grad: none; --band-grad: none;
   --grad: linear-gradient(90deg, #a78bfa 0%, #6f9bff 50%, #34e0a1 100%);
-  /* Heading accent on the black canvas. Brighter than the earlier #b9a4ff / #6f9bff / #34e0a1 stops. */
+  /* Same heading accent as the first :root (black canvas). Repeated so a later layer cannot drift. */
   --hero-text-grad: linear-gradient(90deg, #d2c4ff 0%, #9dbcff 50%, #5eefc0 100%);
   --hero-grad-fallback: #9dbcff;
   --max: 1080px;

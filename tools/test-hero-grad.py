@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Heading accent (.grad) on /check/, home, /check/method/ and /gas/:
-each gradient stop and the solid fallback colour meet a 3:1 contrast ratio
-against the canvas in both the first (light) :root and the winning (dark) :root.
+the live canvas is black, so every --hero-text-grad and --hero-grad-fallback
+assignment (including the first :root) must meet a 3:1 contrast ratio vs #000.
 Run: python3 tools/test-hero-grad.py
 """
 import re
@@ -103,7 +103,19 @@ def themes():
         raise AssertionError("expected at least two :root blocks, got %s" % len(blocks))
     first = decls(blocks[0])
     winning = merge(blocks)
-    return {"light": first, "dark": winning}
+    return {"first": first, "winning": winning}
+
+
+def all_grad_assignments(css):
+    """Every --hero-text-grad / --hero-grad-fallback declaration in each :root block."""
+    found = []
+    for i, block in enumerate(root_blocks(css)):
+        tok = decls(block)
+        if "--hero-text-grad" in tok:
+            found.append((":root[%s] --hero-text-grad" % i, "grad", tok["--hero-text-grad"]))
+        if "--hero-grad-fallback" in tok:
+            found.append((":root[%s] --hero-grad-fallback" % i, "fallback", tok["--hero-grad-fallback"]))
+    return found
 
 
 def rule_for_grad(css):
@@ -129,37 +141,37 @@ class HeroGrad(unittest.TestCase):
             self.assertIn('class="' + hero, html, rel + " hero class")
             self.assertRegex(html, r"<span class=\"grad\">[^<]+</span>", rel + " grad span")
 
-    def test_both_themes_define_grad_tokens_and_canvas(self):
-        for name, tok in self.themes.items():
-            self.assertIn("--bg", tok, name)
-            self.assertIn("--hero-text-grad", tok, name)
-            self.assertIn("--hero-grad-fallback", tok, name)
-            self.assertTrue(tok["--hero-text-grad"].startswith("linear-gradient"), name)
+    def test_first_root_and_winning_root_define_the_same_bright_tokens(self):
+        first, winning = self.themes["first"], self.themes["winning"]
+        for tok in (first, winning):
+            self.assertIn("--hero-text-grad", tok)
+            self.assertIn("--hero-grad-fallback", tok)
+            self.assertTrue(tok["--hero-text-grad"].startswith("linear-gradient"))
             self.assertRegex(tok["--hero-grad-fallback"], r"^#[0-9a-fA-F]{3,6}$")
+        self.assertEqual(first["--hero-text-grad"], winning["--hero-text-grad"])
+        self.assertEqual(first["--hero-grad-fallback"], winning["--hero-grad-fallback"])
+        self.assertFalse(is_light_bg(winning["--bg"]))
+        self.assertEqual(winning["--bg"].lower(), "#000")
 
-    def test_light_and_dark_canvases_differ(self):
-        self.assertTrue(is_light_bg(self.themes["light"]["--bg"]))
-        self.assertFalse(is_light_bg(self.themes["dark"]["--bg"]))
-
-    def test_stops_and_fallback_meet_three_to_one_in_both_themes(self):
+    def test_every_token_assignment_meets_three_to_one_on_black(self):
+        """No dark (low-contrast-on-black) stop may be reachable, including the first :root."""
+        shown = "#000"
         rows = []
-        for name, tok in self.themes.items():
-            bg = tok["--bg"]
-            stops = hex_stops(tok["--hero-text-grad"])
-            self.assertGreaterEqual(len(stops), 2, name + " needs at least two stops")
-            colours = stops + [tok["--hero-grad-fallback"]]
-            labels = ["stop"] * len(stops) + ["fallback"]
-            for label, colour in zip(labels, colours):
-                ratio = contrast_ratio(colour, bg)
-                rows.append((name, label, colour, bg, ratio))
+        assignments = all_grad_assignments(CSS)
+        self.assertGreaterEqual(len(assignments), 2, "expected tokens in at least two :root blocks")
+        for where, kind, value in assignments:
+            colours = hex_stops(value) if kind == "grad" else [value]
+            self.assertTrue(colours, where)
+            for colour in colours:
+                ratio = contrast_ratio(colour, shown)
+                rows.append((where, kind, colour, shown, ratio))
                 self.assertGreaterEqual(
                     ratio,
                     MIN_RATIO,
-                    "%s %s %s vs %s is %.3f:1 (need %.1f:1)" % (name, label, colour, bg, ratio, MIN_RATIO),
+                    "%s %s %s vs %s is %.3f:1 (need %.1f:1)" % (where, kind, colour, shown, ratio, MIN_RATIO),
                 )
-        # printed when the test is run with -v; kept for the review table
-        for name, label, colour, bg, ratio in rows:
-            print("%s %s %s vs %s  %.3f:1" % (name, label, colour, bg, ratio))
+        for where, kind, colour, bg, ratio in rows:
+            print("%s %s %s vs %s  %.3f:1" % (where, kind, colour, bg, ratio))
 
     def test_grouped_rule_has_solid_color_and_clip_and_fill(self):
         rule = re.sub(r"\s+", " ", self.rule)
