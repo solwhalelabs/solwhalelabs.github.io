@@ -471,6 +471,15 @@
     mount.appendChild(list);
   }
 
+
+  // After a result is drawn from a visitor action, bring it into view (smoothly unless they asked for less motion).
+  function reveal(el) {
+    try {
+      var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (el && el.scrollIntoView) el.scrollIntoView({ behavior: calm ? "auto" : "smooth", block: "start" });
+    } catch (e) { /* older browsers: the result stays where it is */ }
+  }
+
   function bindPage() {
     var form = document.getElementById("pc-form");
     var area = document.getElementById("pc-text");
@@ -496,6 +505,7 @@
       results.textContent = "";
       lookupAll(items).then(function (report) {
         render(report, results);
+        reveal(results);
       }).then(function () {
         submit.disabled = false;
         submit.textContent = "Check post";

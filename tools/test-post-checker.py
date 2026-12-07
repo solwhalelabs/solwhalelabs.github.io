@@ -111,7 +111,7 @@ class PostCheckerPage(unittest.TestCase):
     def test_stylesheet_and_no_inline_style_or_script(self):
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        self.assertEqual(hrefs, ["/assets/site.css"])
+        self.assertEqual(hrefs, ["/assets/site.css", "/assets/post-checker/post-checker.css?v=pc1"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         # Scripts: JSON-LD, the shared header files, and this page's script. No inline JS.
@@ -125,10 +125,10 @@ class PostCheckerPage(unittest.TestCase):
             src = re.search(r"src=['\"]([^'\"]+)['\"]", attrs)
             self.assertIsNotNone(src)
             page_scripts.append(src.group(1))
-        self.assertIn("/post-checker/post-checker.js", page_scripts)
+        self.assertIn("/post-checker/post-checker.js?v=pc1", page_scripts)
         self.assertIn("/assets/nav.js", page_scripts)
         allowed = {
-            "/post-checker/post-checker.js",
+            "/post-checker/post-checker.js?v=pc1",
             "/assets/nav.js",
             "/assets/wallet.js",
             "/assets/sw-register.js",  # PWA: registers /sw.js
@@ -137,7 +137,7 @@ class PostCheckerPage(unittest.TestCase):
             "/assets/addr-ui.js",  # audit-10 r3: display helpers
             "https://static.cloudflareinsights.com/beacon.min.js",
         }
-        self.assertLess(page_scripts.index("/assets/addr-ui.js"), page_scripts.index("/post-checker/post-checker.js"))
+        self.assertLess(page_scripts.index("/assets/addr-ui.js"), page_scripts.index("/post-checker/post-checker.js?v=pc1"))
         self.assertTrue(set(page_scripts) <= allowed, page_scripts)
 
     def test_nfa_only_in_footer_and_not_in_page_copy(self):
@@ -188,6 +188,22 @@ class PostCheckerPage(unittest.TestCase):
         self.assertIn("lookupAll(items)", self.js)
         self.assertNotIn("area.value)", self.js.split("lookupAll")[1][:200] if "lookupAll" in self.js else "area.value)")
 
+
+
+    def test_reduced_motion_reveal_and_examples(self):
+        self.assertRegex(self.js, r"function reveal\s*\(")
+        self.assertIn('matchMedia("(prefers-reduced-motion: reduce)")', self.js)
+        self.assertRegex(self.js, r'behavior:\s*calm\s*\?\s*"auto"\s*:\s*"smooth"')
+        css = (ROOT / "assets" / "post-checker" / "post-checker.css").read_text(encoding="utf-8")
+        parts = css.split("@media (prefers-reduced-motion: no-preference)")
+        self.assertEqual(len(parts), 2)
+        self.assertNotIn("@keyframes", parts[0])
+        self.assertIn("@keyframes pc-rise", parts[1])
+        self.assertIn(".pc-try .btn:last-of-type:nth-of-type(odd)", css)
+        self.assertIn('data-try="USDC mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"', self.html)
+        self.assertIn('data-try="Jupiter program: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4"', self.html)
+        self.assertIn('data-try="Raydium AMM: 675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8"', self.html)
+        self.assertNotIn("EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H", self.html)
 
 class ExtractUnit(unittest.TestCase):
     def test_node_extract_suite(self):

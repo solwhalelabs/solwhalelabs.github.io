@@ -1,0 +1,17 @@
+/* SolWhale Labs post checker (/post-checker/). Uses the site.css variables only. */
+.pc-try .btn { min-height: 44px; }
+#pc-results { scroll-margin-top: 80px; }
+@media (max-width: 560px) {
+  .pc-try { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-2); align-items: stretch; }
+  .pc-try-l { grid-column: 1 / -1; }
+  .pc-try .btn { width: 100%; line-height: 1.2; text-align: center; }
+  .pc-try .btn:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--s-2)) / 2); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes pc-rise { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+  @keyframes pc-shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
+  #pc-results > * { animation: pc-rise .34s ease-out both; }
+  .pc-try .btn, #pc-submit { transition: transform .12s ease, background-color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+  .pc-try .btn:active, #pc-submit:active { transform: scale(.97); }
+  #pc-submit:disabled { background-image: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, .45) 50%, transparent 70%); background-size: 200% 100%; animation: pc-shimmer 1.3s linear infinite; }
+}

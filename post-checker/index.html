@@ -30,6 +30,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/post-checker/post-checker.css?v=pc1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebPage","@id":"https://solwhalelabs.com/post-checker/#page","url":"https://solwhalelabs.com/post-checker/","name":"Crypto post checker","description":"Paste a post to look up Solana wallets, token mints and transaction signatures on chain. Solana on-chain data, read via Solana RPC.","isPartOf":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body>
@@ -106,7 +107,7 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href="/tools/">Tools</a><span aria-hidden="true">/</span><span aria-current="page">Crypto post checker</span></nav>
     <h1>Crypto post checker</h1>
-    <p class="lead">Paste a whole X or Telegram post and check every address in it at once: wallets, token mints and transaction signatures. The check never connects a wallet or asks it to sign.</p>
+    <p class="lead">Paste an X or Telegram post and check every wallet, token mint and transaction signature in it. The check never connects a wallet or asks it to sign.</p>
   </div>
 </section>
 <section class="section">
@@ -119,12 +120,17 @@
       <p class="actions spaced"><button class="btn btn-primary" type="submit" id="pc-submit">Check post</button></p>
       <p class="msg err" id="pc-error" hidden></p>
     </form>
+    <p class="rf-try pc-try"><span class="pc-try-l">Try:</span>
+      <button class="btn btn-outline btn-small" type="button" data-try="USDC mint: EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" data-try-target="#pc-text" data-try-submit>USDC</button>
+      <button class="btn btn-outline btn-small" type="button" data-try="Jupiter program: JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4" data-try-target="#pc-text" data-try-submit>Jupiter</button>
+      <button class="btn btn-outline btn-small" type="button" data-try="Raydium AMM: 675kPX9MHTjS2zt1qfr1NYHuzeLXfQM9H24wFSUt1Mp8" data-try-target="#pc-text" data-try-submit>Raydium</button>
+    </p>
     <p class="fine" id="pc-privacy">Read-only. Nothing is stored. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>
     <div id="pc-results" aria-live="polite"></div>
     <div class="prose after-band">
       <h2>What this page does</h2>
       <p>Each item is marked separately, as Matches on-chain data, Can't verify, or Worth a closer look. We never give an overall mark for a post or call it true or false. &#x27;Matches on-chain data&#x27; means the address, mint or transaction we read on chain agrees with what the label describes, not that the post is honest or the token is a good idea. We do not check opinions or other non-crypto claims.</p>
-      <p>The checker looks up Solana addresses, token mints and transaction signatures only. Holder counts, pool reserves, amounts named in a post, and non-Solana addresses are marked Can&#x27;t verify. Links are shown as text and are not clickable.</p>
+      <p>Looks up Solana addresses, token mints and transaction signatures only. Holder counts, pool reserves, amounts named in a post, and non-Solana addresses are marked Can&#x27;t verify. Links are shown as text and are not clickable.</p>
       <p>Pasted text stays in your browser; we keep no copy. Nothing is written to a server log.</p>
       <p>To read more on-chain facts about a token mint, use <a href="/sol-token-check/">Token Check</a>.</p>
     </div>
@@ -214,7 +220,7 @@
 </footer>
 <!-- swl:footer:end -->
 <script src="/assets/addr-ui.js"></script>
-<script src="/post-checker/post-checker.js"></script>
+<script src="/post-checker/post-checker.js?v=pc1"></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
