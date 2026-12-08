@@ -20,7 +20,7 @@ TERMS = [
     "Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.",
 ]
 SALES = "EswD7FenHrwKLHpfNkEXZctd1Luz5yLKEsUjFv1TCA4H"
-METHOD_LINE = "Reports are prepared with automated analysis tools and reviewed by SolWhale Labs."
+METHOD_LINE = "Reports are prepared by static reading of the source, with automated pattern checks, and reviewed by SolWhale Labs."
 
 
 class ContractCheckPage(unittest.TestCase):
@@ -142,7 +142,7 @@ class ContractCheckPage(unittest.TestCase):
         self.assertLess(h.index('id="covers"'), h.index('id="request"'))
         self.assertGreater(h.index('id="covers"'), h.index('id="how-title"'))
         items = [
-            "A line-by-line reading of the in-scope source code at the commit you name, by our review system, backed by standard analysis tools.",
+            "A line-by-line reading of the in-scope source code at the commit you name, by our review system, with automated pattern checks on the source text.",
             "Common vulnerability classes for the stack, such as access control, signer and account validation, reentrancy, arithmetic and rounding, oracle exposure visible in code, upgrade and initialisation mistakes, and unsafe admin powers.",
             "A static read of the code as written. We do not run, build or execute it or its tests, and we have no access to live systems.",
             "A written report with findings rated Critical, High, Medium, Low or Informational, each with location, impact and a recommended fix.",
