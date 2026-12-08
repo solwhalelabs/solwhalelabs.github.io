@@ -118,7 +118,7 @@ class Wording(unittest.TestCase):
         p = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")
         self.assertIn("check-api.solwhalelabs.com", p)
         self.assertIn("Alchemy", p)
-        self.assertIn("Last updated 6 December 2026", p)
+        self.assertIn("Last updated 8 December 2026", p)
         self.assertIn("reads Alchemy's Solana RPC with a key kept as a Worker secret", METHOD)
         self.assertIn("never the raw RPC answer", METHOD)
         self.assertNotRegex(h, r"(?i)ALCHEMY_KEY|api_?key|/v2/[A-Za-z0-9]")

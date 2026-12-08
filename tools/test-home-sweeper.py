@@ -76,7 +76,7 @@ class HomeSweeper(unittest.TestCase):
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('<a class="btn btn-primary" href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a>', card)
+        self.assertIn('<a class="btn btn-primary" href="/contract-check/#request">Request a check</a>', card)
         self.assertIn('href="/contract-check/sample-report/">See a sample review</a>', card)
         tiers = re.findall(r'<span class="hv2-tier-name">([^<]+)</span><span class="hv2-tier-price">([^<]+) <small>USDC</small></span><span class="hv2-tier-time">([^<]+)</span>', card)
         self.assertEqual(tiers, [("Quick", "49", "48 hours"), ("Standard", "149", "3 to 4 days"), ("Custom", "299+", "Quoted")])

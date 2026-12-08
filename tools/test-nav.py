@@ -199,7 +199,7 @@ class PhonePass(unittest.TestCase):
         self.assertNotIn("how-title", HOME)
         self.assertNotIn("Order in two steps", HOME)
         card = HOME[HOME.index('id="contract-check"'):HOME.index('class="rf-sec-tight hv2-tools"')]
-        self.assertIn('href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a>', card)
+        self.assertIn('href="/contract-check/#request">Request a check</a>', card)
         # L5, L6
         services = (ROOT / "services" / "index.html").read_text(encoding="utf-8")
         self.assertIn('<h2 class="h-sub">Delivery and refunds</h2>', services)

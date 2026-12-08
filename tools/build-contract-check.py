@@ -169,7 +169,7 @@ PAGE_META = {
     "process": {
         "kicker": "How a request works",
         "h1": "From request to written report",
-        "lead": "Email your request, confirm the scope and price, pay in USDC, and get written findings by email. This page covers requests, quotes, payment, delivery and what we decline. " + AI_LINE,
+        "lead": "Send your request, pay in USDC, and get written findings by email. Quick and Standard are ordered on the Contract Check page; Custom is quoted by email. This page covers requests, quotes, payment, delivery and what we decline. " + AI_LINE,
         "title": "How a Contract Check request works",
         "desc": "How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.",
     },
@@ -534,7 +534,7 @@ SITE_COPY += [
     ('A separate AI review pass checked the numbers and wording against the logs before this sample was written.',
      'Reports are prepared with automated analysis tools and reviewed by SolWhale Labs.'),
     ('This is a sample, so there is no follow-up round. To request a review of your own code, use the on-page Request a Contract Check form, so we get everything we need. See the tiers and intake pages.</p>',
-     'This is a sample, so there is no follow-up round. To request a review of your own code, email <a href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">support@solwhalelabs.com</a>. See the tiers and intake pages.</p>'),
+     'This is a sample, so there is no follow-up round. To request a review of your own code, use the <a href="/contract-check/#request">request form</a> for Quick or Standard, or email <a href="mailto:hello@solwhalelabs.com?subject=Contract%20Check%20quote">hello@solwhalelabs.com</a> for a Custom quote. See the tiers and intake pages.</p>'),
     ('<h2>Request</h2>\n<p>Use the on-page <strong>Request a Contract Check</strong> form. Requests go through the form, so we get everything we need. The form asks for:</p>\n<ol><li><strong>Repository URL or contract address</strong> (required). For a published repo, paste the URL. For a contract that is not in a published repo, paste a link to the published source, or describe how we can get the source in the notes. We work from source code only.</li><li><strong>Tier</strong> (required): Quick (49 USDC), Standard (149 USDC), or Custom (from 299 USDC, quoted).</li><li><strong>Contact email</strong> (required). This is where the report is sent.</li><li><strong>Telegram handle</strong> (optional), if you prefer short messages there. The report is only ever sent by email.</li><li><strong>Notes and scope</strong> (optional). Please include the full 40-character commit hash, the files you want reviewed (or "everything under <code>src/</code>"), what to leave out, the chain and language, any deadline, and anything else we should know.</li><li><strong>Registry opt-in</strong> (optional, unticked by default). A listing needs both this checkbox and a written confirmation, typed into the required confirmation box on the Request a Contract Check form (it appears when you tick the opt-in box), that names the project and the exact commit or contract address and says you agree to a registry entry. See <a href="#registry">Registry</a> below.</li></ol>\n<p>Only submit code that is published or that you have the right to share with us. Do not include private keys, seed phrases, API keys or passwords. If you include any by mistake, tell us and we will delete them.</p>\n',
      '<h2>Request</h2>\n<p>Email <strong>support@solwhalelabs.com</strong> with the details below, so we get everything we need.</p>\n<ol><li><strong>Repository URL or contract address.</strong> For a published repo, paste the URL. For a contract that is not in a published repo, paste a link to the published source, or describe how we can get the source. We work from source code only.</li>\n<li><strong>Tier:</strong> Quick (49 USDC), Standard (149 USDC), or Custom (from 299 USDC, quoted).</li>\n<li><strong>Notes and scope.</strong> Please include the full 40-character commit hash, the files you want reviewed (or "everything under <code>src/</code>"), what to leave out, the chain and language, any deadline, and anything else we should know. The report is sent to the address you write from.</li>\n<li><strong>Registry listing</strong> (optional, off by default). A listing needs your written confirmation, by email, that names the project and the exact commit or contract address and says you agree to a registry entry. See <a href="#registry">Registry</a> below.</li>\n</ol>\n<p>Only submit code that is published or that you have the right to share with us. Do not include private keys, seed phrases, API keys or passwords. If you include any by mistake, tell us and we will delete them.</p>\n\n'),
     ('<h2>Quote</h2>\n<ol><li><strong>Quick (49 USDC)</strong> and <strong>Standard (149 USDC)</strong> have fixed prices. After you submit the form, you pay online at checkout at that price. We count physical lines of the in-scope files at your commit. If the count is well over the tier limit, we offer the next tier or a Custom quote before the clock starts. Details: see <a href="/terms/#contract-check">Contract Check terms</a>.</li><li><strong>Custom (from 299 USDC)</strong> is quoted through the form. We reply on your order page within 1 business day, with a written scope and price: what is in scope, what is out, the delivery time, and the price in USDC.</li><li>A Custom quote is valid for 7 days. You accept it online, then pay the quoted amount online at checkout.</li><li>We may decline a job (see What we decline). If we decline before starting, you owe nothing.</li></ol>\n',
@@ -549,14 +549,37 @@ SITE_COPY += [
      '<h2>Contact</h2>\n<p>To request a review, email <strong>support@solwhalelabs.com</strong> with the details under <a href="/contract-check/#request">Request a Contract Check</a>. For general questions: <strong>hello@solwhalelabs.com</strong>. Questions or refunds: <strong>support@solwhalelabs.com</strong>. Brand: SolWhale Labs.</p>\n      <p class="cc-back"><a class="btn btn-secondary" href="/contract-check/#request">Request a check</a></p>\n    \n</div></section>\n</main>\n'),
 ]
 
+# 8 Dec 2026 (CEO): Quick and Standard are ordered and paid on /contract-check/ again, and a Contract Check is a
+# static read of the code: we do not run, build or execute it or its tests. Same rule: approved sources stay unedited.
+SITE_COPY += [
+    ('<h2>Request</h2>\n<p>Email <strong>support@solwhalelabs.com</strong> with the details below, so we get everything we need.</p>',
+     '<h2>Request</h2>\n<p>For Quick and Standard, use the request form on the <a href="/contract-check/#request">Contract Check page</a>. For Custom, email <strong>hello@solwhalelabs.com</strong>. Include the details below either way, so we get everything we need.</p>'),
+    ('The report is sent to the address you write from.',
+     'The report is sent to the contact email you enter in the form, or to the address you write from for a Custom quote.'),
+    ('After you send your request, we confirm the tier and the price by reply.',
+     'After you submit the form, you pay online at checkout at that price.'),
+    ('<strong>Custom (from 299 USDC)</strong> is quoted. We reply by email within 1 business day,',
+     '<strong>Custom (from 299 USDC)</strong> is quoted on request by email. We reply within 1 business day,'),
+    ('<h2>Pay</h2>\n<p>Once the scope and price are confirmed, we tell you how to pay.</p>',
+     '<h2>Pay</h2>\n<p>Quick and Standard are paid at checkout right after you submit the form. Checkout shows an order ID (it looks like <code>SWP-XXXXXXXX</code>), the exact USDC amount and a Solana Pay link and QR code. The payment session is valid for 24 hours. For Custom, once the scope and price are confirmed, we tell you how to pay.</p>'),
+    ("<li><strong>Scope check.</strong> We confirm we can open and build the code and that the line count matches the tier or quote.</li>",
+     "<li><strong>Scope check.</strong> We confirm we can read the code and that the line count matches the tier or quote.</li>"),
+    ("<li><strong>Review.</strong> We read the code, run the project's tests, and write extra local tests where useful.</li>",
+     "<li><strong>Review.</strong> We read the code. This is a static read: we do not run, build or execute your code or its tests.</li>"),
+    ("or that needs us to <strong>deploy</strong> anything or run tests on a live network with real funds.",
+     "or that needs us to <strong>deploy</strong> anything or run code on a live network with real funds."),
+    ('<h2>Contact</h2>\n<p>To request a review, email <strong>support@solwhalelabs.com</strong> with the details under <a href="/contract-check/#request">Request a Contract Check</a>.',
+     '<h2>Contact</h2>\n<p>To request a Quick or Standard review, use the request form under <a href="/contract-check/#request">Request a Contract Check</a>. For a Custom quote, email <strong>hello@solwhalelabs.com</strong>.'),
+]
+
 REPORT_SECTIONS = [
     ("Header", "the project, repository, exact commit, chain and language, tier, review dates, and the files and line counts in scope."),
     ("Disclaimer", "what the report is and is not."),
     ("Summary", "the result in plain language, with a count of findings by severity."),
-    ("Methodology", "how we checked the scope, read the code line by line and ran the tests."),
+    ("Methodology", "how we checked the scope and read the code line by line. This is a static read: we do not run, build or execute your code."),
     ("Severity scale", "how we rate impact and likelihood, shown below."),
     ("Findings", "one block per finding, with its location, severity, status, impact, proof and a recommended fix."),
-    ("Tests run", "each command, the number of tests and the result."),
+    ("Tests run", "none in a standard Contract Check, which is a static read. The sample report includes test runs that a standard Contract Check does not."),
     ("Not covered", "what the review did not look at."),
     ("Limitations", "time-boxed and scope-limited, with no promise that the code has no bugs."),
     ("Follow-up", "one round of questions within 7 days, and one re-check of the listed findings if you send a fix commit within 14 days."),

@@ -50,8 +50,9 @@ class ServicesPage(unittest.TestCase):
         self.assertIn("from 299 USDC", self.html)
         self.assertIn("USDC", self.html)
         self.assertNotIn("USDC or SOL", self.html)
-        # Contract Check has no order button: requests go by email.
-        self.assertIn("mailto:support@solwhalelabs.com?subject=Contract%20Check%20request", self.html)
+        # Quick and Standard are requested and paid on /contract-check/ (8 Dec 2026); the button links there, no order button.
+        self.assertIn('href="/contract-check/#request">Request a check</a>', self.html)
+        self.assertNotIn("Contract%20Check%20request", self.html)
         self.assertIn(">Request a check<", self.html)
         self.assertNotIn(">Order", self.html)
         self.assertNotIn("Request a Contract Check", self.html)

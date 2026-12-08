@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Contract Check: Solana and EVM code review | SolWhale Labs</title>
 <meta name="description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each finding comes with a fix.">
@@ -109,7 +109,7 @@
           <span class="kicker">Contract Check</span>
           <h1 id="cc-title">A written security review of your smart contract</h1>
           <p class="lead">A smart contract review for Solana and EVM code, at a fixed price. Every finding is rated by severity and comes with a recommended fix.</p>
-          <p class="actions"><a class="btn btn-primary" href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a> <a class="btn btn-secondary" href="/contract-check/sample-report/">See a sample report</a></p>
+          <p class="actions"><a class="btn btn-primary" href="#request">Request a Contract Check</a> <a class="btn btn-secondary" href="/contract-check/sample-report/">See a sample report</a></p>
         </div>
         <ul class="fact-card" aria-label="At a glance">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg><span><strong>Solana or EVM code</strong>Published or customer-provided source, at one commit.</span></li>
@@ -127,7 +127,7 @@
         <div class="grid-3 cc-tiers">
           <article class="card"><div class="card-body"><h3>Quick</h3><p class="cc-price">49 <small>USDC</small></p><p>1 contract, up to about 300 lines.</p><p class="muted">Report within 48 hours of the clock start.</p></div></article>
           <article class="card"><div class="card-body"><h3>Standard</h3><p class="cc-price">149 <small>USDC</small></p><p>Up to about 1,000 lines: one repo or module, a few files.</p><p class="muted">Report in 3 to 4 days.</p></div></article>
-          <article class="card"><div class="card-body"><h3>Custom</h3><p class="cc-price">from 299 <small>USDC, quoted</small></p><p>More than about 1,000 lines, several modules, an unusual stack, or a tight deadline.</p><p class="muted">Delivery time agreed in the quote.</p></div></article>
+          <article class="card"><div class="card-body"><h3>Custom</h3><p class="cc-price">from 299 <small>USDC, quoted</small></p><p>More than about 1,000 lines, several modules, an unusual stack, or a tight deadline.</p><p class="muted">Quote on request by email. Delivery time agreed in the quote.</p></div></article>
         </div>
         <p class="center-text cc-more"><a href="/terms/#contract-check">Full tiers, scope and terms</a> &middot; <a href="/contract-check/process/">How a request works</a> &middot; <a href="/contract-check/report-template/">Report template</a></p>
       </div>
@@ -137,8 +137,8 @@
       <div class="wrap">
         <div class="section-head center"><h2 id="how-title">How it works</h2></div>
         <ol class="step-list">
-          <li><h3>Request</h3><p>Email the repository URL or contract address, the tier you want, and any scope notes.</p></li>
-          <li><h3>Confirm and pay</h3><p>We confirm the scope and the price by reply. You pay in USDC on Solana, and the delivery clock starts when your payment is confirmed on-chain.</p></li>
+          <li><h3>Request</h3><p>For Quick and Standard, fill in the form below with your repository URL or contract address, the tier and your email. For Custom, email us for a quote.</p></li>
+          <li><h3>Pay at checkout</h3><p>You pay the fixed price in USDC on Solana. The delivery clock starts when your payment is confirmed on-chain.</p></li>
           <li><h3>Report by email</h3><p>The written report is emailed to you as an attachment.</p></li>
         </ol>
         <p class="sec-cta"><a class="btn btn-primary" href="#request">Request a Contract Check</a></p>
@@ -149,13 +149,13 @@
       <div class="wrap-narrow">
         <div class="section-head center">
           <h2 id="covers-title">What this check covers</h2>
-          <p>We check that the named commit builds and that the in-scope files and line counts match the agreed scope, then read every in-scope file.</p>
+          <p>We check that the in-scope files and line counts match the agreed scope, then read every in-scope file. This is a static read: we do not run, build or execute your code.</p>
         </div>
         <div class="prose">
           <ul>
             <li>A line-by-line reading of the in-scope source code at the commit you name, by our review system, backed by standard analysis tools.</li>
             <li>Common vulnerability classes for the stack, such as access control, signer and account validation, reentrancy, arithmetic and rounding, oracle exposure visible in code, upgrade and initialisation mistakes, and unsafe admin powers.</li>
-            <li>Running the project's own tests, and a small number of extra local tests where useful, on our own machines with no access to live systems.</li>
+            <li>A static read of the code as written. We do not run, build or execute it or its tests, and we have no access to live systems.</li>
             <li>A written report with findings rated Critical, High, Medium, Low or Informational, each with location, impact and a recommended fix.</li>
             <li>One round of follow-up questions within 7 days of delivery, and one re-check of the listed findings, at no extra cost, if you send a fix commit within 14 days.</li>
           </ul>
@@ -168,26 +168,53 @@
     <section id="request" class="section" aria-labelledby="request-title">
       <div class="wrap-narrow">
         <div class="section-head center"><h2 id="request-title">Request a Contract Check</h2>
-          <p>Email us the details below. We aim to reply within 1 business day.</p></div>
-        <div class="card"><div class="card-body">
-          <p>Write to <a href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">support@solwhalelabs.com</a> with:</p>
-          <ul>
-            <li>The repository URL or the contract address (an EVM address or a Solana address), and the full 40-character commit hash. We work from published or customer-provided source code only.</li>
-            <li>The tier: Quick (49 USDC), Standard (149 USDC) or Custom (from 299 USDC, quoted).</li>
-            <li>The files to review (or &ldquo;everything under src/&rdquo;), what to leave out, the chain and language, and any deadline.</li>
-          </ul>
-          <p class="muted small">Never send private keys, seed phrases, API keys or passwords. Only send code that is published or that you have the right to share with us. We decline closed-source code we cannot access, scams and anything that needs keys or real funds. <a href="/contract-check/process/">What we decline</a>.</p>
-          <p class="actions"><a class="btn btn-primary" href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request">Request a check</a></p>
-          <details class="oc-terms-d cc-terms" open>
+          <p>Quick and Standard: fill in the form, then pay at checkout. Custom is quoted by email.</p></div>
+        <form id="cc-form" class="card oc-form" novalidate>
+          <div class="card-body">
+            <div class="oc-field">
+              <label for="cc-repo">Repository URL or contract address</label>
+              <input id="cc-repo" name="repo_or_address" type="text" maxlength="2048" required autocomplete="off" spellcheck="false" placeholder="https://github.com/you/project or 0x&hellip; or a Solana address" aria-describedby="cc-repo-help">
+              <p class="oc-help muted small" id="cc-repo-help">A https repository URL, an EVM address (0x plus 40 hex characters) or a Solana address. We work from published or customer-provided source code.</p>
+              <p class="oc-err" id="cc-repo-err" aria-live="polite"></p>
+            </div>
+            <fieldset class="oc-products" id="cc-tier-set"><legend>Tier</legend>
+              <label class="oc-product"><input type="radio" name="tier" value="quick" required><span class="oc-product-body"><strong>Quick</strong><span class="oc-price">49 USDC</span><span class="muted small">1 contract, up to about 300 lines. Within 48 hours.</span></span></label>
+              <label class="oc-product"><input type="radio" name="tier" value="standard"><span class="oc-product-body"><strong>Standard</strong><span class="oc-price">149 USDC</span><span class="muted small">Up to about 1,000 lines. 3 to 4 days.</span></span></label>
+            </fieldset>
+            <p class="oc-err" id="cc-tier-err" aria-live="polite"></p>
+            <p class="muted small">More than about 1,000 lines, several modules or a tight deadline? Custom (from 299 USDC) is quoted on request by email: <a href="mailto:hello@solwhalelabs.com?subject=Contract%20Check%20quote">hello@solwhalelabs.com</a>.</p>
+            <div class="oc-field">
+              <label for="cc-email">Contact email</label>
+              <input id="cc-email" name="contact_email" type="email" maxlength="254" required autocomplete="email" aria-describedby="cc-email-help">
+              <p class="oc-help muted small" id="cc-email-help">The report is sent here. We use it to deliver the report and to answer you.</p>
+              <p class="oc-err" id="cc-email-err" aria-live="polite"></p>
+            </div>
+            <div class="oc-field">
+              <label for="cc-notes">Notes and scope <span class="muted">(optional)</span></label>
+              <textarea id="cc-notes" name="notes" maxlength="4000" rows="5" aria-describedby="cc-notes-help"></textarea>
+              <p class="oc-help muted small" id="cc-notes-help">Please include the full 40-character commit hash, the files to review (or &ldquo;everything under src/&rdquo;), what to leave out, the chain and language, and any deadline. For a contract that is not in a published repo, tell us how to get the source. Never include wallet keys, seed phrases, API keys or passwords.</p>
+              <p class="oc-err" id="cc-notes-err" aria-live="polite"></p>
+            </div>
+            <p class="muted small" id="cc-cur-help">Pay in USDC on Solana. The payment session is valid for 24 hours.</p>
+            <details class="oc-terms-d cc-terms" open>
             <summary>Contract Check terms</summary>
             <ul id="cc-terms">
-              <li>Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm.</li>
-              <li>One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.</li>
-              <li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.</li>
-              <li>Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.</li>
-            </ul>
+                <li>Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm.</li>
+                <li>One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.</li>
+                <li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.</li>
+                <li>Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.</li>
+              </ul>
           </details>
-        </div></div>
+            <label class="oc-check"><input type="checkbox" id="cc-disclaimer" name="accept_disclaimer" required> <span>I accept the Contract Check terms above.</span></label>
+            <p class="oc-err" id="cc-disclaimer-err" aria-live="polite"></p>
+            <div class="oc-hp" aria-hidden="true"><label for="cc-website">Leave this empty</label><input id="cc-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+            <div class="swl-turnstile" id="cc-turnstile" hidden></div>
+            <button type="submit" class="btn btn-primary btn-big" id="cc-submit">Continue to checkout</button>
+            <p id="cc-msg" class="msg" role="status" aria-live="polite"></p>
+            <p class="muted small">Submit code that is published or that you have the right to share with us. We decline closed-source code we cannot access, scams and anything that needs keys or real funds. <a href="/contract-check/process/">What we decline</a>.</p>
+          </div>
+        </form>
+        <div id="swl-checkout" class="cc-checkout" data-mode="contract-check" data-api="https://api.solwhalelabs.com"></div>
       </div>
     </section>
 
@@ -295,6 +322,10 @@
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
 <!-- swl:footer:end -->
+<script src="/assets/checkout/qrcode.js"></script>
+<script src="/assets/checkout/order-form.js"></script>
+<script src="/assets/checkout/turnstile.js"></script>
+<script src="/contract-check/cc.js"></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

@@ -51,25 +51,56 @@ class ContractCheckPage(unittest.TestCase):
             self.assertIn(line.replace("\u2019", "'"), self.html)
         self.assertIn("<li>" + CC_LINE + "</li>", self.html)
 
-    def test_request_by_email_not_by_form(self):
-        # Report-removal pass (2 Dec): no order form and no order button until the CEO says the paid path is live.
+    def test_quick_and_standard_checkout_custom_by_email(self):
+        # 8 Dec 2026 (CEO): Quick and Standard are ordered and paid on the page (Solana Pay USDC, order Worker);
+        # Custom stays "quote on request" by email. No wallet-connect scripts, no registry box, no quote form.
         h = self.html
-        self.assertNotIn("<form", h)
-        self.assertNotIn("cc-form", h)
-        self.assertNotIn("cc-quote-form", h)
-        self.assertNotIn("/contract-check/cc.js", h)
-        self.assertNotIn("/assets/checkout/", h)
-        self.assertNotIn("turnstile", h.lower())
-        self.assertNotRegex(h, r"(?i)>\s*(order|buy|pay now|checkout)\b")
-        self.assertIn('href="mailto:support@solwhalelabs.com?subject=Contract%20Check%20request"', h)
-        self.assertIn(">Request a check<", h)
+        self.assertEqual(h.count("<form"), 1)
+        self.assertIn('id="cc-form"', h)
+        self.assertEqual(re.findall(r'name="tier" value="([a-z]+)"', h), ["quick", "standard"])
+        for src in ("/assets/checkout/qrcode.js", "/assets/checkout/order-form.js", "/assets/checkout/turnstile.js", "/contract-check/cc.js"):
+            self.assertEqual(h.count('<script src="%s"></script>' % src), 1, src)
+        for gone in ("wallet-pay", "cc-quote-form", "cc-optin", "cc-telegram", "SOL checkout"):
+            self.assertNotIn(gone, h)
+            self.assertNotIn(gone, self.js)
+        self.assertIn('<div id="swl-checkout" class="cc-checkout" data-mode="contract-check" data-api="https://api.solwhalelabs.com"></div>', h)
+        self.assertIn("Custom (from 299 USDC) is quoted on request by email", h)
+        self.assertIn('href="mailto:hello@solwhalelabs.com?subject=Contract%20Check%20quote"', h)
+        self.assertNotIn("Contract%20Check%20request", h)
+        self.assertIn('href="#request">Request a Contract Check</a>', h)
         self.assertIn("40-character commit", h)
         self.assertIn("written confirmation", (CC / "process" / "index.html").read_text())
+        self.assertIn("cc-form", (CC / "cc.js").read_text())
         for rel in ("process", "registry", "report-template", "sample-report"):
             page = (CC / rel / "index.html").read_text()
             self.assertNotIn("on-page", page, rel)
-            self.assertNotIn("request form", page, rel)
-            self.assertNotIn("at checkout", page, rel)
+            self.assertNotIn("request form</strong>", page, rel)
+
+    def test_checkout_pays_the_sales_address_in_usdc(self):
+        # The page never sets an address or an amount: the order Worker does, and order-form.js checks the answer
+        # against the Sales address and the USDC mint (config.json mirrors them).
+        of = (CC.parent / "assets" / "checkout" / "order-form.js").read_text()
+        self.assertIn('var SALES = "%s";' % SALES, of)
+        self.assertIn('var USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";', of)
+        self.assertEqual(self.cfg["recipient"], SALES)
+        for forbidden in ("recipient", "amount", "reference", "solana:"):
+            self.assertNotIn(forbidden, self.js)
+        self.assertNotIn(SALES, self.html)   # no address typed into the page copy
+        self.assertIn('O.post("/contract-check", body)', self.js)
+        self.assertIn('body.currency = "USDC"', self.js)
+
+    def test_no_tests_or_builds_claim(self):
+        # 8 Dec 2026 (CEO): a Contract Check is a static read; nothing may say we run, build or execute the code.
+        pages = [CC / "index.html", CC / "process" / "index.html", CC / "report-template" / "index.html",
+                 CC.parent / "terms" / "index.html"]
+        for pg in pages:
+            h = pg.read_text()
+            for bad in ("run the project", "open and build", "named commit builds", "Running the project", "extra local tests",
+                        "ran the tests", "on our own machines", "run tests on a live network"):
+                self.assertNotIn(bad, h, "%s: %s" % (pg.name, bad))
+        for pg in (CC / "index.html", CC / "process" / "index.html", CC.parent / "terms" / "index.html"):
+            self.assertRegex(pg.read_text(), r"(?i)static read", pg)
+            self.assertRegex(pg.read_text(), r"(?i)do(es)? not run, build or execute|not run, build or execute", pg)
 
     def test_labels_and_copy(self):
         h = self.html
@@ -113,7 +144,7 @@ class ContractCheckPage(unittest.TestCase):
         items = [
             "A line-by-line reading of the in-scope source code at the commit you name, by our review system, backed by standard analysis tools.",
             "Common vulnerability classes for the stack, such as access control, signer and account validation, reentrancy, arithmetic and rounding, oracle exposure visible in code, upgrade and initialisation mistakes, and unsafe admin powers.",
-            "Running the project's own tests, and a small number of extra local tests where useful, on our own machines with no access to live systems.",
+            "A static read of the code as written. We do not run, build or execute it or its tests, and we have no access to live systems.",
             "A written report with findings rated Critical, High, Medium, Low or Informational, each with location, impact and a recommended fix.",
             "One round of follow-up questions within 7 days of delivery, and one re-check of the listed findings, at no extra cost, if you send a fix commit within 14 days.",
         ]
@@ -123,7 +154,7 @@ class ContractCheckPage(unittest.TestCase):
         tsec = terms.split("<h3>What is covered</h3>", 1)[1].split("<h3>", 1)[0]
         for item in items:
             self.assertIn("<li>" + item + "</li>", tsec)
-        self.assertIn("We check that the named commit builds and that the in-scope files and line counts match the agreed scope, then read every in-scope file.", h)
+        self.assertIn("We check that the in-scope files and line counts match the agreed scope, then read every in-scope file. This is a static read: we do not run, build or execute your code.", h)
         self.assertIn("The line-by-line reading follows value flows, authority checks and external calls.", h)
         self.assertIn("For Solana programs it covers signer and owner checks, account validation, PDA seeds and bumps, CPI targets, and rent and close handling.", h)
         self.assertIn("For EVM contracts it covers access control, reentrancy, external-call handling, rounding and arithmetic, upgrade and initialisation, and signature and replay handling.", h)
@@ -135,13 +166,14 @@ class ContractCheckPage(unittest.TestCase):
         self.assertNotRegex(covers, r"(?i)no guarantee|not a full audit|\bbeta\b|\bAI\b|\bfree\b")
         self.assertNotRegex(covers, r"(?i)sol-shield|rugcheck|goplus|token.?sniffer")
 
-    def test_csp_is_self_only(self):
+    def test_csp_allows_only_the_order_service_and_turnstile(self):
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
-        self.assertIn("connect-src 'self' https://cloudflareinsights.com;", csp)
-        self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
-        self.assertIn("frame-src 'none';", csp)
-        self.assertNotIn("api.solwhalelabs.com", csp)
-        self.assertNotIn("challenges.cloudflare.com", csp)
+        self.assertIn("connect-src 'self' https://api.solwhalelabs.com https://cloudflareinsights.com;", csp)
+        self.assertIn("script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com;", csp)
+        self.assertIn("frame-src https://challenges.cloudflare.com;", csp)
+        self.assertIn("default-src 'none';", csp)
+        self.assertIn("form-action 'none'", csp)
+        self.assertNotIn("publicnode", csp.lower())   # no connected-wallet RPC on this page
         self.assertNotIn("PublicNode", self.html)
 
     def test_reviewed_by_is_always_a_visible_link(self):
@@ -232,7 +264,7 @@ class ContractCheckPage(unittest.TestCase):
             self.assertNotIn('value="SOL"', text)
         self.assertNotIn("A SOL amount", self.html)
         self.assertNotIn("wp-o-solnote", self.html)
-        self.assertIn('currency: "USDC"', self.js)
+        self.assertIn('body.currency = "USDC"', self.js)
         self.assertNotIn('radio("currency")', self.js)
         self.assertNotIn('radio("cq-currency")', self.js)
 
