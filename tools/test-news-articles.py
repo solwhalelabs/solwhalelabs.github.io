@@ -5,6 +5,9 @@ Run: python3 tools/test-news-articles.py"""
 import json, re, unittest
 from datetime import datetime
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 SITEMAP = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
@@ -30,8 +33,8 @@ class Articles(unittest.TestCase):
             self.assertIn('<a href="/news/%s/">' % slug, NEWS, slug)
             self.assertEqual(len(re.findall(r"not financial advice", t, re.I)), 1, slug)   # the footer line only
             low = t.lower()
-            for bad in ("gmail", "grok" + "bot"):
-                self.assertNotIn(bad, low, (slug, bad))
+            self.assertNotIn("gmail", low)
+            self.assertFalse(leak_ids.found(low, ("bot_name",)), slug)
             self.assertIn("rel=\"noopener noreferrer\">Hashnode</a>", t, slug)
             for m in re.finditer(r'<a href="(https?://[^"]+)"([^>]*)>', t.split('<main id="main">', 1)[1]):
                 if "solwhalelabs.com" not in m.group(1).split("/")[2]:

@@ -4,10 +4,8 @@
 Reproducible: python3 tools/build-og-images.py
 Optional contact sheet: python3 tools/build-og-images.py --sheet DIR
 
-Fonts come from the Marketing IG sample set (the same TTF paths named in
-/workspace/team/marketing/ig-visual-samples-20261206/src/build.py).
-The mascot is /workspace/team/marketing/logos/solwhalelabs-logo-512.png.
-Override with OG_FONT_DIR and OG_MASCOT if those paths move.
+Fonts come from the Marketing IG sample set. The folder with the TTF files is given in
+OG_FONT_DIR, and the mascot PNG in OG_MASCOT.
 
 Each image is navy #0B1020 with a soft teal glow, the mascot at about 30% of
 the image height (never stretched, recoloured or cropped), one headline in
@@ -30,8 +28,8 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib.instancer import instantiateVariableFont
 
 ROOT = Path(__file__).resolve().parent.parent
-FONT_DIR = Path(os.environ.get("OG_FONT_DIR", "/workspace/team/marketing/ig-visual-samples-20261206/src"))
-MASCOT_PATH = Path(os.environ.get("OG_MASCOT", "/workspace/team/marketing/logos/solwhalelabs-logo-512.png"))
+FONT_DIR = Path(os.environ.get("OG_FONT_DIR", ""))
+MASCOT_PATH = Path(os.environ.get("OG_MASCOT", ""))
 BRICO_VAR = FONT_DIR / "Bricolage.ttf"
 INTER_VAR = FONT_DIR / "Inter-VariableFont_opsz_wght.ttf"
 OUT_DIR = ROOT / "assets" / "og"

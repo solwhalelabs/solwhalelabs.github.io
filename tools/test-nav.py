@@ -7,6 +7,9 @@ import json
 import re
 import unittest
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 HEADER = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
@@ -84,10 +87,9 @@ class Footer(unittest.TestCase):
     def test_x_handle_is_solwhalelabs(self):
         # r9 (CEO 09:24): the X handle is @solwhalelabs; the old handle does not redirect, so it must not appear in anything served.
         self.assertIn('<li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs on X</a></li>', FOOTER)
-        old = "sks" + "1578"
         for p in ROOT.rglob("*"):
             if p.is_file() and p.suffix in (".html", ".json", ".xml", ".txt", ".js", ".md", ".webmanifest") and ".git" not in p.parts and "tools" not in p.parts:
-                self.assertNotIn(old, p.read_text(encoding="utf-8", errors="ignore"), p)
+                self.assertFalse(leak_ids.found(p.read_text(encoding="utf-8", errors="ignore"), ("old_handle",)), p)
         for page in ROOT.rglob("index.html"):
             t = page.read_text(encoding="utf-8")
             if 'name="twitter:site"' in t:

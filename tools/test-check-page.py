@@ -5,13 +5,17 @@ Engine behaviour is covered by tools/test-check.js. Run: python3 tools/test-chec
 import re
 import unittest
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "check" / "index.html").read_text(encoding="utf-8")
 METHOD = (ROOT / "check" / "method" / "index.html").read_text(encoding="utf-8")
 FILES = ["check/index.html", "check/method/index.html", "check/app.js"] + sorted("assets/check/" + p.name for p in (ROOT / "assets" / "check").iterdir())
 BANNED = re.compile(r"\b(free|public|internal|proprietary|private|exclusive|insider|coming soon|safe|safety|safely|verified|score|scores|profit\w*|guarantee\w*|audit\w*|beta|signals?|usually|fails safe)\b", re.I)
-NAMES = re.compile("|".join(["Jo" + "seph", r"\bWa" + r"rd\b", "ward" + "joe", "sks" + "1578", "gmail", "58av" + "4qa1", "grok" + "bot"]), re.I)
+NAMES = leak_ids.NameCheck()
+GMAIL = "gmail"
 
 
 def text_of(rel, src):
@@ -131,6 +135,7 @@ class Wording(unittest.TestCase):
         for rel in FILES:
             src = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIsNone(NAMES.search(src), rel)
+            self.assertNotIn(GMAIL, src.lower(), rel)
             txt = text_of(rel, src)
             m = BANNED.search(txt) or re.search(r"\bAI\b", txt)
             self.assertIsNone(m, "%s: %r" % (rel, m and m.group(0)))

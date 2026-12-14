@@ -2,6 +2,9 @@
 """/work/ (Our work) and the home "Built in the open" strip. Run: python3 tools/test-work.py"""
 import re, struct, unittest
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 from html import unescape
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -86,8 +89,8 @@ class WorkPage(unittest.TestCase):
         text = visible(self.main)
         m = BANNED.search(text)
         self.assertIsNone(m, m and m.group(0))
-        for bad in ("github.com/" + "sks" + "1578", "gmail", "grok" + "bot", "58av" + "4qa1", "/workspace/", "/home/box"):
-            self.assertNotIn(bad.lower(), self.html.lower(), bad)
+        self.assertNotIn("gmail", self.html.lower())
+        self.assertFalse(leak_ids.found(self.html, ("old_handle", "bot_name", "old_address", "box_workspace", "box_home")))
         self.assertIn('href="/how-we-built-it/"', self.main)
         self.assertIn('href="/contract-check/registry/"', self.main)
         self.assertIn('href="/contract-check/sample-report/"', self.main)

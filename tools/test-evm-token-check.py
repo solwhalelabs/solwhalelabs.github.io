@@ -5,6 +5,9 @@ with chain id 8453 and a recorded fixture). Update both together when the tool c
 Run: python3 tools/test-evm-token-check.py"""
 import html, json, re, unittest
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "evm-token-check" / "index.html").read_text(encoding="utf-8")
@@ -61,8 +64,8 @@ class EvmTokenCheck(unittest.TestCase):
         for s in (main_text(), meta):
             self.assertIsNone(BANNED.search(s), BANNED.search(s) and BANNED.search(s).group(0))
         self.assertNotIn("financial advice", main_text().lower())
-        for bad in ("gmail", "grok" + "bot"):
-            self.assertNotIn(bad, PAGE.lower())
+        self.assertNotIn("gmail", PAGE.lower())
+        self.assertFalse(leak_ids.found(PAGE, ("bot_name",)))
 
     def test_in_sitemap_and_linked(self):
         self.assertIn("<loc>%s</loc>" % URL, (ROOT / "sitemap.xml").read_text(encoding="utf-8"))

@@ -4,6 +4,9 @@ the live order page https://solwhalelabs.com/solwhale-watch-pay/ (prices are als
 Run: python3 tools/test-whale-tracker.py"""
 import html, json, re, unittest
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "solana-whale-tracker" / "index.html").read_text(encoding="utf-8")
@@ -88,8 +91,8 @@ class WhaleTracker(unittest.TestCase):
             self.assertIsNone(BANNED.search(s), BANNED.search(s) and BANNED.search(s).group(0))
         self.assertNotIn("financial advice", main.lower())   # the footer carries the one disclaimer
         low = PAGE.lower()
-        for bad in ("gmail", "grok" + "bot"):
-            self.assertNotIn(bad, low)
+        self.assertNotIn("gmail", low)
+        self.assertFalse(leak_ids.found(low, ("bot_name",)))
 
     def test_in_sitemap_and_linked(self):
         self.assertIn("<loc>%s</loc>" % URL, (ROOT / "sitemap.xml").read_text(encoding="utf-8"))

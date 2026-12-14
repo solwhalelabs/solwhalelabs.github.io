@@ -4,6 +4,9 @@ News in the Company menu, the footer and sitemap.xml; meta/OG/Twitter title and 
 import html, re, unittest
 from datetime import date
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = (ROOT / "news" / "index.html").read_text(encoding="utf-8")
@@ -55,9 +58,7 @@ class News(unittest.TestCase):
         meta = " ".join(re.findall(r'<meta (?:name|property)="(?:description|og:description|twitter:description|og:title|twitter:title)" content="([^"]*)"', PAGE))
         for s in (text, meta):
             self.assertIsNone(re.search(r"\b(AI|bots?|beta|free|public|internal|proprietary|private|exclusive|insider|coming soon|safe|safety|verified|score|profit|guarantee\w*|pending|won|winner)\b", s, re.I), s)
-        old = "sks" + "1578"
-        for bad in (old, "grok" + "bot", "58av" + "4qa1"):
-            self.assertNotIn(bad.lower(), PAGE.lower())
+        self.assertFalse(leak_ids.found(PAGE, ("old_handle", "bot_name", "old_address")))
 
 
 if __name__ == "__main__":

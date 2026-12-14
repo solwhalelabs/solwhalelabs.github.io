@@ -2,6 +2,9 @@
 """Checks for /ecosystem/, /sources/ and /roadmap/. Run: python3 tools/test-eco-pages.py"""
 import json, re, unittest
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 SITEMAP = ROOT / "sitemap.xml"
@@ -78,8 +81,7 @@ class EcoPages(unittest.TestCase):
                 body = re.sub(r"\bprivate keys?\b", "", body, flags=re.I)
                 m = BANNED.search(body)
                 self.assertIsNone(m, m and m.group(0))
-                self.assertNotIn("/workspace/", html)
-                self.assertNotIn("/home/box", html)
+                self.assertFalse(leak_ids.found(html, ("box_workspace", "box_home")))
                 self.assertNotIn("coming soon", html.lower())
                 self.assertNotIn("in development", html.lower())
 

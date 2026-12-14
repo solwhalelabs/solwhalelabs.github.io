@@ -2,6 +2,9 @@
 """Checks for /terminal/. Run: python3 tools/test-terminal.py"""
 import json, re, unittest
 from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import leak_ids
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGE = ROOT / "terminal" / "index.html"
@@ -87,7 +90,7 @@ class TerminalPage(unittest.TestCase):
         body = visible(self.html)
         m = BANNED.search(body)
         self.assertIsNone(m, m and m.group(0))
-        self.assertNotIn("/workspace/", self.html)
+        self.assertFalse(leak_ids.found(self.html, ("box_workspace",)))
         self.assertNotIn("coming soon", self.html.lower())
         self.assertNotIn("risk rating", self.html.lower())
         self.assertNotIn("score", self.html.lower())
