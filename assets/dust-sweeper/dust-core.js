@@ -1,4 +1,4 @@
-/*! SolWhale Dust Sweeper core v1.0.0 (MIT, SolWhale Labs). Hand-written, no third-party code.
+/*! SolWhale Dust Sweeper core v1.0.0 (MIT, SolWhale Labs). Uses no third-party libraries.
  *
  * Pure functions, no network, no wallet:
  *   - classify token accounts (what can be closed: empty accounts only; what is disabled and why),
@@ -12,7 +12,7 @@
  *   - decode a built message again and check it against an instruction allow-list before any
  *     wallet prompt: rent always goes back to the owner, and the ONLY other destination allowed is the
  *     Sales address below, for exactly the computed fee (never more than 5% of the rent being returned).
- * The base58 / message / PDA helpers follow assets/checkout/wallet-pay-core.js (same author, MIT).
+ * The base58 / message / PDA helpers follow assets/checkout/wallet-pay-core.js (an earlier SolWhale Labs file, MIT).
  */
 (function (root, factory) {
   "use strict";

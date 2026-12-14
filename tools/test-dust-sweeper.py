@@ -58,11 +58,11 @@ class DustSweeperPage(unittest.TestCase):
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js", "/assets/sw-register.js",
                            "/assets/ui.js?v=u1", "/assets/tip/tip-modal.js?v=t2",
-                           "/assets/dust-sweeper/dust-core.js?v=ds8",
-                           "/assets/dust-sweeper/dust-rpc.js?v=ds6",
+                           "/assets/dust-sweeper/dust-core.js?v=ds9",
+                           "/assets/dust-sweeper/dust-rpc.js?v=ds7",
                            "/assets/wallet-detect.js?v=wd1",
-                           "/assets/dust-sweeper/dust-wallet.js?v=ds6",
-                           "/assets/dust-sweeper/dust-app.js?v=ds12"])
+                           "/assets/dust-sweeper/dust-wallet.js?v=ds7",
+                           "/assets/dust-sweeper/dust-app.js?v=ds13"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -237,6 +237,31 @@ class DustSweeperPage(unittest.TestCase):
         app = self.js["dust-app.js"]
         self.assertIn("if (res.fallback) return QUICK_NOTE", app)
         self.assertIn("ds-proxy", app)
+
+    def test_polish_a(self):
+        # Honest provenance: no "hand-written" claim in any file header (the code is written and reviewed with AI tools).
+        for n, src in self.js.items():
+            head = src.split("*/", 1)[0]
+            self.assertNotRegex(head, r"(?i)hand-written", n)
+            self.assertIn("Uses no third-party libraries.", head, n)
+        self.assertNotIn("Helius", self.js["dust-rpc.js"])      # not even in a comment of the public file
+        app = self.js["dust-app.js"]
+        # "Tick all" says what it ticks and flips to "Untick all"
+        self.assertIn('allOn ? "Untick all" : "Tick all"', app)
+        self.assertIn('setAttribute("aria-label"', app)
+        # a failed test-run is explained in plain words; the raw error stays in the details block
+        self.assertNotIn('"Test-run failed: " + JSON.stringify', app)
+        self.assertIn("The test-run failed, so this transaction can't be signed. Nothing was sent.", app)
+        # nothing closed => the heading does not say "Accounts closed"
+        self.assertIn('results.length ? "Accounts closed" : "Nothing was closed"', app)
+        # focus moves to the new section heading for keyboard and screen-reader users
+        for h in ("ds-results-h", "ds-sim-h", "ds-done-h"):
+            self.assertIn('<h2 id="%s" tabindex="-1">' % h, self.html)
+            self.assertIn('$("%s").focus({ preventScroll: true })' % h, app)
+        # older accounts can hold more than 0.0015 SOL
+        self.assertIn("Older accounts and accounts with extra token extensions can hold more; each row in the scan shows what that account returns.", visible(self.html))
+        sm = (ROOT / "sitemap.xml").read_text()
+        self.assertRegex(sm, r"<loc>https://solwhalelabs.com/dust-sweeper/</loc><lastmod>2026-12-1[4-9]</lastmod>")
 
     def test_json_ld(self):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html)

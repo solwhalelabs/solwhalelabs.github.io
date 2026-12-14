@@ -150,7 +150,7 @@
 
 <section class="section ds-section" id="ds-results" aria-labelledby="ds-results-h" hidden>
   <div class="wrap wrap-narrow">
-    <h2 id="ds-results-h">What you can reclaim</h2>
+    <h2 id="ds-results-h" tabindex="-1">What you can reclaim</h2>
     <div class="ds-figure" id="ds-figure"></div>
     <p class="fine ds-coverage" id="ds-coverage" hidden></p>
     <div id="ds-groups"></div>
@@ -170,7 +170,7 @@
 
 <section class="section ds-section" id="ds-sim" aria-labelledby="ds-sim-h" hidden>
   <div class="wrap wrap-narrow">
-    <h2 id="ds-sim-h">Test-run results</h2>
+    <h2 id="ds-sim-h" tabindex="-1">Test-run results</h2>
     <p>Each transaction ran against the current chain state. Nothing is signed or sent yet.</p>
     <ol class="ds-txlist" id="ds-simlist"></ol>
     <p class="ds-sum-line ds-sign-split" id="ds-sign-split" hidden></p>
@@ -183,7 +183,7 @@
 
 <section class="section ds-section" id="ds-done" aria-labelledby="ds-done-h" hidden>
   <div class="wrap wrap-narrow">
-    <h2 id="ds-done-h">Accounts closed</h2>
+    <h2 id="ds-done-h" tabindex="-1">Accounts closed</h2>
     <div class="ds-figure" id="ds-done-figure"></div>
     <ol class="ds-txlist" id="ds-donelist"></ol>
     <div class="ds-actions">
@@ -205,7 +205,7 @@
       <li>We keep 5% of the SOL each account returns, you keep 95%, same transaction.</li>
       <li>The fee is sent to SolWhale Labs in the same transaction as the closes. If a close does not go through, the whole transaction fails and our 5% is not taken; the Solana network fee still applies.</li>
       <li>Each transaction also pays the Solana network fee, about 0.000005 SOL.</li>
-      <li>A standard token account holds about 0.0015 SOL. Accounts with extra token extensions can need more.</li>
+      <li>A standard token account holds about 0.0015 SOL. Older accounts and accounts with extra token extensions can hold more; each row in the scan shows what that account returns.</li>
     </ul>
     <div class="next-step">
       <p>Ready to see what your wallet holds?</p>
@@ -313,11 +313,11 @@
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
 <!-- swl:footer:end -->
-<script src="/assets/dust-sweeper/dust-core.js?v=ds8" defer></script>
-<script src="/assets/dust-sweeper/dust-rpc.js?v=ds6" defer></script>
+<script src="/assets/dust-sweeper/dust-core.js?v=ds9" defer></script>
+<script src="/assets/dust-sweeper/dust-rpc.js?v=ds7" defer></script>
 <script src="/assets/wallet-detect.js?v=wd1" defer></script>
-<script src="/assets/dust-sweeper/dust-wallet.js?v=ds6" defer></script>
-<script src="/assets/dust-sweeper/dust-app.js?v=ds12" defer></script>
+<script src="/assets/dust-sweeper/dust-wallet.js?v=ds7" defer></script>
+<script src="/assets/dust-sweeper/dust-app.js?v=ds13" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

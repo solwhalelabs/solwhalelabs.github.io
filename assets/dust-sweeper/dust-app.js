@@ -1,4 +1,4 @@
-/*! SolWhale Dust Sweeper page v1.0.0 (MIT, SolWhale Labs). Hand-written, no third-party code.
+/*! SolWhale Dust Sweeper page v1.0.0 (MIT, SolWhale Labs). Uses no third-party libraries.
  * Flow: scan -> choose -> review the fee line -> simulate every transaction -> sign one at a time in the
  * visitor's own wallet -> confirm. All rules live in dust-core.js; chain reads in dust-rpc.js.
  */
@@ -46,7 +46,7 @@
       state.scan = res; state.sel = C.defaultSelection(res.items);
       status(res.items.length ? "" : "No token accounts found for " + short(owner) + ".");
       render();
-      $("ds-results-h").scrollIntoView({ block: "start" });
+      $("ds-results-h").scrollIntoView({ block: "start" }); $("ds-results-h").focus({ preventScroll: true });
     }, function (e) {
       status((e && e.name === "DustError" && /RPC URL/.test(e.message)) ? e.message
         : "The scan didn't finish, so nothing is shown. Try again in a minute." + (state.ep && state.ep.custom ? " If you entered your own address under Advanced, check it." : ""), "err");
@@ -93,9 +93,11 @@
       var lg = el("legend", null, g[1] + " (" + rows.length + ")"); fs.appendChild(lg);
       fs.appendChild(el("p", "ds-group-note", g[2]));
       if (rows.some(function (r) { return r.closable; })) {
-        var all = el("button", "linkish ds-all", "Tick all"); all.type = "button";
+        var allOn = rows.filter(function (r) { return r.closable; }).every(function (r) { return state.sel[r.pubkey]; });
+        var all = el("button", "linkish ds-all", allOn ? "Untick all" : "Tick all"); all.type = "button";
+        all.setAttribute("aria-label", (allOn ? "Untick all " : "Tick all ") + g[1].toLowerCase());
         all.addEventListener("click", function () {
-          var on = !rows.filter(function (r) { return r.closable; }).every(function (r) { return state.sel[r.pubkey]; });
+          var on = !allOn;
           rows.forEach(function (r) { if (r.closable) { if (on) state.sel[r.pubkey] = true; else delete state.sel[r.pubkey]; } });
           render();
         });
@@ -206,8 +208,8 @@
       li.appendChild(el("span", null, "You receive " + sol(tx.fee.net) + " (SOL recovered " + sol(tx.fee.gross) + (tx.fee.fee > 0n ? ", our 5% " + sol(tx.fee.fee) : ", our 5%: " + (tx.fee.skipped ? "waived" : "none")) + ")."));
       if (tx.sim.err) {
         ok = false;
-        li.appendChild(el("span", "ds-inline-err", "Test-run failed: " + JSON.stringify(tx.sim.err)));
-        var logs = el("pre", "ds-logs", tx.sim.logs.slice(-6).join("\n")); li.appendChild(logs);
+        li.appendChild(el("span", "ds-inline-err", "The test-run failed, so this transaction can't be signed. Nothing was sent. The technical details are below."));
+        var logs = el("pre", "ds-logs", ["Error: " + JSON.stringify(tx.sim.err)].concat(tx.sim.logs.slice(-6)).join("\n")); li.appendChild(logs);
       } else {
         li.appendChild(el("span", "ds-ok", "Test-run OK" + (tx.sim.ownerDelta !== null ? ": your wallet " + (tx.sim.ownerDelta >= 0n ? "+" : "") + sol(tx.sim.ownerDelta) + " after the network fee" : "") +
           (tx.sim.unitsConsumed ? " \u00b7 " + tx.sim.unitsConsumed + " compute units" : "") + "."));
@@ -217,7 +219,7 @@
     show("ds-sim", true);
     $("ds-sign").disabled = !ok;
     $("ds-sign").textContent = ok ? (state.built.length > 1 ? "Sign and close (" + state.built.length + " transactions)" : "Sign and close") : "Fix the failed transaction first";
-    $("ds-sim-h").scrollIntoView({ block: "start" });
+    $("ds-sim-h").scrollIntoView({ block: "start" }); $("ds-sim-h").focus({ preventScroll: true });
   }
 
   // ---- sign one at a time ----
@@ -249,6 +251,7 @@
   function renderDone(results, err) {
     show("ds-done", true);
     var got = 0n, fee = 0n, skipped = false; results.forEach(function (x) { got += x.tx.fee.net; fee += x.tx.fee.fee; if (x.tx.fee.skipped) skipped = true; });
+    $("ds-done-h").textContent = results.length ? "Accounts closed" : "Nothing was closed";
     var fig = $("ds-done-figure"); fig.textContent = "";
     fig.appendChild(el("span", "ds-figure-k", results.length ? "Back in your wallet" : "Nothing was closed"));
     fig.appendChild(el("strong", "ds-figure-v", sol(got)));
@@ -269,7 +272,7 @@
       list.appendChild(li2);
     }
     show("ds-sim", false); show("ds-summary", false);
-    $("ds-done-h").scrollIntoView({ block: "start" });
+    $("ds-done-h").scrollIntoView({ block: "start" }); $("ds-done-h").focus({ preventScroll: true });
   }
 
   // ---- inputs ----

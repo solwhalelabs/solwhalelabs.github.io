@@ -1,4 +1,4 @@
-/*! SolWhale Dust Sweeper chain reads v1.0.0 (MIT, SolWhale Labs). Hand-written, no third-party code.
+/*! SolWhale Dust Sweeper chain reads v1.0.0 (MIT, SolWhale Labs). Uses no third-party libraries.
  *
  * Read calls to one Solana RPC endpoint from the browser (PublicNode on mainnet by default), plus
  * simulateTransaction, sendTransaction (only on the signTransaction wallet path) and status polling.
@@ -16,7 +16,7 @@
   "use strict";
 
   // Full-scan service: the SolWhale order worker's read-only proxy (POST /rpc/scan), which forwards only
-  // getTokenAccountsByOwner (Token, Token-2022) and getMultipleAccounts to Helius with its server-side key.
+  // getTokenAccountsByOwner (Token, Token-2022) and getMultipleAccounts to a Solana RPC provider with a server-side key.
   // The one place this URL is set. It accepts only the solwhalelabs.com and swl-preview.pages.dev origins.
   var SCAN_PROXY = "https://api.solwhalelabs.com/rpc/scan";
   var SCAN_PROXY_CHUNK = 100;     // the proxy accepts up to 100 accounts per getMultipleAccounts

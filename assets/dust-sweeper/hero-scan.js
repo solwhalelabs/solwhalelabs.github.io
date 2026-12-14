@@ -1,4 +1,4 @@
-/*! SolWhale Dust Sweeper home scan v1.0.0 (MIT, SolWhale Labs). Hand-written, no third-party code.
+/*! SolWhale Dust Sweeper home scan v1.0.0 (MIT, SolWhale Labs). Uses no third-party libraries.
  * Drop-in for the home page hero. Needs dust-core.js, dust-rpc.js and dust-wallet.js loaded first, and
  * one container:  <div class="dsh" id="swl-hero-scan" data-href="/dust-sweeper/"></div>
  * "Scan my wallet" connects the wallet (header picker), then runs a read-only scan (the same SWLDustRpc.scan

@@ -1,4 +1,4 @@
-/*! SolWhale Dust Sweeper wallet bridge 1.1.0 (MIT, SolWhale Labs). Hand-written, no third-party code.
+/*! SolWhale Dust Sweeper wallet bridge 1.1.0 (MIT, SolWhale Labs). Uses no third-party libraries.
  *
  * Connects through the site header wallet (window.SWLWallet from /assets/wallet.js: Phantom, Solflare,
  * Backpack and any Wallet Standard wallet), and asks that wallet to sign ONE transaction at a time:
