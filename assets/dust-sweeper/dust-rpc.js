@@ -261,13 +261,14 @@
   }
   // "You receive X SOL": rent from every empty token account that can be closed (including empty wrapped SOL).
   function totals(items) {
-    var emptyRent = 0n, emptyCount = 0, dustRent = 0n, dustCount = 0;
+    var emptyRent = 0n, emptyCount = 0, dustRent = 0n, dustCount = 0, harvestCount = 0;
     items.forEach(function (it) {
       if (!it.closable) return;
+      if (it.needsHarvest) harvestCount++;
       if (!it.needsBurn && !(it.isNative && it.amountRaw > 0n)) { emptyRent += it.lamports; emptyCount++; }
       else if (it.group === "dust") { dustRent += it.lamports; dustCount++; }
     });
-    return { emptyRent: emptyRent, emptyCount: emptyCount, dustRent: dustRent, dustCount: dustCount };
+    return { emptyRent: emptyRent, emptyCount: emptyCount, dustRent: dustRent, dustCount: dustCount, harvestCount: harvestCount };
   }
 
   // simulateTransaction with signature checks off and a fresh blockhash; also reads the owner's and Sales' balances after.

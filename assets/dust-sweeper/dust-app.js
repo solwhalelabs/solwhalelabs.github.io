@@ -8,7 +8,7 @@
   if (!C || !R || !W) return;
   var $ = function (id) { return document.getElementById(id); };
   var cluster = R.clusterFromSearch(location.search);
-  var state = { scan: null, owner: null, mode: null, sel: {}, built: null, busy: false, salesSnap: null };
+  var state = { scan: null, owner: null, mode: null, shared: false, sel: {}, built: null, busy: false, salesSnap: null };
 
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; }
   function short(a) { return a ? a.slice(0, 4) + "\u2026" + a.slice(-4) : ""; }
@@ -31,9 +31,10 @@
   }
 
   // ---- scan ----
-  function runScan(owner, mode) {
+  // shared: opened from a read-only share link. A shared view never builds, test-runs or signs anything.
+  function runScan(owner, mode, shared) {
     if (state.busy) return;
-    state.busy = true; state.owner = owner; state.mode = mode; state.built = null;
+    state.busy = true; state.owner = owner; state.mode = mode; state.shared = !!shared; state.built = null;
     ["ds-results", "ds-summary", "ds-sim", "ds-done"].forEach(function (id) { show(id, false); });
     var ep; try { ep = endpoint(); } catch (e) { state.busy = false; status(e.message, "err"); return; }
     state.ep = ep;
@@ -65,7 +66,7 @@
   }
 
   var GROUPS = [
-    ["empty", "Empty accounts", "No tokens left. The SOL locked in each one goes back to your wallet, less our 5%."],
+    ["empty", "Empty accounts", "No tokens left. The SOL locked in each one goes back to the wallet that owns it, less our 5%."],
     ["wsol", "Wrapped SOL", "Accounts that still hold wrapped SOL are listed here. They aren't closed on this page."],
     ["balance", "Accounts that still hold tokens", "These accounts still have a balance, so they can't be closed here. Send or swap the tokens first, or leave them."],
     ["nft", "NFTs", "Shown for completeness. NFTs aren't closed here."],
@@ -76,7 +77,10 @@
     show("ds-results", true);
     var t = res.totals, fig = $("ds-figure"); fig.textContent = "";
     var fee0 = C.feeOnRent(t.emptyRent), net0 = t.emptyRent - fee0;
-    fig.appendChild(el("span", "ds-figure-k", "You receive"));
+    var sh = $("ds-shared");
+    sh.hidden = !state.shared;
+    if (state.shared) sh.textContent = "You're viewing a shared, read-only scan of " + short(state.owner) + ". Nothing can be signed from this link. To close accounts in your own wallet, use Scan my wallet at the top of the page.";
+    fig.appendChild(el("span", "ds-figure-k", state.mode === "wallet" ? "You receive" : "The owner would receive"));
     fig.appendChild(el("strong", "ds-figure-v", sol(net0)));
     var sub = "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s");
     if (res.solUsd && net0 > 0n) sub += " \u00b7 about $" + (Number(C.lamportsToSol(net0)) * res.solUsd).toFixed(2);
@@ -85,6 +89,8 @@
     var cov = $("ds-coverage");
     cov.hidden = false; cov.className = "fine ds-coverage" + (res.full ? " ds-cov-full" : " ds-cov-quick");
     cov.textContent = coverageText(res);
+    renderScanSummary(res);
+    renderShare();
     var host = $("ds-groups"); host.textContent = "";
     GROUPS.forEach(function (g) {
       var rows = res.items.filter(function (it) { return it.group === g[0]; });
@@ -92,7 +98,7 @@
       var fs = el("fieldset", "ds-group ds-group-" + g[0]);
       var lg = el("legend", null, g[1] + " (" + rows.length + ")"); fs.appendChild(lg);
       fs.appendChild(el("p", "ds-group-note", g[2]));
-      if (rows.some(function (r) { return r.closable; })) {
+      if (!state.shared && rows.some(function (r) { return r.closable; })) {
         var allOn = rows.filter(function (r) { return r.closable; }).every(function (r) { return state.sel[r.pubkey]; });
         var all = el("button", "linkish ds-all", allOn ? "Untick all" : "Tick all"); all.type = "button";
         all.setAttribute("aria-label", (allOn ? "Untick all " : "Tick all ") + g[1].toLowerCase());
@@ -109,10 +115,54 @@
     });
     renderSummary();
   }
+  // ---- scan summary and read-only share link ----
+  function renderScanSummary(res) {
+    var box = $("ds-scan-summary"), dl = $("ds-scan-summary-dl"); dl.textContent = "";
+    var s = C.scanSummary(res.items, state.owner, res.salesLamports, res.rentFloor);
+    state.summary = s;
+    function pair(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
+    var you = state.mode === "wallet" ? "You would receive" : "The owner would receive";
+    pair("Token accounts found", String(s.found));
+    pair("Empty and closable", String(s.empty));
+    if (s.withTokens) pair("Still hold tokens", String(s.withTokens) + " (not closed here)");
+    if (s.wrappedSol) pair("Hold wrapped SOL", String(s.wrappedSol) + " (not closed here)");
+    if (s.nfts) pair("NFTs", String(s.nfts) + " (not closed here)");
+    if (s.other) pair("Can't be closed here", String(s.other));
+    if (s.empty) {
+      pair("SOL recovered if all " + s.empty + " are closed", sol(s.gross));
+      pair("Our 5%", s.fee > 0n ? sol(s.fee) : s.skipped ? "waived" : "none");
+      pair(you, sol(s.net));
+      pair("Transactions", String(s.txCount));
+    }
+    if (s.needHarvest) pair("Extra step", s.needHarvest + " account" + (s.needHarvest === 1 ? "" : "s") + " first send the token issuer's withheld fees to the token's own account");
+    $("ds-scan-summary-note").textContent = s.empty ? "This is a scan. Nothing has been closed yet." : "Nothing to close in this scan.";
+    box.hidden = false;
+  }
+  function shareBase() { return location.origin + location.pathname + (cluster !== "mainnet" ? "?cluster=" + cluster : ""); }
+  function renderShare() {
+    var panel = $("ds-share");
+    if (!state.owner) { panel.hidden = true; return; }
+    $("ds-share-url").value = C.viewLink(shareBase(), state.owner);
+    $("ds-share-msg").textContent = "";
+    panel.hidden = false;
+  }
+  function copyText(text, input, okMsg) {
+    var msg = $("ds-share-msg");
+    function manual() { if (input) { input.focus(); input.select(); } msg.textContent = "Select and copy it from the box."; }
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { msg.textContent = okMsg; }, manual);
+    else manual();
+  }
+  $("ds-share-copy").addEventListener("click", function () { copyText($("ds-share-url").value, $("ds-share-url"), "Link copied."); });
+  $("ds-summary-copy").addEventListener("click", function () {
+    if (!state.summary) return;
+    var tmp = $("ds-share-url");   // selectable fallback target
+    copyText(C.scanSummaryText(state.summary, short(state.owner)), tmp, "Summary copied.");
+  });
+
   function row(it) {
     var li = el("li", "ds-row" + (it.closable ? "" : " ds-row-off"));
     var id = "ds-r-" + it.pubkey;
-    var cb = el("input"); cb.type = "checkbox"; cb.id = id; cb.disabled = !it.closable; cb.checked = !!state.sel[it.pubkey];
+    var cb = el("input"); cb.type = "checkbox"; cb.id = id; cb.disabled = !it.closable || state.shared; cb.checked = !state.shared && !!state.sel[it.pubkey];
     cb.addEventListener("change", function () { if (cb.checked) state.sel[it.pubkey] = true; else delete state.sel[it.pubkey]; render(); });
     var lab = el("label", "ds-row-main"); lab.htmlFor = id;
     var name = C.displaySymbol(it) || it.name || short(it.mint);   // a lookalike symbol says "(not the real X)"
@@ -120,6 +170,7 @@
     top.appendChild(el("span", "ds-row-name", name));
     if (it.name && it.symbol && it.name !== it.symbol) top.appendChild(el("span", "ds-row-sub", it.name));
     if (it.program === C.PROGRAMS.TOKEN_2022) top.appendChild(el("span", "ds-tag", "Token-2022"));
+    if (it.needsHarvest) top.appendChild(el("span", "ds-tag", "Withheld fees"));
     lab.appendChild(top);
     var meta = el("span", "ds-row-meta");
     var amt = it.amountRaw === 0n ? "Empty" : it.ui + (it.symbol ? " " + it.symbol : "");
@@ -128,6 +179,7 @@
     meta.textContent = amt + val + (it.closable ? " \u00b7 returns " + sol(it.lamports) : "");
     lab.appendChild(meta);
     if (it.disabledReason) lab.appendChild(el("span", "ds-row-why", it.disabledReason));
+    if (it.note) lab.appendChild(el("span", "ds-row-note", it.note));
     var link = el("span", "ds-row-addr", "Account " + short(it.pubkey) + " \u00b7 mint " + short(it.mint));
     lab.appendChild(link);
     li.appendChild(cb); li.appendChild(lab);
@@ -136,6 +188,7 @@
   function selected() { return state.scan ? state.scan.items.filter(function (it) { return it.closable && state.sel[it.pubkey]; }) : []; }
 
   function renderSummary() {
+    if (state.shared) { show("ds-summary", false); show("ds-sim", false); state.built = null; return; }
     var items = selected();
     show("ds-summary", true); show("ds-sim", false); state.built = null;
     var box = $("ds-sum"); box.textContent = "";
@@ -150,6 +203,8 @@
     var dl = el("dl", "ds-dl");
     function pair(k, v) { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); }
     pair("Accounts to close", String(items.length));
+    var hv = items.filter(function (it) { return it.needsHarvest; }).length;
+    if (hv) pair("Extra step", hv + " account" + (hv === 1 ? "" : "s") + " first send the token issuer's withheld fees to the token's own account (not to you, not to us)");
     pair("SOL recovered", sol(gross));
     pair("Our 5%", fee > 0n ? sol(fee) + ", sent to SolWhale Labs in the same transaction" : skipped ? "waived" : "none");
     pair("You receive", sol(net) + (fee > 0n ? " (95%)" : ""));
@@ -175,6 +230,7 @@
     });
   }
   function checkAll() {
+    if (state.shared) return;
     if (state.mode !== "wallet") { connectAndScan(); return; }
     if (state.busy) return;
     var addr = W.address();
@@ -205,6 +261,8 @@
     state.built.forEach(function (tx, i) {
       var li = el("li", "ds-tx " + (tx.sim.err ? "bad" : "good"));
       li.appendChild(el("strong", null, "Transaction " + (i + 1) + " of " + state.built.length + ": closes " + tx.items.length + " account" + (tx.items.length === 1 ? "" : "s")));
+      var hvn = tx.items.filter(function (it) { return it.needsHarvest; }).length;
+      if (hvn) li.appendChild(el("span", "fine", "Includes a step that sends the token issuer's withheld fees for " + hvn + " account" + (hvn === 1 ? "" : "s") + " to the token's own account before closing."));
       li.appendChild(el("span", null, "You receive " + sol(tx.fee.net) + " (SOL recovered " + sol(tx.fee.gross) + (tx.fee.fee > 0n ? ", our 5% " + sol(tx.fee.fee) : ", our 5%: " + (tx.fee.skipped ? "waived" : "none")) + ")."));
       if (tx.sim.err) {
         ok = false;
@@ -224,6 +282,7 @@
 
   // ---- sign one at a time ----
   function signAll() {
+    if (state.shared) return;
     if (state.busy || !state.built) return;
     var r = rpc(), ep = r.endpoint, owner = state.owner, results = [];
     if (W.address() !== owner) { status("The connected wallet changed. Scan again.", "err"); return; }
@@ -313,7 +372,7 @@
   $("ds-addr").addEventListener("input", function () { $("ds-addr-msg").hidden = true; });
   $("ds-check").addEventListener("click", checkAll);
   $("ds-sign").addEventListener("click", signAll);
-  $("ds-again").addEventListener("click", function () { if (state.owner) runScan(state.owner, state.mode); });
+  $("ds-again").addEventListener("click", function () { if (state.owner) runScan(state.owner, state.mode, state.shared); });
 
   function syncWallet(addr) {
     var c = $("ds-connected");
@@ -332,6 +391,16 @@
   if (/^#preview$/.test(location.hash)) setTimeout(function () { $("ds-addr").focus(); }, 0);
   // #addr=... previews that address on load (the home hero's "See every account" link uses it). The address
   // travels only in the fragment (never sent to a server) and is cleared from the URL and history right after reading.
+  // #view=... is the read-only share link: it scans that address in preview mode and keeps the link as it is. The address
+  // is after the #, which browsers never send to a server. Nothing opened from it can build, test-run or sign.
+  function openShared() {
+    var shared = C.parseViewHash(location.hash);
+    if (!shared) return false;
+    $("ds-addr").value = shared; runScan(shared, "preview", true);
+    return true;
+  }
+  window.addEventListener("hashchange", function () { openShared(); });
+  openShared();
   var qa = /^#addr=([1-9A-HJ-NP-Za-km-z]{32,44})$/.exec(location.hash);
   if (qa) {
     if (history.replaceState) history.replaceState(null, "", location.pathname + location.search);

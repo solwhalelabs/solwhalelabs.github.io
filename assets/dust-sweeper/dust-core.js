@@ -82,6 +82,10 @@
   var COMPUTE_BUDGET_PROGRAM = "ComputeBudget111111111111111111111111111111";
   var NATIVE_MINT = "So11111111111111111111111111111111111111112";
   var IX_CLOSE = 9, IX_BURN_CHECKED = 15, IX_SYS_TRANSFER = 2;
+  // Token-2022 transfer-fee extension: instruction 26, sub-instruction 4 = HarvestWithheldTokensToMint. Anyone may send
+  // it; it moves the token issuer's withheld fees from the listed token accounts to the token's own mint account.
+  // It never moves anything to the owner or to Sales, and it is the only non-close token instruction allowed here.
+  var IX_TOKEN_FEE_EXT = 26, IX_HARVEST_TO_MINT = 4;
 
   // Token-2022 account extensions that hold no value and do not block closing an empty account.
   var OK_ACCOUNT_EXT = { immutableOwner: 1, memoTransfer: 1, cpiGuard: 1, transferHookAccount: 1,
@@ -235,7 +239,8 @@
       lamports: a ? BigInt(a.lamports) : 0n, amountRaw: 0n, decimals: Number(ta.decimals || 0),
       ui: "0", usd: null, name: (mint && mint.name) || "", symbol: (mint && mint.symbol) || "",
       group: "empty", closable: true, needsBurn: false, preselect: false, disabledReason: null,
-      isNative: false, isNft: false, feeBase: false, unitUsd: null, usdIsCap: false
+      isNative: false, isNft: false, feeBase: false, unitUsd: null, usdIsCap: false,
+      needsHarvest: false, withheld: 0n, note: ""
     };
     function disable(group, why) { item.group = group || "blocked"; item.closable = false; item.preselect = false; item.disabledReason = why; return item; }
     if (!a) return disable("blocked", "Account not found.");
@@ -248,11 +253,13 @@
     if (info.state !== "initialized") return disable("blocked", "Account is not initialized.");
     if (info.closeAuthority && info.closeAuthority !== owner) return disable("blocked", "Another address holds the close authority.");
     var exts = info.extensions || [];
+    var withheld = 0n;   // Token-2022 transfer fees withheld on this account; an EMPTY account can still be closed (see below)
+    var WITHHELD_WHY = "Holds withheld transfer fees, which the token issuer must collect first.";
     for (var i = 0; i < exts.length; i++) {
       var x = exts[i] || {}, name = x.extension;
       if (name === "transferFeeAmount") {
         var w = 0n; try { w = BigInt((x.state && x.state.withheldAmount) || 0); } catch (e) { w = 1n; }
-        if (w > 0n) return disable("blocked", "Holds withheld transfer fees, which the token issuer must collect first.");
+        if (w > 0n) withheld = w;
       } else if (name === "confidentialTransferAccount" || name === "confidentialTransferFeeAmount") {
         return disable("blocked", "Uses confidential balances, which this tool does not close.");
       } else if (!OK_ACCOUNT_EXT[name]) {
@@ -261,6 +268,9 @@
     }
     var nonTransferable = !!(mint && mint.nonTransferable) || exts.some(function (x) { return x && x.extension === "nonTransferableAccount"; });
     item.isNative = info.isNative === true || item.mint === NATIVE_MINT;
+    // Withheld fees block closing. The one case handled here: an EMPTY, non-wrapped Token-2022 account, where the fees can be
+    // sent to the token's mint first (a harvest instruction, no burn). Anything else with withheld fees stays refused.
+    if (withheld > 0n && (item.isNative || item.amountRaw !== 0n || a.owner !== TOKEN_2022_PROGRAM || !isPubkey(item.mint || ""))) return disable("blocked", WITHHELD_WHY);
     if (item.isNative) {
       // Empty wrapped SOL is an empty token account and can be closed. A wrapped balance is only listed.
       if (item.amountRaw === 0n) {
@@ -275,6 +285,11 @@
     if (item.amountRaw === 0n) {
       item.group = "empty"; item.needsBurn = false; item.feeBase = true;
       item.preselect = !item.isNft;    // empty NFT accounts can be closed but are never pre-selected
+      if (withheld > 0n) {
+        // Needs the harvest first. Never pre-ticked: the owner chooses it, and the row says what the extra instruction does.
+        item.needsHarvest = true; item.withheld = withheld; item.preselect = false;
+        item.note = "This account holds " + uiAmount(withheld, item.decimals) + " of the token issuer's withheld transfer fees. Closing it first sends those fees to the token's own account (not to you, and not to us), then closes it.";
+      }
       return item;
     }
     // Non-zero balance: listed, never closed here.
@@ -351,6 +366,41 @@
     if (f.fee === 0n && f.skipped) return "You receive " + you + mid + "SolWhale fee waived" + mid + txPhrase;
     if (f.fee === 0n) return "You receive " + you + mid + "SolWhale fee none" + mid + txPhrase;
     return "You receive " + you + mid + "SolWhale fee " + fmtSol(f.fee, 9) + " SOL" + mid + txPhrase;
+  }
+
+  // ---- scan summary and read-only share link ----
+  // Plain numbers for one scan: what was found, and what closing every closable empty account would return. The SOL
+  // figures use the same packing and fee code as the pre-sign summary, so the two always agree. Nothing here signs.
+  function scanSummary(items, owner, salesLamports, rentFloor) {
+    var s = { found: items.length, empty: 0, withTokens: 0, wrappedSol: 0, nfts: 0, other: 0, needHarvest: 0, txCount: 0,
+      gross: 0n, fee: 0n, net: 0n, skipped: null };
+    var closable = [];
+    items.forEach(function (it) {
+      if (it.closable) { closable.push(it); s.empty++; if (it.needsHarvest) s.needHarvest++; }
+      else if (it.group === "balance") s.withTokens++;
+      else if (it.group === "wsol") s.wrappedSol++;
+      else if (it.group === "nft") s.nfts++;
+      else s.other++;
+    });
+    if (closable.length) {
+      var groups = pack(closable, owner), f = feeAcross(groups, salesLamports, rentFloor);
+      s.txCount = groups.length; s.gross = f.gross; s.fee = f.fee; s.net = f.net; s.skipped = f.skipped;
+    }
+    return s;
+  }
+  // A line of plain text for "copy summary". Says what it is: a scan, not a result of closing anything.
+  function scanSummaryText(s, who) {
+    var t = ["Dust Sweeper scan" + (who ? " of " + who : "") + " (nothing was closed)",
+      s.found + " token account" + (s.found === 1 ? "" : "s") + " found; " + s.empty + " empty and closable."];
+    if (s.empty) t.push("If all " + s.empty + " were closed: " + fmtSol(s.gross, 9) + " SOL recovered, SolWhale Labs fee " + (s.fee > 0n ? fmtSol(s.fee, 9) + " SOL (5%)" : s.skipped ? "waived" : "none") + ", you receive " + fmtSol(s.net, 9) + " SOL in " + s.txCount + " transaction" + (s.txCount === 1 ? "" : "s") + ".");
+    return t.join("\n");
+  }
+  // The read-only link carries the address after the #, so a browser never sends it to our site. Opening one only reads.
+  var VIEW_HASH = /^#view=([1-9A-HJ-NP-Za-km-z]{32,44})$/;
+  function parseViewHash(hash) { var m = VIEW_HASH.exec(String(hash == null ? "" : hash)); return m && isPubkey(m[1]) ? m[1] : null; }
+  function viewLink(base, addr) {
+    if (!isPubkey(addr)) throw DustError("not a Solana address");
+    return String(base).split("#")[0] + "#view=" + addr;
   }
 
   // ---- instructions ----
@@ -454,8 +504,21 @@
   function messageFromTx(tx) { var o = { i: 0 }, n = readCompactU16(tx, o); return { message: tx.slice(o.i + 64 * n), signatures: n }; }
 
   // ---- packing ----
+  function harvestIx(mint, sources) {
+    if (!isPubkey(mint) || !sources.length) throw DustError("harvest needs a mint and at least one account");
+    var keys = [{ pubkey: mint, isSigner: false, isWritable: true }];
+    sources.forEach(function (s) { keys.push({ pubkey: s, isSigner: false, isWritable: true }); });
+    return { programId: TOKEN_2022_PROGRAM, keys: keys, data: Uint8Array.of(IX_TOKEN_FEE_EXT, IX_HARVEST_TO_MINT) };
+  }
   function instructionsFor(group, owner, feeLamports) {
-    var ixs = [];
+    var ixs = [], byMint = {}, mints = [];
+    group.forEach(function (it) {
+      if (!it.needsHarvest) return;
+      if (it.program !== TOKEN_2022_PROGRAM) throw DustError("only Token-2022 accounts can hold withheld transfer fees");
+      if (!byMint[it.mint]) { byMint[it.mint] = []; mints.push(it.mint); }
+      byMint[it.mint].push(it.pubkey);
+    });
+    mints.forEach(function (m) { ixs.push(harvestIx(m, byMint[m])); });
     group.forEach(function (it) { ixs.push(closeIx(it, owner)); });
     if (feeLamports > 0n) ixs.push(feeIx(owner, SALES_SOL, feeLamports));
     return ixs;
@@ -511,9 +574,24 @@
     if (d.header.numRequiredSignatures !== 1) throw DustError("only the owner may sign", "allow-list");
     if (d.keys[0] !== owner) throw DustError("fee payer is not the owner", "allow-list");
     var want = {}; ctx.items.forEach(function (it) { want[it.pubkey] = it; });
-    var closed = {}, burned = {}, transfers = 0, transferred = 0n, burns = 0;
+    var closed = {}, burned = {}, harvested = {}, harvestMints = {}, transfers = 0, transferred = 0n, burns = 0, harvests = 0;
     d.instructions.forEach(function (ix) {
       var k = function (i) { return ix.accounts[i] && ix.accounts[i].pubkey; };
+      if (ix.programId === TOKEN_2022_PROGRAM && ix.data.length === 2 && ix.data[0] === IX_TOKEN_FEE_EXT && ix.data[1] === IX_HARVEST_TO_MINT) {
+        // Harvest withheld fees to the mint: only for chosen, empty accounts that need it, before they are closed.
+        if (ix.accounts.length < 2) throw DustError("harvest has no accounts", "allow-list");
+        var hm = k(0);
+        if (ix.accounts[0].isSigner || !ix.accounts[0].isWritable) throw DustError("harvest mint account has unexpected flags", "allow-list");
+        for (var hi = 1; hi < ix.accounts.length; hi++) {
+          var src = want[k(hi)];
+          if (!src || !src.needsHarvest || src.program !== TOKEN_2022_PROGRAM || src.mint !== hm) throw DustError("harvest on an account that was not chosen or has no withheld fees", "allow-list");
+          if (ix.accounts[hi].isSigner || !ix.accounts[hi].isWritable) throw DustError("harvest source has unexpected flags", "allow-list");
+          if (harvested[k(hi)] || closed[k(hi)]) throw DustError("harvest repeated or after the close", "allow-list");
+          harvested[k(hi)] = true;
+        }
+        harvestMints[hm] = 1; harvests++;
+        return;
+      }
       if (ix.programId === TOKEN_PROGRAM || ix.programId === TOKEN_2022_PROGRAM) {
         var it = want[k(0)];
         if (!it || it.program !== ix.programId) throw DustError("token instruction on an account that was not chosen", "allow-list");
@@ -522,6 +600,7 @@
           if (k(1) !== owner) throw DustError("closeAccount destination is not the owner", "allow-list");
           if (k(2) !== owner || !ix.accounts[2].isSigner) throw DustError("closeAccount authority is not the owner", "allow-list");
           if (closed[k(0)]) throw DustError("account closed twice", "allow-list");
+          if (it.needsHarvest && !harvested[k(0)]) throw DustError("an account with withheld fees must be harvested before it is closed", "allow-list");
           if (it.needsBurn || (function () { try { return BigInt(it.amountRaw) !== 0n; } catch (e) { return true; } })()) throw DustError("account with a balance cannot be closed here", "allow-list");
           closed[k(0)] = true;
         } else if (ix.data[0] === IX_BURN_CHECKED) {
@@ -550,11 +629,12 @@
     if (transfers === 1 && xferAt < lastTok) throw DustError("the fee transfer must come after the closes", "allow-list");
     // Every writable non-signer key must be a chosen account, the owner or Sales.
     var okW = {}; okW[owner] = 1; if (fee > 0n) okW[SALES_SOL] = 1;
+    Object.keys(harvestMints).forEach(function (m) { okW[m] = 1; });
     ctx.items.forEach(function (it) { okW[it.pubkey] = 1; });
     d.instructions.forEach(function (ix) { ix.accounts.forEach(function (m) {
       if (m.isWritable && !okW[m.pubkey]) throw DustError("unexpected writable account " + m.pubkey, "allow-list");
     }); });
-    return { burns: burns, closes: Object.keys(closed).length, fee: transferred, recentBlockhash: d.recentBlockhash };
+    return { burns: burns, harvests: harvests, closes: Object.keys(closed).length, fee: transferred, recentBlockhash: d.recentBlockhash };
   }
 
   return {
@@ -572,7 +652,8 @@
     parseMetadataNameSymbol: parseMetadataNameSymbol, isEditionAccount: isEditionAccount,
     uiAmount: uiAmount, lamportsToSol: lamportsToSol, fmtSol: fmtSol,
     classify: classify, defaultSelection: defaultSelection, feeFor: feeFor, feeAcross: feeAcross, feeOnRent: feeOnRent, rentOf: rentOf, previewSplit: previewSplit, assertFeeRecipient: assertFeeRecipient,
-    closeIx: closeIx, feeIx: feeIx,
+    closeIx: closeIx, feeIx: feeIx, harvestIx: harvestIx,
+    scanSummary: scanSummary, scanSummaryText: scanSummaryText, parseViewHash: parseViewHash, viewLink: viewLink,
     compileMessage: compileMessage, decodeMessage: decodeMessage, serializeUnsigned: serializeUnsigned, messageFromTx: messageFromTx,
     pack: pack, buildTx: buildTx, verifyMessage: verifyMessage, sameExceptBlockhash: sameExceptBlockhash, DustError: DustError
   };

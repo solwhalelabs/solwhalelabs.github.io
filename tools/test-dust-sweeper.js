@@ -230,8 +230,8 @@ t("close authority = owner: fine", () => {
 t("not the owner's account: disabled", () => {
   assert.ok(!C.classify(acct({ owner: OTHER }), OWNER, MINT(), null).closable);
 });
-t("Token-2022 withheld transfer fees: disabled; zero withheld: fine", () => {
-  const bad = C.classify(acct({ program: T22, extensions: [{ extension: "transferFeeAmount", state: { withheldAmount: 5 } }] }), OWNER, MINT(), null);
+t("Token-2022 withheld transfer fees: a non-empty account stays disabled; zero withheld: fine (empty + withheld: see the sprint tests)", () => {
+  const bad = C.classify(acct({ program: T22, amount: "7", extensions: [{ extension: "transferFeeAmount", state: { withheldAmount: 5 } }] }), OWNER, MINT(), null);
   assert.ok(!bad.closable && /withheld/.test(bad.disabledReason));
   const good = C.classify(acct({ program: T22, extensions: [{ extension: "transferFeeAmount", state: { withheldAmount: 0 } }, { extension: "immutableOwner" }] }), OWNER, MINT(), null);
   assert.ok(good.closable && good.preselect);

@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=hc7">
-<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds10">
+<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds12">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds Solana tools and writes smart contract reviews.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.instagram.com/solwhalelabs/","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"Reclaim SOL locked in empty Solana token accounts with the Dust Sweeper. A 5% service fee is taken from recovered SOL, shown before you sign.","applicationCategory":"FinanceApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body class="swl-touch">
@@ -151,9 +151,26 @@
 <section class="section ds-section" id="ds-results" aria-labelledby="ds-results-h" hidden>
   <div class="wrap wrap-narrow">
     <h2 id="ds-results-h" tabindex="-1">What you can reclaim</h2>
+    <p class="ds-shared" id="ds-shared" role="note" hidden></p>
     <div class="ds-figure" id="ds-figure"></div>
     <p class="fine ds-coverage" id="ds-coverage" hidden></p>
+    <div class="ds-scan-summary" id="ds-scan-summary" aria-labelledby="ds-scan-summary-h" hidden>
+      <h3 id="ds-scan-summary-h">Scan summary</h3>
+      <dl class="ds-dl" id="ds-scan-summary-dl"></dl>
+      <p class="fine" id="ds-scan-summary-note"></p>
+      <button class="btn btn-secondary btn-small" type="button" id="ds-summary-copy">Copy summary</button>
+    </div>
     <div id="ds-groups"></div>
+    <div class="ds-share" id="ds-share" hidden>
+      <h3 id="ds-share-h">Share this scan</h3>
+      <p class="fine">A read-only link to this address's scan. Anyone who opens it sees the same list, and nothing can be signed from it. Anyone can look up an address's token accounts on Solana, but the link names the address, so share it only if you are happy to connect that address to whoever you send it to.</p>
+      <div class="paste-box">
+        <label class="sr-only" for="ds-share-url">Read-only scan link</label>
+        <input id="ds-share-url" type="text" readonly spellcheck="false">
+        <button class="btn btn-secondary" type="button" id="ds-share-copy">Copy link</button>
+      </div>
+      <p class="fine" id="ds-share-msg" role="status" aria-live="polite"></p>
+    </div>
   </div>
 </section>
 
@@ -216,6 +233,7 @@
       <ul class="ds-fees ds-where" id="ds-where">
         <li id="ds-proxy"><strong>Full scan (the default):</strong> your wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for the wallet's token accounts. We don't store or log your address.</li>
         <li id="ds-scan-how"><strong>Quick scan (only if our server doesn't answer):</strong> straight from your browser. It checks the widely held tokens and the wallet's recent transactions, so older accounts can be missing, and the result says it was a quick scan.</li>
+        <li><strong>Share link:</strong> the link holds the address after the #, the part of a web address your browser does not send to our site. Opening it runs the same scan as above (the same lookups) and can't sign anything.</li>
         <li><strong>Your own RPC URL:</strong> if you enter one under Advanced, every lookup, the test-run before signing and the send go from your browser to that URL instead. It is kept in this tab only.</li>
         <li><strong>Before you sign:</strong> each transaction is test-run, rebuilt with a fresh blockhash, compared and test-run again from your browser. The signed transaction is sent the same way. Signing happens only in your wallet.</li>
       </ul>
@@ -313,11 +331,11 @@
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
 <!-- swl:footer:end -->
-<script src="/assets/dust-sweeper/dust-core.js?v=ds9" defer></script>
-<script src="/assets/dust-sweeper/dust-rpc.js?v=ds7" defer></script>
+<script src="/assets/dust-sweeper/dust-core.js?v=ds10" defer></script>
+<script src="/assets/dust-sweeper/dust-rpc.js?v=ds8" defer></script>
 <script src="/assets/wallet-detect.js?v=wd1" defer></script>
 <script src="/assets/dust-sweeper/dust-wallet.js?v=ds7" defer></script>
-<script src="/assets/dust-sweeper/dust-app.js?v=ds13" defer></script>
+<script src="/assets/dust-sweeper/dust-app.js?v=ds14" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

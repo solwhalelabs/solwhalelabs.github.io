@@ -54,15 +54,15 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css?v=hc7", "/assets/dust-sweeper/dust-sweeper.css?v=ds10"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=hc7", "/assets/dust-sweeper/dust-sweeper.css?v=ds12"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js", "/assets/sw-register.js",
                            "/assets/ui.js?v=u1", "/assets/tip/tip-modal.js?v=t2",
-                           "/assets/dust-sweeper/dust-core.js?v=ds9",
-                           "/assets/dust-sweeper/dust-rpc.js?v=ds7",
+                           "/assets/dust-sweeper/dust-core.js?v=ds10",
+                           "/assets/dust-sweeper/dust-rpc.js?v=ds8",
                            "/assets/wallet-detect.js?v=wd1",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds7",
-                           "/assets/dust-sweeper/dust-app.js?v=ds13"])
+                           "/assets/dust-sweeper/dust-app.js?v=ds14"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -262,6 +262,43 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn("Older accounts and accounts with extra token extensions can hold more; each row in the scan shows what that account returns.", visible(self.html))
         sm = (ROOT / "sitemap.xml").read_text()
         self.assertRegex(sm, r"<loc>https://solwhalelabs.com/dust-sweeper/</loc><lastmod>2026-12-1[4-9]</lastmod>")
+
+    def test_sprint_b_page(self):
+        app = self.js["dust-app.js"]
+        html = self.html
+        # week 3: scan summary and read-only share link are in the page, hidden until a scan
+        for i in ("ds-scan-summary", "ds-share", "ds-shared"):
+            self.assertRegex(html, r'id="%s"[^>]*hidden' % i)
+        for i in ("ds-scan-summary-dl", "ds-summary-copy", "ds-share-url", "ds-share-copy", "ds-share-msg"):
+            self.assertEqual(html.count('id="%s"' % i), 1, i)
+        self.assertRegex(html, r'<input id="ds-share-url"[^>]*readonly')
+        self.assertIn('<label class="sr-only" for="ds-share-url">Read-only scan link</label>', html)
+        body = visible(html)
+        self.assertIn("Share this scan", body)
+        self.assertIn("A read-only link to this address's scan.", body)
+        self.assertIn("nothing can be signed from it", body)
+        self.assertIn("share it only if you are happy to connect that address to whoever you send it to", body)
+        self.assertIn("the link holds the address after the #, the part of a web address your browser does not send to our site", body)
+        # the summary never claims anything was closed, and says what it is
+        self.assertIn("This is a scan. Nothing has been closed yet.", app)
+        self.assertIn('"SOL recovered if all "', app)
+        # a shared view never reaches the sign path
+        self.assertRegex(app, r"function checkAll\(\) \{\s*if \(state\.shared\) return;")
+        self.assertRegex(app, r"function signAll\(\) \{\s*if \(state\.shared\) return;")
+        self.assertIn('runScan(shared, "preview", true)', app)
+        # the address stays in the fragment: no query parameter, no server call for the link
+        self.assertNotIn("?view=", app)
+        self.assertEqual(sum(src.count("#view=") for n, src in self.js.items() if n != "dust-core.js"), 1)   # only a comment names the format outside core
+        # week 2: the extra step is named wherever it applies
+        for s_ in ("Withheld fees", "Extra step", "Includes a step that sends the token issuer's withheld fees"):
+            self.assertIn(s_, app, s_)
+        self.assertIn("(not to you, not to us)", app)
+        core = self.js["dust-core.js"]
+        self.assertIn("IX_TOKEN_FEE_EXT = 26, IX_HARVEST_TO_MINT = 4", core)
+        self.assertNotIn("HarvestWithheldTokensToMint", visible(html))
+        self.assertEqual(core.count("IX_BURN_CHECKED) {\n          throw"), 1)   # burn is still refused
+        for n, src in self.js.items():
+            self.assertNotRegex(js_strings(src), r"(?i)\b(guaranteed|risk-free)\b", n)
 
     def test_json_ld(self):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html)

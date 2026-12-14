@@ -193,3 +193,11 @@
   .x-cta { padding: var(--s-7) 0; }
   .x-cta .hl { font-size: 2rem; }
 }
+
+/* sprint B: scan summary, share panel, shared-view banner, row note */
+.ds-scan-summary, .ds-share { margin: 1rem 0; padding: 1rem; border: 1px solid var(--line-strong); border-radius: var(--radius); }
+.ds-scan-summary h3, .ds-share h3 { margin: 0 0 .5rem; font-size: var(--fs-md); }
+.ds-scan-summary .btn, .ds-share .btn { margin-top: .5rem; }
+.ds-shared { margin: .5rem 0; padding: .75rem 1rem; border-radius: var(--radius); border: 1px solid var(--line-strong); background: var(--accent-soft); font-size: var(--fs-sm); }
+.ds-row-note { font-size: var(--fs-sm); color: var(--text-2); }
+.ds-share .paste-box { margin: 0; }
