@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "solwhale_token_check",
+      "front_man": "token_check_assistant",
+      "aliases": [
+        "solwhale_token_check",
+        "token_check_assistant"
+      ],
+      "url": "solwhale_token_check"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
