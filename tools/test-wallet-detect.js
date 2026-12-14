@@ -215,7 +215,7 @@ t("dust bridge: signAndSend is unchanged (Wallet Standard and Phantom legacy pat
 });
 t("dust page: the Fees sentence and the detector script order", () => {
   const html = fs.readFileSync(path.join(__dirname, "..", "dust-sweeper", "index.html"), "utf8");
-  assert.ok(html.includes("<li>We keep 5% of the SOL each account returns, you keep 95%, same transaction.</li>"));
+  assert.ok(html.includes("<li>We keep 5% of the SOL each account returns, rounded down to a whole lamport, so you keep at least 95%. It all happens in the same transaction.</li>"));
   assert.ok(html.indexOf("/assets/wallet-detect.js") > 0 && html.indexOf("/assets/wallet-detect.js") < html.indexOf("/assets/dust-sweeper/dust-wallet.js"));
   assert.ok(html.includes("viewport-fit=cover") && html.includes('<body class="swl-touch">') && html.includes('<link rel="manifest" href="/manifest.webmanifest">'));
   assert.ok(!/window\.open|_blank/.test(html));

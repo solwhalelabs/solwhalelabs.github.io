@@ -40,7 +40,7 @@ class HomeSweeper(unittest.TestCase):
         self.assertIn('<div class="dsh-row"><a class="btn btn-outline dsh-cta" id="dsh-cta" href="/dust-sweeper/">Connect wallet</a></div><div class="dsh-out" role="status" aria-live="polite"></div>', sw)
         self.assertLess(sw.index('id="dsh-addr"'), sw.index('id="dsh-cta"'))
         self.assertIn('<p class="fine dsh-fine">The check is read-only; sweeping asks you to sign each transaction. Your address is never stored.</p>', sw)
-        self.assertIn('5% fee on the SOL you recover, shown before you sign.', sw)
+        self.assertIn('A 5% service fee is taken from recovered SOL, shown before you sign.', sw)
         self.assertNotIn('You keep 95%', sw)
         text = re.sub(r"<[^>]+>", " ", sw)
         for jargon in ("RPC", "PublicNode", "rent-exempt", "ATA", "Token-2022", "token-2022", "simulat", "preview any address"):
@@ -72,7 +72,7 @@ class HomeSweeper(unittest.TestCase):
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
         words = re.sub(r"<[^>]+>", " ", main).split()
-        self.assertLess(len(words), 240, len(words))
+        self.assertLess(len(words), 242, len(words))  # +2 words: the exact fee wording "A 5% service fee is taken from recovered SOL, shown before you sign." (Safety N5)
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]
@@ -116,7 +116,7 @@ class HomeSweeper(unittest.TestCase):
         priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")   # S5
         self.assertIn("Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (api.solwhalelabs.com), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. If our server doesn't answer, a quick scan runs from your browser instead. Quick scans, test-runs and sends go from your browser to PublicNode's Solana RPC, or to your own RPC URL if you set one, and signing happens only in your own wallet.", priv)   # audit-10 r2: provider named on /privacy/#lookups
         srcs = re.findall(r'<script[^>]+src="(/assets/dust-sweeper/[^"]+)"', self.html)
-        self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js?v=ds10", "/assets/dust-sweeper/dust-rpc.js?v=ds8", "/assets/dust-sweeper/dust-wallet.js?v=ds5", "/assets/dust-sweeper/hero-scan.js?v=ds9"])
+        self.assertEqual(srcs, ["/assets/dust-sweeper/dust-core.js?v=ds11", "/assets/dust-sweeper/dust-rpc.js?v=ds8", "/assets/dust-sweeper/dust-wallet.js?v=ds5", "/assets/dust-sweeper/hero-scan.js?v=ds10"])
         self.assertIn('<link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds12">', self.html)
         self.assertNotIn("<script>", self.html.replace('<script type="application/ld+json">', ""))   # CSP: script-src 'self', no inline scripts, no hashes
         self.assertNotIn(" onclick=", self.html)

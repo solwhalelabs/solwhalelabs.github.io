@@ -58,11 +58,11 @@ class DustSweeperPage(unittest.TestCase):
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/wallet.js", "/assets/sw-register.js",
                            "/assets/ui.js?v=u1", "/assets/tip/tip-modal.js?v=t2",
-                           "/assets/dust-sweeper/dust-core.js?v=ds10",
+                           "/assets/dust-sweeper/dust-core.js?v=ds11",
                            "/assets/dust-sweeper/dust-rpc.js?v=ds8",
                            "/assets/wallet-detect.js?v=wd1",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds7",
-                           "/assets/dust-sweeper/dust-app.js?v=ds14"])
+                           "/assets/dust-sweeper/dust-app.js?v=ds15"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         for n, src in self.js.items():
@@ -98,7 +98,7 @@ class DustSweeperPage(unittest.TestCase):
         # the RPC field sits in a closed "Advanced" panel
         self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
-        for line in ("A 5% service fee is taken from recovered SOL; shown before you sign.",
+        for line in ("A 5% service fee is taken from recovered SOL, shown before you sign.",
                      "If a close does not go through, the whole transaction fails and our 5% is not taken; the Solana network fee still applies."):
             self.assertIn(line, body, line)
         for old in ("Keep 100%", "keep 100%", "No service fee", "no service fee", "No fee on empty", "1%"):
@@ -207,7 +207,7 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(self.html.count(">Scan my wallet</button>"), 1)
         self.assertNotIn("or check any address</span>", self.html)
         self.assertIn('<a class="ds-hero-alt" href="#ds-start">Or check any address</a>', self.html)
-        self.assertGreaterEqual(body.count("A 5% service fee is taken from recovered SOL; shown before you sign."), 1)
+        self.assertGreaterEqual(body.count("A 5% service fee is taken from recovered SOL, shown before you sign."), 1)
         self.assertIn("Recover SOL you didn’t know you had.", body)
         self.assertNotIn("We keep 5% of the SOL you recover. You keep 95%,", body)
         for bad in ("Connect wallet and scan", "preview any address"):
@@ -299,6 +299,33 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(core.count("IX_BURN_CHECKED) {\n          throw"), 1)   # burn is still refused
         for n, src in self.js.items():
             self.assertNotRegex(js_strings(src), r"(?i)\b(guaranteed|risk-free)\b", n)
+
+    def test_safety_c_wording(self):
+        body = visible(self.html)
+        app = self.js["dust-app.js"]; core = self.js["dust-core.js"]
+        hero = (ROOT / "index.html").read_text()
+        # N1: the owner always gets at least 95% (the 5% is rounded down)
+        self.assertIn("We keep 5% of the SOL each account returns, rounded down to a whole lamport, so you keep at least 95%. It all happens in the same transaction.", body)
+        self.assertNotIn("you keep 95%", body)
+        self.assertIn('(fee > 0n ? " (at least 95%)" : "")', app)
+        self.assertIn(': " (at least 95%)")', core)
+        self.assertNotIn(': " (95%)")', core)
+        # N5: the exact fee wording, with a comma
+        exact = "A 5% service fee is taken from recovered SOL, shown before you sign."
+        self.assertIn(exact, body)
+        self.assertIn('"' + exact + '"', app)
+        self.assertIn("shown before you sign.", self.js["hero-scan.js"])
+        for src in (self.html, app, self.js["hero-scan.js"], hero):
+            self.assertNotIn("recovered SOL; shown before you sign", src)
+        self.assertNotIn("5% fee on the SOL you recover", hero)
+        self.assertIn('<p class="fine dsh-fee-note">' + exact + '</p>', hero)
+        # N2: privacy page names the share link, straight after the Dust Sweeper lookups item
+        priv = (ROOT / "privacy" / "index.html").read_text()
+        i = priv.index("<li>Dust Sweeper runs in your browser.")
+        j = priv.index("<li>Dust Sweeper share link:", i)
+        self.assertNotIn("<li>", priv[priv.index("</li>", i) + 5:j])
+        self.assertRegex(priv[j:j+700], r"The link can(&#x27;|')t sign anything\.</li>")
+        self.assertNotIn("analytics", priv[j:j+700].lower())
 
     def test_json_ld(self):
         m = re.search(r'<script type="application/ld\+json">(.*?)</script>', self.html)

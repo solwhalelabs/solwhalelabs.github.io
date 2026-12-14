@@ -363,25 +363,25 @@ t("preview split, empty-only: 5% of rent, one transaction", () => {
   const f = C.feeFor([E(1), E(2), E(3)], 5000000n);
   assert.strictEqual(f.fee, 305892n); assert.strictEqual(f.net, 5811948n);
   assert.strictEqual(C.previewSplit(f, 1),
-    "You receive 0.005811948 SOL (95%) \u00b7 SolWhale fee 0.000305892 SOL (5%) \u00b7 one transaction");
+    "You receive 0.005811948 SOL (at least 95%) \u00b7 SolWhale fee 0.000305892 SOL (5%) \u00b7 one transaction");
 });
 t("preview split, residual-balance items: same 5% of rent, one transaction", () => {
   const f = C.feeFor([Dt(1), Dt(2)], 5000000n);
   assert.strictEqual(f.fee, 203928n); assert.strictEqual(f.net, 3874632n);
   assert.strictEqual(C.previewSplit(f, 1),
-    "You receive 0.003874632 SOL (95%) \u00b7 SolWhale fee 0.000203928 SOL (5%) \u00b7 one transaction");
+    "You receive 0.003874632 SOL (at least 95%) \u00b7 SolWhale fee 0.000203928 SOL (5%) \u00b7 one transaction");
 });
 t("preview split, mixed empty + dust: 5% of combined rent, one transaction", () => {
   const f = C.feeFor([E(1), Dt(2)], 5000000n);
   assert.strictEqual(f.fee, 203928n); assert.strictEqual(f.net, 3874632n);
   assert.strictEqual(C.previewSplit(f, 1),
-    "You receive 0.003874632 SOL (95%) \u00b7 SolWhale fee 0.000203928 SOL (5%) \u00b7 one transaction");
+    "You receive 0.003874632 SOL (at least 95%) \u00b7 SolWhale fee 0.000203928 SOL (5%) \u00b7 one transaction");
 });
 t("preview split, mixed with wrapped SOL: 5% is of reclaimed rent only", () => {
   const f = C.feeFor([E(1), Dt(2, 2074080), WS(3, 50000000)], 5000000n);
   assert.strictEqual(f.fee, 2705618n); assert.strictEqual(f.net, 51407742n);
   assert.strictEqual(C.previewSplit(f, 1),
-    "You receive 0.051407742 SOL (your wrapped SOL in full plus 95% of reclaimed rent) \u00b7 SolWhale fee 0.002705618 SOL (5% of reclaimed rent) \u00b7 one transaction");
+    "You receive 0.051407742 SOL (your wrapped SOL in full plus at least 95% of reclaimed rent) \u00b7 SolWhale fee 0.002705618 SOL (5% of reclaimed rent) \u00b7 one transaction");
 });
 t("preview split, fee waived when Sales is at 0 and the fee is below the floor", () => {
   const f = C.feeFor([E(1), E(2)], 0n);
@@ -404,7 +404,7 @@ t("preview split, packed batches say N transactions, never one", () => {
   const line = C.previewSplit(f, groups.length);
   assert.ok(!/one transaction/.test(line));
   assert.strictEqual(line,
-    "You receive 0.07749264 SOL (95%) \u00b7 SolWhale fee 0.00407856 SOL (5%) \u00b7 " + groups.length + " transactions");
+    "You receive 0.07749264 SOL (at least 95%) \u00b7 SolWhale fee 0.00407856 SOL (5%) \u00b7 " + groups.length + " transactions");
 });
 t("preview split, partial waiver across batches: amounts only, no 5% claim", () => {
   const items = []; for (let i = 1; i <= 40; i++) items.push(E(i));
@@ -788,7 +788,7 @@ ta("hero (audit-10 P1-10): 'Or check any address' opens an inline box and scans 
   assert.deepStrictEqual(h.scans, []);
   inp.value = "  " + OWNER + " "; go.click(); await h.tick(); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER]); assert.strictEqual(w.connectCalls, undefined, "a pasted address never asks the wallet");
-  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL; shown before you sign\./);
+  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL, shown before you sign\./);
   const link = h.out.children[h.out.children.length - 1];
   assert.strictEqual(link.textContent, "See every account"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);   // Safety F1: fragment only, never a query string
   assert.ok(!/[?&]addr=/.test(link.href));
@@ -818,7 +818,7 @@ ta("hero (data-inline): address box is open from the start; Scan runs the same s
   inp.value = "not-an-address"; go.click(); assert.strictEqual(h.out.textContent, "That doesn't look like a Solana wallet address. Check it and try again.");
   inp.value = OWNER; go.click(); await h.tick(); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER], "same SWLDustRpc.scan as the sweeper page"); assert.strictEqual(w.connectCalls, undefined);
-  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL; shown before you sign\./);
+  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL, shown before you sign\./);
   const link = h.out.children[h.out.children.length - 1];
   assert.strictEqual(link.textContent, "Sweep now"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);
   const q = heroHarness({ installed: true, connect: () => Promise.reject(new Error("x")) }, { full: false, fallback: true, totals: { emptyCount: 1, emptyRent: 2039280n, dustCount: 0 } }, true);
