@@ -5,3 +5,8 @@ exclude:
   - tools/test-*.js
   - tools/__pycache__
   - README.md
+include:
+  - .well-known
+require_front_matter: true
+readme_index:
+  enabled: false
