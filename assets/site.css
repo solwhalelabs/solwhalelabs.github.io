@@ -1743,3 +1743,47 @@ h1, h2, h3, .hl, .rf-h2 { font-family: var(--font); font-weight: 800; text-trans
 .hdr-wallet .swlw-btn:hover, .swlw-bar .swlw-chip:hover { background: transparent; border-color: transparent; color: #fff; }
 .hdr-wallet .swlw-btn.is-connected, .swlw-bar .swlw-chip.is-connected { background: transparent; border-color: transparent; color: #c9c9d1; }
 @media (max-width: 919px) { .swlw-chip { border-radius: 0; } }
+
+/* Service cards: homepage Services and /security/ Services (CSS only, 15 Dec 2026).
+   Each service is a card (#111827, 1px rgba(255,255,255,.08) border, 16px radius, 24px padding, 16px gap).
+   Homepage: heading, description, then "From $X" on the left and the button on the right on one line;
+   under 360px the price and button stack and the button goes full width. Buttons are pinned to the bottom. */
+.hv2-service-cards { gap: 16px; align-items: stretch; }
+.hv2-service-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto 1fr auto;
+  column-gap: 16px;
+  row-gap: 10px;
+  padding: 24px;
+  background: #111827;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+}
+.hv2-service-card h3 { grid-column: 1 / -1; grid-row: 1; }
+.hv2-service-card > p:not(.hv2-service-price) { grid-column: 1 / -1; grid-row: 2; align-self: start; }
+.hv2-service-card .hv2-service-price { grid-column: 1; grid-row: 3; align-self: center; margin-top: 14px; }
+.hv2-service-card .btn {
+  grid-column: 2;
+  grid-row: 3;
+  align-self: center;
+  justify-self: end;
+  margin-top: 14px;
+  min-height: 48px;
+  min-width: 140px;
+  padding: 12px 22px;
+}
+@media (max-width: 359.98px) {
+  .hv2-service-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr auto auto; row-gap: 12px; }
+  .hv2-service-card .hv2-service-price { grid-column: 1; grid-row: 3; justify-self: start; margin-top: 12px; }
+  .hv2-service-card .btn { grid-column: 1; grid-row: 4; justify-self: stretch; width: 100%; margin-top: 0; }
+}
+#services .work-grid { gap: 16px; }
+#services .offer {
+  background: #111827;
+  border: 1px solid rgba(255,255,255,.08);
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: none;
+}
+#services .offer:hover { border-color: rgba(255,255,255,.16); box-shadow: none; }
