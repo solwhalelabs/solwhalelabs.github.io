@@ -36,6 +36,10 @@ ALLOWED_NEW_LINKS = [
     ("https://devpost.com/solwhalelabs", "Devpost", ""),
     ("https://dao.rocketpool.net/u/solwhalelabs", "Rocket Pool forum", ""),
 ]
+# Security page link in the Company column (15 Dec): (href, visible link text, aria-label)
+ALLOWED_NEW_LINKS += [
+    ("/security/", "Security", ""),
+]
 ALLOWED_NEW_TEXTS = [x[1] for x in ALLOWED_NEW_LINKS]
 
 
