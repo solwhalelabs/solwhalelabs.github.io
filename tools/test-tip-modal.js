@@ -33,12 +33,12 @@ function walk(dir, out) {
 
 // ---------- static ----------
 const header = read("_partials/header.html"), footer = read("_partials/footer.html");
-ok((header.match(/data-tip-open/g) || []).length === 2, "header has the desktop tip button and the phone-menu Tip link");
-ok(/<a class="btn btn-secondary nav-tip" href="\/tip\/" data-tip-open aria-haspopup="dialog">/.test(header), "header tip button is a link to /tip/ that the script upgrades");
-ok(/<a class="btn btn-secondary nav-sheet-tip" href="\/tip\/" data-tip-open aria-haspopup="dialog">Tip<\/a>/.test(header), "phone menu sheet has a Tip link to /tip/");
+// brand change 15 Dec: the header tip button and the phone-menu Tip link are gone; the footer Tip jar link opens the modal.
+ok((header.match(/data-tip-open/g) || []).length === 0, "header has no tip button or phone-menu Tip link");
+ok(!/nav-tip"|nav-sheet-tip"/.test(header), "header has no nav tip links");
 ok(header.includes('<script src="/assets/ui.js?v=u1" defer></script>') && header.includes('<script src="/assets/tip/tip-modal.js?v=t2" defer></script>'), "header loads ui.js and tip-modal.js with ?v=");
-ok((footer.match(/data-tip-open/g) || []).length === 0, "footer has no floating tip button");
-ok(footer.includes('<li><a href="/tip/">Tip jar</a></li>'), "footer still has the Tip jar link");
+ok((footer.match(/data-tip-open/g) || []).length === 1, "footer Tip jar link opens the modal");
+ok(footer.includes('<li><a href="/tip/" data-tip-open aria-haspopup="dialog">Tip jar</a></li>'), "footer Tip jar link goes to /tip/ and opens the modal");
 eq(footer.indexOf("<footer"), 0, "footer partial still starts with the footer");
 
 const pages = walk(ROOT, []);
@@ -50,9 +50,10 @@ for (const f of pages) {
     continue;
   }
   shell++;
-  eq((t.match(/data-tip-open/g) || []).length, 2, rel + ": desktop tip button and phone-menu Tip link");
+  eq((t.match(/data-tip-open/g) || []).length, 1, rel + ": one tip opener, the footer Tip jar link");
   ok(t.includes('/assets/tip/tip-modal.js?v=t2') && t.includes('/assets/ui.js?v=u1'), rel + ": scripts");
-  ok(/<a class="btn btn-secondary nav-tip"/.test(t) && /<a class="btn btn-secondary nav-sheet-tip"/.test(t), rel + ": header and sheet tip links");
+  ok(t.includes('<li><a href="/tip/" data-tip-open aria-haspopup="dialog">Tip jar</a></li>'), rel + ": footer Tip jar link opens the modal");
+  ok(!/class="btn btn-secondary nav-tip"|class="btn btn-secondary nav-sheet-tip"/.test(t), rel + ": no header or sheet tip links");
   ok(!/class="tip-fab"/.test(t), rel + ": no floating tip button");
 }
 ok(shell >= 60, "found the shell pages (" + shell + ")");
@@ -117,7 +118,9 @@ async function browser() {
       await sleep(250);
     };
     const key = async (k, code, vk, mods) => { for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: k, code, windowsVirtualKeyCode: vk, modifiers: mods || 0 }); await sleep(80); };
+    const TIP = '.site-footer a[href="/tip/"][data-tip-open]';   // brand change 15 Dec: the footer Tip jar link is the tip opener
     const click = async (sel) => {
+      if (sel === TIP) { await ev("(function(){var e=document.querySelector(" + JSON.stringify(sel) + ");var d=e.closest('details');if(d && !d.open) d.open=true;e.scrollIntoView({block:'center',behavior:'instant'});})()"); await sleep(200); }   // the footer opener can sit below the fold
       const r = await ev("(function(){var e=document.querySelector(" + JSON.stringify(sel) + ");var b=e.getBoundingClientRect();return [b.left+b.width/2,b.top+b.height/2];})()");
       for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: r[0], y: r[1], button: "left", clickCount: 1 });
       await sleep(300);
@@ -128,10 +131,10 @@ async function browser() {
 
     // desktop 1280, from the home page (addresses come from a read of /tip/)
     await go("/", 1280, 900);
-    eq(await visible(".nav-tip"), true, "1280: header tip button visible");
-    eq(await visible(".nav-sheet-tip"), false, "1280: phone-menu Tip link hidden");
+    eq(await visible(TIP), true, "1280: footer Tip jar link visible");
+    eq(await ev("document.querySelectorAll('.nav-tip, .nav-sheet-tip').length"), 0, "1280: no header tip buttons");
     eq(await isOpen(), false, "closed at load");
-    await click(".nav-tip");
+    await click(TIP);
     eq(await isOpen(), true, "click opens the modal");
     eq(await ev("document.querySelector('dialog.tipm').getAttribute('aria-labelledby')"), "tipm-h", "labelled");
     await sleep(500);
@@ -156,20 +159,20 @@ async function browser() {
     // Esc closes and focus returns to the button
     await key("Escape", "Escape", 27);
     eq(await isOpen(), false, "Esc closes");
-    eq(await ev("document.activeElement.classList.contains('nav-tip')"), true, "focus returns to the tip button");
+    eq(await ev("document.activeElement.matches('.site-footer a[data-tip-open]')"), true, "focus returns to the footer Tip jar link");
     // backdrop closes
-    await click(".nav-tip"); eq(await isOpen(), true, "reopens");
+    await click(TIP); eq(await isOpen(), true, "reopens");
     for (const type of ["mousePressed", "mouseReleased"]) await send("Input.dispatchMouseEvent", { type, x: 6, y: 6, button: "left", clickCount: 1 });
     await sleep(300); eq(await isOpen(), false, "backdrop click closes");
     // close button closes; a click inside the box does not
-    await click(".nav-tip"); await click(".tipm-desc"); eq(await isOpen(), true, "a click inside does not close");
+    await click(TIP); await click(".tipm-desc"); eq(await isOpen(), true, "a click inside does not close");
     await click(".tipm-x"); eq(await isOpen(), false, "close button closes");
     // copy button (clipboard may be refused in headless; the label must change either way)
-    await click(".nav-tip"); await click(".tipm-copy");
+    await click(TIP); await click(".tipm-copy");
     ok(/Copied|Couldn/.test(await ev("document.querySelector('.tipm-copy').textContent")), "copy gives feedback");
     await key("Escape", "Escape", 27);
     // S2: the wallet picker, opened from the tip modal, must sit above it (both are <dialog>, later one on top)
-    await click(".nav-tip"); eq(await isOpen(), true, "reopen for wallet picker stacking");
+    await click(TIP); eq(await isOpen(), true, "reopen for wallet picker stacking");
     await ev(`(function(){
       var icon = function (c) { return "data:image/svg+xml;utf8," + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="'+c+'"/></svg>'); };
       var account = { address: "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU", chains: ["solana:mainnet"], features: [] };
@@ -192,33 +195,29 @@ async function browser() {
     await key("Escape", "Escape", 27);
     // the tip page itself
     await go("/tip/", 1280, 900);
-    await click(".nav-tip"); eq(await isOpen(), true, "/tip/: opens");
+    await click(TIP); eq(await isOpen(), true, "/tip/: opens");
     eq(await ev("document.querySelector('[data-tip-address=sol]').textContent"), SOL, "/tip/: same address");
     await key("Escape", "Escape", 27);
 
-    // 1024: header tip hidden (no room); phone menu is not shown at this width, so Tip is the footer link only
+    // 1024 and 1100: no header tip buttons; the footer Tip jar link opens the modal
     await go("/", 1024, 800);
-    eq(await visible(".nav-tip"), false, "1024: header tip button hidden");
-    eq(await visible(".nav-sheet-tip"), false, "1024: phone-menu Tip link hidden");
-    eq(await ev("!!document.querySelector('a[href=\"/tip/\"]')"), true, "1024: Tip jar link still in the footer");
+    eq(await ev("document.querySelectorAll('.nav-tip, .nav-sheet-tip').length"), 0, "1024: no header tip buttons");
+    eq(await visible(TIP), true, "1024: footer Tip jar link visible");
     await go("/", 1100, 800);
-    eq(await visible(".nav-tip"), true, "1100: header tip button visible");
-    eq(await visible(".nav-sheet-tip"), false, "1100: phone-menu Tip link hidden");
+    eq(await ev("document.querySelectorAll('.nav-tip, .nav-sheet-tip').length"), 0, "1100: no header tip buttons");
+    eq(await visible(TIP), true, "1100: footer Tip jar link visible");
     eq(await ev("(function(){var h=document.querySelector('.header-inner');var b=[].slice.call(h.querySelectorAll('.btn')).filter(function(x){return x.getClientRects().length});return h.scrollWidth<=h.clientWidth && b.every(function(x){return x.getBoundingClientRect().height<=48;});})()"), true, "1100: header on one row, buttons not wrapped");
 
-    // phone 390: Tip is in the menu sheet, not a floating button; opening it closes the sheet and shows the modal
+    // phone 390: Tip is the footer Tip jar link in the Company column; on phones the column is a closed <details>, so open it first
     await go("/", 390, 844);
-    eq(await visible(".nav-tip"), false, "390: header tip button hidden");
-    eq(await ev("!document.querySelector('.site-header').classList.contains('is-open') && getComputedStyle(document.querySelector('.site-nav')).visibility==='hidden'"), true, "390: menu sheet is closed, so Tip is not shown");
+    eq(await ev("document.querySelectorAll('.nav-tip, .nav-sheet-tip').length"), 0, "390: no header or menu-sheet tip links");
     eq(await ev("document.documentElement.scrollWidth <= 390"), true, "390: no sideways scroll");
-    await click(".nav-toggle");
-    await sleep(500);
-    eq(await ev("document.querySelector('.site-header').classList.contains('is-open')"), true, "390: menu sheet opens");
-    eq(await onScreen(".nav-sheet-tip"), true, "390: Tip is in the menu sheet");
-    eq(await ev("(function(){var b=document.querySelector('.nav-sheet-tip').getBoundingClientRect();return b.height>=44 && b.left>=0 && b.right<=390;})()"), true, "390: sheet Tip is at least 44px tall and on screen");
-    await click(".nav-sheet-tip");
-    eq(await isOpen(), true, "390: sheet Tip opens the modal");
-    eq(await ev("document.querySelector('.site-header').classList.contains('is-open')"), false, "390: opening the modal closes the menu sheet");
+    await ev("(function(){var a=document.querySelector('" + TIP + "');var d=a.closest('details');if(d && !d.open) d.open=true;a.scrollIntoView({block:'center',behavior:'instant'});})()");
+    await sleep(300);
+    eq(await visible(TIP), true, "390: footer Tip jar link is shown once the Company column is open");
+    eq(await ev("(function(){var b=document.querySelector('" + TIP + "').getBoundingClientRect();return b.height>=40 && b.left>=0 && b.right<=390;})()"), true, "390: footer Tip jar link is a tall enough tap target and on screen");
+    await click(TIP);
+    eq(await isOpen(), true, "390: footer Tip jar link opens the modal");
     eq(await ev("(function(){var b=document.querySelector('dialog.tipm').getBoundingClientRect();return b.left>=0&&b.right<=390&&b.bottom<=844;})()"), true, "390: modal fits the screen");
     eq(await ev("document.documentElement.scrollWidth <= 390"), true, "390: modal adds no sideways scroll");
     eq(await ev("document.querySelector('[data-tip-address=sol]').textContent"), SOL, "390: modal Solana address equals the /tip/ address");
@@ -231,7 +230,7 @@ async function browser() {
     await ev("(function(){var d=document.createElement('div');d.setAttribute('data-reveal','');d.id='rv';d.style.marginTop='3000px';d.textContent='x';document.body.appendChild(d);window.SWLUI.reveal();})()");
     eq(await ev("getComputedStyle(document.getElementById('rv')).opacity"), "1", "reduce: reveal never hides content");
     eq(await ev("document.documentElement.classList.contains('js-reveal')"), false, "reduce: no reveal class");
-    await click(".nav-tip");
+    await click(TIP);
     eq(await ev("getComputedStyle(document.querySelector('dialog.tipm')).animationName"), "none", "reduce: no modal animation");
     await key("Escape", "Escape", 27);
     // normal motion: the transition and the reveal are on, and an off-screen block shows once scrolled to

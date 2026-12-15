@@ -1709,3 +1709,37 @@ html.tipm-lock { overflow: hidden; }
   .footer-grid { grid-template-columns: repeat(4, minmax(0, 1fr)) minmax(0, 1.5fr); column-gap: 12px; }
   .site-footer .footer-follow ul { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 16px; }
 }
+
+/* ---------- Brand decisions, 15 Dec 2026 (local branch marketing/site-copy-20261216, not deployed) ----------
+   One dark background #0a1020, one accent green #34e0a1, bold sans-serif headlines in sentence case. */
+:root {
+  --bg: #0a1020; --bg-soft: #0a1020; --bg-tint: #0a1020;
+  --accent: #34e0a1; --accent-soft: rgba(52,224,161,.12);
+  --primary: #34e0a1; --primary-hover: #5fe9b6; --on-primary: #0a1020;
+}
+html, body { background: #0a1020; }
+.site-footer, .section-soft { background: #0a1020; }
+.rf-hero { background: radial-gradient(560px 340px at 88% -12%, rgba(139,92,246,.34), transparent 70%), radial-gradient(520px 320px at -4% 108%, rgba(52,224,161,.18), transparent 70%), #0a1020; }
+.site-header, .site-header.is-scrolled { background: rgba(10,16,32,.82); }
+.hv2-services .btn-primary { background: var(--accent); color: #0a1020; border-color: var(--accent); }
+.hv2-services .btn-primary:hover { background: #5fe9b6; color: #0a1020; }
+.site-header.is-open { background: #0a1020; }
+h1, h2, h3, .hl, .rf-h2 { font-family: var(--font); font-weight: 800; text-transform: none; }
+.hl .l2 { font-weight: 800; }
+.btn-primary { box-shadow: none; }
+/* Services section on the homepage */
+.hv2-services-lead { color: var(--text-2); margin: 0 0 var(--s-5); }
+.hv2-service-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.hv2-service-card { display: flex; flex-direction: column; gap: 10px; padding: 24px 20px; border: 1px solid var(--line-strong); border-top: 3px solid var(--accent); border-radius: 12px; background: var(--surface); }
+.hv2-service-card h3 { margin: 0; font-size: 1.25rem; }
+.hv2-service-card p { margin: 0; color: var(--text-2); }
+.hv2-service-card .hv2-service-price { color: var(--accent); font-weight: 800; font-size: 1.125rem; margin-top: auto; }
+.hv2-service-card .btn { align-self: flex-start; min-height: 44px; }
+.hv2-services-more { margin-top: var(--s-5); }
+.hero-fish { width: min(220px, 60%); }
+@media (max-width: 860px) { .hv2-service-cards { grid-template-columns: 1fr; } }
+/* Connect wallet as a quiet secondary text link; "Get a quote" stays the one primary button */
+.hdr-wallet .swlw-btn, .swlw-bar .swlw-chip { background: transparent; border-color: transparent; box-shadow: none; color: #c9c9d1; font-weight: 500; text-decoration: underline; text-underline-offset: .2em; padding-left: 6px; padding-right: 6px; }
+.hdr-wallet .swlw-btn:hover, .swlw-bar .swlw-chip:hover { background: transparent; border-color: transparent; color: #fff; }
+.hdr-wallet .swlw-btn.is-connected, .swlw-bar .swlw-chip.is-connected { background: transparent; border-color: transparent; color: #c9c9d1; }
+@media (max-width: 919px) { .swlw-chip { border-radius: 0; } }

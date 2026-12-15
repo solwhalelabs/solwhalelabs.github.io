@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
 MIN_RATIO = 7.0
 CSS_HREF = '/assets/site.css?v=hc7'
+NO_GRAD_SPAN = {"check/index.html": '<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>'}
 PAGES = [
     ("index.html", "rf-hero"),
     ("check/index.html", "rf-hero"),
@@ -116,6 +117,10 @@ class HeroGrad(unittest.TestCase):
         for rel, hero in PAGES:
             html = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn('class="' + hero, html, rel + " hero class")
+            if rel in NO_GRAD_SPAN:
+                # brand copy 15 Dec: the /check/ h1 is plain text, with no accent span
+                self.assertIn(NO_GRAD_SPAN[rel], html, rel + " h1")
+                continue
             self.assertRegex(html, r"<span class=\"grad\">[^<]+</span>", rel + " grad span")
 
     def test_first_root_and_winning_root_define_the_same_solid_accent(self):
@@ -129,10 +134,10 @@ class HeroGrad(unittest.TestCase):
         self.assertNotIn("--hero-text-grad", winning)
         self.assertNotIn("--hero-grad-fallback", first)
         self.assertNotIn("--hero-grad-fallback", winning)
-        self.assertEqual(winning["--bg"].lower(), "#000")
+        self.assertEqual(winning["--bg"].lower(), "#0a1020")   # brand background 15 Dec
 
     def test_every_accent_assignment_meets_seven_to_one_on_black(self):
-        shown = "#000"
+        shown = "#0a1020"   # the brand background since 15 Dec (was #000)
         self.assertGreaterEqual(len(self.assignments), 2, "expected --hero-accent in at least two :root blocks")
         for where, colour in self.assignments:
             ratio = contrast_ratio(colour, shown)

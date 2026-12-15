@@ -14,10 +14,10 @@ class HomeSweeper(unittest.TestCase):
         # Check hero with the paste box, Paste/Check/Report cards, Dust Sweeper scan, Contract Check card, tools, trust row, one closing CTA.
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         ids = re.findall(r'<section class="([^"]+)"(?: id="([^"]+)")?', main)
-        self.assertEqual([i[1] for i in ids if i[1]], ["check", "dust-sweeper", "contract-check", "more-tools"])
+        self.assertEqual([i[1] for i in ids if i[1]], ["check", "dust-sweeper", "contract-check", "more-tools", "services"])   # Services section added 15 Dec
         self.assertEqual(ids[0], ("rf-hero hv2-check", "check"))
         self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
-        self.assertIn('<h1 id="home-title">Paste an address. <span class="grad">Get a risk result.</span></h1>', self.html)
+        self.assertIn('<h1 id="home-title">Check a Solana or EVM wallet, token or transaction <span class="grad">for risk points</span></h1>', self.html)
         hero = main.split('id="check"', 1)[1].split("</section>", 1)[0]
         self.assertIn('<form class="paste-box" id="home-check" action="/check/" method="get" role="search" novalidate>', hero)
         self.assertIn('<input id="home-q" name="q" type="text"', hero)
@@ -63,6 +63,11 @@ class HomeSweeper(unittest.TestCase):
         cta = self.html.split('id="cta-title"', 1)[1].split("</section>", 1)[0]
         self.assertEqual(re.findall(r'<a class="btn[^"]*" href="([^"]+)"', cta), ["/check/"])
         self.assertNotIn("/autocall/", main)
+        # Services section (15 Dec): three freelance cards, each with a starting price and a quote link to /contact/
+        svc = main.split('id="services"', 1)[1].split("</section>", 1)[0]
+        self.assertEqual(re.findall(r"<h3>([^<]+)</h3>", svc), ["WordPress and Shopify fixes", "n8n, Make and Zapier automation", "Data entry and spreadsheet cleanup"])
+        self.assertEqual(re.findall(r'<p class="hv2-service-price">([^<]+)</p>', svc), ["From $20", "From $25", "From $15"])
+        self.assertEqual(re.findall(r'<a class="btn btn-primary" href="([^"]+)">Get a quote</a>', svc), ["/contact/"] * 3)
         # the risk-result caveats live on the method page, not on home
         for w in ("verdict", "could not run", "never looks"):
             self.assertNotIn(w, main)
@@ -71,8 +76,14 @@ class HomeSweeper(unittest.TestCase):
         # The page's own copy (main, visible text) was 563 words. The Check-led rewrite stayed under 225 until the no-connect line was restored on the hero (review item 1), which adds about 10 words.
         main = self.html.split('<main id="main">', 1)[1].split("</main>", 1)[0]
         main = re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", main)
-        words = re.sub(r"<[^>]+>", " ", main).split()
-        self.assertLess(len(words), 242, len(words))  # +2 words: the exact fee wording "A 5% service fee is taken from recovered SOL, shown before you sign." (Safety N5)
+        # 15 Dec: the new Services section is left out of this count and checked on its own below.
+        svc = re.search(r'<section class="rf-sec-tight hv2-services".*?</section>', main, re.S)
+        self.assertIsNotNone(svc, "Services section")
+        rest = main.replace(svc.group(0), "")
+        words = re.sub(r"<[^>]+>", " ", rest).split()
+        self.assertLess(len(words), 260, len(words))  # was 242 before the 15 Dec copy rewrite (home copy outside Services is now 256 words)
+        svc_words = re.sub(r"<[^>]+>", " ", re.sub(r"<(script|style|svg)[\s\S]*?</\1>", "", svc.group(0))).split()
+        self.assertLess(len(svc_words), 160, len(svc_words))  # Services section stays short (now 143 words)
 
     def test_contract_check_card(self):
         card = self.html.split('id="contract-check"', 1)[1].split("</section>", 1)[0]
@@ -154,23 +165,24 @@ class HomePolish(unittest.TestCase):
 
     def test_no_repeated_lines(self):
         # no visible text node appears twice in main, apart from the two button labels that are the same action
-        lines = [l for l in self.visible_lines() if l not in ("Check", "Scan", "USDC", "&middot;", "Where lookups go")]
+        lines = [l for l in self.visible_lines() if l not in ("Check", "Scan", "USDC", "&middot;", "Where lookups go", "Get a quote")]   # "Get a quote" is the same action on each Services card
         dupes = sorted({l for l in lines if lines.count(l) > 1})
         self.assertEqual(dupes, [])
         # the hero headline, the steps heading and the closing heading are three different lines
         self.assertNotIn("Paste, Check, Report", self.html)
-        self.assertEqual(self.main.count("Look before you ape in."), 1)   # kicker, once in the page body
-        self.assertEqual(self.html.count("Look before you ape in."), 3)   # plus the two OG/twitter image alts from live main
-        self.assertEqual(self.html.count("Check an address"), 1)   # the closing button only
+        self.assertEqual(self.main.count("Check a token or wallet before you buy."), 1)   # kicker, once in the page body (was "Look before you ape in.")
+        self.assertEqual(self.main.count("Look before you ape in."), 0)
+        self.assertEqual(self.html.count("Look before you ape in."), 2)   # only the two OG/twitter image alts from live main
+        self.assertEqual(self.html.count("Check it now"), 1)   # the closing button only (was "Check an address")
         self.assertEqual(self.html.count("Where lookups go"), 2)   # hero, and next to step 2 (Safety F1)
         self.assertEqual(self.html.count('href="/privacy/#lookups">Where lookups go</a>'), 2)
         how = self.main.split('aria-labelledby="steps-title"', 1)[1].split("</section>", 1)[0]
-        self.assertIn('<p>The check runs in your browser; lookups go to chain RPCs. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', how)
+        self.assertIn('<p>The check runs in your browser and reads data from the blockchain. <a class="tap" href="/privacy/#lookups">Where lookups go</a></p>', how)
         self.assertNotIn("Runs in your browser.", self.html)
 
     def test_copy_voice_and_honest_claims(self):
         text = " ".join(self.visible_lines())
-        for w in ("Look before you ape in.", "Three steps, no fuss", "Got an address on your clipboard?", "Also try:"):
+        for w in ("Check a token or wallet before you buy.", "Three steps, no fuss", "Have a token or wallet you want checked?", "Also try:"):
             self.assertIn(w, text)
         # claims kept: read-only, nothing stored, no approvals, fee shown before signing
         for w in ("Read-only: the check never asks for a wallet or a signature.", "Nothing you paste is stored.", "No token approvals, ever", "shown before you sign"):

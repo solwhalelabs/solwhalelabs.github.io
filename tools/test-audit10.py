@@ -65,7 +65,7 @@ class Audit10(unittest.TestCase):
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.youtube.com/@solwhalelabs", "https://t.me/solwhalelabs_news", "https://www.instagram.com/solwhalelabs/", "https://solwhalelabs.gumroad.com/", "https://medium.com/@solwhalelabs", "https://solwhalelabs.hashnode.dev/", "https://dev.to/solwhalelabs", "https://superteam.fun/earn/t/solwhalelabs", "https://devpost.com/solwhalelabs", "https://dao.rocketpool.net/u/solwhalelabs", "mailto:hello@solwhalelabs.com"])
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://solwhalelabs.hashnode.dev/", "https://solwhalelabs.gumroad.com/", "https://www.upwork.com/freelancers/~016444bac808f108dc", "mailto:hello@solwhalelabs.com"])
         self.assertNotIn(REDDIT, f)
         self.assertIn("Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()
@@ -160,7 +160,7 @@ class Audit10(unittest.TestCase):
 
     def test_sweeper_leads(self):
         h = (ROOT / "_partials" / "header.html").read_text()
-        self.assertIn('<a class="btn btn-light nav-cta" href="/dust-sweeper/">Scan my wallet</a>', h)
+        self.assertIn('<a class="btn btn-light nav-cta" href="/#services">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
         self.assertIn('"description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned."', (ROOT / "manifest.webmanifest").read_text())
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Solana tools. No account needed.</h1>", t)

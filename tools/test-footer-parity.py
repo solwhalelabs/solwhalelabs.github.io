@@ -41,6 +41,21 @@ ALLOWED_NEW_LINKS += [
     ("/security/", "Security", ""),
 ]
 ALLOWED_NEW_TEXTS = [x[1] for x in ALLOWED_NEW_LINKS]
+# Brand change (15 Dec, site-copy v2): the Follow column drops eight profile links and adds the Upwork profile.
+# (href, visible link text, aria-label)
+BRAND_REMOVED_LINKS = [
+    ("https://www.youtube.com/@solwhalelabs", "YouTube", ""),
+    ("https://t.me/solwhalelabs_news", "Telegram", ""),
+    ("https://www.instagram.com/solwhalelabs/", "Instagram", ""),
+    ("https://medium.com/@solwhalelabs", "Medium", ""),
+    ("https://dev.to/solwhalelabs", "dev.to", ""),
+    ("https://superteam.fun/earn/t/solwhalelabs", "Superteam Earn", ""),
+    ("https://devpost.com/solwhalelabs", "Devpost", ""),
+    ("https://dao.rocketpool.net/u/solwhalelabs", "Rocket Pool forum", ""),
+]
+BRAND_ADDED_LINKS = [
+    ("https://www.upwork.com/freelancers/~016444bac808f108dc", "SolWhale Labs on Upwork", ""),
+]
 
 
 def base_available():
@@ -120,8 +135,8 @@ class FooterParity(unittest.TestCase):
             for a, b in zip(base, now):
                 ia, ib = items(a), items(b)
                 # Sets with counts: moving the Legal block into the bottom row changes the order, not the content.
-                want_links = Counter(ia["links"]) + Counter(ALLOWED_NEW_LINKS)
-                want_texts = Counter(ia["texts"]) + Counter(ALLOWED_NEW_TEXTS)
+                want_links = Counter(ia["links"]) + Counter(ALLOWED_NEW_LINKS) - Counter(BRAND_REMOVED_LINKS) + Counter(BRAND_ADDED_LINKS)
+                want_texts = Counter(ia["texts"]) + Counter(ALLOWED_NEW_TEXTS) - Counter(x[1] for x in BRAND_REMOVED_LINKS) + Counter(x[1] for x in BRAND_ADDED_LINKS)
                 self.assertEqual(want_links, Counter(ib["links"]), rel + ": footer links changed beyond the new Follow links")
                 self.assertEqual(want_texts, Counter(ib["texts"]), rel + ": footer text items changed beyond the new Follow links")
                 checked += 1

@@ -52,7 +52,7 @@ class Shell(unittest.TestCase):
         self.assertIn('href="/privacy/#lookups"', PAGE)
         self.assertIn("the check never connects a wallet or asks it to sign", PAGE)
         self.assertIn("Nothing you paste is stored", PAGE)
-        self.assertIn('<h1 id="ck-title">Paste an address. <span class="grad">Get a risk result.</span></h1>', PAGE)
+        self.assertIn('<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>', PAGE)
         self.assertEqual(PAGE.count("<h1"), 1)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/check/">', PAGE)
         self.assertIn('<link rel="canonical" href="https://solwhalelabs.com/check/method/">', METHOD)

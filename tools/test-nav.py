@@ -98,7 +98,10 @@ class Footer(unittest.TestCase):
     def test_youtube_in_footer_and_contact(self):
         # r5 (CEO decision 6): the channel URL Marketing sent, exactly; no placeholder.
         url = "https://www.youtube.com/@solwhalelabs"
-        self.assertIn(f'<li><a href="{url}" rel="noopener noreferrer">YouTube</a></li>', FOOTER)
+        # brand change 15 Dec: the footer Follow column lists X, GitHub, Hashnode, Gumroad and Upwork; YouTube stays on /contact/.
+        follow = FOOTER.split("<h2>Follow</h2>", 1)[1].split("</ul>", 1)[0]
+        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://solwhalelabs.hashnode.dev/", "https://solwhalelabs.gumroad.com/", "https://www.upwork.com/freelancers/~016444bac808f108dc"])
+        self.assertNotIn("youtube.com/channel", FOOTER.lower())
         contact = (ROOT / "contact" / "index.html").read_text(encoding="utf-8")
         self.assertIn(f'<a class="tap" href="{url}" rel="noopener noreferrer">youtube.com/@solwhalelabs</a>', contact)
         for page in [p for p in ROOT.rglob("*.html") if "youtube" in p.read_text(encoding="utf-8").lower()]:
