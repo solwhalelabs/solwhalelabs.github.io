@@ -105,7 +105,17 @@ class FooterParity(unittest.TestCase):
         checked = 0
         for rel in self.pages():
             now = footers((ROOT / rel).read_text(encoding="utf-8"))
-            base = footers(git("show", "%s:%s" % (BASE, rel))) if rel in self.base_files else []
+            if rel not in self.base_files:
+                # Pages added after the base commit have no base footer to compare with: a new page that
+                # carries a footer must match the current shared _partials/footer.html exactly.
+                # New pages without a footer (agent-check/) keep the old behaviour and are not compared.
+                if now:
+                    partial = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8").strip("\n")
+                    self.assertEqual(len(now), 1, rel + ": expected exactly one footer")
+                    self.assertEqual(now[0].strip("\n"), partial, rel + ": footer differs from _partials/footer.html")
+                    checked += 1
+                continue
+            base = footers(git("show", "%s:%s" % (BASE, rel)))
             self.assertEqual(len(now), len(base), rel + ": footer count changed")
             for a, b in zip(base, now):
                 ia, ib = items(a), items(b)
