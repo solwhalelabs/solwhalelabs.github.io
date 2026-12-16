@@ -10,7 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
 MIN_RATIO = 7.0
-CSS_HREF = '/assets/site.css?v=hc7'
+CSS_HREF = '/assets/site.css?v=hc8'
 NO_GRAD_SPAN = {"check/index.html": '<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>'}
 PAGES = [
     ("index.html", "rf-hero"),
