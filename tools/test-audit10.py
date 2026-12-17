@@ -44,7 +44,7 @@ class Audit10(unittest.TestCase):
                 self.assertIn("https://github.com/solwhalelabs", same, rel)
                 self.assertIn("https://x.com/solwhalelabs", same, rel)
                 self.assertIn("https://t.me/solwhalelabs_news", same, rel)
-                self.assertIn("https://www.instagram.com/solwhalelabs/", same, rel)
+                self.assertNotIn("instagram", same.lower(), rel)
             self.assertNotIn(REDDIT, t, rel)
         self.assertGreater(n, 50)
 
