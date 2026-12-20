@@ -52,7 +52,7 @@ class HomeRedesign(unittest.TestCase):
         self.assertIn("client work", org["description"])
 
     def test_css_cache_bust_and_csp(self):
-        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc9">', self.html)
+        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=m1">', self.html)
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
 

@@ -1881,3 +1881,177 @@ h1, h2, h3, .hl, .rf-h2 { font-family: var(--font); font-weight: 800; text-trans
   .rd-platforms { flex-direction: column; }
   .rd-platforms a { width: 100%; justify-content: center; }
 }
+
+/* ---------- Modern overhaul, 20 Dec 2026 ---------- */
+:root {
+  /* surfaces */
+  --bg: #07080a;            /* page base, obsidian */
+  --surface: #0c0e12;       /* cards, panels */
+  --surface-2: #111318;     /* nested wells, hover rows */
+  --surface-3: #161922;     /* hover / pressed wells */
+  /* hairlines */
+  --line: rgba(255,255,255,.08);
+  --line-hover: rgba(255,255,255,.14);
+  --line-strong: rgba(255,255,255,.36);  /* outline-button borders, >= 3:1 */
+  --edge: inset 0 1px 0 rgba(255,255,255,.06); /* top-edge specular */
+  /* text */
+  --text: #f4f4f6;
+  --text-2: #c9ccd4;        /* body copy in cards and lists */
+  --muted: #9aa0ae;         /* secondary copy, meta, footer */
+  --heading-fade: #a1a7b5;  /* only if a gradient heading is ever approved (see §2) */
+  /* accent: one mint, used sparingly */
+  --accent: #34e0a1;
+  --accent-soft: rgba(52,224,161,.10);
+  --primary: #f4f4f6;       /* primary buttons are crisp white */
+  --primary-hover: #ffffff;
+  --on-primary: #07080a;
+  --link: #c9ccd4;          /* links: neutral, underlined; no purple */
+  --hero-accent: #f4f4f6;
+  /* geometry */
+  --radius: 12px; --radius-lg: 14px; --radius-xl: 18px;
+  --btn-radius: 10px;
+  /* legacy decorative gradients off */
+  --rf-card: var(--surface); --rf-border: var(--line); --rf-border-soft: var(--line);
+  --purple-soft: rgba(255,255,255,.04);
+  --shadow-sm: none; --shadow-md: none;
+}
+
+html, body { background: #07080a; }
+body { color: var(--text); }
+.site-footer, .section-soft { background: #07080a; }
+
+/* Atmosphere: one faint top spotlight plus a masked dot grid. No colour blobs, no images, no JS. */
+/* atmosphere on the hero bands themselves (a negative z-index layer on body can end up hidden behind body backgrounds) */
+.rd-pick, .page-hero { position: relative; isolation: isolate; }
+.rd-pick::before, .page-hero::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(900px 420px at 50% -120px, rgba(255,255,255,.055), transparent 70%),
+    radial-gradient(rgba(255,255,255,.05) 1px, transparent 1px) 0 0 / 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 30%, transparent 100%);
+          mask-image: radial-gradient(ellipse 70% 100% at 50% 0%, #000 30%, transparent 100%);
+}
+.rd-pick { background: #07080a; border-bottom: 1px solid var(--line); }   /* removes the purple/green blobs */
+.rf-hero { background: #07080a; }
+.page-hero { background: #07080a; border-bottom: 1px solid var(--line); }
+.x-cta::after { display: none; }                                             /* removes the closing-CTA blobs */
+
+/* Type: system stack only (no downloads, LCP unchanged) */
+h1, h2, h3, .hl, .rf-h2 { font-weight: 600; letter-spacing: -.03em; color: var(--text); }
+.rd-pick h1, .page-hero h1 {
+  font-weight: 600; letter-spacing: -.035em; line-height: 1.08; color: #f4f4f6;
+}
+.rd-pick-lead { color: var(--muted); }
+.page-hero .lead, .lead { color: var(--text-2); }
+.kicker, .rd-pick .kicker, .page-hero .kicker {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-family: var(--mono); font-size: .75rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+  color: var(--muted); padding: 3px 9px; border: 1px solid var(--line); border-radius: 999px; background: rgba(255,255,255,.02);
+}
+.kicker::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); }
+
+.site-header, .site-header.is-scrolled {
+  background: rgba(7,8,10,.72);
+  backdrop-filter: blur(12px) saturate(150%); -webkit-backdrop-filter: blur(12px) saturate(150%);
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+.site-header.is-open { background: #07080a; }
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { .site-header { background: #07080a; } }
+@media (max-width: 919px) { .site-nav, .site-header.has-js .site-nav { background: #0c0e12; border-top: 1px solid var(--line); } }
+
+.site-nav .nav-lanes .nav-link { color: #c9ccd4; font-weight: 500; border-radius: 8px; }
+.site-nav .nav-lanes .nav-link:hover { color: #f4f4f6; background: rgba(255,255,255,.05); }
+.site-nav .nav-lanes .nav-link[aria-current="page"] { color: #f4f4f6; background: rgba(255,255,255,.06); box-shadow: inset 0 -2px 0 var(--accent); }
+.site-nav .nav-lanes .nav-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }  /* was #8b5cf6 */
+@media (max-width: 919px) { .site-nav .nav-lanes .nav-link[aria-current="page"] { color: var(--accent); background: transparent; } }
+
+/* Buttons: crisper 10px corners instead of pills */
+.btn { border-radius: var(--btn-radius); font-weight: 550; }
+.btn-primary, .btn-light { background: #f4f4f6; color: #07080a; border: 1px solid #f4f4f6;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 2px rgba(0,0,0,.4); }
+.btn-primary:hover, .btn-light:hover { background: #fff; border-color: #fff; color: #07080a; }
+.btn-outline, .btn-secondary { background: rgba(255,255,255,.02); color: #f4f4f6; border: 1px solid var(--line-strong); }
+.btn-outline:hover, .btn-secondary:hover { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.5); color: #fff; }
+.btn-arrow { background: #07080a; color: #f4f4f6; }
+.nav-cta, .btn-wallet { min-height: 40px; }            /* desktop header only */
+@media (max-width: 919px) { .nav-cta, .nav-sheet-cta { min-height: 44px; } }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.rd-cards { gap: 16px; }
+.rd-card {
+  background: var(--surface);                 /* flat obsidian, no navy gradient */
+  border: 1px solid var(--line); border-radius: var(--radius-lg);
+  box-shadow: var(--edge), 0 20px 40px -32px rgba(0,0,0,.9);
+  gap: 10px;
+}
+.rd-card::before { display: none; }            /* removes the green/purple/blue top bars */
+.rd-card-tools, .rd-card-sec, .rd-card-work { --rd-tone: #c3c8d4; }   /* unifies the three tones */
+.rd-card:hover { transform: translateY(-2px); border-color: var(--line-hover);
+  box-shadow: var(--edge), inset 0 1px 0 rgba(255,255,255,.10), 0 24px 48px -32px rgba(0,0,0,.9); }
+.rd-card:focus-within { border-color: rgba(52,224,161,.6); box-shadow: var(--edge), 0 0 0 3px rgba(52,224,161,.35); }
+.rd-ico { width: 36px; height: 36px; border-radius: 9px; color: #c3c8d4;
+  background: rgba(255,255,255,.03); border: 1px solid var(--line); box-shadow: var(--edge); }
+.rd-ico svg { width: 18px; height: 18px; stroke-width: 1.6; }
+.rd-card-title { font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; }
+.rd-card-sub { color: var(--muted); font-weight: 500; font-size: .9rem; }   /* was tone-coloured, 700 */
+/* feature rows: quiet neutral markers instead of coloured ticks */
+.rd-list { color: var(--text-2); }
+.rd-list li { padding-left: 16px; }
+.rd-list li::before { left: 2px; top: .62em; width: 4px; height: 4px; border: 0; border-radius: 50%;
+  background: #6b7180; transform: none; }
+/* Dust Sweeper fee: a quiet hairline well. The sentence is unchanged. */
+.rd-fee { background: rgba(255,255,255,.03); border: 1px solid var(--line); border-left: 2px solid rgba(52,224,161,.55);
+  border-radius: 8px; color: var(--text-2); }
+.rd-fee strong { color: var(--text); }
+.rd-go { color: var(--text); font-weight: 550; border-top: 1px solid var(--line); padding-top: 12px; margin-top: auto; }
+.rd-go svg { stroke: var(--muted); }
+.rd-card:hover .rd-go svg { stroke: var(--accent); transform: translateX(3px); }
+@media (max-width: 480px) { .rd-ico { width: 34px; height: 34px; } }
+
+/* panels and cards */
+.rd-lane-item, #services .offer, .offer, .card, .work-toc, .next-step {
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); box-shadow: var(--edge);
+}
+.offer:hover, .card:hover { border-color: var(--line-hover); transform: none; box-shadow: var(--edge); }
+.offer.featured { border: 1px solid var(--line); background: var(--surface); }   /* drops the purple outline and wash on /tools/ Dust Sweeper */
+.offer.featured::before { content: ""; position: absolute; left: 24px; right: 24px; top: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(52,224,161,.55), transparent); }
+.offer-icon, .offer-icon.mint { background: rgba(255,255,255,.03); border: 1px solid var(--line); color: #c3c8d4; border-radius: 9px; }
+.offer ul .ico { color: #6b7180; }                                              /* neutral ticks on /tools/ */
+.offer > p, .offer ul, .rd-lane-item p { color: var(--text-2); }
+.offer .fine, .rd-note, .muted { color: var(--muted); }
+
+/* /tools/: the 8 card buttons repeat as full-width white pills. Make them quiet outline buttons and align them per row. */
+.tool-grid .offer .btn-primary { background: rgba(255,255,255,.03); color: #f4f4f6; border: 1px solid var(--line-strong); box-shadow: none; }
+.tool-grid .offer .btn-primary:hover { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.5); }
+.tool-grid .offer.featured .btn-primary { background: #f4f4f6; color: #07080a; border-color: #f4f4f6; }  /* one primary per grid */
+.tool-grid .offer .btn { margin-top: auto; }
+.tool-grid .offer .fine { margin-top: 10px; }
+
+/* steps */
+.step-list { border-top: 1px solid var(--line); }
+.step-list li { border-left-color: var(--line); }
+.step-list li::before { color: var(--accent); font-family: var(--mono); }
+
+/* links and prose */
+a { color: var(--link); text-decoration: underline; text-decoration-color: rgba(255,255,255,.28); text-underline-offset: .2em; }
+a:hover { color: #f4f4f6; text-decoration-color: currentColor; }
+.nav-link, .btn, .brand, .rd-card-link, .card-link { text-decoration: none; }
+.work-toc a { color: var(--text-2); text-decoration: none; }
+.work-toc a:hover { color: #f4f4f6; }
+.news-list li, .project-list li { border-bottom: 1px solid var(--line); }
+.news-list a, .news-item a { color: #f4f4f6; font-weight: 550; text-decoration: none; }
+.news-list a:hover, .news-item a:hover { text-decoration: underline; text-decoration-color: rgba(52,224,161,.7); }
+.news-item span, .news-list li > span { color: var(--muted); font-family: var(--mono); font-size: .8125rem; }
+.prose p, .prose li { color: var(--text-2); }
+
+/* footer: remove the purple-to-green wave */
+.footer-art { display: none; }
+.site-footer { border-top: 1px solid var(--line); }
+
+/* /tools/: line up card buttons in the same row. The Gas Fee Calculator card has a
+   "How to use" fine-print link after its button, which lifted that button. Show that
+   link above the button (visual order only; markup unchanged) so every button sits
+   on the card bottom. */
+.tool-grid .offer > p.fine { order: 1; }
+.tool-grid .offer > .btn { order: 2; }
