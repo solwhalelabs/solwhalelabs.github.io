@@ -79,7 +79,7 @@ class ProductsPage(unittest.TestCase):
         self.assertFalse(any("price" in json.dumps(i).lower() for i in items))
 
     def test_nav_footer_sitemap_and_services_pointer(self):
-        self.assertIn('<a class="nav-link" href="/products/">Store packs</a>', HEADER.read_text(encoding="utf-8"))
+        self.assertIn('<a class="nav-link" href="/tools/">Community Tools</a>', HEADER.read_text(encoding="utf-8"))
         self.assertIn('<li><a href="/products/">Store packs</a></li>', FOOTER.read_text(encoding="utf-8"))
         self.assertIn("https://solwhalelabs.com/products/", SITEMAP.read_text(encoding="utf-8"))
         services = (ROOT / "services" / "index.html").read_text(encoding="utf-8")

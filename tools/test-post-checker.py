@@ -45,9 +45,9 @@ class PostCheckerPage(unittest.TestCase):
         self.assertNotIn('name="robots" content="noindex"', self.html)
         # Relaunch 30 Nov: the post checker is listed in the sitemap and the main nav.
         self.assertEqual(self.sitemap.count("<loc>https://solwhalelabs.com/post-checker/</loc>"), 1)
-        self.assertEqual(self.header.count('href="/post-checker/"'), 1)
-        tools_panel = re.search(r'<ul class="nav-panel" id="nav-tools".*?</ul>', self.header, re.S).group(0)
-        self.assertIn('<a class="nav-link" href="/post-checker/">Crypto post checker</a>', tools_panel)
+        self.assertIn('<a class="nav-link" href="/tools/">Community Tools</a>', self.header)
+        footer = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
+        self.assertIn('<li><a href="/post-checker/">Crypto post checker</a></li>', footer)
 
     def test_method_line_exact_and_once_visible(self):
         vis = visible_text(self.html)
@@ -111,7 +111,7 @@ class PostCheckerPage(unittest.TestCase):
     def test_stylesheet_and_no_inline_style_or_script(self):
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        self.assertEqual(hrefs, ["/assets/site.css?v=hc8", "/assets/post-checker/post-checker.css?v=pc1"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=hc9", "/assets/post-checker/post-checker.css?v=pc1"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         # Scripts: JSON-LD, the shared header files, and this page's script. No inline JS.

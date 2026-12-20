@@ -44,9 +44,9 @@ class LearnHub(unittest.TestCase):
         self.assertGreaterEqual(len(self.topics), 25, "batch 1 needs 25+ topic pages")
 
     def test_nav_and_footer_point_at_learn(self):
-        self.assertIn('href="/learn/"', HEADER.read_text())
-        self.assertIn(">Learn<", HEADER.read_text())
+        self.assertIn('href="/tools/"', HEADER.read_text())
         self.assertIn('href="/learn/"', FOOTER.read_text())
+        self.assertIn(">Learn<", FOOTER.read_text())
         self.assertIn('href="/learn/"', self.index)
 
     def test_css_and_quiz_script_exist(self):

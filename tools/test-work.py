@@ -61,11 +61,10 @@ class WorkPage(unittest.TestCase):
         self.assertEqual((ROOT / "sitemap.xml").read_text().count("<loc>https://solwhalelabs.com/work/</loc>"), 1)
         header = (ROOT / "_partials" / "header.html").read_text()
         footer = (ROOT / "_partials" / "footer.html").read_text()
-        self.assertIn('<li><a class="nav-link" href="/work/">Our work</a></li>', header)
+        self.assertIn('<li><a class="nav-link" href="/client-work/">Client Work</a></li>', header)
         self.assertIn('<li><a href="/work/">Our work</a></li>', footer)
-        home = (ROOT / "index.html").read_text()
-        # The home page links /work/ from its trust row (the long Built in the open strip was cut).
-        self.assertIn('<a href="/work/">', home.split('hv2-trust-grid', 1)[1].split("</ul>", 1)[0])
+        cw = (ROOT / "client-work" / "index.html").read_text()
+        self.assertIn('href="/work/"', cw)
 
     def test_links_are_our_repos_or_site_paths(self):
         hrefs = re.findall(r'href="([^"]+)"', self.main)

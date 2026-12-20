@@ -83,7 +83,7 @@ class RequestForm(unittest.TestCase):
     def test_links_sitemap_og(self):
         header = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
         footer = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
-        self.assertIn('href="/request/">Request a tool</a>', header)
+        self.assertIn('href="/tools/">Community Tools</a>', header)
         self.assertIn('href="/request/">Request a tool</a>', footer)
         for page in ("tools", "work", "roadmap"):
             self.assertIn('href="/request/"', (ROOT / page / "index.html").read_text(encoding="utf-8"), page)

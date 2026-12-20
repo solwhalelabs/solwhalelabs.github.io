@@ -47,7 +47,7 @@ class News(unittest.TestCase):
     def test_in_menu_footer_and_sitemap(self):
         header = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
         footer = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
-        self.assertIn('<li><a class="nav-link" href="/news/">News</a></li>', header)
+        self.assertIn('<li><a class="nav-link" href="/news/">News &amp; Reports</a></li>', header)
         self.assertIn('<li><a href="/news/">News</a></li>', footer)
         self.assertIn("<loc>https://solwhalelabs.com/news/</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
         self.assertIn('href="/news/">News</a>', PAGE)

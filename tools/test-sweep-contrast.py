@@ -66,7 +66,7 @@ class SweepContrast(unittest.TestCase):
         for rel in ("check/index.html", "check/method/index.html"):
             t = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn('/assets/check/check.css?v=c12"', t, rel)
-            self.assertIn('/assets/site.css?v=hc8"', t, rel)
+            self.assertIn('/assets/site.css?v=hc9"', t, rel)
         self.assertIn('const VERSION = "2026-12-16-r8";', (ROOT / "sw.js").read_text(encoding="utf-8"))
 
 

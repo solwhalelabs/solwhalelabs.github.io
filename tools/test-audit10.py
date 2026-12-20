@@ -67,7 +67,7 @@ class Audit10(unittest.TestCase):
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://solwhalelabs.hashnode.dev/", "https://solwhalelabs.gumroad.com/", "https://www.upwork.com/freelancers/~016444bac808f108dc", "mailto:hello@solwhalelabs.com"])
         self.assertNotIn(REDDIT, f)
-        self.assertIn("Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token.", f)
+        self.assertIn("Community Solana and EVM tools, written business security reviews and hardening, and small client automation and web jobs. SolWhale Labs has no token.", f)
         c = (ROOT / "contact" / "index.html").read_text()
         for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", 'href="https://github.com/solwhalelabs"'):
             self.assertIn(s, c)
@@ -93,7 +93,7 @@ class Audit10(unittest.TestCase):
         self.assertGreaterEqual(sec.count("PublicNode"), 3)
         self.assertIn("third-party", sec)
         self.assertIn("can see your IP address", sec)
-        for rel in ("index.html", "terminal/index.html", "post-checker/index.html", "dust-sweeper/index.html"):
+        for rel in ("check/index.html", "terminal/index.html", "post-checker/index.html", "dust-sweeper/index.html"):
             self.assertIn('href="/privacy/#lookups">Where lookups go</a>', (ROOT / rel).read_text(), rel)
 
     def test_lookups_anchor_is_the_paragraph(self):
@@ -160,7 +160,7 @@ class Audit10(unittest.TestCase):
 
     def test_sweeper_leads(self):
         h = (ROOT / "_partials" / "header.html").read_text()
-        self.assertIn('<a class="btn btn-light nav-cta" href="/#services">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
+        self.assertIn('<a class="btn btn-light nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
         self.assertIn('"description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned."', (ROOT / "manifest.webmanifest").read_text())
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Solana tools. No account needed.</h1>", t)

@@ -136,7 +136,9 @@ class FooterParity(unittest.TestCase):
                 ia, ib = items(a), items(b)
                 # Sets with counts: moving the Legal block into the bottom row changes the order, not the content.
                 want_links = Counter(ia["links"]) + Counter(ALLOWED_NEW_LINKS) - Counter(BRAND_REMOVED_LINKS) + Counter(BRAND_ADDED_LINKS)
-                want_texts = Counter(ia["texts"]) + Counter(ALLOWED_NEW_TEXTS) - Counter(x[1] for x in BRAND_REMOVED_LINKS) + Counter(x[1] for x in BRAND_ADDED_LINKS)
+                old_blurb = "Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token."
+                new_blurb = "Community Solana and EVM tools, written business security reviews and hardening, and small client automation and web jobs. SolWhale Labs has no token."
+                want_texts = Counter(ia["texts"]) + Counter(ALLOWED_NEW_TEXTS) - Counter(x[1] for x in BRAND_REMOVED_LINKS) + Counter(x[1] for x in BRAND_ADDED_LINKS) - Counter([old_blurb]) + Counter([new_blurb])
                 self.assertEqual(want_links, Counter(ib["links"]), rel + ": footer links changed beyond the new Follow links")
                 self.assertEqual(want_texts, Counter(ib["texts"]), rel + ": footer text items changed beyond the new Follow links")
                 checked += 1
