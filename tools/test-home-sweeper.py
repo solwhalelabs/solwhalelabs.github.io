@@ -16,9 +16,9 @@ class HomeRedesign(unittest.TestCase):
     def test_service_picker_and_neutral_cta(self):
         ids = re.findall(r'<section class="([^"]+)"(?: id="([^"]+)")?', self.main)
         self.assertEqual([i[1] for i in ids if i[1]], ["services-picker"])
-        self.assertEqual(len(ids), 2)
+        self.assertEqual(len(ids), 4)
         self.assertEqual(len(re.findall(r"<h1\b", self.html)), 1)
-        self.assertIn('<h1 id="home-title">Token checks, business security help and small client jobs</h1>', self.main)
+        self.assertIn('<h1 id="home-title">Token checks, <span class="cy-hl">business security</span> help and small client jobs</h1>', self.main)
         cards = re.findall(r'<a class="rd-card-link" href="([^"]+)">([^<]+)</a>', self.main)
         self.assertEqual(cards, [
             ("/tools/", "Community Tools"),
@@ -52,7 +52,7 @@ class HomeRedesign(unittest.TestCase):
         self.assertIn("client work", org["description"])
 
     def test_css_cache_bust_and_csp(self):
-        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=hc9">', self.html)
+        self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=c1">', self.html)
         csp = re.search(r'Content-Security-Policy" content="([^"]+)"', self.html).group(1)
         self.assertIn("script-src 'self' https://static.cloudflareinsights.com;", csp)
 

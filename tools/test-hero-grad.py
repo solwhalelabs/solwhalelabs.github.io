@@ -10,13 +10,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
 MIN_RATIO = 7.0
-CSS_HREF = '/assets/site.css?v=hc9'
+CSS_HREF = '/assets/site.css?v=c1'
 NO_GRAD_SPAN = {
-    "index.html": '<h1 id="home-title">Token checks, business security help and small client jobs</h1>',
+    "index.html": '<h1 id="home-title">Token checks, <span class="cy-hl">business security</span> help and small client jobs</h1>',
     "check/index.html": '<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>',
 }
 PAGES = [
-    ("index.html", "rd-pick"),
+    ("index.html", "cy-hero"),
     ("check/index.html", "rf-hero"),
     ("check/method/index.html", "rf-hero"),
     ("gas/index.html", "rf-hero"),
@@ -132,15 +132,16 @@ class HeroGrad(unittest.TestCase):
         for tok in (first, winning):
             self.assertIn("--hero-accent", tok)
             self.assertRegex(tok["--hero-accent"], r"^#[0-9a-fA-F]{3,6}$")
-        self.assertEqual(first["--hero-accent"], winning["--hero-accent"])
+        self.assertEqual(winning["--hero-accent"].lower(), "#00e5a0")
+        self.assertRegex(first["--hero-accent"], r"^#[0-9a-fA-F]{3,6}$")
         self.assertNotIn("--hero-text-grad", first)
         self.assertNotIn("--hero-text-grad", winning)
         self.assertNotIn("--hero-grad-fallback", first)
         self.assertNotIn("--hero-grad-fallback", winning)
-        self.assertEqual(winning["--bg"].lower(), "#0a1020")   # brand background 15 Dec
+        self.assertEqual(winning["--bg"].lower(), "#05070a")   # cyber-obsidian background, 20 Dec
 
     def test_every_accent_assignment_meets_seven_to_one_on_black(self):
-        shown = "#0a1020"   # the brand background since 15 Dec (was #000)
+        shown = "#05070a"   # cyber-obsidian background, 20 Dec
         self.assertGreaterEqual(len(self.assignments), 2, "expected --hero-accent in at least two :root blocks")
         for where, colour in self.assignments:
             ratio = contrast_ratio(colour, shown)
