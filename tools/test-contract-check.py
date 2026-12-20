@@ -271,8 +271,8 @@ class ContractCheckPage(unittest.TestCase):
     def test_homepage_usdc_only(self):
         home = (CC.parent / "index.html").read_text()
         self.assertNotIn("USDC or SOL", home)
-        self.assertIn("USDC", home)
         self.assertNotIn("Order in two steps", home)
+        self.assertIn("USDC", (CC.parent / "services" / "index.html").read_text())
 
 
 class ProcessBadge(unittest.TestCase):

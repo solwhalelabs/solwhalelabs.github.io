@@ -64,8 +64,8 @@ class ServicesPage(unittest.TestCase):
 
     def test_email_and_naming(self):
         self.assertIn("support@solwhalelabs.com", self.html)
-        # audit-10 P1-2: hello@ appears once, in the shared footer's Follow column.
-        self.assertEqual(self.html.count("hello@solwhalelabs.com"), 2)   # mailto href + link text
+        # Redesign 20 Dec: hello@ appears in the 2 shared header Get a quote CTAs + footer Follow column (mailto + text).
+        self.assertEqual(self.html.count("hello@solwhalelabs.com"), 4)
         self.assertIn('<p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>', self.html)
         # Visible contact is the Questions? line; JSON-LD may also name the address.
         for line in self.html.splitlines():

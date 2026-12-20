@@ -318,7 +318,7 @@ class DustSweeperPage(unittest.TestCase):
         for src in (self.html, app, self.js["hero-scan.js"], hero):
             self.assertNotIn("recovered SOL; shown before you sign", src)
         self.assertNotIn("5% fee on the SOL you recover", hero)
-        self.assertIn('<p class="fine dsh-fee-note">' + exact + '</p>', hero)
+        self.assertIn(exact, hero)
         # N2: privacy page names the share link, straight after the Dust Sweeper lookups item
         priv = (ROOT / "privacy" / "index.html").read_text()
         i = priv.index("<li>Dust Sweeper runs in your browser.")

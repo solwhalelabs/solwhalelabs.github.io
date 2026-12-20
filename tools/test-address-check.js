@@ -24,13 +24,13 @@ let n = 0;
 for (const [name, input, want] of cases) { assert.strictEqual(A.check(input), want, name); n++; }
 assert.strictEqual(A.MESSAGE, MSG);
 const home = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
-// The home page has one form: the Check box (GET /check/). It validates nothing in the browser and no longer loads this script.
-const form = home.match(/<form class="paste-box[^"]*"[^>]*>[\s\S]*?<\/form>/)[0];
-assert.ok(/\snovalidate[\s>]/.test(form), "home form has novalidate");
-assert.ok(!/\spattern=/.test(form) && !/\srequired[\s>]/.test(form), "no browser pattern popup");
-assert.ok(form.includes('action="/check/"') && form.includes('method="get"') && form.includes('name="q"'), "home form sends the paste to /check/");
+// Redesign 20 Dec: homepage has no embedded form; /check/ keeps its paste-box form and home has no address-check.js.
 assert.ok(!home.includes("data-swl-address") && !home.includes("address-check.js"), "home no longer uses the Solana-only box check");
-assert.strictEqual((home.match(/<form\b/g) || []).length, 1, "one form on the home page");
+assert.strictEqual((home.match(/<form\b/g) || []).length, 0, "no embedded form on the home page");
+const checkPage = fs.readFileSync(path.join(__dirname, "..", "check", "index.html"), "utf8");
+const form = checkPage.match(/<form class="paste-box[^"]*"[^>]*>[\s\S]*?<\/form>/)[0];
+assert.ok(/\snovalidate[\s>]/.test(form), "check form has novalidate");
+assert.ok(!/\spattern=/.test(form) && !/\srequired[\s>]/.test(form), "no browser pattern popup");
 const pages = [];
 (function walk(d) { for (const f of fs.readdirSync(d, { withFileTypes: true })) {
   if (f.name.startsWith(".") || f.name === "_partials" || f.name === "node_modules") continue;

@@ -11,9 +11,12 @@ ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
 MIN_RATIO = 7.0
 CSS_HREF = '/assets/site.css?v=hc9'
-NO_GRAD_SPAN = {"check/index.html": '<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>'}
+NO_GRAD_SPAN = {
+    "index.html": '<h1 id="home-title">Token checks, business security help and small client jobs</h1>',
+    "check/index.html": '<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>',
+}
 PAGES = [
-    ("index.html", "rf-hero"),
+    ("index.html", "rd-pick"),
     ("check/index.html", "rf-hero"),
     ("check/method/index.html", "rf-hero"),
     ("gas/index.html", "rf-hero"),

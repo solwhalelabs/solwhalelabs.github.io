@@ -1108,8 +1108,7 @@ test("method page and page wiring: rows for every chain, try-chips use the offic
   assert.ok(priv.indexOf("; an 0x address or transaction hash") > 0 && priv.indexOf("; An 0x") < 0);
   assert.ok(/Solana, Base, Ethereum or Robinhood Chain/.test(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8")) && fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8").indexOf("Solana or Base") < 0);
   var home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
-  assert.ok(/<p class="rf-lead">A wallet, token, program or transaction\. Solana, Base, Ethereum and Robinhood Chain\.<\/p>/.test(home));
-  assert.ok(home.indexOf("/check/?q=0xa0b86991c6218b36c1d19d4a2e9eb0ce3606eb48&amp;chain=ethereum") > 0);
+  assert.ok(home.indexOf('href="/tools/">Community Tools</a>') > 0);
   var mpage = fs.readFileSync(path.join(ROOT, "check/method/index.html"), "utf8");
   assert.ok(mpage.indexOf("/assets/check/check.css?v=c12") > 0, "the method page loads the same check.css version as the check page");
   var app = fs.readFileSync(path.join(ROOT, "check/app.js"), "utf8");

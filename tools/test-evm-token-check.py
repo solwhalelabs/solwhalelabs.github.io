@@ -69,7 +69,7 @@ class EvmTokenCheck(unittest.TestCase):
 
     def test_in_sitemap_and_linked(self):
         self.assertIn("<loc>%s</loc>" % URL, (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
-        for rel in ("index.html", "tools/index.html", "products/index.html"):
+        for rel in ("tools/index.html", "products/index.html"):
             self.assertIn('href="/evm-token-check/"', (ROOT / rel).read_text(encoding="utf-8"), rel)
 
 
