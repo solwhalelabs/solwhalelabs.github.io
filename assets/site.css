@@ -1861,7 +1861,8 @@ h1, h2, h3, .hl, .rf-h2 { font-family: var(--font); font-weight: 800; text-trans
 @media (prefers-reduced-motion: reduce) { .rd-card, .rd-go svg { transition: none; } .rd-card:hover { transform: none; } }
 
 /* Neutral closing CTA on homepage */
-.rd-cta .rd-cta-lead { color: #d6d6e2; max-width: 36rem; margin: 12px auto 0; font-size: 1.05rem; }
+.rd-cta .rd-cta-lead { color: #d6d6e2; max-width: 38rem; margin: 14px 0 0; font-size: 1.05rem; }
+@media (max-width: 560px) { .rd-cta .rd-cta-lead { margin-left: auto; margin-right: auto; } }
 
 /* Lane pages: /client-work/ and the Business Security lane block on /security/ */
 .rd-lane-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
