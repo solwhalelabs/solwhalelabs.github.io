@@ -52,7 +52,8 @@ class Footer(unittest.TestCase):
             pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         for url in ("https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.upwork.com/freelancers/~016444bac808f108dc"):
             pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
-        self.assertIn("Not financial advice.", FOOTER)
+        self.assertIn("&copy; 2026 SolWhale Labs.", FOOTER)
+        self.assertNotIn("Crypto tools: Not financial advice.", FOOTER)
 
 
 class HomePicker(unittest.TestCase):
