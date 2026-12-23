@@ -3070,3 +3070,5 @@ a:hover { color: var(--accent-hover); }
 .sc-embed-demo{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:8px 16px;border-radius:8px;background:#0d1117;color:#f3f5f8;border:1px solid #2b3545;font:600 .875rem/1.2 system-ui,sans-serif;text-decoration:none}
 .sc-embed-dot{width:8px;height:8px;border-radius:50%;background:#58a6ff;display:inline-block}
 .sc-code-box{font-size:.8125rem}
+
+.sc-file-btn,.sc-stack-form .btn,.sc-demo-chip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}

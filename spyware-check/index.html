@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Pegasus &amp; Spyware Indicator Check | SolWhale Labs</title>
-<meta name="description" content="100% local, zero-upload browser check: compare pasted links or exported logs against a curated subset of published Amnesty MVT spyware domain indicators.">
+<meta name="description" content="100% local, zero-upload browser check: compare pasted links or exported logs against the published Amnesty NSO Pegasus domain indicators.">
 <link rel="canonical" href="https://solwhalelabs.com/spyware-check/">
 <meta name="theme-color" content="#07090d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Pegasus &amp; Spyware Indicator Check | SolWhale Labs">
-<meta property="og:description" content="100% local, zero-upload browser check: compare pasted links or exported logs against a curated subset of published Amnesty MVT spyware domain indicators.">
+<meta property="og:description" content="100% local, zero-upload browser check: compare pasted links or exported logs against the published Amnesty NSO Pegasus domain indicators.">
 <meta property="og:url" content="https://solwhalelabs.com/spyware-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
@@ -23,14 +23,14 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Pegasus &amp; Spyware Indicator Check | SolWhale Labs">
-<meta name="twitter:description" content="100% local, zero-upload browser check: compare pasted links or exported logs against a curated subset of published Amnesty MVT spyware domain indicators.">
+<meta name="twitter:description" content="100% local, zero-upload browser check: compare pasted links or exported logs against the published Amnesty NSO Pegasus domain indicators.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta name="twitter:image:alt" content="SolWhale Labs Local Pegasus and Spyware Indicator Check.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=wave2">
+<link rel="stylesheet" href="/assets/site.css?v=wave2b">
 </head>
 <body class="home-no-wallet">
 <a class="skip" href="#main">Skip to content</a>
@@ -62,15 +62,15 @@
   <div class="wrap">
     <span class="kicker">100% Local Zero-Upload Check</span>
     <h1>Pegasus &amp; spyware indicator check in your browser</h1>
-    <p class="lead">Paste links, SMS URLs or select an exported text log to match hostnames locally against a curated subset of published Amnesty International Tech / MVT spyware indicator domains. Zero bytes leave your device.</p>
+    <p class="lead">Paste links, SMS URLs or select an exported text log to match hostnames locally against the published Amnesty International NSO Pegasus indicator domains (the list Amnesty's MVT uses). Zero bytes leave your device.</p>
     <div class="sc-callout">
-      <strong>Honest scope notice:</strong> This tool runs 100% locally in your browser and compares pasted domains or exported text files against a curated subset of published Amnesty MVT domain indicators. It <strong>cannot</strong> inspect device firmware, iOS or Android system partitions, encrypted apps, or unknown zero-day spyware, and a clean match does not prove a device is uncompromised.
+      <strong>Honest scope notice:</strong> This tool runs 100% locally in your browser and compares pasted domains or exported text files against the published Amnesty NSO Pegasus domain indicators. For a deeper check, run Amnesty's Mobile Verification Toolkit (MVT) offline on your own computer against an encrypted phone backup; nothing needs to be uploaded. It <strong>cannot</strong> inspect device firmware, iOS or Android system partitions, encrypted apps, or unknown zero-day spyware, and a clean match does not prove a device is uncompromised.
     </div>
     <form class="sc-stack-form" id="spy-form" novalidate>
       <label class="sc-field-label" for="spy-text">Paste URLs, domains, or exported log lines (stays on your device)</label>
       <textarea id="spy-text" class="sc-textarea" rows="5" placeholder="Paste links or log lines here, e.g. https://example.com" spellcheck="false"></textarea>
       <div class="sc-file-row">
-        <label class="btn btn-outline" for="spy-file">Choose local .txt / .json / .csv file</label>
+        <label class="btn btn-outline sc-file-btn" for="spy-file">Choose local .txt / .json / .csv file</label>
         <input id="spy-file" type="file" accept=".txt,.json,.csv,.log" class="sr-only">
         <span id="spy-file-name" class="muted">No file chosen (read locally via FileReader, never uploaded)</span>
       </div>

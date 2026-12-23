@@ -78,7 +78,7 @@
       cntMatched.textContent = String(matches.length);
       cntHosts.textContent = String(hosts.length);
       cntList.textContent = String(set.size);
-      metaEl.textContent = "Processed 100% locally in your browser (zero upload) against " + set.size + " curated published MVT indicator domains (updated " + indicatorUpdated + ").";
+      metaEl.textContent = "Processed 100% locally in your browser (zero upload) against " + set.size + " published Amnesty NSO Pegasus indicator domains (list dated " + indicatorUpdated + ").";
 
       if (matches.length > 0) {
         outEl.innerHTML = '<article class="sc-check sc-st-fail">'
@@ -88,9 +88,9 @@
           + '</article>';
       } else {
         outEl.innerHTML = '<article class="sc-check sc-st-pass">'
-          + '<div class="sc-check-head"><span class="sc-badge">NO MATCH</span><h3>No matches found in this curated indicator list</h3></div>'
+          + '<div class="sc-check-head"><span class="sc-badge">NO MATCH</span><h3>No matches found in the Amnesty indicator list</h3></div>'
           + '<p>Checked ' + esc(hosts.length) + ' extracted hostname' + (hosts.length === 1 ? '' : 's') + ' locally in your browser. Zero bytes were uploaded.</p>'
-          + '<p class="muted">Important: no match here does not prove a device is uncompromised. This check only compares pasted text or exported logs against a curated subset of published Amnesty MVT indicator domains.</p>'
+          + '<p class="muted">Important: no match here does not prove a device is uncompromised. This check only compares pasted text or exported logs against the published Amnesty NSO Pegasus indicator domains.</p>'
           + '</article>';
       }
       resultsEl.hidden = false;
