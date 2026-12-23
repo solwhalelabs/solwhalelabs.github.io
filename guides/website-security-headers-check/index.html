@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Website Security Headers Check &amp; Fix Guide | SolWhale Labs</title>
+<meta name="description" content="Check your website's HTTP security headers in your browser, then fix missing HSTS, CSP, X-Frame-Options and Referrer-Policy with this short, plain checklist.">
+<link rel="canonical" href="https://solwhalelabs.com/guides/website-security-headers-check/">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Website Security Headers Check &amp; Fix Guide | SolWhale Labs">
+<meta property="og:description" content="Check your website's HTTP security headers in your browser, then fix missing HSTS, CSP, X-Frame-Options and Referrer-Policy with this short, plain checklist.">
+<meta property="og:url" content="https://solwhalelabs.com/guides/website-security-headers-check/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="Website Security Headers Check &amp; Fix Guide | SolWhale Labs">
+<meta name="twitter:description" content="Check your website's HTTP security headers in your browser, then fix missing HSTS, CSP, X-Frame-Options and Referrer-Policy with this short, plain checklist.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to check and fix your website security headers","description":"Check your website's HTTP security headers in your browser, then fix missing HSTS, CSP, X-Frame-Options and Referrer-Policy with this short, plain checklist.","url":"https://solwhalelabs.com/guides/website-security-headers-check/","mainEntityOfPage":"https://solwhalelabs.com/guides/website-security-headers-check/","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://solwhalelabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Website Security Headers","item":"https://solwhalelabs.com/guides/website-security-headers-check/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a website security header checker?","acceptedAnswer":{"@type":"Answer","text":"It reads the HTTP response headers your site sends and lists which protective headers, such as HSTS and Content-Security-Policy, are present or missing."}},{"@type":"Question","name":"Which security headers matter most?","acceptedAnswer":{"@type":"Answer","text":"Start with Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options or frame-ancestors, and Referrer-Policy."}},{"@type":"Question","name":"Can I add security headers on Cloudflare?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cloudflare Transform Rules can add response headers without touching your server code."}}]}]}</script>
+</head>
+<body class="home-no-wallet home-v3 spy-v3" data-mode="business">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header v3-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
+  </div>
+</header>
+<main id="main" class="v3-main" data-mode="business">
+<div class="v3-glow" aria-hidden="true"></div>
+<article class="guide wrap-narrow">
+  <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>Website Security Headers</span></nav>
+  <h1>How to check and fix your website security headers</h1>
+  <p class="lead">HTTP response headers tell browsers how to lock down your site against clickjacking, script injection and downgrade attacks. Here is how to check what is missing and fix it cleanly.</p>
+  <h2>What security headers do</h2>
+  <p>Every time a browser loads your site, your server returns hidden HTTP response headers before the page renders. Six headers handle most browser-side defence:</p>
+  <ul>
+    <li><strong>Strict-Transport-Security (HSTS):</strong> forces browsers to use HTTPS only, blocking downgrade attempts.</li>
+    <li><strong>Content-Security-Policy (CSP):</strong> restricts which scripts, styles, images and frames can run, limiting cross-site scripting damage.</li>
+    <li><strong>X-Frame-Options</strong> (or CSP <code>frame-ancestors</code>): stops other sites embedding your pages in invisible clickjacking frames.</li>
+    <li><strong>X-Content-Type-Options:</strong> set to <code>nosniff</code> so browsers never guess a script from an uploaded file.</li>
+    <li><strong>Referrer-Policy:</strong> controls how much of your URL path is leaked when visitors click outbound links.</li>
+    <li><strong>Permissions-Policy:</strong> turns off browser APIs your site does not use, such as camera, microphone or geolocation.</li>
+  </ul>
+
+  <h2>Check your headers in 30 seconds</h2>
+  <p>Run our browser-based passive check to see which headers are live on your domain and generate a shareable report link for your developer.</p>
+  <p><a class="v3-btn" href="/website-scanner/">Check my headers</a></p>
+  <p>Already know your domain? Open a live shareable card at <a href="/report/">/report/</a>, or check your email records next with our <a href="/email-check/">SPF &amp; DMARC checker</a>.</p>
+
+  <h2>Fix checklist: Cloudflare, Nginx, Apache, Netlify and Pages</h2>
+  <ul>
+    <li><strong>Cloudflare:</strong> open Rules &rarr; Transform Rules &rarr; Modify Response Header. Add <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>X-Frame-Options: DENY</code> and your CSP without touching origin code.</li>
+    <li><strong>Nginx:</strong> add <code>add_header Strict-Transport-Security "max-age=31536000; includeSubDomains" always;</code> inside your TLS <code>server</code> block, then run <code>nginx -t</code> and reload.</li>
+    <li><strong>Apache:</strong> enable <code>mod_headers</code> and place <code>Header always set</code> directives in your virtual host or <code>.htaccess</code>.</li>
+    <li><strong>Netlify or Cloudflare Pages:</strong> commit a plain <code>_headers</code> file in your publish folder with <code>/*</code> followed by indented header lines.</li>
+  </ul>
+
+  <h2>Common mistakes that break a site</h2>
+  <ul>
+    <li><strong>Turning on HSTS before every subdomain has HTTPS:</strong> start with <code>max-age=300</code>, test all subdomains, then raise to <code>31536000</code>.</li>
+    <li><strong>Shipping a strict CSP without testing scripts:</strong> deploy <code>Content-Security-Policy-Report-Only</code> first so checkout embeds, analytics and fonts keep working.</li>
+    <li><strong>Forgetting <code>always</code> in Nginx:</strong> without <code>always</code>, error pages (404/500) drop your security headers.</li>
+  </ul>
+
+  <h2>Want it done for you? Quick Fix <span data-usd="49">$49</span> or Full Hardening <span data-usd="249">$249</span></h2>
+  <p>If you prefer a written fix pack tailored to your stack, choose <a href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer">Quick Fix (<span data-usd="49">$49</span>)</a> for core headers and meta tags, or <a href="https://solwhalelabs.gumroad.com/l/full-hardening-249" target="_blank" rel="noopener noreferrer">Full Hardening (<span data-usd="249">$249</span>)</a> for a full CSP, DNS review and re-check. See all fixed-price packs on <a href="/security/">Business Security</a>. Card checkout settles in USD via Gumroad.</p>
+
+  <h2>FAQ</h2>
+  <h3>What is a website security header checker?</h3>
+  <p>It reads the HTTP response headers your site sends and lists which protective headers, such as HSTS and Content-Security-Policy, are present or missing.</p>
+  <h3>Which security headers matter most?</h3>
+  <p>Start with Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options or frame-ancestors, and Referrer-Policy.</p>
+  <h3>Can I add security headers on Cloudflare?</h3>
+  <p>Yes. Cloudflare Transform Rules can add response headers without touching your server code.</p>
+</article>
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <p class="footer-tagline">Internet security tools, authorised business defence, and fixed-price website hardening.</p>
+      <a class="footer-email" href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>
+      <button type="button" class="btn btn-secondary btn-small install-app" data-install hidden>Install app</button>
+      <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2>Security</h2>
+        <ul>
+          <li><a href="/website-scanner/">Website Scanner</a></li>
+          <li><a href="/security/">Business Security</a></li>
+          <li><a href="/website-scanner/#buy-fixes">Fixed-Price Fix Packs</a></li>
+          <li><a href="/client-work/">Client Work</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
+          <li><a href="/breach-check/">Email Breach Check</a></li>
+          <li><a href="/spyware-check/">NullSpy Spyware Check</a></li>
+          <li><a href="/dust-sweeper/">Solana Dust Sweeper</a></li>
+          <li><a href="/tools/">All Web &amp; Crypto Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/news/">News &amp; Reports</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 SolWhale Labs. Crypto tools: Not financial advice.</p>
+    <ul class="footer-legal-links">
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/refunds/">Refunds</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>
