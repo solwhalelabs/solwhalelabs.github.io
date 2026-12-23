@@ -68,24 +68,31 @@
       el.classList.toggle("is-rec", el.getAttribute("data-tier") === d.recommendedPack);
     });
 
-    // Group checks by category
+    // Render FAIL/WARN cards first; collapse PASS checks into a clean <details> accordion
     if (groupsEl && Array.isArray(d.checks)) {
-      var order = ["Security Headers & HTTPS", "Email Deliverability", "SEO & Meta Basics", "Speed & Hygiene"];
-      var map = {};
-      d.checks.forEach(function (c) {
-        if (!map[c.category]) map[c.category] = [];
-        map[c.category].push(c);
-      });
-      groupsEl.innerHTML = order.filter(function (cat) { return map[cat] && map[cat].length; }).map(function (cat) {
-        var rows = map[cat].map(function (c) {
-          return '<li class="sc-check sc-st-' + esc(c.status) + '">'
-            + '<div class="sc-check-head"><span class="sc-badge">' + statusLabel(c.status) + '</span><h4>' + esc(c.title) + '</h4></div>'
-            + '<p class="sc-check-detail">' + esc(c.detail) + '</p>'
-            + (c.status !== "pass" && c.fixHint ? '<p class="sc-check-fix"><strong>Fix:</strong> ' + esc(c.fixHint) + '</p>' : '')
-            + '</li>';
-        }).join("");
-        return '<div class="sc-group"><h3>' + esc(cat) + '</h3><ul class="sc-check-list">' + rows + '</ul></div>';
-      }).join("");
+      var rank = { fail: 0, warn: 1, pass: 2 };
+      var issues = d.checks.filter(function (c) { return c.status !== "pass"; })
+        .sort(function (a, b) { return (rank[a.status] || 0) - (rank[b.status] || 0); });
+      var passed = d.checks.filter(function (c) { return c.status === "pass"; });
+
+      function cardHtml(c) {
+        return '<li class="sc-check sc-st-' + esc(c.status) + '">'
+          + '<div class="sc-check-head"><span class="sc-badge">' + statusLabel(c.status) + '</span><h4>' + esc(c.title) + '</h4></div>'
+          + '<p class="sc-check-detail">' + esc(c.detail) + '</p>'
+          + (c.status !== "pass" && c.fixHint ? '<p class="sc-check-fix"><strong>Fix:</strong> ' + esc(c.fixHint) + '</p>' : '')
+          + '</li>';
+      }
+
+      var out = "";
+      if (issues.length) {
+        out += '<div class="sc-group"><h3>Issues to fix (' + issues.length + ')</h3><ul class="sc-check-list">'
+          + issues.map(cardHtml).join("") + '</ul></div>';
+      }
+      if (passed.length) {
+        out += '<details class="sc-pass-acc"><summary>Passed checks (' + passed.length + ')</summary><ul class="sc-check-list">'
+          + passed.map(cardHtml).join("") + '</ul></details>';
+      }
+      groupsEl.innerHTML = out;
     }
   }
 

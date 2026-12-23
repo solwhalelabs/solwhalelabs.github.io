@@ -31,13 +31,24 @@
         if (resEl) resEl.hidden = false;
         if (riskEl) riskEl.textContent = data.domain + " — Spoofing risk: " + data.spoofRisk;
         if (listEl) {
-          listEl.innerHTML = data.checks.map(function (c) {
-            return '<li class="sc-check sc-st-' + esc(c.status) + '">'
-              + '<div class="sc-check-head"><span class="sc-badge">' + esc(c.status.toUpperCase()) + '</span><h4>' + esc(c.title) + '</h4></div>'
-              + '<p class="sc-check-detail">' + esc(c.detail) + '</p>'
-              + (c.status !== "pass" ? '<p class="sc-check-fix"><strong>Fix:</strong> ' + esc(c.fixHint) + '</p>' : '')
-              + '</li>';
-          }).join("");
+          (function () {
+      var list = (d.checks || []);
+      var rank = { fail: 0, warn: 1, pass: 2 };
+      var issues = list.filter(function (c) { return c.status !== "pass"; }).sort(function (a, b) { return (rank[a.status] || 0) - (rank[b.status] || 0); });
+      var passed = list.filter(function (c) { return c.status === "pass"; });
+      function item(c) {
+        return '<li class="sc-check sc-st-' + esc(c.status) + '">'
+          + '<div class="sc-check-head"><span class="sc-badge">' + esc((c.status || "pass").toUpperCase()) + '</span><h4>' + esc(c.title) + '</h4></div>'
+          + '<p class="sc-check-detail">' + esc(c.detail) + '</p>'
+          + (c.status !== "pass" && c.fixHint ? '<p class="sc-check-fix"><strong>Fix:</strong> ' + esc(c.fixHint) + '</p>' : '')
+          + '</li>';
+      }
+      var html = issues.map(item).join("");
+      if (passed.length) {
+        html += '<li class="sc-pass-wrap"><details class="sc-pass-acc"><summary>Passed checks (' + passed.length + ')</summary><ul class="sc-check-list">' + passed.map(item).join("") + '</ul></details></li>';
+      }
+      listEl.innerHTML = html;
+    })();
         }
       }
     } catch {

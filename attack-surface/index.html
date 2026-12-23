@@ -30,58 +30,41 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=v3e">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/attack-surface/#app","name":"SolWhale Labs Company Attack Surface X-Ray","url":"https://solwhalelabs.com/attack-surface/","description":"Find subdomains from Certificate Transparency logs and review SSL, mail spoofing and header exposure for your own business domain.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Company Attack Surface X-Ray","item":"https://solwhalelabs.com/attack-surface/"}]}]}</script>
 </head>
-<body class="home-no-wallet">
-<a class="skip" href="#main">Skip to content</a>
-<!-- swl:header:start -->
-<header class="site-header" id="top">
+<body class="home-no-wallet home-v3 spy-v3" data-mode="business">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header v3-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/security/">Security</a></li>
-        <li><a class="nav-link" href="/tools/">Tools</a></li>
-        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
-        <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
-      </ul>
-      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    </nav>
-    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
   </div>
 </header>
-<script src="/assets/nav.js"></script>
-<script src="/assets/sw-register.js" defer></script>
-<script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
-<!-- swl:header:end -->
-<script src="/assets/hide-header-wallet.js"></script>
-<main id="main">
-<section class="page-hero sc-hero">
-  <div class="wrap">
-    <span class="kicker">Business Exposure Dossier</span>
-    <h1>Company Attack Surface X-Ray</h1>
-    <p class="lead">Discover subdomains from Certificate Transparency logs, spot staging or admin hostnames, and inspect root HTTPS headers plus SPF/DMARC email-spoofing exposure in one passive dossier.</p>
-    <p class="sc-notice">Passive, read-only check on domains you own or are authorised to check. Shows configuration facts at one moment in time; not a penetration test or certification.</p>
-    <form class="sc-form" id="as-form" novalidate>
-      <label class="sr-only" for="as-domain">Company domain</label>
-      <input id="as-domain" name="domain" type="text" inputmode="url" placeholder="Enter your company domain, e.g. yourcompany.com" autocomplete="off" spellcheck="false" required>
-      <button id="as-btn" class="btn sc-btn-white" type="submit">Run X-Ray</button>
-    </form>
-    <div class="sc-demos">
-      <span class="muted">Try a sample:</span>
-      <button type="button" class="sc-demo-chip" data-demo-url="solwhalelabs.com">solwhalelabs.com</button>
-      <button type="button" class="sc-demo-chip" data-demo-url="example.com">example.com</button>
-    </div>
-    <p id="as-status" class="sc-status" hidden></p>
-    <p id="as-error" class="sc-callout sc-st-fail" hidden></p>
-  </div>
-</section>
+<main id="main" class="v3-main" data-mode="business">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero spy-hero">
+    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></div>
+    <h1 data-i18n="as.h1">Attack Surface.</h1>
+    <p class="v3-sub" data-i18n="as.sub">Discover CT subdomains, HTTPS gaps and mail risk.</p>
+  </section>
 
-<section class="section sc-results-band" id="as-results" hidden aria-live="polite">
-  <div class="wrap">
+  <form class="sc-form spy-tool" id="as-form" novalidate>
+    <label class="sr-only" for="as-domain">Company domain</label>
+    <input id="as-domain" name="domain" type="text" placeholder="yoursite.com" autocomplete="off" spellcheck="false" required>
+    <button id="as-btn" class="v3-btn spy-btn" type="submit" data-i18n="as.btn">Map attack surface</button>
+    <div class="spy-demos">
+      <span>Try a sample:</span>
+      <button type="button" class="spy-chip" data-demo-url="solwhalelabs.com">solwhalelabs.com</button>
+      <button type="button" class="spy-chip" data-demo-url="example.com">example.com</button>
+    </div>
+    <p class="spy-note">Passive Certificate Transparency and DNS check on authorised domains.</p>
+    <p id="as-status" class="sc-status" hidden></p>
+    <p id="as-error" class="spy-error" hidden></p>
+  </form>
+
+  <section class="spy-results" id="as-results" hidden aria-live="polite">
     <div class="sc-summary-card">
       <div class="sc-summary-left">
         <p class="sc-target" id="as-target"></p>
@@ -93,14 +76,12 @@
         </div>
       </div>
       <div class="sc-summary-cta">
-        <a class="btn sc-btn-white sc-btn-lg" href="#buy-fixes">Buy Remediation Pack</a>
+        <a class="v3-btn" href="#buy-fixes">Buy Remediation</a>
       </div>
     </div>
-
     <div class="sc-groups" id="as-checks"></div>
-
     <div class="sc-top-box">
-      <h2>Discovered Certificate Transparency hostnames</h2>
+      <h2>Certificate Transparency hostnames</h2>
       <p id="as-subs-empty" class="muted" hidden></p>
       <div class="sc-table-wrap">
         <table class="sc-table">
@@ -109,36 +90,37 @@
         </table>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="buy-fixes" aria-labelledby="as-buy-h">
-  <div class="wrap">
-    <span class="kicker">Commercial Remediation Packs</span>
-    <h2 id="as-buy-h">Close exposed attack surface in writing</h2>
-    <p class="lead">Fix stale staging hosts, missing security headers and email-spoofing gaps with a fixed-price commercial pack. Pay instantly by card, Apple Pay, Google Pay, or Solana Pay USDC (0% platform fee).</p>
-    <div class="sc-tiers">
-      <article class="sc-tier is-rec">
-        <span class="sc-tier-tag">MOST DIRECT</span>
-        <h3>Attack Surface Hardening Pack</h3>
-        <p class="sc-price">$199 <small>fixed price</small></p>
-        <p class="muted">Written exposure dossier, stale subdomain cleanup plan, security headers and SPF/DMARC enforcement.</p>
-        <div class="sc-tier-btns">
-          <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/l/attack-surface-199" target="_blank" rel="noopener noreferrer">Pay $199 by Card</a>
-          <button type="button" class="btn btn-outline" data-pay-sol data-amount="199" data-pack="Attack Surface Hardening Pack" data-tag="AS199">Pay 199 USDC (Solana)</button>
+  <section class="spy-apps" id="buy-fixes" aria-labelledby="as-buy-h">
+    <h2 id="as-buy-h" class="v3-sec-h">Remediation packs</h2>
+    <div class="v3-cards spy-cards">
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></div>
+          <span class="v3-price" data-usd="199">$199</span>
+        </div>
+        <h3>Attack Surface Pack</h3>
+        <p>Lock down exposed subdomains and paths.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/attack-surface-199" target="_blank" rel="noopener noreferrer" data-usd="199" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $199 by Card</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="199" data-pack="Attack Surface Hardening Pack" data-tag="AS199">Pay 199 USDC (Solana)</button>
         </div>
       </article>
-      <article class="sc-tier">
-        <span class="sc-tier-tag">FULL BUSINESS REMEDIATION</span>
-        <h3>Full Business Exposure Remediation</h3>
-        <p class="sc-price">$499 <small>fixed price</small></p>
-        <p class="muted">End-to-end DNS cleanup, Cloudflare Zero Trust / WAF rules, full header + CSP rollout, mail authentication and post-fix re-check.</p>
-        <div class="sc-tier-btns">
-          <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/l/business-remediation-499" target="_blank" rel="noopener noreferrer">Pay $499 by Card</a>
-          <button type="button" class="btn btn-outline" data-pay-sol data-amount="499" data-pack="Full Business Exposure Remediation" data-tag="AS499">Pay 499 USDC (Solana)</button>
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3l8 3.5v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10v-6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <span class="v3-price" data-usd="499">$499</span>
+        </div>
+        <h3>Business Remediation</h3>
+        <p>Multi-host hardening, DNS and re-check.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/business-remediation-499" target="_blank" rel="noopener noreferrer" data-usd="499" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $499 by Card</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="499" data-pack="Full Business Exposure Remediation" data-tag="AS499">Pay 499 USDC (Solana)</button>
         </div>
       </article>
     </div>
+    <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
     <div class="sc-swp-panel" data-swp-panel hidden>
       <div class="sc-swp-head">
         <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
@@ -153,12 +135,11 @@
         <button type="button" class="btn btn-outline" data-swp-copy>Copy USDC payment details</button>
         <a class="btn btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
       </div>
-      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any site login.</p>
+      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
     </div>
-
-    <p class="sc-terms-note">After ordering or paying in USDC, we reply by email with written scope, fixed-price confirmation, and a no-liability consent form before any site login.</p>
-  </div>
-</section>
+  </section>
+  <nav class="v3-linkbar" aria-label="More"><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages" data-i18n="nav.fixes">Fixed-Price Fixes &rarr;</a></nav>
+</div>
 </main>
 <!-- swl:footer:start -->
 <footer class="site-footer">
@@ -212,8 +193,11 @@
   </div>
 </footer>
 <!-- swl:footer:end -->
+<script src="/assets/sw-register.js" defer></script>
 <script src="/assets/scanner/pay-helper.js?v=w2" defer></script>
-<script src="/assets/scanner/attack-surface.js?v=w2" defer></script>
+<script src="/assets/scanner/attack-surface.js?v=v3f" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

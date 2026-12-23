@@ -29,13 +29,24 @@
     cntWarn.textContent = String(data.counts.warn || 0);
     cntPass.textContent = String(data.counts.pass || 0);
 
-    checksEl.innerHTML = (data.checks || []).map(function (c) {
-      return '<article class="sc-check sc-st-' + esc(c.status) + '">'
-        + '<div class="sc-check-head"><span class="sc-badge">' + esc(c.status.toUpperCase()) + '</span><h3>' + esc(c.title) + '</h3></div>'
-        + '<p>' + esc(c.detail) + '</p>'
-        + (c.fixHint ? '<p class="muted"><strong>Fix:</strong> ' + esc(c.fixHint) + '</p>' : '')
-        + '</article>';
-    }).join("");
+    (function () {
+      var list = (data.checks || []);
+      var rank = { fail: 0, warn: 1, pass: 2 };
+      var issues = list.filter(function (c) { return c.status !== "pass"; }).sort(function (a, b) { return (rank[a.status] || 0) - (rank[b.status] || 0); });
+      var passed = list.filter(function (c) { return c.status === "pass"; });
+      function card(c) {
+        return '<article class="sc-check sc-st-' + esc(c.status) + '">'
+          + '<div class="sc-check-head"><span class="sc-badge">' + esc(c.status.toUpperCase()) + '</span><h4>' + esc(c.title) + '</h4></div>'
+          + '<p class="sc-check-detail">' + esc(c.detail) + '</p>'
+          + (c.status !== "pass" && c.fixHint ? '<p class="sc-check-fix"><strong>Fix:</strong> ' + esc(c.fixHint) + '</p>' : '')
+          + '</article>';
+      }
+      var html = issues.map(card).join("");
+      if (passed.length) {
+        html += '<details class="sc-pass-acc"><summary>Passed checks (' + passed.length + ')</summary><div class="sc-pass-list">' + passed.map(card).join("") + '</div></details>';
+      }
+      checksEl.innerHTML = html;
+    })();
 
     pathsBody.innerHTML = (data.paths || []).map(function (p) {
       return '<tr>'

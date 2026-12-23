@@ -30,110 +30,91 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=v3e">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/device-check/#app","name":"SolWhale Phone and Device Check","url":"https://solwhalelabs.com/device-check/","description":"Installable browser check for OS cues, WebRTC IP exposure, email breach lookups and an interactive iPhone and Android lockdown checklist.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser, iOS, Android","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
-<body class="home-no-wallet">
-<a class="skip" href="#main">Skip to content</a>
-<!-- swl:header:start -->
-<header class="site-header" id="top">
+<body class="home-no-wallet home-v3 spy-v3">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header v3-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/security/">Security</a></li>
-        <li><a class="nav-link" href="/tools/">Tools</a></li>
-        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
-        <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
-      </ul>
-      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    </nav>
-    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
   </div>
 </header>
-<script src="/assets/nav.js"></script>
-<script src="/assets/sw-register.js" defer></script>
-<script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
-<!-- swl:header:end -->
-<script src="/assets/hide-header-wallet.js"></script>
-<main id="main">
-
-<section class="page-hero sc-hero">
-  <div class="wrap">
-    <span class="kicker">Installable PWA · Mobile-First</span>
-    <h1>SolWhale Phone &amp; Device Check</h1>
-    <p class="lead">See which browser and privacy details websites can read, check WebRTC IP exposure, check your email against known breaches, and work through an iPhone and Android lockdown checklist.</p>
-    <p class="sc-notice">Honest scope notice: a browser web app can only inspect browser-visible cues, your network connection IP, WebRTC candidates and breach lookups you submit. It cannot scan installed apps, device files, or phone firmware.</p>
-    <div class="sc-pwa-bar">
-      <button type="button" class="btn sc-btn-white" id="dev-install-btn" hidden>Install app to Home Screen</button>
-      <p class="muted" id="dev-install-hint" hidden>On iPhone or iPad: tap Share, then Add to Home Screen.</p>
+<main id="main" class="v3-main" data-mode="personal">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero spy-hero">
+    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h7"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></div>
+    <h1 data-i18n="dc.h1">Device Check.</h1>
+    <p class="v3-sub" data-i18n="dc.sub">Check browser cues, WebRTC and lockdown steps.</p>
+    <div class="ns-cta-row">
+      <button type="button" class="v3-btn" id="dev-install-btn" hidden>Install to Home Screen</button>
     </div>
-  </div>
-</section>
+    <p class="spy-note" id="dev-install-hint" hidden>On iPhone or iPad: tap Share, then Add to Home Screen.</p>
+  </section>
 
-<section class="section">
-  <div class="wrap sc-two-col">
-    <div class="card sc-tool-card">
-      <h2>1. Browser &amp; OS Cues</h2>
-      <p class="muted">Read-only facts visible to websites you visit right now.</p>
-      <ul id="dev-env-list" class="sc-check-list"></ul>
+  <section class="spy-apps" aria-labelledby="dc-tools-h">
+    <h2 id="dc-tools-h" class="v3-sec-h">Live browser checks</h2>
+    <div class="v3-cards spy-cards">
+      <article class="v3-card">
+        <h3>1. Browser &amp; OS Cues</h3>
+        <p>Read-only cues visible to websites now.</p>
+        <ul id="dev-env-list" class="sc-check-list"></ul>
+      </article>
+      <article class="v3-card">
+        <h3>2. IP &amp; WebRTC Check</h3>
+        <p>Check IP, TLS and WebRTC leaks.</p>
+        <button type="button" id="dev-rtc-btn" class="v3-btn spy-btn">Run IP &amp; WebRTC check</button>
+        <div id="dev-rtc-out" class="sc-callout" hidden></div>
+      </article>
     </div>
+  </section>
 
-    <div class="card sc-tool-card">
-      <h2>2. Connection &amp; WebRTC IP Check</h2>
-      <p class="muted">Checks your visible connection IP, TLS version, and whether WebRTC exposes local network ICE candidates.</p>
-      <p><button type="button" id="dev-rtc-btn" class="btn sc-btn-white">Run IP &amp; WebRTC check</button></p>
-      <div id="dev-rtc-out" class="sc-callout" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="card sc-tool-card">
-      <h2>3. Email Breach Check</h2>
-      <p class="sc-notice">Only check your own email address. Your email is sent to the third-party XposedOrNot API to run the lookup and is never logged, stored or cached by SolWhale Labs.</p>
-      <form class="sc-form sc-form-stack" id="breach-email-form" novalidate>
-        <label class="sr-only" for="breach-email-input">Email address</label>
-        <input id="breach-email-input" type="email" placeholder="you@example.com" autocomplete="off" required>
-        <button id="breach-email-btn" class="btn sc-btn-white" type="submit">Check email</button>
-      </form>
+  <section class="spy-apps" aria-labelledby="dc-breach-h">
+    <h2 id="dc-breach-h" class="v3-sec-h">3. Email Breach Check</h2>
+    <form class="sc-form spy-tool" id="breach-email-form" novalidate>
+      <label class="sr-only" for="breach-email-input">Email address</label>
+      <input id="breach-email-input" type="email" placeholder="you@example.com" autocomplete="off" required>
+      <button id="breach-email-btn" class="v3-btn spy-btn" type="submit" data-i18n="bc.btn">Check email</button>
+      <p class="spy-note">Sent to XposedOrNot; never logged or stored.</p>
       <div id="breach-email-out" class="sc-callout" hidden></div>
-    </div>
-  </div>
-</section>
+    </form>
+  </section>
 
-<section class="section">
-  <div class="wrap">
-    <div class="card sc-tool-card">
+  <section class="spy-apps" aria-labelledby="dc-list-h">
+    <div class="v3-card">
       <div class="sc-check-top">
-        <h2>4. iPhone &amp; Android Lockdown Checklist</h2>
-        <span id="dev-checklist-progress" class="sc-badge">0 of 10 steps checked</span>
+        <h2 id="dc-list-h">4. Phone Lockdown Checklist</h2>
+        <span id="dev-checklist-progress" class="sc-badge">0 of 10 checked</span>
       </div>
-      <p class="muted">Progress is saved only in your own browser storage on this device.</p>
       <ul class="sc-lock-list">
-        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="os-update"><span>Update iOS or Android to the latest security release and enable automatic updates.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="screen-lock"><span>Use a 6+ digit passcode or alphanumeric screen lock with biometrics.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="app-2fa"><span>Switch critical accounts (email, banking, cloud) from SMS to an authenticator app or hardware key.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="pw-mgr"><span>Use a unique password for every account stored in a password manager.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="lockdown"><span>Review browser privacy settings, block third-party tracking cookies and enable Global Privacy Control.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="app-perms"><span>Remove unused apps and revoke background location, microphone and camera permissions.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="sim-pin"><span>Set a carrier SIM PIN or account port-out lock to prevent SIM-swap takeovers.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="find-my"><span>Enable Find My Device / Stolen Device Protection and encrypted cloud backups.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="wifi-auto"><span>Disable automatic joining of open Wi-Fi networks and Bluetooth sharing when unused.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-lock-item="recovery"><span>Check account recovery emails and phone numbers on your primary email account.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="os-update"><span>Install latest iOS/Android updates and auto-updates.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="screen-lock"><span>Use a 6+ digit passcode with biometrics.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="app-2fa"><span>Move key accounts from SMS to app 2FA.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="pw-mgr"><span>Use unique passwords in a password manager.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="lockdown"><span>Block third-party cookies and enable GPC.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="app-perms"><span>Revoke unused location, mic and camera permissions.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="sim-pin"><span>Set a carrier SIM PIN / port-out lock.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="find-my"><span>Enable Find My Device and encrypted backups.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="wifi-auto"><span>Disable auto-join for open Wi-Fi networks.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-lock-item="recovery"><span>Check recovery email and phone on primary mail.</span></label></li>
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="lockdown-pack">
-  <div class="wrap">
-    <div class="card sc-next-card">
-      <div>
-        <span class="kicker">Personal Privacy &amp; Device Lockdown Pack</span>
-        <h2>Want a tailored written lockdown plan? $49</h2>
-        <p class="muted">Receive a clear, step-by-step written hardening guide tailored to your phone (iPhone or Android), primary email, browser and password workflow. Fixed price, handled in writing.</p>
+  <section class="spy-buy" id="lockdown-pack" aria-labelledby="dc-buy-h">
+    <div class="spy-buy-card">
+      <div class="spy-buy-text">
+        <h2 id="dc-buy-h">Device Lockdown Pack</h2>
+        <p>Tailored written phone and browser hardening.</p>
       </div>
-      <div class="sc-tier-btns">
-        <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer">Pay $49 by Card</a>
-        <button type="button" class="btn btn-outline" data-pay-sol data-amount="49" data-pack="Personal Privacy & Device Lockdown Pack" data-tag="DL49">Pay 49 USDC (Solana)</button>
+      <div class="spy-buy-btns">
+        <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $49 by Card</a>
+        <button type="button" class="spy-sol" data-pay-sol data-amount="49" data-pack="Personal Privacy & Device Lockdown Pack" data-tag="DL49">Pay 49 USDC (Solana)</button>
       </div>
     </div>
-    
+    <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
     <div class="sc-swp-panel" data-swp-panel hidden>
       <div class="sc-swp-head">
         <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
@@ -148,14 +129,11 @@
         <button type="button" class="btn btn-outline" data-swp-copy>Copy USDC payment details</button>
         <a class="btn btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
       </div>
-      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any site login.</p>
+      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
     </div>
-
-    <p class="sc-terms-note">After ordering or paying in USDC, we reply by email with written scope, fixed-price confirmation, and a no-liability consent form before any site login.</p>
-    <p class="sc-terms-note">Written client consent and no-liability terms apply. We never ask for your passwords or device logins.</p>
-  </div>
-</section>
-
+  </section>
+  <nav class="v3-linkbar" aria-label="More"><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages" data-i18n="nav.fixes">Fixed-Price Fixes &rarr;</a></nav>
+</div>
 </main>
 <!-- swl:footer:start -->
 <footer class="site-footer">
@@ -209,9 +187,12 @@
   </div>
 </footer>
 <!-- swl:footer:end -->
-<script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/scanner/pay-helper.js?v=w2" defer></script>
 <script src="/assets/scanner/breach-check.js?v=s2" defer></script>
 <script src="/assets/scanner/device-check.js?v=s1" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

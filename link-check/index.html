@@ -30,58 +30,41 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=v3e">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/link-check/#app","name":"SolWhale Labs Is This Link a Scam? Link Check","url":"https://solwhalelabs.com/link-check/","description":"Check a link before you click: follow its redirect chain, see domain age and inspect its SSL certificate for common phishing red flags.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Is This Link a Scam? Link Check","item":"https://solwhalelabs.com/link-check/"}]}]}</script>
 </head>
-<body class="home-no-wallet">
-<a class="skip" href="#main">Skip to content</a>
-<!-- swl:header:start -->
-<header class="site-header" id="top">
+<body class="home-no-wallet home-v3 spy-v3">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header v3-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/security/">Security</a></li>
-        <li><a class="nav-link" href="/tools/">Tools</a></li>
-        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
-        <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
-      </ul>
-      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    </nav>
-    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
   </div>
 </header>
-<script src="/assets/nav.js"></script>
-<script src="/assets/sw-register.js" defer></script>
-<script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
-<!-- swl:header:end -->
-<script src="/assets/hide-header-wallet.js"></script>
-<main id="main">
-<section class="page-hero sc-hero">
-  <div class="wrap">
-    <span class="kicker">Passive Link &amp; Redirect Check</span>
-    <h1>Is this link a scam? Inspect redirects and domain age first</h1>
-    <p class="lead">Trace every redirect hop, check HTTPS transport, inspect RDAP domain registration age and spot Punycode or URL-shortener red flags without opening the page in your browser.</p>
-    <p class="sc-notice">Passive, read-only check on links you want to inspect before visiting. Shows redirect hops and RDAP registration facts at one moment in time; not a malware sandbox or certification.</p>
-    <form class="sc-form" id="link-form" novalidate>
-      <label class="sr-only" for="link-url">URL to inspect</label>
-      <input id="link-url" name="url" type="url" inputmode="url" placeholder="Paste a URL, e.g. https://example.com" autocomplete="off" spellcheck="false" required>
-      <button id="link-btn" class="btn sc-btn-white" type="submit">Inspect link</button>
-    </form>
-    <div class="sc-demos">
-      <span class="muted">Try a sample:</span>
-      <button type="button" class="sc-demo-chip" data-demo-url="https://solwhalelabs.com">solwhalelabs.com</button>
-      <button type="button" class="sc-demo-chip" data-demo-url="http://example.com">http://example.com</button>
-    </div>
-    <p id="link-status" class="sc-status" hidden></p>
-    <p id="link-error" class="sc-callout sc-st-fail" hidden></p>
-  </div>
-</section>
+<main id="main" class="v3-main" data-mode="personal">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero spy-hero">
+    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+    <h1 data-i18n="lc.h1">Link &amp; QR Check.</h1>
+    <p class="v3-sub" data-i18n="lc.sub">Trace redirects, HTTPS and domain age first.</p>
+  </section>
 
-<section class="section sc-results-band" id="link-results" hidden aria-live="polite">
-  <div class="wrap">
+  <form class="sc-form spy-tool" id="link-form" novalidate>
+    <label class="sr-only" for="link-url">URL to inspect</label>
+    <input id="link-url" name="url" type="url" inputmode="url" placeholder="https://example.com" autocomplete="off" spellcheck="false" required>
+    <button id="link-btn" class="v3-btn spy-btn" type="submit" data-i18n="lc.btn">Inspect link</button>
+    <div class="spy-demos">
+      <span>Try a sample:</span>
+      <button type="button" class="spy-chip" data-demo-url="https://solwhalelabs.com">solwhalelabs.com</button>
+      <button type="button" class="spy-chip" data-demo-url="http://example.com">http://example.com</button>
+    </div>
+    <p class="spy-note">Passive redirect and RDAP lookup. Not a malware sandbox.</p>
+    <p id="link-status" class="sc-status" hidden></p>
+    <p id="link-error" class="spy-error" hidden></p>
+  </form>
+
+  <section class="spy-results" id="link-results" hidden aria-live="polite">
     <div class="sc-summary-card">
       <div class="sc-summary-left">
         <p class="sc-target" id="lc-target"></p>
@@ -93,14 +76,12 @@
         </div>
       </div>
       <div class="sc-summary-cta">
-        <a class="btn sc-btn-white sc-btn-lg" href="#buy-fixes">Buy the Fixes</a>
+        <a class="v3-btn" href="#buy-fixes">Buy the Fixes</a>
       </div>
     </div>
-
     <div class="sc-groups" id="lc-checks"></div>
-
     <div class="sc-top-box">
-      <h2>Redirect chain traced</h2>
+      <h2>Redirect chain</h2>
       <div class="sc-table-wrap">
         <table class="sc-table">
           <thead><tr><th>Hop</th><th>Status</th><th>Host</th><th>URL</th></tr></thead>
@@ -108,36 +89,37 @@
         </table>
       </div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="buy-fixes" aria-labelledby="lc-buy-h">
-  <div class="wrap">
-    <span class="kicker">Fixed-Price Hardening</span>
-    <h2 id="lc-buy-h">Fix redirect, HTTPS and domain-trust issues</h2>
-    <p class="lead">Need your own domain redirects, HTTPS transport or brand-impersonation defences cleaned up? Pay instantly by card, Apple Pay, Google Pay, or Solana Pay USDC (0% platform fee).</p>
-    <div class="sc-tiers">
-      <article class="sc-tier">
-        <span class="sc-tier-tag">FAST CLEANUP</span>
+  <section class="spy-apps" id="buy-fixes" aria-labelledby="lc-buy-h">
+    <h2 id="lc-buy-h" class="v3-sec-h">Domain &amp; redirect fixes</h2>
+    <div class="v3-cards spy-cards">
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M12 13v3"/></svg></div>
+          <span class="v3-price" data-usd="49">$49</span>
+        </div>
         <h3>Quick Fix</h3>
-        <p class="sc-price">$49 <small>fixed price</small></p>
-        <p class="muted">Clean up HTTP-to-HTTPS redirect chains, HSTS and core security headers on one domain.</p>
-        <div class="sc-tier-btns">
-          <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer">Pay $49 by Card</a>
-          <button type="button" class="btn btn-outline" data-pay-sol data-amount="49" data-pack="Quick Fix" data-tag="QF49">Pay 49 USDC (Solana)</button>
+        <p>Clean HTTPS redirects, HSTS and headers.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $49 by Card</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="49" data-pack="Quick Fix" data-tag="QF49">Pay 49 USDC (Solana)</button>
         </div>
       </article>
-      <article class="sc-tier is-rec">
-        <span class="sc-tier-tag">RECOMMENDED</span>
-        <h3>Link &amp; Domain Hardening Review</h3>
-        <p class="sc-price">$99 <small>fixed price</small></p>
-        <p class="muted">Fix redirect loops, TLS headers, SPF/DMARC spoofing protection and suspicious link exposure.</p>
-        <div class="sc-tier-btns">
-          <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer">Pay $99 by Card</a>
-          <button type="button" class="btn btn-outline" data-pay-sol data-amount="99" data-pack="Link & Domain Hardening Review" data-tag="LD99">Pay 99 USDC (Solana)</button>
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div>
+          <span class="v3-price" data-usd="99">$99</span>
+        </div>
+        <h3>Link &amp; Domain Review</h3>
+        <p>Redirect chains, HTTPS and DNS hardening.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $99 by Card</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="99" data-pack="Link & Domain Hardening Review" data-tag="LD99">Pay 99 USDC (Solana)</button>
         </div>
       </article>
     </div>
+    <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
     <div class="sc-swp-panel" data-swp-panel hidden>
       <div class="sc-swp-head">
         <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
@@ -152,12 +134,11 @@
         <button type="button" class="btn btn-outline" data-swp-copy>Copy USDC payment details</button>
         <a class="btn btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
       </div>
-      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any site login.</p>
+      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
     </div>
-
-    <p class="sc-terms-note">After ordering or paying in USDC, we reply by email with written scope, fixed-price confirmation, and a no-liability consent form before any site login.</p>
-  </div>
-</section>
+  </section>
+  <nav class="v3-linkbar" aria-label="More"><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages" data-i18n="nav.fixes">Fixed-Price Fixes &rarr;</a></nav>
+</div>
 </main>
 <!-- swl:footer:start -->
 <footer class="site-footer">
@@ -211,8 +192,11 @@
   </div>
 </footer>
 <!-- swl:footer:end -->
+<script src="/assets/sw-register.js" defer></script>
 <script src="/assets/scanner/pay-helper.js?v=w2" defer></script>
-<script src="/assets/scanner/link-check.js?v=w2" defer></script>
+<script src="/assets/scanner/link-check.js?v=v3f" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->

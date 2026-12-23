@@ -30,104 +30,94 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=v3e">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/wifi-check/#app","name":"Is My Home Wi-Fi Secure? — SolWhale Labs","url":"https://solwhalelabs.com/wifi-check/","description":"Check your external IP, ISP, rough location exposure, TLS connection and WebRTC local IP leaks, plus an interactive home-router hardening checklist.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
-<body class="home-no-wallet">
-<a class="skip" href="#main">Skip to content</a>
-<!-- swl:header:start -->
-<header class="site-header" id="top">
+<body class="home-no-wallet home-v3 spy-v3">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header v3-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/security/">Security</a></li>
-        <li><a class="nav-link" href="/tools/">Tools</a></li>
-        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
-        <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
-      </ul>
-      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    </nav>
-    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
   </div>
 </header>
-<script src="/assets/nav.js"></script>
-<script src="/assets/sw-register.js" defer></script>
-<script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
-<!-- swl:header:end -->
-<script src="/assets/hide-header-wallet.js"></script>
-<main id="main">
-<section class="page-hero sc-hero">
-  <div class="wrap">
-    <span class="kicker">Home Network &amp; Router Check</span>
-    <h1>Is my home Wi-Fi secure?</h1>
-    <p class="lead">See what your home connection exposes to websites (external IP, ISP/ASN, rough location, TLS protocol and WebRTC local-IP leaks), then lock down your router with our interactive checklist.</p>
-    <p class="sc-notice">Honest scope notice: a browser web page can only inspect your external connection IP, ISP/ASN, TLS handshake and browser WebRTC candidates. It cannot inspect your router admin panel, Wi-Fi encryption mode, or other devices on your local home LAN. Visitor IPs are never stored or logged.</p>
-    <p><button type="button" id="wifi-run-btn" class="btn sc-btn-white">Run Wi-Fi &amp; connection check</button></p>
+<main id="main" class="v3-main" data-mode="personal">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero spy-hero">
+    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div>
+    <h1 data-i18n="wc.h1">Home Wi-Fi Check.</h1>
+    <p class="v3-sub" data-i18n="wc.sub">Check external IP, TLS, WebRTC and router steps.</p>
+  </section>
+
+  <div class="spy-tool">
+    <button type="button" id="wifi-run-btn" class="v3-btn spy-btn" data-i18n="wc.btn">Run Wi-Fi check</button>
+    <p class="spy-note">Inspects external IP, TLS and WebRTC only. Visitor IPs are never stored.</p>
   </div>
-</section>
 
-<section class="section">
-  <div class="wrap sc-two-col">
-    <div class="card sc-tool-card">
-      <h2>1. External IP, ISP &amp; TLS Exposure</h2>
-      <p class="muted">Live connection details visible to websites you visit right now.</p>
-      <div id="wifi-net-out" hidden></div>
+  <section class="spy-apps" aria-labelledby="wc-res-h">
+    <h2 id="wc-res-h" class="v3-sec-h">Connection exposure</h2>
+    <div class="v3-cards spy-cards">
+      <article class="v3-card">
+        <h3>1. External IP &amp; TLS</h3>
+        <p>Live connection details visible to websites.</p>
+        <div id="wifi-net-out" hidden></div>
+      </article>
+      <article class="v3-card">
+        <h3>2. WebRTC Leak Check</h3>
+        <p>Checks for exposed local LAN addresses.</p>
+        <div id="wifi-rtc-out" hidden></div>
+      </article>
     </div>
+  </section>
 
-    <div class="card sc-tool-card">
-      <h2>2. WebRTC Local-IP Leak Check</h2>
-      <p class="muted">Checks whether your browser exposes raw local LAN IPv4 addresses via WebRTC ICE candidates.</p>
-      <div id="wifi-rtc-out" hidden></div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="card sc-tool-card">
+  <section class="spy-apps" aria-labelledby="wc-list-h">
+    <div class="v3-card">
       <div class="sc-check-top">
-        <h2>3. Home Router Hardening Checklist</h2>
-        <span id="wifi-checklist-progress" class="sc-badge">0 of 7 steps checked</span>
+        <h2 id="wc-list-h">3. Router Hardening Checklist</h2>
+        <span id="wifi-checklist-progress" class="sc-badge">0 of 7 checked</span>
       </div>
-      <p class="muted">Saved only in your own browser storage on this device.</p>
       <ul class="sc-lock-list">
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="admin-pw"><span>Change the default router admin password and disable remote WAN administration.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="wpa3"><span>Enable WPA3-Personal (or WPA2/WPA3 transition) with a long unique Wi-Fi passphrase.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="wps-off"><span>Turn off WPS (Wi-Fi Protected Setup) so attackers cannot brute-force the 8-digit PIN.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="upnp-off"><span>Disable UPnP (Universal Plug and Play) so devices cannot silently open router ports.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="guest-net"><span>Put smart-home gadgets and visitors on an isolated Guest Wi-Fi network.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="doh-dns"><span>Configure encrypted DNS-over-HTTPS (Cloudflare 1.1.1.1 or Quad9) on your router or devices.</span></label></li><li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="firmware"><span>Check for router firmware updates and turn on automatic security updates where supported.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="admin-pw"><span>Change router admin password; disable remote WAN admin.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="wpa3"><span>Enable WPA3-Personal with a long unique passphrase.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="wps-off"><span>Turn off WPS PIN setup.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="upnp-off"><span>Disable UPnP automatic port forwarding.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="guest-net"><span>Move smart-home devices to Guest Wi-Fi.</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="doh-dns"><span>Enable encrypted DNS-over-HTTPS (1.1.1.1 or Quad9).</span></label></li>
+        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="firmware"><span>Update router firmware and enable auto-updates.</span></label></li>
       </ul>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section" id="wifi-lockdown-pack">
-  <div class="wrap">
-    <span class="kicker">Fixed-Price Personal Hardening</span>
-    <h2>Home Wi-Fi &amp; Device Lockdown Options</h2>
-    <div class="sc-two-col">
-      <article class="sc-tier is-rec">
-        <span class="sc-tier-tag">SELF-GUIDED KIT</span>
-        <h3>Home Wi-Fi &amp; Device Lockdown Kit</h3>
-        <p class="sc-price">$49 <small>fixed price</small></p>
-        <p class="muted">Clear, plain-English written hardening playbook for your home router, DNS-over-HTTPS, guest Wi-Fi isolation, iPhone/Android settings and browser privacy.</p>
-        <div class="sc-tier-btns">
-          <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer">Pay $49 by Card</a>
-          <button type="button" class="btn btn-outline" data-pay-sol data-amount="49" data-pack="Home Wi-Fi & Device Lockdown Kit" data-tag="WL49">Pay 49 USDC (Solana)</button>
+  <section class="spy-apps" id="wifi-lockdown-pack" aria-labelledby="wc-buy-h">
+    <h2 id="wc-buy-h" class="v3-sec-h">Home hardening packs</h2>
+    <div class="v3-cards spy-cards">
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div>
+          <span class="v3-price" data-usd="49">$49</span>
+        </div>
+        <h3>Home Wi-Fi Lockdown Kit</h3>
+        <p>Written router, DNS and phone playbook.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $49 by Card</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="49" data-pack="Home Wi-Fi & Device Lockdown Kit" data-tag="WL49">Pay 49 USDC (Solana)</button>
         </div>
       </article>
-
-      <article class="sc-tier">
-        <span class="sc-tier-tag">TAILORED WRITTEN PLAN</span>
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3l8 3.5v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10v-6L12 3z"/></svg></div>
+          <span class="v3-price" data-usd="99">$99</span>
+        </div>
         <h3>1-on-1 Lockdown Guide</h3>
-        <p class="sc-price">$99 <small>fixed price</small></p>
-        <p class="muted">Tailored step-by-step written hardening guide built around your exact router model, ISP setup, phones, laptops and primary email accounts.</p>
-        <div class="sc-tier-btns">
-          <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer">Pay $99 by Card</a>
-          <button type="button" class="btn btn-outline" data-pay-sol data-amount="99" data-pack="1-on-1 Lockdown Guide" data-tag="LG99">Pay 99 USDC (Solana)</button>
+        <p>Tailored written plan for your router.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $99 by Card</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="99" data-pack="1-on-1 Lockdown Guide" data-tag="LG99">Pay 99 USDC (Solana)</button>
         </div>
       </article>
     </div>
-
+    <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
     <div class="sc-swp-panel" data-swp-panel hidden>
       <div class="sc-swp-head">
         <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
@@ -142,12 +132,11 @@
         <button type="button" class="btn btn-outline" data-swp-copy>Copy USDC payment details</button>
         <a class="btn btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
       </div>
-      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply.</p>
+      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
     </div>
-    <p class="sc-terms-note">After ordering or paying in USDC, we reply by email with written scope, fixed-price confirmation, and a no-liability consent form before any site login.</p>
-    <p class="sc-terms-note">Written client consent and no-liability terms apply. We never ask for your router admin password or device logins. Also see <a href="/device-check/">SolWhale Phone &amp; Device Check</a>.</p>
-  </div>
-</section>
+  </section>
+  <nav class="v3-linkbar" aria-label="More"><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages" data-i18n="nav.fixes">Fixed-Price Fixes &rarr;</a></nav>
+</div>
 </main>
 <!-- swl:footer:start -->
 <footer class="site-footer">
@@ -201,8 +190,11 @@
   </div>
 </footer>
 <!-- swl:footer:end -->
-<script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/scanner/pay-helper.js?v=w2" defer></script>
 <script src="/assets/scanner/wifi-check.js?v=s1" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
