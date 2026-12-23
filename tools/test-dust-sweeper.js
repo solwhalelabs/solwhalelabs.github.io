@@ -788,7 +788,7 @@ ta("hero (audit-10 P1-10): 'Or check any address' opens an inline box and scans 
   assert.deepStrictEqual(h.scans, []);
   inp.value = "  " + OWNER + " "; go.click(); await h.tick(); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER]); assert.strictEqual(w.connectCalls, undefined, "a pasted address never asks the wallet");
-  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL, shown before you sign\./);
+  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\./);
   const link = h.out.children[h.out.children.length - 1];
   assert.strictEqual(link.textContent, "See every account"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);   // Safety F1: fragment only, never a query string
   assert.ok(!/[?&]addr=/.test(link.href));
@@ -818,7 +818,7 @@ ta("hero (data-inline): address box is open from the start; Scan runs the same s
   inp.value = "not-an-address"; go.click(); assert.strictEqual(h.out.textContent, "That doesn't look like a Solana wallet address. Check it and try again.");
   inp.value = OWNER; go.click(); await h.tick(); await h.tick();
   assert.deepStrictEqual(h.scans, [OWNER], "same SWLDustRpc.scan as the sweeper page"); assert.strictEqual(w.connectCalls, undefined);
-  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\. A 5% service fee \(0\.000203 SOL\) is taken from recovered SOL, shown before you sign\./);
+  assert.match(h.out.textContent, /^You receive 0\.003874 SOL from 2 empty accounts\. Connect that wallet on the sweeper to recover it\./);
   const link = h.out.children[h.out.children.length - 1];
   assert.strictEqual(link.textContent, "Sweep now"); assert.strictEqual(link.href, "/dust-sweeper/#addr=" + OWNER);
   const q = heroHarness({ installed: true, connect: () => Promise.reject(new Error("x")) }, { full: false, fallback: true, totals: { emptyCount: 1, emptyRent: 2039280n, dustCount: 0 } }, true);

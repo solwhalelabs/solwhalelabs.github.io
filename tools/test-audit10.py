@@ -168,7 +168,7 @@ class Audit10(unittest.TestCase):
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Security &amp; web check tools. No account needed.</h1>", t)
         self.assertIn("<title>Internet Security &amp; Web Check Tools | SolWhale Labs</title>", t)
-        tools_desc = "Website, email, breach, phone and Wi-Fi checks, plus Dust Sweeper. A 5% service fee is taken from recovered SOL, shown before you sign."
+        tools_desc = "Website, email, breach, phone and Wi-Fi checks, plus Dust Sweeper."
         self.assertIn('<meta name="description" content="%s">' % tools_desc, t)
         self.assertIn('<meta property="og:description" content="%s">' % tools_desc, t)
         self.assertIn('<meta name="twitter:description" content="%s">' % tools_desc, t)

@@ -85,7 +85,6 @@
     var sub = "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s");
     if (res.solUsd && net0 > 0n) sub += " \u00b7 about $" + (Number(C.lamportsToSol(net0)) * res.solUsd).toFixed(2);
     fig.appendChild(el("span", "ds-figure-s", sub));
-    if (t.emptyCount > 0) fig.appendChild(el("span", "fine ds-fee-note", "A 5% service fee is taken from recovered SOL, shown before you sign."));
     var cov = $("ds-coverage");
     cov.hidden = false; cov.className = "fine ds-coverage" + (res.full ? " ds-cov-full" : " ds-cov-quick");
     cov.textContent = coverageText(res);
@@ -206,7 +205,7 @@
     var hv = items.filter(function (it) { return it.needsHarvest; }).length;
     if (hv) pair("Extra step", hv + " account" + (hv === 1 ? "" : "s") + " first send the token issuer's withheld fees to the token's own account (not to you, not to us)");
     pair("SOL recovered", sol(gross));
-    pair("Our 5%", fee > 0n ? sol(fee) + ", sent to SolWhale Labs in the same transaction" : skipped ? "waived" : "none");
+    pair("5% fee", fee > 0n ? sol(fee) + ", sent to SolWhale Labs in the same transaction" : skipped ? "waived" : "none");
     pair("You receive", sol(net) + (fee > 0n ? " (at least 95%)" : ""));
     pair("Transactions", String(groups.length) + " \u00b7 network fee about " + sol(BigInt(groups.length) * 5000n) + (groups.length > 1 ? ". Each one carries the 5% for its own accounts." : ""));
     pair("SOL goes to", state.mode === "wallet" ? "your connected wallet " + short(state.owner) : "the wallet that owns them, " + short(state.owner));

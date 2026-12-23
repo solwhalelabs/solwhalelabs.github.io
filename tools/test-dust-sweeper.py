@@ -5,6 +5,7 @@ import json, re, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+CLUNKY = re.compile("(?i)" + "5% " + "service fee|taken from " + "recovered SOL|shown " + "before you sign")   # dropped by the owner on 23 Dec 2026
 PAGE = ROOT / "dust-sweeper" / "index.html"
 ASSETS = ROOT / "assets" / "dust-sweeper"
 JS = ["dust-core.js", "dust-rpc.js", "dust-wallet.js", "dust-app.js", "hero-scan.js"]
@@ -54,7 +55,7 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css?v=rebrand2", "/assets/dust-sweeper/dust-sweeper.css?v=ds12"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=wave2b", "/assets/dust-sweeper/dust-sweeper.css?v=ds12"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/sw-register.js",
                            "/assets/ui.js?v=u1", "/assets/tip/tip-modal.js?v=t2", "/assets/crypto-wallet-mount.js", "/assets/wallet.js",
@@ -98,8 +99,7 @@ class DustSweeperPage(unittest.TestCase):
         # the RPC field sits in a closed "Advanced" panel
         self.assertIn('<details class="ds-options" id="ds-options">\n        <summary>Advanced</summary>', self.html)
         self.assertIn("Signing sends each transaction through your own wallet.", body)
-        for line in ("A 5% service fee is taken from recovered SOL, shown before you sign.",
-                     "If a close does not go through, the whole transaction fails and our 5% is not taken; the Solana network fee still applies."):
+        for line in ("If a close does not go through, the whole transaction fails and our 5% is not taken; the Solana network fee still applies."):
             self.assertIn(line, body, line)
         for old in ("Keep 100%", "keep 100%", "No service fee", "no service fee", "No fee on empty", "1%"):
             self.assertNotIn(old, body, old)
@@ -207,7 +207,8 @@ class DustSweeperPage(unittest.TestCase):
         self.assertEqual(self.html.count(">Scan my wallet</button>"), 1)
         self.assertNotIn("or check any address</span>", self.html)
         self.assertIn('<a class="ds-hero-alt" href="#ds-start">Or check any address</a>', self.html)
-        self.assertGreaterEqual(body.count("A 5% service fee is taken from recovered SOL, shown before you sign."), 1)
+        # 23 Dec 16:16 GMT: the owner dropped the clunky fee sentence; it must be gone from the page.
+        self.assertNotRegex(self.html, CLUNKY)
         self.assertIn("Recover SOL you didn’t know you had.", body)
         self.assertNotIn("We keep 5% of the SOL you recover. You keep 95%,", body)
         for bad in ("Connect wallet and scan", "preview any address"):
@@ -310,15 +311,20 @@ class DustSweeperPage(unittest.TestCase):
         self.assertIn('(fee > 0n ? " (at least 95%)" : "")', app)
         self.assertIn(': " (at least 95%)")', core)
         self.assertNotIn(': " (95%)")', core)
-        # N5: the exact fee wording, with a comma
-        exact = "A 5% service fee is taken from recovered SOL, shown before you sign."
-        self.assertIn(exact, body)
-        self.assertIn('"' + exact + '"', app)
-        self.assertIn("shown before you sign.", self.js["hero-scan.js"])
-        for src in (self.html, app, self.js["hero-scan.js"], hero):
-            self.assertNotIn("recovered SOL; shown before you sign", src)
+        # N5 (changed 23 Dec 16:16 GMT, owner: "Stop this please, it looks shit"): the clunky fee sentence is gone
+        # everywhere in the repo, and the only fee label left in the sweep flow is the short "5% fee" row
+        # in the breakdown shown before signing.
+        for p in sorted(ROOT.rglob("*")):
+            if ".git" in p.parts or not p.is_file() or p.suffix.lower() in (".png", ".jpg", ".jpeg", ".webp", ".ico", ".woff", ".woff2", ".gif", ".pdf", ".zip"):
+                continue
+            try:
+                src = p.read_text(encoding="utf-8")
+            except UnicodeDecodeError:
+                continue
+            self.assertNotRegex(src, CLUNKY, str(p.relative_to(ROOT)))
+        self.assertIn('pair("5% fee", fee > 0n ?', app)
+        self.assertNotIn("ds-fee-note", "A 5%", app)
         self.assertNotIn("5% fee on the SOL you recover", hero)
-        self.assertIn(exact, hero)
         # N2: privacy page names the share link, straight after the Dust Sweeper lookups item
         priv = (ROOT / "privacy" / "index.html").read_text()
         i = priv.index("<li>Dust Sweeper runs in your browser.")

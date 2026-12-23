@@ -17,7 +17,8 @@ class HomeRedesign(unittest.TestCase):
         self.assertIn('href="/tools/#personal">Personal tools</a>', html)
         self.assertIn('href="/website-scanner/">Check your website</a>', html)
         self.assertIn('href="/security/">Business security</a>', html)
-        self.assertIn("A 5% service fee is taken from recovered SOL, shown before you sign.", html)
+        # 23 Dec 16:16 GMT: the owner dropped the clunky fee sentence.
+        self.assertNotRegex(html, "(?i)" + "5% " + "service fee|taken from " + "recovered SOL|shown " + "before you sign")
 
 if __name__ == "__main__":
     unittest.main()

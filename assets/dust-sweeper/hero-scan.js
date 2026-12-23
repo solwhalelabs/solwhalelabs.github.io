@@ -55,7 +55,6 @@
         out.appendChild(el("span", "dsh-k", "You receive"));
         out.appendChild(el("strong", "dsh-v", C.fmtSol(net, 6) + " SOL"));
         out.appendChild(el("span", "dsh-s", "from " + t.emptyCount + " empty account" + (t.emptyCount === 1 ? "" : "s") + "." + (pasted ? " Connect that wallet on the sweeper to recover it." : "")));
-        out.appendChild(el("span", "dsh-fee", "A 5% service fee (" + C.fmtSol(fee, 6) + " SOL) is taken from recovered SOL, shown before you sign."));
       } else {
         out.appendChild(el("span", "dsh-k", "No empty token accounts found"));
         out.appendChild(el("span", "dsh-s", "Open the sweeper to see every account and what it holds."));
