@@ -13,9 +13,9 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-16-r15";
+const VERSION = "2026-12-16-r16";
 const CACHE = "swl-pwa-" + VERSION;
-const SHELL = ["/", "/check/", "/assets/site.css", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
+const SHELL = ["/", "/check/", "/assets/site.css?v=v3e", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
 const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper", "/autocall/", "/contract-check/", "/sol-token-check/"];
