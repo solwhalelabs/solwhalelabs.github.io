@@ -253,26 +253,24 @@
       });
     }
 
-    if (session.token !== "preview-only") {
-      fetch(API + "/auth/me", {
-        method: "GET",
-        headers: { Authorization: "Bearer " + session.token },
+    fetch(API + "/auth/me", {
+      method: "GET",
+      headers: { Authorization: "Bearer " + session.token },
+    })
+      .then(function (res) {
+        if (res.status === 401) {
+          clearSession();
+          showSignedOut();
+          return null;
+        }
+        return res.json();
       })
-        .then(function (res) {
-          if (res.status === 401) {
-            clearSession();
-            showSignedOut();
-            return null;
-          }
-          return res.json();
-        })
-        .then(function (data) {
-          if (data && data.ok && data.email && emailEl) {
-            emailEl.textContent = data.email;
-          }
-        })
-        .catch(function () {});
-    }
+      .then(function (data) {
+        if (data && data.ok && data.email && emailEl) {
+          emailEl.textContent = data.email;
+        }
+      })
+      .catch(function () {});
   }
 
   updateHeaderPill();
