@@ -189,7 +189,7 @@ t("app page: Solana header wallet chip is hidden; the page keeps its own EVM con
   const hideAt = html.indexOf(hideTag);
   const walletTagAt = html.indexOf('<script src="/assets/wallet.js" defer></script>');
   assert.ok(headerEnd > 0 && hideAt > headerEnd, "hide script sits after the header");
-  assert.ok(walletTagAt > 0 && walletTagAt < headerEnd, "wallet.js stays in the shared header");
+  assert.ok(walletTagAt > headerEnd, "wallet.js loads after the header on crypto pages (2.0 rebrand)");
   assert.ok(!/hide-solana-header\.js[^>]*defer/.test(html), "hide script must not be deferred");
   assert.ok(hide.includes('getElementById("swl-wallet")') && hide.includes(".remove()"));
   // CSS backup hides both the mount and the mobile bar wallet.js would insert; no size rules.
