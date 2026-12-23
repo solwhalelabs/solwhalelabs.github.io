@@ -1,0 +1,123 @@
+/* SolWhale Labs /watchdog/ page. Scoped to body.home-v4.wd-page; monochrome tokens from home-v4.css. */
+body.home-v4.wd-page .wd-hero { padding-bottom: clamp(48px, 8vh, 88px); }
+body.home-v4.wd-page .wd-hero h1 { max-width: 20ch; }
+body.home-v4.wd-page .wd-hero .hv4-eyebrow { margin-bottom: 16px; }
+body.home-v4.wd-page .wd-sub {
+  margin: 18px auto 0;
+  max-width: 56ch;
+  font-size: clamp(1rem, 1.6vw, 1.125rem);
+  color: var(--muted);
+  text-wrap: balance;
+}
+body.home-v4.wd-page .wd-error {
+  margin: 14px auto 0;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+body.home-v4.wd-page .wd-narrow { max-width: 820px; }
+body.home-v4.wd-page .wd-h2 {
+  margin: 0 0 24px;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+body.home-v4.wd-page .wd-list,
+body.home-v4.wd-page .wd-steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--line);
+}
+body.home-v4.wd-page .wd-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) 1fr;
+  gap: 8px 24px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+body.home-v4.wd-page .wd-list strong,
+body.home-v4.wd-page .wd-steps strong {
+  display: block;
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 1rem;
+}
+body.home-v4.wd-page .wd-list span,
+body.home-v4.wd-page .wd-steps li > span:last-child {
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+body.home-v4.wd-page .wd-steps li {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 16px;
+  align-items: start;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+body.home-v4.wd-page .wd-steps strong { margin-bottom: 2px; }
+body.home-v4.wd-page .wd-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--line-ui);
+  color: #ffffff;
+  font-size: 0.875rem;
+}
+body.home-v4.wd-page .wd-plans { grid-template-columns: repeat(2, 1fr); }
+body.home-v4.wd-page .wd-btns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+body.home-v4.wd-page .wd-btns .hv4-btn { min-height: 44px; padding: 0 18px; }
+body.home-v4.wd-page .wd-pay-note {
+  margin: 18px 0 0;
+  color: var(--muted-2);
+  font-size: 0.875rem;
+}
+body.home-v4.wd-page .wd-swp {
+  margin-top: 24px;
+  padding: 22px 24px;
+  border-radius: var(--r-card);
+  background: var(--bg-2);
+  border: 1px solid var(--line-ui);
+  color: var(--ink-2);
+}
+body.home-v4.wd-page .wd-swp[hidden] { display: none; }
+body.home-v4.wd-page .wd-swp h3 {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+body.home-v4.wd-page .wd-swp code {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  color: #ffffff;
+  word-break: break-all;
+}
+body.home-v4.wd-page .wd-swp-actions .hv4-btn { min-height: 44px; }
+body.home-v4.wd-page .wd-fine {
+  margin: 8px 0 0;
+  color: var(--muted-2);
+  font-size: 0.8125rem;
+}
+@media (max-width: 860px) {
+  body.home-v4.wd-page .wd-plans { grid-template-columns: 1fr; }
+  body.home-v4.wd-page .wd-plans .hv4-pack + .hv4-pack {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding-left: 0;
+  }
+  body.home-v4.wd-page .wd-plans .hv4-pack { padding-right: 0; }
+}
+@media (max-width: 600px) {
+  body.home-v4.wd-page .wd-list li { grid-template-columns: 1fr; }
+  body.home-v4.wd-page .wd-btns .hv4-btn { width: 100%; justify-content: center; }
+}
