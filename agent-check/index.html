@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self' blob:; frame-src 'self'; style-src 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src https:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; worker-src 'self' blob:; frame-src 'self'; style-src 'self' 'sha256-FElUAAZOn5+7WetNdAqN2Oe8QFmNYNHcNKJCv5e5iPo='; style-src-attr 'unsafe-inline'; img-src 'self' data:; connect-src https: https://cloudflareinsights.com; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Read-only Solana token fact check with an assistant that runs in your browser. Paste a mint address and see authorities, Token-2022 extensions, metadata, holder concentration and age as facts and flags. Not financial advice.">
@@ -108,5 +108,8 @@
 <script src="js/disclaimer.js"></script>
 <script type="module" src="site.js"></script>
 <script src="js/app.js"></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
 </body>
 </html>

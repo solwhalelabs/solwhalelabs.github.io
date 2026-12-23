@@ -73,7 +73,7 @@ class Shell(unittest.TestCase):
         self.assertIn('"/assets/gas/gas.css": "Gas Fee Calculator page', site)
 
     def test_linked_from_menu_footer_tools_and_sitemap(self):
-        self.assertIn('<li><a class="nav-link" href="/tools/">Community Tools</a></li>', (ROOT / "_partials" / "header.html").read_text(encoding="utf-8"))
+        self.assertIn('<li><a class="nav-link" href="/tools/">Security Tools</a></li>', (ROOT / "_partials" / "header.html").read_text(encoding="utf-8"))
         self.assertIn('<li><a href="/gas/">Gas Fee Calculator</a></li>', (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8"))
         n = 0
         for p in ROOT.rglob("index.html"):

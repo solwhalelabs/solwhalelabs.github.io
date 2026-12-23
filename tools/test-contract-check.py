@@ -234,7 +234,7 @@ class ContractCheckPage(unittest.TestCase):
         self.assertIn("Service", self.html)
         nfa = [l for l in self.html.splitlines() if "not financial advice" in l.lower()]
         self.assertEqual(len(nfa), 1, nfa)
-        self.assertIn("Open-source Solana tools and contract reviews.", nfa[0])  # the shared footer line (r4 CONTENT-AUDIT P1-10)
+        self.assertIn("Internet security tools, authorized business defense, and fixed-price website hardening.", nfa[0])  # the shared footer line (r4 CONTENT-AUDIT P1-10)
 
     def test_registry_source_has_no_build_time_repair(self):
         b = (CC.parent / "tools" / "build-contract-check.py").read_text()

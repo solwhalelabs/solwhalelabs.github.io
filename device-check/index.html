@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>SolWhale Phone &amp; Device Check | SolWhale Labs</title>
-<meta name="description" content="Check browser privacy cues, WebRTC IP exposure, email and password breaches locally, and complete an interactive iPhone and Android lockdown checklist.">
+<meta name="description" content="Check browser privacy cues, WebRTC IP exposure, your email against known breaches, and complete an interactive iPhone and Android lockdown checklist.">
 <link rel="canonical" href="https://solwhalelabs.com/device-check/">
 <meta name="theme-color" content="#07080a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="SolWhale Phone &amp; Device Check | SolWhale Labs">
-<meta property="og:description" content="Check browser privacy cues, WebRTC IP exposure, email and password breaches locally, and complete an interactive iPhone and Android lockdown checklist.">
+<meta property="og:description" content="Check browser privacy cues, WebRTC IP exposure, your email against known breaches, and complete an interactive iPhone and Android lockdown checklist.">
 <meta property="og:url" content="https://solwhalelabs.com/device-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="SolWhale Phone &amp; Device Check | SolWhale Labs">
-<meta name="twitter:description" content="Check browser privacy cues, WebRTC IP exposure, email and password breaches locally, and complete an interactive iPhone and Android lockdown checklist.">
+<meta name="twitter:description" content="Check browser privacy cues, WebRTC IP exposure, your email against known breaches, and complete an interactive iPhone and Android lockdown checklist.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta name="twitter:image:alt" content="SolWhale Phone and Device Check PWA.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=c2">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds community Solana and EVM tools, provides written business security reviews and hardening, and takes custom automation and web client work.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/device-check/#app","name":"SolWhale Phone and Device Check","url":"https://solwhalelabs.com/device-check/","description":"Installable browser check for OS cues, WebRTC IP exposure, local breach lookups and an interactive iPhone and Android lockdown checklist.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser, iOS, Android","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs builds community Solana and EVM tools, provides written business security reviews and hardening, and takes custom automation and web client work.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/device-check/#app","name":"SolWhale Phone and Device Check","url":"https://solwhalelabs.com/device-check/","description":"Installable browser check for OS cues, WebRTC IP exposure, email breach lookups and an interactive iPhone and Android lockdown checklist.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser, iOS, Android","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
 <body class="home-no-wallet">
 <a class="skip" href="#main">Skip to content</a>
@@ -41,7 +41,7 @@
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-h)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/tools/">Community Tools</a></li>
+        <li><a class="nav-link" href="/tools/">Security Tools</a></li>
         <li><a class="nav-link" href="/security/">Business Security</a></li>
         <li><a class="nav-link" href="/client-work/">Client Work</a></li>
         <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
@@ -66,7 +66,7 @@
   <div class="wrap">
     <span class="kicker">Installable PWA · Mobile-First</span>
     <h1>SolWhale Phone &amp; Device Check</h1>
-    <p class="lead">Run honest browser-visible privacy cues, check WebRTC IP exposure, check email and password breaches locally, and work through an iPhone and Android lockdown checklist.</p>
+    <p class="lead">See which browser and privacy signals websites can read, check WebRTC IP exposure, check your email against known breaches, and work through an iPhone and Android lockdown checklist.</p>
     <p class="sc-notice">Honest scope notice: a browser web app can only inspect browser-visible cues, your network connection IP, WebRTC candidates and breach lookups you submit. It cannot scan installed apps, device files, or phone firmware.</p>
     <div class="sc-pwa-bar">
       <button type="button" class="btn sc-btn-white" id="dev-install-btn" hidden>Install app to Home Screen</button>
@@ -93,27 +93,16 @@
 </section>
 
 <section class="section">
-  <div class="wrap sc-two-col">
+  <div class="wrap">
     <div class="card sc-tool-card">
       <h2>3. Email Breach Check</h2>
-      <p class="muted">Checks known breach indexes. Your email is never stored or logged.</p>
+      <p class="sc-notice">Only check your own email address. Your email is sent to the third-party XposedOrNot API to run the lookup and is never logged, stored or cached by SolWhale Labs.</p>
       <form class="sc-form sc-form-stack" id="breach-email-form" novalidate>
         <label class="sr-only" for="breach-email-input">Email address</label>
         <input id="breach-email-input" type="email" placeholder="you@example.com" autocomplete="off" required>
         <button id="breach-email-btn" class="btn sc-btn-white" type="submit">Check email</button>
       </form>
       <div id="breach-email-out" class="sc-callout" hidden></div>
-    </div>
-
-    <div class="card sc-tool-card">
-      <h2>4. Local Password Check</h2>
-      <p class="muted">Your password never leaves your browser. Only the first 5 characters of its SHA-1 hash are checked.</p>
-      <form class="sc-form sc-form-stack" id="breach-pass-form" novalidate>
-        <label class="sr-only" for="breach-pass-input">Password</label>
-        <input id="breach-pass-input" type="password" placeholder="Enter a password to check locally" autocomplete="off" required>
-        <button id="breach-pass-btn" class="btn sc-btn-white" type="submit">Check password locally</button>
-      </form>
-      <div id="breach-pass-out" class="sc-callout" hidden></div>
     </div>
   </div>
 </section>
@@ -122,7 +111,7 @@
   <div class="wrap">
     <div class="card sc-tool-card">
       <div class="sc-check-top">
-        <h2>5. iPhone &amp; Android Lockdown Checklist</h2>
+        <h2>4. iPhone &amp; Android Lockdown Checklist</h2>
         <span id="dev-checklist-progress" class="sc-badge">0 of 10 steps checked</span>
       </div>
       <p class="muted">Progress is saved only in your own browser storage on this device.</p>
@@ -138,18 +127,18 @@
     <div class="card sc-next-card">
       <div>
         <span class="kicker">Personal Privacy &amp; Device Lockdown Pack</span>
-        <h2>Want a tailored written lockdown plan? — $49</h2>
+        <h2>Want a tailored written lockdown plan? $49</h2>
         <p class="muted">Receive a clear, step-by-step written hardening guide tailored to your phone (iPhone or Android), primary email, browser and password workflow. Fixed price, handled in writing.</p>
       </div>
       <div class="sc-tier-btns">
-        <a class="btn sc-btn-white" href="https://solwhalelabs.gumroad.com/" rel="noopener noreferrer">Buy by card ($49)</a>
+        <a class="btn sc-btn-white" href="mailto:hello@solwhalelabs.com?subject=Order%3A%20Personal%20Privacy%20%26%20Device%20Lockdown%20Pack%20%28%2449%29&amp;body=Hi%20SolWhale%20Labs%2C%0A%0AI%20would%20like%20to%20order%20the%20Personal%20Privacy%20%26%20Device%20Lockdown%20Pack%20%28%2449%29.%0A%0AWebsite%20or%20domain%3A%0ABest%20contact%20email%3A%0AAnything%20we%20should%20know%3A%0A%0AThanks">Order by email ($49)</a>
         <button type="button" class="btn btn-outline" data-pay-sol data-amount="49" data-pack="Personal Privacy & Device Lockdown Pack" data-tag="DL49">Pay 49 USDC (Solana)</button>
       </div>
     </div>
     
     <div class="sc-swp-panel" data-swp-panel hidden>
       <div class="sc-swp-head">
-        <h3>Pay with Solana Pay (USDC, 0% fee)</h3>
+        <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
         <button type="button" class="btn btn-outline btn-small" data-swp-close>Close</button>
       </div>
       <p class="sc-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
@@ -164,6 +153,7 @@
       <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any site login.</p>
     </div>
 
+    <p class="sc-terms-note">After ordering or paying in USDC, we reply by email with written scope, fixed-price confirmation, and a no-liability consent form before any site login.</p>
     <p class="sc-terms-note">Written client consent and no-liability terms apply. We never ask for your passwords or device logins.</p>
   </div>
 </section>
@@ -173,31 +163,43 @@
 <footer class="site-footer">
   <div class="wrap footer-top">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg viewBox="0 0 40 40" aria-hidden="true" focusable="false"><defs><linearGradient id="swl-logo-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#7b3fe4"/><stop offset="1" stop-color="#10c983"/></linearGradient></defs><rect width="40" height="40" rx="11" fill="url(#swl-logo-f)"/><g fill="#fff"><circle cx="17" cy="9.5" r="1.9"/><circle cx="13.6" cy="11.6" r="1.5"/><circle cx="20.4" cy="11.6" r="1.5"/><path d="M7 23.5c0-5 4.4-8.3 10.6-8.3 5.3 0 8.7 2.6 9.9 5.6l3.6-3c.9-.8 2.2.1 1.8 1.2l-1.5 3.9 1.6 4c.4 1.2-.9 2-1.8 1.2l-3.8-3.1c-1.4 3.6-5.4 5.8-10.4 5.8C10.6 30.8 7 27.8 7 23.5z"/></g><circle cx="12.3" cy="22.2" r="1.3" fill="#3b1d8f"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <p>Community Solana and EVM tools, written business security reviews and hardening, and small client automation and web jobs. SolWhale Labs has no token.</p>
+    <p>Internet security tools, authorized business defense, and fixed-price website hardening.</p>
     <button type="button" class="btn btn-secondary btn-small install-app" data-install hidden>Install app</button>
     <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
   </div>
   <div class="wrap footer-grid">
     <details class="footer-col">
-      <summary><h2>Products</h2></summary>
+      <summary><h2>Security tools</h2></summary>
       <ul>
-        <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
-        <li><a href="/contract-check/">Contract Check</a></li>
+        <li><a href="/website-scanner/">Website Security Check</a></li>
+        <li><a href="/email-check/">Email Spoofing Check</a></li>
+        <li><a href="/breach-check/">Email Breach Check</a></li>
+        <li><a href="/device-check/">Phone &amp; Device Check</a></li>
+        <li><a href="/wifi-check/">Home Wi-Fi Check</a></li>
+        <li><a href="/tools/">All tools</a></li>
+      </ul>
+    </details>
+    <details class="footer-col">
+      <summary><h2>Services</h2></summary>
+      <ul>
+        <li><a href="/website-scanner/#buy-fixes">Website Fix Packs</a></li>
+        <li><a href="/security/">Business Security</a></li>
+        <li><a href="/client-work/">Client Work</a></li>
         <li><a href="/services/">Prices</a></li>
         <li><a href="/products/">Store packs</a></li>
       </ul>
     </details>
     <details class="footer-col">
-      <summary><h2>Tools</h2></summary>
+      <summary><h2>Crypto tools</h2></summary>
       <ul>
         <li><a href="/dust-sweeper/">Dust Sweeper</a></li>
+        <li><a href="/contract-check/">Contract Check</a></li>
         <li><a href="/check/">Check any address</a></li>
-        <li><a href="/gas/">Gas Fee Calculator</a></li>
         <li><a href="/sol-token-check/">Token Check</a></li>
+        <li><a href="/evm-token-check/app/">EVM Token Check</a></li>
+        <li><a href="/gas/">Gas Fee Calculator</a></li>
         <li><a href="/terminal/">SolWhale Terminal</a></li>
         <li><a href="/post-checker/">Crypto post checker</a></li>
-        <li><a href="/evm-token-check/app/">EVM Token Check</a></li>
-        <li><a href="/tools/">All tools</a></li>
         <li><a href="/request/">Request a tool</a></li>
       </ul>
     </details>
@@ -206,7 +208,7 @@
       <ul>
         <li><a href="/learn/">Learn</a></li>
         <li><a href="/guides/">Guides</a></li>
-        <li><a href="/ecosystem/">Solana ecosystem</a></li>
+        <li><a href="/ecosystem/">Crypto ecosystem</a></li>
         <li><a href="/sources/">Data sources</a></li>
         <li><a href="/contract-check/sample-report/">Sample contract review</a></li>
         <li><a href="/contract-check/registry/">Contract Check registry</a></li>
@@ -247,13 +249,13 @@
         <li><a href="/refunds/">Refunds</a></li>
       </ul>
     </div>
-    <p>Open-source Solana tools and contract reviews.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
+    <p>Internet security tools, authorized business defense, and fixed-price website hardening.<br>&copy; 2026 SolWhale Labs. Not financial advice.</p>
   </div>
   <div class="footer-art" aria-hidden="true"></div>
 </footer>
 <!-- swl:footer:end -->
 <script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
-<script src="/assets/scanner/breach-check.js?v=s1" defer></script>
+<script src="/assets/scanner/breach-check.js?v=s2" defer></script>
 <script src="/assets/scanner/device-check.js?v=s1" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->

@@ -45,7 +45,7 @@ class PostCheckerPage(unittest.TestCase):
         self.assertNotIn('name="robots" content="noindex"', self.html)
         # Relaunch 30 Nov: the post checker is listed in the sitemap and the main nav.
         self.assertEqual(self.sitemap.count("<loc>https://solwhalelabs.com/post-checker/</loc>"), 1)
-        self.assertIn('<a class="nav-link" href="/tools/">Community Tools</a>', self.header)
+        self.assertIn('<a class="nav-link" href="/tools/">Security Tools</a>', self.header)
         footer = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
         self.assertIn('<li><a href="/post-checker/">Crypto post checker</a></li>', footer)
 

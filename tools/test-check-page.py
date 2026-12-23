@@ -88,9 +88,9 @@ class Shell(unittest.TestCase):
 
     def test_linked_from_menu_footer_home_tools_and_sitemap(self):
         for rel in ("_partials/header.html", "index.html", "tools/index.html", "terminal/index.html"):
-            self.assertIn('<a class="nav-link" href="/tools/">Community Tools</a>', (ROOT / rel).read_text(encoding="utf-8"), rel)
+            self.assertIn('<a class="nav-link" href="/tools/">Security Tools</a>', (ROOT / rel).read_text(encoding="utf-8"), rel)
         self.assertIn('<li><a href="/check/">Check any address</a></li>', (ROOT / "_partials/footer.html").read_text(encoding="utf-8"))
-        self.assertIn('href="/tools/">Community Tools</a>', (ROOT / "index.html").read_text(encoding="utf-8"))
+        self.assertIn('href="/tools/">Security Tools</a>', (ROOT / "index.html").read_text(encoding="utf-8"))
         tools = (ROOT / "tools/index.html").read_text(encoding="utf-8")
         self.assertIn('<a class="btn btn-primary" href="/check/">Check an address</a>', tools)
         self.assertIn("or a Base, Ethereum or Robinhood Chain address or transaction hash", tools)

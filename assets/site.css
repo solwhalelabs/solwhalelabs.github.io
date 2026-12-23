@@ -2814,3 +2814,11 @@ body { background: #07080a; }
 
 /* 2.0 pages: content renders at full contrast on first paint (no page-load fade-in) */
 body.home-no-wallet main, body.swl-no-fade main { animation: none !important; opacity: 1 !important; transform: none !important; }
+
+/* 2.0 mobile: quick tool pills become a tidy 2-column grid */
+@media (max-width: 640px) {
+  .sc-quick-pills { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .sc-pill { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 44px; padding: .5rem .6rem; border-radius: 12px; font-size: .84rem; line-height: 1.25; }
+  .sc-pill:last-child:nth-child(odd) { grid-column: 1 / -1; }
+  .sc-home-hero { padding-top: 2.25rem; }
+}

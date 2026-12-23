@@ -17,7 +17,7 @@ FOOTER = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
 HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 
 LANES = [
-    ("Community Tools", "/tools/"),
+    ("Security Tools", "/tools/"),
     ("Business Security", "/security/"),
     ("Client Work", "/client-work/"),
     ("News &amp; Reports", "/news/"),

@@ -41,7 +41,7 @@
       var ctx = contextFn ? contextFn() : "";
       var uri = solanaPayUri(amt, ref, pack);
       if (refEl) refEl.textContent = ref;
-      if (amtEl) amtEl.textContent = amt + " USDC (Solana, 0% fee)";
+      if (amtEl) amtEl.textContent = amt + " USDC (Solana, 0% platform fee)";
       if (packEl) packEl.textContent = pack + (ctx ? " — " + ctx : "");
       if (uriEl) uriEl.setAttribute("href", uri);
       if (confirmEl) {

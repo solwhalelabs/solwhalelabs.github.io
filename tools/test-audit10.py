@@ -67,7 +67,7 @@ class Audit10(unittest.TestCase):
         follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
         self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://solwhalelabs.hashnode.dev/", "https://solwhalelabs.gumroad.com/", "https://www.upwork.com/freelancers/~016444bac808f108dc", "mailto:hello@solwhalelabs.com"])
         self.assertNotIn(REDDIT, f)
-        self.assertIn("Community Solana and EVM tools, written business security reviews and hardening, and small client automation and web jobs. SolWhale Labs has no token.", f)
+        self.assertIn("Internet security tools, authorized business defense, and fixed-price website hardening.", f)
         c = (ROOT / "contact" / "index.html").read_text()
         for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", 'href="https://github.com/solwhalelabs"'):
             self.assertIn(s, c)
@@ -163,9 +163,9 @@ class Audit10(unittest.TestCase):
         self.assertIn('<a class="btn btn-light nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
         self.assertIn('"description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned."', (ROOT / "manifest.webmanifest").read_text())
         t = (ROOT / "tools" / "index.html").read_text()
-        self.assertIn("<h1>Solana tools. No account needed.</h1>", t)
-        self.assertIn("<title>Solana Tools: Dust Sweeper and Token Check | SolWhale Labs</title>", t)
-        tools_desc = "The Dust Sweeper gets SOL back from empty token accounts. A 5% service fee is taken from recovered SOL, shown before you sign. Token Check reads on-chain facts."
+        self.assertIn("<h1>Security &amp; web check tools. No account needed.</h1>", t)
+        self.assertIn("<title>Internet Security &amp; Web Check Tools | SolWhale Labs</title>", t)
+        tools_desc = "Website, email, breach, phone and Wi-Fi checks, plus Dust Sweeper. A 5% service fee is taken from recovered SOL, shown before you sign."
         self.assertIn('<meta name="description" content="%s">' % tools_desc, t)
         self.assertIn('<meta property="og:description" content="%s">' % tools_desc, t)
         self.assertIn('<meta name="twitter:description" content="%s">' % tools_desc, t)

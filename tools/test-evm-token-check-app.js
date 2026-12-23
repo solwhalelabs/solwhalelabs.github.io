@@ -155,7 +155,7 @@ t("page: loads the scripts, links the manifest and icons, viewport-fit, nav and 
   assert.deepStrictEqual(opts, Object.keys(D.CHAINS).sort(), "every preset in the UI has chain params");
   assert.ok(!/_blank|window\.open/.test(html));
   const header = fs.readFileSync(path.join(ROOT, "_partials", "header.html"), "utf8");
-  assert.ok(header.includes('<a class="nav-link" href="/tools/">Community Tools</a>'));
+  assert.ok(header.includes('<a class="nav-link" href="/tools/">Security Tools</a>'));
   const footer = fs.readFileSync(path.join(ROOT, "_partials", "footer.html"), "utf8");
   assert.ok(footer.includes('<li><a href="/evm-token-check/app/">EVM Token Check</a></li>'));
   assert.ok(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").includes("<loc>https://solwhalelabs.com/evm-token-check/app/</loc>"));

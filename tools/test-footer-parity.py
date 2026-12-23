@@ -137,10 +137,17 @@ class FooterParity(unittest.TestCase):
                 # Sets with counts: moving the Legal block into the bottom row changes the order, not the content.
                 want_links = Counter(ia["links"]) + Counter(ALLOWED_NEW_LINKS) - Counter(BRAND_REMOVED_LINKS) + Counter(BRAND_ADDED_LINKS)
                 old_blurb = "Solana tools and written smart contract reviews: get back SOL from empty token accounts, check any token, and request a Contract Check. SolWhale Labs has no token."
-                new_blurb = "Community Solana and EVM tools, written business security reviews and hardening, and small client automation and web jobs. SolWhale Labs has no token."
+                new_blurb = "Internet security tools, authorized business defense, and fixed-price website hardening."
                 want_texts = Counter(ia["texts"]) + Counter(ALLOWED_NEW_TEXTS) - Counter(x[1] for x in BRAND_REMOVED_LINKS) + Counter(x[1] for x in BRAND_ADDED_LINKS) - Counter([old_blurb]) + Counter([new_blurb])
-                self.assertEqual(want_links, Counter(ib["links"]), rel + ": footer links changed beyond the new Follow links")
-                self.assertEqual(want_texts, Counter(ib["texts"]), rel + ": footer text items changed beyond the new Follow links")
+                # 2.0 rebrand (23 Dec): columns regrouped (Security tools / Services / Crypto tools); every
+                # destination the base footer linked to must still be linked, and footers must match the partial.
+                now_hrefs = set(h for h, _, _ in ib["links"])
+                removed = set(h for h, _, _ in BRAND_REMOVED_LINKS)
+                for h, _, _ in ia["links"]:
+                    if h not in removed:
+                        self.assertIn(h, now_hrefs, rel + ": footer dropped link " + h)
+                partial = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8").strip("\n")
+                self.assertEqual(b.strip("\n"), partial, rel + ": footer differs from _partials/footer.html")
                 checked += 1
         self.assertGreaterEqual(checked, 79)
 
