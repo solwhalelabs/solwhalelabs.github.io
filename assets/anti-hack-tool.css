@@ -663,4 +663,100 @@ body.home-v4.ah-page .ah-step-list strong {
   body.home-v4.ah-page .ah-field-grid { grid-template-columns: 1fr; }
   body.home-v4.ah-page .ah-panel { padding: 18px; }
   body.home-v4.ah-page .ah-actions-row .hv4-btn { width: 100%; justify-content: center; }
+
+/* Wave 3: wallet-check chain choice, package-check tabs, long addresses */
+body.home-v4.ah-page .ah-choice {
+  border: 0;
+  margin: 0 0 14px;
+  padding: 0;
+}
+
+body.home-v4.ah-page .ah-choice-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+body.home-v4.ah-page .ah-choice-opt {
+  position: relative;
+  display: inline-flex;
+}
+
+body.home-v4.ah-page .ah-choice-opt input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+body.home-v4.ah-page .ah-choice-opt span,
+body.home-v4.ah-page .ah-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 18px;
+  border: 1px solid #2a2a2e;
+  border-radius: 999px;
+  background: #0a0a0a;
+  color: #d4d4d8;
+  font: inherit;
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+body.home-v4.ah-page .ah-choice-opt input:checked + span,
+body.home-v4.ah-page .ah-tab[aria-selected="true"] {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+body.home-v4.ah-page .ah-choice-opt input:focus-visible + span,
+body.home-v4.ah-page .ah-tab:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
+body.home-v4.ah-page .ah-tabs {
+  margin-bottom: 14px;
+}
+
+body.home-v4.ah-page .ah-textarea {
+  display: block;
+  width: 100%;
+  min-height: 200px;
+  resize: vertical;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+body.home-v4.ah-page .ah-row-end {
+  justify-content: flex-end;
+  margin-top: 12px;
+}
+
+body.home-v4.ah-page .ah-break {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+body.home-v4.ah-page .ah-steps {
+  margin: 8px 0 0;
+  padding-left: 22px;
+  color: #d4d4d8;
+  line-height: 1.6;
+}
+
+body.home-v4.ah-page .ah-steps li + li {
+  margin-top: 6px;
+}
+
+body.home-v4.ah-page .ah-badge-low {
+  border-color: #3f3f46;
+  color: #d4d4d8;
 }

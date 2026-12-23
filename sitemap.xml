@@ -161,4 +161,12 @@
     <loc>https://solwhalelabs.com/store-check/</loc>
     <lastmod>2026-12-23</lastmod>
   </url>
+  <url>
+    <loc>https://solwhalelabs.com/wallet-check/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
+  <url>
+    <loc>https://solwhalelabs.com/package-check/</loc>
+    <lastmod>2026-12-23</lastmod>
+  </url>
 </urlset>

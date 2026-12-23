@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Poisoned Package Check — npm Typosquats &amp; Install Scripts | SolWhale Labs</title>
+<meta name="description" content="Paste a package.json or GitHub repo link to catch typosquatted dependencies, hidden install scripts, unpinned sources, and hijacked npm packages.">
+<link rel="canonical" href="https://solwhalelabs.com/package-check/">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Poisoned Package Check — npm Typosquats &amp; Install Scripts | SolWhale Labs">
+<meta property="og:description" content="Catch typosquatted dependencies, hidden install scripts, and hijacked npm packages before they steal your API keys or .env secrets.">
+<meta property="og:url" content="https://solwhalelabs.com/package-check/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs Poisoned Package Check.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="Poisoned Package Check — npm Typosquats &amp; Install Scripts | SolWhale Labs">
+<meta name="twitter:description" content="Catch typosquatted dependencies, hidden install scripts, and hijacked npm packages before they steal your API keys or .env secrets.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta name="twitter:image:alt" content="SolWhale Labs Poisoned Package Check.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<link rel="stylesheet" href="/assets/home-v4.css?v=v4">
+<link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah3">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/package-check/#app","name":"SolWhale Labs Poisoned Package Check","url":"https://solwhalelabs.com/package-check/","description":"Check a package.json or GitHub repository for typosquatted dependencies, risky install scripts, unpinned sources, and npm registry warning signs.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+</head>
+<body class="home-v4 ah-page">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="hv4-header" id="top">
+  <div class="hv4-wrap hv4-header-inner">
+    <a class="hv4-brand" href="/">
+      <svg class="hv4-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>SolWhale Labs</span>
+    </a>
+    <nav class="hv4-nav" aria-label="Primary">
+      <a class="hv4-hide-xs" href="/tools/">Tools</a>
+      <a class="hv4-only-desktop" href="/nullspy/">NullSpy</a>
+      <a href="/security/#packages">Pricing</a>
+      <a class="hv4-signin" href="/login/">Sign in</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="ah-main">
+  <div class="hv4-wrap ah-wrap">
+    <section class="ah-hero">
+      <p class="hv4-eyebrow">POISONED PACKAGE CHECK</p>
+      <h1>Poisoned Package Check</h1>
+      <p class="ah-sub">Paste your package.json or a GitHub repo link to catch typosquatted dependencies, hidden install scripts, and hijacked npm packages before they steal your API keys or .env secrets.</p>
+    </section>
+
+    <form class="ah-form" id="package-check-form" novalidate>
+      <div class="ah-choice-row ah-tabs" role="tablist" aria-label="Input type">
+        <button type="button" class="ah-tab" id="pkg-tab-paste" role="tab" aria-selected="true" aria-controls="pkg-panel-paste">Paste package.json</button>
+        <button type="button" class="ah-tab" id="pkg-tab-repo" role="tab" aria-selected="false" aria-controls="pkg-panel-repo" tabindex="-1">GitHub repo link</button>
+      </div>
+      <div id="pkg-panel-paste" role="tabpanel" aria-labelledby="pkg-tab-paste">
+        <label class="ah-label" for="package-check-json">package.json contents</label>
+        <textarea class="ah-input ah-textarea" id="package-check-json" name="packageJson" rows="10" placeholder='{ "dependencies": { "axios": "^1.7.0" } }' autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+      </div>
+      <div id="pkg-panel-repo" role="tabpanel" aria-labelledby="pkg-tab-repo" hidden>
+        <label class="ah-label" for="package-check-repo">GitHub repository link</label>
+        <input class="ah-input" id="package-check-repo" name="repoUrl" type="text" inputmode="url" placeholder="https://github.com/owner/repo" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <div class="ah-row ah-row-end">
+        <button id="package-check-btn" class="hv4-btn hv4-btn-white ah-submit" type="submit">Check Packages</button>
+      </div>
+      <p class="ah-note">Reads package.json only. Nothing is installed or run. Only github.com/owner/repo links are accepted.</p>
+      <p id="package-check-status" class="ah-status" hidden></p>
+    </form>
+
+    <div id="package-check-error" class="ah-error-box" role="alert" hidden>
+      <h2>Check could not complete</h2>
+      <p id="package-check-error-msg"></p>
+      <button type="button" id="package-check-retry" class="hv4-btn hv4-btn-outline">Retry check</button>
+    </div>
+
+    <div id="package-check-out" class="ah-out" role="status" aria-live="polite" hidden></div>
+
+    <section class="ah-section" aria-labelledby="pc-what-h">
+      <h2 id="pc-what-h" class="ah-h2">What this catches in npm projects</h2>
+      <p class="ah-section-sub">Poisoned packages usually arrive through a misspelled name, an install script, or a dependency pulled from outside the registry.</p>
+      <ul class="ah-bullets">
+        <li><strong>Typosquatted Dependencies</strong>Compares each dependency name with 60 popular npm packages to catch lookalike names such as axois or lodahs.</li>
+        <li><strong>Hidden Install Scripts</strong>Flags preinstall, install, postinstall, and prepare scripts that download files, decode payloads, or read SSH, cloud, or .env files.</li>
+        <li><strong>Unpinned Outside Sources</strong>Flags dependencies installed from tarball URLs, git:// links, or GitHub branches without a commit hash.</li>
+        <li><strong>Registry Warning Signs</strong>Checks npm registry details for deprecated, brand-new, missing-repository, or unpublished package names.</li>
+      </ul>
+    </section>
+
+    <section class="ah-section" id="lockdown" aria-labelledby="pc-fix-h">
+      <h2 id="pc-fix-h" class="ah-h2">Lock down your supply chain</h2>
+      <p class="ah-section-sub">Fixed-price written repo lockdown or monthly dependency monitoring. Written client consent and no-liability terms apply before any work starts.</p>
+      <div class="ah-grid">
+        <article class="ah-card">
+          <div class="ah-card-head">
+            <h3>Supply-Chain &amp; Repo Lockdown</h3>
+            <span class="ah-price" data-usd="149">$149</span>
+          </div>
+          <p>Written lockdown of your repository dependencies, lockfiles, install scripts, and CI install settings, with a re-check afterwards.</p>
+          <div class="ah-card-btns">
+            <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/brand-device-review-149" target="_blank" rel="noopener noreferrer" data-usd="149" data-usd-prefix="Supply-Chain Lockdown (" data-usd-suffix=")">Supply-Chain Lockdown ($149)</a>
+            <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="149" data-pack="Supply-Chain &amp; Repo Lockdown" data-tag="SC149">Pay 149 USDC (Solana &middot; 0% platform fee)</button>
+          </div>
+        </article>
+        <article class="ah-card">
+          <div class="ah-card-head">
+            <h3>Continuous Watchdog</h3>
+            <span class="ah-price" data-usd="49" data-usd-suffix="/mo">$49/mo</span>
+          </div>
+          <p>Monthly monitoring for new risky dependencies, changed install scripts, and lookalike package names in your repositories.</p>
+          <div class="ah-card-btns">
+            <a class="hv4-btn hv4-btn-outline" href="https://solwhalelabs.gumroad.com/l/checked-badge-monthly" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Start Watchdog (" data-usd-suffix="/mo)">Start Watchdog ($49/mo)</a>
+            <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="49" data-pack="Continuous Watchdog (Monthly)" data-tag="CW49">Pay 49 USDC (Solana &middot; 0% platform fee)</button>
+          </div>
+        </article>
+      </div>
+      <p class="ah-pay-note">Card checkout settles in USD via Gumroad. Solana Pay USDC settles directly with 0% platform fee.</p>
+<div class="ah-swp" data-swp-panel hidden>
+  <div class="ah-swp-head">
+    <h3>Pay with Solana Pay (USDC &middot; 0% platform fee)</h3>
+    <button type="button" class="hv4-btn hv4-btn-outline" data-swp-close>Close</button>
+  </div>
+  <p class="ah-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
+  <p class="ah-swp-line"><strong>Amount:</strong> <span data-swp-amt></span></p>
+  <p class="ah-swp-line"><strong>Order Reference (Memo):</strong> <code data-swp-ref></code></p>
+  <p class="ah-swp-line"><strong>Sales SOL Wallet:</strong> <code data-swp-wallet></code></p>
+  <div class="ah-swp-actions">
+    <a class="hv4-btn hv4-btn-white" data-swp-uri href="#" rel="noopener">Open in Solana wallet</a>
+    <button type="button" class="hv4-btn hv4-btn-outline" data-swp-copy>Copy USDC payment details</button>
+    <a class="hv4-btn hv4-btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
+  </div>
+  <p class="ah-pay-note">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
+</div>
+    </section>
+
+    <nav class="ah-linkbar" aria-label="More">
+      <a href="/wallet-check/">Crypto Wallet Drainer Check &rarr;</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/store-check/">Store Hack Check &rarr;</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/services/">Services &amp; Packs &rarr;</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/tools/">All Tools &rarr;</a>
+    </nav>
+  </div>
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <p class="footer-tagline">Internet security tools, authorised business defence, and fixed-price website hardening.</p>
+      <a class="footer-email" href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>
+      <button type="button" class="btn btn-secondary btn-small install-app" data-install hidden>Install app</button>
+      <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2>Security</h2>
+        <ul>
+          <li><a href="/website-scanner/">Website Scanner</a></li>
+          <li><a href="/security/">Business Security</a></li>
+          <li><a href="/website-scanner/#buy-fixes">Fixed-Price Fix Packs</a></li>
+          <li><a href="/client-work/">Client Work</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/ai-app-check/">AI App Check</a></li>
+          <li><a href="/store-check/">Store Hack Check</a></li>
+          <li><a href="/breach-check/">Email Breach Check</a></li>
+          <li><a href="/spyware-check/">NullSpy Spyware Check</a></li>
+          <li><a href="/tools/">All Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/news/">News &amp; Reports</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 SolWhale Labs.</p>
+    <ul class="footer-legal-links">
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/refunds/">Refunds</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
+<script src="/assets/scanner/package-check.js?v=w3" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>
