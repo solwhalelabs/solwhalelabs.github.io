@@ -30,222 +30,57 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=wave2b">
+<link rel="stylesheet" href="/assets/site.css?v=v3b">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"CollectionPage","@id":"https://solwhalelabs.com/tools/#page","name":"Solana Tools: Dust Sweeper and Token Check","url":"https://solwhalelabs.com/tools/","description":"Website, email, breach, phone and Wi-Fi checks, plus Dust Sweeper. A 5% service fee is taken from recovered SOL, shown before you sign.","isPartOf":{"@id":"https://solwhalelabs.com/#org"},"mainEntity":{"@id":"https://solwhalelabs.com/tools/#list"}},{"@type":"ItemList","@id":"https://solwhalelabs.com/tools/#list","name":"SolWhale Labs tools","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"See empty token accounts and close them so the locked SOL comes back to your wallet. A 5% service fee is taken from recovered SOL, shown before you sign."},{"@type":"ListItem","position":2,"name":"Check any address","url":"https://solwhalelabs.com/check/","description":"Named checks for a Solana wallet, token, program or transaction, or a Base, Ethereum or Robinhood Chain address or transaction hash."},{"@type":"ListItem","position":3,"name":"Gas Fee Calculator","url":"https://solwhalelabs.com/gas/","description":"Current network fees on Solana, Base, Ethereum and Robinhood Chain, with estimates for a transfer, a token transfer and a swap."},{"@type":"ListItem","position":4,"name":"Token Check","url":"https://solwhalelabs.com/sol-token-check/","description":"On-chain flags for one Solana token: mint and freeze authority, metadata, extensions, top holders and age."},{"@type":"ListItem","position":5,"name":"Crypto post checker","url":"https://solwhalelabs.com/post-checker/","description":"Paste an X or Telegram post and check every wallet, token and transaction in it."},{"@type":"ListItem","position":6,"name":"SolWhale Terminal","url":"https://solwhalelabs.com/terminal/","description":"Paste a token or wallet address and read a plain-English summary of what the chain says about it."},{"@type":"ListItem","position":7,"name":"SolWhale Watch","url":"https://solwhalelabs.com/solana-whale-tracker/","description":"A whale tracker for large SOL and token transfers that you run on your own machine."},{"@type":"ListItem","position":8,"name":"EVM Token Check","url":"https://solwhalelabs.com/evm-token-check/","description":"A command-line tool that lists factual fields about a Base or other EVM token contract."}]}]}</script>
 </head>
-<body class="swl-no-fade">
+<body class="home-no-wallet home-v3" data-mode="personal">
 <a class="skip" href="#main">Skip to content</a>
 <!-- swl:header:start -->
-<header class="site-header" id="top">
+<header class="site-header v3-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/security/">Security</a></li>
-        <li><a class="nav-link" href="/tools/">Tools</a></li>
-        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
-        <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
-      </ul>
-      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    </nav>
-    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/">Tools</a><a href="/security/#packages">Pricing</a></nav>
   </div>
 </header>
-<script src="/assets/nav.js"></script>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/ui.js?v=u1" defer></script>
 <script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
-<main id="main">
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">Tools</span>
-    <h1>Security &amp; web check tools. No account needed.</h1>
-    <p class="lead">Check your website, email domain, phone and home Wi-Fi in your browser, plus a separate set of crypto utilities. No sign-up and nothing to install.</p>
-    <p class="actions"><a class="btn btn-primary" href="/website-scanner/">Scan your site</a> <a class="btn btn-outline" href="#personal">Personal checks</a></p>
-  </div>
-</section>
-<section class="section sc-webtools-band" id="security" aria-labelledby="sec-h">
-  <div class="wrap">
-    <p class="eyebrow">Website &amp; Email Security</p>
-    <h2 id="sec-h">Check your website and domain</h2>
-    <div class="cards cols-3 sc-pillars">
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">WEBSITE SCANNER</span>
-        <h3>Passive Website Security Check</h3>
-        <p>Inspect HTTPS, HSTS, CSP and security headers, SPF/DMARC email records, SEO meta tags, broken links and speed in one pass.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/website-scanner/">Scan your site</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">EMAIL DELIVERABILITY</span>
-        <h3>Email Spoofing &amp; Deliverability Check</h3>
-        <p>Check MX, SPF and DMARC DNS records for your domain to spot spoofing exposure and spam deliverability issues.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/email-check/">Check your domain</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">EXPOSURE CHECK</span>
-        <h3>What Is My Website Leaking?</h3>
-        <p>Passive check for exposed config paths (/.env, /.git/HEAD), server version headers, CMS generator tags and missing security headers.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/leak-check/">Check for leaks</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">BUSINESS DOSSIER</span>
-        <h3>Company Attack Surface X-Ray</h3>
-        <p>Discover subdomains from Certificate Transparency logs, spot staging or admin hosts and inspect HTTPS and email-spoofing gaps.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/attack-surface/">Run X-Ray</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">BRAND DEFENCE</span>
-        <h3>Brand Impersonation &amp; Lookalike Radar</h3>
-        <p>Check live DNS (A, NS, MX) for typosquat, homoglyph and alternative-TLD lookalike domains already registered against your brand.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/lookalike-radar/">Scan lookalikes</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">COMMERCIAL BADGE</span>
-        <h3>Checked by SolWhale Labs</h3>
-        <p>Date-stamped passive check page and embeddable badge with recurring scheduled re-checks for authorised domains.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/checked/">Preview badge</a>
-        </div>
-      </article>
+<main id="main" class="v3-main" data-mode="personal">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero">
+    <h1>All 11 security tools.</h1>
+    <p class="v3-sub">Instant checks. Zero accounts. Zero jargon.</p>
+    <div class="v3-toggle" role="tablist" aria-label="Choose who you are protecting">
+      <span class="v3-thumb" aria-hidden="true"></span>
+      <button type="button" role="tab" id="tab-personal" aria-controls="personal" aria-selected="true" data-mode="personal">Personal</button>
+      <button type="button" role="tab" id="tab-business" aria-controls="business" aria-selected="false" tabindex="-1" data-mode="business">Business</button>
     </div>
-  </div>
-</section>
-<section class="section" id="personal" aria-labelledby="per-h">
-  <div class="wrap">
-    <p class="eyebrow">Personal, Device &amp; Wi-Fi</p>
-    <h2 id="per-h">Check your phone, home network and email</h2>
-    <div class="cards cols-3 sc-pillars">
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">INSTALLABLE PWA</span>
-        <h3>SolWhale Phone &amp; Device Check</h3>
-        <p>Mobile-first installable app for browser privacy cues, WebRTC IP checks, email breach lookups and an interactive iPhone &amp; Android lockdown checklist.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/device-check/">Open Device Check PWA</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">HOME ROUTER &amp; WI-FI</span>
-        <h3>Is My Home Wi-Fi Secure?</h3>
-        <p>Check your external IP, ISP/ASN, rough location exposure, TLS connection and WebRTC local-IP leaks, plus an interactive home-router hardening checklist.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/wifi-check/">Check Home Wi-Fi</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">BREACH LOOKUP</span>
-        <h3>Email Breach Check</h3>
-        <p>Check whether your own email address appears in known data breaches. No account needed.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/breach-check/">Run Breach Check</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">LINK INSPECTOR</span>
-        <h3>Is This Link a Scam?</h3>
-        <p>Trace redirect chains, inspect HTTPS transport, check RDAP domain registration age and spot Punycode or shortener red flags before clicking.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/link-check/">Inspect a link</a>
-        </div>
-      </article>
-      <article class="card sc-pillar">
-        <span class="sc-tier-tag">LOCAL ZERO-UPLOAD</span>
-        <h3>Pegasus &amp; Spyware Indicator Check</h3>
-        <p>Compare pasted links or exported text logs 100% locally in your browser against the published Amnesty NSO Pegasus domain indicators.</p>
-        <div class="sc-card-links">
-          <a class="btn sc-btn-white btn-small" href="/spyware-check/">Run local check</a>
-        </div>
-      </article>
+  </section>
+  <section class="v3-panel" id="personal" role="tabpanel" aria-labelledby="tab-personal">
+    <div class="v3-cards v3-cards-tools">
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Link &amp; QR Check</h3><p>Inspect suspicious links before tapping.</p><a class="v3-btn" href="/link-check/">Check a Link</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>Phone &amp; Spyware Check</h3><p>Check iPhone and Android locally.</p><a class="v3-btn" href="/spyware-check/">Check My Phone</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/></svg></div><h3>Breach Check</h3><p>Check if your email was leaked.</p><a class="v3-btn" href="/breach-check/">Check My Email</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h7"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></div><h3>Device Check</h3><p>Spot browser and device exposure.</p><a class="v3-btn" href="/device-check/">Check My Device</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div><h3>Home Wi-Fi Check</h3><p>Check router and network exposure.</p><a class="v3-btn" href="/wifi-check/">Check My Wi-Fi</a></article>
     </div>
-  </div>
-</section>
-
-<section class="section tools-crypto" id="crypto" aria-labelledby="crypto-h">
-  <div class="wrap"><p class="eyebrow">Crypto Tools</p><h2 id="crypto-h">Solana &amp; EVM utilities</h2><p class="muted">Non-custodial crypto tools, kept separate from our security work. Dust Sweeper: A 5% service fee is taken from recovered SOL, shown before you sign.</p></div>
-</section>
-<section class="section">
-  <div class="wrap">
-    <div class="tool-grid">
-      <article class="offer featured">
-        <div class="offer-icon mint"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 20h16M7 16l9-9 2 2-9 9H7z"/><path d="M14 9l2 2"/></svg></div>
-        <h2 class="h3">Dust Sweeper</h2>
-        <p>Recover SOL you didn’t know you had. Connect your wallet, or paste any address, to see the empty token accounts it holds. Close the empty ones and the locked SOL comes back to your wallet.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every transaction is test-run before your wallet asks you to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The check is read-only; sweeping asks you to sign each transaction. We never store your address, and nothing moves until you approve it in your wallet.</span></li></ul>
-        <p class="fine">A 5% service fee is taken from recovered SOL, shown before you sign.</p>
-        <a class="btn btn-primary" href="/dust-sweeper/">Open the Dust Sweeper</a>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l7 3v5.5c0 4.2-3 7.4-7 8.5-4-1.1-7-4.3-7-8.5V6.5z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.6"/></svg></div>
-        <h2 class="h3">Check any address</h2>
-        <p>One box for a Solana wallet, token, program or transaction, or a Base, Ethereum or Robinhood Chain address or transaction hash. Named checks, risk points from a published rule table, and a list of what was not checked.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every rule and its weight is on the <a href="/check/method/">method page</a></span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Download the result as an HTML or JSON report</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: never connects a wallet or asks it to sign</span></li></ul>
-        <a class="btn btn-primary" href="/check/">Check an address</a>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20V6a2 2 0 012-2h6a2 2 0 012 2v14"/><path d="M4 20h12"/><path d="M8 8h4"/><path d="M15 9h2a2 2 0 012 2v5a1.5 1.5 0 003 0V9l-3-3"/></svg></div>
-        <h2 class="h3">Gas Fee Calculator</h2>
-        <p>The current network fee on Solana, Base, Ethereum and Robinhood Chain, read from the chain, and what a transfer, a token transfer and a swap would cost at that fee, in lamports, SOL, gwei and ETH.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Priority fee and tip levels from recent slots and blocks</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The sizes are assumptions you can change; the page never looks up a price</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: never connects a wallet or asks it to sign</span></li></ul>
-        <a class="btn btn-primary" href="/gas/">Open the Gas Fee Calculator</a>
-        <p class="fine"><a href="/gas/guide/">How to use the Gas Fee Calculator</a></p>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></div>
-        <h2 class="h3">Token Check</h2>
-        <p>Risk flags for one token: who can mint or freeze it, its metadata, Token-2022 extensions, top holders and a minimum age.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Results in seconds, in your browser</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Every check that cannot run is shown as not checked</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No account, no wallet connection, no tracking</span></li></ul>
-        <a class="btn btn-primary" href="/sol-token-check/">Check a token</a>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3.5h8l4 4v13H6z"/><path d="M9 11h6M9 14.5h6M9 18h4"/></svg></div>
-        <h2 class="h3">Crypto post checker</h2>
-        <p>Paste a whole X or Telegram post and check every wallet, token and transaction in it at once. Each item is marked on its own; the post as a whole gets no mark.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only. Nothing is stored</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Never connects a wallet or asks it to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Pasted text is not kept</span></li></ul>
-        <a class="btn btn-primary" href="/post-checker/">Check a post</a>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="14" rx="2"/><path d="M7.5 10l3 2.5-3 2.5M12.5 15.5h4"/></svg></div>
-        <h2 class="h3">SolWhale Terminal</h2>
-        <p>Paste any token or wallet address and get a plain-English summary of what the chain says about it.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: never asks your wallet to sign</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>The address is not stored</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>No account needed</span></li></ul>
-        <a class="btn btn-primary" href="/terminal/">Open the Terminal</a>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 15c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/><path d="M3 9c2-4 4-4 6 0s4 4 6 0 4-4 6 0"/></svg></div>
-        <h2 class="h3">SolWhale Watch</h2>
-        <p>A whale tracker for large SOL and token transfers. Run the open-source scanner on your own machine. Written reports are described on its page.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Runs on your machine with Python 3.9 or newer and no extra packages</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: it never signs or sends anything</span></li></ul>
-        <a class="btn btn-primary" href="/solana-whale-tracker/">About SolWhale Watch</a>
-      </article>
-      <article class="offer">
-        <div class="offer-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.5 10l3 2.5-3 2.5M12.5 15.5h4"/><rect x="3.5" y="5" width="17" height="14" rx="2"/></svg></div>
-        <h2 class="h3">EVM Token Check</h2>
-        <p>A command-line tool that lists factual fields about a Base or other EVM token contract from a JSON-RPC endpoint you supply. It gives no verdict.</p>
-        <ul><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Runs on your machine with Python 3.11 or newer and no extra packages</span></li><li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Read-only: it never signs or sends anything</span></li></ul>
-        <a class="btn btn-primary" href="/evm-token-check/">Base and EVM token check</a>
-      </article>
+  </section>
+  <section class="v3-panel" id="business" role="tabpanel" aria-labelledby="tab-business" hidden>
+    <div class="v3-cards v3-cards-tools">
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M12 13v3"/></svg></div><h3>Website Scanner</h3><p>Check HTTPS, headers and TLS.</p><a class="v3-btn" href="/website-scanner/">Scan a Site</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></div><h3>Email &amp; Spoof Check</h3><p>Check SPF, DKIM and DMARC.</p><a class="v3-btn" href="/email-check/">Check Email</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11Z"/></svg></div><h3>Leak Check</h3><p>Spot exposed files and headers.</p><a class="v3-btn" href="/leak-check/">Check for Leaks</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/><path d="M12 12l6-6"/></svg></div><h3>Attack Surface</h3><p>Map subdomains and open ports.</p><a class="v3-btn" href="/attack-surface/">Map Exposure</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.5 3 14.5 0 18M12 3c-3 3.5-3 14.5 0 18"/></svg></div><h3>Lookalike Radar</h3><p>Spot clone and typosquat domains.</p><a class="v3-btn" href="/lookalike-radar/">Scan Lookalikes</a></article>
+      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="12" cy="9" r="5.5"/><path d="M9 13.5 7.5 21l4.5-2.5 4.5 2.5L15 13.5"/></svg></div><h3>Checked Badge</h3><p>Date-stamped check page and badge.</p><a class="v3-btn" href="/checked/">Get a Badge</a></article>
     </div>
-    <h2>Guides</h2>
-    <ul>
-      <li><a href="/gas/guide/">How to use the Gas Fee Calculator</a> &mdash; read current fees on Solana, Base, Ethereum and Robinhood Chain and estimate a transfer, a token transfer or a swap.</li>
-      <li><a href="/tip/guide/">How to use the tip jar</a> &mdash; send a tip in SOL or on an EVM network.</li>
-      <li><a href="/guides/">More guides</a> &mdash; tokens, wallets, whale moves, dust and contract reviews.</li>
-    </ul>
-    <div class="next-step"><p>Missing a tool you need? Tell us what to build next.</p><a class="btn btn-outline" href="/request/">Request a tool</a></div>
-  </div>
-</section>
+  </section>
+  <nav class="v3-linkbar" aria-label="More"><a href="/security/#packages">Fixed-Price Fixes →</a><span aria-hidden="true">·</span><a href="/client-work/">Client Work →</a></nav>
+</div>
 </main>
+<script src="/assets/home-v3.js?v=v3b" defer></script>
 <!-- swl:footer:start -->
 <footer class="site-footer">
   <div class="wrap footer-main">
