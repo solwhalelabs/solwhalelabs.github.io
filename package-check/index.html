@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Poisoned Package Check — npm Typosquats &amp; Install Scripts | SolWhale Labs</title>
+<title>Poisoned Package Check — npm Typosquats | SolWhale Labs</title>
 <meta name="description" content="Paste a package.json or GitHub repo link to catch typosquatted dependencies, hidden install scripts, unpinned sources, and hijacked npm packages.">
 <link rel="canonical" href="https://solwhalelabs.com/package-check/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Poisoned Package Check — npm Typosquats &amp; Install Scripts | SolWhale Labs">
-<meta property="og:description" content="Catch typosquatted dependencies, hidden install scripts, and hijacked npm packages before they steal your API keys or .env secrets.">
+<meta property="og:title" content="Poisoned Package Check — npm Typosquats | SolWhale Labs">
+<meta property="og:description" content="Paste a package.json or GitHub repo link to catch typosquatted dependencies, hidden install scripts, unpinned sources, and hijacked npm packages.">
 <meta property="og:url" content="https://solwhalelabs.com/package-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
-<meta name="twitter:title" content="Poisoned Package Check — npm Typosquats &amp; Install Scripts | SolWhale Labs">
-<meta name="twitter:description" content="Catch typosquatted dependencies, hidden install scripts, and hijacked npm packages before they steal your API keys or .env secrets.">
+<meta name="twitter:title" content="Poisoned Package Check — npm Typosquats | SolWhale Labs">
+<meta name="twitter:description" content="Paste a package.json or GitHub repo link to catch typosquatted dependencies, hidden install scripts, unpinned sources, and hijacked npm packages.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta name="twitter:image:alt" content="SolWhale Labs Poisoned Package Check.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
 <link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/package-check/#app","name":"SolWhale Labs Poisoned Package Check","url":"https://solwhalelabs.com/package-check/","description":"Check a package.json or GitHub repository for typosquatted dependencies, risky install scripts, unpinned sources, and npm registry warning signs.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/package-check/#app","name":"SolWhale Labs Poisoned Package Check","url":"https://solwhalelabs.com/package-check/","description":"Check a package.json or GitHub repository for typosquatted dependencies, risky install scripts, unpinned sources, and npm registry warning signs.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Protection","item":"https://solwhalelabs.com/services/"},{"@type":"ListItem","position":3,"name":"Poisoned Package Check","item":"https://solwhalelabs.com/package-check/"}]}]}</script>
 </head>
 <body class="home-v4 ah-page">
 <a class="skip" href="#main">Skip to main content</a>
@@ -89,7 +89,7 @@
 
     <section class="ah-section" aria-labelledby="pc-what-h">
       <h2 id="pc-what-h" class="ah-h2">What this catches in npm projects</h2>
-      <p class="ah-section-sub">Poisoned packages usually arrive through a misspelled name, an install script, or a dependency pulled from outside the registry.</p>
+      <p class="ah-section-sub">Poisoned packages often arrive through a misspelled name, an install script, or a dependency pulled from outside the registry.</p>
       <ul class="ah-bullets">
         <li><strong>Typosquatted Dependencies</strong>Compares each dependency name with 60 popular npm packages to catch lookalike names such as axois or lodahs.</li>
         <li><strong>Hidden Install Scripts</strong>Flags preinstall, install, postinstall, and prepare scripts that download files, decode payloads, or read SSH, cloud, or .env files.</li>
@@ -144,14 +144,20 @@
 </div>
     </section>
 
-    <nav class="ah-linkbar" aria-label="More">
-      <a href="/wallet-check/">Crypto Wallet Drainer Check &rarr;</a>
+    <nav class="ah-linkbar" aria-label="Protection checks">
+      <a href="/ai-app-check/">AI App Check</a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/store-check/">Store Hack Check &rarr;</a>
+      <a href="/store-check/">Store Hack Check</a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/services/">Services &amp; Packs &rarr;</a>
+      <a href="/wifi-check/">Router &amp; Camera Check</a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/tools/">All Tools &rarr;</a>
+      <a href="/wallet-check/">Wallet Drainer Check</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/breach-check/">Breach Check</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/nullspy/">NullSpy</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/services/">Services &amp; Packs</a>
     </nav>
   </div>
 </main>

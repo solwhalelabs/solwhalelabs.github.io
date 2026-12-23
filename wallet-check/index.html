@@ -6,14 +6,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Crypto Wallet Drainer Check — Solana, Ethereum &amp; Base | SolWhale Labs</title>
-<meta name="description" content="Read-only check of a Solana, Ethereum, or Base wallet address for drainer signs: EIP-7702 delegations, account ownership changes, token delegates, close authorities, and token approvals.">
+<title>Crypto Wallet Drainer Check — Solana &amp; EVM | SolWhale Labs</title>
+<meta name="description" content="Read-only check of a Solana, Ethereum or Base wallet address for drainer signs: EIP-7702 delegations, ownership changes, token delegates and approvals.">
 <link rel="canonical" href="https://solwhalelabs.com/wallet-check/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Crypto Wallet Drainer Check — Solana, Ethereum &amp; Base | SolWhale Labs">
-<meta property="og:description" content="Check a wallet address for drainer delegations, token delegates, close authorities, and open token approvals. Never connect your wallet.">
+<meta property="og:title" content="Crypto Wallet Drainer Check — Solana &amp; EVM | SolWhale Labs">
+<meta property="og:description" content="Read-only check of a Solana, Ethereum or Base wallet address for drainer signs: EIP-7702 delegations, ownership changes, token delegates and approvals.">
 <meta property="og:url" content="https://solwhalelabs.com/wallet-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
@@ -22,8 +22,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
-<meta name="twitter:title" content="Crypto Wallet Drainer Check — Solana, Ethereum &amp; Base | SolWhale Labs">
-<meta name="twitter:description" content="Check a wallet address for drainer delegations, token delegates, close authorities, and open token approvals. Never connect your wallet.">
+<meta name="twitter:title" content="Crypto Wallet Drainer Check — Solana &amp; EVM | SolWhale Labs">
+<meta name="twitter:description" content="Read-only check of a Solana, Ethereum or Base wallet address for drainer signs: EIP-7702 delegations, ownership changes, token delegates and approvals.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta name="twitter:image:alt" content="SolWhale Labs Crypto Wallet Drainer Check.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -33,7 +33,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
 <link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/wallet-check/#app","name":"SolWhale Labs Crypto Wallet Drainer Check","url":"https://solwhalelabs.com/wallet-check/","description":"Read-only check of a Solana, Ethereum, or Base wallet address for drainer delegations, token delegates, foreign close authorities, and open token approvals.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/wallet-check/#app","name":"SolWhale Labs Crypto Wallet Drainer Check","url":"https://solwhalelabs.com/wallet-check/","description":"Read-only check of a Solana, Ethereum, or Base wallet address for drainer delegations, token delegates, foreign close authorities, and open token approvals.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Protection","item":"https://solwhalelabs.com/services/"},{"@type":"ListItem","position":3,"name":"Crypto Wallet Drainer Check","item":"https://solwhalelabs.com/wallet-check/"}]}]}</script>
 </head>
 <body class="home-v4 ah-page">
 <a class="skip" href="#main">Skip to main content</a>
@@ -142,14 +142,20 @@
 </div>
     </section>
 
-    <nav class="ah-linkbar" aria-label="More">
-      <a href="/package-check/">Poisoned Package Check &rarr;</a>
+    <nav class="ah-linkbar" aria-label="Protection checks">
+      <a href="/ai-app-check/">AI App Check</a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/ai-app-check/">AI App Check &rarr;</a>
+      <a href="/store-check/">Store Hack Check</a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/services/">Services &amp; Packs &rarr;</a>
+      <a href="/wifi-check/">Router &amp; Camera Check</a>
       <span aria-hidden="true">&middot;</span>
-      <a href="/tools/">All Tools &rarr;</a>
+      <a href="/package-check/">Poisoned Package Check</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/breach-check/">Breach Check</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/nullspy/">NullSpy</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/services/">Services &amp; Packs</a>
     </nav>
   </div>
 </main>
