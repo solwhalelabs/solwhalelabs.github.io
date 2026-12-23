@@ -61,7 +61,7 @@
     errEl.hidden = true;
     var combined = (rawText || "").trim();
     if (!combined) {
-      errEl.textContent = "Paste URLs, domains or exported text, or select a local .txt/.json/.csv file first.";
+      errEl.textContent = "Paste links or logs, or pick an .ndjson file first.";
       errEl.hidden = false;
       return;
     }
@@ -78,19 +78,19 @@
       cntMatched.textContent = String(matches.length);
       cntHosts.textContent = String(hosts.length);
       cntList.textContent = String(set.size);
-      metaEl.textContent = "Processed 100% locally in your browser (zero upload) against " + set.size + " published Amnesty NSO Pegasus indicator domains (list dated " + indicatorUpdated + ").";
+      metaEl.textContent = matches.length + " matched / " + set.size + " Amnesty Tech NSO indicators checked, 100% locally" + (indicatorUpdated ? " (list " + indicatorUpdated + ")" : "") + ".";
 
       if (matches.length > 0) {
         outEl.innerHTML = '<article class="sc-check sc-st-fail">'
           + '<div class="sc-check-head"><span class="sc-badge">MATCH</span><h3>' + esc(matches.length) + ' indicator domain match' + (matches.length === 1 ? '' : 'es') + ' spotted</h3></div>'
           + '<p>Matched hostnames: ' + matches.map(function (m) { return '<code>' + esc(m.host) + '</code>'; }).join(", ") + '</p>'
-          + '<p class="muted">A domain match warrants a deeper offline device review. Consider disconnecting sensitive accounts and booking a VIP Spyware &amp; Device Lockdown Review below.</p>'
+          + '<p class="muted">Worth a deeper offline device review — see VIP Lockdown below.</p>'
           + '</article>';
       } else {
         outEl.innerHTML = '<article class="sc-check sc-st-pass">'
           + '<div class="sc-check-head"><span class="sc-badge">NO MATCH</span><h3>No matches found in the Amnesty indicator list</h3></div>'
           + '<p>Checked ' + esc(hosts.length) + ' extracted hostname' + (hosts.length === 1 ? '' : 's') + ' locally in your browser. Zero bytes were uploaded.</p>'
-          + '<p class="muted">Important: no match here does not prove a device is uncompromised. This check only compares pasted text or exported logs against the published Amnesty NSO Pegasus indicator domains.</p>'
+          + '<p class="muted">No match does not prove a device is clean.</p>'
           + '</article>';
       }
       resultsEl.hidden = false;
@@ -105,7 +105,7 @@
   if (fileInput) {
     fileInput.addEventListener("change", function () {
       var f = fileInput.files && fileInput.files[0];
-      if (!f) { fileText = ""; if (fileLabel) fileLabel.textContent = "No file chosen"; return; }
+      if (!f) { fileText = ""; if (fileLabel) fileLabel.textContent = "iPhone App Privacy Report"; return; }
       if (f.size > 5 * 1024 * 1024) {
         errEl.textContent = "File is larger than 5 MB. Trim or paste the relevant log lines instead.";
         errEl.hidden = false;
@@ -113,8 +113,25 @@
       }
       if (fileLabel) fileLabel.textContent = f.name + " (" + Math.round(f.size / 1024) + " KB, read locally)";
       var reader = new FileReader();
-      reader.onload = function () { fileText = String(reader.result || ""); };
+      reader.onload = function () { fileText = String(reader.result || ""); runLocalCheck((textarea.value || "") + "\n" + fileText); };
       reader.readAsText(f);
+    });
+  }
+
+  var dropEl = document.getElementById("spy-drop");
+  if (dropEl && fileInput) {
+    ["dragenter", "dragover"].forEach(function (ev) {
+      dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.add("is-over"); });
+    });
+    ["dragleave", "drop"].forEach(function (ev) {
+      dropEl.addEventListener(ev, function (e) { e.preventDefault(); dropEl.classList.remove("is-over"); });
+    });
+    dropEl.addEventListener("drop", function (e) {
+      var dt = e.dataTransfer;
+      if (dt && dt.files && dt.files.length) {
+        try { fileInput.files = dt.files; } catch (x) { /* older browsers */ }
+        fileInput.dispatchEvent(new Event("change"));
+      }
     });
   }
 
