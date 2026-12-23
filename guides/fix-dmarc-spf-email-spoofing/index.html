@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>DMARC &amp; SPF Checker: Fix Email Spoofing | SolWhale Labs</title>
+<meta name="description" content="Check your domain's SPF and DMARC records, see if attackers can spoof your email, and follow clear steps to fix spam folder issues with correct DNS records.">
+<link rel="canonical" href="https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="DMARC &amp; SPF Checker: Fix Email Spoofing | SolWhale Labs">
+<meta property="og:description" content="Check your domain's SPF and DMARC records, see if attackers can spoof your email, and follow clear steps to fix spam folder issues with correct DNS records.">
+<meta property="og:url" content="https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="DMARC &amp; SPF Checker: Fix Email Spoofing | SolWhale Labs">
+<meta name="twitter:description" content="Check your domain's SPF and DMARC records, see if attackers can spoof your email, and follow clear steps to fix spam folder issues with correct DNS records.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fix DMARC and SPF to stop email spoofing","description":"Check your domain's SPF and DMARC records, see if attackers can spoof your email, and follow clear steps to fix spam folder issues with correct DNS records.","url":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/","mainEntityOfPage":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://solwhalelabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Fix DMARC & SPF","item":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a DMARC SPF checker do?","acceptedAnswer":{"@type":"Answer","text":"It looks up the SPF and DMARC DNS records for your domain and reports whether they exist and are set up correctly."}},{"@type":"Question","name":"Why do my emails go to spam?","acceptedAnswer":{"@type":"Answer","text":"Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving servers cannot confirm the mail really came from your domain."}},{"@type":"Question","name":"What DMARC policy should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with p=none to collect reports, then move to quarantine and finally reject once all your sending services pass."}}]}]}</script>
+</head>
+<body class="home-no-wallet home-v3 spy-v3" data-mode="business">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header v3-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
+  </div>
+</header>
+<main id="main" class="v3-main" data-mode="business">
+<div class="v3-glow" aria-hidden="true"></div>
+<article class="guide wrap-narrow">
+  <nav class="guide-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span aria-hidden="true">/</span> <a href="/guides/">Guides</a> <span aria-hidden="true">/</span> <span>Fix DMARC &amp; SPF</span></nav>
+  <h1>Fix DMARC and SPF to stop email spoofing</h1>
+  <p class="lead">Without valid SPF and DMARC DNS records, anyone can send forged invoices from your domain name, and your real emails are far more likely to land in spam.</p>
+  <h2>What SPF, DKIM and DMARC each do</h2>
+  <ul>
+    <li><strong>SPF (Sender Policy Framework):</strong> a DNS TXT record listing every mail server authorised to send email for your domain.</li>
+    <li><strong>DKIM (DomainKeys Identified Mail):</strong> attaches a cryptographic signature to outgoing mail so receivers know the message was not altered in transit.</li>
+    <li><strong>DMARC:</strong> tells receiving providers what to do when SPF and DKIM fail — monitor only (<code>p=none</code>), send to spam (<code>p=quarantine</code>), or block outright (<code>p=reject</code>).</li>
+  </ul>
+
+  <h2>Check your domain now</h2>
+  <p>Run a passive DNS lookup to inspect your MX, SPF and DMARC records in seconds. No signup required.</p>
+  <p><a class="v3-btn" href="/email-check/">Check my domain</a></p>
+  <p>While you are tightening your domain, check your web headers on <a href="/website-scanner/">Website Scanner</a> and check your inbox address on <a href="/breach-check/">Email Breach Check</a>.</p>
+
+  <h2>Fix SPF: one record, correct includes, -all vs ~all</h2>
+  <p>A domain must publish <strong>only one</strong> <code>v=spf1</code> TXT record at the root (<code>@</code>). Two SPF records cause a permanent error and break delivery.</p>
+  <ul>
+    <li>List every legitimate sender (for example Google Workspace, Microsoft 365, and your transactional mail provider) inside one record, staying under the 10 DNS-lookup limit.</li>
+    <li>Use <code>~all</code> (softfail) while checking third-party tools, then tighten to <code>-all</code> (hardfail) once every sender is listed.</li>
+  </ul>
+
+  <h2>Fix DMARC: p=none to quarantine to reject</h2>
+  <p>Publish a TXT record at <code>_dmarc.yourdomain.com</code> and roll it out in three calm steps:</p>
+  <ul>
+    <li><strong>Stage 1:</strong> <code>v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com</code> — collects aggregate reports without blocking any mail.</li>
+    <li><strong>Stage 2:</strong> switch to <code>p=quarantine; pct=25</code>, then <code>pct=100</code> once every genuine sender aligns with SPF or DKIM.</li>
+    <li><strong>Stage 3:</strong> move to <code>p=reject</code> so spoofed mail pretending to be your domain is rejected at the door.</li>
+  </ul>
+
+  <h2>Add records in Cloudflare DNS step by step</h2>
+  <ul>
+    <li>Open your domain in Cloudflare &rarr; <strong>DNS</strong> &rarr; <strong>Records</strong> &rarr; <strong>Add record</strong>.</li>
+    <li>For SPF: Type <code>TXT</code>, Name <code>@</code>, Content <code>v=spf1 include:_spf.google.com ~all</code> (adjust includes for your mail provider), TTL Auto.</li>
+    <li>For DMARC: Type <code>TXT</code>, Name <code>_dmarc</code>, Content <code>v=DMARC1; p=none; rua=mailto:dmarc@yourdomain.com</code>, TTL Auto.</li>
+    <li>Re-run <a href="/email-check/">Email &amp; Spoof Check</a> after two minutes to confirm both records resolve cleanly.</li>
+  </ul>
+
+  <h2>Want it done for you? Email fix <span data-usd="99">$99</span></h2>
+  <p>Need exact copy-paste DNS records for your mail stack plus HTTP security headers? Book the <a href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer">Security + Email Fix (<span data-usd="99">$99</span>)</a>. Card checkout settles in USD via Gumroad.</p>
+
+  <h2>FAQ</h2>
+  <h3>What does a DMARC SPF checker do?</h3>
+  <p>It looks up the SPF and DMARC DNS records for your domain and reports whether they exist and are set up correctly.</p>
+  <h3>Why do my emails go to spam?</h3>
+  <p>Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving servers cannot confirm the mail really came from your domain.</p>
+  <h3>What DMARC policy should I start with?</h3>
+  <p>Start with <code>p=none</code> to collect reports, then move to <code>quarantine</code> and finally <code>reject</code> once all your sending services pass.</p>
+</article>
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <p class="footer-tagline">Internet security tools, authorised business defence, and fixed-price website hardening.</p>
+      <a class="footer-email" href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>
+      <button type="button" class="btn btn-secondary btn-small install-app" data-install hidden>Install app</button>
+      <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2>Security</h2>
+        <ul>
+          <li><a href="/website-scanner/">Website Scanner</a></li>
+          <li><a href="/security/">Business Security</a></li>
+          <li><a href="/website-scanner/#buy-fixes">Fixed-Price Fix Packs</a></li>
+          <li><a href="/client-work/">Client Work</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
+          <li><a href="/breach-check/">Email Breach Check</a></li>
+          <li><a href="/spyware-check/">NullSpy Spyware Check</a></li>
+          <li><a href="/dust-sweeper/">Solana Dust Sweeper</a></li>
+          <li><a href="/tools/">All Web &amp; Crypto Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/news/">News &amp; Reports</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 SolWhale Labs. Crypto tools: Not financial advice.</p>
+    <ul class="footer-legal-links">
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/refunds/">Refunds</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>

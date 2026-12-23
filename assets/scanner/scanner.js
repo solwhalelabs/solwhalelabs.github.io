@@ -15,6 +15,7 @@
   var topList = document.getElementById("res-top-issues");
   var groupsEl = document.getElementById("res-groups");
   var copyBtn = document.getElementById("copy-report-btn");
+  var copyLinkBtn = document.getElementById("copy-link-btn");
   var buyCtxEl = document.getElementById("buy-fixes-context");
   var lastData = null;
 
@@ -150,6 +151,26 @@
         navigator.clipboard.writeText(lines.join("\n")).then(function () {
           copyBtn.textContent = "Copied summary";
           setTimeout(function () { copyBtn.textContent = "Copy report summary"; }, 2200);
+        });
+      }
+    });
+  }
+
+  if (copyLinkBtn) {
+    copyLinkBtn.addEventListener("click", function () {
+      if (!lastData) return;
+      var host = String(lastData.finalUrl || lastData.url || "")
+        .replace(/^https?:\/\//i, "")
+        .split(/[/?#]/)[0]
+        .replace(/:\d+$/, "")
+        .replace(/\.+$/, "")
+        .toLowerCase();
+      if (!host) return;
+      var shareUrl = "https://solwhalelabs.com/report/?d=" + encodeURIComponent(host);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl).then(function () {
+          copyLinkBtn.textContent = "Copied";
+          setTimeout(function () { copyLinkBtn.textContent = "Copy Report Link"; }, 2200);
         });
       }
     });

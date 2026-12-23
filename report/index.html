@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Shareable Website Security Report Card | SolWhale Labs</title>
+<meta name="description" content="Generate and share a live passive website security report card: HTTPS, HTTP security headers, SPF, DMARC and speed checks in one shareable URL.">
+<link rel="canonical" href="https://solwhalelabs.com/report/">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Shareable Website Security Report Card | SolWhale Labs">
+<meta property="og:description" content="Generate and share a live passive website security report card: HTTPS, HTTP security headers, SPF, DMARC and speed checks in one shareable URL.">
+<meta property="og:url" content="https://solwhalelabs.com/report/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs Shareable Website Security Report Card.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="Shareable Website Security Report Card | SolWhale Labs">
+<meta name="twitter:description" content="Generate and share a live passive website security report card: HTTPS, HTTP security headers, SPF, DMARC and speed checks in one shareable URL.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta name="twitter:image:alt" content="SolWhale Labs Shareable Website Security Report Card.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","email":"hello@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"WebApplication","name":"SolWhale Labs Shareable Website Security Report Card","url":"https://solwhalelabs.com/report/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","description":"Live passive website security report card covering HTTPS, HTTP security headers, SPF, DMARC and response speed in a shareable URL.","publisher":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Security Report Card","item":"https://solwhalelabs.com/report/"}]}]}</script>
+</head>
+<body class="home-no-wallet home-v3 spy-v3" data-mode="business">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="site-header v3-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
+  </div>
+</header>
+<main id="main" class="v3-main" data-mode="business">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero spy-hero">
+    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l8 3.5v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10v-6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+    <h1>Security Report Card.</h1>
+    <p class="v3-sub">Live passive website check in a shareable link.</p>
+  </section>
+
+  <form class="sc-form spy-tool" id="report-form" novalidate>
+    <label class="sr-only" for="report-domain">Website domain</label>
+    <input id="report-domain" name="d" type="text" inputmode="url" placeholder="yoursite.com" autocomplete="off" spellcheck="false" required>
+    <button id="report-btn" class="v3-btn spy-btn" type="submit">Load report</button>
+    <div class="spy-demos">
+      <span>Try a sample:</span>
+      <button type="button" class="spy-chip" data-demo-domain="solwhalelabs.com">solwhalelabs.com</button>
+      <button type="button" class="spy-chip" data-demo-domain="example.com">example.com</button>
+    </div>
+    <p class="spy-note">Passive, read-only check on authorised domains only.</p>
+    <p id="report-status" class="sc-status" hidden></p>
+    <p id="report-error" class="spy-error" hidden></p>
+  </form>
+
+  <section class="spy-results" id="report-results" hidden aria-live="polite">
+    <div class="sc-summary-card">
+      <div class="sc-summary-left">
+        <div class="sc-grade-row">
+          <div id="rep-grade" class="sc-grade">-</div>
+          <div>
+            <p class="sc-target" id="rep-target"></p>
+            <p class="muted" id="rep-meta"></p>
+          </div>
+        </div>
+        <div class="sc-counts">
+          <div class="sc-cnt sc-st-fail"><strong id="rep-fail">0</strong><span>Fail</span></div>
+          <div class="sc-cnt sc-st-warn"><strong id="rep-warn">0</strong><span>Warn</span></div>
+          <div class="sc-cnt sc-st-pass"><strong id="rep-pass">0</strong><span>Pass</span></div>
+        </div>
+      </div>
+      <div class="sc-summary-cta">
+        <button type="button" id="copy-report-link-btn" class="v3-btn">Copy Report Link</button>
+        <a class="spy-sol" href="#fix-options">Fix or Monitor</a>
+      </div>
+    </div>
+    <div class="sc-top-box" id="rep-top-box" hidden>
+      <h2>Top issues to fix first</h2>
+      <ul id="rep-top-issues" class="sc-top-list"></ul>
+    </div>
+    <div id="rep-groups" class="sc-groups"></div>
+  </section>
+
+  <section class="spy-apps" id="fix-options" aria-labelledby="fix-h">
+    <h2 id="fix-h" class="v3-sec-h">Fix or monitor this site</h2>
+    <p class="spy-note" id="rep-fix-context">Fixed-price written fixes or ongoing monitoring. Card or Solana USDC (0% platform fee).</p>
+    <div class="v3-cards spy-cards v3-pack-grid-mt">
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></div>
+          <span class="v3-price" data-usd="99">$99</span>
+        </div>
+        <h3>Fix All Issues</h3>
+        <p>Headers, HSTS, SPF and DMARC setup.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Fix All Issues (" data-usd-suffix=")">Fix All Issues ($99)</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="99" data-pack="Security + Email Deliverability Fix" data-tag="SE99">Pay 99 USDC (Solana · 0% platform fee)</button>
+        </div>
+      </article>
+      <article class="v3-card v3-pack">
+        <div class="v3-pack-top">
+          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3l8 3.5v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10v-6L12 3z"/><path d="M9 12l2 2 4-4"/></svg></div>
+          <span class="v3-price" data-usd="49" data-usd-suffix="/mo">$49/mo</span>
+        </div>
+        <h3>Monitor 24/7</h3>
+        <p>Ongoing passive checks and Checked badge.</p>
+        <div class="v3-pack-btns">
+          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/checked-badge-monthly" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Monitor 24/7 (" data-usd-suffix="/mo)">Monitor 24/7 ($49/mo)</a>
+          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="49" data-pack="Monitor 24/7 + Checked Badge (Monthly)" data-tag="CB49">Pay 49 USDC (Solana · 0% platform fee)</button>
+        </div>
+      </article>
+    </div>
+    <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
+    <div class="sc-swp-panel" data-swp-panel hidden>
+      <div class="sc-swp-head">
+        <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
+        <button type="button" class="btn btn-outline btn-small" data-swp-close>Close</button>
+      </div>
+      <p class="sc-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
+      <p class="sc-swp-line"><strong>Amount:</strong> <span data-swp-amt></span></p>
+      <p class="sc-swp-line"><strong>Order Reference (Memo):</strong> <code data-swp-ref></code></p>
+      <p class="sc-swp-line"><strong>Sales SOL Wallet:</strong> <code data-swp-wallet></code></p>
+      <div class="sc-swp-actions">
+        <a class="btn sc-btn-white" data-swp-uri href="#" rel="noopener">Open in Solana wallet</a>
+        <button type="button" class="btn btn-outline" data-swp-copy>Copy USDC payment details</button>
+        <a class="btn btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
+      </div>
+      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
+    </div>
+  </section>
+
+  <nav class="v3-linkbar" aria-label="More"><a href="/website-scanner/">Website Scanner &rarr;</a><span aria-hidden="true">&middot;</span><a href="/email-check/">Check SPF &amp; DMARC &rarr;</a><span aria-hidden="true">&middot;</span><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a></nav>
+</div>
+</main>
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <p class="footer-tagline">Internet security tools, authorised business defence, and fixed-price website hardening.</p>
+      <a class="footer-email" href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>
+      <button type="button" class="btn btn-secondary btn-small install-app" data-install hidden>Install app</button>
+      <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2>Security</h2>
+        <ul>
+          <li><a href="/website-scanner/">Website Scanner</a></li>
+          <li><a href="/security/">Business Security</a></li>
+          <li><a href="/website-scanner/#buy-fixes">Fixed-Price Fix Packs</a></li>
+          <li><a href="/client-work/">Client Work</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
+          <li><a href="/breach-check/">Email Breach Check</a></li>
+          <li><a href="/spyware-check/">NullSpy Spyware Check</a></li>
+          <li><a href="/dust-sweeper/">Solana Dust Sweeper</a></li>
+          <li><a href="/tools/">All Web &amp; Crypto Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/guides/">Guides</a></li>
+          <li><a href="/news/">News &amp; Reports</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 SolWhale Labs. Crypto tools: Not financial advice.</p>
+    <ul class="footer-legal-links">
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/refunds/">Refunds</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/scanner/pay-helper.js?v=w2" defer></script>
+<script src="/assets/scanner/report.js?v=v3g" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>

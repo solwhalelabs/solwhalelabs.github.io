@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Email Spoofing &amp; DMARC Check | SolWhale Labs</title>
+<title>DMARC &amp; SPF Checker: Email Spoofing Test | SolWhale Labs</title>
 <meta name="description" content="Check MX, SPF and DMARC DNS records for your domain. See whether attackers can spoof your email or cause spam folder issues, then book a $99 fix.">
 <link rel="canonical" href="https://solwhalelabs.com/email-check/">
 <meta name="theme-color" content="#07090d">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Email Spoofing &amp; DMARC Check | SolWhale Labs">
+<meta property="og:title" content="DMARC &amp; SPF Checker: Email Spoofing Test | SolWhale Labs">
 <meta property="og:description" content="Check MX, SPF and DMARC DNS records for your domain. See whether attackers can spoof your email or cause spam folder issues, then book a $99 fix.">
 <meta property="og:url" content="https://solwhalelabs.com/email-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
-<meta name="twitter:title" content="Email Spoofing &amp; DMARC Check | SolWhale Labs">
+<meta name="twitter:title" content="DMARC &amp; SPF Checker: Email Spoofing Test | SolWhale Labs">
 <meta name="twitter:description" content="Check MX, SPF and DMARC DNS records for your domain. See whether attackers can spoof your email or cause spam folder issues, then book a $99 fix.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta name="twitter:image:alt" content="SolWhale Labs Email Spoofing and Deliverability Check.">
@@ -32,6 +32,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/email-check/#app","name":"SolWhale Labs Email Spoofing and Deliverability Check","url":"https://solwhalelabs.com/email-check/","description":"Check MX, SPF and DMARC DNS records for your domain to spot email spoofing exposure and spam deliverability issues.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"DMARC and SPF Checker","item":"https://solwhalelabs.com/email-check/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a DMARC and SPF checker do?","acceptedAnswer":{"@type":"Answer","text":"It looks up the MX, SPF and DMARC DNS records for your domain and shows whether they exist and whether attackers could spoof email from your domain."}},{"@type":"Question","name":"Why do emails from my domain go to spam?","acceptedAnswer":{"@type":"Answer","text":"Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving mail servers cannot confirm the message came from an authorised sender."}},{"@type":"Question","name":"What DMARC policy should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with p=none to collect reports, then move to quarantine and finally reject once all legitimate sending services pass."}}]}]}</script>
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -97,7 +98,7 @@
       <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
     </div>
   </section>
-  <nav class="v3-linkbar" aria-label="More"><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages" data-i18n="nav.fixes">Fixed-Price Fixes &rarr;</a></nav>
+  <nav class="v3-linkbar" aria-label="More"><a href="/website-scanner/">Check Security Headers &rarr;</a><span aria-hidden="true">&middot;</span><a href="/guides/fix-dmarc-spf-email-spoofing/">SPF &amp; DMARC Guide &rarr;</a><span aria-hidden="true">&middot;</span><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a></nav>
 </div>
 </main>
 <!-- swl:footer:start -->
@@ -125,8 +126,8 @@
         <ul>
           <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
           <li><a href="/breach-check/">Email Breach Check</a></li>
-          <li><a href="/device-check/">Device Check (PWA)</a></li>
-          <li><a href="/wifi-check/">Home Wi-Fi Check</a></li>
+          <li><a href="/spyware-check/">NullSpy Spyware Check</a></li>
+          <li><a href="/dust-sweeper/">Solana Dust Sweeper</a></li>
           <li><a href="/tools/">All Web &amp; Crypto Tools</a></li>
         </ul>
       </div>
