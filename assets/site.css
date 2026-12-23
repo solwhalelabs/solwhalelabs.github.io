@@ -2811,3 +2811,6 @@ body { background: #07080a; }
 .sc-home-hero .wrap, .sc-home-center { position: relative; z-index: 2; opacity: 1; }
 .sc-home-center h1 { color: #f4f4f6; }
 .sc-home-center .lead { color: #cfd6e1; }
+
+/* 2.0 pages: content renders at full contrast on first paint (no page-load fade-in) */
+body.home-no-wallet main, body.swl-no-fade main { animation: none !important; opacity: 1 !important; transform: none !important; }
