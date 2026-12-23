@@ -45,8 +45,8 @@ class Manifest(unittest.TestCase):
         self.assertEqual(m["start_url"], "/check/")
         self.assertEqual(m["scope"], "/")
         self.assertEqual(m["display"], "standalone")
-        self.assertEqual(m["theme_color"], "#05070a")   # cyber-obsidian background, 20 Dec
-        self.assertEqual(m["background_color"], "#05070a")
+        self.assertEqual(m["theme_color"], "#07080a")   # cyber-obsidian background, 20 Dec
+        self.assertEqual(m["background_color"], "#07080a")
         self.assertTrue((ROOT / "check" / "index.html").exists())
         self.assertTrue(m["start_url"].startswith(m["scope"]))
 
@@ -78,8 +78,8 @@ class Pages(unittest.TestCase):
             self.assertIn('<link rel="apple-touch-icon"', t, rel)
             self.assertIn('<meta name="theme-color" content="%s">' % MANIFEST["theme_color"], t, rel)
             self.assertIn('<meta name="color-scheme" content="dark">', t, rel)
-            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=c1">', t, rel)
-            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=c1', ''), rel)
+            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=c2">', t, rel)
+            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=c2', ''), rel)
             self.assertTrue(
                 t.index('<meta charset="utf-8">') < t.index('<meta name="color-scheme" content="dark">') < t.index('<meta name="theme-color"'),
                 rel + " color-scheme must sit after charset and before theme-color",

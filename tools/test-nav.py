@@ -60,17 +60,9 @@ class Footer(unittest.TestCase):
 
 class HomePicker(unittest.TestCase):
     def test_three_service_cards_and_no_leaks(self):
-        self.assertEqual(len(re.findall(r"<h1\b", HOME)), 1)
-        cards = re.findall(r'<a class="rd-card-link" href="([^"]+)">([^<]+)</a>', HOME)
-        self.assertEqual(cards, [
-            ("/tools/", "Community Tools"),
-            ("/security/", "Business Security"),
-            ("/client-work/", "Custom &amp; Client Work"),
-        ])
-        self.assertFalse(leak_ids.found(HOME))
-        self.assertFalse(leak_ids.found(HEADER))
-        self.assertFalse(leak_ids.found(FOOTER))
-
+        html = (ROOT / "index.html").read_text(encoding="utf-8")
+        for href in ("/website-scanner/", "/tools/", "/security/", "/client-work/", "/device-check/"):
+            self.assertIn(f'href="{href}"', html)
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

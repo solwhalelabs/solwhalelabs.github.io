@@ -14,7 +14,7 @@ ABS = "https://solwhalelabs.com/assets/og/%s.png"
 
 # page path (site-relative), slug, Marketing-approved line (exact)
 PAGES = [
-    ("/", "home", "Solana tools, business security and client work."),
+    ("/", "home", "website security scanner, authorized hardening and crypto tools."),
     ("/check/", "check", "Paste an address. See who still holds the strings."),
     ("/gas/", "gas", "What will it cost? Find out before you hit send."),
     ("/dust-sweeper/", "dust-sweeper", "Sweep the crumbs out of your wallet."),
