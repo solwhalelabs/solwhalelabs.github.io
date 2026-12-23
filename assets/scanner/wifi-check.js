@@ -163,4 +163,6 @@
   updateProgress();
 
   if (window.SWLPay) {
+    window.SWLPay.wirePayButtons(document, function () { return "Home Wi-Fi & Device Lockdown Kit"; });
+  }
 })();

@@ -2805,3 +2805,9 @@ body { background: #07080a; }
   .sc-summary-cta { width: 100%; }
   .sc-summary-cta .btn { flex: 1; }
 }
+
+
+.sc-home-hero::before, .sc-home-hero::after { z-index: 0; pointer-events: none; }
+.sc-home-hero .wrap, .sc-home-center { position: relative; z-index: 2; opacity: 1; }
+.sc-home-center h1 { color: #f4f4f6; }
+.sc-home-center .lead { color: #cfd6e1; }
