@@ -30,7 +30,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=rebrand2">
+<link rel="stylesheet" href="/assets/site.css?v=wave2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"CollectionPage","@id":"https://solwhalelabs.com/tools/#page","name":"Solana Tools: Dust Sweeper and Token Check","url":"https://solwhalelabs.com/tools/","description":"Website, email, breach, phone and Wi-Fi checks, plus Dust Sweeper. A 5% service fee is taken from recovered SOL, shown before you sign.","isPartOf":{"@id":"https://solwhalelabs.com/#org"},"mainEntity":{"@id":"https://solwhalelabs.com/tools/#list"}},{"@type":"ItemList","@id":"https://solwhalelabs.com/tools/#list","name":"SolWhale Labs tools","numberOfItems":8,"itemListElement":[{"@type":"ListItem","position":1,"name":"Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"See empty token accounts and close them so the locked SOL comes back to your wallet. A 5% service fee is taken from recovered SOL, shown before you sign."},{"@type":"ListItem","position":2,"name":"Check any address","url":"https://solwhalelabs.com/check/","description":"Named checks for a Solana wallet, token, program or transaction, or a Base, Ethereum or Robinhood Chain address or transaction hash."},{"@type":"ListItem","position":3,"name":"Gas Fee Calculator","url":"https://solwhalelabs.com/gas/","description":"Current network fees on Solana, Base, Ethereum and Robinhood Chain, with estimates for a transfer, a token transfer and a swap."},{"@type":"ListItem","position":4,"name":"Token Check","url":"https://solwhalelabs.com/sol-token-check/","description":"On-chain flags for one Solana token: mint and freeze authority, metadata, extensions, top holders and age."},{"@type":"ListItem","position":5,"name":"Crypto post checker","url":"https://solwhalelabs.com/post-checker/","description":"Paste an X or Telegram post and check every wallet, token and transaction in it."},{"@type":"ListItem","position":6,"name":"SolWhale Terminal","url":"https://solwhalelabs.com/terminal/","description":"Paste a token or wallet address and read a plain-English summary of what the chain says about it."},{"@type":"ListItem","position":7,"name":"SolWhale Watch","url":"https://solwhalelabs.com/solana-whale-tracker/","description":"A whale tracker for large SOL and token transfers that you run on your own machine."},{"@type":"ListItem","position":8,"name":"EVM Token Check","url":"https://solwhalelabs.com/evm-token-check/","description":"A command-line tool that lists factual fields about a Base or other EVM token contract."}]}]}</script>
 </head>
 <body class="swl-no-fade">
@@ -70,7 +70,7 @@
   <div class="wrap">
     <p class="eyebrow">Website &amp; Email Security</p>
     <h2 id="sec-h">Check your website and domain</h2>
-    <div class="cards cols-2 sc-pillars">
+    <div class="cards cols-3 sc-pillars">
       <article class="card sc-pillar">
         <span class="sc-tier-tag">WEBSITE SCANNER</span>
         <h3>Passive Website Security Check</h3>
@@ -85,6 +85,38 @@
         <p>Check MX, SPF and DMARC DNS records for your domain to spot spoofing exposure and spam deliverability issues.</p>
         <div class="sc-card-links">
           <a class="btn sc-btn-white btn-small" href="/email-check/">Check your domain</a>
+        </div>
+      </article>
+      <article class="card sc-pillar">
+        <span class="sc-tier-tag">EXPOSURE CHECK</span>
+        <h3>What Is My Website Leaking?</h3>
+        <p>Passive check for exposed config paths (/.env, /.git/HEAD), server version headers, CMS generator tags and missing security headers.</p>
+        <div class="sc-card-links">
+          <a class="btn sc-btn-white btn-small" href="/leak-check/">Check for leaks</a>
+        </div>
+      </article>
+      <article class="card sc-pillar">
+        <span class="sc-tier-tag">BUSINESS DOSSIER</span>
+        <h3>Company Attack Surface X-Ray</h3>
+        <p>Discover subdomains from Certificate Transparency logs, spot staging or admin hosts and inspect HTTPS and email-spoofing gaps.</p>
+        <div class="sc-card-links">
+          <a class="btn sc-btn-white btn-small" href="/attack-surface/">Run X-Ray</a>
+        </div>
+      </article>
+      <article class="card sc-pillar">
+        <span class="sc-tier-tag">BRAND DEFENCE</span>
+        <h3>Brand Impersonation &amp; Lookalike Radar</h3>
+        <p>Check live DNS (A, NS, MX) for typosquat, homoglyph and alternative-TLD lookalike domains already registered against your brand.</p>
+        <div class="sc-card-links">
+          <a class="btn sc-btn-white btn-small" href="/lookalike-radar/">Scan lookalikes</a>
+        </div>
+      </article>
+      <article class="card sc-pillar">
+        <span class="sc-tier-tag">COMMERCIAL BADGE</span>
+        <h3>Checked by SolWhale Labs</h3>
+        <p>Date-stamped passive check page and embeddable badge with recurring scheduled re-checks for authorised domains.</p>
+        <div class="sc-card-links">
+          <a class="btn sc-btn-white btn-small" href="/checked/">Preview badge</a>
         </div>
       </article>
     </div>
@@ -117,6 +149,22 @@
         <p>Check whether your own email address appears in known data breaches. No account needed.</p>
         <div class="sc-card-links">
           <a class="btn sc-btn-white btn-small" href="/breach-check/">Run Breach Check</a>
+        </div>
+      </article>
+      <article class="card sc-pillar">
+        <span class="sc-tier-tag">LINK INSPECTOR</span>
+        <h3>Is This Link a Scam?</h3>
+        <p>Trace redirect chains, inspect HTTPS transport, check RDAP domain registration age and spot Punycode or shortener red flags before clicking.</p>
+        <div class="sc-card-links">
+          <a class="btn sc-btn-white btn-small" href="/link-check/">Inspect a link</a>
+        </div>
+      </article>
+      <article class="card sc-pillar">
+        <span class="sc-tier-tag">LOCAL ZERO-UPLOAD</span>
+        <h3>Pegasus &amp; Spyware Indicator Check</h3>
+        <p>Compare pasted links or exported text logs 100% locally in your browser against a curated subset of published Amnesty MVT domain indicators.</p>
+        <div class="sc-card-links">
+          <a class="btn sc-btn-white btn-small" href="/spyware-check/">Run local check</a>
         </div>
       </article>
     </div>

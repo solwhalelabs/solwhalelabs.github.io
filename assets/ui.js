@@ -57,3 +57,23 @@
 
   window.SWLUI = Object.freeze({ reveal: reveal, reducedMotion: calm });
 })();
+
+(function () {
+  if (!window.matchMedia || !window.matchMedia("(hover: hover) and (pointer: fine)").matches || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll(".door-card").forEach(function (c) {
+    var raf = 0;
+    c.addEventListener("pointermove", function (e) {
+      if (raf) return;
+      raf = requestAnimationFrame(function () {
+        raf = 0;
+        var r = c.getBoundingClientRect();
+        c.style.setProperty("--mx", (e.clientX - r.left) + "px");
+        c.style.setProperty("--my", (e.clientY - r.top) + "px");
+      });
+    });
+    c.addEventListener("pointerleave", function () {
+      c.style.removeProperty("--mx");
+      c.style.removeProperty("--my");
+    });
+  });
+})();

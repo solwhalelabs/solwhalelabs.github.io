@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>What Is My Website Leaking? Exposure Check | SolWhale Labs</title>
+<meta name="description" content="Passive read-only check for exposed config paths (/.env, /.git/HEAD), server version headers, CMS generator tags and missing security headers.">
+<link rel="canonical" href="https://solwhalelabs.com/leak-check/">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="What Is My Website Leaking? Exposure Check | SolWhale Labs">
+<meta property="og:description" content="Passive read-only check for exposed config paths (/.env, /.git/HEAD), server version headers, CMS generator tags and missing security headers.">
+<meta property="og:url" content="https://solwhalelabs.com/leak-check/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs Passive Website Leak Check.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="What Is My Website Leaking? Exposure Check | SolWhale Labs">
+<meta name="twitter:description" content="Passive read-only check for exposed config paths (/.env, /.git/HEAD), server version headers, CMS generator tags and missing security headers.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta name="twitter:image:alt" content="SolWhale Labs Passive Website Leak Check.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=wave2">
+</head>
+<body class="home-no-wallet">
+<a class="skip-link" href="#main">Skip to content</a>
+<!-- swl:header:start -->
+<header class="site-header" id="top">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="nav-groups nav-lanes">
+        <li><a class="nav-link" href="/security/">Security</a></li>
+        <li><a class="nav-link" href="/tools/">Tools</a></li>
+        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
+        <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
+      </ul>
+      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
+    </nav>
+    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  </div>
+</header>
+<script src="/assets/nav.js"></script>
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/ui.js?v=u1" defer></script>
+<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
+<!-- swl:header:end -->
+<script src="/assets/hide-header-wallet.js"></script>
+<main id="main">
+<section class="page-hero sc-hero">
+  <div class="wrap">
+    <span class="kicker">Passive Website Security Check</span>
+    <h1>What is my website leaking? Check exposed headers and config paths</h1>
+    <p class="lead">Inspect server version banners, CMS generator tags, missing security headers and standard metadata or dotfile paths in one read-only pass. No secret contents are ever read or stored.</p>
+    <p class="sc-notice">Passive, read-only check on domains you own or are authorised to check. Shows configuration facts at one moment in time; not a penetration test or certification.</p>
+    <form class="sc-form" id="leak-form" novalidate>
+      <label class="sr-only" for="leak-url">Website domain or URL</label>
+      <input id="leak-url" name="url" type="url" inputmode="url" placeholder="Enter your domain, e.g. yoursite.com" autocomplete="off" spellcheck="false" required>
+      <button id="leak-btn" class="btn sc-btn-white" type="submit">Check for leaks</button>
+    </form>
+    <div class="sc-demos">
+      <span class="muted">Try a sample:</span>
+      <button type="button" class="sc-demo-chip" data-demo-url="solwhalelabs.com">solwhalelabs.com</button>
+      <button type="button" class="sc-demo-chip" data-demo-url="example.com">example.com</button>
+    </div>
+    <p id="leak-status" class="sc-status" hidden></p>
+    <p id="leak-error" class="sc-callout sc-st-fail" hidden></p>
+  </div>
+</section>
+
+<section class="section sc-results-band" id="leak-results" hidden aria-live="polite">
+  <div class="wrap">
+    <div class="sc-summary-card">
+      <div class="sc-summary-left">
+        <p class="sc-target" id="lk-target"></p>
+        <p class="muted" id="lk-meta"></p>
+        <div class="sc-counts">
+          <div class="sc-cnt sc-st-fail"><strong id="lk-fail">0</strong><span>Fail</span></div>
+          <div class="sc-cnt sc-st-warn"><strong id="lk-warn">0</strong><span>Warn</span></div>
+          <div class="sc-cnt sc-st-pass"><strong id="lk-pass">0</strong><span>Pass</span></div>
+        </div>
+      </div>
+      <div class="sc-summary-cta">
+        <a class="btn sc-btn-white sc-btn-lg" href="#buy-fixes">Buy the Fixes</a>
+      </div>
+    </div>
+
+    <div class="sc-groups" id="lk-checks"></div>

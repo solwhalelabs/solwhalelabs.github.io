@@ -30,7 +30,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=rebrand2">
+<link rel="stylesheet" href="/assets/site.css?v=wave2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebSite","@id":"https://solwhalelabs.com/#website","url":"https://solwhalelabs.com/","name":"SolWhale Labs","publisher":{"@id":"https://solwhalelabs.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://solwhalelabs.com/website-scanner/?url={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
 <body class="home-no-wallet">
@@ -61,20 +61,34 @@
 <main id="main">
 <section class="door-band" aria-labelledby="door-h">
   <div class="wrap door-inner">
-    <h1 id="door-h">Internet security, made simple.</h1>
+    <h1 id="door-h">Internet security, made <span class="door-hl">simple</span>.</h1>
     <p class="door-sub">Choose whether you're protecting yourself or your business.</p>
     <div class="door-grid">
-      <article class="door-card">
+      <article class="door-card door-card--personal">
+        <div class="door-art" aria-hidden="true">
+          <span class="door-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5a10 10 0 0 1 14 0M8 15.5a6 6 0 0 1 8 0"/><circle cx="12" cy="18.5" r="1.2"/></svg></span>
+          <ul class="mini mini--checks">
+            <li><i></i>HTTPS / TLS</li><li><i></i>Email auth</li><li><i></i>Home Wi-Fi</li><li><i class="you"></i>This device</li>
+          </ul>
+        </div>
         <h2>Personal</h2>
         <p>Protect your email, phone and home Wi-Fi.</p>
         <div class="door-actions"><a class="btn btn-primary door-btn" href="/tools/#personal">Personal tools</a></div>
       </article>
-      <article class="door-card">
+      <article class="door-card door-card--business">
+        <div class="door-art" aria-hidden="true">
+          <span class="door-ico"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5 19 6.5v5c0 4.4-3 7.8-7 9-4-1.2-7-4.6-7-9v-5L12 3.5Z"/><path d="m9 12 2 2 4-4"/></svg></span>
+          <div class="radar"><span class="radar-sweep"></span><span class="radar-blip"></span></div>
+          <ul class="mini mini--posture"><li>HSTS</li><li>CSP</li><li>SPF · DMARC</li></ul>
+        </div>
         <h2>Business</h2>
         <p>Find website weaknesses, stop email spoofing and book fixed-price fixes.</p>
         <div class="door-actions"><a class="btn btn-primary door-btn" href="/website-scanner/">Check your website</a> <a class="door-link" href="/security/">Business security</a></div>
       </article>
     </div>
+    <ul class="trust-strip" aria-label="How our checks work">
+      <li>Passive, read-only checks</li><li>No account required</li><li>Runs in your browser</li><li>Authorised business testing only</li>
+    </ul>
   </div>
 </section>
 <section class="door-more" aria-label="More from SolWhale Labs">
