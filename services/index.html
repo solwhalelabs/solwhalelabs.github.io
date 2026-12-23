@@ -33,58 +33,43 @@
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]}]}</script>
 </head>
-<body>
+<body class="home-no-wallet home-v3" data-mode="business">
 <a class="skip" href="#main">Skip to content</a>
 <!-- swl:header:start -->
-<header class="site-header" id="top">
+<header class="site-header v3-header" id="top">
   <div class="wrap header-inner">
     <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/security/">Security</a></li>
-        <li><a class="nav-link" href="/tools/" data-i18n="nav.tools">Tools</a></li>
-        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
-        <li><a class="nav-link" href="/news/">News &amp; Reports</a></li>
-      </ul>
-      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    </nav>
-    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
   </div>
 </header>
-<script src="/assets/nav.js"></script>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/ui.js?v=u1" defer></script>
 <script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
-<main id="main">
-<section class="page-hero">
-  <div class="wrap">
-    <span class="kicker">Prices</span>
-    <h1>Services and prices</h1>
-    <p class="lead">Recover SOL you didn&rsquo;t know you had. Contract Check has fixed prices in USDC, paid on Solana. No account and no subscription.</p>
-    <p class="actions hero-actions"><a class="btn btn-primary" href="/dust-sweeper/">Scan my wallet</a> <a class="btn btn-secondary" href="/contract-check/#request">Request a check</a></p>
-  </div>
-</section>
-<section class="section">
-  <div class="wrap prose-wide">
-    <h2 class="h-sub">Dust Sweeper</h2>
-    <p>Get back the SOL in empty token accounts. The fee is 5% of the SOL recovered. The recovered SOL, after the service fee, goes straight to your wallet in the same transaction. You also pay the Solana network fee.</p>
-    <p class="actions"><a class="btn btn-primary" href="/dust-sweeper/">Scan my wallet</a></p>
-    <h2 class="h-sub">Contract Check</h2>
-    <div class="table-scroll"><table class="stack"><thead><tr><th>Tier</th><th>Price</th><th>Size and delivery</th></tr></thead><tbody>
-    <tr><td data-label="Tier"><strong>Quick</strong></td><td data-label="Price">49 USDC</td><td data-label="Size and delivery">One contract, up to about 300 lines. Report within 48 hours.</td></tr>
-    <tr><td data-label="Tier"><strong>Standard</strong></td><td data-label="Price">149 USDC</td><td data-label="Size and delivery">Up to about 1,000 lines. Report in 3 to 4 days.</td></tr>
-    <tr><td data-label="Tier"><strong>Custom</strong></td><td data-label="Price">from 299 USDC</td><td data-label="Size and delivery">Larger or unusual code. Price and delivery time agreed in a written quote.</td></tr>
-    </tbody></table></div>
-    <p class="actions"><a class="btn btn-primary" href="/contract-check/#request">Request a check</a> <a class="btn btn-secondary" href="/contract-check/sample-report/">See a sample review</a></p>
-    <h2 class="h-sub">Delivery and refunds</h2>
-    <p class="fine"><strong>Contract Check:</strong> If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check.</p>
-    <p class="fine">Refunds are reviewed case by case at <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. Paid after your order expired? Send us the transaction ID and we will match it. See <a href="/refunds/">Refunds</a> and <a href="/terms/">Terms</a>.</p>
-    <div class="next-step"><p>Developer kits and local tool packs from SolWhale Labs, sold on our Gumroad store, are listed on the Store packs page.</p><a class="btn btn-outline" href="/products/">Store packs</a></div>
-  </div>
-</section>
+<main id="main" class="v3-main" data-mode="business">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero">
+    <h1>Services and prices.</h1>
+    <p class="v3-sub">Fixed prices. Zero accounts. Zero jargon.</p>
+  </section>
+  <section class="v3-panel" aria-labelledby="srv-h">
+    <h2 id="srv-h" class="v3-sec-h">Services</h2>
+    <div class="v3-cards">
+      <article class="v3-card"><h3>Website Fix Packs</h3><p>Fixed-price card or USDC checkout.</p><a class="v3-btn" href="/security/#packages">See Fix Packs</a></article>
+      <article class="v3-card"><h3>Dust Sweeper</h3><p>Recover SOL from empty accounts.</p><a class="v3-btn" href="/dust-sweeper/">Scan My Wallet</a></article>
+      <article class="v3-card"><h3>Contract Check</h3><p>Quick 49 USDC, Standard 149 USDC.</p><a class="v3-btn" href="/contract-check/#request">Request a Check</a></article>
+      <article class="v3-card"><h3>Store Packs</h3><p>Developer kits on Gumroad.</p><a class="v3-btn" href="/products/">Open Store Packs</a></article>
+    </div>
+  </section>
+  <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
+  <nav class="v3-linkbar" aria-label="More"><a href="/refunds/">Refunds &rarr;</a><span aria-hidden="true">&middot;</span><a href="/terms/">Terms &rarr;</a></nav>
+</div>
 </main>
+<script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
+<script src="/assets/home-v3.js?v=v3b" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/i18n.js?v=v3f" defer></script>
 <!-- swl:footer:start -->
 <footer class="site-footer">
   <div class="wrap footer-main">

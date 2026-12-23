@@ -43,12 +43,15 @@
       gradeEl.textContent = d.grade || "-";
       gradeEl.className = "sc-grade sc-grade-" + String(d.grade || "c").toLowerCase();
     }
-    if (targetEl) targetEl.textContent = d.finalUrl || d.url;
+    if (targetEl) targetEl.textContent = String(d.finalUrl || d.url || "").replace(/^https?:\/\//i, "").replace(/\/+$/, "");
     if (metaEl) metaEl.textContent = "HTTP " + d.httpStatus + " · " + d.ttfbMs + " ms TTFB · " + (d.checks ? d.checks.length : 0) + " passive checks";
     if (failEl) failEl.textContent = String(d.counts.fail);
     if (warnEl) warnEl.textContent = String(d.counts.warn);
     if (passEl) passEl.textContent = String(d.counts.pass);
 
+    var topBox = topList ? topList.closest(".sc-top-box") : null;
+    var issueCount = Array.isArray(d.checks) ? d.checks.filter(function (c) { return c.status !== "pass"; }).length : 0;
+    if (topBox) topBox.hidden = issueCount <= 2;
     if (topList) {
       if (d.topIssues && d.topIssues.length) {
         topList.innerHTML = d.topIssues.map(function (it) {
