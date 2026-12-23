@@ -1,5 +1,5 @@
 (function () {
-  var IND_URL = "/assets/scanner/mvt-indicators.json";
+  var IND_URL = "/assets/scanner/mvt-indicators.json?v=nso1";
   var form = document.getElementById("spy-form");
   var textarea = document.getElementById("spy-text");
   var fileInput = document.getElementById("spy-file");

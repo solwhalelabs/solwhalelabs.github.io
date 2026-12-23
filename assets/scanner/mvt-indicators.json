@@ -1,7 +1,7 @@
 {
  "source": "Amnesty International Security Lab, NSO Group Pegasus investigation (18 July 2021): domains.txt, copied verbatim",
  "referenceUrl": "https://raw.githubusercontent.com/AmnestyTech/investigations/master/2021-07-18_nso/domains.txt",
- "updated": "2026-12-23",
+ "updated": "2021-07-18",
  "count": 1438,
  "scopeNote": "Matches hostnames locally in your browser against the Amnesty NSO Pegasus domain indicators. Not a complete device inspection.",
  "domains": [
