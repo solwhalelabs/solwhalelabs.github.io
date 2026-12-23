@@ -12,7 +12,7 @@ CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
 MIN_RATIO = 7.0
 CSS_HREF = '/assets/site.css?v=rebrand2'
 NO_GRAD_SPAN = {
-    "index.html": '<h1>Check your website for security, speed and SEO issues</h1>',
+    "index.html": '<h1 id="door-h">Internet security, made simple.</h1>',
     "check/index.html": '<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>',
 }
 PAGES = [

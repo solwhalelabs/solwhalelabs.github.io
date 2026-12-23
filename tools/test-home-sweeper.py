@@ -6,7 +6,7 @@ class HomeRedesign(unittest.TestCase):
     def test_meta_and_schema(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertIn("<title>SolWhale Labs | Website Security Scanner &amp; Business Defence</title>", html)
-        self.assertIn("Check your website for security, speed and SEO issues", html)
+        self.assertIn("Internet security, made simple.", html)
         self.assertIn("https://solwhalelabs.com/website-scanner/?url={search_term_string}", html)
 
     def test_service_picker_and_neutral_cta(self):
