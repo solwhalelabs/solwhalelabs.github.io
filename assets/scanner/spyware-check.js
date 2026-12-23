@@ -84,7 +84,7 @@
         outEl.innerHTML = '<article class="sc-check sc-st-fail">'
           + '<div class="sc-check-head"><span class="sc-badge">MATCH</span><h3>' + esc(matches.length) + ' indicator domain match' + (matches.length === 1 ? '' : 'es') + ' spotted</h3></div>'
           + '<p>Matched hostnames: ' + matches.map(function (m) { return '<code>' + esc(m.host) + '</code>'; }).join(", ") + '</p>'
-          + '<p class="muted">Worth a deeper offline device review — see VIP Lockdown below.</p>'
+          + '<p class="muted">Worth a deeper offline device review — see Deep Lockdown below.</p>'
           + '</article>';
       } else {
         outEl.innerHTML = '<article class="sc-check sc-st-pass">'
@@ -155,6 +155,6 @@
   });
 
   if (window.SWLPay) {
-    window.SWLPay.wirePayButtons(document, function () { return "VIP Spyware & Device Lockdown Review"; });
+    window.SWLPay.wirePayButtons(document, function () { return "Deep Spyware & Device Lockdown Review"; });
   }
 })();
