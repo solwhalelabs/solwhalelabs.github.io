@@ -11,9 +11,12 @@ class HomeRedesign(unittest.TestCase):
 
     def test_service_picker_and_neutral_cta(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('id="home-scan-form"', html)
-        self.assertIn("Scan your site", html)
-        self.assertIn("Buy the Fixes", html)
+        # 23 Dec: homepage is a Personal/Business doorway with no tools or inputs.
+        self.assertNotIn("<form", html)
+        self.assertNotIn("<input", html)
+        self.assertIn('href="/tools/#personal">Personal tools</a>', html)
+        self.assertIn('href="/website-scanner/">Check your website</a>', html)
+        self.assertIn('href="/security/">Business security</a>', html)
         self.assertIn("A 5% service fee is taken from recovered SOL, shown before you sign.", html)
 
 if __name__ == "__main__":

@@ -26,7 +26,7 @@ assert.strictEqual(A.MESSAGE, MSG);
 const home = fs.readFileSync(path.join(__dirname, "..", "index.html"), "utf8");
 // Redesign 20 Dec: homepage has no embedded form; /check/ keeps its paste-box form and home has no address-check.js.
 assert.ok(!home.includes("data-swl-address") && !home.includes("address-check.js"), "home no longer uses the Solana-only box check");
-assert.ok(home.includes('action="/website-scanner/"'), "home page hero scanner form points to /website-scanner/");
+assert.ok(!home.includes("<form") && home.includes('href="/website-scanner/"'), "home has no form and links to /website-scanner/");
 const checkPage = fs.readFileSync(path.join(__dirname, "..", "check", "index.html"), "utf8");
 const form = checkPage.match(/<form class="paste-box[^"]*"[^>]*>[\s\S]*?<\/form>/)[0];
 assert.ok(/\snovalidate[\s>]/.test(form), "check form has novalidate");

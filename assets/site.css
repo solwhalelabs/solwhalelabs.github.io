@@ -2951,3 +2951,24 @@ a:hover { color: var(--accent-hover); }
 /* News list alignment */
 .news-item { display: grid; grid-template-columns: 1fr; gap: 4px; padding: 14px 0; border-bottom: 1px solid var(--border); }
 @media (min-width: 720px) { .news-item { grid-template-columns: 190px 1fr; align-items: baseline; column-gap: 16px; } .news-item > :nth-child(n+3) { grid-column: 2; } }
+
+/* 2.0 homepage doorway (23 Dec) */
+.door-band { padding: 32px 0 28px; border-bottom: 1px solid var(--border); background: radial-gradient(80% 60% at 50% 0%, rgba(88,166,255,.07), transparent 70%); }
+.door-inner { text-align: left; }
+.door-band h1 { margin: 0 0 8px; font-size: clamp(1.9rem, 6vw, 3.25rem); line-height: 1.1; letter-spacing: -0.025em; }
+.door-sub { margin: 0 0 24px; font-size: 1.0625rem; color: var(--text-2); }
+.door-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.door-card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: var(--radius); background: var(--surface); border: 1px solid var(--border); }
+.door-card h2 { margin: 0; font-size: 1.375rem; color: var(--text); }
+.door-card p { margin: 0; color: var(--text-2); line-height: 1.5; }
+.door-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; margin-top: 6px; }
+.door-btn { min-height: 48px; display: inline-flex; align-items: center; justify-content: center; width: 100%; }
+.door-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-weight: 600; text-decoration: none; }
+.door-link:hover { text-decoration: underline; }
+.door-more { padding: 28px 0 40px; }
+.door-more-inner { display: grid; gap: 12px; }
+.door-more-link { display: flex; flex-direction: column; gap: 2px; min-height: 44px; padding: 14px 16px; border: 1px solid var(--border); border-radius: var(--radius); color: var(--text); text-decoration: none; }
+.door-more-link span { color: var(--text-2); font-size: .9375rem; }
+.door-more-link:hover { border-color: var(--border-strong); }
+@media (min-width: 720px) { .door-grid, .door-more-inner { grid-template-columns: 1fr 1fr; } .door-btn { width: auto; } }
+@media (min-width: 900px) { .door-band { padding: 72px 0 64px; } .door-inner { text-align: center; } .door-card { padding: 32px; text-align: left; } .door-card h2 { font-size: 1.625rem; } .door-sub { margin-bottom: 40px; font-size: 1.1875rem; } }
