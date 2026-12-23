@@ -13,7 +13,7 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-16-r17";
+const VERSION = "2026-12-16-r18";
 const CACHE = "swl-pwa-" + VERSION;
 const SHELL = ["/", "/check/", "/assets/site.css?v=v3f", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
@@ -98,7 +98,3 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (PASS_THROUGH.some((p) => url.pathname.startsWith(p))) return;
   if (isPage(req, url)) { event.respondWith(pageNetworkFirst(req, url)); return; }
-  if (!STATIC_FILE.test(url.pathname)) return;
-  if (url.search === "") { event.respondWith(staticNetworkFirst(req, url)); return; }
-  if (VERSIONED.test(url.search)) event.respondWith(staticCacheFirst(req));
-});

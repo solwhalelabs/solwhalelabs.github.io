@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Account | SolWhale Labs</title>
+<meta name="description" content="Your SolWhale Labs account portal: recent website scans, Watchdog alerts, NullSpy downloads, and Gumroad receipts.">
+<link rel="canonical" href="https://solwhalelabs.com/account/">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<link rel="stylesheet" href="/assets/home-v4.css?v=v4">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Account | SolWhale Labs","url":"https://solwhalelabs.com/account/"}</script>
+</head>
+<body class="home-v4">
+<a class="skip" href="#main">Skip to content</a>
+
+<a class="hv4-announce" href="/nullspy/">
+  <span>NullSpy App — Coming soon on Google Play</span>
+  <span class="hv4-announce-arrow" aria-hidden="true">&rarr;</span>
+</a>
+
+<header class="hv4-header" id="top">
+  <div class="hv4-wrap hv4-header-inner">
+    <a class="hv4-brand" href="/">
+      <svg class="hv4-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>SolWhale Labs</span>
+    </a>
+    <nav class="hv4-nav" aria-label="Primary">
+      <a class="hv4-hide-xs" href="/tools/">Tools</a>
+      <a class="hv4-only-desktop" href="/nullspy/">NullSpy</a>
+      <a href="/security/#packages">Pricing</a>
+      <a class="hv4-signin" href="/login/">Sign in</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hv4-account">
+    <section id="account-signedout" hidden>
+      <div class="hv4-account-top">
+        <h1>Account</h1>
+      </div>
+      <div class="hv4-signedout">
+        <p>Sign in with your email to view your recent scans, Watchdog status, and downloads.</p>
+        <a class="hv4-btn hv4-btn-white" href="/login/">Sign in &rarr;</a>
+      </div>
+    </section>
+
+    <div id="account-portal" hidden>
+      <div class="hv4-account-top">
+        <h1>Account</h1>
+        <div class="hv4-account-user">
+          <span class="hv4-account-email" id="account-email"></span>
+          <button class="hv4-btn hv4-btn-outline hv4-signout" id="account-signout" type="button">Sign out</button>
+        </div>
+      </div>
+
+      <section class="hv4-account-sec" aria-labelledby="sec-scans">
+        <p class="hv4-eyebrow" id="sec-scans">RECENT WEBSITE SCANS</p>
+        <div id="account-scans"></div>
+      </section>
+
+      <section class="hv4-account-sec" aria-labelledby="sec-watchdog">
+        <p class="hv4-eyebrow" id="sec-watchdog">WATCHDOG ALERTS</p>
+        <ul class="hv4-account-list">
+          <li>
+            <a class="hv4-account-row" href="/security/#packages">
+              <span><strong>Continuous domain &amp; header monitoring</strong><small>Monthly Watchdog plans cover SSL, DNS, and header drift</small></span>
+              <span class="hv4-account-meta"><span class="hv4-dot" aria-hidden="true"></span><span>Manage plan</span><span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="hv4-account-sec" aria-labelledby="sec-nullspy">
+        <p class="hv4-eyebrow" id="sec-nullspy">NULLSPY DOWNLOADS</p>
+        <ul class="hv4-account-list">
+          <li>
+            <a class="hv4-account-row" href="/nullspy/">
+              <span><strong>NullSpy overview &amp; checksums</strong><small>Offline spyware check for Android and desktop</small></span>
+              <span class="hv4-account-meta"><span>Open</span><span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="hv4-account-row" href="https://github.com/solwhalelabs/phone-scanner-android/releases/download/v1.0.1/nullspy-v1.0.1.apk" target="_blank" rel="noopener noreferrer">
+              <span><strong>Android APK v1.0.1</strong><small>Direct download from GitHub Releases</small></span>
+              <span class="hv4-account-meta"><span>Download</span><span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="hv4-account-row" href="https://github.com/solwhalelabs/phone-scanner-desktop/releases/tag/v1.0.1" target="_blank" rel="noopener noreferrer">
+              <span><strong>Desktop release v1.0.1</strong><small>Windows, macOS, and Linux builds</small></span>
+              <span class="hv4-account-meta"><span>Releases</span><span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <section class="hv4-account-sec" aria-labelledby="sec-orders">
+        <p class="hv4-eyebrow" id="sec-orders">GUMROAD ORDERS &amp; RECEIPTS</p>
+        <ul class="hv4-account-list">
+          <li>
+            <a class="hv4-account-row" href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">
+              <span><strong>Gumroad library &amp; receipts</strong><small>View invoices and downloads for past purchases</small></span>
+              <span class="hv4-account-meta"><span>Gumroad</span><span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+          <li>
+            <a class="hv4-account-row" href="/security/#packages">
+              <span><strong>Fix Packs &amp; Business Security</strong><small>Compare fixed-price fix packs and monthly retainers</small></span>
+              <span class="hv4-account-meta"><span>Pricing</span><span aria-hidden="true">&rarr;</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </div>
+</main>
+
+<!-- swl:footer:start -->
+<footer class="site-footer">
+  <div class="wrap footer-main">
+    <div class="footer-brand">
+      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+      <p class="footer-tagline">Internet security tools, authorised business defence, and fixed-price website hardening.</p>
+      <a class="footer-email" href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>
+      <button type="button" class="btn btn-secondary btn-small install-app" data-install hidden>Install app</button>
+      <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
+    </div>
+    <div class="footer-cols">
+      <div class="footer-col">
+        <h2>Security</h2>
+        <ul>
+          <li><a href="/website-scanner/">Website Scanner</a></li>
+          <li><a href="/security/">Business Security</a></li>
+          <li><a href="/website-scanner/#buy-fixes">Fixed-Price Fix Packs</a></li>
+          <li><a href="/client-work/">Client Work</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Tools</h2>
+        <ul>
+          <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
+          <li><a href="/breach-check/">Email Breach Check</a></li>
+          <li><a href="/device-check/">Device Check (PWA)</a></li>
+          <li><a href="/wifi-check/">Home Wi-Fi Check</a></li>
+          <li><a href="/tools/">All Web &amp; Crypto Tools</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h2>Company</h2>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/news/">News &amp; Reports</a></li>
+          <li><a href="/contact/">Contact</a></li>
+          <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="wrap footer-bottom">
+    <p>&copy; 2026 SolWhale Labs. Crypto tools: Not financial advice.</p>
+    <ul class="footer-legal-links">
+      <li><a href="/terms/">Terms</a></li>
+      <li><a href="/privacy/">Privacy</a></li>
+      <li><a href="/refunds/">Refunds</a></li>
+    </ul>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+<script src="/assets/auth.js?v=v4" defer></script>
+</body>
+</html>

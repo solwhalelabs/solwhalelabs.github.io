@@ -34,8 +34,22 @@
     return "PASS";
   }
 
+  function saveRecentScan(d) {
+    try {
+      var target = d.finalUrl || d.url || "";
+      if (!target) return;
+      var raw = window.localStorage.getItem("sw_recent_scans");
+      var list = raw ? JSON.parse(raw) : [];
+      if (!Array.isArray(list)) list = [];
+      list = list.filter(function (x) { return x && x.url !== target; });
+      list.unshift({ url: target, grade: d.grade || "", scannedAt: d.scannedAt || new Date().toISOString() });
+      window.localStorage.setItem("sw_recent_scans", JSON.stringify(list.slice(0, 10)));
+    } catch (_) {}
+  }
+
   function renderResults(d) {
     lastData = d;
+    saveRecentScan(d);
     if (errorEl) errorEl.hidden = true;
     if (resultsEl) resultsEl.hidden = false;
 

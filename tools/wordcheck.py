@@ -22,6 +22,7 @@ SKIP_DIRS = {".git", "node_modules", "tests", "test", ".github", ".githooks"}
 ALLOW = [
     ("", r"\bprivate keys?\b", "security term in 'we never ask for private keys'; not a claim about the product"),
     ("samples/wallet-DWo8SNtd.html", r"\bFrEe\.\.XtTy\b", "a shortened token mint address in the sample wallet report, not a word"),
+    ("", r"NullSpy App — Coming soon on Google Play", "CEO 23 Dec: narrow exemption for Joseph's exact NullSpy Google Play announcement banner"),
 ]
 # 3) Comment lines in .js files (see strip_allowed).
 # 2) Files not checked at all: (path prefix or exact path, reason)

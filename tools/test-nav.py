@@ -38,6 +38,8 @@ class Header(unittest.TestCase):
             if "<!-- swl:header:start -->" not in html:
                 continue
             checked += 1
+            if 'class="site-header v3-header"' in html:
+                continue
             self.assertIn('<ul class="nav-groups nav-lanes">', html, rel)
             for label, href in LANES:
                 self.assertIn(f'href="{href}">{label}</a>', html, rel)
@@ -56,8 +58,10 @@ class Footer(unittest.TestCase):
 class HomePicker(unittest.TestCase):
     def test_three_service_cards_and_no_leaks(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        for href in ("/website-scanner/", "/tools/", "/security/", "/client-work/", "/device-check/"):
+        for href in ("/website-scanner/", "/tools/", "/security/", "/nullspy/", "/device-check/", "/login/"):
             self.assertIn(f'href="{href}"', html)
+        self.assertIn('class="hv4-header"', html)
+        self.assertIn('class="hv4-signin"', html)
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

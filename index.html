@@ -9,7 +9,7 @@
 <title>SolWhale Labs | Website Security Scanner &amp; Business Defence</title>
 <meta name="description" content="Internet security, made simple. Protect your email, phone and home Wi-Fi, or check your business website and book fixed-price fixes.">
 <link rel="canonical" href="https://solwhalelabs.com/">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="SolWhale Labs | Website Security Scanner &amp; Business Defence">
@@ -31,56 +31,151 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
+<link rel="stylesheet" href="/assets/home-v4.css?v=v4">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebSite","@id":"https://solwhalelabs.com/#website","url":"https://solwhalelabs.com/","name":"SolWhale Labs","publisher":{"@id":"https://solwhalelabs.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://solwhalelabs.com/website-scanner/?url={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
-<body class="home-no-wallet home-v3">
+<body class="home-v4">
 <a class="skip" href="#main">Skip to content</a>
-<!-- swl:header:start -->
-<header class="site-header v3-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
+
+<a class="hv4-announce" href="/nullspy/">
+  <span>NullSpy App — Coming soon on Google Play</span>
+  <span class="hv4-announce-arrow" aria-hidden="true">&rarr;</span>
+</a>
+
+<header class="hv4-header" id="top">
+  <div class="hv4-wrap hv4-header-inner">
+    <a class="hv4-brand" href="/">
+      <svg class="hv4-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>SolWhale Labs</span>
+    </a>
+    <nav class="hv4-nav" aria-label="Primary">
+      <a class="hv4-hide-xs" href="/tools/">Tools</a>
+      <a class="hv4-only-desktop" href="/nullspy/">NullSpy</a>
+      <a href="/security/#packages">Pricing</a>
+      <a class="hv4-signin" href="/login/">Sign in</a>
+    </nav>
   </div>
 </header>
-<script src="/assets/sw-register.js" defer></script>
-<script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
-<!-- swl:header:end -->
-<script src="/assets/hide-header-wallet.js"></script>
-<main id="main" class="v3-main" data-mode="personal">
-<div class="v3-glow" aria-hidden="true"></div>
-<div class="wrap v3-wrap">
-  <section class="v3-hero">
-    <h1 data-i18n="home.h1">Stop hackers. Stay protected.</h1>
-    <p class="v3-sub" data-i18n="home.sub">Instant checks. Fixed-price fixes. Zero jargon.</p>
-    <div class="v3-toggle" role="tablist" aria-label="Choose who you are protecting">
-      <span class="v3-thumb" aria-hidden="true"></span>
-      <button type="button" role="tab" id="tab-personal" aria-controls="panel-personal" aria-selected="true" data-mode="personal" data-i18n="tab.personal">Personal</button>
-      <button type="button" role="tab" id="tab-business" aria-controls="panel-business" aria-selected="false" tabindex="-1" data-mode="business" data-i18n="tab.business">Business</button>
+
+<main id="main">
+  <section class="hv4-hero">
+    <div class="hv4-wrap">
+      <h1>Check any website. Fix what it finds.</h1>
+      <form class="hv4-cmd" id="home-scan-form" action="/website-scanner/" method="get" role="search">
+        <label class="sr-only" for="home-scan-url">Website or URL to scan</label>
+        <input id="home-scan-url" name="url" type="text" inputmode="url" autocomplete="url" spellcheck="false" placeholder="Enter any website or URL to scan..." required>
+        <button class="hv4-cmd-go" type="submit" aria-label="Scan site">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="#000000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </form>
+      <p class="hv4-caption">Passive read-only check &middot; HTTPS, headers, SPF/DMARC and speed &middot; No account needed</p>
+      <nav class="hv4-shortcuts" aria-label="Popular checks">
+        <a href="/website-scanner/">Website Scan</a>
+        <a href="/link-check/">Check Link</a>
+        <a href="/breach-check/">Breach Check</a>
+        <a href="/nullspy/">NullSpy App</a>
+        <a href="/security/">For Business</a>
+      </nav>
     </div>
   </section>
-  <section class="v3-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal">
-    <div class="v3-triage"><span class="v3-label">What happened?</span><div class="v3-pills"><a class="v3-pill" href="/link-check/">Got a weird link?</a><a class="v3-pill" href="/spyware-check/">Phone acting strange?</a><a class="v3-pill" href="/breach-check/">Was my email leaked?</a><a class="v3-pill" href="/nullspy/">Get NullSpy App</a></div></div>
-    <div class="v3-cards">
-      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></div><h3>Link &amp; Scam Check</h3><p>Inspect suspicious links before tapping.</p><a class="v3-btn" href="/link-check/">Check a Link</a></article>
-      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18h2"/></svg></div><h3>NullSpy: Spyware Check</h3><p>Check iPhone &amp; Android locally.</p><a class="v3-btn" href="/nullspy/">Open NullSpy App</a></article>
-      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/></svg></div><h3>Breach &amp; Wi-Fi Check</h3><p>Check leaked emails &amp; home Wi-Fi.</p><a class="v3-btn" href="/breach-check/">Check My Accounts</a></article>
+
+  <section class="hv4-section" aria-labelledby="nullspy-heading">
+    <div class="hv4-wrap hv4-split">
+      <div>
+        <p class="hv4-eyebrow">NULLSPY</p>
+        <h2 id="nullspy-heading">Spyware check that stays on your phone.</h2>
+        <ul class="hv4-facts">
+          <li>Offline, on-device scan</li>
+          <li>Zero INTERNET permission</li>
+          <li>MIT open source &middot; Android and desktop</li>
+        </ul>
+        <div class="hv4-cta-row">
+          <a class="hv4-btn hv4-btn-white" href="/nullspy/">Explore NullSpy &rarr;</a>
+          <a class="hv4-btn hv4-btn-outline" href="https://github.com/solwhalelabs/phone-scanner-android/releases/download/v1.0.1/nullspy-v1.0.1.apk" target="_blank" rel="noopener noreferrer">Download APK v1.0.1</a>
+        </div>
+      </div>
+      <div class="hv4-phone">
+        <img src="/assets/nullspy/screenshot-2-results.png" width="1080" height="1920" loading="lazy" decoding="async" alt="NullSpy sample scan results highlighting flagged apps">
+      </div>
     </div>
   </section>
-  <section class="v3-panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business" hidden>
-    <div class="v3-triage"><span class="v3-label">What happened?</span><div class="v3-pills"><a class="v3-pill" href="/leak-check/">Exposed files or leaks?</a><a class="v3-pill" href="/email-check/">Fake emails as our brand?</a><a class="v3-pill" href="/security/">Need full B2B defence?</a></div></div>
-    <div class="v3-cards">
-      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18M12 13v3"/></svg></div><h3>Site &amp; Leak Defence</h3><p>Close exposed files and stop attacks.</p><a class="v3-btn" href="/security/">Protect My Site</a></article>
-      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg></div><h3>Email &amp; Brand Defence</h3><p>Stop fake emails and clone domains.</p><a class="v3-btn" href="/email-check/">Defend My Brand</a></article>
-      <article class="v3-card"><div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6l7-3Z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>B2B Plans &amp; Badge</h3><p>Done-for-you fixes and monthly badge.</p><a class="v3-btn" href="/checked/">View B2B Plans</a></article>
+
+  <section class="hv4-section" aria-label="Security pathways">
+    <div class="hv4-wrap hv4-paths">
+      <div class="hv4-path">
+        <p class="hv4-eyebrow">01 &middot; PERSONAL</p>
+        <h2>For your phone, email and home</h2>
+        <a class="hv4-row" href="/link-check/">
+          <span><strong>Link &amp; Scam Check</strong><small>Inspect suspicious links before tapping</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="hv4-row" href="/breach-check/">
+          <span><strong>Email Breach Check</strong><small>See if your email appeared in leaks</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="hv4-row" href="/device-check/">
+          <span><strong>Device &amp; Wi-Fi Check</strong><small>Review your phone and home router</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="hv4-row" href="/nullspy/">
+          <span><strong>NullSpy Offline Scanner</strong><small>Spyware indicators, checked offline</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
+
+      <div class="hv4-path">
+        <p class="hv4-eyebrow">02 &middot; BUSINESS</p>
+        <h2>For your website and domain</h2>
+        <a class="hv4-row" href="/website-scanner/">
+          <span><strong>Website Weakness Scanner</strong><small>Grade your site and see fixes</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="hv4-row" href="/attack-surface/">
+          <span><strong>Attack Surface &amp; Lookalikes</strong><small>Find exposed hosts and clone domains</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="hv4-row" href="/website-scanner/#buy-fixes">
+          <span><strong>Fixed-Price Fix Packs</strong><small>Written fixes at a set price</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="hv4-row" href="/security/#packages">
+          <span><strong>Business Security Pricing</strong><small>All packs and monthly plans</small></span>
+          <span class="hv4-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </div>
     </div>
   </section>
-  <nav class="v3-linkbar" aria-label="More"><a href="/tools/">All 11 Tools →</a><span aria-hidden="true">·</span><a href="/client-work/">Client Work →</a></nav>
-</div>
+
+  <section class="hv4-section" aria-labelledby="fix-packs-heading">
+    <div class="hv4-wrap">
+      <div class="hv4-packs-head">
+        <p class="hv4-eyebrow">FIXED-PRICE FIXES</p>
+        <h2 id="fix-packs-heading">Turn scan results into written fixes.</h2>
+      </div>
+      <div class="hv4-packs">
+        <div class="hv4-pack">
+          <p class="hv4-pack-name">Quick Fix</p>
+          <p class="hv4-pack-price"><span data-usd="49">$49</span></p>
+          <p class="hv4-pack-desc">HTTPS redirects, security headers, and cookie flags written for your stack.</p>
+          <a class="hv4-btn hv4-btn-outline" href="/website-scanner/#buy-fixes">View Quick Fix &rarr;</a>
+        </div>
+        <div class="hv4-pack">
+          <p class="hv4-pack-name">Security + Email Fix</p>
+          <p class="hv4-pack-price"><span data-usd="99">$99</span></p>
+          <p class="hv4-pack-desc">Full header hardening plus SPF, DKIM, and DMARC records for your domain.</p>
+          <a class="hv4-btn hv4-btn-white" href="/website-scanner/#buy-fixes">View Security + Email &rarr;</a>
+        </div>
+        <div class="hv4-pack">
+          <p class="hv4-pack-name">Full Hardening</p>
+          <p class="hv4-pack-price"><span data-usd="249">$249</span></p>
+          <p class="hv4-pack-desc">Deep website, DNS, and email hardening with a re-check after deployment.</p>
+          <a class="hv4-btn hv4-btn-outline" href="/website-scanner/#buy-fixes">View Full Hardening &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
-<script src="/assets/home-v3.js?v=v3" defer></script>
-<script src="/assets/currency.js?v=v3f" defer></script>
-<script src="/assets/i18n.js?v=v3f" defer></script>
+
 <!-- swl:footer:start -->
 <footer class="site-footer">
   <div class="wrap footer-main">
@@ -136,5 +231,7 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/auth.js?v=v4" defer></script>
 </body>
 </html>
