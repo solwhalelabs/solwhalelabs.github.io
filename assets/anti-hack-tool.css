@@ -488,3 +488,179 @@ body.home-v4.ah-page .ah-linkbar a:hover {
   body.home-v4.ah-page .ah-grid { grid-template-columns: 1fr; }
   body.home-v4.ah-page .ah-bullets { grid-template-columns: 1fr; }
 }
+
+/* Router & Smart Camera local risk checker */
+body.home-v4.ah-page .ah-panel {
+  padding: 24px;
+  border-radius: 16px;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.home-v4.ah-page .ah-field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+body.home-v4.ah-page .ah-field-full {
+  grid-column: 1 / -1;
+}
+
+body.home-v4.ah-page .ah-input-rect,
+body.home-v4.ah-page .ah-select {
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141416;
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+body.home-v4.ah-page .ah-input-rect::placeholder {
+  color: #71717a;
+}
+
+body.home-v4.ah-page .ah-input-rect:focus,
+body.home-v4.ah-page .ah-select:focus {
+  border-color: rgba(255, 255, 255, 0.42);
+  background: #18181b;
+}
+
+body.home-v4.ah-page .ah-subhead {
+  margin: 22px 0 10px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #a1a1aa;
+}
+
+body.home-v4.ah-page .ah-checklist {
+  display: grid;
+  gap: 10px;
+}
+
+body.home-v4.ah-page .ah-toggle-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: #141416;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+body.home-v4.ah-page .ah-toggle-item:hover {
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+body.home-v4.ah-page .ah-toggle-item input[type="checkbox"] {
+  flex: 0 0 auto;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: #ffffff;
+  cursor: pointer;
+}
+
+body.home-v4.ah-page .ah-toggle-title {
+  display: block;
+  color: #ffffff;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+body.home-v4.ah-page .ah-toggle-desc {
+  display: block;
+  margin-top: 3px;
+  color: #a1a1aa;
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+body.home-v4.ah-page .ah-port-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+body.home-v4.ah-page .ah-port-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: #141416;
+  color: #d4d4d8;
+  font: inherit;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
+}
+
+body.home-v4.ah-page .ah-port-chip:hover {
+  border-color: rgba(255, 255, 255, 0.34);
+  color: #ffffff;
+}
+
+body.home-v4.ah-page .ah-port-chip[aria-pressed="true"] {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+  font-weight: 600;
+}
+
+body.home-v4.ah-page .ah-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 22px;
+}
+
+body.home-v4.ah-page .ah-steps-box {
+  margin-top: 18px;
+  padding: 20px 22px;
+  border-radius: 16px;
+  background: #0a0a0a;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+body.home-v4.ah-page .ah-steps-box h3 {
+  margin: 0 0 12px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+body.home-v4.ah-page .ah-step-list {
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: grid;
+  gap: 10px;
+  color: #d4d4d8;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+}
+
+body.home-v4.ah-page .ah-step-list strong {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+@media (max-width: 680px) {
+  body.home-v4.ah-page .ah-field-grid { grid-template-columns: 1fr; }
+  body.home-v4.ah-page .ah-panel { padding: 18px; }
+  body.home-v4.ah-page .ah-actions-row .hv4-btn { width: 100%; justify-content: center; }
+}

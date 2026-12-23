@@ -6,137 +6,235 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
-<title>Is My Home Wi-Fi Secure? | SolWhale Labs</title>
-<meta name="description" content="Check your external IP, ISP, rough location exposure, TLS connection and WebRTC local IP leaks, then harden your home router step by step.">
+<title>Home &amp; Office Router &amp; Smart Camera Check | SolWhale Labs</title>
+<meta name="description" content="Local router and smart camera takeover check. Catch end-of-life firmware, UPnP port abuse, open camera streams, default logins, and DNS hijacking with tailored step-by-step lockdown instructions.">
 <link rel="canonical" href="https://solwhalelabs.com/wifi-check/">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
-<meta property="og:title" content="Is My Home Wi-Fi Secure? | SolWhale Labs">
-<meta property="og:description" content="Check your external IP, ISP, rough location exposure, TLS connection and WebRTC local IP leaks, then harden your home router step by step.">
+<meta property="og:title" content="Home &amp; Office Router &amp; Smart Camera Check | SolWhale Labs">
+<meta property="og:description" content="Stop hijacked routers and open smart cameras. Check end-of-life firmware, UPnP, remote admin, exposed ports, and DNS hijacking locally in your browser.">
 <meta property="og:url" content="https://solwhalelabs.com/wifi-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SolWhale Labs Home Wi-Fi Security Check.">
+<meta property="og:image:alt" content="SolWhale Labs Home and Office Router and Smart Camera Check.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
-<meta name="twitter:title" content="Is My Home Wi-Fi Secure? | SolWhale Labs">
-<meta name="twitter:description" content="Check your external IP, ISP, rough location exposure, TLS connection and WebRTC local IP leaks, then harden your home router step by step.">
+<meta name="twitter:title" content="Home &amp; Office Router &amp; Smart Camera Check | SolWhale Labs">
+<meta name="twitter:description" content="Stop hijacked routers and open smart cameras. Check end-of-life firmware, UPnP, remote admin, exposed ports, and DNS hijacking locally.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
-<meta name="twitter:image:alt" content="SolWhale Labs Home Wi-Fi Security Check.">
+<meta name="twitter:image:alt" content="SolWhale Labs Home and Office Router and Smart Camera Check.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/wifi-check/#app","name":"Is My Home Wi-Fi Secure? — SolWhale Labs","url":"https://solwhalelabs.com/wifi-check/","description":"Check your external IP, ISP, rough location exposure, TLS connection and WebRTC local IP leaks, plus an interactive home-router hardening checklist.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<link rel="stylesheet" href="/assets/home-v4.css?v=v4">
+<link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/wifi-check/#app","name":"SolWhale Labs Home & Office Router & Smart Camera Check","url":"https://solwhalelabs.com/wifi-check/","description":"Client-side router and smart camera takeover risk checker for end-of-life firmware, UPnP port forwarding, remote WAN admin, exposed ports, default logins, and DNS hijacking.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 </head>
-<body class="home-no-wallet home-v3 spy-v3">
+<body class="home-v4 ah-page">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header v3-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
+<header class="hv4-header" id="top">
+  <div class="hv4-wrap hv4-header-inner">
+    <a class="hv4-brand" href="/">
+      <svg class="hv4-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>SolWhale Labs</span>
+    </a>
+    <nav class="hv4-nav" aria-label="Primary">
+      <a class="hv4-hide-xs" href="/tools/">Tools</a>
+      <a class="hv4-only-desktop" href="/nullspy/">NullSpy</a>
+      <a href="/security/#packages">Pricing</a>
+      <a class="hv4-signin" href="/login/">Sign in</a>
+    </nav>
   </div>
 </header>
-<main id="main" class="v3-main" data-mode="personal">
-<div class="v3-glow" aria-hidden="true"></div>
-<div class="wrap v3-wrap">
-  <section class="v3-hero spy-hero">
-    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div>
-    <h1 data-i18n="wc.h1">Home Wi-Fi Check.</h1>
-    <p class="v3-sub" data-i18n="wc.sub">Check external IP, TLS, WebRTC and router steps.</p>
-  </section>
+<main id="main" class="ah-main">
+  <div class="hv4-wrap ah-wrap">
+    <section class="ah-hero">
+      <p class="hv4-eyebrow">ROUTER &amp; SMART CAMERA CHECK</p>
+      <h1>Stop hijacked routers and open smart cameras.</h1>
+      <p class="ah-sub">100% local check for home and office routers, Wi-Fi gateways, and IP cameras. Spot end-of-life firmware, UPnP port abuse, open camera ports, default admin logins, and DNS hijacking with tailored step-by-step lockdown steps.</p>
+    </section>
 
-  <div class="spy-tool">
-    <button type="button" id="wifi-run-btn" class="v3-btn spy-btn" data-i18n="wc.btn">Run Wi-Fi check</button>
-    <p class="spy-note">Inspects external IP, TLS and WebRTC only. Visitor IPs are never stored.</p>
-  </div>
-
-  <section class="spy-apps" aria-labelledby="wc-res-h">
-    <h2 id="wc-res-h" class="v3-sec-h">Connection exposure</h2>
-    <div class="v3-cards spy-cards">
-      <article class="v3-card">
-        <h3>1. External IP &amp; TLS</h3>
-        <p>Live connection details visible to websites.</p>
-        <div id="wifi-net-out" hidden></div>
-      </article>
-      <article class="v3-card">
-        <h3>2. WebRTC Leak Check</h3>
-        <p>Checks for exposed local LAN addresses.</p>
-        <div id="wifi-rtc-out" hidden></div>
-      </article>
-    </div>
-  </section>
-
-  <section class="spy-apps" aria-labelledby="wc-list-h">
-    <div class="v3-card">
-      <div class="sc-check-top">
-        <h2 id="wc-list-h">3. Router Hardening Checklist</h2>
-        <span id="wifi-checklist-progress" class="sc-badge">0 of 7 checked</span>
+    <form class="ah-panel" id="router-check-form" novalidate>
+      <div class="ah-field-grid">
+        <div class="ah-field-full">
+          <label class="ah-label" for="rc-model">Router or smart camera brand &amp; model (optional)</label>
+          <input class="ah-input-rect" id="rc-model" name="model" type="text" list="rc-model-hints" placeholder="e.g. TP-Link Archer C7, Netgear R7000, D-Link DIR-850L, Hikvision, Wyze Cam v1..." autocomplete="off" spellcheck="false">
+          <datalist id="rc-model-hints">
+            <option value="TP-Link Archer C7"></option>
+            <option value="TP-Link TL-WR841N"></option>
+            <option value="Netgear R7000"></option>
+            <option value="Netgear WNR2000"></option>
+            <option value="D-Link DIR-850L"></option>
+            <option value="D-Link DCS-932L"></option>
+            <option value="Linksys WRT54G"></option>
+            <option value="Linksys E1200"></option>
+            <option value="ASUS RT-N66U"></option>
+            <option value="ASUS RT-AC68U"></option>
+            <option value="Hikvision DS-2CD2032"></option>
+            <option value="Foscam FI8910W"></option>
+            <option value="Wyze Cam v1"></option>
+            <option value="Zyxel NAS326"></option>
+          </datalist>
+        </div>
+        <div>
+          <label class="ah-label" for="rc-fw-age">Last firmware update</label>
+          <select class="ah-select" id="rc-fw-age" name="fw_age">
+            <option value="recent">Within last 6 months</option>
+            <option value="year">6 to 12 months ago</option>
+            <option value="two_years">1 to 2 years ago</option>
+            <option value="over_two">Over 2 years ago</option>
+            <option value="unknown" selected>Never updated / Not sure</option>
+          </select>
+        </div>
+        <div>
+          <label class="ah-label" for="rc-wifi-sec">Wi-Fi encryption mode</label>
+          <select class="ah-select" id="rc-wifi-sec" name="wifi_sec">
+            <option value="wpa3">WPA3 or WPA2/WPA3 Mixed</option>
+            <option value="wpa2" selected>WPA2-AES</option>
+            <option value="wep_tkip">WEP or WPA-TKIP</option>
+            <option value="open">Open Wi-Fi (no password) or Not sure</option>
+          </select>
+        </div>
       </div>
-      <ul class="sc-lock-list">
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="admin-pw"><span>Change router admin password; disable remote WAN admin.</span></label></li>
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="wpa3"><span>Enable WPA3-Personal with a long unique passphrase.</span></label></li>
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="wps-off"><span>Turn off WPS PIN setup.</span></label></li>
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="upnp-off"><span>Disable UPnP automatic port forwarding.</span></label></li>
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="guest-net"><span>Move smart-home devices to Guest Wi-Fi.</span></label></li>
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="doh-dns"><span>Enable encrypted DNS-over-HTTPS (1.1.1.1 or Quad9).</span></label></li>
-        <li><label class="sc-lock-row"><input type="checkbox" data-wifi-item="firmware"><span>Update router firmware and enable auto-updates.</span></label></li>
+
+      <p class="ah-subhead">Takeover &amp; exposure checklist (tick any that apply or you have not checked)</p>
+      <div class="ah-checklist">
+        <label class="ah-toggle-item">
+          <input type="checkbox" id="rc-upnp" name="upnp">
+          <span>
+            <span class="ah-toggle-title">UPnP (Universal Plug and Play) is enabled</span>
+            <span class="ah-toggle-desc">Allows any device or malware on your Wi-Fi to silently open inbound ports on your router.</span>
+          </span>
+        </label>
+        <label class="ah-toggle-item">
+          <input type="checkbox" id="rc-wan-admin" name="wan_admin">
+          <span>
+            <span class="ah-toggle-title">Remote WAN management is enabled</span>
+            <span class="ah-toggle-desc">Exposes your router admin login page directly to automated scanners on the internet.</span>
+          </span>
+        </label>
+        <label class="ah-toggle-item">
+          <input type="checkbox" id="rc-default-creds" name="default_creds">
+          <span>
+            <span class="ah-toggle-title">Factory admin login or sticker Wi-Fi password is still in use</span>
+            <span class="ah-toggle-desc">Botnets test default router and camera usernames and passwords within minutes.</span>
+          </span>
+        </label>
+        <label class="ah-toggle-item">
+          <input type="checkbox" id="rc-no-guest" name="no_guest">
+          <span>
+            <span class="ah-toggle-title">Smart cameras or IoT gadgets share your main Wi-Fi</span>
+            <span class="ah-toggle-desc">A single hijacked camera or smart plug can probe laptops, phones, and local drives on the same network.</span>
+          </span>
+        </label>
+        <label class="ah-toggle-item">
+          <input type="checkbox" id="rc-dns" name="dns_check">
+          <span>
+            <span class="ah-toggle-title">Router DNS settings look unfamiliar or were never checked</span>
+            <span class="ah-toggle-desc">Hijacked router DNS silently redirects bank, email, and wallet logins to fake pages.</span>
+          </span>
+        </label>
+        <label class="ah-toggle-item">
+          <input type="checkbox" id="rc-cam-auth" name="cam_auth">
+          <span>
+            <span class="ah-toggle-title">Smart cameras allow remote viewing without 2FA or unique passwords</span>
+            <span class="ah-toggle-desc">Reused passwords and open camera apps lead to live-feed takeover and account hijacking.</span>
+          </span>
+        </label>
+      </div>
+
+      <p class="ah-subhead">Exposed or forwarded ports (select any port you have opened or seen open)</p>
+      <div class="ah-port-chips" id="rc-ports" role="group" aria-label="Exposed ports">
+        <button type="button" class="ah-port-chip" data-port="22" aria-pressed="false">22 &middot; SSH</button>
+        <button type="button" class="ah-port-chip" data-port="23" aria-pressed="false">23 &middot; Telnet</button>
+        <button type="button" class="ah-port-chip" data-port="80" aria-pressed="false">80 &middot; HTTP Admin</button>
+        <button type="button" class="ah-port-chip" data-port="443" aria-pressed="false">443 &middot; HTTPS Admin</button>
+        <button type="button" class="ah-port-chip" data-port="554" aria-pressed="false">554 &middot; RTSP Camera</button>
+        <button type="button" class="ah-port-chip" data-port="8080" aria-pressed="false">8080 &middot; Alt Web/Cam</button>
+        <button type="button" class="ah-port-chip" data-port="3389" aria-pressed="false">3389 &middot; RDP</button>
+      </div>
+
+      <div class="ah-actions-row">
+        <button type="submit" id="rc-submit" class="hv4-btn hv4-btn-white ah-submit">Check Router &amp; Camera Risk</button>
+        <button type="button" id="rc-reset" class="hv4-btn hv4-btn-outline">Reset</button>
+      </div>
+      <p class="ah-note">Check your own router and cameras only. Runs 100% locally in your browser with zero network scanning and zero data sent to any server.</p>
+    </form>
+
+    <div id="rc-out" class="ah-out" role="status" aria-live="polite" hidden></div>
+
+    <section class="ah-section" aria-labelledby="rc-what-h">
+      <h2 id="rc-what-h" class="ah-h2">How attackers take over home &amp; office networks</h2>
+      <p class="ah-section-sub">Most home and small-office breaches start with an unpatched router, an open UPnP port, or a smart camera left on the main Wi-Fi.</p>
+      <ul class="ah-bullets">
+        <li><strong>End-of-Life Routers &amp; Cameras</strong>Older models stop receiving security patches. Attackers scan for known flaws and turn routers into botnet relays.</li>
+        <li><strong>UPnP &amp; Open Camera Ports</strong>Enabled UPnP and forwarded ports like 554 (RTSP), 23 (Telnet), and 3389 (RDP) expose live video streams and local machines directly online.</li>
+        <li><strong>Remote WAN Admin &amp; Default Logins</strong>Leaving the router login reachable from outside or using factory credentials gives attackers full control over your DNS and traffic.</li>
+        <li><strong>Flat Wi-Fi Without IoT Isolation</strong>When smart cameras, TVs, and plugs sit on the same Wi-Fi as work laptops, one compromised gadget exposes every device on the network.</li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  <section class="spy-apps" id="wifi-lockdown-pack" aria-labelledby="wc-buy-h">
-    <h2 id="wc-buy-h" class="v3-sec-h">Home hardening packs</h2>
-    <div class="v3-cards spy-cards">
-      <article class="v3-card v3-pack">
-        <div class="v3-pack-top">
-          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M2.5 9a14 14 0 0 1 19 0M5.5 12.5a9.5 9.5 0 0 1 13 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r=".8"/></svg></div>
-          <span class="v3-price" data-usd="49">$49</span>
-        </div>
-        <h3>Home Wi-Fi Lockdown Kit</h3>
-        <p>Written router, DNS and phone playbook.</p>
-        <div class="v3-pack-btns">
-          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $49 by Card</a>
-          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="49" data-pack="Home Wi-Fi & Device Lockdown Kit" data-tag="WL49">Pay 49 USDC (Solana)</button>
-        </div>
-      </article>
-      <article class="v3-card v3-pack">
-        <div class="v3-pack-top">
-          <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><path d="M12 3l8 3.5v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10v-6L12 3z"/></svg></div>
-          <span class="v3-price" data-usd="99">$99</span>
-        </div>
-        <h3>1-on-1 Lockdown Guide</h3>
-        <p>Tailored written plan for your router.</p>
-        <div class="v3-pack-btns">
-          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $99 by Card</a>
-          <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="99" data-pack="1-on-1 Lockdown Guide" data-tag="LG99">Pay 99 USDC (Solana)</button>
-        </div>
-      </article>
-    </div>
-    <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
-    <div class="sc-swp-panel" data-swp-panel hidden>
-      <div class="sc-swp-head">
-        <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
-        <button type="button" class="btn btn-outline btn-small" data-swp-close>Close</button>
+    <section class="ah-section" id="lockdown" aria-labelledby="rc-fix-h">
+      <h2 id="rc-fix-h" class="ah-h2">Get a hands-on hardening kit or full lockdown</h2>
+      <p class="ah-section-sub">Fixed-price router, Wi-Fi, and account hardening with plain-English steps. Written client consent and no-liability terms apply before any work starts.</p>
+      <div class="ah-grid">
+        <article class="ah-card">
+          <div class="ah-card-head">
+            <h3>Quick Hardening Kit</h3>
+            <span class="ah-price" data-usd="49">$49</span>
+          </div>
+          <p>Tailored router, Wi-Fi, and smart-camera lockdown guide for your exact model: UPnP removal, port closure, guest IoT VLAN setup, and clean DNS.</p>
+          <div class="ah-card-btns">
+            <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/quick-fix-49" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Get Quick Hardening Kit (" data-usd-suffix=")">Get Quick Hardening Kit ($49)</a>
+            <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="49" data-pack="Quick Hardening Kit" data-tag="RF49">Pay 49 USDC (Solana &middot; 0% platform fee)</button>
+          </div>
+        </article>
+        <article class="ah-card">
+          <div class="ah-card-head">
+            <h3>Full Router &amp; Account Lockdown</h3>
+            <span class="ah-price" data-usd="99">$99</span>
+          </div>
+          <p>Complete home or office router hardening plan, smart camera isolation, DNS protection, password manager setup, and 2FA lockdown across key accounts.</p>
+          <div class="ah-card-btns">
+            <a class="hv4-btn hv4-btn-outline" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Order Full Lockdown (" data-usd-suffix=")">Order Full Lockdown ($99)</a>
+            <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="99" data-pack="Full Home/Office Router & Account Lockdown" data-tag="RF99">Pay 99 USDC (Solana &middot; 0% platform fee)</button>
+          </div>
+        </article>
       </div>
-      <p class="sc-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
-      <p class="sc-swp-line"><strong>Amount:</strong> <span data-swp-amt></span></p>
-      <p class="sc-swp-line"><strong>Order Reference (Memo):</strong> <code data-swp-ref></code></p>
-      <p class="sc-swp-line"><strong>Sales SOL Wallet:</strong> <code data-swp-wallet></code></p>
-      <div class="sc-swp-actions">
-        <a class="btn sc-btn-white" data-swp-uri href="#" rel="noopener">Open in Solana wallet</a>
-        <button type="button" class="btn btn-outline" data-swp-copy>Copy USDC payment details</button>
-        <a class="btn btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
+      <p class="ah-pay-note">Card checkout settles in USD via Gumroad. Solana Pay USDC settles directly with 0% platform fee.</p>
+      <div class="ah-swp" data-swp-panel hidden>
+        <div class="ah-swp-head">
+          <h3>Pay with Solana Pay (USDC &middot; 0% platform fee)</h3>
+          <button type="button" class="hv4-btn hv4-btn-outline" data-swp-close>Close</button>
+        </div>
+        <p class="ah-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
+        <p class="ah-swp-line"><strong>Amount:</strong> <span data-swp-amt></span></p>
+        <p class="ah-swp-line"><strong>Order Reference (Memo):</strong> <code data-swp-ref></code></p>
+        <p class="ah-swp-line"><strong>Sales SOL Wallet:</strong> <code data-swp-wallet></code></p>
+        <div class="ah-swp-actions">
+          <a class="hv4-btn hv4-btn-white" data-swp-uri href="#" rel="noopener">Open in Solana wallet</a>
+          <button type="button" class="hv4-btn hv4-btn-outline" data-swp-copy>Copy USDC payment details</button>
+          <a class="hv4-btn hv4-btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
+        </div>
+        <p class="ah-pay-note">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
       </div>
-      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
-    </div>
-  </section>
-  <nav class="v3-linkbar" aria-label="More"><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages" data-i18n="nav.fixes">Fixed-Price Fixes &rarr;</a></nav>
-</div>
+    </section>
+
+    <nav class="ah-linkbar" aria-label="More">
+      <a href="/ai-app-check/">AI-Built App Check &rarr;</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/store-check/">Store Hack Check &rarr;</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/website-scanner/">Website Scanner &rarr;</a>
+      <span aria-hidden="true">&middot;</span>
+      <a href="/tools/">All Tools &rarr;</a>
+    </nav>
+  </div>
 </main>
 <!-- swl:footer:start -->
 <footer class="site-footer">
@@ -161,10 +259,10 @@
       <div class="footer-col">
         <h2>Tools</h2>
         <ul>
-          <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
+          <li><a href="/ai-app-check/">AI App Check</a></li>
+          <li><a href="/store-check/">Store Hack Check</a></li>
           <li><a href="/breach-check/">Email Breach Check</a></li>
-          <li><a href="/device-check/">Device Check (PWA)</a></li>
-          <li><a href="/wifi-check/">Home Wi-Fi Check</a></li>
+          <li><a href="/spyware-check/">NullSpy Spyware Check</a></li>
           <li><a href="/tools/">All Tools</a></li>
         </ul>
       </div>
@@ -191,10 +289,9 @@
 </footer>
 <!-- swl:footer:end -->
 <script src="/assets/sw-register.js" defer></script>
-<script src="/assets/scanner/pay-helper.js?v=w2" defer></script>
-<script src="/assets/scanner/wifi-check.js?v=s1" defer></script>
+<script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
+<script src="/assets/scanner/wifi-check.js?v=ah2" defer></script>
 <script src="/assets/currency.js?v=v3f" defer></script>
-<script src="/assets/i18n.js?v=v3f" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
