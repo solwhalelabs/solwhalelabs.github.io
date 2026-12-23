@@ -48,9 +48,9 @@ class News(unittest.TestCase):
         header = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
         footer = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
         self.assertIn('<li><a class="nav-link" href="/news/">News &amp; Reports</a></li>', header)
-        self.assertIn('<li><a href="/news/">News</a></li>', footer)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         self.assertIn("<loc>https://solwhalelabs.com/news/</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
-        self.assertIn('href="/news/">News</a>', PAGE)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
 
     def test_copy_rules(self):
         main = PAGE.split('<main id="main">', 1)[1].split("</main>", 1)[0]

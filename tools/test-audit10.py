@@ -64,10 +64,13 @@ class Audit10(unittest.TestCase):
 
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
-        follow = f.split("<h2>Follow</h2>", 1)[1].split("</div>", 1)[0]
-        self.assertEqual(re.findall(r'href="([^"]+)"', follow), ["https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://solwhalelabs.hashnode.dev/", "https://solwhalelabs.gumroad.com/", "https://www.upwork.com/freelancers/~016444bac808f108dc", "mailto:hello@solwhalelabs.com"])
+        # 2.0 rebrand (23 Dec): Company column carries GitHub and X; contact email sits under the brand
+        company = f.split("<h2>Company</h2>", 1)[1].split("</div>", 1)[0]
+        for h in ("/about/", "/news/", "/contact/", "https://github.com/solwhalelabs", "https://x.com/solwhalelabs"):
+            self.assertIn('href="%s"' % h, company)
+        self.assertIn('href="mailto:hello@solwhalelabs.com"', f)
         self.assertNotIn(REDDIT, f)
-        self.assertIn("Internet security tools, authorized business defense, and fixed-price website hardening.", f)
+        self.assertIn("Internet security tools, authorised business defence, and fixed-price website hardening.", f)
         c = (ROOT / "contact" / "index.html").read_text()
         for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", 'href="https://github.com/solwhalelabs"'):
             self.assertIn(s, c)
@@ -160,7 +163,7 @@ class Audit10(unittest.TestCase):
 
     def test_sweeper_leads(self):
         h = (ROOT / "_partials" / "header.html").read_text()
-        self.assertIn('<a class="btn btn-light nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
+        self.assertIn('<a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
         self.assertIn('"description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned."', (ROOT / "manifest.webmanifest").read_text())
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Security &amp; web check tools. No account needed.</h1>", t)

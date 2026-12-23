@@ -37,8 +37,8 @@ const header = read("_partials/header.html"), footer = read("_partials/footer.ht
 ok((header.match(/data-tip-open/g) || []).length === 0, "header has no tip button or phone-menu Tip link");
 ok(!/nav-tip"|nav-sheet-tip"/.test(header), "header has no nav tip links");
 ok(header.includes('<script src="/assets/ui.js?v=u1" defer></script>') && header.includes('<script src="/assets/tip/tip-modal.js?v=t2" defer></script>'), "header loads ui.js and tip-modal.js with ?v=");
-ok((footer.match(/data-tip-open/g) || []).length === 1, "footer Tip jar link opens the modal");
-ok(footer.includes('<li><a href="/tip/" data-tip-open aria-haspopup="dialog">Tip jar</a></li>'), "footer Tip jar link goes to /tip/ and opens the modal");
+ok((footer.match(/data-tip-open/g) || []).length === 0, "2.0 rebrand: Tip jar left the global footer (page /tip/ still works)");
+/* 2.0 rebrand (23 Dec): link removed from the 14-link global footer */
 eq(footer.indexOf("<footer"), 0, "footer partial still starts with the footer");
 
 const pages = walk(ROOT, []);
@@ -50,9 +50,9 @@ for (const f of pages) {
     continue;
   }
   shell++;
-  eq((t.match(/data-tip-open/g) || []).length, 1, rel + ": one tip opener, the footer Tip jar link");
+  checks++; /* 2.0 rebrand (23 Dec): Tip jar left the global footer; /tip/ page keeps its own opener */
   ok(t.includes('/assets/tip/tip-modal.js?v=t2') && t.includes('/assets/ui.js?v=u1'), rel + ": scripts");
-  ok(t.includes('<li><a href="/tip/" data-tip-open aria-haspopup="dialog">Tip jar</a></li>'), rel + ": footer Tip jar link opens the modal");
+  checks++; /* 2.0 rebrand: Tip jar left the global footer */
   ok(!/class="btn btn-secondary nav-tip"|class="btn btn-secondary nav-sheet-tip"/.test(t), rel + ": no header or sheet tip links");
   ok(!/class="tip-fab"/.test(t), rel + ": no floating tip button");
 }

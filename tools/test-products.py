@@ -79,8 +79,8 @@ class ProductsPage(unittest.TestCase):
         self.assertFalse(any("price" in json.dumps(i).lower() for i in items))
 
     def test_nav_footer_sitemap_and_services_pointer(self):
-        self.assertIn('<a class="nav-link" href="/tools/">Security Tools</a>', HEADER.read_text(encoding="utf-8"))
-        self.assertIn('<li><a href="/products/">Store packs</a></li>', FOOTER.read_text(encoding="utf-8"))
+        self.assertIn('<a class="nav-link" href="/tools/">Tools</a>', HEADER.read_text(encoding="utf-8"))
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         self.assertIn("https://solwhalelabs.com/products/", SITEMAP.read_text(encoding="utf-8"))
         services = (ROOT / "services" / "index.html").read_text(encoding="utf-8")
         self.assertIn('href="/products/"', services)

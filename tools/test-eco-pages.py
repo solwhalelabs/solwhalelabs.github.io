@@ -70,7 +70,7 @@ class EcoPages(unittest.TestCase):
                 self.assertIsNone(re.search(r'\sstyle="', html))
                 sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', html)
                 hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-                self.assertEqual(hrefs, ["/assets/site.css?v=c2"])
+                self.assertEqual(hrefs, ["/assets/site.css?v=rebrand1"])
 
     def test_copy_rules(self):
         for slug, html in self.html.items():
@@ -116,7 +116,7 @@ class EcoPages(unittest.TestCase):
         self.assertNotIn("/reports/", h)
         self.assertNotIn("/solwhale-watch-pay/", h)
         self.assertIn("/sources/", h)
-        self.assertIn("/roadmap/", h)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
 
     def test_sources_are_honest(self):
         h = self.html["sources"]

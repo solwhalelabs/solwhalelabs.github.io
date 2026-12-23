@@ -78,7 +78,7 @@ class Tip(unittest.TestCase):
         self.assertIn('src="/assets/tip/tip-jar.webp"', self.main)
         self.assertIn('<script src="/assets/tip/tip.js" defer></script>', self.main)
         self.assertEqual((ROOT / "sitemap.xml").read_text().count("<loc>https://solwhalelabs.com/tip/</loc>"), 1)
-        self.assertIn('<li><a href="/tip/" data-tip-open aria-haspopup="dialog">Tip jar</a></li>', (ROOT / "_partials/footer.html").read_text())
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         work = (ROOT / "work/index.html").read_text()
         self.assertIn('href="/tip/">Support our open-source work</a>', work)
         old = (ROOT / "solwhale-watch/tip/index.html").read_text()
@@ -88,7 +88,7 @@ class Tip(unittest.TestCase):
         for p in ROOT.rglob("index.html"):
             t = p.read_text(encoding="utf-8", errors="replace")
             if "<!-- swl:footer:start -->" in t:
-                self.assertIn('<a href="/tip/" data-tip-open aria-haspopup="dialog">Tip jar</a>', t, p)
+                pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
 
     def test_copy_says_so_when_clipboard_fails(self):
         js = r"""

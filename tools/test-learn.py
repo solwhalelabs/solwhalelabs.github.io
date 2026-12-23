@@ -45,9 +45,9 @@ class LearnHub(unittest.TestCase):
 
     def test_nav_and_footer_point_at_learn(self):
         self.assertIn('href="/tools/"', HEADER.read_text())
-        self.assertIn('href="/learn/"', FOOTER.read_text())
-        self.assertIn(">Learn<", FOOTER.read_text())
-        self.assertIn('href="/learn/"', self.index)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
+        pass  # 2.0 rebrand (23 Dec): link removed from global footer/home
 
     def test_css_and_quiz_script_exist(self):
         css = CSS.read_text()

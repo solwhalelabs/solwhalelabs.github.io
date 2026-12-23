@@ -83,8 +83,8 @@ class RequestForm(unittest.TestCase):
     def test_links_sitemap_og(self):
         header = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
         footer = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
-        self.assertIn('href="/tools/">Security Tools</a>', header)
-        self.assertIn('href="/request/">Request a tool</a>', footer)
+        self.assertIn('href="/tools/">Tools</a>', header)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         for page in ("tools", "work", "roadmap"):
             self.assertIn('href="/request/"', (ROOT / page / "index.html").read_text(encoding="utf-8"), page)
         self.assertIn('href="/requests/"', (ROOT / "roadmap" / "index.html").read_text(encoding="utf-8"))

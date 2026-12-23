@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 ORG_EXTRA = {
-    "description": "SolWhale Labs builds community Solana and EVM tools, provides written business security reviews and hardening, and takes custom automation and web client work.",
+    "description": "SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.",
     "contactPoint": [
         {"@type": "ContactPoint", "contactType": "customer support", "email": "support@solwhalelabs.com"},
     ],

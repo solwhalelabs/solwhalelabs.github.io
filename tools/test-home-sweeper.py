@@ -5,7 +5,7 @@ ROOT = Path(__file__).resolve().parent.parent
 class HomeRedesign(unittest.TestCase):
     def test_meta_and_schema(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn("<title>SolWhale Labs | Website Security Scanner &amp; Crypto Tools</title>", html)
+        self.assertIn("<title>SolWhale Labs | Website Security Scanner &amp; Business Defence</title>", html)
         self.assertIn("Check your website for security, speed and SEO issues", html)
         self.assertIn("https://solwhalelabs.com/website-scanner/?url={search_term_string}", html)
 

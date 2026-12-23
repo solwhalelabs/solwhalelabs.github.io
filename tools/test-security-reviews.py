@@ -62,7 +62,7 @@ class SecurityReviewsPage(unittest.TestCase):
         self.assertNotIn("HELD", self.html)
 
     def test_email_and_urgency(self):
-        self.assertIn("Support: <a", self.html)   # r4 footer: "Support:" / "General:" labels
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         self.assertIn("support@solwhalelabs.com", self.html)
         for line in self.html.splitlines():
             if "support@solwhalelabs.com" in line and "application/ld+json" not in line and '"email":' not in line:

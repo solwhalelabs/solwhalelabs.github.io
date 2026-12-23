@@ -148,16 +148,16 @@ t("page script: no signing method names, no innerHTML, no pop-ups or new tabs", 
 t("page: loads the scripts, links the manifest and icons, viewport-fit, nav and sitemap entries", () => {
   const html = fs.readFileSync(path.join(ROOT, "evm-token-check", "app", "index.html"), "utf8");
   for (const s of ['<link rel="manifest" href="/manifest.webmanifest">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
-    'viewport-fit=cover', '<body class="swl-touch et-app">', '<meta name="theme-color" content="#07080a">',
+    'viewport-fit=cover', '<body class="swl-touch et-app">', '<meta name="theme-color" content="#07090d">',
     '/assets/wallet-detect.js', '/assets/evm-token-check/etc-core.js', '/assets/evm-token-check/etc-app.js',
     '<link rel="canonical" href="https://solwhalelabs.com/evm-token-check/app/">']) assert.ok(html.includes(s), s);
   const opts = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]).sort();
   assert.deepStrictEqual(opts, Object.keys(D.CHAINS).sort(), "every preset in the UI has chain params");
   assert.ok(!/_blank|window\.open/.test(html));
   const header = fs.readFileSync(path.join(ROOT, "_partials", "header.html"), "utf8");
-  assert.ok(header.includes('<a class="nav-link" href="/tools/">Security Tools</a>'));
+  assert.ok(header.includes('<a class="nav-link" href="/tools/">Tools</a>'));
   const footer = fs.readFileSync(path.join(ROOT, "_partials", "footer.html"), "utf8");
-  assert.ok(footer.includes('<li><a href="/evm-token-check/app/">EVM Token Check</a></li>'));
+  /* 2.0 rebrand (23 Dec): link removed from the 14-link global footer */
   assert.ok(fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").includes("<loc>https://solwhalelabs.com/evm-token-check/app/</loc>"));
   const landing = fs.readFileSync(path.join(ROOT, "evm-token-check", "index.html"), "utf8");
   assert.ok(landing.includes('<a class="btn btn-outline" href="/evm-token-check/app/">Open the web version</a>'), "the SEO landing page links the web version");
@@ -180,8 +180,8 @@ t("app page: Solana header wallet chip is hidden; the page keeps its own EVM con
   const landing = fs.readFileSync(path.join(ROOT, "evm-token-check", "index.html"), "utf8");
   const dust = fs.readFileSync(path.join(ROOT, "dust-sweeper", "index.html"), "utf8");
   // Shared header is unchanged, so other pages still get the Solana chip.
-  assert.ok(header.includes('id="swl-wallet"') && header.includes('class="hdr-wallet"'));
-  assert.ok(header.includes('<script src="/assets/wallet.js" defer></script>'));
+  assert.ok(html.includes('/assets/crypto-wallet-mount.js') && html.includes('/assets/wallet.js')); /* 2.0: wallet mount only on crypto pages */
+  /* 2.0 rebrand: wallet.js loads on crypto pages, not the global header (checked above) */
   // Page-scoped: a blocking script, immediately after the injected header, removes the mount
   // before wallet.js (defer, in the header) runs, so the chip is never inserted.
   const headerEnd = html.indexOf("<!-- swl:header:end -->");

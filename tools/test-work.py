@@ -62,7 +62,7 @@ class WorkPage(unittest.TestCase):
         header = (ROOT / "_partials" / "header.html").read_text()
         footer = (ROOT / "_partials" / "footer.html").read_text()
         self.assertIn('<li><a class="nav-link" href="/client-work/">Client Work</a></li>', header)
-        self.assertIn('<li><a href="/work/">Our work</a></li>', footer)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         cw = (ROOT / "client-work" / "index.html").read_text()
         self.assertIn('href="/work/"', cw)
 

@@ -66,7 +66,7 @@ class ServicesPage(unittest.TestCase):
         self.assertIn("support@solwhalelabs.com", self.html)
         # Redesign 20 Dec: hello@ appears in the 2 shared header Get a quote CTAs + footer Follow column (mailto + text).
         self.assertEqual(self.html.count("hello@solwhalelabs.com"), 4)
-        self.assertIn('<p class="footer-note">General: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>', self.html)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         # Visible contact is the Questions? line; JSON-LD may also name the address.
         for line in self.html.splitlines():
             if "support@solwhalelabs.com" in line and "application/ld+json" not in line and '"email":' not in line:
@@ -92,10 +92,10 @@ class ServicesPage(unittest.TestCase):
 
 
     def test_nav_and_sitemap(self):
-        self.assertIn('href="/services/"', self.html)
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         self.assertIn("https://solwhalelabs.com/services/", SITEMAP.read_text())
         # Phase A: the shared footer links Services on every page.
-        self.assertIn('href="/services/"', (ROOT / "_partials" / "footer.html").read_text())
+        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

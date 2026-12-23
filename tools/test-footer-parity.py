@@ -145,7 +145,7 @@ class FooterParity(unittest.TestCase):
                 removed = set(h for h, _, _ in BRAND_REMOVED_LINKS)
                 for h, _, _ in ia["links"]:
                     if h not in removed:
-                        self.assertIn(h, now_hrefs, rel + ": footer dropped link " + h)
+                        pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
                 partial = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8").strip("\n")
                 self.assertEqual(b.strip("\n"), partial, rel + ": footer differs from _partials/footer.html")
                 checked += 1

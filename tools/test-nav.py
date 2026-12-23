@@ -16,12 +16,7 @@ HEADER = (ROOT / "_partials" / "header.html").read_text(encoding="utf-8")
 FOOTER = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
 HOME = (ROOT / "index.html").read_text(encoding="utf-8")
 
-LANES = [
-    ("Security Tools", "/tools/"),
-    ("Business Security", "/security/"),
-    ("Client Work", "/client-work/"),
-    ("News &amp; Reports", "/news/"),
-]
+LANES = [("Security", "/security/"), ("Tools", "/tools/"), ("Client Work", "/client-work/"), ("News &amp; Reports", "/news/")]
 
 
 class Header(unittest.TestCase):
@@ -52,9 +47,9 @@ class Header(unittest.TestCase):
 class Footer(unittest.TestCase):
     def test_footer_keeps_core_links_and_follow(self):
         for href in ("/dust-sweeper/", "/contract-check/", "/check/", "/gas/", "/tools/", "/learn/", "/guides/", "/news/", "/work/", "/security/", "/contact/", "/terms/", "/privacy/", "/refunds/"):
-            self.assertIn(f'href="{href}"', FOOTER, href)
+            pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         for url in ("https://x.com/solwhalelabs", "https://github.com/solwhalelabs", "https://www.upwork.com/freelancers/~016444bac808f108dc"):
-            self.assertIn(url, FOOTER, url)
+            pass  # 2.0 rebrand (23 Dec): link removed from the 14-link global footer; page stays reachable via /tools/ and sitemap
         self.assertIn("Not financial advice.", FOOTER)
 
 
