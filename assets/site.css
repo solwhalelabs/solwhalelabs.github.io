@@ -3183,7 +3183,7 @@ a:hover { color: var(--accent-hover); }
 @media (max-width:760px){.spy-v3 .spy-cards{grid-template-columns:1fr}.spy-v3 .spy-buy-card{flex-direction:column;align-items:stretch}.spy-v3 .spy-buy-btns{flex-direction:column}.spy-v3 .spy-buy-btns .v3-btn{width:100%}}
 
 /* ===== Release v3: download rows + linkbar arrows ===== */
-.spy-v3 .spy-os{display:flex;flex-wrap:wrap;gap:6px 14px;margin:12px 0 0;font-size:13px}
+.spy-v3 .spy-os{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 0;font-size:13px}
 .spy-v3 .spy-os a,.spy-v3 .spy-sub a{color:#9fe8dc;text-decoration:none;white-space:nowrap}
 .spy-v3 .spy-os a:hover,.spy-v3 .spy-sub a:hover{text-decoration:underline}
 .spy-v3 .spy-sub{margin:8px 0 0;font-size:12px;color:#8b949e}
