@@ -185,7 +185,7 @@
       });
       steps.push({
         label: "Update firmware immediately",
-        text: "Open your router admin page (usually 192.168.1.1 or 192.168.0.1) and camera companion app, install the latest official firmware, and turn on auto-updates."
+        text: "Open your router admin page (often 192.168.1.1 or 192.168.0.1) and camera companion app, install the latest official firmware, and turn on auto-updates."
       });
     } else if (st.fwAge === "unknown") {
       items.push({
