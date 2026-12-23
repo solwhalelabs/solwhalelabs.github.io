@@ -162,5 +162,5 @@
   });
   updateProgress();
 
-  if (window.SWLPay) window.SWLPay.wireButtons(document, function () { return "home-wifi"; });
+  if (window.SWLPay) {
 })();
