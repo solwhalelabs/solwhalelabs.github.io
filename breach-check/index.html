@@ -9,7 +9,7 @@
 <title>Check If Your Email Was Breached | SolWhale Labs</title>
 <meta name="description" content="Check if your email was breached in known data leaks. Instant lookup, no account needed. See what leaked and the steps to secure your accounts right away.">
 <link rel="canonical" href="https://solwhalelabs.com/breach-check/">
-<meta name="theme-color" content="#07090d">
+<meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Check If Your Email Was Breached | SolWhale Labs">
@@ -31,53 +31,63 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
+<link rel="stylesheet" href="/assets/home-v4.css?v=v4">
+<link rel="stylesheet" href="/assets/breach-check.css?v=bc4">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/breach-check/#app","name":"SolWhale Labs Email Breach Check","url":"https://solwhalelabs.com/breach-check/","description":"Check whether your own email address appears in known data breaches.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Email Breach Check","item":"https://solwhalelabs.com/breach-check/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I check if my email was breached?","acceptedAnswer":{"@type":"Answer","text":"Enter your own email address in the lookup box to check whether it appears in known published data breaches. No account is required."}},{"@type":"Question","name":"What should I do if my email appears in a breach?","acceptedAnswer":{"@type":"Answer","text":"Change the password on that account and anywhere you reused it, turn on two-factor authentication, and watch for phishing emails."}},{"@type":"Question","name":"Does this store my email address?","acceptedAnswer":{"@type":"Answer","text":"No account is created and no email list is stored. Check only email addresses you own or are authorised to check."}}]}]}</script>
 </head>
-<body class="home-no-wallet home-v3 spy-v3">
+<body class="home-v4 bc-page">
 <a class="skip" href="#main">Skip to main content</a>
-<header class="site-header v3-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-    <nav class="v3-nav" aria-label="Main"><a href="/tools/" data-i18n="nav.tools">Tools</a><a href="/security/#packages" data-i18n="nav.pricing">Pricing</a></nav>
+<header class="hv4-header" id="top">
+  <div class="hv4-wrap hv4-header-inner">
+    <a class="hv4-brand" href="/">
+      <svg class="hv4-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>SolWhale Labs</span>
+    </a>
+    <nav class="hv4-nav" aria-label="Primary">
+      <a class="hv4-hide-xs" href="/tools/">Tools</a>
+      <a class="hv4-only-desktop" href="/nullspy/">NullSpy</a>
+      <a href="/security/#packages">Pricing</a>
+      <a class="hv4-signin" href="/login/">Sign in</a>
+    </nav>
   </div>
 </header>
-<main id="main" class="v3-main" data-mode="personal">
-<div class="v3-glow" aria-hidden="true"></div>
-<div class="wrap v3-wrap">
-  <section class="v3-hero spy-hero">
-    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><circle cx="8" cy="14" r="4"/><path d="M11 11l8-8M16 6l2 2M14 8l2 2"/></svg></div>
-    <h1 data-i18n="bc.h1">Breach Check.</h1>
-    <p class="v3-sub" data-i18n="bc.sub">Check if your email appeared in data breaches.</p>
-  </section>
+<main id="main" class="bc-main">
+  <div class="hv4-wrap bc-wrap">
+    <section class="bc-hero">
+      <p class="hv4-eyebrow">EMAIL BREACH CHECK</p>
+      <h1 data-i18n="bc.h1">Breach Check.</h1>
+      <p class="bc-sub" data-i18n="bc.sub">Check if your email appeared in data breaches.</p>
+    </section>
 
-  <form class="sc-form spy-tool" id="breach-email-form" novalidate>
-    <label class="sr-only" for="breach-email-input">Email address</label>
-    <input id="breach-email-input" type="email" placeholder="you@example.com" autocomplete="off" required>
-    <button id="breach-email-btn" class="v3-btn spy-btn" type="submit" data-i18n="bc.btn">Check email</button>
-    <p class="spy-note">Check your own email only. Sent to XposedOrNot; never logged or stored.</p>
-    <div id="breach-email-out" class="sc-callout" hidden></div>
-  </form>
+    <form class="bc-form" id="breach-email-form" novalidate>
+      <label class="bc-label" for="breach-email-input">Email address</label>
+      <div class="bc-row">
+        <input class="bc-input" id="breach-email-input" name="email" type="email" inputmode="email" placeholder="you@example.com" autocomplete="off" autocapitalize="off" spellcheck="false" required>
+        <button id="breach-email-btn" class="hv4-btn hv4-btn-white bc-submit" type="submit" data-i18n="bc.btn">Check email</button>
+      </div>
+      <p class="bc-note">Check your own email only. The lookup asks the XposedOrNot and LeakCheck breach indexes through SolWhale Labs; your address is never logged or stored.</p>
+    </form>
 
-  <section class="spy-apps" aria-labelledby="bc-next-h">
-    <h2 id="bc-next-h" class="v3-sec-h">Next checks</h2>
-    <div class="v3-cards spy-cards">
-      <article class="v3-card">
-        <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="3" y="4" width="13" height="10" rx="1.5"/><path d="M6 18h7"/><rect x="15" y="9" width="6" height="11" rx="1.5"/></svg></div>
-        <h3>Device Check</h3>
-        <p>Spot browser, WebRTC and device exposure.</p>
-        <a class="v3-btn" href="/device-check/">Open Device Check</a>
-      </article>
-      <article class="v3-card">
-        <div class="v3-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><circle cx="12" cy="10" r="2.6"/></svg></div>
-        <h3>NullSpy App</h3>
-        <p>Offline Android and desktop spyware scanner.</p>
-        <a class="v3-btn" href="/nullspy/">Open NullSpy App</a>
-      </article>
-    </div>
-  </section>
-  <nav class="v3-linkbar" aria-label="More"><a href="/spyware-check/">Check Phone for Spyware &rarr;</a><span aria-hidden="true">&middot;</span><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages" data-i18n="nav.fixes">Fixed-Price Fixes &rarr;</a></nav>
-</div>
+    <div id="breach-email-out" class="bc-out" role="status" aria-live="polite" hidden></div>
+
+    <section class="bc-next" aria-labelledby="bc-next-h">
+      <h2 id="bc-next-h" class="bc-h2">Next checks</h2>
+      <div class="bc-cards">
+        <article class="bc-card">
+          <h3>Device Check</h3>
+          <p>Spot browser, WebRTC and device exposure.</p>
+          <a class="hv4-btn hv4-btn-outline" href="/device-check/">Open Device Check</a>
+        </article>
+        <article class="bc-card">
+          <h3>NullSpy App</h3>
+          <p>Offline Android and desktop spyware scanner.</p>
+          <a class="hv4-btn hv4-btn-outline" href="/nullspy/">Open NullSpy App</a>
+        </article>
+      </div>
+    </section>
+    <nav class="bc-linkbar" aria-label="More"><a href="/spyware-check/">Check Phone for Spyware &rarr;</a><span aria-hidden="true">&middot;</span><a href="/tools/">All Tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/security/#packages">Fixed-Price Fixes &rarr;</a></nav>
+  </div>
 </main>
 <!-- swl:footer:start -->
 <footer class="site-footer">
@@ -132,7 +142,7 @@
 </footer>
 <!-- swl:footer:end -->
 <script src="/assets/sw-register.js" defer></script>
-<script src="/assets/scanner/breach-check.js?v=s2" defer></script>
+<script src="/assets/scanner/breach-check.js?v=bc4" defer></script>
 <script src="/assets/currency.js?v=v3f" defer></script>
 <script src="/assets/i18n.js?v=v3f" defer></script>
 <!-- swl:analytics:start -->
