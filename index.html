@@ -32,7 +32,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
-<link rel="stylesheet" href="/assets/home-search.css?v=hs2">
+<link rel="stylesheet" href="/assets/home-search.css?v=hs3">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebSite","@id":"https://solwhalelabs.com/#website","url":"https://solwhalelabs.com/","name":"SolWhale Labs","publisher":{"@id":"https://solwhalelabs.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://solwhalelabs.com/website-scanner/?url={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
 <body class="home-v4 hs-body">
@@ -135,12 +135,32 @@
   </dialog>
 </main>
 
+<!-- swl:footer:start -->
 <footer class="hs-footer">
-  <a class="hs-play" href="/nullspy/">NullSpy App — Coming soon on Google Play <span aria-hidden="true">&rarr;</span></a>
-  <p class="hs-copy">&copy; 2026 SolWhale Labs.</p>
+  <div class="hs-foot-inner">
+    <nav class="hs-foot-links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/services/">Services</a>
+      <a href="/about/">About</a>
+      <a href="/news/">News &amp; Reports</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a>
+      <a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a>
+    </nav>
+    <a class="hs-play" href="/nullspy/">NullSpy App — Coming soon on Google Play <span aria-hidden="true">&rarr;</span></a>
+    <div class="hs-foot-bottom">
+      <p class="hs-copy">&copy; 2026 SolWhale Labs.</p>
+      <nav class="hs-foot-legal" aria-label="Legal">
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </nav>
+    </div>
+  </div>
   <button type="button" class="btn btn-secondary btn-small install-app hs-install" data-install hidden>Install app</button>
   <p class="install-hint" data-install-hint hidden>To add this site to your Home Screen, tap Share, then Add to Home Screen.</p>
 </footer>
+<!-- swl:footer:end -->
 
 <script src="/assets/home-search.js?v=hs2" defer></script>
 <script src="/assets/sw-register.js" defer></script>
