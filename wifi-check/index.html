@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Home &amp; Office Router &amp; Smart Camera Check | SolWhale Labs</title>
 <meta name="description" content="Local router and smart camera takeover check. Catch end-of-life firmware, UPnP abuse, open camera streams, default logins and DNS hijacking.">
@@ -32,7 +32,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
-<link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah2">
+<link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah3">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/wifi-check/#app","name":"SolWhale Labs Home & Office Router & Smart Camera Check","url":"https://solwhalelabs.com/wifi-check/","description":"Client-side router and smart camera takeover risk checker for end-of-life firmware, UPnP port forwarding, remote WAN admin, exposed ports, default logins, and DNS hijacking.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Protection","item":"https://solwhalelabs.com/services/"},{"@type":"ListItem","position":3,"name":"Router & Smart Camera Check","item":"https://solwhalelabs.com/wifi-check/"}]}]}</script>
 <link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
 </head>
@@ -60,6 +60,44 @@
       <p class="ah-sub">100% local check for home and office routers, Wi-Fi gateways, and IP cameras. Spot end-of-life firmware, UPnP port abuse, open camera ports, default admin logins, and DNS hijacking with tailored step-by-step lockdown steps.</p>
     </section>
 
+    <section class="ah-panel wc-live" aria-labelledby="wc-live-h">
+      <h2 id="wc-live-h" class="wc-h">Scan nearby devices</h2>
+      <p class="wc-sub">Pick a Bluetooth device to see what it is.</p>
+      <button type="button" id="wc-bt-scan" class="hv4-btn hv4-btn-white wc-scan-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 7.5 17 16.5 12 21V3l5 4.5L7 16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Scan nearby Bluetooth devices</span>
+      </button>
+      <p id="wc-bt-unsupported" class="wc-note" hidden>Bluetooth scanning works in Chrome on Android or desktop. On iPhone, use Room Sweep in the SolWhale Android app.</p>
+      <p id="wc-bt-status" class="wc-note" role="status" aria-live="polite"></p>
+      <div id="wc-bt-result" class="wc-result" hidden></div>
+
+      <div id="wc-bt-listwrap" class="wc-listwrap" hidden>
+        <div class="wc-listhead">
+          <h3>Detected nearby Bluetooth devices</h3>
+          <button type="button" id="wc-bt-clear" class="wc-clear">Clear</button>
+        </div>
+        <ul id="wc-bt-list" class="wc-list"></ul>
+      </div>
+
+      <div class="wc-router">
+        <p class="wc-label">Open your router settings</p>
+        <div class="wc-pills">
+          <a class="wc-pill" href="http://192.168.1.1" target="_blank" rel="noopener noreferrer">192.168.1.1</a>
+          <a class="wc-pill" href="http://192.168.0.1" target="_blank" rel="noopener noreferrer">192.168.0.1</a>
+          <a class="wc-pill" href="http://192.168.1.254" target="_blank" rel="noopener noreferrer">192.168.1.254</a>
+          <a class="wc-pill" href="http://10.0.0.1" target="_blank" rel="noopener noreferrer">10.0.0.1</a>
+        </div>
+        <p class="wc-note">Only opens on the Wi-Fi that router runs.</p>
+      </div>
+
+      <a class="wc-app" href="https://play.google.com/apps/internaltest/4699965011028422435" target="_blank" rel="noopener noreferrer">
+        <span class="wc-app-text"><strong>Full Wi-Fi &amp; hidden-camera sweep</strong><span>Browsers can&rsquo;t scan your local Wi-Fi. Room Sweep in the SolWhale Android app can.</span></span>
+        <span class="wc-chev" aria-hidden="true">&rsaquo;</span>
+      </a>
+    </section>
+
+    <details class="wc-manual" id="wc-manual">
+      <summary>Check a specific router or camera model manually<span class="wc-chev" aria-hidden="true">&rsaquo;</span></summary>
     <form class="ah-panel" id="router-check-form" novalidate>
       <div class="ah-field-grid">
         <div class="ah-field-full">
@@ -168,6 +206,7 @@
     </form>
 
     <div id="rc-out" class="ah-out" role="status" aria-live="polite" hidden></div>
+    </details>
 
     <section class="ah-section" aria-labelledby="rc-what-h">
       <h2 id="rc-what-h" class="ah-h2">How attackers take over home &amp; office networks</h2>
@@ -297,7 +336,7 @@
 <!-- swl:footer:end -->
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
-<script src="/assets/scanner/wifi-check.js?v=ah2" defer></script>
+<script src="/assets/scanner/wifi-check.js?v=ah3" defer></script>
 <script src="/assets/currency.js?v=v3f" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->

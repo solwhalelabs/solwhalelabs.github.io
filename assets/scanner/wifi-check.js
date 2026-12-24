@@ -515,3 +515,192 @@
     runCheck();
   }
 })();
+
+/* Live nearby Bluetooth device check (Web Bluetooth). Runs fully in the browser. */
+(function () {
+  "use strict";
+
+  var scanBtn = document.getElementById("wc-bt-scan");
+  if (!scanBtn) return;
+  var unsupportedEl = document.getElementById("wc-bt-unsupported");
+  var statusEl = document.getElementById("wc-bt-status");
+  var resultEl = document.getElementById("wc-bt-result");
+  var listWrap = document.getElementById("wc-bt-listwrap");
+  var listEl = document.getElementById("wc-bt-list");
+  var clearBtn = document.getElementById("wc-bt-clear");
+
+  var detected = [];
+
+  var RULES = [
+    { kind: "camera", label: "Smart camera", re: /\bwyze|hikvision|hik[-_ ]??connect|reolink|ring\b|blink\b|arlo\b|tapo|\bezviz|foscam|imou|eufy[-_ ]?(cam|indoor|solo)|yi[-_ ]?cam|nest[-_ ]?cam|vstarcam|wansview|\bdvr\b|\bnvr\b|\bipcam|\bipc[-_]|camera|\bcam[-_ ]?\d/i,
+      steps: ["Make sure you recognise and own this camera.", "Change its app password and turn on two-factor sign-in.", "Update its firmware and move it onto a guest Wi-Fi network."] },
+    { kind: "tracker", label: "Bluetooth tracker", re: /airtag|tile\b|\btile[-_ ]|smarttag|smart[-_ ]tag|chipolo|pebblebee|findmy|find[-_ ]my/i,
+      steps: ["Check whether this tracker belongs to you or someone you are with.", "On Android, open Google's unknown tracker alerts; on iPhone, watch for an unknown AirTag alert.", "If it is unknown and keeps appearing near you, move somewhere busy and contact local police."] },
+    { kind: "iot", label: "Smart home device", re: /tuya|smartlife|smart[-_ ]life|espressif|esp32|esp[-_]?32|esp[-_]?[0-9a-f]{4,}|sonoff|shelly|govee|tasmota/i,
+      steps: ["Match it to a smart plug, bulb, or gadget you set up.", "Update its firmware and change any default password.", "Keep smart gadgets on a guest Wi-Fi network away from laptops and phones."] },
+    { kind: "audio", label: "Audio or wearable", re: /airpods|buds|headphone|headset|speaker|\bjbl\b|\bbose\b|soundcore|watch|band\b|\bmi band/i,
+      steps: ["Usually headphones, speakers, or watches nearby.", "No action needed if you recognise it."] },
+    { kind: "computer", label: "Phone, computer, or accessory", re: /iphone|ipad|macbook|galaxy|pixel|keyboard|mouse|logitech|printer|tv\b|chromecast|fire[-_ ]?tv|roku/i,
+      steps: ["Usually a nearby phone, laptop, TV, or accessory.", "No action needed if you recognise it."] }
+  ];
+
+  function classify(name) {
+    var n = (name || "").trim();
+    if (!n) {
+      return { kind: "unnamed", label: "Unnamed Bluetooth beacon", steps: ["Many phones, watches, and earbuds hide their name to protect you, so unnamed is common.", "If an unnamed device stays close while you move between places, check your phone's unknown tracker alerts.", "In a hotel or rental, look for a camera or gadget you did not expect nearby."] };
+    }
+    for (var i = 0; i < RULES.length; i++) {
+      if (RULES[i].re.test(n)) return RULES[i];
+    }
+    return { kind: "other", label: "Other Bluetooth device", steps: ["Check if this matches a device you own.", "If you do not recognise it and it stays close over time, check your phone's unknown tracker alerts."] };
+  }
+
+  function setStatus(msg) { if (statusEl) statusEl.textContent = msg || ""; }
+
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text != null) e.textContent = text;
+    return e;
+  }
+
+  function shortId(id) {
+    if (!id) return "";
+    return id.length > 14 ? id.slice(0, 6) + "…" + id.slice(-4) : id;
+  }
+
+  function decodeText(dv) {
+    try { return new TextDecoder("utf-8").decode(dv).replace(/\0+$/, "").trim(); } catch (e) { return ""; }
+  }
+
+  function readChar(server, service, characteristic, asText) {
+    return server.getPrimaryService(service).then(function (svc) {
+      return svc.getCharacteristic(characteristic);
+    }).then(function (ch) {
+      return ch.readValue();
+    }).then(function (dv) {
+      return asText ? decodeText(dv) : String(dv.getUint8(0));
+    }).catch(function () { return ""; });
+  }
+
+  function readGatt(device) {
+    var info = { connected: false, manufacturer: "", model: "", battery: "" };
+    if (!device.gatt || typeof device.gatt.connect !== "function") return Promise.resolve(info);
+    var server = null;
+    return device.gatt.connect().then(function (s) {
+      server = s;
+      info.connected = true;
+      return readChar(server, "device_information", "manufacturer_name_string", true);
+    }).then(function (m) {
+      info.manufacturer = m;
+      return readChar(server, "device_information", "model_number_string", true);
+    }).then(function (m) {
+      info.model = m;
+      return readChar(server, "battery_service", "battery_level", false);
+    }).then(function (b) {
+      info.battery = b;
+      try { if (device.gatt.connected) device.gatt.disconnect(); } catch (e) {}
+      return info;
+    }).catch(function () {
+      try { if (device.gatt && device.gatt.connected) device.gatt.disconnect(); } catch (e) {}
+      return info;
+    });
+  }
+
+  function renderResult(entry) {
+    if (!resultEl) return;
+    resultEl.textContent = "";
+    resultEl.hidden = false;
+    var head = el("div", "wc-result-head");
+    head.appendChild(el("span", "wc-result-name", entry.name || "Unnamed device"));
+    head.appendChild(el("span", "wc-pill-tag wc-kind-" + entry.cls.kind, entry.cls.label));
+    resultEl.appendChild(head);
+
+    var dl = el("dl", "wc-meta");
+    function row(k, v) {
+      if (!v) return;
+      dl.appendChild(el("dt", "", k));
+      dl.appendChild(el("dd", "", v));
+    }
+    row("Device ID", shortId(entry.id));
+    row("Manufacturer", entry.info.manufacturer);
+    row("Model", entry.info.model);
+    row("Battery", entry.info.battery ? entry.info.battery + "%" : "");
+    row("Connection", entry.info.connected ? "Connected over Bluetooth" : "Picked, no readable details shared");
+    resultEl.appendChild(dl);
+
+    var ol = el("ol", "wc-steps");
+    for (var i = 0; i < entry.cls.steps.length; i++) ol.appendChild(el("li", "", entry.cls.steps[i]));
+    resultEl.appendChild(ol);
+  }
+
+  function renderList() {
+    if (!listEl || !listWrap) return;
+    listEl.textContent = "";
+    listWrap.hidden = detected.length === 0;
+    detected.forEach(function (entry) {
+      var li = el("li", "wc-item");
+      var btn = el("button", "wc-item-btn");
+      btn.type = "button";
+      var txt = el("span", "wc-item-text");
+      txt.appendChild(el("span", "wc-item-name", entry.name || "Unnamed device"));
+      txt.appendChild(el("span", "wc-item-sub", entry.cls.label));
+      btn.appendChild(txt);
+      btn.appendChild(el("span", "wc-chev", "›"));
+      btn.addEventListener("click", function () { renderResult(entry); });
+      li.appendChild(btn);
+      listEl.appendChild(li);
+    });
+  }
+
+  function addEntry(entry) {
+    for (var i = 0; i < detected.length; i++) {
+      if (detected[i].id && detected[i].id === entry.id) { detected[i] = entry; renderList(); return; }
+    }
+    detected.push(entry);
+    renderList();
+  }
+
+  if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function" || !window.isSecureContext) {
+    scanBtn.hidden = true;
+    if (unsupportedEl) unsupportedEl.hidden = false;
+    return;
+  }
+
+  scanBtn.addEventListener("click", function () {
+    setStatus("Pick a device from the list…");
+    scanBtn.disabled = true;
+    navigator.bluetooth.requestDevice({
+      acceptAllDevices: true,
+      optionalServices: ["device_information", "battery_service", "generic_access"]
+    }).then(function (device) {
+      setStatus("Reading device details…");
+      var name = device.name || "";
+      return readGatt(device).then(function (info) {
+        var entry = { id: device.id || "", name: name, info: info, cls: classify(name + " " + info.manufacturer + " " + info.model) };
+        addEntry(entry);
+        renderResult(entry);
+        setStatus("");
+      });
+    }).catch(function (err) {
+      if (err && err.name === "NotFoundError") {
+        setStatus("No device picked.");
+      } else if (err && (err.name === "NotAllowedError" || err.name === "SecurityError")) {
+        setStatus("Bluetooth access was not allowed. Turn on Bluetooth and try again.");
+      } else {
+        setStatus("Bluetooth scan could not start. Check that Bluetooth is on and try again.");
+      }
+    }).then(function () {
+      scanBtn.disabled = false;
+    });
+  });
+
+  if (clearBtn) {
+    clearBtn.addEventListener("click", function () {
+      detected = [];
+      renderList();
+      if (resultEl) { resultEl.hidden = true; resultEl.textContent = ""; }
+      setStatus("");
+    });
+  }
+})();
