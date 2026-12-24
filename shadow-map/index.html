@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Attack-Surface Shadow Map | SolWhale Labs</title>
+<meta name="description" content="Map the subdomains, staging and admin hosts, mail spoofing posture and exposed paths that attackers can see on a company domain, using passive certificate and DNS records.">
+<link rel="canonical" href="https://solwhalelabs.com/shadow-map/">
+<meta name="theme-color" content="#141414">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Attack-Surface Shadow Map | SolWhale Labs">
+<meta property="og:description" content="See a company domain the way attackers see it: subdomains, staging and admin hosts, mail spoofing posture, HTTPS and robots.txt exposure.">
+<meta property="og:url" content="https://solwhalelabs.com/shadow-map/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs Attack-Surface Shadow Map.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="Attack-Surface Shadow Map | SolWhale Labs">
+<meta name="twitter:description" content="See a company domain the way attackers see it: subdomains, staging and admin hosts, mail spoofing posture, HTTPS and robots.txt exposure.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/tools.png">
+<meta name="twitter:image:alt" content="SolWhale Labs Attack-Surface Shadow Map.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<link rel="stylesheet" href="/assets/home-v4.css?v=v4">
+<link rel="stylesheet" href="/assets/home-search.css?v=hs2">
+<link rel="stylesheet" href="/assets/services-plans.css?v=sp2">
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/shadow-map.css?v=sm1">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Attack-Surface Shadow Map","url":"https://solwhalelabs.com/shadow-map/","applicationCategory":"SecurityApplication","operatingSystem":"Any","description":"Passive visualiser of a company domain's subdomains, staging and admin hosts, mail spoofing posture (SPF, DMARC, CAA), HTTPS and robots.txt exposure.","publisher":{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}</script>
+</head>
+<body class="home-v4 hs-body sm-body">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hv4-header" id="top">
+  <div class="hs-top-inner">
+    <a class="hv4-brand hs-brand" href="/">
+      <svg class="hv4-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>SolWhale</span>
+    </a>
+    <div class="hs-top-actions">
+      <a class="hs-x-pill" href="https://x.com/solwhalelabs" rel="noopener noreferrer" aria-label="SolWhale Labs on X"><span aria-hidden="true">&#120143;</span> @solwhalelabs</a>
+      <a class="hv4-signin" href="/login/">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="sm-main">
+  <section class="sm-hero" aria-labelledby="sm-title">
+    <p class="sm-kicker">Attack-Surface Shadow Map</p>
+    <h1 id="sm-title" class="sm-title">See your domain the way attackers do.</h1>
+    <p class="sm-sub">Passive look at subdomains, staging and admin hosts, mail spoofing posture, HTTPS and robots.txt. Only check domains you own or are authorised to check.</p>
+    <form class="sm-bar" id="sm-form" action="/shadow-map/" method="get" role="search" autocomplete="off">
+      <label class="sr-only" for="sm-domain">Company domain</label>
+      <input class="sm-input" id="sm-domain" name="domain" type="text" inputmode="url" autocomplete="off" spellcheck="false" autocapitalize="none" placeholder="Enter a company domain (e.g. acme.com)">
+      <button class="sm-go" id="sm-go" type="submit">Map exposure</button>
+    </form>
+    <p class="sm-status" id="sm-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <div class="sm-results" id="sm-results" hidden>
+    <section class="sm-card sm-map-card" aria-labelledby="sm-map-h">
+      <div class="sm-card-head">
+        <h2 id="sm-map-h" class="sm-h2">Shadow map for <span id="sm-map-domain"></span></h2>
+        <p class="sm-muted" id="sm-map-time"></p>
+      </div>
+      <div class="sm-map" id="sm-map" role="img" aria-label="Radial map of the domain and its discovered hosts"></div>
+      <ul class="sm-legend" aria-label="Map legend">
+        <li><span class="sm-dot sm-dot-root" aria-hidden="true"></span>Domain</li>
+        <li><span class="sm-dot sm-dot-cluster" aria-hidden="true"></span>Host group</li>
+        <li><span class="sm-dot sm-dot-flag" aria-hidden="true"></span>Flagged host</li>
+        <li><span class="sm-dot sm-dot-posture" aria-hidden="true"></span>Mail and HTTPS posture</li>
+      </ul>
+    </section>
+
+    <section class="sm-summary" aria-label="Summary">
+      <article class="sm-card sm-stat">
+        <h3 class="sm-stat-title">Discovered Subdomains</h3>
+        <p class="sm-stat-value" id="sm-s-subs">&ndash;</p>
+        <p class="sm-stat-note" id="sm-s-subs-note"></p>
+      </article>
+      <article class="sm-card sm-stat">
+        <h3 class="sm-stat-title">Flagged Staging / Admin Hosts</h3>
+        <p class="sm-stat-value" id="sm-s-flag">&ndash;</p>
+        <p class="sm-stat-note" id="sm-s-flag-note"></p>
+      </article>
+      <article class="sm-card sm-stat">
+        <h3 class="sm-stat-title">Email Spoofing Posture (SPF/DMARC)</h3>
+        <p class="sm-stat-value sm-stat-text" id="sm-s-mail">&ndash;</p>
+        <p class="sm-stat-note" id="sm-s-mail-note"></p>
+      </article>
+      <article class="sm-card sm-stat">
+        <h3 class="sm-stat-title">TLS &amp; Robots Exposure</h3>
+        <p class="sm-stat-value sm-stat-text" id="sm-s-tls">&ndash;</p>
+        <p class="sm-stat-note" id="sm-s-tls-note"></p>
+      </article>
+    </section>
+
+    <section class="sm-card" aria-labelledby="sm-dns-h">
+      <h2 id="sm-dns-h" class="sm-h2">DNS &amp; mail records</h2>
+      <dl class="sm-dns" id="sm-dns"></dl>
+    </section>
+
+    <section class="sm-card" aria-labelledby="sm-table-h">
+      <div class="sm-card-head sm-table-head">
+        <h2 id="sm-table-h" class="sm-h2">Subdomains</h2>
+        <div class="sm-table-tools">
+          <label class="sr-only" for="sm-filter">Filter subdomains</label>
+          <input class="sm-filter" id="sm-filter" type="search" placeholder="Filter hosts&hellip;" autocomplete="off" spellcheck="false">
+          <label class="sr-only" for="sm-cat">Category</label>
+          <select class="sm-filter sm-select" id="sm-cat">
+            <option value="">All categories</option>
+            <option value="flagged">Flagged only</option>
+            <option value="Admin / Login">Admin / Login</option>
+            <option value="API / Dev / Staging">API / Dev / Staging</option>
+            <option value="Mail / Webmail">Mail / Webmail</option>
+            <option value="App / Portal">App / Portal</option>
+            <option value="Other">Other</option>
+          </select>
+          <button type="button" class="sm-copy" id="sm-copy">Copy report</button>
+        </div>
+      </div>
+      <div class="sm-table-wrap">
+        <table class="sm-table">
+          <thead><tr><th scope="col">Host</th><th scope="col">Category</th><th scope="col">Flag</th></tr></thead>
+          <tbody id="sm-tbody"></tbody>
+        </table>
+      </div>
+      <p class="sm-muted sm-table-empty" id="sm-table-empty" hidden>No hosts match this filter.</p>
+    </section>
+
+    <section class="sm-plans" aria-labelledby="sm-plans-h">
+      <h2 id="sm-plans-h" class="sm-plans-title">Keep watching what attackers can see</h2>
+      <p class="sm-plans-sub">Continuous monitoring and hands-on lockdown for company domains.</p>
+      <ul class="sm-plan-list">
+        <li class="sm-plan">
+          <div class="sm-plan-main">
+            <p class="sm-plan-name">Command</p>
+            <p class="sm-plan-line">Watchdog, Shadow Map and spoofing alerts for up to 5 domains.</p>
+          </div>
+          <p class="sm-plan-price"><span data-usd="49" data-usd-suffix="/mo">$49/mo</span></p>
+          <div class="sm-plan-cta">
+            <a class="sp-select" href="https://solwhalelabs.gumroad.com/l/ai-app-watch-49" target="_blank" rel="noopener noreferrer">Select Command</a>
+            <button type="button" class="sp-sol" data-pay-sol data-amount="49" data-pack="Command (Monthly)" data-tag="CB49">or pay 49 USDC on Solana &middot; 0% platform fee</button>
+          </div>
+        </li>
+        <li class="sm-plan">
+          <div class="sm-plan-main">
+            <p class="sm-plan-name">Apex</p>
+            <p class="sm-plan-line">Up to 25 client domains with white-label reports.</p>
+          </div>
+          <p class="sm-plan-price"><span data-usd="99" data-usd-suffix="/mo">$99/mo</span></p>
+          <div class="sm-plan-cta">
+            <a class="sp-select" href="https://solwhalelabs.gumroad.com/l/agency-scanner-99" target="_blank" rel="noopener noreferrer">Select Apex</a>
+            <button type="button" class="sp-sol" data-pay-sol data-amount="99" data-pack="Apex (Monthly)" data-tag="AG99">or pay 99 USDC on Solana &middot; 0% platform fee</button>
+          </div>
+        </li>
+        <li class="sm-plan">
+          <div class="sm-plan-main">
+            <p class="sm-plan-name">Fake Invoice &amp; Domain Lockdown</p>
+            <p class="sm-plan-line">One-time hardening of SPF, DMARC and domain controls.</p>
+          </div>
+          <p class="sm-plan-price"><span data-usd="99">$99</span></p>
+          <div class="sm-plan-cta">
+            <a class="sp-select" href="https://solwhalelabs.gumroad.com/l/fake-invoice-lockdown-99" target="_blank" rel="noopener noreferrer">Select</a>
+            <button type="button" class="sp-sol" data-pay-sol data-amount="99" data-pack="Fake Invoice &amp; Domain Lockdown" data-tag="FI99">or pay 99 USDC on Solana &middot; 0% platform fee</button>
+          </div>
+        </li>
+      </ul>
+      <p class="sm-note">Card checkout opens on this page via Gumroad, in USD. Written client consent and no-liability terms apply before any work starts.</p>
+    </section>
+
+    <div class="ah-swp" data-swp-panel hidden>
+      <div class="ah-swp-head">
+        <h3>Pay with Solana Pay (USDC &middot; 0% platform fee)</h3>
+        <button type="button" class="hv4-btn hv4-btn-outline" data-swp-close>Close</button>
+      </div>
+      <p class="ah-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
+      <p class="ah-swp-line"><strong>Amount:</strong> <span data-swp-amt></span></p>
+      <p class="ah-swp-line"><strong>Order Reference (Memo):</strong> <code data-swp-ref></code></p>
+      <p class="ah-swp-line"><strong>Sales SOL Wallet:</strong> <code data-swp-wallet></code></p>
+      <div class="ah-swp-actions">
+        <a class="hv4-btn hv4-btn-white" data-swp-uri href="#" rel="noopener">Open in Solana wallet</a>
+        <button type="button" class="hv4-btn hv4-btn-outline" data-swp-copy>Copy USDC payment details</button>
+        <a class="hv4-btn hv4-btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
+      </div>
+      <p class="ah-pay-note">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="hs-footer">
+  <p class="hs-copy">&copy; 2026 SolWhale Labs.</p>
+</footer>
+
+<script src="/assets/shadow-map.js?v=sm1" defer></script>
+<script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
+<script src="/assets/scanner/services-pay.js?v=ah1" defer></script>
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/currency.js?v=v3f" defer></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
+</body>
+</html>

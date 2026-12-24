@@ -7,6 +7,7 @@
     { t: "Store Hack Check", s: "Spot card skimmers on WordPress and Shopify stores", h: "/store-check/", k: "store shop shopify wordpress woocommerce skimmer card checkout ecommerce" },
     { t: "Website Leak Check", s: "Find exposed files that leak your site's secrets", h: "/leak-check/", k: "leak leaking exposed env git backup files" },
     { t: "Attack Surface X-Ray", s: "Map the openings attackers look for on your domain", h: "/attack-surface/", k: "attack surface shadow map subdomain portal company" },
+    { t: "Attack-Surface Shadow Map", s: "See subdomains, staging hosts and mail spoofing on a company domain", h: "/shadow-map/", k: "shadow map subdomain attack surface exposed staging admin dns dmarc spf b2b company domain recon hack" },
     { t: "Website Report Card", s: "Share a clean report of your website's defences", h: "/report/", k: "report card share" },
     { t: "Wi-Fi & Router Check", s: "Check your home router and smart cameras", h: "/wifi-check/", k: "wifi wi-fi router camera cameras home network office" },
     { t: "Breach Check", s: "See if your email appeared in a data leak", h: "/breach-check/", k: "breach leaked email password leak account" },

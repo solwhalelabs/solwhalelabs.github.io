@@ -13,9 +13,9 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-24-r21";
+const VERSION = "2026-12-24-r22";
 const CACHE = "swl-pwa-" + VERSION;
-const SHELL = ["/", "/services/", "/assets/site.css?v=v3f", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png", "/assets/home-v4.css?v=v4", "/assets/home-search.css?v=hs2", "/assets/home-search.js?v=hs1", "/assets/services-plans.css?v=sp2", "/assets/services-plans.js?v=sp2", "/assets/gumroad-overlay.css?v=go2"];
+const SHELL = ["/", "/services/", "/assets/site.css?v=v3f", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png", "/assets/home-v4.css?v=v4", "/assets/home-search.css?v=hs2", "/assets/home-search.js?v=hs2", "/assets/services-plans.css?v=sp2", "/assets/services-plans.js?v=sp2", "/assets/gumroad-overlay.css?v=go2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
 const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper", "/autocall/", "/contract-check/", "/sol-token-check/"];
