@@ -1,0 +1,18 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls",
+      "delegate_permission/common.get_login_creds"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.solwhalelabs.app",
+      "sha256_cert_fingerprints": [
+        "5A:DE:9F:D2:C1:E8:3F:C7:D8:DC:F1:64:6D:0E:52:D9:D8:BD:AF:CF:46:BF:5E:24:5D:D3:B1:3C:FB:E6:C7:E6",
+        "81:9E:00:C4:95:E9:80:E2:0C:2B:15:25:79:24:D9:AC:43:F3:3B:70:DB:4F:76:C8:91:BC:30:B8:95:76:66:ED",
+        "5F:12:A8:BB:77:75:6F:18:61:68:B1:75:41:F6:A6:6A:BC:B8:3E:4A:DE:C3:8E:3F:24:22:7A:BA:8B:61:E8:68",
+        "7A:F0:F1:29:2F:7D:56:5A:C8:7D:C0:77:16:4C:E8:10:C2:9B:83:46:3B:3A:6B:7C:EA:F4:8E:5C:1C:45:1C:03"
+      ]
+    }
+  }
+]
