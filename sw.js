@@ -15,7 +15,7 @@
  */
 const VERSION = "2026-12-24-r19";
 const CACHE = "swl-pwa-" + VERSION;
-const SHELL = ["/", "/check/", "/assets/site.css?v=v3f", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
+const SHELL = ["/", "/services/", "/assets/site.css?v=v3f", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
 const PASS_THROUGH = ["/assets/checkout/", "/solwhale-watch-pay/", "/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper", "/autocall/", "/contract-check/", "/sol-token-check/"];
@@ -62,7 +62,7 @@ async function pageNetworkFirst(req, url) {
     if (url.search === "" && storable(res)) await putSafe(cache, shellKey(url), res.clone());
     return res;
   } catch (e) {
-    const hit = (await cache.match(shellKey(url))) || (await cache.match(self.location.origin + "/check/"));
+    const hit = (await cache.match(shellKey(url))) || (await cache.match(self.location.origin + "/")) || (await cache.match(self.location.origin + "/check/"));
     if (hit) return hit;
     return new Response("You are offline. Open SolWhale Labs again when you are back online.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
@@ -98,3 +98,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (PASS_THROUGH.some((p) => url.pathname.startsWith(p))) return;
   if (isPage(req, url)) { event.respondWith(pageNetworkFirst(req, url)); return; }
+  if (!STATIC_FILE.test(url.pathname)) return;
+  if (VERSIONED.test(url.search)) { event.respondWith(staticCacheFirst(req)); return; }
+  if (url.search === "") { event.respondWith(staticNetworkFirst(req, url)); return; }
+});
