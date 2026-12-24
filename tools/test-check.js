@@ -1106,7 +1106,7 @@ test("method page and page wiring: rows for every chain, try-chips use the offic
   assert.ok(terms.indexOf("reads one Solana, Base, Ethereum or Robinhood Chain address, signature or transaction hash from third-party RPC nodes") > 0);
   assert.ok(/Reads on Ethereum and Robinhood Chain go through the same service[^<]*own share of the monthly allowance[^<]*limit on calls per connection/.test(terms));
   assert.ok(priv.indexOf("; an 0x address or transaction hash") > 0 && priv.indexOf("; An 0x") < 0);
-  assert.ok(/Solana, Base, Ethereum or Robinhood Chain/.test(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8")) && fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8").indexOf("Solana or Base") < 0);
+  assert.ok(/Stop hackers before they get in/.test(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8")) && !/Solana|Dust Sweeper/.test(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8")));  // monochrome anti-hacking PWA, 24 Dec
   var home = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
   assert.ok(home.indexOf('href="/tools/">Tools</a>') > 0);
   var mpage = fs.readFileSync(path.join(ROOT, "check/method/index.html"), "utf8");

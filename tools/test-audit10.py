@@ -164,7 +164,7 @@ class Audit10(unittest.TestCase):
     def test_sweeper_leads(self):
         h = (ROOT / "_partials" / "header.html").read_text()
         self.assertIn('<a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
-        self.assertIn('"description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned."', (ROOT / "manifest.webmanifest").read_text())
+        self.assertIn('"description": "Stop hackers before they get in. Website, store, AI-app, Wi-Fi, wallet, and spyware checks by SolWhale Labs."', (ROOT / "manifest.webmanifest").read_text())
         t = (ROOT / "tools" / "index.html").read_text()
         self.assertIn("<h1>Security &amp; web check tools. No account needed.</h1>", t)
         self.assertIn("<title>Internet Security &amp; Web Check Tools | SolWhale Labs</title>", t)

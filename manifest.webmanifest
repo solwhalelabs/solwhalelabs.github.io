@@ -1,16 +1,16 @@
 {
   "name": "SolWhale Labs",
-  "short_name": "SolWhale",
-  "description": "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned.",
+  "short_name": "SolWhale Labs",
+  "description": "Stop hackers before they get in. Website, store, AI-app, Wi-Fi, wallet, and spyware checks by SolWhale Labs.",
   "lang": "en",
   "id": "/",
-  "start_url": "/check/",
+  "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "any",
-  "background_color": "#07090d",
-  "theme_color": "#07090d",
-  "categories": ["finance", "utilities"],
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "categories": ["security", "utilities"],
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
@@ -18,7 +18,8 @@
     { "src": "/icons/icon-512-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "shortcuts": [
-    { "name": "Check an address", "short_name": "Check", "url": "/check/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
-    { "name": "Dust Sweeper", "short_name": "Sweeper", "url": "/dust-sweeper/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
+    { "name": "Anti-Hacking Packs", "short_name": "Packs", "url": "/services/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "Breach Check", "short_name": "Breach", "url": "/breach-check/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] },
+    { "name": "NullSpy Spyware Check", "short_name": "NullSpy", "url": "/nullspy/", "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" }] }
   ]
 }

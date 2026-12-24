@@ -41,12 +41,12 @@ class Manifest(unittest.TestCase):
     def test_fields(self):
         m = MANIFEST
         self.assertEqual(m["name"], "SolWhale Labs")
-        self.assertEqual(m["short_name"], "SolWhale")
-        self.assertEqual(m["start_url"], "/check/")
+        self.assertEqual(m["short_name"], "SolWhale Labs")
+        self.assertEqual(m["start_url"], "/")
         self.assertEqual(m["scope"], "/")
         self.assertEqual(m["display"], "standalone")
-        self.assertEqual(m["theme_color"], "#07090d")   # cyber-obsidian background, 20 Dec
-        self.assertEqual(m["background_color"], "#07090d")
+        self.assertEqual(m["theme_color"], "#000000")   # monochrome PWA, 24 Dec
+        self.assertEqual(m["background_color"], "#000000")
         self.assertTrue((ROOT / "check" / "index.html").exists())
         self.assertTrue(m["start_url"].startswith(m["scope"]))
 
@@ -163,7 +163,7 @@ class ServiceWorker(unittest.TestCase):
         self.assertIn("If you install the site as an app or your browser keeps it for offline use, it stores copies of our pages, styles, scripts and icons on your device. It stores no addresses you paste, lookup results or wallet data. Clearing this site's data in your browser removes them.", priv)
 
     def test_manifest_description(self):
-        self.assertEqual(MANIFEST["description"], "Paste a wallet, token, program or transaction on Solana, Base, Ethereum or Robinhood Chain and get a risk result. Dust Sweeper gets back SOL from empty token accounts for a 5% fee on the rent returned.")
+        self.assertEqual(MANIFEST["description"], "Stop hackers before they get in. Website, store, AI-app, Wi-Fi, wallet, and spyware checks by SolWhale Labs.")
 
     def test_register_script_is_quiet(self):
         self.assertIn('"serviceWorker" in navigator', REG)
