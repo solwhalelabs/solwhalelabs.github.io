@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Shareable Website Security Report Card | SolWhale Labs</title>
 <meta name="description" content="Generate and share a live passive anti-hacking report card: HTTPS lock, clickjacking defence, fake-invoice SPF/DMARC protection, and uptime speed in one shareable URL.">
@@ -32,6 +32,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","email":"hello@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"WebApplication","name":"SolWhale Labs Shareable Website Security Report Card","url":"https://solwhalelabs.com/report/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","description":"Live passive anti-hacking report card covering HTTPS lock, clickjacking defence, fake-invoice SPF/DMARC protection, and response speed in a shareable URL.","publisher":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Security Report Card","item":"https://solwhalelabs.com/report/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/services-plans.css?v=sp2">
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -104,7 +106,7 @@
         <h3>Stop Fake Invoices &amp; Domain Theft</h3>
         <p>Block spoofed invoices (SPF/DKIM/DMARC), HTTPS downgrade attacks, and clickjacking.</p>
         <div class="v3-pack-btns">
-          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/fake-invoice-lockdown-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Fix All Issues (" data-usd-suffix=")">Fix All Issues ($99)</a>
+          <a class="v3-btn swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/fake-invoice-lockdown-99" target="_blank" rel="noopener noreferrer">Continue</a>
           <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="99" data-pack="Security + Email Deliverability Fix" data-tag="SE99">Pay 99 USDC (Solana · 0% platform fee)</button>
         </div>
       </article>
@@ -116,7 +118,7 @@
         <h3>Monitor 24/7</h3>
         <p>Ongoing passive checks and Checked badge.</p>
         <div class="v3-pack-btns">
-          <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/checked-badge-monthly" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Monitor 24/7 (" data-usd-suffix="/mo)">Monitor 24/7 ($49/mo)</a>
+          <a class="v3-btn swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/checked-badge-monthly" target="_blank" rel="noopener noreferrer">Continue</a>
           <button type="button" class="v3-btn v3-btn-sol" data-pay-sol data-amount="49" data-pack="Monitor 24/7 + Checked Badge (Monthly)" data-tag="CB49">Pay 49 USDC (Solana · 0% platform fee)</button>
         </div>
       </article>
@@ -204,5 +206,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

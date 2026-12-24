@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>DMARC &amp; SPF Checker: Fix Email Spoofing | SolWhale Labs</title>
 <meta name="description" content="Check your domain's SPF and DMARC records, see if attackers can spoof your email, and follow clear steps to fix spam folder issues with correct DNS records.">
@@ -30,6 +30,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fix DMARC and SPF to stop email spoofing","description":"Check your domain's SPF and DMARC records, see if attackers can spoof your email, and follow clear steps to fix spam folder issues with correct DNS records.","url":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/","mainEntityOfPage":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://solwhalelabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Fix DMARC & SPF","item":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a DMARC SPF checker do?","acceptedAnswer":{"@type":"Answer","text":"It looks up the SPF and DMARC DNS records for your domain and reports whether they exist and are set up correctly."}},{"@type":"Question","name":"Why do my emails go to spam?","acceptedAnswer":{"@type":"Answer","text":"Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving servers cannot confirm the mail really came from your domain."}},{"@type":"Question","name":"What DMARC policy should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with p=none to collect reports, then move to quarantine and finally reject once all your sending services pass."}}]}]}</script>
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -151,5 +152,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

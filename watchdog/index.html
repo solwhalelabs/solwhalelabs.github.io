@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Website &amp; Email Watchdog: 24/7 Monitoring | SolWhale Labs</title>
 <meta name="description" content="24/7 passive monitoring for your website and email domain. Watchdog checks HTTPS, security headers, SPF and DMARC records and uptime, and emails you when something changes or recovers.">
@@ -32,6 +32,8 @@
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
 <link rel="stylesheet" href="/assets/watchdog.css?v=w1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","email":"hello@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"Product","name":"SolWhale Labs Website & Email Watchdog","url":"https://solwhalelabs.com/watchdog/","description":"24/7 passive monitoring of a website and email domain: HTTPS, security headers, SPF and DMARC DNS records, and uptime, with email alerts when something changes or recovers.","brand":{"@id":"https://solwhalelabs.com/#org"},"offers":[{"@type":"Offer","name":"24/7 Website & Email Watchdog (Monthly)","price":"19","priceCurrency":"USD","url":"https://solwhalelabs.gumroad.com/l/website-watchdog-19","availability":"https://schema.org/InStock"},{"@type":"Offer","name":"Security + Email Deliverability Fix","price":"99","priceCurrency":"USD","url":"https://solwhalelabs.gumroad.com/l/security-email-fix-99","availability":"https://schema.org/InStock"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Business Security","item":"https://solwhalelabs.com/security/"},{"@type":"ListItem","position":3,"name":"Website & Email Watchdog","item":"https://solwhalelabs.com/watchdog/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/services-plans.css?v=sp2">
 </head>
 <body class="home-v4 wd-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -112,7 +114,7 @@
           <p class="hv4-pack-price"><span data-usd="19" data-usd-suffix="/mo">$19/mo</span></p>
           <p class="hv4-pack-desc">Ongoing passive monitoring of your website and email domain, with email alerts when something changes or recovers.</p>
           <div class="wd-btns">
-            <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/website-watchdog-19" target="_blank" rel="noopener noreferrer" data-usd="19" data-usd-prefix="Start Watchdog (" data-usd-suffix="/mo)">Start Watchdog ($19/mo)</a>
+            <a class="hv4-btn hv4-btn-white swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/website-watchdog-19" target="_blank" rel="noopener noreferrer">Continue</a>
             <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="19" data-pack="24/7 Website &amp; Email Watchdog (Monthly)" data-tag="WD19">Pay 19 USDC (Solana &middot; 0% platform fee)</button>
           </div>
         </div>
@@ -121,7 +123,7 @@
           <p class="hv4-pack-price"><span data-usd="99">$99</span></p>
           <p class="hv4-pack-desc">One-off written fixes for headers, HSTS, SPF and DMARC, so Watchdog starts from a clean baseline.</p>
           <div class="wd-btns">
-            <a class="hv4-btn hv4-btn-outline" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Fix All Issues (" data-usd-suffix=")">Fix All Issues ($99)</a>
+            <a class="hv4-btn hv4-btn-outline swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/security-email-fix-99" target="_blank" rel="noopener noreferrer">Continue</a>
             <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="99" data-pack="Security + Email Deliverability Fix" data-tag="SE99">Pay 99 USDC (Solana &middot; 0% platform fee)</button>
           </div>
         </div>
@@ -225,5 +227,6 @@
 <script src="/assets/currency.js?v=v3f" defer></script>
 <script src="/assets/i18n.js?v=v3f" defer></script>
 <script src="/assets/auth.js?v=v4" defer></script>
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

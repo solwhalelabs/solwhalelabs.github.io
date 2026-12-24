@@ -1,0 +1,6 @@
+/* Gumroad on-site overlay: gumroad.js appends an empty <span class="logo-full"> to every Gumroad link.
+   It is invisible, but as a flex item it adds the button gap and shifts centred labels, so hide it. */
+a[href*="gumroad.com/"] > span.logo-full { display: none !important; }
+
+/* Gumroad marks overlay links with an inline cursor style; keep our calm buttons consistent. */
+a[href*="gumroad.com/l/"] > span.logo-full { display: none !important; }

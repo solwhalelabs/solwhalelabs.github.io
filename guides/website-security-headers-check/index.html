@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Website Security Headers Check &amp; Fix Guide | SolWhale Labs</title>
 <meta name="description" content="Check your website's HTTP security headers in your browser, then fix missing HSTS, CSP, X-Frame-Options and Referrer-Policy with this short, plain checklist.">
@@ -30,6 +30,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"How to check and fix your website security headers","description":"Check your website's HTTP security headers in your browser, then fix missing HSTS, CSP, X-Frame-Options and Referrer-Policy with this short, plain checklist.","url":"https://solwhalelabs.com/guides/website-security-headers-check/","mainEntityOfPage":"https://solwhalelabs.com/guides/website-security-headers-check/","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://solwhalelabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Website Security Headers","item":"https://solwhalelabs.com/guides/website-security-headers-check/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a website security header checker?","acceptedAnswer":{"@type":"Answer","text":"It reads the HTTP response headers your site sends and lists which protective headers, such as HSTS and Content-Security-Policy, are present or missing."}},{"@type":"Question","name":"Which security headers matter most?","acceptedAnswer":{"@type":"Answer","text":"Start with Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, X-Frame-Options or frame-ancestors, and Referrer-Policy."}},{"@type":"Question","name":"Can I add security headers on Cloudflare?","acceptedAnswer":{"@type":"Answer","text":"Yes. Cloudflare Transform Rules can add response headers without touching your server code."}}]}]}</script>
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -147,5 +148,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

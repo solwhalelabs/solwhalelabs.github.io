@@ -674,3 +674,6 @@ body.home-v4 .site-footer .footer-legal-links a:hover { color: #ffffff; }
 @media (prefers-reduced-motion: reduce) {
   body.home-v4 * { transition: none !important; }
 }
+
+/* Gumroad injects an empty <span class="logo-full"> into Gumroad links; hide it so it never shifts labels. */
+a .logo-full { display: none !important; }

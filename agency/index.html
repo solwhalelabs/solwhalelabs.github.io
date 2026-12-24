@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' https: data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' https: data:; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Agency White-Label Website Scanner | SolWhale Labs</title>
 <meta name="description" content="Run passive website checks for your clients and deliver the results as a clean report under your own agency name, logo and contact details.">
@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
 <link rel="stylesheet" href="/assets/scanner/agency-print.css?v=v4">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","email":"hello@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"WebApplication","name":"SolWhale Labs Agency White-Label Website Scanner","url":"https://solwhalelabs.com/agency/","applicationCategory":"SecurityApplication","operatingSystem":"Any (web browser)","description":"Passive website checks for agencies, delivered as a printable client report under the agency's own name, logo and contact details.","publisher":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Agency White-Label Scanner","item":"https://solwhalelabs.com/agency/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/services-plans.css?v=sp2">
 </head>
 <body class="home-v4 wl-page">
 <a class="skip" href="#main">Skip to content</a>
@@ -160,7 +162,7 @@
         <h3>Agency White-Label Website Scanner</h3>
         <p>White-label client website and domain checks, with branded client-ready reports under your own name, logo and contact details.</p>
         <div class="wl-plan-btns">
-          <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/agency-scanner-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Start Agency Plan (" data-usd-suffix="/mo)">Start Agency Plan ($99/mo)</a>
+          <a class="hv4-btn hv4-btn-white swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/agency-scanner-99" target="_blank" rel="noopener noreferrer">Continue</a>
           <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="99" data-pack="Agency White-Label Website Scanner (Monthly)" data-tag="AG99">Pay 99 USDC (Solana &middot; 0% platform fee)</button>
         </div>
       </div>
@@ -169,7 +171,7 @@
         <h3>Full Website Remediation</h3>
         <p>Written fixes for headers, HTTPS, SPF and DMARC, applied with the website owner&rsquo;s written consent.</p>
         <div class="wl-plan-btns">
-          <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/business-remediation-499" target="_blank" rel="noopener noreferrer" data-usd="499" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $499 by Card</a>
+          <a class="hv4-btn hv4-btn-white swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/business-remediation-499" target="_blank" rel="noopener noreferrer">Continue</a>
           <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="499" data-pack="Full Website Remediation" data-tag="BR499">Pay 499 USDC (Solana &middot; 0% platform fee)</button>
         </div>
       </div>
@@ -178,7 +180,7 @@
         <h3>Monthly Monitoring + Checked Badge</h3>
         <p>Ongoing passive checks with change alerts and a Checked badge for the client website.</p>
         <div class="wl-plan-btns">
-          <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/checked-badge-monthly" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Monitor 24/7 (" data-usd-suffix="/mo)">Monitor 24/7 ($49/mo)</a>
+          <a class="hv4-btn hv4-btn-white swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/checked-badge-monthly" target="_blank" rel="noopener noreferrer">Continue</a>
           <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="49" data-pack="Monitor 24/7 + Checked Badge (Monthly)" data-tag="CB49">Pay 49 USDC (Solana &middot; 0% platform fee)</button>
         </div>
       </div>
@@ -264,5 +266,6 @@
 <script src="/assets/currency.js?v=v3f" defer></script>
 <script src="/assets/i18n.js?v=v3f" defer></script>
 <script src="/assets/auth.js?v=v4" defer></script>
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

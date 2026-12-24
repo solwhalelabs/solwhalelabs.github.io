@@ -1,0 +1,257 @@
+/* SolWhale Labs search-first homepage (approved grok.com-style layout, 24 Dec 2026). */
+body.home-v4.hs-body {
+  background: #141414;
+  color: #ffffff;
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+body.hs-body .hv4-header.hs-top, body.hs-body header.hv4-header {
+  position: relative;
+  border-bottom: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+.hs-top-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 14px 20px;
+}
+body.hs-body .hs-brand { display: inline-flex; align-items: center; gap: 8px; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+.hs-top-actions { display: flex; align-items: center; gap: 8px; }
+.hs-x-pill,
+body.hs-body .hv4-signin {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid #333333;
+  background: transparent;
+  color: #e5e5e5;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+.hs-x-pill:hover,
+body.hs-body .hv4-signin:hover { border-color: #555555; color: #ffffff; background: #1a1a1a; }
+.hs-x-pill:focus-visible,
+body.hs-body .hv4-signin:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+.hs-main {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 20px 40px;
+}
+.hs-hero {
+  width: 100%;
+  max-width: 720px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.hs-title {
+  margin: 0 0 28px;
+  font-size: clamp(26px, 4.2vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+  color: #ffffff;
+}
+.hs-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: 60px;
+  padding: 0 8px 0 8px;
+  border-radius: 999px;
+  background: #1a1a1a;
+  border: 1px solid #2e2e2e;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.hs-bar:focus-within { border-color: #4a4a4a; box-shadow: 0 0 0 3px rgba(255,255,255,0.05); }
+.hs-plus {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: transparent;
+  color: #bdbdbd;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+.hs-plus:hover { background: #262626; color: #ffffff; }
+.hs-plus:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
+.hs-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #ffffff;
+  font: inherit;
+  font-size: 16px;
+  padding: 0 4px;
+}
+.hs-input::placeholder { color: #8a8a8a; opacity: 1; transition: opacity .25s ease; }
+.hs-input.hs-ph-fade::placeholder { opacity: 0; }
+.hs-go {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 0;
+  background: #2b2b2b;
+  color: #9a9a9a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color .18s ease, color .18s ease, transform .12s ease;
+}
+.hs-go.hs-go-active { background: #ffffff; color: #000000; }
+.hs-go:hover { transform: translateY(-1px); }
+.hs-go:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+.hs-quick {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 18px;
+}
+.hs-quick a {
+  display: inline-flex;
+  align-items: center;
+  height: 36px;
+  padding: 0 15px;
+  border-radius: 999px;
+  border: 1px solid #2a2a2a;
+  background: #181818;
+  color: #cfcfcf;
+  font-size: 13.5px;
+  text-decoration: none;
+  transition: border-color .15s ease, color .15s ease, background-color .15s ease;
+}
+.hs-quick a:hover { border-color: #444444; color: #ffffff; background: #1f1f1f; }
+.hs-quick a:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+.hs-results {
+  width: 100%;
+  margin-top: 18px;
+  text-align: left;
+  animation: hs-rise .18s ease-out;
+}
+.hs-results[hidden] { display: none; }
+@keyframes hs-rise { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+.hs-results-label {
+  margin: 0 0 8px 6px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #8a8a8a;
+}
+.hs-results-list { display: flex; flex-direction: column; gap: 6px; }
+.hs-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  border: 1px solid #262626;
+  background: #181818;
+  color: #ffffff;
+  text-decoration: none;
+  transition: border-color .15s ease, background-color .15s ease;
+}
+.hs-item:hover, .hs-item:focus-visible { border-color: #3d3d3d; background: #1f1f1f; }
+.hs-item:focus-visible { outline: 2px solid #ffffff; outline-offset: 1px; }
+.hs-item-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.hs-item-text strong { font-size: 15px; font-weight: 600; }
+.hs-item-text small { font-size: 13px; color: #9a9a9a; }
+.hs-arrow { color: #8a8a8a; font-size: 16px; flex: 0 0 auto; }
+.hs-item:hover .hs-arrow { color: #ffffff; }
+.hs-empty { margin: 4px 6px; color: #9a9a9a; font-size: 14px; }
+
+body.hs-body.hs-typing .hs-main { justify-content: flex-start; padding-top: 6vh; }
+
+.hs-footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 20px 22px;
+  text-align: center;
+}
+.hs-play { color: #a3a3a3; font-size: 13px; text-decoration: none; }
+.hs-play:hover { color: #ffffff; }
+.hs-copy { margin: 0; color: #6f6f6f; font-size: 12.5px; }
+.hs-install[hidden] { display: none; }
+
+/* Drawer */
+.hs-drawer {
+  width: min(560px, calc(100vw - 24px));
+  max-height: min(78vh, 720px);
+  margin: auto auto 0;
+  padding: 0;
+  border: 1px solid #2e2e2e;
+  border-radius: 22px 22px 0 0;
+  background: #171717;
+  color: #ffffff;
+  overflow: hidden;
+}
+@media (min-width: 640px) {
+  .hs-drawer { margin: auto; border-radius: 22px; }
+}
+.hs-drawer::backdrop { background: rgba(0,0,0,0.6); }
+.hs-drawer[open] { display: flex; flex-direction: column; animation: hs-rise .18s ease-out; }
+.hs-drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 18px 20px 8px; }
+.hs-drawer-head h2 { margin: 0; font-size: 17px; font-weight: 600; }
+.hs-drawer-close { width: 34px; height: 34px; border-radius: 50%; border: 1px solid #2e2e2e; background: transparent; color: #cfcfcf; font-size: 20px; line-height: 1; cursor: pointer; }
+.hs-drawer-close:hover { color: #ffffff; border-color: #4a4a4a; }
+.hs-drawer-tabs { display: flex; gap: 6px; padding: 6px 20px 12px; overflow-x: auto; }
+.hs-tab { flex: 0 0 auto; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid #2a2a2a; background: transparent; color: #b5b5b5; font: inherit; font-size: 13px; cursor: pointer; }
+.hs-tab[aria-selected="true"] { background: #ffffff; border-color: #ffffff; color: #000000; }
+.hs-tab:focus-visible, .hs-drawer-close:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+.hs-drawer-body { overflow-y: auto; padding: 0 16px 20px; }
+.hs-group { margin-top: 10px; }
+.hs-group[hidden] { display: none; }
+.hs-group-title { margin: 8px 4px; font-size: 11px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #8a8a8a; }
+.hs-group .hs-item { margin-bottom: 6px; }
+
+@media (max-width: 420px) {
+  .hs-top-inner { padding: 12px 14px; }
+  .hs-x-pill, body.hs-body .hv4-signin { padding: 0 11px; font-size: 13px; }
+  .hs-bar { height: 56px; }
+  .hs-title { margin-bottom: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hs-results, .hs-drawer[open] { animation: none; }
+  .hs-input::placeholder { transition: none; }
+}
+
+/* site.css sets form button padding 12px 22px, which squeezed the + and arrow icons to zero width. */
+body.hs-body .hs-bar button.hs-plus,
+body.hs-body .hs-bar button.hs-go { padding: 0; min-height: 0; width: 44px; height: 44px; font-weight: 400; }
+body.hs-body .hs-bar button.hs-plus svg,
+body.hs-body .hs-bar button.hs-go svg { flex: 0 0 auto; }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>AI-Built App Check — Lovable, Bolt &amp; v0 | SolWhale Labs</title>
 <meta name="description" content="Passive check for Lovable, Bolt, v0, Replit and Base44 apps. Catch leaked API keys, exposed Supabase or Firebase tables, open .env files and source maps.">
@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
 <link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/ai-app-check/#app","name":"SolWhale Labs AI-Built App Check","url":"https://solwhalelabs.com/ai-app-check/","description":"Passive defensive check for Lovable, Bolt, v0, Replit, Base44 and custom web apps to detect exposed API keys, open Supabase or Firebase tables, reachable .env files, and source maps.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Protection","item":"https://solwhalelabs.com/services/"},{"@type":"ListItem","position":3,"name":"AI-Built App Check","item":"https://solwhalelabs.com/ai-app-check/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/services-plans.css?v=sp2">
 </head>
 <body class="home-v4 ah-page">
 <a class="skip" href="#main">Skip to main content</a>
@@ -99,7 +101,7 @@
           </div>
           <p>Rotate leaked keys, lock down Supabase RLS or Firebase rules, block /.env and source maps, and re-check after deployment.</p>
           <div class="ah-card-btns">
-            <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/ai-app-lockdown-149" target="_blank" rel="noopener noreferrer" data-usd="149" data-usd-prefix="Lock Down My App (" data-usd-suffix=")">Lock Down My App ($149)</a>
+            <a class="hv4-btn hv4-btn-white swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/ai-app-lockdown-149" target="_blank" rel="noopener noreferrer">Continue</a>
             <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="149" data-pack="Lock Down My App" data-tag="AI149">Pay 149 USDC (Solana &middot; 0% platform fee)</button>
           </div>
         </article>
@@ -110,7 +112,7 @@
           </div>
           <p>Ongoing passive checks after every deploy so a new build never silently re-exposes keys, tables, or .env files.</p>
           <div class="ah-card-btns">
-            <a class="hv4-btn hv4-btn-outline" href="https://solwhalelabs.gumroad.com/l/ai-app-watch-49" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Start Continuous Watch (" data-usd-suffix="/mo)">Start Continuous Watch ($49/mo)</a>
+            <a class="hv4-btn hv4-btn-outline swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/ai-app-watch-49" target="_blank" rel="noopener noreferrer">Continue</a>
             <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="49" data-pack="Continuous App Watch (Monthly)" data-tag="CB49">Pay 49 USDC (Solana &middot; 0% platform fee)</button>
           </div>
         </article>
@@ -210,5 +212,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

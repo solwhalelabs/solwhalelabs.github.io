@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Store Hack Check — WordPress &amp; Shopify | SolWhale Labs</title>
 <meta name="description" content="Passive check for WordPress, WooCommerce and Shopify stores. Catch checkout card skimmer risks, exposed WordPress users, XML-RPC and fake invoice spoofing.">
@@ -34,6 +34,8 @@
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4">
 <link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah1">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"support@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"support@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/store-check/#app","name":"SolWhale Labs Store Hack Check","url":"https://solwhalelabs.com/store-check/","description":"Passive defensive check for WordPress, WooCommerce and Shopify stores to detect risky third-party checkout scripts, WordPress exposure, and fake invoice spoofing.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Protection","item":"https://solwhalelabs.com/services/"},{"@type":"ListItem","position":3,"name":"Store Hack Check","item":"https://solwhalelabs.com/store-check/"}]}]}</script>
+<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/services-plans.css?v=sp2">
 </head>
 <body class="home-v4 ah-page">
 <a class="skip" href="#main">Skip to main content</a>
@@ -99,7 +101,7 @@
           </div>
           <p>Lock down WordPress/WooCommerce endpoints, restrict third-party checkout scripts, enforce SPF/DMARC against fake invoices, and re-check live.</p>
           <div class="ah-card-btns">
-            <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/store-lockdown-149" target="_blank" rel="noopener noreferrer" data-usd="149" data-usd-prefix="Store Lockdown (" data-usd-suffix=")">Store Lockdown ($149)</a>
+            <a class="hv4-btn hv4-btn-white swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/store-lockdown-149" target="_blank" rel="noopener noreferrer">Continue</a>
             <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="149" data-pack="Store Lockdown" data-tag="ST149">Pay 149 USDC (Solana &middot; 0% platform fee)</button>
           </div>
         </article>
@@ -110,7 +112,7 @@
           </div>
           <p>Continuous monitoring for unauthorised new scripts, store defacement, exposed endpoints, and lookalike clone domains targeting your buyers.</p>
           <div class="ah-card-btns">
-            <a class="hv4-btn hv4-btn-outline" href="https://solwhalelabs.gumroad.com/l/store-skimmer-watch-99" target="_blank" rel="noopener noreferrer" data-usd="99" data-usd-prefix="Start Skimmer Watch (" data-usd-suffix="/mo)">Start Skimmer Watch ($99/mo)</a>
+            <a class="hv4-btn hv4-btn-outline swl-calm-cta" href="https://solwhalelabs.gumroad.com/l/store-skimmer-watch-99" target="_blank" rel="noopener noreferrer">Continue</a>
             <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="99" data-pack="Skimmer & Hack Watch (Monthly)" data-tag="SW99">Pay 99 USDC (Solana &middot; 0% platform fee)</button>
           </div>
         </article>
@@ -210,5 +212,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>
