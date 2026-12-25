@@ -93,7 +93,7 @@
 
     <h2 id="accounts">4. Signing in and orders</h2>
     <ul>
-      <li>If you sign in, we use your email address to send you a sign-in link. Your sign-in session is kept in your browser tab and ends when you close it.</li>
+      <li>If you sign in on the website, we use your email address to send you a sign-in link. Your website sign-in session is kept in your browser tab and ends when you close it. Android app sign-in (6-digit email code, Google/GitHub/X OAuth, and Passkeys) is described in Section 6 below.</li>
       <li>When you buy on the website by card, Gumroad handles the checkout and your payment details. When you pay in USDC, the payment is a transfer on Solana that you approve in your own wallet. Blockchain payments are permanent and anyone can look them up.</li>
       <li>If you email us or send an order or request, we receive what you send, including your email address. We use it only to deliver the order and reply to you.</li>
       <li>We never sell your personal data or share it for marketing.</li>
@@ -104,14 +104,15 @@
 
     <h2 id="android">6. SolWhale Android app</h2>
     <ul>
-      <li><strong>Photo Cleaner</strong> works on your device. You pick the photos yourself with Android's photo picker, and the cleaned copy is saved to your phone. Photos are not uploaded.</li>
-      <li><strong>PassGen</strong> creates passwords and tokens on your device.</li>
-      <li><strong>Room Sweep</strong>, <strong>Wi-Fi Radar</strong> and the <strong>Phone Wiretap Check</strong> check the local network your phone is on, from your phone. Results stay on your device.</li>
-      <li><strong>Live Scam Shield</strong> uses Android's notification access to read incoming notifications and flag likely scams. Flagged alerts are stored only on your phone. The app does not ask for SMS or camera permission.</li>
-      <li><strong>QR checks</strong> use the Google Play Services code scanner, so the app does not need camera permission.</li>
-      <li><strong>Online checks</strong> in the app, such as website, wallet, breach and password leak checks, send the entry you type to our scanner service or the data provider for that check, only to give you the result. Password leak checks send only part of a scrambled hash of the password, never the password itself.</li>
-      <li>Recent scans are saved on your phone, and you can clear them in the app.</li>
-      <li><strong>Subscriptions</strong> are handled by Google Play Billing. Google processes your payment details. SolWhale Labs never sees your card number.</li>
+      <li><strong>Sign-in and account metadata (<code>auth.solwhalelabs.com</code>).</strong> The Android app supports sign-in with a 6-digit email code, Google OAuth, GitHub OAuth, X OAuth (using PKCE and single-use code exchange), and WebAuthn Passkeys. Our auth database stores only your user ID, sign-in email address, linked OAuth provider ID or handle, optional marketing opt-in preference and timestamp, hashed session tokens, hashed one-time codes, and passkey credential records (credential ID, key material, sign count, and an optional device label up to 60 characters).</li>
+      <li><strong>Abuse protection and rate limiting.</strong> To prevent brute-force sign-in attempts, <code>auth.solwhalelabs.com</code> temporarily records keyed HMAC-SHA-256 hashes of the requesting IP address and email in a short-lived rate-limit table. Raw IP addresses are never stored, and rate-limit windows expire automatically within 30 minutes.</li>
+      <li><strong>Zero-knowledge on-device vaults.</strong> Passwords, decoy vault entries, 2FA Authenticator secrets, Leak Watch items, Canary Traps, Email Aliases, Intruder Log entries, Dead-Drop notes, Data-Broker profiles, Scam Shield alerts, Wi-Fi baselines, and scan history stay only on your device (encrypted locally with Android Keystore AES-256-GCM) and are never uploaded to SolWhale servers.</li>
+      <li><strong>Location, Bluetooth and nearby Wi-Fi scans.</strong> <strong>Stalker Tracker</strong>, <strong>Room Sweep / Ghost Radar</strong>, <strong>Evil Twin Wi-Fi</strong>, and <strong>Wi-Fi Radar</strong> request Android Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), Bluetooth scan (<code>BLUETOOTH_SCAN</code>), or nearby Wi-Fi (<code>NEARBY_WIFI_DEVICES</code>) permissions only when you run a scan, after an in-app disclosure. All local network, Wi-Fi, and Bluetooth inspection runs on your device; location data and nearby device lists are never uploaded.</li>
+      <li><strong>Photo GPS X-Ray and Photo Cleaner.</strong> Works on your device using Android's document picker so you choose individual images. Photos and EXIF metadata are never uploaded.</li>
+      <li><strong>PassGen and QR checks.</strong> PassGen creates passwords and tokens locally on your device. QR checks use the Google Play Services code scanner, so the app does not request camera permission.</li>
+      <li><strong>Live Scam Shield.</strong> Optional opt-in Android notification listener that inspects incoming notifications locally on your device to flag likely scams. Message text never leaves your phone, and flagged snippets are stored encrypted on your device. The app does not request SMS permission.</li>
+      <li><strong>Online and third-party checks.</strong> Website, AI app, store, package, wallet, and breach checks send the entry you type to <code>solwhale-site-scanner.solwhalelabs.workers.dev</code> or the relevant outside provider (Have I Been Pwned k-anonymity range API sending only the first 5 SHA-1 hex characters of a password, XposedOrNot for email breach checks, Cloudflare DNS-over-HTTPS, crt.sh, Gravatar MD5, and social platforms for Username Ghost Hunter) solely to return the result. SolWhale does not log or store your scan entries on our servers.</li>
+      <li><strong>Subscriptions and account deletion.</strong> Shield ($4.99/month), Command ($9.99/month), and Apex ($19.99/month) subscriptions are handled by Google Play Billing; SolWhale Labs never sees your card number. You can delete your account at any time in the app (<strong>Account &rarr; Delete account</strong>) or via our <a href="/account-deletion/">Account Deletion</a> page.</li>
       <li>The app contains no advertising or tracking code, and we never sell personal data.</li>
     </ul>
 
@@ -127,7 +128,7 @@
     <h2 id="rights">8. Your rights, keeping and deleting data</h2>
     <ul>
       <li>You can ask what we hold about you, ask for a copy, ask us to correct it, or ask us to delete it.</li>
-      <li>Email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a> and we will reply.</li>
+      <li>For Android app accounts, delete directly in the app (<strong>Account &rarr; Delete account</strong>) or follow our <a href="/account-deletion/">Account Deletion</a> page. For any other request, email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a> and we will reply.</li>
       <li>We keep order and support emails for as long as we need them to deliver, answer questions and keep business records.</li>
       <li>Data stored only on your phone can be cleared in the app or by uninstalling it.</li>
       <li>Records on a blockchain cannot be deleted by anyone. Purchases made through Google Play or Gumroad are also held by those providers under their own privacy policies.</li>
@@ -186,6 +187,7 @@
       <li><a href="/terms/">Terms</a></li>
       <li><a href="/privacy/">Privacy</a></li>
       <li><a href="/refunds/">Refunds</a></li>
+      <li><a href="/account-deletion/">Account Deletion</a></li>
     </ul>
   </div>
 </footer>
