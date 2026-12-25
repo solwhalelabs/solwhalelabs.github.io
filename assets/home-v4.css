@@ -677,3 +677,21 @@ body.home-v4 .site-footer .footer-legal-links a:hover { color: #ffffff; }
 
 /* Gumroad injects an empty <span class="logo-full"> into Gumroad links; hide it so it never shifts labels. */
 a .logo-full { display: none !important; }
+
+/* Tester banner: keep the single line on narrow phones */
+@media (max-width: 480px) {
+  body.home-v4 .hv4-announce {
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 10px;
+    font-size: 12.5px;
+    white-space: nowrap;
+  }
+}
+@media (max-width: 359px) {
+  body.home-v4 .hv4-announce {
+    gap: 4px;
+    padding: 8px 4px;
+    font-size: 10.5px;
+  }
+}
