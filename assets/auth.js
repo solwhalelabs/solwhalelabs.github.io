@@ -278,8 +278,13 @@
       if (signOutBtn) {
         signOutBtn.addEventListener("click", function () {
           signOutBtn.disabled = true;
-          clearAppToken();
-          window.location.replace("/login/");
+          fetch(APP_API + "/auth/logout", {
+            method: "POST",
+            headers: { Authorization: "Bearer " + appToken, Accept: "application/json" },
+          }).catch(function () {}).finally(function () {
+            clearAppToken();
+            window.location.replace("/login/");
+          });
         });
       }
       fetch(APP_API + "/auth/me", {
@@ -306,7 +311,10 @@
     if (signOutBtn) {
       signOutBtn.addEventListener("click", function () {
         signOutBtn.disabled = true;
-        fetch(API + "/auth/logout", { method: "POST" }).catch(function () {}).finally(function () {
+        fetch(API + "/auth/logout", {
+          method: "POST",
+          headers: { Authorization: "Bearer " + session.token },
+        }).catch(function () {}).finally(function () {
           clearSession();
           window.location.replace("/login/");
         });

@@ -17,8 +17,29 @@
     posts: [],
     file: null,
     previewUrl: null,
+    mediaBlobUrls: [],
     searchTimer: 0
   };
+
+  function revokeFeedMediaBlobs() {
+    while (state.mediaBlobUrls.length) {
+      var u = state.mediaBlobUrls.pop();
+      try { URL.revokeObjectURL(u); } catch (_) {}
+    }
+  }
+
+  function attachAuthedMedia(el, mediaUrl) {
+    if (!state.token || !safeMediaUrl(mediaUrl)) return;
+    fetch(mediaUrl, { headers: { Authorization: "Bearer " + state.token } })
+      .then(function (res) { return res.ok ? res.blob() : null; })
+      .then(function (blob) {
+        if (!blob) return;
+        var objUrl = URL.createObjectURL(blob);
+        state.mediaBlobUrls.push(objUrl);
+        el.src = objUrl;
+      })
+      .catch(function () {});
+  }
 
   var gate = document.getElementById("cm-gate");
   var app = document.getElementById("cm-app");
@@ -123,7 +144,8 @@
     if (headerSignin) {
       if (on) {
         var label = "Account";
-        if (state.user && state.user.x_username) label = "u/" + String(state.user.x_username).replace(/^@+/, "");
+        if (state.user && state.user.community_handle) label = "u/" + String(state.user.community_handle).replace(/^@+/, "");
+        else if (state.user && state.user.x_username) label = "u/" + String(state.user.x_username).replace(/^@+/, "");
         headerSignin.textContent = label;
         headerSignin.setAttribute("href", "/account/");
       } else {
@@ -143,8 +165,13 @@
     }
     state.token = tok;
     return api("/auth/me").then(function (r) {
-      if (r.ok && r.data && r.data.user) state.user = r.data.user;
-      else {
+      if (r.ok && r.data && r.data.user) {
+        state.user = r.data.user;
+        if (state.user.community_handle && handleInput) {
+          handleInput.value = state.user.community_handle;
+          try { localStorage.setItem(HANDLE_KEY, state.user.community_handle); } catch (_) {}
+        }
+      } else {
         saveToken(null);
         state.user = null;
       }
@@ -246,12 +273,12 @@
         video.controls = true;
         video.playsInline = true;
         video.preload = "metadata";
-        video.src = post.media_url;
+        attachAuthedMedia(video, post.media_url);
         media.appendChild(video);
       } else {
         var img = document.createElement("img");
-        img.src = post.media_url;
         img.alt = "";
+        attachAuthedMedia(img, post.media_url);
         media.appendChild(img);
       }
       card.appendChild(media);
@@ -399,6 +426,7 @@
   }
 
   function renderFeed() {
+    revokeFeedMediaBlobs();
     feed.textContent = "";
     if (!state.posts.length) {
       var empty = document.createElement("div");
@@ -568,16 +596,30 @@
         setStatus(postStatus, "Post must be between 3 and 600 characters.", "err");
         return;
       }
-      var handleVal = handleInput ? handleInput.value.trim() : "";
+      var handleVal = handleInput ? handleInput.value.trim().replace(/^@+/, "").replace(/^u\//i, "") : "";
       if (handleVal) {
-        try { localStorage.setItem(HANDLE_KEY, handleVal.replace(/^@+/, "")); } catch (_) {}
+        try { localStorage.setItem(HANDLE_KEY, handleVal); } catch (_) {}
       }
       postBtn.disabled = true;
 
-      var upload = Promise.resolve(null);
+      var syncProfile = Promise.resolve();
+      if (handleVal && (!state.user || state.user.community_handle !== handleVal)) {
+        syncProfile = api("/v1/profile", { method: "PATCH", body: { handle: handleVal } }).then(function (pr) {
+          if (pr.ok && pr.data && pr.data.user) {
+            state.user = pr.data.user;
+            syncShell();
+          } else if (!pr.ok && pr.data && pr.data.error) {
+            throw new Error(pr.data.error);
+          }
+        });
+      }
+
+      var upload = syncProfile.then(function () { return null; });
       if (state.file) {
         setStatus(uploadStatus, "Uploading...", "");
-        upload = api("/v1/community/media", { method: "POST", file: state.file }).then(function (r) {
+        upload = syncProfile.then(function () {
+          return api("/v1/community/media", { method: "POST", file: state.file });
+        }).then(function (r) {
           if (!r.ok) throw new Error((r.data && r.data.error) || "Upload failed.");
           setStatus(uploadStatus, "Upload complete.", "ok");
           return r.data;

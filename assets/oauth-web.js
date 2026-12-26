@@ -120,6 +120,43 @@
       .then(function (out) {
         if (out.ok && out.data && out.data.ok && typeof out.data.token === "string") {
           saveToken(out.data.token);
+          var u = out.data.user;
+          if (u && (u.needs_email || !u.email) && typeof window.prompt === "function") {
+            var em = window.prompt("Optional: enter your email to link your account (leave blank to skip):");
+            if (em && em.trim()) {
+              var cleanEmail = em.trim();
+              setStatus("Sending 6-digit verification code…", "");
+              fetch(API + "/auth/complete-email", {
+                method: "POST",
+                headers: {
+                  "Content-Type": "application/json",
+                  Accept: "application/json",
+                  Authorization: "Bearer " + out.data.token,
+                },
+                body: JSON.stringify({ email: cleanEmail }),
+              })
+                .then(function (r) { return r.json(); })
+                .then(function (step1) {
+                  if (step1 && step1.verification_required) {
+                    var otp = window.prompt("Enter the 6-digit code sent to " + cleanEmail + ":");
+                    if (otp && otp.trim()) {
+                      return fetch(API + "/auth/complete-email", {
+                        method: "POST",
+                        headers: {
+                          "Content-Type": "application/json",
+                          Accept: "application/json",
+                          Authorization: "Bearer " + out.data.token,
+                        },
+                        body: JSON.stringify({ email: cleanEmail, code: otp.trim() }),
+                      });
+                    }
+                  }
+                })
+                .catch(function () {})
+                .finally(function () { finish(readNext()); });
+              return;
+            }
+          }
           finish(readNext());
           return;
         }
