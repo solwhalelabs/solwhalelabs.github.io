@@ -1,0 +1,68 @@
+/* OAuth / passkey sign-in buttons: monochrome pills, no clutter. */
+.hv4-oauth,
+.cm-oauth {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0 0 18px;
+}
+.hv4-oauth-btn,
+.cm-oauth-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  transition: background 0.14s, border-color 0.14s;
+}
+.hv4-oauth-btn:hover,
+.cm-oauth-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.28);
+}
+.hv4-oauth-btn:focus-visible,
+.cm-oauth-btn:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+.hv4-oauth-btn:disabled,
+.cm-oauth-btn:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+.hv4-oauth-btn svg,
+.cm-oauth-btn svg {
+  flex: 0 0 auto;
+}
+.hv4-oauth-or,
+.cm-oauth-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.hv4-oauth-or::before,
+.hv4-oauth-or::after,
+.cm-oauth-or::before,
+.cm-oauth-or::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.cm-oauth { margin-top: 4px; text-align: center; }

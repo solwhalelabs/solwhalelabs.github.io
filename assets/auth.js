@@ -46,10 +46,38 @@
     if (kind === "err") el.classList.add("is-err");
   }
 
+  var APP_TOKEN_KEY = "swl_auth_token";
+  var APP_API = "https://auth.solwhalelabs.com";
+
+  function readAppToken() {
+    try {
+      return window.localStorage.getItem(APP_TOKEN_KEY) || window.sessionStorage.getItem(APP_TOKEN_KEY) || null;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function clearAppToken() {
+    try { window.localStorage.removeItem(APP_TOKEN_KEY); } catch (_) {}
+    try { window.sessionStorage.removeItem(APP_TOKEN_KEY); } catch (_) {}
+  }
+
+  function appUserLabel(user) {
+    if (!user) return "Signed in";
+    if (user.email) return user.email;
+    if (user.x_username) return "@" + user.x_username;
+    return "Signed in";
+  }
+
   function updateHeaderPill() {
     var pill = document.querySelector(".hv4-signin");
     if (!pill) return;
     var s = readSession();
+    if (!s && readAppToken()) {
+      pill.textContent = "Account";
+      pill.setAttribute("href", "/account/");
+      return;
+    }
     if (s) {
       pill.textContent = "Account";
       pill.setAttribute("href", "/account/");
@@ -100,6 +128,10 @@
     }
 
     var existing = readSession();
+    if (!existing && readAppToken() && !new URLSearchParams(window.location.search).get("code")) {
+      window.location.replace("/account/");
+      return;
+    }
     if (existing) {
       setStatus(statusEl, "Signed in as " + existing.email + ". Open /account/ to view your portal.", "ok");
     }
@@ -237,7 +269,35 @@
 
     var session = readSession();
     if (!session) {
-      showSignedOut();
+      var appToken = readAppToken();
+      if (!appToken) {
+        showSignedOut();
+        return;
+      }
+      showSignedIn("Signed in");
+      if (signOutBtn) {
+        signOutBtn.addEventListener("click", function () {
+          signOutBtn.disabled = true;
+          clearAppToken();
+          window.location.replace("/login/");
+        });
+      }
+      fetch(APP_API + "/auth/me", {
+        method: "GET",
+        headers: { Authorization: "Bearer " + appToken, Accept: "application/json" },
+      })
+        .then(function (res) {
+          if (res.status === 401) {
+            clearAppToken();
+            showSignedOut();
+            return null;
+          }
+          return res.json();
+        })
+        .then(function (data) {
+          if (data && data.ok && data.user && emailEl) emailEl.textContent = appUserLabel(data.user);
+        })
+        .catch(function () {});
       return;
     }
 
