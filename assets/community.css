@@ -466,3 +466,11 @@ body.cm-body {
   .cm-compose-foot { flex-wrap: wrap; }
   .cm-auth { flex-direction: column; }
 }
+
+.cm-banner h1 { overflow-wrap: normal; word-break: keep-all; hyphens: none; }
+@media (max-width: 640px) {
+  .cm-banner { flex-wrap: wrap; }
+  .cm-banner-id { flex: 1 1 100%; }
+  .cm-banner h1 { font-size: 26px; }
+  .cm-banner .cm-btn { margin-left: 70px; }
+}
