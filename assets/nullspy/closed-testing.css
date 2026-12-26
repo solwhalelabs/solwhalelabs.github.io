@@ -1,0 +1,42 @@
+/* /nullspy/ closed-testing conversion: monochrome hero CTA + tappable step rows */
+.spy-v3 .ns-cta-row .ns-join{
+  flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;
+  min-height:48px;padding:0 26px;border-radius:999px;
+  background:#ffffff;color:#000000;font-size:15px;font-weight:600;
+  text-decoration:none;text-align:center;letter-spacing:-.01em;
+  transition:background-color .14s;
+}
+.spy-v3 .ns-cta-row .ns-join:hover{background:#e6e6e6}
+.spy-v3 .ns-cta-row .ns-join:focus-visible{outline:2px solid #ffffff;outline-offset:3px}
+.ns-alt-links{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:4px 18px;margin:6px auto 0}
+.ns-alt-links a{
+  display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 6px;
+  color:#9aa4b2;font-size:14px;font-weight:500;text-decoration:underline;
+  text-underline-offset:3px;text-decoration-color:rgba(154,164,178,.5);
+}
+.ns-alt-links a:hover{color:#ffffff;text-decoration-color:#ffffff}
+.ns-alt-links a:focus-visible{outline:2px solid #ffffff;outline-offset:2px;border-radius:4px}
+.ns-early{scroll-margin-top:84px}
+.ns-early-steps{list-style:none;padding-left:0;gap:10px;counter-reset:ns-step}
+.ns-early-steps li{counter-increment:ns-step;display:flex;align-items:stretch;gap:10px}
+.ns-early-steps li::before{
+  content:counter(ns-step) ".";flex:0 0 18px;display:flex;align-items:center;
+  color:#ffffff;font-weight:600;font-size:15px;
+}
+.ns-early-steps a.ns-step{
+  flex:1 1 auto;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:2px;
+  min-height:48px;padding:10px 16px;border-radius:14px;
+  border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.03);
+  color:#ffffff;text-decoration:none;line-height:1.35;
+  transition:border-color .14s,background-color .14s;
+}
+.ns-early-steps a.ns-step:hover{border-color:rgba(255,255,255,.4);background:rgba(255,255,255,.06)}
+.ns-early-steps a.ns-step:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+.ns-step-t{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;font-weight:500;color:#ffffff}
+.ns-step-t::after{content:"\203A";flex:none;color:#a1a1aa;font-size:18px;line-height:1}
+.ns-step-h{display:block;font-size:13px;color:#a1a1aa;line-height:1.4}
+@media (max-width:420px){
+  .spy-v3 .ns-cta-row .ns-join{width:100%;flex:none;padding:0 18px}
+  .ns-early{padding:20px 16px}
+  .ns-early-steps a.ns-step{padding:10px 14px}
+}
