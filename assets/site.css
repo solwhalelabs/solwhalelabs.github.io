@@ -3302,3 +3302,95 @@ code,pre,.sc-target{overflow-wrap:anywhere;word-break:break-word}
 .ns-early-steps a:hover{text-decoration-color:#ffffff}
 .ns-early-steps a:focus-visible{outline:2px solid #ffffff;outline-offset:2px;border-radius:2px}
 .ns-early .ns-early-note{margin:14px 0 0;font-size:13px;line-height:1.5;color:#a1a1aa}
+
+/* ==========================================================================
+   HUD colour (26 Dec 2026): restrained obsidian-glass accents shared with
+   SolWhale Android v2.6.0 and SolWhale Desktop v2.2.0.
+   ========================================================================== */
+:root {
+  --hud-canvas: #05070B;
+  --hud-cyan: #22D3EE;
+  --hud-sky: #38BDF8;
+  --hud-indigo: #6366F1;
+  --hud-emerald: #34D399;
+  --hud-violet: #A78BFA;
+  --hud-amber: #FBBF24;
+  --hud-rose: #FB7185;
+  --hud-hairline: rgba(125, 211, 252, 0.20);
+  --hud-hairline-hover: rgba(125, 211, 252, 0.38);
+}
+html { background-color: var(--hud-canvas); }
+body,
+body.home-v3,
+body.home-v4 {
+  background-color: var(--hud-canvas);
+  background-image:
+    radial-gradient(ellipse 68% 42% at 38% -6%, rgba(34, 211, 238, 0.11), transparent 65%),
+    radial-gradient(ellipse 56% 38% at 86% 2%, rgba(99, 102, 241, 0.09), transparent 62%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+.site-header { border-bottom-color: rgba(56, 189, 248, 0.12); }
+.site-footer { border-top-color: rgba(56, 189, 248, 0.12); }
+
+/* Cyan-to-white luminous hairlines on cards and panels */
+.home-v3 .v3-card,
+.spy-v3 .spy-results,
+.ns-early,
+.card,
+.sc-tool-card,
+.door-card {
+  border-color: var(--hud-hairline);
+}
+.home-v3 .v3-card { background: linear-gradient(180deg, rgba(56, 189, 248, 0.035), rgba(255, 255, 255, 0.02)); }
+.home-v3 .v3-card:hover { border-color: var(--hud-hairline-hover); }
+.spy-v3 .spy-text,
+.spy-v3 .spy-chip,
+input[type="text"], input[type="search"], input[type="email"], input[type="url"], textarea {
+  border-color: rgba(125, 211, 252, 0.18);
+}
+.spy-v3 .spy-text:focus,
+input:focus-visible, textarea:focus-visible {
+  outline-color: rgba(34, 211, 238, 0.75);
+}
+
+/* Tinted icon pods: soft translucent fills with matching hairline borders */
+.home-v3 .v3-orb,
+.spy-v3 .spy-orb {
+  border: 1px solid rgba(34, 211, 238, 0.28);
+}
+.home-v3 .v3-cards > .v3-card:nth-child(6n+1) .v3-orb { color: #22D3EE; background: rgba(34, 211, 238, 0.11); border-color: rgba(34, 211, 238, 0.30); box-shadow: 0 0 24px rgba(34, 211, 238, 0.16); }
+.home-v3 .v3-cards > .v3-card:nth-child(6n+2) .v3-orb { color: #38BDF8; background: rgba(56, 189, 248, 0.11); border-color: rgba(56, 189, 248, 0.30); box-shadow: 0 0 24px rgba(56, 189, 248, 0.16); }
+.home-v3 .v3-cards > .v3-card:nth-child(6n+3) .v3-orb { color: #34D399; background: rgba(52, 211, 153, 0.11); border-color: rgba(52, 211, 153, 0.30); box-shadow: 0 0 24px rgba(52, 211, 153, 0.16); }
+.home-v3 .v3-cards > .v3-card:nth-child(6n+4) .v3-orb { color: #A78BFA; background: rgba(167, 139, 250, 0.11); border-color: rgba(167, 139, 250, 0.30); box-shadow: 0 0 24px rgba(167, 139, 250, 0.16); }
+.home-v3 .v3-cards > .v3-card:nth-child(6n+5) .v3-orb { color: #FBBF24; background: rgba(251, 191, 36, 0.10); border-color: rgba(251, 191, 36, 0.28); box-shadow: 0 0 24px rgba(251, 191, 36, 0.14); }
+.home-v3 .v3-cards > .v3-card:nth-child(6n+6) .v3-orb { color: #FB7185; background: rgba(251, 113, 133, 0.10); border-color: rgba(251, 113, 133, 0.28); box-shadow: 0 0 24px rgba(251, 113, 133, 0.14); }
+
+/* Primary actions: subtle cyan-indigo glow */
+.spy-v3 .spy-btn,
+.home-v3 .v3-toggle .v3-thumb {
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.25), 0 6px 28px rgba(34, 211, 238, 0.18), 0 0 40px rgba(99, 102, 241, 0.12);
+}
+.home-v3 .v3-pill { border-color: rgba(125, 211, 252, 0.26); }
+
+/* Pulsing cyan live dot */
+@keyframes hud-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0); }
+}
+.hud-live-dot,
+.spy-v3 .ns-play-note::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background: #22D3EE;
+  vertical-align: 1px;
+  animation: hud-pulse 2.4s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hud-live-dot, .spy-v3 .ns-play-note::before { animation: none; }
+}

@@ -91,39 +91,26 @@ class Pages(unittest.TestCase):
             self.assertRegex(csp, r"script-src 'self'", rel)
         self.assertGreater(n, 50)
 
-    def test_install_button_in_footer_only(self):
+    def test_no_install_button_or_hint_anywhere(self):
+        # 26 Dec 2026: the bottom "Install app" button and the iOS Home Screen hint were removed from every page.
         f = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
-        self.assertEqual(len(re.findall(r"\bdata-install[\s>]", f)), 1)
-        self.assertEqual(f.count("data-install-hint"), 1)
-        self.assertIn(">Install app</button>", f)
-        self.assertIn("To add this site to your Home Screen, tap Share, then Add to Home Screen.", f)
-        # Both start hidden; the script reveals one of them only when it should.
-        btn = re.search(r"<button[^>]*data-install[^>]*>", f).group(0)
-        hint = re.search(r"<p[^>]*data-install-hint[^>]*>", f).group(0)
-        self.assertIn(" hidden", btn)
-        self.assertIn(" hidden", hint)
-        # No install control outside the shared footer (redirect stubs have no footer).
-        n_btn = n_hint = 0
+        for needle in ("data-install", "install-app", "Install app</button>", "Add to Home Screen"):
+            self.assertNotIn(needle, f, "shared footer still has " + needle)
+        n = 0
         for rel, t in pages():
-            n_btn += t.count('data-install ')
-            n_hint += t.count("data-install-hint")
-            self.assertEqual(t.count(">Install app</button>"), 1, rel)
-            self.assertEqual(t.count("data-install-hint"), 1, rel)
-        self.assertGreater(n_btn, 50)
-        self.assertGreater(n_hint, 50)
+            n += 1
+            for needle in ("data-install", "install-app", "Install app</button>"):
+                self.assertNotIn(needle, t, rel + " still has " + needle)
+        self.assertGreater(n, 50)
 
-    def test_register_script_hides_in_standalone_and_hints_on_ios_safari(self):
-        self.assertIn("(display-mode: standalone)", REG)
-        self.assertIn("navigator.standalone", REG)
-        self.assertIn("beforeinstallprompt", REG)
-        self.assertIn("appinstalled", REG)
-        self.assertIn("data-install-hint", REG)
-        self.assertIn("Add to Home Screen", REG)
+    def test_register_script_only_registers_service_worker(self):
+        self.assertIn("serviceWorker", REG)
+        self.assertIn('register("/sw.js"', REG)
+        for needle in ("beforeinstallprompt", "data-install", "Add to Home Screen"):
+            self.assertNotIn(needle, REG)
         r = subprocess.run(["node", str(ROOT / "tools" / "test-sw-register.js")], capture_output=True, text=True)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
-
-class ServiceWorker(unittest.TestCase):
     def test_cache_name_versioned_and_old_caches_deleted(self):
         self.assertRegex(SW, r'const VERSION = "\d{4}-\d{2}-\d{2}-r\d+";')
         self.assertIn('const CACHE = "swl-pwa-" + VERSION;', SW)

@@ -695,3 +695,33 @@ a .logo-full { display: none !important; }
     font-size: 10.5px;
   }
 }
+
+/* HUD colour (26 Dec 2026): obsidian canvas with soft cyan + indigo top glow. */
+body.home-v4 {
+  background-color: #05070B;
+  background-image:
+    radial-gradient(ellipse 68% 42% at 38% -6%, rgba(34, 211, 238, 0.11), transparent 65%),
+    radial-gradient(ellipse 56% 38% at 86% 2%, rgba(99, 102, 241, 0.09), transparent 62%);
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+}
+body.home-v4 .hv4-header { border-bottom-color: rgba(56, 189, 248, 0.12); }
+body.home-v4 .hv4-announce { color: #c9d6e3; }
+body.home-v4 .hv4-announce::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 9px;
+  border-radius: 50%;
+  background: #22D3EE;
+  box-shadow: 0 0 10px rgba(34, 211, 238, 0.7);
+  vertical-align: 1px;
+  animation: hv4-hud-pulse 2.4s ease-out infinite;
+}
+@keyframes hv4-hud-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.55), 0 0 10px rgba(34, 211, 238, 0.7); }
+  70% { box-shadow: 0 0 0 6px rgba(34, 211, 238, 0), 0 0 10px rgba(34, 211, 238, 0.7); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0), 0 0 10px rgba(34, 211, 238, 0.7); }
+}
+@media (prefers-reduced-motion: reduce) { body.home-v4 .hv4-announce::before { animation: none; } }
