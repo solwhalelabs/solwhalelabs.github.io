@@ -32,7 +32,7 @@
     RECENT_TOKEN_DAYS: 7,
     DISCLAIMER: "Not financial advice. This tool reports facts read from public on-chain data at one moment in time. " +
       "A report with no high or warn flags does not mean a token is safe, and a flag does not mean a token is a scam. " +
-      "It is not an audit and gives no score or verdict."
+      "It is not a review and gives no score or verdict."
   };
   C.BURN_OWNERS = {};
   C.BURN_OWNERS[C.INCINERATOR] = "Solana incinerator";

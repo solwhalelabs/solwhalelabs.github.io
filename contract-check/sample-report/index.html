@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Sample Contract Check report | SolWhale Labs</title>
-<meta name="description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.">
+<meta name="description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, issues by severity and recommended fixes.">
 <link rel="canonical" href="https://solwhalelabs.com/contract-check/sample-report/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Sample Contract Check report | SolWhale Labs">
-<meta property="og:description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.">
+<meta property="og:description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, issues by severity and recommended fixes.">
 <meta property="og:url" content="https://solwhalelabs.com/contract-check/sample-report/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Sample Contract Check report | SolWhale Labs">
-<meta name="twitter:description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, findings by severity and recommended fixes.">
+<meta name="twitter:description" content="A full sample Contract Check report on published Aave V4 position manager code: scope, method, issues by severity and recommended fixes.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: What's really in this contract?">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -58,7 +58,7 @@
 <script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="page-hero"><div class="wrap"><span class="kicker">Sample report</span><h1>Sample Contract Check report: Aave V4 position managers</h1><p class="lead">An example of the report format. This sample comes from an earlier, larger review that also ran tests. Quick and Standard Contract Checks are a static read: they do not run, build or execute your code, so they have no 'Tests run' section and no fuzz results. Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="kicker">Sample report</span><h1>Sample Contract Check report: Aave V4 position managers</h1><p class="lead">An example of the report format. This sample comes from an earlier, larger review that also ran tests. Quick and Standard Contract Checks are a static read: they do not run, build or execute your code, so they have no 'Tests run' section and no fuzz results. Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security review, engage a dedicated review firm.</p></div></section>
 <section class="section"><div class="wrap-narrow prose"><p>Sample: we reviewed Aave V4&rsquo;s published code on our own initiative; Aave did not request or endorse it. Nothing in this sample is an undisclosed vulnerability: we found no Medium or higher issue, and the informational notes below are about rounding dust in code that three published third-party reviews already cover, and about test failures that are test problems, not contract problems.</p>
 <p>---</p>
 <h2>Aave V4 position managers: Contract Check report (sample)</h2>
@@ -70,16 +70,16 @@
 <p><strong>Out of scope:</strong> the core <code>Spoke</code>, <code>Hub</code>, liquidation logic and premium math (read only to follow calls), <code>NativeTokenGateway</code>, <code>SignatureGateway</code> and <code>GatewayBase</code> (older contracts, covered by their own published reviews), the access manager, configurators and other admin-only contracts, off-chain components, deployments, economic and governance design.</p>
 <h2>2. Disclaimer</h2>
 
-<p>This report describes what we found when we read the code above at the commit above. It is not a certificate. A report with no Medium or higher findings does not mean the code has no bugs.</p>
+<p>This report describes what we found when we read the code above at the commit above. It is not a certificate. A report with no Medium or higher issues does not mean the code has no bugs.</p>
 <h2>3. Summary</h2>
-<p><strong>No Medium or higher findings in the reviewed scope.</strong> We found 0 Critical, 0 High, 0 Medium, 0 Low and 4 Informational notes. The position managers gate every user action twice (once in the manager and once in the core contract), and the allowance accounting held under interest, premiums and rounding in our fuzz tests. Every rounding residue we saw is tiny and favours the protocol or the owner of the position, according to our review notes.</p>
+<p><strong>No Medium or higher issues in the reviewed scope.</strong> We found 0 Critical, 0 High, 0 Medium, 0 Low and 4 Informational notes. The position managers gate every user action twice (once in the manager and once in the core contract), and the allowance accounting held under interest, premiums and rounding in our fuzz tests. Every rounding residue we saw is tiny and favours the protocol or the owner of the position, according to our review notes.</p>
 <div class="cc-table"><table><thead><tr><th>Severity</th><th>Count</th></tr></thead><tbody><tr><td>Critical</td><td>0</td></tr><tr><td>High</td><td>0</td></tr><tr><td>Medium</td><td>0</td></tr><tr><td>Low</td><td>0</td></tr><tr><td>Informational</td><td>4</td></tr></tbody></table></div>
 <h2>4. Methodology</h2>
 <ol><li><strong>Scope check.</strong> Checked out the commit above. No commit after it on the main branch changes <code>src/position-manager/</code>.</li><li><strong>Line-by-line reading</strong> of all seven files, focused on:<ul><li><strong>Access:</strong> every user action is gated in the manager (registered core contract, plus a per-owner allowance or permission keyed by the caller) and again in the core contract (the position owner must have approved the manager). Registering a core contract, renouncing the manager role and rescuing tokens are owner-only (a trusted role).</li><li><strong>Typed-data signatures (EIP-712):</strong> recomputed all 13 type-hash constants with <code>cast keccak</code> and compared them with their strings (all match); checked that every <code>hash()</code> encodes every struct field in order; checked the per-manager domain, the keyed nonces, the deadline check and ERC-1271 support.</li><li><strong>Taker allowances:</strong> a withdraw spends the allowance by the <em>measured</em> change in the owner's supplied amount, not by the requested amount; a borrow spends it by the measured change in total debt.</li><li><strong>Giver repay and supply:</strong> the repay amount is capped at the current total debt; the manager keeps no tokens and no token allowance afterwards. Supply pulls only from the caller.</li><li><strong>Permit helper:</strong> it sets an allowance to the manager itself, and no manager ever pulls from the position owner, so a leaked permit cannot be spent by a third party. Errors are swallowed on purpose so that a front-run permit does not block the call.</li><li><strong>Config permissions:</strong> bit-mask set and clear, global permission, renounce clears only the caller's own bit, and the delegatee cannot be the zero address.</li><li><strong>Multicall:</strong> non-payable, and delegatecall keeps the caller, so a call value cannot be reused and the sender cannot be spoofed.</li></ul></li><li><strong>Existing tests.</strong> Ran the repository's position-manager unit tests.</li><li><strong>Extra tests.</strong> Wrote 6 fuzz tests (listed in section 7) and ran them in-process. Every one runs after a third party has borrowed for 1 day to 5 years, so the share price and the debt index are not 1:1.</li><li><strong>Tools.</strong> Foundry (forge 1.10.1) with an in-process EVM. No RPC, no local node, no keys.</li><li><strong>Second check.</strong> Reports are prepared by static reading of the source, with automated pattern checks, and reviewed by SolWhale Labs.</li></ol>
 <p><strong>Environment notes.</strong> Forge 1.10.1 rejects the repository's <code>optimizer_runs</code> value (it is larger than a 32-bit integer), so we changed that one setting locally to build. The change does not alter the contracts' source. To stay inside the memory of our machine we skipped unrelated test directories (gas, misc, most core <code>Spoke</code>, hub, library and tokenization-spoke tests) and ran builds with a memory cap.</p>
 <h2>5. Severity scale</h2>
 <p>The scale in our report template applies (Critical, High, Medium, Low, Informational, from impact and likelihood). In this sample there is nothing above Informational.</p>
-<h2>6. Findings</h2>
+<h2>6. Issues</h2>
 <h3>Critical, High, Medium, Low</h3>
 <p>None found in the reviewed scope.</p>
 <h3>I-01: Partial repay can reduce the recorded debt by up to 2 wei less than the amount paid (rounding, in the protocol's favour)</h3>
@@ -96,7 +96,7 @@
 <p><strong>Recommended fix.</strong> Update the three expectations to match the real revert data, or match on the error selector only.</p>
 <h3>I-03: Owner-only functions are a trust assumption</h3>
 <div class="cc-table"><table><thead><tr><th></th><th></th></tr></thead><tbody><tr><td><strong>ID</strong></td><td>I-03</td></tr><tr><td><strong>Title</strong></td><td>Trusted owner role</td></tr><tr><td><strong>Severity</strong></td><td>Informational</td></tr><tr><td><strong>Location</strong></td><td><code>src/position-manager/PositionManagerBase.sol:33</code> (<code>registerSpoke</code>), <code>:89-92</code> (<code>renouncePositionManagerRole</code>) and <code>:122</code> (the token-rescue guardian is the owner); all owner-only</td></tr><tr><td><strong>Status</strong></td><td>Accepted as is</td></tr></tbody></table></div>
-<p><strong>Description.</strong> Registering a core contract, renouncing the manager role for a user, and rescuing tokens are restricted to the owner. This is normal for this design, but users trust the owner not to register a malicious core contract. We list it so readers see that we looked at it and did not treat it as a finding.</p>
+<p><strong>Description.</strong> Registering a core contract, renouncing the manager role for a user, and rescuing tokens are restricted to the owner. This is normal for this design, but users trust the owner not to register a malicious core contract. We list it so readers see that we looked at it and did not treat it as an issue.</p>
 <p><strong>Impact.</strong> None, unless the owner acts against its interest or its key is lost. We did not review how the owner key is held.</p>
 <p><strong>Proof or test.</strong> Reasoning only, no test.</p>
 <p><strong>Recommended fix.</strong> None. State the trust assumption in user-facing documentation.</p>
@@ -115,7 +115,7 @@
 <ul><li>The core <code>Spoke</code> liquidation logic and the premium (risk-premium) math in depth.</li><li>The access manager, hub configurator and spoke configurator (admin-only, trusted).</li><li>A handler-based invariant campaign across all three position managers at once.</li><li>Mutation testing and formal verification.</li><li>Economic, governance and off-chain review.</li><li>Any deployed instance. We read source code only.</li></ul>
 <h2>9. Limitations</h2>
 
-<ul><li>Time-boxed and scope-limited to the seven files at the commit above. Other files, other commits and any deployment may differ.</li><li>Limits. No Medium or higher finding in this scope does not mean none exist.</li><li>No economic or off-chain review.</li><li>Source only: no transactions sent, nothing deployed, no keys or funds touched, no contact with the project.</li><li>Severity is a judgement.</li></ul>
+<ul><li>Time-boxed and scope-limited to the seven files at the commit above. Other files, other commits and any deployment may differ.</li><li>Limits. No Medium or higher issue in this scope does not mean none exist.</li><li>No economic or off-chain review.</li><li>Source only: no transactions sent, nothing deployed, no keys or funds touched, no contact with the project.</li><li>Severity is a judgement.</li></ul>
 <h2>10. Follow-up</h2>
 <p>This is a sample, so there is no follow-up round. To request a review of your own code, use the <a href="/contract-check/#request">request form</a> for Quick or Standard, or email <a href="mailto:hello@solwhalelabs.com?subject=Contract%20Check%20quote">hello@solwhalelabs.com</a> for a Custom quote. See the tiers and intake pages.</p>
 <p>SolWhale Labs</p>

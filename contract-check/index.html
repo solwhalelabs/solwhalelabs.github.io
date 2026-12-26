@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://cloudflareinsights.com; frame-src https://challenges.cloudflare.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Contract Check: Solana and EVM code review | SolWhale Labs</title>
-<meta name="description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each finding comes with a fix.">
+<meta name="description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each issue comes with a fix.">
 <link rel="canonical" href="https://solwhalelabs.com/contract-check/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Contract Check: Solana and EVM code review | SolWhale Labs">
-<meta property="og:description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each finding comes with a fix.">
+<meta property="og:description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each issue comes with a fix.">
 <meta property="og:url" content="https://solwhalelabs.com/contract-check/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Contract Check: Solana and EVM code review | SolWhale Labs">
-<meta name="twitter:description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each finding comes with a fix.">
+<meta name="twitter:description" content="A written review of your Solana or EVM smart contract code at a fixed price: Quick 49 USDC, Standard 149 USDC. Each issue comes with a fix.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: What's really in this contract?">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -65,13 +65,13 @@
         <div>
           <span class="kicker">Contract Check</span>
           <h1 id="cc-title">A written security review of your smart contract</h1>
-          <p class="lead">A smart contract review for Solana and EVM code, at a fixed price. Every finding is rated by severity and comes with a recommended fix.</p>
+          <p class="lead">A smart contract review for Solana and EVM code, at a fixed price. Every issue is rated by severity and comes with a recommended fix.</p>
           <p class="actions"><a class="btn btn-primary" href="#request">Request a Contract Check</a> <a class="btn btn-secondary" href="/contract-check/sample-report/">See a sample report</a></p>
         </div>
         <ul class="fact-card" aria-label="At a glance">
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M8.5 8L4.5 12l4 4M15.5 8l4 4-4 4M13.5 5.5l-3 13"/></svg><span><strong>Solana or EVM code</strong>Published or customer-provided source, at one commit.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span><strong>Fixed price, fixed clock</strong>The delivery time starts once your USDC payment is confirmed.</span></li>
-          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10.5A.5.5 0 016.5 20V4a.5.5 0 01.5-.5z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/></svg><span><strong>Written findings</strong>Location, impact and a fix for each, plus one re-check within 14 days.</span></li>
+          <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3.5h7l4 4V20a.5.5 0 01-.5.5h-10.5A.5.5 0 016.5 20V4a.5.5 0 01.5-.5z"/><path d="M14 3.5V8h4M9.5 12h5M9.5 15.5h5"/></svg><span><strong>Written issues</strong>Location, impact and a fix for each, plus one re-check within 14 days.</span></li>
           <li><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12a8 8 0 108-8 8.2 8.2 0 00-5.7 2.3L4 8.5"/><path d="M4 4v4.5h4.5"/></svg><span><strong>Delivered on time or credited</strong>48 hours for Quick, 3–4 days for Standard.</span></li>
         </ul>
       </div>
@@ -113,8 +113,8 @@
             <li>A line-by-line reading of the in-scope source code at the commit you name, by our review system, with automated pattern checks on the source text.</li>
             <li>Common vulnerability classes for the stack, such as access control, signer and account validation, reentrancy, arithmetic and rounding, oracle exposure visible in code, upgrade and initialisation mistakes, and unsafe admin powers.</li>
             <li>A static read of the code as written. We do not run, build or execute it or its tests, and we have no access to live systems.</li>
-            <li>A written report with findings rated Critical, High, Medium, Low or Informational, each with location, impact and a recommended fix.</li>
-            <li>One round of follow-up questions within 7 days of delivery, and one re-check of the listed findings, at no extra cost, if you send a fix commit within 14 days.</li>
+            <li>A written report with issues rated Critical, High, Medium, Low or Informational, each with location, impact and a recommended fix.</li>
+            <li>One round of follow-up questions within 7 days of delivery, and one re-check of the listed issues, at no extra cost, if you send a fix commit within 14 days.</li>
           </ul>
           <p>The line-by-line reading follows value flows, authority checks and external calls. For Solana programs it covers signer and owner checks, account validation, PDA seeds and bumps, CPI targets, and rent and close handling. For EVM contracts it covers access control, reentrancy, external-call handling, rounding and arithmetic, upgrade and initialisation, and signature and replay handling.</p>
         </div>
@@ -156,8 +156,8 @@
             <details class="oc-terms-d cc-terms" open>
             <summary>Contract Check terms</summary>
             <ul id="cc-terms">
-                <li>Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm.</li>
-                <li>One re-check of the listed findings is included if a fix commit arrives within 14 days of delivery.</li>
+                <li>Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security review, engage a dedicated review firm.</li>
+                <li>One re-check of the listed issues is included if a fix commit arrives within 14 days of delivery.</li>
                 <li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at support@solwhalelabs.com. Paid after your order expired? Send us the transaction ID and we will match it.</li>
                 <li>Paid too much? Email support@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.</li>
               </ul>

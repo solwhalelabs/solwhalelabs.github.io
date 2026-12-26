@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Contract Check report template | SolWhale Labs</title>
-<meta name="description" content="The section-by-section format of every Contract Check report: exact scope and commit, method, findings rated by severity with fixes, and limits.">
+<meta name="description" content="The section-by-section format of every Contract Check report: exact scope and commit, method, issues rated by severity with fixes, and limits.">
 <link rel="canonical" href="https://solwhalelabs.com/contract-check/report-template/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Contract Check report template | SolWhale Labs">
-<meta property="og:description" content="The section-by-section format of every Contract Check report: exact scope and commit, method, findings rated by severity with fixes, and limits.">
+<meta property="og:description" content="The section-by-section format of every Contract Check report: exact scope and commit, method, issues rated by severity with fixes, and limits.">
 <meta property="og:url" content="https://solwhalelabs.com/contract-check/report-template/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Contract Check report template | SolWhale Labs">
-<meta name="twitter:description" content="The section-by-section format of every Contract Check report: exact scope and commit, method, findings rated by severity with fixes, and limits.">
+<meta name="twitter:description" content="The section-by-section format of every Contract Check report: exact scope and commit, method, issues rated by severity with fixes, and limits.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: What's really in this contract?">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -59,9 +59,9 @@
 <!-- swl:header:end -->
 <main id="main">
 <section class="page-hero"><div class="wrap"><span class="kicker">Report template</span><h1>The format every Contract Check report follows</h1></div></section>
-<section class="section"><div class="wrap-narrow prose"><p>Every Contract Check report follows the same ten sections, so you always know where to find scope, findings and limits.</p>
+<section class="section"><div class="wrap-narrow prose"><p>Every Contract Check report follows the same ten sections, so you always know where to find scope, issues and limits.</p>
 <p>Reports are prepared by static reading of the source, with automated pattern checks, and reviewed by SolWhale Labs.</p>
-<ol class="cc-sections"><li><strong>Header:</strong> the project, repository, exact commit, chain and language, tier, review dates, and the files and line counts in scope.</li><li><strong>Disclaimer:</strong> what the report is and is not.</li><li><strong>Summary:</strong> the result in plain language, with a count of findings by severity.</li><li><strong>Methodology:</strong> how we checked the scope and read the code line by line. This is a static read: we do not run, build or execute your code.</li><li><strong>Severity scale:</strong> how we rate impact and likelihood, shown below.</li><li><strong>Findings:</strong> one block per finding, with its location, severity, status, impact, proof and a recommended fix.</li><li><strong>Tests run:</strong> none in a standard Contract Check, which is a static read. The sample report includes test runs that a standard Contract Check does not.</li><li><strong>Not covered:</strong> what the review did not look at.</li><li><strong>Limitations:</strong> time-boxed and scope-limited, with no promise that the code has no bugs.</li><li><strong>Follow-up:</strong> one round of questions within 7 days, and one re-check of the listed findings if you send a fix commit within 14 days.</li></ol>
+<ol class="cc-sections"><li><strong>Header:</strong> the project, repository, exact commit, chain and language, tier, review dates, and the files and line counts in scope.</li><li><strong>Disclaimer:</strong> what the report is and is not.</li><li><strong>Summary:</strong> the result in plain language, with a count of issues by severity.</li><li><strong>Methodology:</strong> how we checked the scope and read the code line by line. This is a static read: we do not run, build or execute your code.</li><li><strong>Severity scale:</strong> how we rate impact and likelihood, shown below.</li><li><strong>Issues:</strong> one block per issue, with its location, severity, status, impact, proof and a recommended fix.</li><li><strong>Tests run:</strong> none in a standard Contract Check, which is a static read. The sample report includes test runs that a standard Contract Check does not.</li><li><strong>Not covered:</strong> what the review did not look at.</li><li><strong>Limitations:</strong> time-boxed and scope-limited, with no promise that the code has no bugs.</li><li><strong>Follow-up:</strong> one round of questions within 7 days, and one re-check of the listed issues if you send a fix commit within 14 days.</li></ol>
 <p>See a finished example: <a href="/contract-check/sample-report/">sample review of Aave V4</a>.</p>
 <h2>Severity scale</h2>
 <p>Severity is our judgement of <strong>impact</strong> (how bad if it happens) combined with <strong>likelihood</strong> (how easy and how probable). It is a judgement, not a measurement.</p>
