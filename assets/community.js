@@ -1,552 +1,478 @@
-/* SolWhale Community Timeline client — strict textContent/DOM builders, zero innerHTML. */
+/* c/SolWhale client. DOM builders only. */
 (function () {
   "use strict";
 
   var API = "https://auth.solwhalelabs.com";
   var TOKEN_KEY = "swl_auth_token";
   var HANDLE_KEY = "swl_community_handle";
+  var MEDIA_PREFIX = "https://auth.solwhalelabs.com/v1/community/media/";
 
   var state = {
     token: null,
     user: null,
     category: "all",
     sort: "latest",
+    q: "",
     composeCategory: "ideas",
     posts: [],
-    openThreads: {},
+    file: null,
+    previewUrl: null,
+    searchTimer: 0
   };
 
-  var elFeed = document.getElementById("cm-feed");
-  var elSignedOut = document.getElementById("cm-signed-out");
-  var elComposeForm = document.getElementById("cm-compose-form");
-  var elBody = document.getElementById("cm-body");
-  var elHandle = document.getElementById("cm-handle");
-  var elCounter = document.getElementById("cm-counter");
-  var elPostBtn = document.getElementById("cm-post-btn");
-  var elStatus = document.getElementById("cm-status");
-  var elHeaderSignin = document.getElementById("cm-header-signin");
-  var elCodeToggle = document.getElementById("cm-code-toggle");
-  var elInlineAuth = document.getElementById("cm-inline-auth");
-  var elAuthEmail = document.getElementById("cm-auth-email");
-  var elAuthSend = document.getElementById("cm-auth-send");
-  var elAuthCodeRow = document.getElementById("cm-auth-code-row");
-  var elAuthCode = document.getElementById("cm-auth-code");
-  var elAuthVerify = document.getElementById("cm-auth-verify");
-  var elAuthStatus = document.getElementById("cm-auth-status");
-  var elSignout = document.getElementById("cm-signout");
+  var gate = document.getElementById("cm-gate");
+  var app = document.getElementById("cm-app");
+  var feed = document.getElementById("cm-feed");
+  var searchForm = document.getElementById("cm-search-form");
+  var searchInput = document.getElementById("cm-search");
+  var headerSignin = document.getElementById("cm-header-signin");
+  var composer = document.getElementById("cm-composer");
+  var titleInput = document.getElementById("cm-title");
+  var bodyInput = document.getElementById("cm-body");
+  var handleInput = document.getElementById("cm-handle");
+  var counter = document.getElementById("cm-counter");
+  var fileInput = document.getElementById("cm-file");
+  var preview = document.getElementById("cm-preview");
+  var removeMedia = document.getElementById("cm-media-remove");
+  var uploadStatus = document.getElementById("cm-upload-status");
+  var postStatus = document.getElementById("cm-status");
+  var postBtn = document.getElementById("cm-post-btn");
+  var toast = document.getElementById("cm-toast");
 
-  function getStoredToken() {
+  function storedToken() {
     try {
-      return window.localStorage.getItem(TOKEN_KEY) || window.sessionStorage.getItem(TOKEN_KEY) || null;
-    } catch (_) {
-      return null;
-    }
+      return localStorage.getItem(TOKEN_KEY) || sessionStorage.getItem(TOKEN_KEY) || null;
+    } catch (_) { return null; }
   }
-
   function saveToken(tok) {
     state.token = tok || null;
     try {
-      if (tok) {
-        window.localStorage.setItem(TOKEN_KEY, tok);
-      } else {
-        window.localStorage.removeItem(TOKEN_KEY);
-        window.sessionStorage.removeItem(TOKEN_KEY);
+      if (tok) localStorage.setItem(TOKEN_KEY, tok);
+      else {
+        localStorage.removeItem(TOKEN_KEY);
+        sessionStorage.removeItem(TOKEN_KEY);
       }
     } catch (_) {}
   }
-
-  function getSavedHandle() {
-    try { return window.localStorage.getItem(HANDLE_KEY) || ""; } catch (_) { return ""; }
-  }
-
-  function saveHandle(h) {
-    try {
-      if (h) window.localStorage.setItem(HANDLE_KEY, h);
-    } catch (_) {}
-  }
-
   function setStatus(el, msg, kind) {
     if (!el) return;
     el.textContent = msg || "";
     el.classList.remove("is-err", "is-ok");
-    if (kind === "err") el.classList.add("is-err");
-    if (kind === "ok") el.classList.add("is-ok");
+    if (kind) el.classList.add(kind === "err" ? "is-err" : "is-ok");
   }
-
-  function apiFetch(path, opts) {
-    var headers = Object.assign({ "Accept": "application/json" }, (opts && opts.headers) || {});
-    if (state.token) headers["Authorization"] = "Bearer " + state.token;
-    if (opts && opts.body && !headers["Content-Type"]) {
+  function showToast(msg) {
+    if (!toast) return;
+    toast.textContent = msg;
+    toast.hidden = false;
+    clearTimeout(showToast.t);
+    showToast.t = setTimeout(function () { toast.hidden = true; }, 1800);
+  }
+  function api(path, opts) {
+    opts = opts || {};
+    var headers = { Accept: "application/json" };
+    if (state.token) headers.Authorization = "Bearer " + state.token;
+    var body;
+    if (opts.file) {
+      headers["Content-Type"] = opts.file.type || "application/octet-stream";
+      body = opts.file;
+    } else if (opts.body) {
       headers["Content-Type"] = "application/json";
+      body = JSON.stringify(opts.body);
     }
-    return fetch(API + path, {
-      method: (opts && opts.method) || "GET",
-      headers: headers,
-      body: opts && opts.body ? JSON.stringify(opts.body) : undefined,
-    }).then(function (res) {
+    return fetch(API + path, { method: opts.method || "GET", headers: headers, body: body }).then(function (res) {
       return res.json().catch(function () { return { ok: false, error: "Request failed." }; }).then(function (data) {
         return { status: res.status, ok: res.ok && data && data.ok !== false, data: data };
       });
     });
   }
-
-  function relativeTime(iso) {
+  function relTime(iso) {
     var ms = Date.parse(iso);
-    if (!Number.isFinite(ms)) return "";
+    if (!isFinite(ms)) return "";
     var diff = Math.max(0, Math.floor((Date.now() - ms) / 1000));
     if (diff < 45) return "just now";
     if (diff < 3600) return Math.floor(diff / 60) + "m ago";
     if (diff < 86400) return Math.floor(diff / 3600) + "h ago";
     if (diff < 86400 * 30) return Math.floor(diff / 86400) + "d ago";
-    try {
-      return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
-    } catch (_) {
-      return iso.slice(0, 10);
-    }
+    try { return new Date(ms).toLocaleDateString("en-GB", { day: "numeric", month: "short" }); }
+    catch (_) { return String(iso).slice(0, 10); }
   }
-
-  function initialsFor(handle, isTeam) {
-    if (isTeam) return "SW";
+  function initials(handle, team) {
+    if (team) return "SW";
     var clean = String(handle || "M").replace(/[^a-zA-Z0-9]/g, "").toUpperCase();
     return clean.slice(0, 2) || "M";
   }
-
-  function displayHandleFromUser(user) {
-    if (!user) return "";
-    if (user.x_username) return "@" + String(user.x_username).replace(/^@+/, "");
-    var saved = getSavedHandle();
-    if (saved) return "@" + saved.replace(/^@+/, "");
-    return "Account";
-  }
-
-  function syncAuthUI() {
-    var signedIn = !!(state.token && state.user);
-    if (elSignedOut) elSignedOut.hidden = signedIn;
-    if (elComposeForm) elComposeForm.hidden = !signedIn;
-    if (elInlineAuth && signedIn) elInlineAuth.hidden = true;
-    if (elHeaderSignin) {
-      if (signedIn) {
-        elHeaderSignin.textContent = displayHandleFromUser(state.user);
-        elHeaderSignin.setAttribute("href", "/account/");
-      } else {
-        elHeaderSignin.textContent = "Sign in";
-        elHeaderSignin.setAttribute("href", "/account/?next=/community/");
-      }
+  function splitPost(body) {
+    var text = String(body || "");
+    var idx = text.indexOf("\n\n");
+    if (idx > 0 && idx <= 140) {
+      return { title: text.slice(0, idx).trim(), body: text.slice(idx + 2).trim() };
     }
-    if (elHandle && !elHandle.value) {
-      var saved = getSavedHandle();
-      if (saved) elHandle.value = saved;
+    var nl = text.indexOf("\n");
+    if (nl > 0 && nl <= 120) {
+      return { title: text.slice(0, nl).trim(), body: text.slice(nl + 1).trim() };
+    }
+    return { title: text, body: "" };
+  }
+  function signedIn() { return !!(state.token && state.user); }
+
+  function syncShell() {
+    var on = signedIn();
+    if (gate) gate.hidden = on;
+    if (app) app.hidden = !on;
+    if (searchForm) searchForm.hidden = !on;
+    if (headerSignin) {
+      if (on) {
+        var label = "Account";
+        if (state.user && state.user.x_username) label = "u/" + String(state.user.x_username).replace(/^@+/, "");
+        headerSignin.textContent = label;
+        headerSignin.setAttribute("href", "/account/");
+      } else {
+        headerSignin.textContent = "Sign in";
+        headerSignin.setAttribute("href", "/account/?next=/community/");
+      }
     }
   }
 
   function checkSession() {
-    var tok = getStoredToken();
+    var tok = storedToken();
     if (!tok) {
       state.token = null;
       state.user = null;
-      syncAuthUI();
+      syncShell();
       return Promise.resolve();
     }
     state.token = tok;
-    return apiFetch("/auth/me").then(function (r) {
-      if (r.ok && r.data && r.data.user) {
-        state.user = r.data.user;
-      } else {
+    return api("/auth/me").then(function (r) {
+      if (r.ok && r.data && r.data.user) state.user = r.data.user;
+      else {
         saveToken(null);
         state.user = null;
       }
-      syncAuthUI();
+      syncShell();
     }).catch(function () {
-      syncAuthUI();
+      state.user = null;
+      syncShell();
     });
   }
 
-  function buildReplyNode(reply) {
+  function metaRow(handle, team, when, category) {
+    var meta = document.createElement("div");
+    meta.className = "cm-meta";
+    var av = document.createElement("span");
+    av.className = "cm-mini" + (team ? " is-team" : "");
+    av.textContent = initials(handle, team);
+    av.setAttribute("aria-hidden", "true");
+    meta.appendChild(av);
+    var user = document.createElement("span");
+    user.className = "cm-user";
+    user.textContent = "u/" + handle;
+    meta.appendChild(user);
+    if (team) {
+      var mod = document.createElement("span");
+      mod.className = "cm-mod";
+      mod.textContent = "MOD";
+      meta.appendChild(mod);
+      var badge = document.createElement("span");
+      badge.className = "cm-mod";
+      badge.textContent = "SolWhale Labs";
+      meta.appendChild(badge);
+    }
+    var time = document.createElement("span");
+    time.textContent = "· " + relTime(when);
+    meta.appendChild(time);
+    if (category) {
+      var flair = document.createElement("span");
+      flair.className = "cm-flair cat-" + category;
+      flair.textContent = category;
+      meta.appendChild(flair);
+    }
+    return meta;
+  }
+
+  function safeMediaUrl(url) {
+    return typeof url === "string" && url.indexOf(MEDIA_PREFIX) === 0;
+  }
+
+  function buildReply(reply) {
     var item = document.createElement("div");
     item.className = "cm-reply";
-
-    var head = document.createElement("div");
-    head.className = "cm-reply-head";
-
-    var handle = document.createElement("span");
-    handle.className = "cm-handle";
-    handle.textContent = "@" + reply.author_handle;
-    head.appendChild(handle);
-
-    if (reply.is_team) {
-      var team = document.createElement("span");
-      team.className = "cm-team-tag";
-      team.textContent = "SolWhale Labs";
-      head.appendChild(team);
-    }
-
-    var time = document.createElement("span");
-    time.className = "cm-time";
-    time.textContent = relativeTime(reply.created_at);
-    head.appendChild(time);
-
+    item.appendChild(metaRow(reply.author_handle, reply.is_team, reply.created_at, null));
     var body = document.createElement("p");
     body.className = "cm-reply-body";
     body.textContent = reply.body;
-
-    item.appendChild(head);
     item.appendChild(body);
     return item;
   }
 
-  function loadReplies(postId, listEl, statusEl) {
-    listEl.textContent = "";
-    setStatus(statusEl, "Loading replies...", "");
-    apiFetch("/v1/community/posts/" + encodeURIComponent(postId) + "/replies").then(function (r) {
-      listEl.textContent = "";
+  function loadReplies(postId, list, note) {
+    list.textContent = "";
+    note.textContent = "Loading comments...";
+    api("/v1/community/posts/" + encodeURIComponent(postId) + "/replies").then(function (r) {
+      list.textContent = "";
       if (!r.ok) {
-        setStatus(statusEl, (r.data && r.data.error) || "Could not load replies.", "err");
+        note.textContent = (r.data && r.data.error) || "Could not load comments.";
         return;
       }
       var replies = (r.data && r.data.replies) || [];
-      setStatus(statusEl, replies.length === 0 ? "No replies yet." : "", "");
-      replies.forEach(function (rep) {
-        listEl.appendChild(buildReplyNode(rep));
-      });
-    }).catch(function () {
-      setStatus(statusEl, "Could not load replies.", "err");
-    });
+      note.textContent = replies.length ? "" : "No comments yet.";
+      replies.forEach(function (rep) { list.appendChild(buildReply(rep)); });
+    }).catch(function () { note.textContent = "Could not load comments."; });
   }
 
-  function buildPostCard(post) {
+  function buildPost(post) {
     var card = document.createElement("article");
-    card.className = "cm-card cm-post";
-    card.setAttribute("data-post-id", post.id);
+    card.className = "cm-post";
+    card.id = "post-" + post.id;
 
-    var head = document.createElement("div");
-    head.className = "cm-post-head";
+    card.appendChild(metaRow(post.author_handle, post.is_team, post.created_at, post.category));
 
-    var avatar = document.createElement("div");
-    avatar.className = "cm-avatar" + (post.is_team ? " is-team" : "");
-    avatar.setAttribute("aria-hidden", "true");
-    avatar.textContent = initialsFor(post.author_handle, post.is_team);
-    head.appendChild(avatar);
-
-    var meta = document.createElement("div");
-    meta.className = "cm-meta";
-
-    var authorRow = document.createElement("div");
-    authorRow.className = "cm-author-row";
-
-    var handle = document.createElement("span");
-    handle.className = "cm-handle";
-    handle.textContent = "@" + post.author_handle;
-    authorRow.appendChild(handle);
-
-    if (post.is_team) {
-      var teamTag = document.createElement("span");
-      teamTag.className = "cm-team-tag";
-      teamTag.textContent = "SolWhale Labs";
-      authorRow.appendChild(teamTag);
+    var parts = splitPost(post.body);
+    var title = document.createElement("h2");
+    title.className = "cm-post-title";
+    title.textContent = parts.title;
+    card.appendChild(title);
+    if (parts.body) {
+      var body = document.createElement("p");
+      body.className = "cm-post-body";
+      body.textContent = parts.body;
+      card.appendChild(body);
     }
 
-    var time = document.createElement("span");
-    time.className = "cm-time";
-    time.textContent = relativeTime(post.created_at);
-    time.title = post.created_at || "";
-    authorRow.appendChild(time);
-
-    meta.appendChild(authorRow);
-    head.appendChild(meta);
-
-    var catTag = document.createElement("span");
-    catTag.className = "cm-cat-tag cat-" + post.category;
-    catTag.textContent = post.category;
-    head.appendChild(catTag);
-
-    card.appendChild(head);
-
-    var body = document.createElement("p");
-    body.className = "cm-post-body";
-    body.textContent = post.body;
-    card.appendChild(body);
+    if (safeMediaUrl(post.media_url) && (post.media_type === "image" || post.media_type === "video")) {
+      var media = document.createElement("div");
+      media.className = "cm-media";
+      if (post.media_type === "video") {
+        var video = document.createElement("video");
+        video.controls = true;
+        video.playsInline = true;
+        video.preload = "metadata";
+        video.src = post.media_url;
+        media.appendChild(video);
+      } else {
+        var img = document.createElement("img");
+        img.src = post.media_url;
+        img.alt = "";
+        media.appendChild(img);
+      }
+      card.appendChild(media);
+    }
 
     var actions = document.createElement("div");
     actions.className = "cm-actions";
 
-    // Upvote pill
-    var voteBtn = document.createElement("button");
-    voteBtn.type = "button";
-    voteBtn.className = "cm-act-btn" + (post.viewer_voted ? " is-voted" : "");
-    voteBtn.setAttribute("aria-pressed", post.viewer_voted ? "true" : "false");
-    var voteArrow = document.createElement("span");
-    voteArrow.setAttribute("aria-hidden", "true");
-    voteArrow.textContent = "▲";
-    var voteCount = document.createElement("span");
-    voteCount.textContent = String(post.upvotes || 0);
-    voteBtn.appendChild(voteArrow);
-    voteBtn.appendChild(voteCount);
-    voteBtn.addEventListener("click", function () {
-      if (!state.token) {
-        setStatus(elStatus, "Sign in to upvote posts.", "err");
-        if (elInlineAuth) elInlineAuth.hidden = false;
-        return;
-      }
-      voteBtn.disabled = true;
-      apiFetch("/v1/community/posts/" + encodeURIComponent(post.id) + "/vote", { method: "POST" }).then(function (r) {
-        voteBtn.disabled = false;
-        if (!r.ok) {
-          setStatus(elStatus, (r.data && r.data.error) || "Could not update vote.", "err");
-          return;
-        }
+    var vote = document.createElement("button");
+    vote.type = "button";
+    vote.className = "cm-pill" + (post.viewer_voted ? " is-voted" : "");
+    vote.setAttribute("aria-pressed", post.viewer_voted ? "true" : "false");
+    var voteText = document.createElement("span");
+    voteText.textContent = "▲ " + String(post.upvotes || 0);
+    vote.appendChild(voteText);
+    vote.addEventListener("click", function () {
+      vote.disabled = true;
+      api("/v1/community/posts/" + encodeURIComponent(post.id) + "/vote", { method: "POST" }).then(function (r) {
+        vote.disabled = false;
+        if (!r.ok) { showToast((r.data && r.data.error) || "Could not upvote."); return; }
         post.upvotes = r.data.upvotes;
         post.viewer_voted = !!r.data.viewer_voted;
-        voteCount.textContent = String(post.upvotes);
-        voteBtn.classList.toggle("is-voted", post.viewer_voted);
-        voteBtn.setAttribute("aria-pressed", post.viewer_voted ? "true" : "false");
-      }).catch(function () {
-        voteBtn.disabled = false;
+        voteText.textContent = "▲ " + String(post.upvotes || 0);
+        vote.classList.toggle("is-voted", post.viewer_voted);
+        vote.setAttribute("aria-pressed", post.viewer_voted ? "true" : "false");
+      }).catch(function () { vote.disabled = false; });
+    });
+    actions.appendChild(vote);
+
+    var commentsBtn = document.createElement("button");
+    commentsBtn.type = "button";
+    commentsBtn.className = "cm-pill";
+    var commentsLabel = document.createElement("span");
+    commentsLabel.textContent = "💬 " + String(post.reply_count || 0) + " Comments";
+    commentsBtn.appendChild(commentsLabel);
+    actions.appendChild(commentsBtn);
+
+    var share = document.createElement("button");
+    share.type = "button";
+    share.className = "cm-pill";
+    share.textContent = "↗ Share";
+    share.addEventListener("click", function () {
+      var link = "https://solwhalelabs.com/community/#post-" + post.id;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(link).then(function () { showToast("Link copied"); }).catch(function () { showToast(link); });
+      } else {
+        showToast(link);
+      }
+    });
+    actions.appendChild(share);
+
+    var more = document.createElement("button");
+    more.type = "button";
+    more.className = "cm-pill cm-more";
+    more.setAttribute("aria-label", "More actions");
+    more.textContent = "•••";
+    actions.appendChild(more);
+
+    var menu = document.createElement("div");
+    menu.className = "cm-menu";
+    menu.hidden = true;
+    var report = document.createElement("button");
+    report.type = "button";
+    report.textContent = "Report";
+    report.addEventListener("click", function () {
+      api("/v1/community/posts/" + encodeURIComponent(post.id) + "/report", {
+        method: "POST",
+        body: { reason: "Reported from c/SolWhale" }
+      }).then(function (r) {
+        menu.hidden = true;
+        showToast(r.ok ? "Report received" : ((r.data && r.data.error) || "Could not report"));
       });
     });
-    actions.appendChild(voteBtn);
-
-    // Replies toggle pill
-    var replyBtn = document.createElement("button");
-    replyBtn.type = "button";
-    replyBtn.className = "cm-act-btn";
-    replyBtn.setAttribute("aria-expanded", "false");
-    var replyLabel = document.createElement("span");
-    replyLabel.textContent = "Replies (" + String(post.reply_count || 0) + ")";
-    replyBtn.appendChild(replyLabel);
-    actions.appendChild(replyBtn);
-
-    var spacer = document.createElement("span");
-    spacer.className = "cm-act-spacer";
-    actions.appendChild(spacer);
-
-    // Delete button if author/team
+    menu.appendChild(report);
     if (post.is_author) {
-      var delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "cm-act-btn cm-act-subtle cm-act-danger";
-      delBtn.textContent = "Delete";
-      delBtn.addEventListener("click", function () {
-        delBtn.disabled = true;
-        apiFetch("/v1/community/posts/" + encodeURIComponent(post.id), { method: "DELETE" }).then(function (r) {
-          if (r.ok) {
-            card.remove();
-            setStatus(elStatus, "Post removed.", "ok");
-          } else {
-            delBtn.disabled = false;
-            setStatus(elStatus, (r.data && r.data.error) || "Could not delete post.", "err");
-          }
-        }).catch(function () {
-          delBtn.disabled = false;
+      var del = document.createElement("button");
+      del.type = "button";
+      del.textContent = "Delete";
+      del.addEventListener("click", function () {
+        api("/v1/community/posts/" + encodeURIComponent(post.id), { method: "DELETE" }).then(function (r) {
+          if (r.ok) card.remove();
+          else showToast((r.data && r.data.error) || "Could not delete");
         });
       });
-      actions.appendChild(delBtn);
+      menu.appendChild(del);
     }
-
-    // Report button
-    var reportBtn = document.createElement("button");
-    reportBtn.type = "button";
-    reportBtn.className = "cm-act-btn cm-act-subtle";
-    reportBtn.textContent = "Report";
-    reportBtn.addEventListener("click", function () {
-      if (!state.token) {
-        setStatus(elStatus, "Sign in to report a post.", "err");
-        if (elInlineAuth) elInlineAuth.hidden = false;
-        return;
-      }
-      reportBtn.disabled = true;
-      apiFetch("/v1/community/posts/" + encodeURIComponent(post.id) + "/report", {
-        method: "POST",
-        body: { reason: "Flagged from web timeline" },
-      }).then(function (r) {
-        if (r.ok) {
-          reportBtn.textContent = "Reported";
-          setStatus(elStatus, "Report received. Thanks for keeping the timeline clean.", "ok");
-        } else {
-          reportBtn.disabled = false;
-          setStatus(elStatus, (r.data && r.data.error) || "Could not submit report.", "err");
-        }
-      }).catch(function () {
-        reportBtn.disabled = false;
-      });
-    });
-    actions.appendChild(reportBtn);
-
+    more.addEventListener("click", function () { menu.hidden = !menu.hidden; });
+    actions.appendChild(menu);
     card.appendChild(actions);
 
-    // Inline thread drawer
     var thread = document.createElement("div");
     thread.className = "cm-thread";
     thread.hidden = true;
+    var list = document.createElement("div");
+    list.className = "cm-replies";
+    thread.appendChild(list);
+    var note = document.createElement("p");
+    note.className = "cm-note";
+    thread.appendChild(note);
 
-    var repliesList = document.createElement("div");
-    repliesList.className = "cm-replies-list";
-    thread.appendChild(repliesList);
+    var form = document.createElement("form");
+    form.className = "cm-reply-form";
+    var input = document.createElement("input");
+    input.type = "text";
+    input.maxLength = 400;
+    input.placeholder = "Add a comment";
+    input.setAttribute("aria-label", "Add a comment");
+    var send = document.createElement("button");
+    send.type = "submit";
+    send.className = "cm-btn cm-btn-primary";
+    send.textContent = "Comment";
+    form.appendChild(input);
+    form.appendChild(send);
+    form.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var txt = input.value.trim();
+      if (txt.length < 2) { note.textContent = "Comment must be at least 2 characters."; return; }
+      send.disabled = true;
+      var handleVal = handleInput ? handleInput.value.trim() : "";
+      api("/v1/community/posts/" + encodeURIComponent(post.id) + "/replies", {
+        method: "POST",
+        body: { body: txt, handle: handleVal || undefined }
+      }).then(function (r) {
+        send.disabled = false;
+        if (!r.ok) { note.textContent = (r.data && r.data.error) || "Could not comment."; return; }
+        input.value = "";
+        note.textContent = "";
+        if (r.data && r.data.reply) list.appendChild(buildReply(r.data.reply));
+        post.reply_count = r.data.reply_count || ((post.reply_count || 0) + 1);
+        commentsLabel.textContent = "💬 " + String(post.reply_count) + " Comments";
+      }).catch(function () { send.disabled = false; });
+    });
+    thread.appendChild(form);
 
-    var threadStatus = document.createElement("p");
-    threadStatus.className = "cm-reply-note";
-    thread.appendChild(threadStatus);
-
-    if (state.token && state.user) {
-      var rForm = document.createElement("form");
-      rForm.className = "cm-reply-form";
-      var rInput = document.createElement("input");
-      rInput.type = "text";
-      rInput.className = "cm-reply-input";
-      rInput.maxLength = 400;
-      rInput.placeholder = "Write a reply...";
-      rInput.setAttribute("aria-label", "Write a reply");
-      var rSubmit = document.createElement("button");
-      rSubmit.type = "submit";
-      rSubmit.className = "cm-reply-submit";
-      rSubmit.textContent = "Reply";
-      rForm.appendChild(rInput);
-      rForm.appendChild(rSubmit);
-      rForm.addEventListener("submit", function (ev) {
-        ev.preventDefault();
-        var txt = rInput.value.trim();
-        if (txt.length < 2) {
-          setStatus(threadStatus, "Reply must be at least 2 characters.", "err");
-          return;
-        }
-        rSubmit.disabled = true;
-        var handleVal = elHandle ? elHandle.value.trim() : "";
-        apiFetch("/v1/community/posts/" + encodeURIComponent(post.id) + "/replies", {
-          method: "POST",
-          body: { body: txt, handle: handleVal || undefined },
-        }).then(function (r) {
-          rSubmit.disabled = false;
-          if (!r.ok) {
-            setStatus(threadStatus, (r.data && r.data.error) || "Could not post reply.", "err");
-            return;
-          }
-          rInput.value = "";
-          setStatus(threadStatus, "", "");
-          if (r.data && r.data.reply) {
-            repliesList.appendChild(buildReplyNode(r.data.reply));
-          }
-          post.reply_count = r.data.reply_count || ((post.reply_count || 0) + 1);
-          replyLabel.textContent = "Replies (" + String(post.reply_count) + ")";
-        }).catch(function () {
-          rSubmit.disabled = false;
-          setStatus(threadStatus, "Could not post reply.", "err");
-        });
-      });
-      thread.appendChild(rForm);
-    }
-
-    replyBtn.addEventListener("click", function () {
+    commentsBtn.addEventListener("click", function () {
       var opening = thread.hidden;
       thread.hidden = !opening;
-      replyBtn.setAttribute("aria-expanded", opening ? "true" : "false");
       if (opening) {
-        loadReplies(post.id, repliesList, threadStatus);
+        loadReplies(post.id, list, note);
+        input.focus();
       }
     });
-
     card.appendChild(thread);
     return card;
   }
 
   function renderFeed() {
-    if (!elFeed) return;
-    elFeed.textContent = "";
+    feed.textContent = "";
     if (!state.posts.length) {
       var empty = document.createElement("div");
-      empty.className = "cm-card cm-empty";
-      empty.textContent = "No posts in this category yet. Start the conversation above.";
-      elFeed.appendChild(empty);
+      empty.className = "cm-post cm-empty";
+      empty.textContent = state.q ? "No posts match that search." : "No posts here yet.";
+      feed.appendChild(empty);
       return;
     }
-    state.posts.forEach(function (post) {
-      elFeed.appendChild(buildPostCard(post));
-    });
+    state.posts.forEach(function (post) { feed.appendChild(buildPost(post)); });
+    if (location.hash.indexOf("#post-") === 0) {
+      var target = document.getElementById(location.hash.slice(1));
+      if (target) target.scrollIntoView({ block: "start" });
+    }
   }
 
   function loadPosts() {
-    if (!elFeed) return;
+    if (!signedIn() || !feed) return;
     var q = "?category=" + encodeURIComponent(state.category) + "&sort=" + encodeURIComponent(state.sort) + "&limit=30";
-    apiFetch("/v1/community/posts" + q).then(function (r) {
+    if (state.q) q += "&q=" + encodeURIComponent(state.q);
+    api("/v1/community/posts" + q).then(function (r) {
+      if (r.status === 401) {
+        saveToken(null);
+        state.user = null;
+        syncShell();
+        return;
+      }
       if (!r.ok) {
-        elFeed.textContent = "";
+        feed.textContent = "";
         var err = document.createElement("div");
-        err.className = "cm-card cm-empty";
-        err.textContent = (r.data && r.data.error) || "Could not load timeline right now.";
-        elFeed.appendChild(err);
+        err.className = "cm-post cm-empty";
+        err.textContent = (r.data && r.data.error) || "Could not load posts.";
+        feed.appendChild(err);
         return;
       }
       state.posts = (r.data && r.data.posts) || [];
       renderFeed();
     }).catch(function () {
-      elFeed.textContent = "";
+      feed.textContent = "";
       var err = document.createElement("div");
-      err.className = "cm-card cm-empty";
-      err.textContent = "Timeline is temporarily unreachable. Refresh to retry.";
-      elFeed.appendChild(err);
+      err.className = "cm-post cm-empty";
+      err.textContent = "Could not load posts.";
+      feed.appendChild(err);
     });
   }
 
-  // Composer category buttons
-  document.querySelectorAll("[data-compose-cat]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      state.composeCategory = btn.getAttribute("data-compose-cat") || "ideas";
-      document.querySelectorAll("[data-compose-cat]").forEach(function (b) {
-        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
-      });
-    });
-  });
-
-  // Live char counter
-  if (elBody && elCounter) {
-    elBody.addEventListener("input", function () {
-      var n = elBody.value.trim().length;
-      elCounter.textContent = String(n) + " / 600";
-      elCounter.classList.toggle("is-warn", n >= 520 && n <= 600);
-      elCounter.classList.toggle("is-over", n > 600);
-      if (elPostBtn) elPostBtn.disabled = n < 3 || n > 600;
-    });
+  function openComposer() {
+    if (!composer) return;
+    composer.hidden = false;
+    if (titleInput) titleInput.focus();
   }
 
-  // Submit new post
-  if (elComposeForm) {
-    elComposeForm.addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var txt = elBody ? elBody.value.trim() : "";
-      if (txt.length < 3 || txt.length > 600) {
-        setStatus(elStatus, "Post must be between 3 and 600 characters.", "err");
-        return;
-      }
-      var handleVal = elHandle ? elHandle.value.trim() : "";
-      if (handleVal) saveHandle(handleVal.replace(/^@+/, ""));
-      if (elPostBtn) elPostBtn.disabled = true;
-      setStatus(elStatus, "Publishing...", "");
-
-      apiFetch("/v1/community/posts", {
-        method: "POST",
-        body: { category: state.composeCategory, body: txt, handle: handleVal || undefined },
-      }).then(function (r) {
-        if (elPostBtn) elPostBtn.disabled = false;
-        if (!r.ok) {
-          setStatus(elStatus, (r.data && r.data.error) || "Could not publish post.", "err");
-          return;
-        }
-        if (elBody) elBody.value = "";
-        if (elCounter) elCounter.textContent = "0 / 600";
-        if (elPostBtn) elPostBtn.disabled = true;
-        setStatus(elStatus, "Posted to timeline.", "ok");
-        if (state.category === "all" || state.category === state.composeCategory) {
-          state.posts.unshift(r.data.post);
-          renderFeed();
-        } else {
-          loadPosts();
-        }
-      }).catch(function () {
-        if (elPostBtn) elPostBtn.disabled = false;
-        setStatus(elStatus, "Could not publish post.", "err");
-      });
-    });
+  function clearPreview() {
+    if (state.previewUrl) {
+      try { URL.revokeObjectURL(state.previewUrl); } catch (_) {}
+    }
+    state.previewUrl = null;
+    state.file = null;
+    if (preview) { preview.textContent = ""; preview.hidden = true; }
+    if (removeMedia) removeMedia.hidden = true;
+    if (fileInput) fileInput.value = "";
+    setStatus(uploadStatus, "", "");
   }
 
-  // Filter buttons
+  function combinedLength() {
+    var title = titleInput ? titleInput.value.trim() : "";
+    var body = bodyInput ? bodyInput.value.trim() : "";
+    if (title && body) return title.length + 2 + body.length;
+    return (title || body).length;
+  }
+  function updateCounter() {
+    if (!counter) return;
+    counter.textContent = String(combinedLength()) + " / 600";
+  }
+
   document.querySelectorAll("[data-filter-cat]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.category = btn.getAttribute("data-filter-cat") || "all";
@@ -556,8 +482,6 @@
       loadPosts();
     });
   });
-
-  // Sort buttons
   document.querySelectorAll("[data-sort]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       state.sort = btn.getAttribute("data-sort") || "latest";
@@ -567,77 +491,213 @@
       loadPosts();
     });
   });
-
-  // Inline 6-digit email code sign-in
-  if (elCodeToggle && elInlineAuth) {
-    elCodeToggle.addEventListener("click", function () {
-      elInlineAuth.hidden = !elInlineAuth.hidden;
-      if (!elInlineAuth.hidden && elAuthEmail) elAuthEmail.focus();
+  document.querySelectorAll("[data-compose-cat]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      state.composeCategory = btn.getAttribute("data-compose-cat") || "ideas";
+      document.querySelectorAll("[data-compose-cat]").forEach(function (b) {
+        b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+      });
     });
-  }
+  });
 
-  if (elAuthSend && elAuthEmail) {
-    elAuthSend.addEventListener("click", function () {
-      var email = elAuthEmail.value.trim().toLowerCase();
-      if (!email || !email.includes("@")) {
-        setStatus(elAuthStatus, "Enter a valid email address.", "err");
+  ["cm-create", "cm-create-side"].forEach(function (id) {
+    var btn = document.getElementById(id);
+    if (btn) btn.addEventListener("click", openComposer);
+  });
+  var closeBtn = document.getElementById("cm-compose-close");
+  if (closeBtn) closeBtn.addEventListener("click", function () { composer.hidden = true; });
+
+  if (titleInput) titleInput.addEventListener("input", updateCounter);
+  if (bodyInput) bodyInput.addEventListener("input", updateCounter);
+
+  if (fileInput) {
+    fileInput.addEventListener("change", function () {
+      var file = fileInput.files && fileInput.files[0];
+      if (!file) return;
+      var okTypes = {
+        "image/jpeg": 10 * 1024 * 1024,
+        "image/png": 10 * 1024 * 1024,
+        "image/webp": 10 * 1024 * 1024,
+        "image/gif": 10 * 1024 * 1024,
+        "video/mp4": 25 * 1024 * 1024,
+        "video/webm": 25 * 1024 * 1024,
+        "video/quicktime": 25 * 1024 * 1024
+      };
+      if (!okTypes[file.type]) {
+        setStatus(uploadStatus, "Use a JPEG, PNG, WebP, GIF, MP4, WebM, or MOV file.", "err");
+        fileInput.value = "";
         return;
       }
-      elAuthSend.disabled = true;
-      setStatus(elAuthStatus, "Sending 6-digit code...", "");
-      apiFetch("/auth/request-code", { method: "POST", body: { email: email } }).then(function (r) {
-        elAuthSend.disabled = false;
+      if (file.size > okTypes[file.type]) {
+        setStatus(uploadStatus, file.type.indexOf("image/") === 0 ? "Images must be 10 MB or smaller." : "Videos must be 25 MB or smaller.", "err");
+        fileInput.value = "";
+        return;
+      }
+      if (state.previewUrl) {
+        try { URL.revokeObjectURL(state.previewUrl); } catch (_) {}
+      }
+      state.file = file;
+      state.previewUrl = URL.createObjectURL(file);
+      preview.textContent = "";
+      if (file.type.indexOf("video/") === 0) {
+        var v = document.createElement("video");
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = "metadata";
+        v.src = state.previewUrl;
+        preview.appendChild(v);
+      } else {
+        var img = document.createElement("img");
+        img.src = state.previewUrl;
+        img.alt = "";
+        preview.appendChild(img);
+      }
+      preview.hidden = false;
+      removeMedia.hidden = false;
+      setStatus(uploadStatus, "Ready to upload.", "ok");
+    });
+  }
+  if (removeMedia) removeMedia.addEventListener("click", clearPreview);
+
+  if (postBtn) {
+    postBtn.addEventListener("click", function () {
+      var title = titleInput ? titleInput.value.trim() : "";
+      var body = bodyInput ? bodyInput.value.trim() : "";
+      var text = title && body ? title + "\n\n" + body : (title || body);
+      if (text.length < 3 || text.length > 600) {
+        setStatus(postStatus, "Post must be between 3 and 600 characters.", "err");
+        return;
+      }
+      var handleVal = handleInput ? handleInput.value.trim() : "";
+      if (handleVal) {
+        try { localStorage.setItem(HANDLE_KEY, handleVal.replace(/^@+/, "")); } catch (_) {}
+      }
+      postBtn.disabled = true;
+
+      var upload = Promise.resolve(null);
+      if (state.file) {
+        setStatus(uploadStatus, "Uploading...", "");
+        upload = api("/v1/community/media", { method: "POST", file: state.file }).then(function (r) {
+          if (!r.ok) throw new Error((r.data && r.data.error) || "Upload failed.");
+          setStatus(uploadStatus, "Upload complete.", "ok");
+          return r.data;
+        });
+      }
+
+      upload.then(function (media) {
+        var payload = { category: state.composeCategory, body: text, handle: handleVal || undefined };
+        if (media && media.media_url) {
+          payload.media_url = media.media_url;
+          payload.media_type = media.media_type;
+        }
+        return api("/v1/community/posts", { method: "POST", body: payload });
+      }).then(function (r) {
+        postBtn.disabled = false;
         if (!r.ok) {
-          setStatus(elAuthStatus, (r.data && r.data.error) || "Could not send code.", "err");
+          setStatus(postStatus, (r.data && r.data.error) || "Could not publish post.", "err");
           return;
         }
-        setStatus(elAuthStatus, "Code sent. Check your inbox and enter the 6 digits.", "ok");
-        if (elAuthCodeRow) elAuthCodeRow.hidden = false;
-        if (elAuthCode) elAuthCode.focus();
-      }).catch(function () {
-        elAuthSend.disabled = false;
-        setStatus(elAuthStatus, "Could not send code.", "err");
+        if (titleInput) titleInput.value = "";
+        if (bodyInput) bodyInput.value = "";
+        updateCounter();
+        clearPreview();
+        setStatus(postStatus, "Posted.", "ok");
+        composer.hidden = true;
+        if (r.data && r.data.post && (state.category === "all" || state.category === state.composeCategory) && !state.q) {
+          state.posts.unshift(r.data.post);
+          renderFeed();
+        } else {
+          loadPosts();
+        }
+      }).catch(function (err) {
+        postBtn.disabled = false;
+        setStatus(uploadStatus, err && err.message ? err.message : "Upload failed.", "err");
       });
     });
   }
 
-  if (elAuthVerify && elAuthCode && elAuthEmail) {
-    elAuthVerify.addEventListener("click", function () {
-      var email = elAuthEmail.value.trim().toLowerCase();
-      var code = elAuthCode.value.replace(/D/g, "");
-      if (code.length !== 6) {
-        setStatus(elAuthStatus, "Enter the 6-digit code from your email.", "err");
+  if (searchForm) {
+    searchForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      state.q = searchInput ? searchInput.value.trim() : "";
+      loadPosts();
+    });
+  }
+  if (searchInput) {
+    searchInput.addEventListener("input", function () {
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(function () {
+        state.q = searchInput.value.trim();
+        loadPosts();
+      }, 280);
+    });
+  }
+
+  var authForm = document.getElementById("cm-auth-form");
+  var authEmail = document.getElementById("cm-auth-email");
+  var authSend = document.getElementById("cm-auth-send");
+  var codeRow = document.getElementById("cm-auth-code-row");
+  var authCode = document.getElementById("cm-auth-code");
+  var authVerify = document.getElementById("cm-auth-verify");
+  var authStatus = document.getElementById("cm-auth-status");
+
+  if (authForm) {
+    authForm.addEventListener("submit", function (ev) {
+      ev.preventDefault();
+      var email = authEmail.value.trim().toLowerCase();
+      if (!email || email.indexOf("@") < 0) {
+        setStatus(authStatus, "Enter a valid email address.", "err");
         return;
       }
-      elAuthVerify.disabled = true;
-      setStatus(elAuthStatus, "Signing in...", "");
-      apiFetch("/auth/verify-code", { method: "POST", body: { email: email, code: code } }).then(function (r) {
-        elAuthVerify.disabled = false;
+      authSend.disabled = true;
+      setStatus(authStatus, "Sending 6-digit code...", "");
+      api("/auth/request-code", { method: "POST", body: { email: email } }).then(function (r) {
+        authSend.disabled = false;
+        if (!r.ok) {
+          setStatus(authStatus, (r.data && r.data.error) || "Could not send code.", "err");
+          return;
+        }
+        setStatus(authStatus, "Code sent. Enter the 6 digits.", "ok");
+        codeRow.hidden = false;
+        authCode.focus();
+      }).catch(function () {
+        authSend.disabled = false;
+        setStatus(authStatus, "Could not send code.", "err");
+      });
+    });
+  }
+  if (authVerify) {
+    authVerify.addEventListener("click", function () {
+      var email = authEmail.value.trim().toLowerCase();
+      var code = authCode.value.replace(/\D/g, "");
+      if (code.length !== 6) {
+        setStatus(authStatus, "Enter the 6-digit code.", "err");
+        return;
+      }
+      authVerify.disabled = true;
+      api("/auth/verify-code", { method: "POST", body: { email: email, code: code } }).then(function (r) {
+        authVerify.disabled = false;
         if (!r.ok || !r.data || !r.data.token) {
-          setStatus(elAuthStatus, (r.data && r.data.error) || "Invalid or expired code.", "err");
+          setStatus(authStatus, (r.data && r.data.error) || "Invalid or expired code.", "err");
           return;
         }
         saveToken(r.data.token);
         state.user = r.data.user || {};
-        setStatus(elAuthStatus, "", "");
-        syncAuthUI();
+        syncShell();
         loadPosts();
       }).catch(function () {
-        elAuthVerify.disabled = false;
-        setStatus(elAuthStatus, "Could not sign in.", "err");
+        authVerify.disabled = false;
+        setStatus(authStatus, "Could not sign in.", "err");
       });
     });
   }
 
-  if (elSignout) {
-    elSignout.addEventListener("click", function () {
-      saveToken(null);
-      state.user = null;
-      syncAuthUI();
-      loadPosts();
-    });
-  }
+  try {
+    var saved = localStorage.getItem(HANDLE_KEY);
+    if (saved && handleInput) handleInput.value = saved;
+  } catch (_) {}
 
-  // Boot
-  checkSession().then(loadPosts);
+  checkSession().then(function () {
+    if (signedIn()) loadPosts();
+  });
 })();
