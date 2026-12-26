@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://auth.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>Community Timeline | SolWhale Labs</title>
+<meta name="description" content="Share feature ideas, bug reports, and security tips on the SolWhale Community timeline.">
+<link rel="canonical" href="https://solwhalelabs.com/community/">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Community Timeline | SolWhale Labs">
+<meta property="og:description" content="Share feature ideas, bug reports, and security tips on the SolWhale Community timeline.">
+<meta property="og:url" content="https://solwhalelabs.com/community/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/home.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:title" content="Community Timeline | SolWhale Labs">
+<meta name="twitter:description" content="Share feature ideas, bug reports, and security tips on the SolWhale Community timeline.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<link rel="stylesheet" href="/assets/home-v4.css?v=v4c">
+<link rel="stylesheet" href="/assets/home-search.css?v=hs3">
+<link rel="stylesheet" href="/assets/community.css?v=cm1">
+</head>
+<body class="home-v4 hs-body cm-body">
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hv4-header" id="top">
+  <div class="hs-top-inner">
+    <a class="hv4-brand hs-brand" href="/">
+      <svg class="hv4-mark" viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <span>SolWhale</span>
+    </a>
+    <div class="hs-top-actions">
+      <a class="hs-x-pill" href="https://x.com/solwhalelabs" rel="noopener noreferrer" aria-label="SolWhale Labs on X"><span aria-hidden="true">&#120143;</span> @solwhalelabs</a>
+      <a class="hv4-signin" id="cm-header-signin" href="/account/?next=/community/">Sign in</a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="cm-main">
+  <div class="cm-head">
+    <div>
+      <h1 class="cm-title">Community</h1>
+      <p class="cm-sub">Ideas, bug reports, and security tips from SolWhale builders and testers.</p>
+    </div>
+    <span class="cm-live-badge"><span class="cm-live-dot" aria-hidden="true"></span> Live timeline</span>
+  </div>
+
+  <section class="cm-card cm-composer" aria-label="Create a post">
+    <div id="cm-signed-out">
+      <div class="cm-signed-out-bar">
+        <p class="cm-signed-out-copy">Got an idea or spotted a bug? Join the timeline.</p>
+        <div class="cm-signed-out-actions">
+          <a class="cm-signin-pill" href="/account/?next=/community/">Sign in to post</a>
+          <button class="cm-code-toggle" id="cm-code-toggle" type="button">6-digit code</button>
+        </div>
+      </div>
+
+      <div class="cm-inline-auth" id="cm-inline-auth" hidden>
+        <div class="cm-auth-row">
+          <label class="sr-only" for="cm-auth-email">Email address</label>
+          <input class="cm-input cm-auth-email" id="cm-auth-email" type="email" autocomplete="email" inputmode="email" placeholder="you@example.com">
+          <button class="cm-post-btn" id="cm-auth-send" type="button">Send code</button>
+        </div>
+        <div class="cm-auth-row cm-auth-code-row" id="cm-auth-code-row" hidden>
+          <label class="sr-only" for="cm-auth-code">6-digit code</label>
+          <input class="cm-input cm-auth-code" id="cm-auth-code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+          <button class="cm-post-btn" id="cm-auth-verify" type="button">Sign in</button>
+        </div>
+        <p class="cm-status" id="cm-auth-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <form class="cm-compose-form" id="cm-compose-form" hidden novalidate>
+      <div class="cm-compose-top">
+        <div class="cm-cat-group" role="group" aria-label="Post category">
+          <button class="cm-cat-btn" type="button" data-compose-cat="ideas" aria-pressed="true">Ideas</button>
+          <button class="cm-cat-btn" type="button" data-compose-cat="bugs" aria-pressed="false">Bugs</button>
+          <button class="cm-cat-btn" type="button" data-compose-cat="security" aria-pressed="false">Security</button>
+          <button class="cm-cat-btn" type="button" data-compose-cat="general" aria-pressed="false">General</button>
+        </div>
+        <label class="sr-only" for="cm-handle">Display handle (optional)</label>
+        <input class="cm-handle-input" id="cm-handle" type="text" maxlength="24" autocomplete="username" placeholder="@handle (optional)">
+      </div>
+
+      <label class="sr-only" for="cm-body">Write your post</label>
+      <textarea class="cm-textarea" id="cm-body" maxlength="600" placeholder="Share a feature idea, bug report, or security tip..."></textarea>
+
+      <div class="cm-compose-foot">
+        <span class="cm-counter" id="cm-counter">0 / 600</span>
+        <div class="cm-compose-right">
+          <button class="cm-signout-btn" id="cm-signout" type="button">Sign out</button>
+          <button class="cm-post-btn" id="cm-post-btn" type="submit" disabled>Post</button>
+        </div>
+      </div>
+    </form>
+
+    <p class="cm-status" id="cm-status" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="cm-controls" aria-label="Filter and sort timeline">
+    <div class="cm-filters" role="group" aria-label="Category filter">
+      <button class="cm-pill" type="button" data-filter-cat="all" aria-pressed="true">All</button>
+      <button class="cm-pill" type="button" data-filter-cat="ideas" aria-pressed="false">Ideas</button>
+      <button class="cm-pill" type="button" data-filter-cat="bugs" aria-pressed="false">Bugs</button>
+      <button class="cm-pill" type="button" data-filter-cat="security" aria-pressed="false">Security</button>
+      <button class="cm-pill" type="button" data-filter-cat="general" aria-pressed="false">General</button>
+    </div>
+    <div class="cm-sort" role="group" aria-label="Sort posts">
+      <button class="cm-sort-btn" type="button" data-sort="latest" aria-pressed="true">Latest</button>
+      <button class="cm-sort-btn" type="button" data-sort="top" aria-pressed="false">Top</button>
+    </div>
+  </section>
+
+  <section class="cm-feed" id="cm-feed" aria-label="Community posts" aria-live="polite">
+    <div class="cm-card cm-empty">Loading timeline...</div>
+  </section>
+</main>
+
+<!-- swl:footer:start -->
+<footer class="hs-footer">
+  <div class="hs-foot-inner">
+    <nav class="hs-foot-links" aria-label="Footer">
+      <a href="/tools/">Tools</a>
+      <a href="/community/">Community</a>
+      <a href="/services/">Services</a>
+      <a href="/about/">About</a>
+      <a href="/news/">News &amp; Reports</a>
+      <a href="/contact/">Contact</a>
+      <a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a>
+      <a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a>
+    </nav>
+    <div class="hs-foot-bottom">
+      <p class="hs-copy">&copy; 2026 SolWhale Labs.</p>
+      <nav class="hs-foot-legal" aria-label="Legal">
+        <a href="/terms/">Terms</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/refunds/">Refunds</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+
+<script src="/assets/community.js?v=cm1" defer></script>
+</body>
+</html>
