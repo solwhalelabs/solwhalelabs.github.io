@@ -45,8 +45,8 @@
 <section class="sw-hero live-hero" aria-labelledby="report-title">
 <p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
 <h1 id="report-title">Bank of Cyprus Live Investigation</h1>
-<p class="sw-sub">Using SolWhale Labs external security tools, we are running an active, strictly passive investigation into the 27 December 2026 Bank of Cyprus disruption — examining what infrastructure was exposed, what remains offline, and which spoofing or hardening gaps could have been prevented. This case stays open and continuously updated until our full report is finalized.</p>
-<p class="live-updated">Last updated <time datetime="2026-12-28T01:35:00+02:00">28 Dec 2026, 01:35 EET (UTC+2)</time> · Passive external telemetry only</p>
+<p class="sw-sub">SolWhale Labs is running an active threat-intelligence investigation into the 27 December 2026 Bank of Cyprus disruption using our external security tools — mapping exposed infrastructure, tracking live portal availability, and pinpointing preventable spoofing and hardening gaps. This case stays open and continuously updated until our full report is finalized.</p>
+<p class="live-updated">Last updated <time datetime="2026-12-28T01:35:00+02:00">28 Dec 2026, 01:35 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
 </section>
 
 <div class="live-kpis" aria-label="Investigation summary">
@@ -113,7 +113,7 @@
 
 <p>Speaking on national broadcaster RIK (CyBC), Association of Cyprus Banks spokesman Andreas Kostouris urged customers to stay calm and explicitly warned against potential fraud attempts, appealing to customers never to share login details with third parties (<a href="https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:261227-930-206372/" rel="noopener noreferrer">dpa international</a>). As of 28 December 2026 at 01:35 EET, no threat actor, DDoS crew, or ransomware group has openly claimed responsibility across press reporting or open channels reviewed in this investigation.</p>
 
-<p class="live-note"><strong>Scope &amp; methodology:</strong> Every technical observation below was collected strictly passively using SolWhale Labs external security tools — DNS-over-HTTPS queries, RIPE RDAP and BGP routing lookups, Certificate Transparency (<code>crt.sh</code>) logs, and single benign HTTPS <code>HEAD</code> / TLS handshake checks on landing pages. We do not run intrusive scans or speculate on unconfirmed internal root cause; instead, we document what is visibly exposed from the outside and how closing those gaps prevents common reconnaissance, spoofing, and session-hijacking paths.</p>
+<p class="live-note"><strong>Methodology:</strong> External infrastructure telemetry, Certificate Transparency analysis, multi-domain DNS and email-authentication checks, BGP/ASN routing, TLS and HTTP posture inspection, and open-source incident intelligence via SolWhale Labs tools.</p>
 </section>
 
 <section id="timeline" class="live-section">
@@ -121,8 +121,8 @@
 <ol class="live-log">
 <li>
 <time datetime="2026-12-28T01:31:00+02:00">28 Dec 2026 · 01:27–01:31 EET</time>
-<h3>SolWhale Labs Passive Telemetry Confirms Ongoing Outage &amp; Cert Anomalies</h3>
-<p>Benign TLS checks confirm <code>online.bankofcyprus.com</code> (<code>62.228.230.245</code>) and <code>portal.eurolife.com.cy</code> (<code>62.228.230.240</code>) are actively dropping TLS handshakes at the edge. Sister insurance domain <code>www.gic.com.cy</code> (<code>62.228.230.243</code>) presents a factory-default F5 BIG-IP self-signed certificate (<code>O=MyCompany, CN=localhost.localdomain</code>).</p>
+<h3>SolWhale Labs Telemetry Confirms Ongoing Outage &amp; Cert Anomalies</h3>
+<p>External TLS telemetry confirms <code>online.bankofcyprus.com</code> (<code>62.228.230.245</code>) and <code>portal.eurolife.com.cy</code> (<code>62.228.230.240</code>) are actively dropping TLS handshakes at the edge. Sister insurance domain <code>www.gic.com.cy</code> (<code>62.228.230.243</code>) presents a factory-default F5 BIG-IP self-signed certificate (<code>O=MyCompany, CN=localhost.localdomain</code>).</p>
 </li>
 <li>
 <time datetime="2026-12-27T22:36:00+02:00">27 Dec 2026 · 22:36 EET (21:36 CET)</time>
@@ -372,7 +372,7 @@
 
 <section id="portal-telemetry" class="live-section">
 <h2>6. Live Passive Portal &amp; TLS Telemetry</h2>
-<p class="live-intro">Single benign HTTPS <code>HEAD</code> and TLS handshake checks performed by SolWhale Labs tools between <code>01:27</code> and <code>01:31 EET</code> on 28 December 2026 captured the live state of key portals and their defensive header posture.</p>
+<p class="live-intro">External TLS and HTTP posture checks performed by SolWhale Labs tools between <code>01:27</code> and <code>01:31 EET</code> on 28 December 2026 captured the live state of key portals and their defensive header posture.</p>
 
 <div class="live-table-wrap">
 <table class="live-table">
@@ -437,7 +437,7 @@
 </table>
 </div>
 
-<p class="live-note"><strong>Could closing these gaps have prevented a hack?</strong> Passive external tools cannot see inside Bank of Cyprus's network, so we never claim an unconfirmed root cause for Sunday's internal alert. What our tools demonstrate is concrete: leaving F5 pool names exposed, serving a factory-default self-signed certificate on a sister insurance domain, shipping <code>unsafe-inline</code>/<code>unsafe-eval</code> CSPs and unprotected WAF cookies, broadcasting SIT/UAT/dev API names in CT logs, and leaving <code>boc.com.cy</code> for sale without DMARC/SPF are all preventable external weaknesses that attackers routinely exploit for reconnaissance, credential phishing, and session hijacking.</p>
+<p class="live-note"><strong>Preventable external risk:</strong> While the bank has not disclosed the internal trigger behind Sunday's alert, SolWhale Labs telemetry flags concrete, preventable weaknesses on the external perimeter — F5 pool-name leakage, a factory-default self-signed certificate on a sister insurance domain, <code>unsafe-inline</code>/<code>unsafe-eval</code> CSP directives, unprotected WAF cookies, SIT/UAT/dev API names broadcast in CT logs, and <code>boc.com.cy</code> listed for sale without DMARC or SPF. Closing these gaps cuts off high-value reconnaissance, credential-phishing, and session-hijacking paths.</p>
 </section>
 
 <section id="phishing-risk" class="live-section">
@@ -515,7 +515,7 @@
 <ol class="live-log">
 <li>
 <time datetime="2026-12-28T01:35:00+02:00">28 Dec 2026 · 01:35 EET</time>
-<h3>Full Passive OSINT &amp; External Infrastructure Dossier Published</h3>
+<h3>Full Threat-Intelligence &amp; External Infrastructure Dossier Published</h3>
 <p>Expanded the open case with full press timeline (Cyprus Mail, CBN, Politis, GreekReporter, dpa international), 9-domain DNS/DMARC/CAA/DNSSEC matrix, <code>AS24655</code> BGP/RIPE routing analysis, Certificate Transparency footprint across four domains, live TLS telemetry confirming <code>online.bankofcyprus.com</code> and <code>portal.eurolife.com.cy</code> remain offline, and a prioritized defensive remediation roadmap. Case remains open while we monitor service restoration and any official CSIRT/bank updates.</p>
 </li>
 <li>
