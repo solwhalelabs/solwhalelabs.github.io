@@ -180,10 +180,11 @@ body.hs-body .hs-brand:focus-visible {
   letter-spacing: -0.035em;
   line-height: 1.08;
   color: #ffffff;
-  background: linear-gradient(95deg, #60a5fa 0%, #38bdf8 22%, #a78bfa 50%, #f472b6 76%, #fb923c 100%);
+  background: linear-gradient(95deg, #7ef9ff 0%, #7aa8ff 24%, #e0a3ff 50%, #ff80ce 76%, #ffe066 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 18px rgba(176, 154, 255, 0.28));
 }
 
 .hs-bar {
