@@ -46,7 +46,7 @@
 <p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
 <h1 id="report-title">Bank of Cyprus Live Investigation</h1>
 <p class="sw-sub">SolWhale Labs is running an active threat-intelligence investigation into the 27 December 2026 Bank of Cyprus disruption using our external security tools — mapping exposed infrastructure, tracking live portal availability, and pinpointing preventable spoofing and hardening gaps. This case stays open and continuously updated until our full report is finalized.</p>
-<p class="live-updated">Last updated <time datetime="2026-12-28T01:35:00+02:00">28 Dec 2026, 01:35 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
+<p class="live-updated">Last updated <time datetime="2026-12-28T01:38:00+02:00">28 Dec 2026, 01:38 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
 </section>
 
 <div class="live-kpis" aria-label="Investigation summary">
@@ -111,7 +111,7 @@
 </div>
 </div>
 
-<p>Speaking on national broadcaster RIK (CyBC), Association of Cyprus Banks spokesman Andreas Kostouris urged customers to stay calm and explicitly warned against potential fraud attempts, appealing to customers never to share login details with third parties (<a href="https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:261227-930-206372/" rel="noopener noreferrer">dpa international</a>). As of 28 December 2026 at 01:35 EET, no threat actor, DDoS crew, or ransomware group has openly claimed responsibility across press reporting or open channels reviewed in this investigation.</p>
+<p>Speaking on national broadcaster RIK (CyBC), Association of Cyprus Banks spokesman Andreas Kostouris urged customers to stay calm and explicitly warned against potential fraud attempts, appealing to customers never to share login details with third parties (<a href="https://dpa-international.com/economics/urn:newsml:dpa.com:20090101:261227-930-206372/" rel="noopener noreferrer">dpa international</a>). As of 28 December 2026 at 01:38 EET, no threat actor, DDoS crew, or ransomware group has openly claimed responsibility across press reporting or open channels reviewed in this investigation. Independent correlation against the <a href="https://www.ransomware.live/countrystats/CY" rel="noopener noreferrer">Ransomware.live Cyprus tracker</a> likewise shows 0 Financial Services ransomware victims listed in December 2026 (20 historical Cyprus victims across 16 groups; 2 Financial Services entries in May and July 2026).</p>
 
 <p class="live-note"><strong>Methodology:</strong> External infrastructure telemetry, Certificate Transparency analysis, multi-domain DNS and email-authentication checks, BGP/ASN routing, TLS and HTTP posture inspection, and open-source incident intelligence via SolWhale Labs tools.</p>
 </section>
@@ -251,6 +251,11 @@
 <td>None</td>
 <td>None</td>
 </tr>
+<tr>
+<td><span class="sev sev-med">Medium</span></td>
+<td>Missing <code>MTA-STS</code>, <code>TLS-RPT</code>, <code>BIMI</code>, and RFC 9116 <code>security.txt</code> across the group</td>
+<td>Publish <code>_mta-sts</code> + <code>_smtp._tls</code> records to enforce inbound SMTP TLS, deploy <code>default._bimi</code> with VMC for visual brand authentication in customer inboxes, and host a plain-text <code>/.well-known/security.txt</code> contact file.</td>
+</tr>
 </tbody>
 </table>
 </div>
@@ -259,6 +264,7 @@
 <ul>
 <li><strong>Tightly coupled legacy estate:</strong> All five core banking and insurance domains (<code>bankofcyprus.com</code>, <code>bankofcyprus.com.cy</code>, <code>eurolife.com.cy</code>, <code>gic.com.cy</code>, and <code>genikesinsurance.com.cy</code>) resolve to the exact same IPv4 address (<code>62.228.230.243</code>), share the same three nameservers, use the same backup MX (<code>50 mail-relay.cytanet.com.cy</code>) and outbound SPF relay (<code>81.4.190.114</code>), and feed DMARC telemetry into the same RedSift mailbox (<code>64868ef6@inbox.eu.redsift.cloud</code>). That shared edge explains why banking and insurance web properties sit on a single perimeter.</li>
 <li><strong>Strong core DMARC vs exposed lookalike &amp; legacy domains:</strong> The core group domains enforce strict <code>p=reject; pct=100</code> DMARC and hard-fail <code>-all</code> SPF. By contrast, short-form <code>boc.com.cy</code> is actively listed for sale on Atom.com with zero SPF/DMARC, and legacy <code>bankofcyprus.co.uk</code> has active nameservers with zero SPF/DMARC — leaving both open to impersonation or acquisition during high-anxiety outage windows.</li>
+<li><strong>Missing email transport &amp; brand authentication (MTA-STS, TLS-RPT, BIMI):</strong> Across all six active group domains (<code>bankofcyprus.com</code>, <code>bankofcyprus.com.cy</code>, <code>eurolife.com.cy</code>, <code>gic.com.cy</code>, <code>genikesinsurance.com.cy</code>, and <code>jinius.com.cy</code>), SolWhale Labs DNS checks found <strong>zero</strong> <code>_mta-sts</code> policies, <strong>zero</strong> <code>_smtp._tls</code> (TLS-RPT) reporting records, and <strong>zero</strong> <code>default._bimi</code> brand-indicator records. Without MTA-STS, inbound SMTP transport is not locked against TLS downgrade; without BIMI, customer inboxes lack an authenticated brand emblem to distinguish genuine bank messages from phishing lures.</li>
 <li><strong>Internal modernization gap:</strong> Bank of Cyprus's newer digital commerce platform <code>jinius.com.cy</code> (confirmed group-linked via the identical RedSift DMARC address) uses Azure DNS, Cloudflare CDN edge protection, and strict CAA records (<code>certadmin@platform.cy</code>). None of the five legacy core domains have CAA or DNSSEC enabled.</li>
 </ul>
 </section>
@@ -281,6 +287,7 @@
 <h3>Upstream Transit &amp; Edge Appliance</h3>
 <ul>
 <li><strong>Upstream BGP neighbours:</strong> <code>AS6866</code> (CYTA-NETWORK, Cyprus Telecommunications Authority) and <code>AS13335</code> (CLOUDFLARENET, Cloudflare, Inc.) — consistent with upstream BGP DDoS scrubbing / transit.</li>
+<li><strong>RPKI Route Origin Validation (ROAs):</strong> All three <code>AS24655</code> prefixes (<code>62.228.230.0/24</code>, <code>81.4.190.0/23</code>, <code>62.228.233.0/24</code>) carry <strong>valid RPKI ROAs</strong> (<code>max_length: 24</code>), protecting the bank against BGP route hijacking. RIPE RPKI records also show secondary scrubbing ROAs authorizing <code>AS13335</code> (Cloudflare) on <code>62.228.230.0/24</code> and <code>AS134963</code> (Alibaba Cloud Singapore, <code>ASEPL-AS-AP</code>) on <code>81.4.190.0/23</code> — pointing to multi-vendor upstream DDoS mitigation readiness.</li>
 <li><strong>Edge load balancer / WAF:</strong> Passive headers and cookies confirm on-premises F5 BIG-IP with ASM/AdvWAF (<code>Server: BigIP</code> on <code>www.bankofcyprus.com.cy</code>, <code>BIGipServer*</code> persistence cookies, and <code>TS01*</code> WAF cookies across group sites).</li>
 </ul>
 </div>
@@ -437,12 +444,20 @@
 </table>
 </div>
 
+<h3>Standard Well-Known Metadata &amp; Platform Fingerprint</h3>
+<ul>
+<li><strong>Missing RFC 9116 <code>/.well-known/security.txt</code>:</strong> Requesting <code>https://www.bankofcyprus.com/.well-known/security.txt</code> returns a 253 KB Greek HTML soft-200 page rather than a plain-text security disclosure contact, leaving external researchers without a standardized vulnerability reporting channel.</li>
+<li><strong><code>/robots.txt</code> CMS fingerprint:</strong> <code>https://www.bankofcyprus.com/robots.txt</code> returns HTTP 200 with <code>Disallow: /episerver</code> and <code>Sitemap: https://www.bankofcyprus.com/sitemap.xml</code>, confirming the corporate web estate runs on <strong>Optimizely / Episerver CMS</strong> over ASP.NET (<code>ASP.NET_SessionId</code>).</li>
+</ul>
+
 <p class="live-note"><strong>Preventable external risk:</strong> While the bank has not disclosed the internal trigger behind Sunday's alert, SolWhale Labs telemetry flags concrete, preventable weaknesses on the external perimeter — F5 pool-name leakage, a factory-default self-signed certificate on a sister insurance domain, <code>unsafe-inline</code>/<code>unsafe-eval</code> CSP directives, unprotected WAF cookies, SIT/UAT/dev API names broadcast in CT logs, and <code>boc.com.cy</code> listed for sale without DMARC or SPF. Closing these gaps cuts off high-value reconnaissance, credential-phishing, and session-hijacking paths.</p>
 </section>
 
 <section id="phishing-risk" class="live-section">
 <h2>7. Phishing, Impersonation &amp; Customer Protection</h2>
 <p class="live-intro">Major banking disruptions immediately trigger opportunistic phishing waves. Attackers exploit customer urgency with SMS, WhatsApp, and email lures claiming "your 1bank account is locked" or offering "emergency web banking access." With short-form <code>boc.com.cy</code> listed for sale and zero SPF/DMARC on legacy <code>bankofcyprus.co.uk</code>, lookalike impersonation risk is heightened right now.</p>
+
+<p><strong>Lookalike domain watch:</strong> Direct domain checks already flag high-risk short-form <code>boc.com.cy</code> (fresh Let's Encrypt certificate issued 25 Dec 2026; listed for sale on Atom.com with zero SPF/DMARC) and legacy <code>bankofcyprus.co.uk</code> (active nameservers, zero SPF/DMARC). Broader wildcard lookalike queries against <code>crt.sh</code> timed out during this pass and will be re-checked on subsequent updates.</p>
 
 <div class="live-card">
 <h3>Actionable Checklist for Bank of Cyprus Customers &amp; Cyprus Businesses</h3>
@@ -514,7 +529,7 @@
 <h2>9. Live Update Log</h2>
 <ol class="live-log">
 <li>
-<time datetime="2026-12-28T01:35:00+02:00">28 Dec 2026 · 01:35 EET</time>
+<time datetime="2026-12-28T01:38:00+02:00">28 Dec 2026 · 01:38 EET</time>
 <h3>Full Threat-Intelligence &amp; External Infrastructure Dossier Published</h3>
 <p>Expanded the open case with full press timeline (Cyprus Mail, CBN, Politis, GreekReporter, dpa international), 9-domain DNS/DMARC/CAA/DNSSEC matrix, <code>AS24655</code> BGP/RIPE routing analysis, Certificate Transparency footprint across four domains, live TLS telemetry confirming <code>online.bankofcyprus.com</code> and <code>portal.eurolife.com.cy</code> remain offline, and a prioritized defensive remediation roadmap. Case remains open while we monitor service restoration and any official CSIRT/bank updates.</p>
 </li>
