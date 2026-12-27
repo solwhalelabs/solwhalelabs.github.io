@@ -86,3 +86,30 @@ body.home-v4.hs-body.ad-body{background:#141414;color:#fff;font-family:-apple-sy
 /* Override shared link colours on solid buttons. */
 a.ad-btn.ad-primary,a.ad-btn.ad-primary:visited,a.ad-btn.ad-primary:hover,a.ad-btn.ad-primary span{color:#111111}
 .ad-apps .ad-list{flex:1 0 auto;align-content:start}
+
+/* Aligned download steps */
+.ad-body .ad-join{max-width:800px}
+.ad-body .ad-steps{width:100%;gap:16px;list-style:none;padding:0}
+.ad-body .ad-tester-steps{max-width:720px}
+.ad-body .ad-step{display:flex;flex-direction:column;align-items:stretch;gap:20px;width:100%;margin:0;padding:28px;border-radius:24px;box-sizing:border-box;min-width:0}
+.ad-body .ad-step-heading{display:flex;align-items:center;gap:10px;width:100%;margin:0;padding:0}
+.ad-body .ad-num{flex:0 0 28px;width:28px;height:28px;padding:0;border:1px solid #3b3b3b;background:#222;font-size:12px;font-weight:500;line-height:1}
+.ad-body .ad-step-heading h2,.ad-body .ad-step-heading h3{margin:0!important;padding:0;font-size:17px;font-weight:500;line-height:1.3;letter-spacing:-.015em;color:#fff}
+.ad-body .ad-steps a.ad-btn{display:flex;width:100%;min-height:50px;margin:0;padding:13px 20px;align-items:center;justify-content:center;text-align:center;font-size:15px;box-sizing:border-box}
+.ad-body .ad-apps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;width:100%}
+.ad-body .ad-app{display:flex;flex-direction:column;min-width:0;padding:0;scroll-margin-top:24px}
+.ad-body .ad-app h3{margin:0 0 6px;padding:0;font-size:16px;font-weight:500;line-height:1.3;color:#fff}
+.ad-body .ad-app p{margin:0 0 16px;padding:0;font-size:14px;line-height:1.4;color:#a3a3a3}
+.ad-body .ad-app a.ad-btn{margin-top:auto}
+@media(min-width:761px){
+ .ad-body .ad-steps-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .ad-body .ad-apps{grid-template-columns:1fr;gap:24px}
+ .ad-body .ad-app + .ad-app{padding-top:24px;border-top:1px solid #2b2b2b}
+}
+@media(max-width:520px){
+ .ad-body .ad-steps{gap:12px}
+ .ad-body .ad-step{padding:22px 20px;gap:18px;border-radius:22px}
+ .ad-body .ad-hero-small{margin-bottom:32px}
+}
