@@ -286,7 +286,7 @@ body.home-v4 .hv4-eyebrow {
   margin: 0 0 12px;
 }
 
-/* NullSpy showcase */
+/* Split layout */
 body.home-v4 .hv4-split {
   display: grid;
   grid-template-columns: 1fr 1fr;

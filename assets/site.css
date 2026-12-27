@@ -3191,7 +3191,7 @@ a:hover { color: var(--accent-hover); }
 @media (max-width:420px){.home-v3 .v3-linkbar{font-size:13px;gap:6px 8px}}
 @media (max-width:420px){.spy-v3 .spy-os{gap:6px 10px;font-size:12px}}
 
-/* ===== Stage 2 Mobile Scaling, Scanner Result Cards & /nullspy/ (v3f) ===== */
+/* ===== Stage 2 Mobile Scaling, Scanner Result Cards (v3f) ===== */
 *,*::before,*::after{box-sizing:border-box}
 html,body{max-width:100%;overflow-x:clip}
 main,.wrap,.v3-wrap,.spy-results,.sc-summary-card,.sc-top-box,.sc-group,.sc-groups,.sc-check,.sc-check-head,.sc-top-item,.sc-tool-card,.sc-swp-panel,.v3-card{max-width:100%;min-width:0;overflow-wrap:anywhere;word-break:break-word}
@@ -3259,7 +3259,7 @@ code,pre,.sc-target{overflow-wrap:anywhere;word-break:break-word}
 .spy-v3 .sc-swp-actions{display:flex;flex-wrap:wrap;gap:10px}
 .spy-v3 .sc-swp-actions .btn{flex:1 1 160px;justify-content:center;text-align:center}
 
-/* Dedicated /nullspy/ App Showcase */
+/* App showcase */
 .ns-icon{width:76px;height:76px;border-radius:20px;display:block;margin:0 auto 18px;border:1px solid rgba(255,255,255,.14);box-shadow:0 12px 32px rgba(45,212,191,.22)}
 .ns-cta-row{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;max-width:520px;margin:20px auto 0}
 .ns-cta-row .v3-btn,.ns-cta-row .spy-sol{flex:1 1 200px;min-height:48px}
@@ -3293,7 +3293,7 @@ code,pre,.sc-target{overflow-wrap:anywhere;word-break:break-word}
 .spy-v3 .sc-target { font-size: clamp(14px, 4vw, 16px); }
 .footer-tagline { font-family: var(--font-sans); }
 
-/* NullSpy Google Play Early Access box (monochrome) */
+/* Google Play Early Access box (monochrome) */
 .ns-early{max-width:560px;margin:0 auto 40px;padding:24px;border-radius:16px;background:#141416;border:1px solid #1F1F1F;color:#ffffff;text-align:left}
 .ns-early .ns-early-h{margin:0 0 14px;font-size:18px;font-weight:600;color:#ffffff;letter-spacing:-.01em}
 .ns-early-steps{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:8px;color:#a1a1aa;font-size:15px;line-height:1.5}

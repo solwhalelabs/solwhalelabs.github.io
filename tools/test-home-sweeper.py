@@ -18,7 +18,7 @@ class HomeRedesign(unittest.TestCase):
         self.assertIn('action="/website-scanner/"', html)
         self.assertIn('name="url"', html)
         self.assertIn('href="/website-scanner/"', html)
-        self.assertIn('href="/nullspy/"', html)
+        self.assertIn('href="/app/"', html)
         self.assertIn('href="/security/"', html)
         self.assertIn('href="/login/"', html)
         # Strictly forbid any password, seed phrase, or private-key inputs on /, /login/, /account/.

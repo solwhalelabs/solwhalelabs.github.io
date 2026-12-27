@@ -59,7 +59,7 @@ class Footer(unittest.TestCase):
 class HomePicker(unittest.TestCase):
     def test_three_service_cards_and_no_leaks(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
-        for href in ("/website-scanner/", "/tools/", "/security/", "/nullspy/", "/device-check/", "/login/"):
+        for href in ("/website-scanner/", "/tools/", "/security/", "/app/", "/device-check/", "/login/"):
             self.assertIn(f'href="{href}"', html)
         self.assertIn('class="hv4-header"', html)
         self.assertIn('class="hv4-signin"', html)

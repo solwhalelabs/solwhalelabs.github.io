@@ -22,7 +22,6 @@
     { t: "Business Security", s: "Protection plans for small businesses", h: "/security/", k: "business security pricing plans company" },
     { t: "Wallet Drainer Check", s: "Spot wallet drainers before you connect", h: "/wallet-check/", k: "wallet drainer crypto solana approval" },
     { t: "Poisoned Package Check", s: "Catch npm typosquats that steal crypto keys", h: "/package-check/", k: "npm package packages typosquat supply chain dependency" },
-    { t: "NullSpy Phone Scanner", s: "Offline spyware scan that stays on your phone", h: "/nullspy/", k: "nullspy app apps android google play phone spyware offline" },
     { t: "SolWhale Browser", s: "Built-in Tor. Zero tracking.", h: "/browser/", k: "browser android tor download apps" },
     { t: "Android Testers", s: "Get both apps in two steps", h: "/testers/", k: "android testers download google play apps" },
     { t: "All Tools", s: "Browse every SolWhale tool in one place", h: "/tools/", k: "tools all" }
