@@ -145,7 +145,7 @@
       '<div id="oc-terms" class="oc-terms"></div>' +
       '<!-- Reserved slot for a future hosted card / Apple Pay checkout link. NOT LIVE. Keep hidden until it is built and approved. -->' +
       '<div id="oc-card-slot" class="oc-card-slot" data-slot="hosted-card-checkout" hidden></div>' +
-      '<p class="muted small">Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p>';
+      '<p class="muted small">Questions? <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p>';
     panel.appendChild(b);
     var done = el("div", "card oc-done"); done.id = "oc-done"; done.hidden = true;
     done.innerHTML = '<div class="card-body"><span class="oc-badge">Payment sent</span><h3>Thank you. Your order is in.</h3>' +
@@ -153,7 +153,7 @@
       '<dt>Transaction</dt><dd><code id="oc-d-sig" class="oc-break"></code></dd></dl>' +
       '<p><a id="oc-d-link" rel="noopener" target="_blank">View on Solscan</a></p>' +
       '<p id="oc-d-next"></p>' +
-      '<p class="muted small">Keep your order ID and transaction ID. Questions? <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a></p></div>';
+      '<p class="muted small">Keep your order ID and transaction ID. Questions? <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a></p></div>';
     panel.parentNodeHolder = done;
     return panel;
   }
@@ -386,7 +386,7 @@
       var d = el("details", "oc-terms-d"); d.appendChild(el("summary", null, "Refunds and terms for this product"));
       var ul = el("ul"); opts.terms.forEach(function (x) { ul.appendChild(el("li", null, x)); }); d.appendChild(ul); b.appendChild(d);
     }
-    b.appendChild(el("p", "muted small", "Questions? support@solwhalelabs.com"));
+    b.appendChild(el("p", "muted small", "Questions? hello@solwhalelabs.com"));
     (opts && opts.where || mount).appendChild(card);
     card.scrollIntoView({ behavior: "smooth", block: "start" });
     return card;

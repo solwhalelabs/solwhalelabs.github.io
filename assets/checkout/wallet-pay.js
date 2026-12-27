@@ -335,7 +335,7 @@
     var p = el("p", null, "Transaction: "), code = el("code", null, sig); p.appendChild(code); box.appendChild(p);
     var url = explorer(sig);
     if (url) { var a = el("a", null, "View on Solscan"); a.href = url; a.rel = "noopener"; a.target = "_blank"; box.appendChild(el("p")).appendChild(a); }
-    box.appendChild(el("p", "muted small", "We confirm finalized payments and email you at the delivery address for this order. Keep this transaction ID. Questions? support@solwhalelabs.com"));
+    box.appendChild(el("p", "muted small", "We confirm finalized payments and email you at the delivery address for this order. Keep this transaction ID. Questions? hello@solwhalelabs.com"));
     msg("Sent. Waiting for the network to confirm…", "ok");
     // For the online order form (assets/order-form.js): order ID and signature only.
     try { document.dispatchEvent(new CustomEvent("swl:paid", { detail: { orderId: req.orderId, signature: sig, explorer: url || null } })); } catch (_) {}

@@ -160,3 +160,6 @@ body .v3-btn.swl-calm-cta:hover { filter: none; background: #202020; border-colo
   .sp-lock-row { grid-template-columns: 1fr auto; row-gap: 4px; }
   .sp-lock-select { grid-column: 2; }
 }
+
+#sp-panel-personal .sp-note { text-align: center; margin: 0 0 20px; }
+#sp-panel-personal .sp-cards + .sp-note { margin: 20px 0 0; }
