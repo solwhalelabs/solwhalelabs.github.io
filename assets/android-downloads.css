@@ -113,3 +113,9 @@ a.ad-btn.ad-primary,a.ad-btn.ad-primary:visited,a.ad-btn.ad-primary:hover,a.ad-b
  .ad-body .ad-step{padding:22px 20px;gap:18px;border-radius:22px}
  .ad-body .ad-hero-small{margin-bottom:32px}
 }
+
+/* Tester perk pill */
+.ad-body .ad-perk{display:inline-block;max-width:100%;margin:22px 0 0;padding:8px 16px;border:1px solid #3a3a3a;border-radius:999px;background:#1c1c1c;color:#ececec;font-size:13px;line-height:1.45;text-align:center;box-sizing:border-box}
+@media(max-width:520px){
+ .ad-body .ad-perk{margin-top:18px;padding:8px 14px;border-radius:16px;font-size:12.5px}
+}
