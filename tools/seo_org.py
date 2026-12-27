@@ -16,7 +16,7 @@ from pathlib import Path
 ORG_EXTRA = {
     "description": "SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.",
     "contactPoint": [
-        {"@type": "ContactPoint", "contactType": "customer support", "email": "support@solwhalelabs.com"},
+        {"@type": "ContactPoint", "contactType": "customer support", "email": "hello@solwhalelabs.com"},
     ],
 }
 SAME_AS = [

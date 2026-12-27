@@ -58,7 +58,7 @@ def json_ld(name: str, description: str, canon: str) -> str:
                 "name": "SolWhale Labs",
                 "url": "https://solwhalelabs.com/",
                 "logo": "https://solwhalelabs.com/favicon.png",
-                "email": "support@solwhalelabs.com",
+                "email": "hello@solwhalelabs.com",
                 # description, contactPoint and the full sameAs list are written by tools/seo_org.py (run after this script).
                 "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs", "https://t.me/solwhalelabs_news"],
             },
@@ -1183,7 +1183,7 @@ def topics():
         related=["scams-and-drainers", "seed-phrases", "usdc-on-solana"],
         html="".join([
             "<p>Phishing is an attempt to impersonate a site, a person or a tool you already trust, in order to get a signature, a seed phrase, a private key or a payment. On Solana it often looks like a copied domain, a typo in a URL, a message that claims to be support, or a pop-up that appears after a link in a chat.</p>",
-            "<p>Our contact address is %s. We will never ask for a seed phrase or a private key. We will never send you a page that requires those secrets to “unlock” a report or a payment. If a message uses a different address, treat it as unrelated to us.</p>" % A("mailto:support@solwhalelabs.com", "support@solwhalelabs.com"),
+            "<p>Our contact address is %s. We will never ask for a seed phrase or a private key. We will never send you a page that requires those secrets to “unlock” a report or a payment. If a message uses a different address, treat it as unrelated to us.</p>" % A("mailto:hello@solwhalelabs.com", "hello@solwhalelabs.com"),
             "<p>Practical checks: type or bookmark the addresses of sites you actually use; read the URL before you sign; compare a token’s %s with a source the project controls, especially for %s; and treat rush (“do this in the next minute or you lose the claim”) as a warning, not as a reason to skip the checks.</p>" % (
                 A("/learn/mints/", "mint address"), A("/learn/usdc-on-solana/", "USDC"),
             ),
@@ -1198,9 +1198,9 @@ def topics():
                  answer=1,
                  explain="The bait is the lookalike. The harm is the secret or the signature you then give away."),
             dict(q="What is the SolWhale Labs contact address?",
-                 choices=["Any address that contains the words SolWhale and support", "support@solwhalelabs.com", "A direct message on a random chat app"],
+                 choices=["Any address that contains the words SolWhale and support", "hello@solwhalelabs.com", "A direct message on a random chat app"],
                  answer=1,
-                 explain="support@solwhalelabs.com is the contact on this site. Other addresses are not us."),
+                 explain="hello@solwhalelabs.com is the contact on this site. Other addresses are not us."),
             dict(q="Will SolWhale Labs ask for your seed phrase to unlock a tool?",
                  choices=["Yes, that is the usual step", "No. We will never ask for a seed phrase or a private key", "Only for large wallets"],
                  answer=1,
