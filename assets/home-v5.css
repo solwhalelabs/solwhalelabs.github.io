@@ -180,7 +180,7 @@ body.hs-body .hs-brand:focus-visible {
   letter-spacing: -0.035em;
   line-height: 1.08;
   color: #ffffff;
-  background: linear-gradient(180deg, #ffffff 34%, #9ea8b8 100%);
+  background: linear-gradient(95deg, #60a5fa 0%, #38bdf8 22%, #a78bfa 50%, #f472b6 76%, #fb923c 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
