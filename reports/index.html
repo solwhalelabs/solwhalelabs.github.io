@@ -9,13 +9,13 @@
 <meta name="referrer" content="no-referrer">
 <meta name="copyright" content="Copyright 2026 SolWhale Labs. All rights reserved.">
 <title>Live Investigations &amp; Security Reports | SolWhale Labs</title>
-<meta name="description" content="Active investigations and passive external security reports from SolWhale Labs, updated as new facts emerge.">
+<meta name="description" content="Active cyber-incident investigations and passive external security reports from SolWhale Labs, updated as new facts emerge.">
 <link rel="canonical" href="https://solwhalelabs.com/reports/">
 <meta name="theme-color" content="#0a0b0f">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Live Investigations &amp; Security Reports">
-<meta property="og:description" content="Active investigations and passive external security reports from SolWhale Labs, updated as new facts emerge.">
+<meta property="og:description" content="Active cyber-incident investigations and passive external security reports from SolWhale Labs, updated as new facts emerge.">
 <meta property="og:url" content="https://solwhalelabs.com/reports/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/bank-of-cyprus-incident-20261228.png">
 <meta property="og:image:width" content="1200">
@@ -27,47 +27,50 @@
 <meta name="twitter:image:alt" content="Cyber incident report — Bank of Cyprus. Blue 3D glass shield by SolWhale Labs.">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:title" content="Live Investigations &amp; Security Reports">
-<meta name="twitter:description" content="Active investigations and passive external security reports from SolWhale Labs, updated as new facts emerge.">
+<meta name="twitter:description" content="Active cyber-incident investigations and passive external security reports from SolWhale Labs, updated as new facts emerge.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/overhaul.css?v=2">
-<link rel="stylesheet" href="/assets/reports-live.css?v=20261228">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228b">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
 <header class="sw-header">
 <a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale</span></a>
-<nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/" aria-current="page">Reports</a><a href="/services/">Services</a></nav>
+<nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
 </header>
 <main id="main" class="sw-main sw-test">
-<section class="sw-hero" aria-labelledby="reports-title">
-<p class="sw-score-label">Investigations &amp; Briefings</p>
-<h1 id="reports-title">Security Reports</h1>
-<p class="sw-sub">Follow our ongoing investigations and passive external reviews of major incidents.</p>
+<section class="sw-hero live-hero" aria-labelledby="hub-title">
+<h1 id="hub-title">Live Investigations</h1>
+<p class="sw-sub">When major cyber incidents break, we investigate them passively using SolWhale Labs external security tools — tracking what is confirmed, what infrastructure was exposed, and which gaps could have been prevented.</p>
 </section>
 
-<ul class="sw-results" aria-label="Reports">
-<li class="sw-result live-hub-card" data-state="exposed">
+<section class="live-section" aria-label="Active cases">
+<article class="sw-result live-hub-card">
 <a href="/reports/bank-of-cyprus-2026-12-27/">
-<span class="live-pill"><span class="live-dot" aria-hidden="true"></span>OPEN · LIVE INVESTIGATION</span>
-<h2 class="live-hub-title">Bank of Cyprus</h2>
-<div class="sw-result-detail">An active, continuously updated investigation into the 27 Dec 2026 disruption: what we know so far, what we've uncovered, and the latest service recovery updates.</div>
-<span class="live-hub-more">Follow the live investigation →</span>
+<span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span>
+<h2 class="live-hub-title">Bank of Cyprus — 27 Dec 2026 Disruption</h2>
+<p class="sw-result-detail">Full passive external dossier: press &amp; official timeline, 9-domain DNS/DMARC/CAA/DNSSEC matrix, AS24655 BGP routing, 149-hostname Certificate Transparency footprint, live TLS telemetry confirming 1bank Web Banking &amp; myEurolife Portal remain offline, and a prioritized defensive remediation roadmap. Last updated 28 Dec 2026, 01:35 EET.</p>
+<span class="live-hub-more">Open live dossier →</span>
 </a>
-</li>
-</ul>
+</article>
+</section>
 
-<section class="sw-cta" aria-label="Request an authorised review">
-<div class="sw-actions">
-<a class="sw-btn sw-primary" href="/device-check/">Test your browser exposure →</a>
-<a class="sw-btn" href="/services/">Request authorised hardening</a>
+<section id="help" class="live-cta" aria-labelledby="hub-help-title">
+<h2 id="hub-help-title">Need help protecting your organization?</h2>
+<p>Want to see what your company exposes from the outside — before an attacker does? Reach out to SolWhale Labs for passive external checks and practical hardening help.</p>
+<div class="live-cta-actions">
+<a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Organization%20Security%20Help">Email hello@solwhalelabs.com</a>
+<a class="live-btn" href="https://solwhalelabs.com/">Visit solwhalelabs.com</a>
+<a class="live-btn" href="https://x.com/solwhalelabs" rel="noopener noreferrer">@solwhalelabs on X</a>
 </div>
-<a class="sw-subtle" href="/contact/">Want us to review an incident? Contact hello@solwhalelabs.com →</a>
 </section>
 </main>
-<footer class="sw-footer"><p>© 2026 SolWhale Labs.</p></footer>
-<script src="/assets/sw-register.js" defer></script>
+<footer class="sw-footer">
+<p>© 2026 SolWhale Labs.</p>
+</footer>
+<script src="/assets/sw-register.js?v=1" defer></script>
 </body>
 </html>
