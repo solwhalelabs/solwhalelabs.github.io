@@ -366,3 +366,30 @@ body.hs-body .hv4-signin {
 .hs-footer { border-top-color: rgba(56, 189, 248, 0.12); }
 .hs-foot-bottom { border-top-color: rgba(56, 189, 248, 0.10); }
 .hs-play:hover { color: #7dd3fc; }
+
+/* Minimal monochrome homepage shortcuts */
+body.hs-body .hs-quick a{
+  justify-content:center;
+  border-color:#303030;
+  background:#191919;
+  color:#dedede;
+  white-space:nowrap;
+  box-sizing:border-box;
+}
+body.hs-body .hs-quick a::before{display:none}
+body.hs-body .hs-quick a:hover{border-color:#555;background:#222;color:#fff}
+@media(max-width:760px){
+ body.hs-body .hs-quick{width:100%;gap:8px 6px}
+ body.hs-body .hs-quick a{padding:0 11px;font-size:12.5px}
+ body.hs-body .hs-quick a:nth-child(4){margin-left:0}
+}
+
+
+@media(max-width:380px){
+ body.hs-body .hs-quick{width:calc(100% + 16px);gap:8px 4px}
+ body.hs-body .hs-quick a{padding:0 7px;font-size:12px;letter-spacing:-.01em}
+}
+@media(max-width:340px){
+ body.hs-body .hs-quick{width:calc(100% + 24px);gap:8px 3px}
+ body.hs-body .hs-quick a{padding:0 5px;font-size:11px;letter-spacing:-.02em}
+}
