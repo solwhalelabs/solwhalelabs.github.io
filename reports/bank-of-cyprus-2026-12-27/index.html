@@ -46,7 +46,7 @@
 <p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
 <h1 id="report-title">Bank of Cyprus Live Investigation</h1>
 <p class="sw-sub">SolWhale Labs is running an active threat-intelligence investigation into the 27 December 2026 Bank of Cyprus disruption using our external security tools — mapping exposed infrastructure, tracking live portal availability, and pinpointing preventable spoofing and hardening gaps. This case stays open and continuously updated until our full report is finalized.</p>
-<p class="live-updated">Last updated <time datetime="2026-12-28T01:38:00+02:00">28 Dec 2026, 01:38 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
+<p class="live-updated">Last updated <time datetime="2026-12-28T01:42:00+02:00">28 Dec 2026, 01:42 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
 </section>
 
 <div class="live-kpis" aria-label="Investigation summary">
@@ -265,7 +265,7 @@
 <li><strong>Tightly coupled legacy estate:</strong> All five core banking and insurance domains (<code>bankofcyprus.com</code>, <code>bankofcyprus.com.cy</code>, <code>eurolife.com.cy</code>, <code>gic.com.cy</code>, and <code>genikesinsurance.com.cy</code>) resolve to the exact same IPv4 address (<code>62.228.230.243</code>), share the same three nameservers, use the same backup MX (<code>50 mail-relay.cytanet.com.cy</code>) and outbound SPF relay (<code>81.4.190.114</code>), and feed DMARC telemetry into the same RedSift mailbox (<code>64868ef6@inbox.eu.redsift.cloud</code>). That shared edge explains why banking and insurance web properties sit on a single perimeter.</li>
 <li><strong>Strong core DMARC vs exposed lookalike &amp; legacy domains:</strong> The core group domains enforce strict <code>p=reject; pct=100</code> DMARC and hard-fail <code>-all</code> SPF. By contrast, short-form <code>boc.com.cy</code> is actively listed for sale on Atom.com with zero SPF/DMARC, and legacy <code>bankofcyprus.co.uk</code> has active nameservers with zero SPF/DMARC — leaving both open to impersonation or acquisition during high-anxiety outage windows.</li>
 <li><strong>Missing email transport &amp; brand authentication (MTA-STS, TLS-RPT, BIMI):</strong> Across all six active group domains (<code>bankofcyprus.com</code>, <code>bankofcyprus.com.cy</code>, <code>eurolife.com.cy</code>, <code>gic.com.cy</code>, <code>genikesinsurance.com.cy</code>, and <code>jinius.com.cy</code>), SolWhale Labs DNS checks found <strong>zero</strong> <code>_mta-sts</code> policies, <strong>zero</strong> <code>_smtp._tls</code> (TLS-RPT) reporting records, and <strong>zero</strong> <code>default._bimi</code> brand-indicator records. Without MTA-STS, inbound SMTP transport is not locked against TLS downgrade; without BIMI, customer inboxes lack an authenticated brand emblem to distinguish genuine bank messages from phishing lures.</li>
-<li><strong>Internal modernization gap:</strong> Bank of Cyprus's newer digital commerce platform <code>jinius.com.cy</code> (confirmed group-linked via the identical RedSift DMARC address) uses Azure DNS, Cloudflare CDN edge protection, and strict CAA records (<code>certadmin@platform.cy</code>). None of the five legacy core domains have CAA or DNSSEC enabled.</li>
+<li><strong>Modernization gap:</strong> Bank of Cyprus's newer digital commerce platform <code>jinius.com.cy</code> (confirmed group-linked via the identical RedSift DMARC address) uses Azure DNS, Cloudflare CDN edge protection, and strict CAA records (<code>certadmin@platform.cy</code>). None of the five legacy core domains have CAA or DNSSEC enabled.</li>
 </ul>
 </section>
 
@@ -277,7 +277,7 @@
 <div class="live-card">
 <h3>AS24655 Announced IPv4 Prefixes</h3>
 <ul>
-<li><code>62.228.230.0/24</code> — Core web &amp; portals: <code>www.bankofcyprus.com</code> (<code>.243</code>), <code>online.bankofcyprus.com</code> (<code>.245</code>), <code>portal.eurolife.com.cy</code> (<code>.240</code>), <code>ravpn.bankofcyprus.com</code> (<code>.214</code>).</li>
+<li><code>62.228.230.0/24</code> — Core web &amp; portals: <code>www.bankofcyprus.com</code> (<code>.243</code>), <code>online.bankofcyprus.com</code> (<code>.245</code>), <code>portal.eurolife.com.cy</code> (<code>.240</code>), plus one remote-access/VPN gateway (exact hostname withheld while containment remains active).</li>
 <li><code>81.4.190.0/23</code> — Authoritative DNS (<code>ns1</code> <code>.70</code>, <code>ns2</code> <code>.22</code>), SPF mail relay (<code>81.4.190.114</code>), Open Banking mTLS API (<code>apis-boc-mtls.bankofcyprus.com</code> at <code>81.4.191.205</code>).</li>
 <li><code>62.228.233.0/24</code> — Additional bank-allocated IPv4 space.</li>
 <li><strong>IPv6 posture:</strong> Zero IPv6 BGP peers and zero <code>AAAA</code> records observed across the core estate.</li>
@@ -351,30 +351,11 @@
 <ul>
 <li><strong>Retail &amp; Core Web:</strong> <code>online.bankofcyprus.com</code>, <code>www.bankofcyprus.com</code>, <code>junior.bankofcyprus.com</code>, <code>investments.bankofcyprus.com</code>, <code>factors.bankofcyprus.com</code>, <code>portal.eurolife.com.cy</code>.</li>
 <li><strong>Open Banking / PSD2 APIs:</strong> <code>apis-boc-mtls.bankofcyprus.com</code>, <code>apis-boc-oauth.bankofcyprus.com</code>, <code>developer.bankofcyprus.com</code>, <code>sandbox.bankofcyprus.com</code>, <code>sandbox-apis.bankofcyprus.com</code>.</li>
-<li><strong>Remote Access &amp; Corporate Edge:</strong> <code>ravpn.bankofcyprus.com</code>, <code>raapps.bankofcyprus.com</code>, <code>cisco.bankofcyprus.com</code>, <code>ibugateway.bankofcyprus.com</code>, <code>tmssbc.bankofcyprus.com</code>.</li>
+<li><strong>Remote Access &amp; Corporate Edge:</strong> 5 remote-access/VPN gateway and corporate-edge hostnames — exact hostnames withheld while containment remains active.</li>
 <li><strong>Mail &amp; Collaboration:</strong> <code>1mail.bankofcyprus.com</code>, <code>autodiscover.bankofcyprus.com</code>, <code>smtp365.bankofcyprus.com</code>, <code>content.email.bankofcyprus.com</code>.</li>
 </ul>
 
-<details class="live-details">
-<summary>Inspect non-production &amp; test/UAT/SIT hostnames exposed in external CT logs (click to expand)</summary>
-<p>Issuing externally trusted certificates for internal SIT, UAT, and dev systems broadcasts exact naming conventions and backend API structures to anyone monitoring CT logs:</p>
-<div class="live-tags">
-<code>apis-boc-mtls-sit.bankofcyprus.com</code>
-<code>apis-boc-mtls-test.bankofcyprus.com</code>
-<code>apis-boc-mtls-uat.bankofcyprus.com</code>
-<code>apis-boc-sit-oauth.bankofcyprus.com</code>
-<code>apis-boc-test-oauth.bankofcyprus.com</code>
-<code>aplotsdev.bankofcyprus.com</code>
-<code>dias-uat.bankofcyprus.com</code>
-<code>os-sit.bankofcyprus.com</code>
-<code>os-uat.bankofcyprus.com</code>
-<code>saperpuat.bankofcyprus.com</code>
-<code>tstibgicapi.bankofcyprus.com</code>
-<code>tstibpolcalc.bankofcyprus.com</code>
-<code>testagents.eurolife.com.cy</code>
-<code>testesign.eurolife.com.cy</code>
-</div>
-</details>
+<p class="live-note"><strong>Non-production naming:</strong> Certificate Transparency logs include 25+ SIT/UAT/ERP test hostnames on <code>bankofcyprus.com</code> and 3 test hostnames on <code>eurolife.com.cy</code> — exact hostnames withheld while containment remains active. Issuing externally trusted certificates for non-production SIT, UAT, and dev systems broadcasts naming conventions and backend API structures to anyone monitoring CT logs.</p>
 </section>
 
 <section id="portal-telemetry" class="live-section">
@@ -450,14 +431,14 @@
 <li><strong><code>/robots.txt</code> CMS fingerprint:</strong> <code>https://www.bankofcyprus.com/robots.txt</code> returns HTTP 200 with <code>Disallow: /episerver</code> and <code>Sitemap: https://www.bankofcyprus.com/sitemap.xml</code>, confirming the corporate web estate runs on <strong>Optimizely / Episerver CMS</strong> over ASP.NET (<code>ASP.NET_SessionId</code>).</li>
 </ul>
 
-<p class="live-note"><strong>Preventable external risk:</strong> While the bank has not disclosed the internal trigger behind Sunday's alert, SolWhale Labs telemetry flags concrete, preventable weaknesses on the external perimeter — F5 pool-name leakage, a factory-default self-signed certificate on a sister insurance domain, <code>unsafe-inline</code>/<code>unsafe-eval</code> CSP directives, unprotected WAF cookies, SIT/UAT/dev API names broadcast in CT logs, and <code>boc.com.cy</code> listed for sale without DMARC or SPF. Closing these gaps cuts off high-value reconnaissance, credential-phishing, and session-hijacking paths.</p>
+<p class="live-note"><strong>Preventable external risk:</strong> While the bank has not disclosed the trigger behind Sunday's alert, SolWhale Labs telemetry flags concrete, preventable weaknesses on the external perimeter — F5 pool-name leakage, a factory-default self-signed certificate on a sister insurance domain, <code>unsafe-inline</code>/<code>unsafe-eval</code> CSP directives, unprotected WAF cookies, SIT/UAT/dev API names broadcast in CT logs, and <code>boc.com.cy</code> listed for sale without DMARC or SPF. Closing these gaps cuts off high-value reconnaissance, credential-phishing, and session-hijacking paths.</p>
 </section>
 
 <section id="phishing-risk" class="live-section">
 <h2>7. Phishing, Impersonation &amp; Customer Protection</h2>
 <p class="live-intro">Major banking disruptions immediately trigger opportunistic phishing waves. Attackers exploit customer urgency with SMS, WhatsApp, and email lures claiming "your 1bank account is locked" or offering "emergency web banking access." With short-form <code>boc.com.cy</code> listed for sale and zero SPF/DMARC on legacy <code>bankofcyprus.co.uk</code>, lookalike impersonation risk is heightened right now.</p>
 
-<p><strong>Lookalike domain watch:</strong> Direct domain checks already flag high-risk short-form <code>boc.com.cy</code> (fresh Let's Encrypt certificate issued 25 Dec 2026; listed for sale on Atom.com with zero SPF/DMARC) and legacy <code>bankofcyprus.co.uk</code> (active nameservers, zero SPF/DMARC). Broader wildcard lookalike queries against <code>crt.sh</code> timed out during this pass and will be re-checked on subsequent updates.</p>
+<p><strong>Lookalike domain watch:</strong> Direct domain checks already flag high-risk short-form <code>boc.com.cy</code> (fresh Let's Encrypt certificate issued 25 Dec 2026; listed for sale on Atom.com with zero SPF/DMARC) and legacy <code>bankofcyprus.co.uk</code> (active nameservers, zero SPF/DMARC). Broader wildcard lookalike queries against <code>crt.sh</code> timed out during this pass and will be re-checked on subsequent updates. The Atom.com marketplace listing is not evidence of malicious activity by the current domain holder; the exposure is that an unacquired short-form domain with no SPF or DMARC could be acquired and weaponized for phishing.</p>
 
 <div class="live-card">
 <h3>Actionable Checklist for Bank of Cyprus Customers &amp; Cyprus Businesses</h3>
@@ -518,7 +499,7 @@
 <tr>
 <td><span class="sev sev-med">Medium</span></td>
 <td>25+ SIT/UAT/test/dev hostnames broadcast in external CT logs</td>
-<td>Move internal test, SIT, and UAT services onto an internal enterprise CA so non-production topology and naming are never logged externally.</td>
+<td>Move non-production test, SIT, and UAT services onto an enterprise certificate authority so non-production topology and naming are never logged externally.</td>
 </tr>
 </tbody>
 </table>
@@ -528,6 +509,11 @@
 <section id="update-log" class="live-section">
 <h2>9. Live Update Log</h2>
 <ol class="live-log">
+<li>
+<time datetime="2026-12-28T01:42:00+02:00">28 Dec 2026 · 01:42 EET</time>
+<h3>Hostname Detail Withheld While Containment Remains Active</h3>
+<p>Replaced verbatim remote-access/VPN gateway and SIT/UAT/ERP test hostnames in the Certificate Transparency section with category counts. Totals stay at 601 CT entries and 149 distinct hostnames on <code>bankofcyprus.com</code>. Added a neutrality note on the <code>boc.com.cy</code> marketplace listing, and invited affected organizations to send official corrections or additional context to <code>hello@solwhalelabs.com</code>.</p>
+</li>
 <li>
 <time datetime="2026-12-28T01:38:00+02:00">28 Dec 2026 · 01:38 EET</time>
 <h3>Full Threat-Intelligence &amp; External Infrastructure Dossier Published</h3>
@@ -543,7 +529,7 @@
 
 <section id="help" class="live-cta" aria-labelledby="help-title">
 <h2 id="help-title">Need help protecting your organization?</h2>
-<p>If your company wants to uncover exposed domains, email-spoofing gaps, certificate mistakes, or web-hardening weaknesses before an incident hits, reach out to SolWhale Labs. We run passive external checks and help teams close real attack paths cleanly.</p>
+<p>If your company wants to uncover exposed domains, email-spoofing gaps, certificate mistakes, or web-hardening weaknesses before an incident hits, reach out to SolWhale Labs. We run passive external checks and help teams close real attack paths cleanly. Affected organizations are also invited to send official corrections or additional context to <a href="mailto:hello@solwhalelabs.com?subject=Report%20Correction%20or%20Context">hello@solwhalelabs.com</a>.</p>
 <div class="live-cta-actions">
 <a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Organization%20Security%20Help">Email hello@solwhalelabs.com</a>
 <a class="live-btn" href="https://solwhalelabs.com/">Visit solwhalelabs.com</a>
