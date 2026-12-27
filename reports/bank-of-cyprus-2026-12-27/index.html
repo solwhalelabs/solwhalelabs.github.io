@@ -1,0 +1,102 @@
+<!doctype html>
+<!-- Copyright (c) 2026 SolWhale Labs. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="Copyright 2026 SolWhale Labs. All rights reserved.">
+<title>Bank of Cyprus Incident &amp; External Posture Report (27 Dec 2026) | SolWhale Labs</title>
+<meta name="description" content="Passive external security posture briefing on bankofcyprus.com and boc.com.cy following the 27 Dec 2026 precautionary service suspension.">
+<link rel="canonical" href="https://solwhalelabs.com/reports/bank-of-cyprus-2026-12-27/">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Bank of Cyprus Incident &amp; External Posture Report (27 Dec 2026)">
+<meta property="og:description" content="Passive DNS, email-spoofing, and HTTPS hardening observations following the 27 Dec 2026 precautionary suspension.">
+<meta property="og:url" content="https://solwhalelabs.com/reports/bank-of-cyprus-2026-12-27/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/browser.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:title" content="Bank of Cyprus Incident &amp; External Posture Report (27 Dec 2026)">
+<meta name="twitter:description" content="Passive DNS, email-spoofing, and HTTPS hardening observations following the 27 Dec 2026 precautionary suspension.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/browser.png">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/overhaul.css?v=2">
+</head>
+<body>
+<a class="sw-skip" href="#main">Skip to content</a>
+<header class="sw-header">
+<a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale</span></a>
+<nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/services/">Services</a></nav>
+</header>
+<main id="main" class="sw-main sw-test">
+<section class="sw-hero" aria-labelledby="report-title">
+<p class="sw-score-label">Defensive Briefing · 28 Dec 2026</p>
+<h1 id="report-title">Bank of Cyprus External Posture Report</h1>
+<p class="sw-sub">Strictly passive DNS, email-spoofing, and HTTPS header observations following the 27 Dec 2026 precautionary service suspension. No active scanning or probing was performed.</p>
+</section>
+
+<ul class="sw-results" aria-label="Incident summary">
+<li class="sw-result" data-state="exposed">
+<div class="sw-result-main"><span class="sw-result-label">Suspended services (precautionary)</span><span class="sw-result-status">27 Dec 2026</span></div>
+<div class="sw-result-detail">1bank Web Banking, Joey app, myGenikes App, myEurolife App, and myEurolife Portal were paused after suspicious activity possibly linked to a cyberattack.</div>
+</li>
+<li class="sw-result" data-state="hidden">
+<div class="sw-result-main"><span class="sw-result-label">Operational services</span><span class="sw-result-status">Online</span></div>
+<div class="sw-result-detail">BoC Mobile Banking and all card payments (including Joey cards) remained operational. The bank stated the incident was contained with no indications so far of personal data leaks or unauthorised transactions.</div>
+</li>
+<li class="sw-result" data-state="exposed">
+<div class="sw-result-main"><span class="sw-result-label">Customer phishing risk</span><span class="sw-result-status">Elevated</span></div>
+<div class="sw-result-detail">The Cyprus Banking Association warned customers to watch for opportunistic phishing SMS, emails, and spoofed login links impersonating the bank during the outage.</div>
+</li>
+</ul>
+
+<section class="sw-cta" aria-labelledby="posture-heading">
+<h2 id="posture-heading" class="sw-section-title">Passive External Observations</h2>
+</section>
+
+<ul class="sw-results" aria-label="Passive external posture checks">
+<li class="sw-result" data-state="hidden">
+<div class="sw-result-main"><span class="sw-result-label">bankofcyprus.com SPF &amp; DMARC</span><span class="sw-result-status">Strong</span></div>
+<div class="sw-result-detail">Hard-fail SPF (-all) and enforced DMARC (p=reject; pct=100; reporting via Red Sift) are active on the primary domain.</div>
+</li>
+<li class="sw-result" data-state="exposed">
+<div class="sw-result-main"><span class="sw-result-label">Secondary domain boc.com.cy email auth</span><span class="sw-result-status">Missing SPF &amp; DMARC</span></div>
+<div class="sw-result-detail">Both SPF TXT and _dmarc.boc.com.cy returned empty. Publishing v=spf1 -all and v=DMARC1; p=reject; pct=100; prevents spoofing of legacy or secondary bank domains during an outage.</div>
+</li>
+<li class="sw-result" data-state="exposed">
+<div class="sw-result-main"><span class="sw-result-label">DNS CAA &amp; DNSSEC (bankofcyprus.com)</span><span class="sw-result-status">Not published</span></div>
+<div class="sw-result-detail">No CAA record restricts certificate issuance, and DNSKEY is empty (DNSSEC not enabled).</div>
+</li>
+<li class="sw-result" data-state="exposed">
+<div class="sw-result-main"><span class="sw-result-label">HSTS on www.bankofcyprus.com</span><span class="sw-result-status">31 days, no preload</span></div>
+<div class="sw-result-detail">Strict-Transport-Security is set to max-age=2678400 (31 days) without includeSubDomains or preload. Tier-1 banking standard is max-age=31536000; includeSubDomains; preload.</div>
+</li>
+<li class="sw-result" data-state="exposed">
+<div class="sw-result-main"><span class="sw-result-label">Content-Security-Policy &amp; HTTP headers</span><span class="sw-result-status">Hardening gaps</span></div>
+<div class="sw-result-detail">script-src permits both unsafe-inline and unsafe-eval. X-Content-Type-Options, Referrer-Policy, and Permissions-Policy were absent on the main response.</div>
+</li>
+<li class="sw-result" data-state="partial">
+<div class="sw-result-main"><span class="sw-result-label">F5 BIG-IP persistence cookie</span><span class="sw-result-status">Pool name disclosed</span></div>
+<div class="sw-result-detail">Set-Cookie BIGipServerTEST-www.bankofcyprus.com_8151 exposes internal pool naming and port metadata externally.</div>
+</li>
+</ul>
+
+<section class="sw-cta" aria-label="Protect your own organisation or device">
+<div class="sw-actions">
+<a class="sw-btn sw-primary" href="/device-check/">Test your browser exposure →</a>
+<a class="sw-btn" href="/services/">Business hardening packs</a>
+</div>
+<a class="sw-subtle" href="/browser/">Switch to SolWhale Browser — Zero server-stored history →</a>
+</section>
+</main>
+<footer class="sw-footer"><p>© 2026 SolWhale Labs.</p></footer>
+<script src="/assets/sw-register.js" defer></script>
+</body>
+</html>
