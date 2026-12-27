@@ -21,6 +21,46 @@
   var score = null;
   var share = byId("share-score");
   var rerun = byId("dev-rtc-btn");
+  var fixBar = byId("fix-bar");
+  var fixExpandBtn = byId("fix-expand-btn");
+  var fixesExpanded = false;
+  var fixes = {
+    canvas: {
+      steps: "Turn on fingerprint protection in your browser settings, or switch to a hardened browser that randomises canvas output per session.",
+      cta: "Block canvas fingerprinting in SolWhale Browser →",
+      href: "/browser/"
+    },
+    webgl: {
+      steps: "Disable WebGL for untrusted sites in browser settings so websites cannot read your exact GPU model and driver string.",
+      cta: "Mask GPU signals in SolWhale Browser →",
+      href: "/browser/"
+    },
+    device: {
+      steps: "Limit hardware, timezone, and screen-size entropy by using a browser with built-in anti-fingerprinting defaults.",
+      cta: "Reduce device signals with SolWhale Browser →",
+      href: "/browser/"
+    },
+    tracking: {
+      steps: "Enable Global Privacy Control and Do Not Track in browser settings, and use strict tracker blocking.",
+      cta: "Enable built-in tracker blocking in SolWhale Browser →",
+      href: "/browser/"
+    },
+    cookies: {
+      steps: "Block third-party cookies in browser settings and clear site storage when you close tabs (or use 1-Tap Burn).",
+      cta: "Use 1-Tap Burn in SolWhale Browser →",
+      href: "/browser/"
+    },
+    webrtc: {
+      steps: "Restrict WebRTC IP handling in your browser settings or route connections through Tor / a VPN so local addresses stay hidden.",
+      cta: "Route via built-in Tor in SolWhale Browser →",
+      href: "/browser/"
+    },
+    ip: {
+      steps: "Route your browsing through Tor or a trusted VPN so websites cannot tie visits to your home or mobile network address.",
+      cta: "Hide your IP with SolWhale Browser →",
+      href: "/browser/"
+    }
+  };
 
   order.forEach(function (key) {
     var li = document.createElement("li");
@@ -37,8 +77,27 @@
     main.appendChild(status);
     var detail = document.createElement("div");
     detail.className = "sw-result-detail";
+    var fix = document.createElement("details");
+    fix.className = "sw-fix";
+    fix.hidden = true;
+    var sum = document.createElement("summary");
+    sum.className = "sw-fix-toggle";
+    sum.textContent = "How to fix";
+    var body = document.createElement("div");
+    body.className = "sw-fix-body";
+    var p = document.createElement("p");
+    p.textContent = fixes[key].steps;
+    var link = document.createElement("a");
+    link.className = "sw-fix-link";
+    link.href = fixes[key].href;
+    link.textContent = fixes[key].cta;
+    body.appendChild(p);
+    body.appendChild(link);
+    fix.appendChild(sum);
+    fix.appendChild(body);
     li.appendChild(main);
     li.appendChild(detail);
+    li.appendChild(fix);
     list.appendChild(li);
   });
 
@@ -48,7 +107,13 @@
     var st = li.querySelector(".sw-result-status");
     st.textContent = status;
     li.querySelector(".sw-result-detail").textContent = detail || "";
-    li.dataset.state = fraction === null ? "unknown" : fraction >= 0.6 ? "exposed" : fraction > 0 ? "partial" : "hidden";
+    var state = fraction === null ? "unknown" : fraction >= 0.6 ? "exposed" : fraction > 0 ? "partial" : "hidden";
+    li.dataset.state = state;
+    var fixEl = li.querySelector(".sw-fix");
+    if (fixEl) {
+      fixEl.hidden = !(state === "exposed" || state === "partial");
+      if (fixEl.hidden) fixEl.open = false;
+    }
   }
 
   async function hash(text) {
@@ -258,6 +323,16 @@
     var text = "My browser exposure score is " + score + "/100. Test yours: https://solwhalelabs.com/device-check/ @solwhalelabs";
     share.href = "https://x.com/intent/tweet?text=" + encodeURIComponent(text);
     share.removeAttribute("aria-disabled");
+    var exposedCount = 0;
+    order.forEach(function (key) {
+      var r = results[key];
+      if (r && r.fraction !== null && r.fraction > 0) exposedCount++;
+    });
+    if (fixBar && fixExpandBtn) {
+      fixesExpanded = false;
+      fixBar.hidden = exposedCount === 0;
+      fixExpandBtn.textContent = "Show fixes (" + exposedCount + ")";
+    }
   }
 
   async function run() {
@@ -270,6 +345,8 @@
     byId("exposure-bar").value = 0;
     share.setAttribute("aria-disabled", "true");
     share.removeAttribute("href");
+    if (fixBar) fixBar.hidden = true;
+    fixesExpanded = false;
     order.forEach(function (key) { set(key, "Checking this signal", "", null); });
 
     var ipPromise = ipCheck();
@@ -289,6 +366,16 @@
     if (share.getAttribute("aria-disabled") === "true") e.preventDefault();
   });
   rerun.addEventListener("click", run);
+  if (fixExpandBtn) {
+    fixExpandBtn.addEventListener("click", function () {
+      var items = Array.from(list.querySelectorAll(".sw-fix:not([hidden])"));
+      if (!items.length) return;
+      fixesExpanded = !fixesExpanded;
+      items.forEach(function (d) { d.open = fixesExpanded; });
+      fixExpandBtn.textContent = fixesExpanded ? "Hide fixes" : "Show fixes (" + items.length + ")";
+      if (fixesExpanded) list.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+  }
 
   var breach = byId("breach-email-out");
   if (breach) {

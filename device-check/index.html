@@ -33,7 +33,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/overhaul.css?v=1">
+<link rel="stylesheet" href="/assets/overhaul.css?v=2">
 
 </head>
 <body>
@@ -52,6 +52,10 @@
 <div class="sw-score-value"><strong id="exposure-score">—</strong><span>/100</span></div>
 <progress class="sw-meter" id="exposure-bar" max="100" value="0" aria-label="Exposure score"></progress>
 <p class="sw-level" id="exposure-level">Checking your browser</p>
+<div class="sw-fix-bar" id="fix-bar" hidden>
+<a class="sw-btn sw-primary" id="fix-auto-btn" href="/browser/">Fix all with SolWhale Browser →</a>
+<button type="button" class="sw-btn" id="fix-expand-btn">Show how to fix</button>
+</div>
 </section>
 <ul class="sw-results" id="leak-results" aria-label="Browser test results"></ul>
 <noscript><p class="sw-hint">Enable JavaScript to run test.</p></noscript>
@@ -78,7 +82,7 @@
 </main>
 <footer class="sw-footer"><p>© 2026 SolWhale Labs.</p></footer>
 <script src="/assets/scanner/breach-check.js?v=s2" defer></script>
-<script src="/assets/browser-leak-test.js?v=1" defer></script>
+<script src="/assets/browser-leak-test.js?v=2" defer></script>
 <script src="/assets/sw-register.js" defer></script>
 </body>
 </html>
