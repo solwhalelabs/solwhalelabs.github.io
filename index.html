@@ -32,7 +32,7 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <link rel="stylesheet" href="/assets/home-v4.css?v=v4c">
-<link rel="stylesheet" href="/assets/home-search.css?v=hs4">
+<link rel="stylesheet" href="/assets/home-v5.css?v=v5a">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebSite","@id":"https://solwhalelabs.com/#website","url":"https://solwhalelabs.com/","name":"SolWhale Labs","publisher":{"@id":"https://solwhalelabs.com/#org"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://solwhalelabs.com/website-scanner/?url={search_term_string}"},"query-input":"required name=search_term_string"}}]}</script>
 </head>
 <body class="home-v4 hs-body">
@@ -53,6 +53,7 @@
 
 <main id="main" class="hs-main">
   <section class="hs-hero" aria-labelledby="hs-title">
+    <p class="hs-eyebrow"><span class="hs-eyebrow-dot" aria-hidden="true"></span>Your data. Your phone. Your rules.</p>
     <h1 id="hs-title" class="hs-title">What do you want to protect today?</h1>
     <form class="hs-bar" id="hs-form" action="/website-scanner/" method="get" role="search" autocomplete="off">
       <button class="hs-plus" id="hs-plus" type="button" aria-label="Browse all tools" aria-haspopup="dialog" aria-controls="hs-drawer" aria-expanded="false">
@@ -71,12 +72,76 @@
     </div>
 
     <nav class="hs-quick" id="hs-quick" aria-label="Quick checks">
-      <a href="/website-scanner/">Website hack check</a>
-      <a href="/wifi-check/">Wi-Fi &amp; router</a>
-      <a href="/breach-check/">Breach check</a>
-      <a href="/browser/">SolWhale Browser</a>
-      <a href="/app/">Android Apps</a>
+      <a href="/website-scanner/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a13.5 13.5 0 0 1 0 18M12 3a13.5 13.5 0 0 0 0 18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>Website hack check</a>
+      <a href="/wifi-check/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.55a11 11 0 0 1 14 0M8.5 16a6 6 0 0 1 7 0M12 19.5h.01" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Wi-Fi &amp; router</a>
+      <a href="/breach-check/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 5 6v6c0 4.5 3 8.3 7 9.8 4-1.5 7-5.3 7-9.8V6l-7-3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg>Breach check</a>
+      <a href="/browser/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 9h18" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>SolWhale Browser</a>
+      <a href="/app/"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M11 18h2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>Android Apps</a>
     </nav>
+  </section>
+
+  <section class="hs-bento-wrap" aria-labelledby="hs-spotlight-label">
+    <div class="hs-bento-head">
+      <p id="hs-spotlight-label" class="hs-bento-label">Flagship protection</p>
+      <a class="hs-bento-all" href="/tools/">All tools <span aria-hidden="true">&rarr;</span></a>
+    </div>
+    <div class="hs-bento">
+      <a class="hs-bento-card" href="/browser/">
+        <div class="hs-bento-top">
+          <span class="hs-bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 9h18M7.5 6.5h.01M10.5 6.5h.01" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg></span>
+          <span class="hs-bento-meta">
+            <span class="hs-bento-tag">Android</span>
+            <span class="hs-bento-chevron" aria-hidden="true">&rarr;</span>
+          </span>
+        </div>
+        <div class="hs-bento-body">
+          <h2 class="hs-bento-title">SolWhale Browser</h2>
+          <p class="hs-bento-desc">Zero server-stored history, offline QR saves, built-in add-ons, and shared membership.</p>
+        </div>
+      </a>
+
+      <a class="hs-bento-card" href="/app/">
+        <div class="hs-bento-top">
+          <span class="hs-bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 3 5 6v6c0 4.5 3 8.3 7 9.8 4-1.5 7-5.3 7-9.8V6l-7-3z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M9.2 12.2 11 14l3.8-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="hs-bento-meta">
+            <span class="hs-bento-tag">Core $0 &ndash; Apex $19.99/mo</span>
+            <span class="hs-bento-chevron" aria-hidden="true">&rarr;</span>
+          </span>
+        </div>
+        <div class="hs-bento-body">
+          <h2 class="hs-bento-title">SolWhale Android</h2>
+          <p class="hs-bento-desc">On-device security suite with zero-knowledge local storage and Google Play billing.</p>
+        </div>
+      </a>
+
+      <a class="hs-bento-card" href="/device-check/">
+        <div class="hs-bento-top">
+          <span class="hs-bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <span class="hs-bento-meta">
+            <span class="hs-bento-tag">2-second check</span>
+            <span class="hs-bento-chevron" aria-hidden="true">&rarr;</span>
+          </span>
+        </div>
+        <div class="hs-bento-body">
+          <h2 class="hs-bento-title">2-Second Browser Leak Check</h2>
+          <p class="hs-bento-desc">Instant exposure score showing what websites silently read from your browser now.</p>
+        </div>
+      </a>
+
+      <a class="hs-bento-card" href="/testers/">
+        <div class="hs-bento-top">
+          <span class="hs-bento-icon" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M7 10.5V7a5 5 0 0 1 10 0v3.5M5 10.5h14a1.5 1.5 0 0 1 1.5 1.5v7A1.5 1.5 0 0 1 19 20.5H5A1.5 1.5 0 0 1 3.5 19v-7A1.5 1.5 0 0 1 5 10.5z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/></svg></span>
+          <span class="hs-bento-meta">
+            <span class="hs-bento-tag">Early access</span>
+            <span class="hs-bento-chevron" aria-hidden="true">&rarr;</span>
+          </span>
+        </div>
+        <div class="hs-bento-body">
+          <h2 class="hs-bento-title">Join Android &amp; Browser Testers</h2>
+          <p class="hs-bento-desc">Get early access on Google Play plus first month of Apex ($19.99/mo value) at $0.</p>
+        </div>
+      </a>
+    </div>
   </section>
 
   <dialog class="hs-drawer" id="hs-drawer" aria-labelledby="hs-drawer-title">
@@ -149,7 +214,7 @@
       <a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a>
       <a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a>
     </nav>
-    <a class="hs-play" href="/testers/">Get SolWhale Android apps — Join as a tester <span aria-hidden="true">&rarr;</span></a>
+    <a class="hs-play" href="/testers/">Get SolWhale Android apps &mdash; Join as a tester <span aria-hidden="true">&rarr;</span></a>
     <div class="hs-foot-bottom">
       <p class="hs-copy">&copy; 2026 SolWhale Labs.</p>
       <nav class="hs-foot-legal" aria-label="Legal">
