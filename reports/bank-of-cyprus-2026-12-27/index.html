@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/overhaul.css?v=2">
-<link rel="stylesheet" href="/assets/reports-live.css?v=20261228b">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228c">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
@@ -46,7 +46,104 @@
 <p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
 <h1 id="report-title">Bank of Cyprus Live Investigation</h1>
 <p class="sw-sub">SolWhale Labs is running an active threat-intelligence investigation into the 27 December 2026 Bank of Cyprus disruption using our external security tools — mapping exposed infrastructure, tracking live portal availability, and pinpointing preventable spoofing and hardening gaps. This case stays open and continuously updated until our full report is finalized.</p>
-<p class="live-updated">Last updated <time datetime="2026-12-28T01:42:00+02:00">28 Dec 2026, 01:42 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
+<p class="live-updated">Last updated <time datetime="2026-12-28T01:45:00+02:00">28 Dec 2026, 01:45 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
+</section>
+
+<section id="posture-score" class="posture-card" aria-labelledby="posture-title">
+<div class="posture-top">
+<div class="posture-heading">
+<p class="posture-eyebrow">SolWhale Labs Score Review</p>
+<h2 id="posture-title">External Perimeter Posture Score</h2>
+<p class="posture-sub">Internet-Facing DNS, Email, TLS &amp; Domain Telemetry</p>
+</div>
+<div class="posture-metric">
+<p class="posture-score"><span class="posture-num">51</span><span class="posture-den"> / 100</span></p>
+<span class="posture-band">Partial Hardening</span>
+</div>
+</div>
+<div class="posture-track posture-track-total" role="img" aria-label="Overall score 51 of 100"><span class="posture-fill posture-w51"></span></div>
+<div class="posture-pillars">
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Email Authentication</h3><span class="posture-pts">15 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Email Authentication 15 of 25"><span class="posture-fill posture-w60"></span></div>
+<p><strong>Strength:</strong> strict SPF <code>-all</code> &amp; RedSift DMARC <code>p=reject</code> on 5 core domains.</p>
+<p><strong>Gaps:</strong> zero MTA-STS, TLS-RPT, BIMI, and unprotected legacy <code>bankofcyprus.co.uk</code>.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>DNS &amp; Routing</h3><span class="posture-pts">15 / 25</span></div>
+<div class="posture-track" role="img" aria-label="DNS and Routing 15 of 25"><span class="posture-fill posture-w60"></span></div>
+<p><strong>Strength:</strong> valid RPKI ROAs on all 3 <code>AS24655</code> prefixes + Cloudflare/Alibaba scrubbing ROAs &amp; multi-NS resilience.</p>
+<p><strong>Gaps:</strong> zero DNSSEC and zero CAA across 5 legacy core domains.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Web &amp; TLS Hardening</h3><span class="posture-pts">10 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Web and TLS Hardening 10 of 25"><span class="posture-fill posture-w40"></span></div>
+<p><strong>Strength:</strong> TLS 1.3 &amp; valid certs on primary hosts.</p>
+<p><strong>Gaps:</strong> default F5 self-signed cert on <code>www.gic.com.cy</code>, 31-day HSTS without <code>includeSubDomains</code>/<code>preload</code>, <code>'unsafe-inline'</code>/<code>'unsafe-eval'</code> CSP, missing headers, F5 pool-name cookie leakage.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Brand &amp; Lookalike Protection</h3><span class="posture-pts">11 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Brand and Lookalike Protection 11 of 25"><span class="posture-fill posture-w44"></span></div>
+<p><strong>Strength:</strong> core <code>.com</code>/<code>.com.cy</code> group coverage.</p>
+<p><strong>Gaps:</strong> unacquired <code>boc.com.cy</code> without SPF/DMARC, unprotected legacy <code>bankofcyprus.co.uk</code>, missing RFC 9116 <code>security.txt</code>, 25+ non-production CT hostnames.</p>
+</div>
+</div>
+<details class="live-details posture-calc">
+<summary>How this score is calculated</summary>
+<p class="posture-calc-intro">Four symmetric pillars, 25 points each (4 × 25 = 100). Each pillar starts at 0; points are earned for observed strengths and the remaining points are itemized as deductions, so every point traces to a timestamped observation in this report.</p>
+<div class="posture-calc-grid">
+<div>
+<h3>Email Authentication — 15 / 25</h3>
+<ul>
+<li><span class="posture-plus">+8</span> Strict SPF <code>-all</code> on the 5 core domains (<a href="#dns-matrix">DNS &amp; email matrix</a>)</li>
+<li><span class="posture-plus">+7</span> RedSift DMARC <code>p=reject</code> on the 5 core domains</li>
+<li><span class="posture-minus">−3</span> No MTA-STS on any group domain</li>
+<li><span class="posture-minus">−2</span> No TLS-RPT reporting</li>
+<li><span class="posture-minus">−2</span> No BIMI</li>
+<li><span class="posture-minus">−3</span> Legacy <code>bankofcyprus.co.uk</code> has no SPF or DMARC</li>
+</ul>
+<p class="posture-calc-sum">8 + 7 = 15 earned · 25 − 3 − 2 − 2 − 3 = 15 / 25</p>
+</div>
+<div>
+<h3>DNS &amp; Routing — 15 / 25</h3>
+<ul>
+<li><span class="posture-plus">+8</span> Valid RPKI ROAs on all 3 <code>AS24655</code> prefixes (<a href="#bgp-routing">BGP &amp; routing</a>)</li>
+<li><span class="posture-plus">+3</span> Cloudflare and Alibaba Cloud scrubbing ROAs in place</li>
+<li><span class="posture-plus">+4</span> Multi-NS resilience (<code>ns1/ns2.bankofcyprus.com</code>, <code>ns2.cytanet.com.cy</code>)</li>
+<li><span class="posture-minus">−6</span> Zero DNSSEC across the 5 legacy core domains</li>
+<li><span class="posture-minus">−4</span> Zero CAA across the 5 legacy core domains (<code>jinius.com.cy</code> is the only domain with CAA)</li>
+</ul>
+<p class="posture-calc-sum">8 + 3 + 4 = 15 earned · 25 − 6 − 4 = 15 / 25</p>
+</div>
+<div>
+<h3>Web &amp; TLS Hardening — 10 / 25</h3>
+<ul>
+<li><span class="posture-plus">+6</span> TLS 1.3 on primary hosts (<a href="#portal-telemetry">Live portal telemetry</a>)</li>
+<li><span class="posture-plus">+4</span> Valid CA certificates on primary hosts</li>
+<li><span class="posture-minus">−5</span> Factory-default F5 self-signed certificate on <code>www.gic.com.cy</code></li>
+<li><span class="posture-minus">−3</span> 31-day HSTS without <code>includeSubDomains</code> or <code>preload</code></li>
+<li><span class="posture-minus">−3</span> <code>'unsafe-inline'</code>/<code>'unsafe-eval'</code> CSP on <code>www.bankofcyprus.com</code></li>
+<li><span class="posture-minus">−2</span> Missing CSP and clickjacking headers on <code>www.eurolife.com.cy</code>; missing <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code></li>
+<li><span class="posture-minus">−2</span> F5 pool-name cookie leakage and unprotected <code>TS01*</code> cookies</li>
+</ul>
+<p class="posture-calc-sum">6 + 4 = 10 earned · 25 − 5 − 3 − 3 − 2 − 2 = 10 / 25</p>
+</div>
+<div>
+<h3>Brand &amp; Lookalike Protection — 11 / 25</h3>
+<ul>
+<li><span class="posture-plus">+11</span> Core <code>.com</code>/<code>.com.cy</code> group domains covered by strict SPF and DMARC <code>p=reject</code></li>
+<li><span class="posture-minus">−5</span> Unacquired <code>boc.com.cy</code> listed for sale with no SPF or DMARC</li>
+<li><span class="posture-minus">−3</span> Unprotected legacy <code>bankofcyprus.co.uk</code></li>
+<li><span class="posture-minus">−3</span> Missing RFC 9116 <code>security.txt</code></li>
+<li><span class="posture-minus">−3</span> 25+ non-production CT hostnames (<a href="#ct-surface">CT attack surface</a>)</li>
+</ul>
+<p class="posture-calc-sum">11 earned · 25 − 5 − 3 − 3 − 3 = 11 / 25</p>
+</div>
+</div>
+<p class="posture-calc-sum posture-calc-total">Total: 15 + 15 + 10 + 11 = 51 / 100 · Band: Partial Hardening</p>
+</details>
+<p class="posture-method">This score reflects SolWhale Labs' weighted technical assessment of openly observable external DNS, email, TLS, and domain configurations recorded on 28 Dec 2026 (EET); it does not measure core banking controls, back-office systems, or incident root cause.</p>
+<p class="posture-reply">Configurations change; email <a href="mailto:hello@solwhalelabs.com?subject=Fresh%20Posture%20Check">hello@solwhalelabs.com</a> to request a fresh check after remediation.</p>
 </section>
 
 <div class="live-kpis" aria-label="Investigation summary">
@@ -73,6 +170,7 @@
 </div>
 
 <nav class="live-nav" aria-label="Report sections">
+<a href="#posture-score">Posture score</a>
 <a href="#what-we-know">What we know</a>
 <a href="#timeline">Timeline</a>
 <a href="#dns-matrix">DNS &amp; email matrix</a>
@@ -509,6 +607,11 @@
 <section id="update-log" class="live-section">
 <h2>9. Live Update Log</h2>
 <ol class="live-log">
+<li>
+<time datetime="2026-12-28T01:45:00+02:00">28 Dec 2026 · 01:45 EET</time>
+<h3>External Perimeter Posture Score Added (51 / 100)</h3>
+<p>Added the External Perimeter Posture Score card at the top of the dossier: <strong>51 / 100 · Partial Hardening</strong>, built from four symmetric pillars of 25 points each — Email Authentication 15 / 25, DNS &amp; Routing 15 / 25, Web &amp; TLS Hardening 10 / 25, and Brand &amp; Lookalike Protection 11 / 25 — with a collapsible point-by-point breakdown crediting observed strengths alongside deductions.</p>
+</li>
 <li>
 <time datetime="2026-12-28T01:42:00+02:00">28 Dec 2026 · 01:42 EET</time>
 <h3>Hostname Detail Withheld While Containment Remains Active</h3>
