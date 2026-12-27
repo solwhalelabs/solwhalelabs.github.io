@@ -1,0 +1,293 @@
+<!doctype html>
+<!-- Copyright (c) 2026 SolWhale Labs. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="Copyright 2026 SolWhale Labs. All rights reserved.">
+<title>Coinbase Live Investigation | SolWhale Labs</title>
+<meta name="description" content="Open threat-intelligence investigation into the 25 Dec 2026 Coinbase ~$86M Christmas Day deposit-processing exploit using SolWhale Labs external security tools: on-chain timeline, DNS/DMARC matrix, BGP/RPKI, CT surface, TLS posture, and remediation.">
+<link rel="canonical" href="https://solwhalelabs.com/reports/coinbase-2026-12-25/">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Coinbase Live Investigation">
+<meta property="og:description" content="Open investigation into the 25 Dec 2026 Coinbase ~$86M Christmas Day exploit using SolWhale Labs external security tools — External Perimeter Posture Score 72 / 100, on-chain timeline, DNS/BGP/CT/TLS telemetry, and hardening gaps.">
+<meta property="og:url" content="https://solwhalelabs.com/reports/coinbase-2026-12-25/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/coinbase-2026-12-25-20261228.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Cyber incident report — Coinbase. Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/coinbase-2026-12-25-20261228.png">
+<meta name="twitter:image:alt" content="Cyber incident report — Coinbase. Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:title" content="Coinbase Live Investigation">
+<meta name="twitter:description" content="Open investigation into the 25 Dec 2026 Coinbase ~$86M Christmas Day exploit — External Perimeter Posture Score 72 / 100, on-chain timeline, multi-domain DNS/BGP/CT/TLS telemetry, and remediation.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/overhaul.css?v=2">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228d">
+</head>
+<body>
+<a class="sw-skip" href="#main">Skip to content</a>
+<header class="sw-header">
+<a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale</span></a>
+<nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
+</header>
+<main id="main" class="sw-main sw-test">
+<section class="sw-hero live-hero" aria-labelledby="report-title">
+<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
+<h1 id="report-title">Coinbase Live Investigation</h1>
+<p class="sw-hero-sub">Open threat-intelligence dossier on the 25 Dec 2026 Coinbase Christmas Day deposit-processing exploit (~$85.6M–$87.5M traced on-chain), examined with SolWhale Labs external security tools to benchmark internet-facing perimeter resilience and remaining hardening gaps.</p>
+<p class="live-meta">Target: <code>coinbase.com</code> · Sector: Cryptocurrency Exchange (US) · Official X: <code>@Coinbase</code> / <code>@CoinbaseSupport</code> · Last updated: <time datetime="2026-12-28T02:05:00+02:00">28 Dec 2026, 02:05 EET</time></p>
+</section>
+
+<section id="posture-score" class="posture-card" aria-labelledby="posture-title">
+<div class="posture-top">
+<div class="posture-heading">
+<p class="posture-eyebrow">SolWhale Labs Score Review</p>
+<h2 id="posture-title">External Perimeter Posture Score</h2>
+<p class="posture-sub">Internet-Facing DNS, Email, TLS &amp; Domain Telemetry</p>
+</div>
+<div class="posture-metric">
+<p class="posture-score"><span class="posture-num">72</span><span class="posture-den"> / 100</span></p>
+<span class="posture-band">Moderate Hardening</span>
+</div>
+</div>
+<div class="posture-track posture-track-total" role="img" aria-label="Overall score 72 of 100"><span class="posture-fill posture-w72"></span></div>
+<div class="posture-pillars">
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Email Authentication</h3><span class="posture-pts">17 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Email Authentication 17 of 25"><span class="posture-fill posture-w68"></span></div>
+<p><strong>Strength:</strong> strict SPF <code>-all</code> &amp; strict-aligned DMARC (<code>p=reject; adkim=s; aspf=s</code>) on <code>coinbase.com</code>, plus <code>p=reject</code> on <code>base.org</code> &amp; <code>coinbase.co.uk</code>.</p>
+<p><strong>Gaps:</strong> zero MTA-STS, TLS-RPT, or BIMI on <code>coinbase.com</code> (wildcard TXT fallback), and unprotected <code>coinbase.net</code>.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>DNS &amp; Routing</h3><span class="posture-pts">19 / 25</span></div>
+<div class="posture-track" role="img" aria-label="DNS and Routing 19 of 25"><span class="posture-fill posture-w76"></span></div>
+<p><strong>Strength:</strong> valid RPKI ROAs on Cloudflare anycast prefixes (<code>AS13335</code>), 5 CAA records with <code>iodef</code> on <code>coinbase.com</code>, DNSSEC on <code>base.org</code>.</p>
+<p><strong>Gaps:</strong> DNSSEC disabled on primary <code>coinbase.com</code>; missing CAA on <code>base.org</code>.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Web &amp; TLS Hardening</h3><span class="posture-pts">20 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Web and TLS Hardening 20 of 25"><span class="posture-fill posture-w80"></span></div>
+<p><strong>Strength:</strong> TLS 1.3, 1-year HSTS <code>preload</code>, nonce-based CSP, <code>XFO</code>, <code>nosniff</code>, <code>Referrer-Policy</code> &amp; Cloudflare WAF on <code>www.coinbase.com</code>.</p>
+<p><strong>Gaps:</strong> missing CSP &amp; <code>X-Frame-Options</code> on <code>status.coinbase.com</code>; 30-day HSTS without <code>preload</code> &amp; <code>'unsafe-inline'</code> CSP on <code>www.base.org</code>.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Brand &amp; Lookalike Protection</h3><span class="posture-pts">16 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Brand and Lookalike Protection 16 of 25"><span class="posture-fill posture-w64"></span></div>
+<p><strong>Strength:</strong> MarkMonitor lock on <code>coinbase.co.uk</code> &amp; active HackerOne disclosure endpoint on <code>security.txt</code>.</p>
+<p><strong>Gaps:</strong> <code>security.txt</code> expired 1 Jun 2024 (2.5+ years overdue), parked <code>coinbase.cloud</code>, unprotected <code>coinbase.net</code>, 28 non-production CT hostnames.</p>
+</div>
+</div>
+<details class="live-details posture-calc">
+<summary>How this score is calculated</summary>
+<p class="posture-calc-intro">Four symmetric pillars, 25 points each (4 × 25 = 100). Each pillar starts at 0; points are earned for observed strengths and the remaining points are itemized as deductions, so every point traces to a timestamped observation in this report.</p>
+<div class="posture-calc-grid">
+<div>
+<h3>Email Authentication — 17 / 25</h3>
+<ul>
+<li><span class="posture-plus">+9</span> Strict SPF <code>-all</code> and strict-aligned DMARC (<code>p=reject; adkim=s; aspf=s; fo=1</code>) on <code>coinbase.com</code> (<a href="#dns-matrix">DNS &amp; email matrix</a>)</li>
+<li><span class="posture-plus">+8</span> Strict SPF <code>-all</code> &amp; DMARC <code>p=reject</code> on <code>base.org</code> and defensive null SPF/DMARC on MarkMonitor-held <code>coinbase.co.uk</code></li>
+<li><span class="posture-minus">−3</span> No MTA-STS policy (<code>_mta-sts.coinbase.com</code> resolves to wildcard <code>v=spf1 -all</code>)</li>
+<li><span class="posture-minus">−2</span> No TLS-RPT reporting (<code>_smtp._tls.coinbase.com</code> resolves to wildcard)</li>
+<li><span class="posture-minus">−2</span> No BIMI record on <code>coinbase.com</code></li>
+<li><span class="posture-minus">−1</span> Unprotected <code>coinbase.net</code> (zero SPF or DMARC)</li>
+</ul>
+<p class="posture-calc-sum">9 + 8 = 17 earned · 25 − 3 − 2 − 2 − 1 = 17 / 25</p>
+</div>
+<div>
+<h3>DNS &amp; Routing — 19 / 25</h3>
+<ul>
+<li><span class="posture-plus">+8</span> Valid RPKI ROAs on Cloudflare anycast prefixes <code>104.18.35.0/24</code> and <code>172.64.152.0/24</code> (<code>AS13335</code>) (<a href="#bgp-routing">BGP &amp; routing</a>)</li>
+<li><span class="posture-plus">+6</span> Five CAA records on <code>coinbase.com</code> restricting issuance to Amazon, DigiCert, Let's Encrypt, and Google Trust Services with <code>iodef</code></li>
+<li><span class="posture-plus">+5</span> DNSSEC enabled on <code>base.org</code> plus resilient Cloudflare authoritative DNS</li>
+<li><span class="posture-minus">−4</span> DNSSEC disabled on primary <code>coinbase.com</code></li>
+<li><span class="posture-minus">−2</span> Missing CAA records on <code>base.org</code></li>
+</ul>
+<p class="posture-calc-sum">8 + 6 + 5 = 19 earned · 25 − 4 − 2 = 19 / 25</p>
+</div>
+<div>
+<h3>Web &amp; TLS Hardening — 20 / 25</h3>
+<ul>
+<li><span class="posture-plus">+8</span> TLS 1.3 (<code>TLS_AES_256_GCM_SHA384</code>) &amp; Google Trust Services certificates across <code>www.coinbase.com</code>, <code>status.coinbase.com</code>, <code>help.coinbase.com</code>, and <code>www.base.org</code> (<a href="#portal-telemetry">Portal telemetry</a>)</li>
+<li><span class="posture-plus">+7</span> 1-year HSTS (<code>includeSubDomains; preload</code>), <code>nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy: same-origin</code>, and strict <code>Permissions-Policy</code> on <code>www.coinbase.com</code></li>
+<li><span class="posture-plus">+5</span> Nonce-based Cloudflare edge CSP (<code>default-src 'none'</code>) &amp; WAF protection on <code>www.coinbase.com</code> and <code>help.coinbase.com</code></li>
+<li><span class="posture-minus">−2</span> Missing CSP and <code>X-Frame-Options</code> on <code>status.coinbase.com</code></li>
+<li><span class="posture-minus">−2</span> 30-day HSTS (<code>max-age=2592000</code>, no <code>includeSubDomains</code> or <code>preload</code>) on <code>www.base.org</code></li>
+<li><span class="posture-minus">−1</span> Broad <code>'unsafe-inline'</code> and <code>'wasm-unsafe-eval'</code> CSP directives on <code>www.base.org</code></li>
+</ul>
+<p class="posture-calc-sum">8 + 7 + 5 = 20 earned · 25 − 2 − 2 − 1 = 20 / 25</p>
+</div>
+<div>
+<h3>Brand &amp; Lookalike Protection — 16 / 25</h3>
+<ul>
+<li><span class="posture-plus">+11</span> Strong defensive controls on <code>coinbase.com</code>, <code>base.org</code>, and MarkMonitor-held <code>coinbase.co.uk</code></li>
+<li><span class="posture-plus">+5</span> Active HackerOne disclosure link published in <code>/.well-known/security.txt</code> (HTTP 200)</li>
+<li><span class="posture-minus">−3</span> <code>/.well-known/security.txt</code> expired on <code>2024-06-01T00:00:00z</code> (2.5+ years overdue per RFC 9116)</li>
+<li><span class="posture-minus">−3</span> Unacquired <code>coinbase.cloud</code> parked on ParkLogic and unprotected <code>coinbase.net</code></li>
+<li><span class="posture-minus">−3</span> 28 non-production/test-pattern hostnames across latest <code>coinbase.com</code> CT issuances (<a href="#ct-surface">CT attack surface</a>)</li>
+</ul>
+<p class="posture-calc-sum">11 + 5 = 16 earned · 25 − 3 − 3 − 3 = 16 / 25</p>
+</div>
+</div>
+<p class="posture-calc-sum posture-calc-total">Total: 17 + 19 + 20 + 16 = 72 / 100 · Band: Moderate Hardening</p>
+</details>
+<p class="posture-method">This score reflects SolWhale Labs' weighted technical assessment of openly observable external DNS, email, TLS, and domain configurations recorded on 28 Dec 2026 (EET); it does not measure core operational controls, back-office systems, or incident root cause.</p>
+<p class="posture-reply">Configurations change; email <a href="mailto:hello@solwhalelabs.com?subject=Fresh%20Posture%20Check%20-%20Coinbase">hello@solwhalelabs.com</a> to request a fresh check after remediation.</p>
+</section>
+
+<div class="live-kpis" aria-label="Investigation summary">
+<div class="live-kpi">
+<p class="live-kpi-label">Incident Status</p>
+<p class="live-kpi-val">Bug Patched · Recovery Active</p>
+<p class="live-kpi-sub">Deposit bug patched 25 Dec; customer funds unaffected; ~$604K frozen at Bybit</p>
+</div>
+<div class="live-kpi">
+<p class="live-kpi-label">On-Chain Estimate</p>
+<p class="live-kpi-val">$85.6M – $87.5M</p>
+<p class="live-kpi-sub">43–44 wallets across Ethereum, Base, Arbitrum &amp; Optimism ($85.6M in 34 min)</p>
+</div>
+<div class="live-kpi">
+<p class="live-kpi-label">CT Log Footprint</p>
+<p class="live-kpi-val">145 Distinct Hosts</p>
+<p class="live-kpi-sub">108 on <code>coinbase.com</code> (28 non-production) &amp; 37 on <code>base.org</code> (0 non-production)</p>
+</div>
+<div class="live-kpi">
+<p class="live-kpi-label">Threat Attribution</p>
+<p class="live-kpi-val">Unconfirmed</p>
+<p class="live-kpi-sub">Preparation traced 2+ months back; zero 2026 listings on Ransomware.live</p>
+</div>
+</div>
+
+<section id="what-we-know" class="live-section">
+<h2>1. What We Know So Far</h2>
+<p>On <strong>25–26 December 2026</strong>, U.S.-listed cryptocurrency exchange <strong>Coinbase</strong> confirmed that threat actors exploited a <strong>deposit-processing bug</strong> on Christmas Day to siphon corporate funds, as reported by Reuters, BleepingComputer, The Block, and Bitquery.</p>
+<ul>
+<li><strong>Official Statement:</strong> Both <code>@CoinbaseSupport</code> and Chief Security Officer Jeff Lunglhofer confirmed the exploit on X, stating there was no unauthorized access to Coinbase systems or customer accounts, that customer funds and corporate operations were unaffected, that the bug has been patched, and that Coinbase is pursuing the perpetrators and working to recover the funds.</li>
+<li><strong>On-Chain Scale &amp; Velocity:</strong> Independent blockchain intelligence from Bitquery, Lookonchain, and The Block traced <strong>43–44 coordinated wallets</strong> withdrawing roughly <strong>$85.6M to $87.5M</strong> — predominantly USDC plus roughly 115.5 cbBTC (~$5M–$5.76M) — across <strong>Ethereum, Base, Arbitrum, and Optimism</strong>. Bitquery documented $85.6M leaving in just <strong>34 minutes</strong> (averaging one large withdrawal every 11 seconds), following months of small $1–$8 test withdrawals dating back to August 2026.</li>
+<li><strong>Post-Exploit Swaps &amp; Freeze:</strong> Most stolen assets were swapped via CoW Protocol into roughly <strong>41,791–43,435 ETH</strong> and <strong>18.68M–18.7M DAI</strong>, which remain stationary across the attacker-linked wallets. Blockchain investigator Darcy (with Salus) coordinated with Bybit to freeze approximately <strong>$604,095 in USDC</strong> linked to earlier pre-Christmas wallet activity.</li>
+<li><strong>Undisclosed Details:</strong> Coinbase has not confirmed the exact dollar loss figure or publicly attributed the attack. Zero 2026 Coinbase listings appear on Ransomware.live as of 28 Dec 2026, 02:00 EET.</li>
+</ul>
+</section>
+
+<section id="timeline" class="live-section">
+<h2>2. Confirmed Incident Timeline (EET · UTC+2)</h2>
+<div class="live-table-wrap">
+<table class="live-table">
+<thead><tr><th>Timestamp (EET)</th><th>Event</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>Aug – Dec 2026</td><td>44 attacker-linked wallets conduct low-value $1–$8 USDC test withdrawals, gradually scaling to $100 and $1,000+ ahead of Christmas Day.</td><td>Bitquery / Darcy on-chain analysis</td></tr>
+<tr><td>25 Dec 2026</td><td>Exploit executes on Christmas morning: $85.6M drains in 34 minutes across Ethereum, Base, Arbitrum, and Optimism; Coinbase detects and patches the deposit-processing bug.</td><td>Coinbase CSO / Bitquery</td></tr>
+<tr><td>26 Dec 2026 · 17:32 EET</td><td>BleepingComputer, Reuters, and The Block report Coinbase's confirmation and on-chain tracking of ~$86M swapped via CoW Protocol into ETH and DAI; ~$604K frozen at Bybit.</td><td>BleepingComputer / Reuters / The Block</td></tr>
+<tr><td>28 Dec 2026 · 01:55 EET</td><td>SolWhale Labs completes passive 6-domain DNS/DMARC/CAA/DNSSEC, RIPEstat BGP/RPKI, CertSpotter CT, and live TLS/HTTP telemetry checks across Coinbase and Base domains.</td><td>SolWhale Labs telemetry</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="dns-matrix" class="live-section">
+<h2>3. Multi-Domain DNS, Email &amp; Brand-Auth Matrix</h2>
+<p>Passive DNS checks captured at <strong>01:55 EET on 28 Dec 2026</strong> show strong core email authentication on <code>coinbase.com</code> and <code>base.org</code>, alongside gaps in modern mail-transport enforcement and brand-adjacent domains:</p>
+<div class="live-table-wrap">
+<table class="live-table">
+<thead><tr><th>Domain</th><th>SPF Policy</th><th>DMARC Policy</th><th>MTA-STS / TLS-RPT</th><th>CAA</th><th>DNSSEC</th></tr></thead>
+<tbody>
+<tr><td><code>coinbase.com</code></td><td><code>-all</code> (strict)</td><td><code>p=reject; adkim=s; aspf=s</code></td><td>None (wildcard TXT)</td><td>5 records + <code>iodef</code></td><td><strong>Off</strong></td></tr>
+<tr><td><code>base.org</code></td><td><code>-all</code> (strict)</td><td><code>p=reject</code></td><td>None / None</td><td>None</td><td><strong>On</strong></td></tr>
+<tr><td><code>coinbase.co.uk</code></td><td><code>v=spf1 -all</code> (null)</td><td><code>p=reject; sp=reject</code></td><td>None / None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>coinbase.net</code></td><td><strong>None</strong></td><td><strong>None</strong></td><td>None / None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>coinbase.cloud</code></td><td>Parked (ParkLogic)</td><td>Parked (wildcard TXT)</td><td>None / None</td><td>Let's Encrypt</td><td>Off</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Neutrality note on parked domains:</strong> <code>coinbase.cloud</code> resolves to ParkLogic nameservers (<code>ns1/ns2.ns306.parklogic.com</code>, <code>162.4.84.247</code>) and <code>coinbase.net</code> resolves via Dynadot (<code>ns1/ns2.dyna-ns.net</code>). Third-party registration or parking is not evidence of malicious intent by the current holder; the operational risk is strictly that unacquired or unprotected brand-adjacent domains can be purchased or leveraged for phishing lures targeting crypto holders after high-profile incident coverage.</p>
+</section>
+
+<section id="bgp-routing" class="live-section">
+<h2>4. BGP / ASN Routing &amp; RPKI ROA Analysis</h2>
+<p>RIPEstat routing and RPKI checks performed at <strong>01:58 EET on 28 Dec 2026</strong> confirm clean edge routing:</p>
+<ul>
+<li><code>coinbase.com</code> &amp; <code>www.coinbase.com</code> (<code>104.18.35.15</code>, <code>172.64.152.241</code>): announced via Cloudflare anycast (<code>AS13335</code>, prefixes <code>104.18.35.0/24</code> and <code>172.64.152.0/24</code>) — RPKI ROA <strong>valid</strong> on both prefixes.</li>
+<li><code>base.org</code> (<code>172.64.147.103</code>, <code>104.18.40.153</code>): also behind Cloudflare authoritative DNS and edge with DNSSEC active — contrasting with <code>coinbase.com</code> itself, where DNSSEC remains off.</li>
+</ul>
+</section>
+
+<section id="ct-surface" class="live-section">
+<h2>5. Certificate Transparency (CT) Attack Surface</h2>
+<p>CertSpotter passive CT lookups (latest 100 issuances per domain, 28 Dec 2026 at 02:00 EET) show tightly governed certificate issuance aligned with Coinbase's CAA policy, with non-production hostnames summarized by category count:</p>
+<ul>
+<li><code>coinbase.com</code>: <strong>108 distinct hostnames</strong> (Amazon Trust Services 58, DigiCert 33, Google Trust Services 8), including <strong>28 non-production/test-pattern hostnames</strong>.</li>
+<li><code>base.org</code>: <strong>37 distinct hostnames</strong> (Google Trust Services 87, Let's Encrypt 10, SSL.com 2), with <strong>0 non-production/test-pattern hostnames</strong>.</li>
+</ul>
+<p>Passive TXT verification records on <code>coinbase.com</code> (48 records) confirm enterprise integrations across Google, Atlassian, DocuSign, OneTrust, Vercel, and ChainPatrol.</p>
+</section>
+
+<section id="portal-telemetry" class="live-section">
+<h2>6. Live Web, TLS &amp; Metadata Posture</h2>
+<p>Single benign HTTPS <code>HEAD</code> and TLS checks performed at <strong>01:55 EET on 28 Dec 2026</strong> confirm strong edge hardening on Coinbase's main properties alongside minor inconsistencies on secondary hosts:</p>
+<div class="live-table-wrap">
+<table class="live-table">
+<thead><tr><th>Host</th><th>HTTP / TLS</th><th>HSTS</th><th>CSP &amp; Key Headers</th><th>Observed Gap</th></tr></thead>
+<tbody>
+<tr><td><code>www.coinbase.com</code></td><td>HTTP/2 403 (CF WAF) · TLS 1.3</td><td>1 yr + <code>includeSubDomains; preload</code></td><td>Nonce CSP (<code>default-src 'none'</code>); <code>XFO</code>; <code>nosniff</code>; <code>same-origin</code></td><td>Strong edge baseline</td></tr>
+<tr><td><code>help.coinbase.com</code></td><td>HTTP/2 403 (CF WAF) · TLS 1.3</td><td>Cloudflare edge</td><td>Nonce CSP; <code>XFO</code>; <code>nosniff</code>; <code>Permissions-Policy</code></td><td>Strong edge baseline</td></tr>
+<tr><td><code>status.coinbase.com</code></td><td>HTTP/2 200 · TLS 1.3</td><td>1 yr + <code>includeSubDomains; preload</code></td><td><code>nosniff</code>; <code>strict-origin-when-cross-origin</code></td><td><strong>Missing CSP &amp; <code>X-Frame-Options</code></strong></td></tr>
+<tr><td><code>www.base.org</code></td><td>HTTP/2 200 · TLS 1.3</td><td><strong>30 days</strong> (<code>max-age=2592000</code>)</td><td>CSP with <code>'unsafe-inline' 'wasm-unsafe-eval'</code>; <code>XFO</code>; <code>nosniff</code></td><td>Short HSTS (no <code>includeSubDomains</code>/<code>preload</code>); broad CSP</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Expired RFC 9116 <code>security.txt</code>:</strong> Both <code>https://www.coinbase.com/.well-known/security.txt</code> and <code>https://coinbase.com/.well-known/security.txt</code> return HTTP 200 pointing to <code>https://hackerone.com/coinbase</code>, but carry <code>Expires: 2024-06-01T00:00:00z</code> — over <strong>2.5 years past expiry</strong> under RFC 9116.</p>
+</section>
+
+<section id="could-prevented" class="live-section">
+<h2>7. Could This Have Been Prevented?</h2>
+<p>Because Coinbase has confirmed the Christmas Day theft stemmed from an application-level deposit-processing bug rather than a web-perimeter compromise — and has not published a full technical post-mortem — no external telemetry can determine which application controls would have stopped the exploit. What our external telemetry does establish is that Coinbase maintains a materially stronger internet-facing baseline (<strong>72 / 100</strong>) than many traditional enterprises, while still leaving preventable perimeter hygiene gaps: an RFC 9116 <code>security.txt</code> expired since June 2024, DNSSEC turned off on <code>coinbase.com</code> despite being active on <code>base.org</code>, zero MTA-STS/TLS-RPT/BIMI, missing CSP/<code>X-Frame-Options</code> on <code>status.coinbase.com</code>, and 30-day HSTS on <code>www.base.org</code>. Closing these gaps strengthens defense against follow-on phishing and status-page spoofing while on-chain recovery continues.</p>
+</section>
+
+<section id="remediation" class="live-section">
+<h2>8. Prioritized Defensive Remediation Roadmap</h2>
+<ol>
+<li><strong>Renew <code>/.well-known/security.txt</code> immediately:</strong> Replace the expired <code>2024-06-01T00:00:00z</code> timestamp with a valid rolling RFC 9116 expiry window.</li>
+<li><strong>Enable DNSSEC on <code>coinbase.com</code> and add CAA to <code>base.org</code>:</strong> Bring primary domain DNS integrity up to the standard already deployed on <code>base.org</code>.</li>
+<li><strong>Publish dedicated MTA-STS, TLS-RPT, and BIMI records:</strong> Override the wildcard <code>v=spf1 -all</code> TXT fallback on <code>_mta-sts</code>, <code>_smtp._tls</code>, and <code>default._bimi</code>.</li>
+<li><strong>Harden <code>status.coinbase.com</code> and <code>www.base.org</code> headers:</strong> Add CSP and <code>X-Frame-Options</code> to <code>status.coinbase.com</code>, and raise <code>www.base.org</code> HSTS from 30 days to 1 year with <code>includeSubDomains; preload</code>.</li>
+<li><strong>Monitor brand-adjacent lookalikes:</strong> Track DNS/CT changes on <code>coinbase.cloud</code>, <code>coinbase.net</code>, and newly registered crypto-recovery phishing lures exploiting Christmas Day headlines.</li>
+</ol>
+</section>
+
+<section id="update-log" class="live-section">
+<h2>9. Live Update Log</h2>
+<ol class="live-log">
+<li>
+<time datetime="2026-12-28T02:05:00+02:00">28 Dec 2026 · 02:05 EET</time>
+<h3>Full Live Dossier &amp; External Perimeter Posture Score Published (72 / 100)</h3>
+<p>Opened the Coinbase live investigation with Reuters, BleepingComputer, The Block, and Bitquery on-chain timeline corroboration, 5-domain DNS/DMARC/CAA/DNSSEC matrix, RIPEstat BGP/RPKI validation, CertSpotter CT footprint, live TLS/HTTP telemetry, expired <code>security.txt</code> observation, and an External Perimeter Posture Score of <strong>72 / 100 · Moderate Hardening</strong>. Case remains open while on-chain recovery and post-mortem reporting continue.</p>
+</li>
+</ol>
+</section>
+
+<section id="help" class="live-cta" aria-labelledby="help-title">
+<h2 id="help-title">Need help protecting your organization?</h2>
+<p>If your company wants to uncover exposed domains, email-spoofing gaps, certificate mistakes, or web-hardening weaknesses before an incident hits, reach out to SolWhale Labs. We run passive external checks and help teams close real attack paths cleanly. Affected organizations are also invited to send official corrections or additional context to <a href="mailto:hello@solwhalelabs.com?subject=Report%20Correction%20or%20Context">hello@solwhalelabs.com</a>.</p>
+<div class="live-cta-actions">
+<a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Organization%20Security%20Help">Email hello@solwhalelabs.com</a>
+<a class="live-btn" href="https://solwhalelabs.com/">Visit solwhalelabs.com</a>
+<a class="live-btn" href="https://x.com/solwhalelabs" rel="noopener noreferrer">@solwhalelabs on X</a>
+</div>
+</section>
+</main>
+<footer class="sw-footer">
+<p>© 2026 SolWhale Labs.</p>
+</footer>
+<script src="/assets/sw-register.js?v=1" defer></script>
+</body>
+</html>

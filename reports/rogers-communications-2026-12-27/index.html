@@ -1,0 +1,298 @@
+<!doctype html>
+<!-- Copyright (c) 2026 SolWhale Labs. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="Copyright 2026 SolWhale Labs. All rights reserved.">
+<title>Rogers Communications Live Investigation | SolWhale Labs</title>
+<meta name="description" content="Open threat-intelligence investigation into the 27 Dec 2026 Rogers Communications data breach using SolWhale Labs external security tools: timeline, 7-domain DNS/DMARC matrix, BGP/RPKI routing, CT surface, TLS telemetry, and remediation.">
+<link rel="canonical" href="https://solwhalelabs.com/reports/rogers-communications-2026-12-27/">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Rogers Communications Live Investigation">
+<meta property="og:description" content="Open investigation into the 27 Dec 2026 Rogers Communications data breach using SolWhale Labs external security tools — External Perimeter Posture Score 48 / 100, DMARC p=none across 5 core domains, apex TLS chain error, and remediation.">
+<meta property="og:url" content="https://solwhalelabs.com/reports/rogers-communications-2026-12-27/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/rogers-communications-2026-12-27-20261228.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Cyber incident report — Rogers Communications. Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/rogers-communications-2026-12-27-20261228.png">
+<meta name="twitter:image:alt" content="Cyber incident report — Rogers Communications. Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:title" content="Rogers Communications Live Investigation">
+<meta name="twitter:description" content="Open investigation into the 27 Dec 2026 Rogers Communications data breach — External Perimeter Posture Score 48 / 100, 7-domain DNS/DMARC matrix, BGP/RPKI routing, CT surface, and TLS telemetry.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/overhaul.css?v=2">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228d">
+</head>
+<body>
+<a class="sw-skip" href="#main">Skip to content</a>
+<header class="sw-header">
+<a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale</span></a>
+<nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
+</header>
+<main id="main" class="sw-main sw-test">
+<section class="sw-hero live-hero" aria-labelledby="report-title">
+<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
+<h1 id="report-title">Rogers Communications Live Investigation</h1>
+<p class="sw-hero-sub">Open threat-intelligence dossier on the 27 Dec 2026 Rogers Communications customer data breach, examined with SolWhale Labs external security tools to map exposed perimeter gaps, post-breach phishing risk, and concrete hardening steps.</p>
+<p class="live-meta">Target: <code>rogers.com</code> · Sector: Telecommunications (Canada) · Official X: <code>@Rogers</code> · Last updated: <time datetime="2026-12-28T02:05:00+02:00">28 Dec 2026, 02:05 EET</time></p>
+</section>
+
+<section id="posture-score" class="posture-card" aria-labelledby="posture-title">
+<div class="posture-top">
+<div class="posture-heading">
+<p class="posture-eyebrow">SolWhale Labs Score Review</p>
+<h2 id="posture-title">External Perimeter Posture Score</h2>
+<p class="posture-sub">Internet-Facing DNS, Email, TLS &amp; Domain Telemetry</p>
+</div>
+<div class="posture-metric">
+<p class="posture-score"><span class="posture-num">48</span><span class="posture-den"> / 100</span></p>
+<span class="posture-band">Partial Hardening</span>
+</div>
+</div>
+<div class="posture-track posture-track-total" role="img" aria-label="Overall score 48 of 100"><span class="posture-fill posture-w48"></span></div>
+<div class="posture-pillars">
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Email Authentication</h3><span class="posture-pts">9 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Email Authentication 9 of 25"><span class="posture-fill posture-w36"></span></div>
+<p><strong>Strength:</strong> strict SPF <code>-all</code>, DMARC <code>p=reject</code> &amp; DigiCert VMC BIMI on <code>e.rogers.com</code>; DMARC <code>p=quarantine</code> on <code>rogersbank.com</code>.</p>
+<p><strong>Gaps:</strong> monitor-only DMARC <code>p=none</code> across 5 core domains (<code>rogers.com</code>, <code>shaw.ca</code>, <code>fido.ca</code>, <code>chatrwireless.com</code>, <code>rogers.ca</code>), softfail SPF <code>~all</code> on <code>rogers.com</code>, zero MTA-STS &amp; TLS-RPT.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>DNS &amp; Routing</h3><span class="posture-pts">13 / 25</span></div>
+<div class="posture-track" role="img" aria-label="DNS and Routing 13 of 25"><span class="posture-fill posture-w52"></span></div>
+<p><strong>Strength:</strong> valid RPKI ROAs on Microsoft Azure (<code>AS8075</code>) &amp; Akamai (<code>AS16625</code>) plus multi-NS resilience.</p>
+<p><strong>Gaps:</strong> zero DNSSEC and zero CAA across all 7 inspected domains; missing RPKI ROA (<code>unknown</code>) on <code>rogers.ca</code> (<code>AS32787</code>).</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Web &amp; TLS Hardening</h3><span class="posture-pts">14 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Web and TLS Hardening 14 of 25"><span class="posture-fill posture-w56"></span></div>
+<p><strong>Strength:</strong> TLS 1.3 &amp; DigiCert certs on primary portals, 1-year HSTS (<code>preload</code> on <code>www.rogersbank.com</code>), <code>X-Frame-Options</code> &amp; <code>nosniff</code>.</p>
+<p><strong>Gaps:</strong> broken intermediate TLS chain on apex <code>https://rogers.com/</code> (code 21), minimal <code>frame-ancestors</code>-only CSP, missing <code>Referrer-Policy</code> on <code>www.rogers.com</code>.</p>
+</div>
+<div class="posture-pillar">
+<div class="posture-pillar-head"><h3>Brand &amp; Lookalike Protection</h3><span class="posture-pts">12 / 25</span></div>
+<div class="posture-track" role="img" aria-label="Brand and Lookalike Protection 12 of 25"><span class="posture-fill posture-w48"></span></div>
+<p><strong>Strength:</strong> core Canadian telecom &amp; banking domains consolidated under corporate DNS and Akamai/Azure edges.</p>
+<p><strong>Gaps:</strong> <code>DMARC p=none</code> on 5 customer-facing brands during post-breach phishing risk, missing <code>security.txt</code> (HTTP 404), 148 non-production CT hostnames.</p>
+</div>
+</div>
+<details class="live-details posture-calc">
+<summary>How this score is calculated</summary>
+<p class="posture-calc-intro">Four symmetric pillars, 25 points each (4 × 25 = 100). Each pillar starts at 0; points are earned for observed strengths and the remaining points are itemized as deductions, so every point traces to a timestamped observation in this report.</p>
+<div class="posture-calc-grid">
+<div>
+<h3>Email Authentication — 9 / 25</h3>
+<ul>
+<li><span class="posture-plus">+5</span> Strict SPF <code>-all</code>, DMARC <code>p=reject</code> &amp; DigiCert VMC BIMI on <code>e.rogers.com</code> (<a href="#dns-matrix">DNS &amp; email matrix</a>)</li>
+<li><span class="posture-plus">+4</span> Strict SPF <code>-all</code> &amp; DMARC <code>p=quarantine</code> on <code>rogersbank.com</code> (plus SPF <code>-all</code> on <code>fido.ca</code> &amp; <code>rogers.ca</code>)</li>
+<li><span class="posture-minus">−7</span> Monitor-only DMARC <code>p=none</code> across <code>rogers.com</code>, <code>shaw.ca</code>, <code>fido.ca</code>, <code>chatrwireless.com</code>, and <code>rogers.ca</code></li>
+<li><span class="posture-minus">−3</span> Softfail SPF <code>~all</code> on <code>rogers.com</code>, <code>shaw.ca</code>, and <code>chatrwireless.com</code></li>
+<li><span class="posture-minus">−3</span> Zero MTA-STS across all 7 inspected domains</li>
+<li><span class="posture-minus">−2</span> Zero TLS-RPT reporting across all 7 inspected domains</li>
+<li><span class="posture-minus">−1</span> Zero BIMI outside <code>e.rogers.com</code></li>
+</ul>
+<p class="posture-calc-sum">5 + 4 = 9 earned · 25 − 7 − 3 − 3 − 2 − 1 = 9 / 25</p>
+</div>
+<div>
+<h3>DNS &amp; Routing — 13 / 25</h3>
+<ul>
+<li><span class="posture-plus">+8</span> Valid RPKI ROAs on <code>AS8075</code> (<code>20.160.0.0/12</code>, <code>130.107.0.0/16</code>) and <code>AS16625</code> (<code>23.47.16.0/20</code>) (<a href="#bgp-routing">BGP &amp; routing</a>)</li>
+<li><span class="posture-plus">+5</span> Multi-NS enterprise DNS across Akamai Edge DNS and redundant Rogers authoritative servers</li>
+<li><span class="posture-minus">−6</span> Zero DNSSEC across all 7 inspected domains</li>
+<li><span class="posture-minus">−4</span> Zero CAA records across all 7 inspected domains</li>
+<li><span class="posture-minus">−2</span> Missing RPKI ROA (<code>unknown</code>) on <code>rogers.ca</code> prefix <code>142.146.96.0/23</code> (<code>AS32787</code>)</li>
+</ul>
+<p class="posture-calc-sum">8 + 5 = 13 earned · 25 − 6 − 4 − 2 = 13 / 25</p>
+</div>
+<div>
+<h3>Web &amp; TLS Hardening — 14 / 25</h3>
+<ul>
+<li><span class="posture-plus">+6</span> TLS 1.3 (<code>TLS_AES_256_GCM_SHA384</code>) &amp; valid DigiCert certificates on <code>www.rogers.com</code>, <code>www.rogersbank.com</code>, <code>www.shaw.ca</code>, and <code>www.fido.ca</code> (<a href="#portal-telemetry">Portal telemetry</a>)</li>
+<li><span class="posture-plus">+5</span> 1-year HSTS (<code>includeSubDomains; preload</code> on <code>www.rogersbank.com</code>), <code>X-Frame-Options: SAMEORIGIN</code>, <code>X-Content-Type-Options: nosniff</code>, and <code>Permissions-Policy</code></li>
+<li><span class="posture-plus">+3</span> <code>Referrer-Policy: strict-origin-when-cross-origin</code> on <code>www.rogersbank.com</code></li>
+<li><span class="posture-minus">−4</span> Incomplete intermediate TLS chain on apex <code>https://rogers.com/</code> (OpenSSL verify code 21)</li>
+<li><span class="posture-minus">−3</span> CSP restricted to <code>frame-ancestors</code> only (no <code>script-src</code> or <code>default-src</code>) on <code>www.rogers.com</code>, <code>www.rogersbank.com</code>, and <code>www.fido.ca</code></li>
+<li><span class="posture-minus">−2</span> Missing <code>Referrer-Policy</code> on <code>www.rogers.com</code> and <code>www.fido.ca</code></li>
+<li><span class="posture-minus">−2</span> HSTS omits <code>preload</code> on <code>www.rogers.com</code>, <code>www.shaw.ca</code>, and <code>www.fido.ca</code></li>
+</ul>
+<p class="posture-calc-sum">6 + 5 + 3 = 14 earned · 25 − 4 − 3 − 2 − 2 = 14 / 25</p>
+</div>
+<div>
+<h3>Brand &amp; Lookalike Protection — 12 / 25</h3>
+<ul>
+<li><span class="posture-plus">+12</span> Core telecom and banking domains consolidated under corporate DNS and Akamai/Azure edge infrastructure</li>
+<li><span class="posture-minus">−5</span> Five customer-facing brands remain on <code>DMARC p=none</code> while customers are actively warned about impersonation phishing</li>
+<li><span class="posture-minus">−4</span> Missing RFC 9116 <code>security.txt</code> (HTTP 404 on <code>www.rogers.com/.well-known/security.txt</code>)</li>
+<li><span class="posture-minus">−4</span> 148 non-production/test-pattern hostnames across latest CertSpotter CT issuances (<a href="#ct-surface">CT attack surface</a>)</li>
+</ul>
+<p class="posture-calc-sum">12 earned · 25 − 5 − 4 − 4 = 12 / 25</p>
+</div>
+</div>
+<p class="posture-calc-sum posture-calc-total">Total: 9 + 13 + 14 + 12 = 48 / 100 · Band: Partial Hardening</p>
+</details>
+<p class="posture-method">This score reflects SolWhale Labs' weighted technical assessment of openly observable external DNS, email, TLS, and domain configurations recorded on 28 Dec 2026 (EET); it does not measure core operational controls, back-office systems, or incident root cause.</p>
+<p class="posture-reply">Configurations change; email <a href="mailto:hello@solwhalelabs.com?subject=Fresh%20Posture%20Check%20-%20Rogers">hello@solwhalelabs.com</a> to request a fresh check after remediation.</p>
+</section>
+
+<div class="live-kpis" aria-label="Investigation summary">
+<div class="live-kpi">
+<p class="live-kpi-label">Incident Status</p>
+<p class="live-kpi-val">Customer Notices Active</p>
+<p class="live-kpi-sub">Platform secured on 20 Dec; customer breach emails &amp; X phishing warnings issued 26–27 Dec 2026</p>
+</div>
+<div class="live-kpi">
+<p class="live-kpi-label">Domains Checked</p>
+<p class="live-kpi-val">7 Brand Domains</p>
+<p class="live-kpi-sub">5 of 7 on <code>DMARC p=none</code>; zero DNSSEC &amp; zero CAA across all 7</p>
+</div>
+<div class="live-kpi">
+<p class="live-kpi-label">CT Log Footprint</p>
+<p class="live-kpi-val">529 Distinct Hosts</p>
+<p class="live-kpi-sub">194 on <code>rogers.com</code> &amp; 335 on <code>rogersbank.com</code> (148 non-production patterns)</p>
+</div>
+<div class="live-kpi">
+<p class="live-kpi-label">Threat Attribution</p>
+<p class="live-kpi-val">Unconfirmed</p>
+<p class="live-kpi-sub">Law enforcement notified; zero 2026 listings on Ransomware.live as of 02:00 EET</p>
+</div>
+</div>
+
+<section id="what-we-know" class="live-section">
+<h2>1. What We Know So Far</h2>
+<p>On <strong>26–27 December 2026</strong>, Canadian telecommunications provider <strong>Rogers Communications</strong> confirmed a data breach impacting residential and business internet and television customers across <strong>Ontario, New Brunswick, and Newfoundland and Labrador</strong>, as reported by Reuters, BleepingComputer, CBC News, and CTV News.</p>
+<ul>
+<li><strong>Discovery &amp; Containment:</strong> Rogers told BleepingComputer it detected unauthorized third-party access on <strong>20 December 2026</strong> and immediately secured the affected employee-facing support platform.</li>
+<li><strong>Data Exposed:</strong> Customer notices state exposed fields may include <strong>names, physical addresses, email addresses, phone numbers, and Rogers account numbers</strong>. Rogers stated that financial details, credit card numbers, dates of birth, and passwords were not exposed.</li>
+<li><strong>Law Enforcement &amp; Customer Guidance:</strong> Rogers notified law enforcement and posted customer warnings on X urging subscribers to stay alert for phishing emails, spoofed calls, and unsolicited promotional lures impersonating Rogers.</li>
+<li><strong>Undisclosed Details:</strong> Rogers has not disclosed the total number of affected customers, the initial intrusion vector, or whether a named threat group has claimed responsibility. Zero 2026 Rogers Communications listings appear on Ransomware.live as of 28 Dec 2026, 02:00 EET.</li>
+</ul>
+</section>
+
+<section id="timeline" class="live-section">
+<h2>2. Confirmed Incident Timeline (EET · UTC+2)</h2>
+<div class="live-table-wrap">
+<table class="live-table">
+<thead><tr><th>Timestamp (EET)</th><th>Event</th><th>Source</th></tr></thead>
+<tbody>
+<tr><td>20 Dec 2026</td><td>Rogers Communications detects unauthorized third-party access to an employee-facing support platform for internet and TV customers in ON, NB, and NL, and secures the system.</td><td>Rogers statement to BleepingComputer</td></tr>
+<tr><td>27 Dec 2026 · 02:32 EET</td><td>Reuters and CTV News report customer breach notification emails warning that names, addresses, email addresses, phone numbers, and account numbers may have been accessed.</td><td>Reuters / CTV News (26 Dec 19:32 EST)</td></tr>
+<tr><td>27 Dec 2026 · 17:37 EET</td><td>BleepingComputer publishes full confirmation from Rogers spokesperson; Rogers warns customers on X to watch for impersonation phishing and social-engineering calls.</td><td>BleepingComputer (27 Dec 10:37 EST)</td></tr>
+<tr><td>28 Dec 2026 · 01:55 EET</td><td>SolWhale Labs completes passive 7-domain DNS/DMARC/CAA/DNSSEC, RIPEstat BGP/RPKI, CertSpotter CT, and live TLS/HTTP telemetry checks across Rogers brand domains.</td><td>SolWhale Labs telemetry</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="dns-matrix" class="live-section">
+<h2>3. Multi-Domain DNS, Email &amp; Brand-Auth Matrix</h2>
+<p>Immediately following a breach that exposed customer email addresses, phone numbers, and account numbers, email-spoofing enforcement becomes the frontline defense against secondary phishing waves. Passive DNS telemetry captured at <strong>01:55 EET on 28 Dec 2026</strong> shows a stark split between Rogers' ExactTarget marketing subdomain and its five primary customer-facing domains.</p>
+<div class="live-table-wrap">
+<table class="live-table">
+<thead><tr><th>Domain</th><th>SPF Policy</th><th>DMARC Policy</th><th>MTA-STS / TLS-RPT</th><th>BIMI</th><th>CAA</th><th>DNSSEC</th></tr></thead>
+<tbody>
+<tr><td><code>rogers.com</code></td><td><code>~all</code> (softfail)</td><td><strong><code>p=none</code></strong> (monitor only)</td><td>None / None</td><td>None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>rogersbank.com</code></td><td><code>-all</code> (strict)</td><td><code>p=quarantine</code></td><td>None / None</td><td>None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>shaw.ca</code></td><td><code>~all</code> (softfail)</td><td><strong><code>p=none</code></strong> (monitor only)</td><td>None / None</td><td>None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>fido.ca</code></td><td><code>-all</code> (strict)</td><td><strong><code>p=none</code></strong> (monitor only)</td><td>None / None</td><td>None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>chatrwireless.com</code></td><td><code>~all</code> (softfail)</td><td><strong><code>p=none</code></strong> (monitor only)</td><td>None / None</td><td>None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>rogers.ca</code></td><td><code>-all</code> (strict)</td><td><strong><code>p=none</code></strong> (monitor only)</td><td>None / None</td><td>None</td><td>None</td><td>Off</td></tr>
+<tr><td><code>e.rogers.com</code></td><td><code>-all</code> (strict)</td><td><code>p=reject</code></td><td>None / None</td><td>DigiCert VMC</td><td>None</td><td>Off</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Key takeaway:</strong> Because <code>rogers.com</code> runs softfail SPF (<code>~all</code>) and monitor-only DMARC (<code>p=none</code>), receiving mail servers are not instructed to reject or quarantine forged emails claiming to come from <code>@rogers.com</code>. The same monitor-only <code>p=none</code> posture applies to <code>shaw.ca</code>, <code>fido.ca</code>, <code>chatrwireless.com</code>, and <code>rogers.ca</code>. Passive TXT verification records on <code>rogers.com</code> also reflect enterprise SaaS bindings including Google, Adobe Identity, Facebook, and Salesforce Pardot.</p>
+</section>
+
+<section id="bgp-routing" class="live-section">
+<h2>4. BGP / ASN Routing &amp; RPKI ROA Analysis</h2>
+<p>RIPEstat routing and RPKI validation checks run at <strong>01:58 EET on 28 Dec 2026</strong> confirm that Rogers separates apex web hosting, customer-facing CDN delivery, and DDoS scrubbing across Microsoft Azure and Akamai:</p>
+<ul>
+<li><code>rogers.com</code> apex (<code>20.175.172.222</code>) &amp; <code>fido.ca</code> (<code>130.107.224.152</code>): announced by <code>AS8075</code> (Microsoft Corporation, prefixes <code>20.160.0.0/12</code> and <code>130.107.0.0/16</code>) — RPKI ROA <strong>valid</strong>.</li>
+<li><code>www.rogers.com</code> (<code>184.27.151.196</code> via <code>e2951.j.akamaiedge.net</code>) &amp; <code>rogersbank.com</code> (<code>23.47.29.13</code>): delivered via Akamai Edge (<code>AS16625</code>, <code>23.47.16.0/20</code>) — RPKI ROA <strong>valid</strong>.</li>
+<li><code>rogers.ca</code> (<code>142.146.96.11</code>): announced by <code>AS32787</code> (Akamai Prolexic DDoS Mitigation Network, prefix <code>142.146.96.0/23</code>) — RPKI status <strong>unknown</strong> (no ROA published for this scrubbing prefix).</li>
+</ul>
+</section>
+
+<section id="ct-surface" class="live-section">
+<h2>5. Certificate Transparency (CT) Attack Surface</h2>
+<p>Passive Certificate Transparency lookups via CertSpotter (most recent 100 issuances per zone, checked 28 Dec 2026 at 02:00 EET) show a broad certificate estate dominated by DigiCert, alongside a high volume of non-production naming patterns. Per SolWhale Labs responsible-disclosure restraint during active incident response, individual test or staging hostnames are summarized strictly by category count:</p>
+<ul>
+<li><code>rogers.com</code>: <strong>194 distinct hostnames</strong> across the latest 100 CT issuances (DigiCert 99, Amazon Trust Services 1), including <strong>10 non-production/test-pattern hostnames</strong>.</li>
+<li><code>rogersbank.com</code>: <strong>335 distinct hostnames</strong> across the latest 100 CT issuances (DigiCert 87, Amazon Trust Services 9, Let's Encrypt 4), including <strong>138 non-production/test-pattern hostnames</strong>.</li>
+</ul>
+<p>With zero CAA records across all 7 domains, any globally trusted Certificate Authority can issue certificates for Rogers domains without DNS-level issuer restrictions.</p>
+</section>
+
+<section id="portal-telemetry" class="live-section">
+<h2>6. Live Web, TLS &amp; Metadata Posture</h2>
+<p>Single benign HTTPS <code>HEAD</code> and TLS handshakes performed at <strong>01:55 EET on 28 Dec 2026</strong> confirm all four major customer portals are online and serving TLS 1.3 (<code>TLS_AES_256_GCM_SHA384</code>), with three concrete configuration gaps:</p>
+<div class="live-table-wrap">
+<table class="live-table">
+<thead><tr><th>Host</th><th>HTTP / TLS</th><th>HSTS</th><th>CSP &amp; Key Headers</th><th>Observed Gap</th></tr></thead>
+<tbody>
+<tr><td><code>rogers.com</code> (apex)</td><td>TLS Verify Code 21</td><td>—</td><td>DigiCert Global G2 leaf</td><td><strong>Missing intermediate CA certificate</strong> (fails strict TLS validation)</td></tr>
+<tr><td><code>www.rogers.com</code></td><td>HTTP/2 200 · TLS 1.3</td><td>1 yr + <code>includeSubDomains</code></td><td><code>frame-ancestors</code> only; <code>XFO</code>; <code>nosniff</code></td><td>No <code>script-src</code>/<code>default-src</code> CSP; no <code>Referrer-Policy</code>; no HSTS <code>preload</code></td></tr>
+<tr><td><code>www.rogersbank.com</code></td><td>HTTP/1.1 200 · TLS 1.3</td><td>1 yr + <code>includeSubDomains; preload</code></td><td><code>frame-ancestors 'self'</code>; <code>Referrer-Policy</code>; <code>Permissions-Policy</code></td><td>CSP limited to <code>frame-ancestors</code> only</td></tr>
+<tr><td><code>www.shaw.ca</code></td><td>HTTP/2 301 → <code>www.rogers.com</code></td><td>1 yr + <code>includeSubDomains</code></td><td>AkamaiGHost; <code>nosniff</code></td><td>No HSTS <code>preload</code></td></tr>
+<tr><td><code>www.fido.ca</code></td><td>HTTP/2 200 · TLS 1.3</td><td>1 yr + <code>includeSubDomains</code></td><td><code>frame-ancestors</code> only; <code>XFO</code>; <code>nosniff</code></td><td>No <code>script-src</code> CSP; no <code>Referrer-Policy</code>; no HSTS <code>preload</code></td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Vulnerability disclosure metadata:</strong> <code>https://www.rogers.com/.well-known/security.txt</code> returns <strong>HTTP 404</strong>, leaving external researchers without a standardized RFC 9116 security contact file. <code>/robots.txt</code> is live (HTTP 200).</p>
+</section>
+
+<section id="could-prevented" class="live-section">
+<h2>7. Could This Have Been Prevented?</h2>
+<p>Because Rogers Communications has not disclosed the root cause of the unauthorized access to its employee-facing support platform, no external analyst can state whether a single perimeter change would have prevented the 20 December intrusion. What our external telemetry does establish is that preventable, industry-standard hardening gaps remain active on the internet-facing perimeter right now — most notably monitor-only <code>DMARC p=none</code> across five customer-facing brands (<code>rogers.com</code>, <code>shaw.ca</code>, <code>fido.ca</code>, <code>chatrwireless.com</code>, <code>rogers.ca</code>), zero CAA and DNSSEC records, an incomplete TLS chain on apex <code>rogers.com</code>, and a missing <code>security.txt</code>. Closing these gaps does not retroactively explain an undisclosed employee-platform compromise, but it directly cuts off spoofed-email phishing waves targeting customers whose names, emails, phone numbers, and account numbers were exposed.</p>
+</section>
+
+<section id="remediation" class="live-section">
+<h2>8. Prioritized Defensive Remediation Roadmap</h2>
+<ol>
+<li><strong>Move <code>rogers.com</code>, <code>shaw.ca</code>, <code>fido.ca</code>, <code>chatrwireless.com</code>, and <code>rogers.ca</code> to DMARC <code>p=quarantine</code> → <code>p=reject</code> and SPF <code>-all</code>:</strong> Immediately blocks attackers from spoofing official Rogers domains during post-breach phishing campaigns.</li>
+<li><strong>Fix the missing intermediate certificate on apex <code>https://rogers.com/</code>:</strong> Serve the full DigiCert intermediate chain so strict TLS clients do not fail with verification code 21.</li>
+<li><strong>Publish CAA records and enable DNSSEC across all 7 domains:</strong> Restrict certificate issuance to approved CAs (e.g., DigiCert and Amazon Trust Services) and add an RPKI ROA for <code>142.146.96.0/23</code> (<code>AS32787</code>).</li>
+<li><strong>Deploy MTA-STS, TLS-RPT, and RFC 9116 <code>/.well-known/security.txt</code>:</strong> Enforce encrypted mail transport and give researchers a clear disclosure route.</li>
+<li><strong>Expand CSP beyond <code>frame-ancestors</code> and add <code>Referrer-Policy</code> on <code>www.rogers.com</code> &amp; <code>www.fido.ca</code>:</strong> Add script-execution guardrails and reduce non-production CT hostname exposure on <code>rogersbank.com</code>.</li>
+</ol>
+</section>
+
+<section id="update-log" class="live-section">
+<h2>9. Live Update Log</h2>
+<ol class="live-log">
+<li>
+<time datetime="2026-12-28T02:05:00+02:00">28 Dec 2026 · 02:05 EET</time>
+<h3>Full Live Dossier &amp; External Perimeter Posture Score Published (48 / 100)</h3>
+<p>Opened the Rogers Communications live investigation with Reuters, BleepingComputer, and CTV News timeline corroboration, 7-domain DNS/DMARC/CAA/DNSSEC matrix, RIPEstat BGP/RPKI validation, CertSpotter CT footprint (summarized by category count), live TLS/HTTP header checks, and an External Perimeter Posture Score of <strong>48 / 100 · Partial Hardening</strong>. Case remains open while we monitor regulatory updates and DMARC remediation.</p>
+</li>
+</ol>
+</section>
+
+<section id="help" class="live-cta" aria-labelledby="help-title">
+<h2 id="help-title">Need help protecting your organization?</h2>
+<p>If your company wants to uncover exposed domains, email-spoofing gaps, certificate mistakes, or web-hardening weaknesses before an incident hits, reach out to SolWhale Labs. We run passive external checks and help teams close real attack paths cleanly. Affected organizations are also invited to send official corrections or additional context to <a href="mailto:hello@solwhalelabs.com?subject=Report%20Correction%20or%20Context">hello@solwhalelabs.com</a>.</p>
+<div class="live-cta-actions">
+<a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Organization%20Security%20Help">Email hello@solwhalelabs.com</a>
+<a class="live-btn" href="https://solwhalelabs.com/">Visit solwhalelabs.com</a>
+<a class="live-btn" href="https://x.com/solwhalelabs" rel="noopener noreferrer">@solwhalelabs on X</a>
+</div>
+</section>
+</main>
+<footer class="sw-footer">
+<p>© 2026 SolWhale Labs.</p>
+</footer>
+<script src="/assets/sw-register.js?v=1" defer></script>
+</body>
+</html>

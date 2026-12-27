@@ -129,3 +129,5 @@
  .posture-pillars,.posture-calc-grid{grid-template-columns:1fr}
  .posture-pill{margin:10px 0 0}
 }
+
+.posture-w36{width:36%}.posture-w48{width:48%}.posture-w52{width:52%}.posture-w56{width:56%}.posture-w64{width:64%}.posture-w68{width:68%}.posture-w72{width:72%}.posture-w76{width:76%}.posture-w80{width:80%}
