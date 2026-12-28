@@ -1,0 +1,52 @@
+
+.vp{margin:22px 0 24px}
+.vp-card{border:1px solid #292a33;border-radius:18px;background:#0e0f14;padding:22px;min-width:0}
+.vp-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap;margin-bottom:18px}
+.live-section .vp-head h3{margin:0;font-size:18px;letter-spacing:-.02em}
+.vp-head>span{font-size:12px;color:#9999a5}
+.vp-heat-layout{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:24px;align-items:center}
+.vp-heat{display:grid;grid-template-columns:54px repeat(3,minmax(0,1fr));gap:6px}
+.vp-axis-y{display:flex;align-items:center;justify-content:flex-end;padding-right:6px;font-size:11px;color:#a5a5b0}
+.vp-cell{position:relative;min-height:92px;border:1px solid;border-radius:10px;padding:12px 8px;display:flex;align-items:center;justify-content:center}
+.vp-level-0{background:#101c18;border-color:#203c30}
+.vp-level-1{background:#171e17;border-color:#2d3d29}
+.vp-level-2{background:#242013;border-color:#49401f}
+.vp-level-3{background:#2b1d15;border-color:#543923}
+.vp-level-4{background:#30191c;border-color:#633036}
+.vp-cell-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.vp-pins{display:flex;flex-wrap:wrap;justify-content:center;align-content:center;gap:6px}
+.live-section a.vp-pin{display:inline-flex;align-items:center;justify-content:center;width:29px;height:29px;border-radius:50%;background:#f1f1f3;color:#101116;font-size:12px;font-weight:650;text-decoration:none;line-height:1;box-shadow:0 0 0 3px rgba(255,255,255,.06);transition:transform .15s ease}
+.live-section a.vp-pin:hover,.live-section a.vp-pin:focus-visible{background:#93c5fd;transform:scale(1.08)}
+.vp-count{display:none}
+.vp-axis-x{text-align:center;font-size:11px;color:#a5a5b0;padding-top:4px}
+.live-section .vp-x-title{text-align:center;font-size:11px;color:#858590;margin:4px 0 0 60px;line-height:1.4}
+.live-section .vp-key{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.live-section .vp-key li{margin:0;padding:0;line-height:1.35}
+.live-section .vp-key a{display:flex;align-items:flex-start;gap:9px;padding:6px 4px;border-radius:7px;color:#c6c6ce;text-decoration:none;font-size:12.5px}
+.live-section .vp-key a:hover{background:#191a21;color:#fff}
+.vp-key a span{flex:none;display:inline-flex;align-items:center;justify-content:center;width:21px;height:21px;border:1px solid #3b3c46;border-radius:50%;font-size:10.5px;color:#eee}
+.vp-world{display:block;width:100%;height:auto;border-radius:12px}
+.vp-world text{font:600 12px Inter,ui-sans-serif,system-ui,sans-serif;fill:#0a0b0f}
+.live-section .vp-geo-list{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px}
+.live-section .vp-geo-list li{display:flex;gap:10px;align-items:flex-start;margin:0;padding:0;min-width:0}
+.vp-geo-num{display:inline-flex;align-items:center;justify-content:center;flex:none;width:23px;height:23px;border-radius:50%;background:#dbeafe;color:#0a0b0f;font-size:11px;font-weight:600}
+.vp-global{background:#1b1d25;color:#c4c4ce;border:1px solid #3b3c46;font-size:15px}
+.vp-geo-list strong{display:block;color:#ededf0;font-size:13px;font-weight:500;line-height:1.4}
+.vp-geo-list div>span{display:block;color:#a5a5b0;font-size:12px;line-height:1.5;margin-top:2px}
+.live-section .vp-note{font-size:11.5px;line-height:1.5;color:#92929e;margin:16px 0 0}
+.vp-raw{margin-top:12px;border-top:1px solid #26272f;padding-top:10px}
+.vp-raw summary{cursor:pointer;color:#c8d9f2;font-size:12px;font-weight:500;line-height:1.6;width:fit-content;max-width:100%}
+.vp-raw summary:hover{color:#fff}
+.vp-raw pre{margin:10px 0 0;padding:14px 16px;background:#08090c;border:1px solid #24252d;border-radius:9px;color:#d2d3dc;font:12px/1.65 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;box-sizing:border-box}
+@media(max-width:760px){
+ .vp-card{padding:14px}
+ .vp-heat-layout{grid-template-columns:1fr;gap:18px}
+ .vp-heat{grid-template-columns:43px repeat(3,minmax(0,1fr));gap:4px}
+ .vp-axis-y{font-size:10px;padding-right:3px}
+ .vp-cell{min-height:78px;padding:8px 4px}
+ .vp-pins{gap:4px}
+ .live-section a.vp-pin{width:25px;height:25px;font-size:11px}
+ .live-section .vp-geo-list{grid-template-columns:1fr}
+ .vp-raw pre{padding:12px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.live-section a.vp-pin{transition:none}}
