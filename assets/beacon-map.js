@@ -485,14 +485,26 @@
   function refresh() {
     if (loading) return;
     loading = true;
-    fetch('/reports/beacons.json', { cache: 'no-cache', credentials: 'same-origin' })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Map data unavailable');
-        return res.json();
-      })
-      .then(function (json) { render(normalise(json), false); })
-      .catch(function () { /* Keep the embedded data when the request fails. */ })
-      .then(function () { loading = false; });
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var opts = { cache: 'no-cache', credentials: 'same-origin' };
+    if (ctrl) opts.signal = ctrl.signal;
+    var timer;
+    var timeout = new Promise(function (_, reject) {
+      timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        reject(new Error('Map data timed out'));
+      }, 15000);
+    });
+    var request = Promise.resolve().then(function () {
+      return fetch('/reports/beacons.json', opts);
+    }).then(function (res) {
+      if (!res.ok) throw new Error('Map data unavailable');
+      return res.json();
+    }).then(function (json) { return normalise(json); });
+    Promise.race([request, timeout])
+      .then(function (next) { render(next, false); })
+      .catch(function () { /* Keep the last available data when the request fails. */ })
+      .then(function () { clearTimeout(timer); loading = false; });
   }
   refresh();
   setInterval(function () { if (!document.hidden) refresh(); }, 5 * 60 * 1000);

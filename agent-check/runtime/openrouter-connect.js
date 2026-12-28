@@ -212,7 +212,7 @@ export class OpenRouterConnect {
     return {
       status: "connected",
       message: "Connected to OpenRouter. Your new key is saved in this browser for this site. "
-        + `It uses the free model ${OpenRouterConnect.MODEL}, which allows a limited number of `
+        + `It uses the no-cost model ${OpenRouterConnect.MODEL}, which allows a limited number of `
         + "requests a day. To see or revoke the key, use Manage this key on OpenRouter in "
         + "⚙ AI model settings.",
     };

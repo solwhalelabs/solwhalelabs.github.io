@@ -21,7 +21,7 @@
     if (errEl) errEl.hidden = true;
     if (btn) btn.disabled = true;
     try {
-      var r = await fetch(API + "?domain=" + encodeURIComponent(d));
+      var r = await window.SWLScanFetch(API + "?domain=" + encodeURIComponent(d));
       var data = await r.json();
       if (!r.ok || data.error) {
         if (resEl) resEl.hidden = true;
@@ -32,7 +32,7 @@
         if (riskEl) riskEl.textContent = data.domain + " — Spoofing risk: " + data.spoofRisk;
         if (listEl) {
           (function () {
-      var list = (d.checks || []);
+      var list = Array.isArray(data.checks) ? data.checks : [];
       var rank = { fail: 0, warn: 1, pass: 2 };
       var issues = list.filter(function (c) { return c.status !== "pass"; }).sort(function (a, b) { return (rank[a.status] || 0) - (rank[b.status] || 0); });
       var passed = list.filter(function (c) { return c.status === "pass"; });
@@ -51,8 +51,8 @@
     })();
         }
       }
-    } catch {
-      if (errEl) { errEl.textContent = "Could not reach the DNS check endpoint."; errEl.hidden = false; }
+    } catch (scanErr) {
+      if (errEl) { errEl.textContent = window.SWLScanError(scanErr, "Could not reach the DNS check endpoint."); errEl.hidden = false; }
     } finally {
       if (btn) btn.disabled = false;
     }

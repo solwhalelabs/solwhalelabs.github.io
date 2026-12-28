@@ -30,7 +30,7 @@
     LP_MIN_BURNED_PCT: 90.0,
     NEW_TOKEN_HOURS: 48,
     RECENT_TOKEN_DAYS: 7,
-    DISCLAIMER: "Not financial advice. This tool reports facts read from public on-chain data at one moment in time. " +
+    DISCLAIMER: "Not financial advice. This tool reports facts read from openly accessible on-chain data at one moment in time. " +
       "A report with no high or warn flags does not mean a token is safe, and a flag does not mean a token is a scam. " +
       "It is not a review and gives no score or verdict."
   };
@@ -193,7 +193,7 @@
         if (!resp.ok) {
           var hdr = resp.headers && resp.headers.get ? resp.headers.get("x-ratelimit-method-limit") : null;
           if (resp.status === 429 && hdr === "0")
-            throw new RpcError("this RPC endpoint does not allow " + method + " on its free tier (HTTP 429, method limit 0)", 429);
+            throw new RpcError("this RPC endpoint does not allow " + method + " on its no-cost tier (HTTP 429, method limit 0)", 429);
           var msg = (isObj(data) && isObj(data.error) && data.error.message) ? String(data.error.message).slice(0, 200) : null;
           last = new RpcError("HTTP " + resp.status + " from RPC" + (msg ? ": " + msg : ""), resp.status);
           if ([429, 502, 503, 504].indexOf(resp.status) >= 0 && attempt < this.retries) {
@@ -741,7 +741,7 @@
       }
     }
     flags.push(flag("HOLDERS_PARTIAL_VIEW", "info", "Holder data covers the 20 largest accounts only",
-      "Public RPC does not return a full holder list, so concentration is based on the largest token " +
+      "The open RPC node does not return a full holder list, so concentration is based on the largest token " +
       "accounts. Supply split across many small accounts is not visible."));
     return { result: out, flags: flags };
   }
@@ -802,7 +802,7 @@
     try { rh = await resolveHolders(rpc, lpMint); }
     catch (e) {
       if (e instanceof RpcError) {
-        return unknown("LP holders could not be read: " + String(e.message).slice(0, 200) + ". Free public RPCs often restrict getTokenLargestAccounts; " +
+        return unknown("LP holders could not be read: " + String(e.message).slice(0, 200) + ". Open RPC nodes often refuse getTokenLargestAccounts; " +
                        "try another endpoint with --rpc-url.");
       }
       throw e;
@@ -972,7 +972,7 @@
         if (e instanceof RpcError || e instanceof ValueError) {
           reason = String(e.message).slice(0, 300);
           if (e instanceof RpcError && (name === "concentration" || name === "lp")) {
-            reason += ". Free public RPCs often restrict getTokenLargestAccounts; try another endpoint with --rpc-url.";
+            reason += ". Open RPC nodes often refuse getTokenLargestAccounts; try another endpoint with --rpc-url.";
           }
         } else {
           // The Python tool would crash here. In a page, an unexpected response shape must still never read as "no flag".

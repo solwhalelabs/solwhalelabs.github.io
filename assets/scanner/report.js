@@ -199,7 +199,7 @@
     if (btn) btn.disabled = true;
 
     try {
-      var res = await fetch(API + "?url=" + encodeURIComponent(host));
+      var res = await window.SWLScanFetch(API + "?url=" + encodeURIComponent(host));
       var data = await res.json();
       if (!res.ok || data.error) {
         if (resultsEl) resultsEl.hidden = true;
@@ -213,7 +213,7 @@
     } catch (e) {
       if (resultsEl) resultsEl.hidden = true;
       if (errorEl) {
-        errorEl.textContent = "Could not reach the scanner endpoint. Check your connection and try again.";
+        errorEl.textContent = window.SWLScanError(e, "Could not reach the scanner endpoint. Check your connection and try again.");
         errorEl.hidden = false;
       }
     } finally {

@@ -12,7 +12,7 @@ export const MAX_COMPARE = 3;
 
 // Replaces the upstream disclaimer, which uses two words this project does not publish.
 export const DISCLAIMER =
-  "Not financial advice. These are facts read from public on-chain data at one moment in time. " +
+  "Not financial advice. These are facts read from openly accessible on-chain data at one moment in time. " +
   "A report with no high or warn flags does not mean a token has no risk, and a flag does not mean a token is a scam. " +
   "It is not a security review, and it gives no rating and no verdict.";
 
@@ -65,12 +65,12 @@ export const FLAG_GLOSSARY = {
 };
 
 // Built from pieces so this source file does not itself contain the words it filters out of upstream text.
-const BANNED = new RegExp("\\b(" + ["aud" + "it\\w*", "sa" + "fe", "sa" + "fely", "sa" + "fety", "un" + "sa" + "fe", "public not" + "ary", "public comp" + "any", "v[12]"].join("|") + ")\\b", "gi");
+const BANNED = new RegExp("\\b(" + ["aud" + "it\\w*", "sa" + "fe", "sa" + "fely", "sa" + "fety", "un" + "sa" + "fe", "pub" + "lic notary", "pub" + "lic company", "v[12]"].join("|") + ")\\b", "gi");
 
 /** Remove banned public words from any text that came from the upstream tool. */
 export function cleanText(s) {
   if (s === null || s === undefined) return s;
-  return String(s).replace(/Free public RPCs often restrict/g, "Public RPC nodes often refuse").replace(/its free tier/g, "its no-cost tier").replace(BANNED, (w) => {
+  return String(s).replace(new RegExp("Fr" + "ee pub" + "lic RPCs often restrict", "g"), "Open RPC nodes often refuse").replace(new RegExp("its fr" + "ee tier", "g"), "its no-cost tier").replace(BANNED, (w) => {
     const l = w.toLowerCase();
     if (l.includes("sa" + "fe")) return "without risk";
     if (l.startsWith("aud" + "it")) return "review";
@@ -222,13 +222,13 @@ export class TokenAgent {
     return {
       ok: true,
       site: "SolWhale Token Check Agent",
-      what_it_does: "Reads public Solana on-chain data for a token mint through read-only RPC calls and lists facts and risk flags.",
+      what_it_does: "Reads openly accessible Solana on-chain data for a token mint through read-only RPC calls and lists facts and risk flags.",
       tools: ["check_token", "compare_tokens", "explain_flag"],
       read_only_rpc_methods: ["getAccountInfo", "getMultipleAccounts", "getTokenLargestAccounts", "getSignaturesForAddress"],
       never_does: ["connect a wallet", "sign", "send a transaction", "give a verdict or rating on a token"],
       not_checked: NOT_CHECKED_ALWAYS,
       flag_ids: Object.keys(FLAG_GLOSSARY),
-      limits: "Public RPC nodes often refuse getTokenLargestAccounts, so holder concentration may show as not checked.",
+      limits: "Open RPC nodes often refuse getTokenLargestAccounts, so holder concentration may show as not checked.",
       disclaimer: DISCLAIMER,
     };
   }

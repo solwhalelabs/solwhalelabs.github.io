@@ -244,7 +244,7 @@
     }
     buildBtn.disabled = true;
     try {
-      var res = await fetch(API + "?url=" + encodeURIComponent(host), { credentials: "omit", referrerPolicy: "no-referrer" });
+      var res = await window.SWLScanFetch(API + "?url=" + encodeURIComponent(host), { credentials: "omit", referrerPolicy: "no-referrer" });
       var data = null;
       try { data = await res.json(); } catch (e2) { data = null; }
       if (!res.ok || !data || data.error) {
@@ -257,7 +257,7 @@
       }
     } catch (err) {
       outputEl.hidden = true;
-      showError("Could not reach the scanner. Check your connection and try again.");
+      showError(window.SWLScanError(err, "Could not reach the scanner. Check your connection and try again."));
     } finally {
       buildBtn.disabled = false;
     }

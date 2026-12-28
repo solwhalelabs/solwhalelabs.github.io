@@ -315,7 +315,7 @@
     }
     if (btn) btn.disabled = true;
     try {
-      var res = await fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), referrerPolicy: "no-referrer", cache: "no-store" });
+      var res = await window.SWLScanFetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), referrerPolicy: "no-referrer", cache: "no-store" });
       var data = null;
       try { data = await res.json(); } catch (e) { data = null; }
       if (res.ok && data && data.status === "ok") {

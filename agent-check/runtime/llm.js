@@ -185,7 +185,7 @@ export class LlmClient {
     const dec = new TextDecoder();
     let buf = "";
     let content = "";
-    const toolCalls = []; // one slot per call: its index when free, otherwise the next one
+    const toolCalls = []; // one slot per call: its index when available, otherwise the next one
     // byIndex: each index (null for none) -> the slot its latest piece went to.
     // byId: each call id -> its slot.
     const slots = { byIndex: new Map(), byId: new Map() };

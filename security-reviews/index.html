@@ -7,14 +7,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Security reviews | SolWhale Labs</title>
-<meta name="description" content="Security reviews of published DeFi code carried out during bug bounty programmes, with scope, outcome and disclosure policy for each.">
+<meta name="description" content="Security reviews of published DeFi code, with scope, outcome and disclosure policy for each.">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://solwhalelabs.com/security-reviews/">
 <meta name="theme-color" content="#000000">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Security reviews | SolWhale Labs">
-<meta property="og:description" content="Security reviews of published DeFi code carried out during bug bounty programmes, with scope, outcome and disclosure policy for each.">
+<meta property="og:description" content="Security reviews of published DeFi code, with scope, outcome and disclosure policy for each.">
 <meta property="og:url" content="https://solwhalelabs.com/security-reviews/">
 <meta property="og:image" content="https://solwhalelabs.com/og.png">
 <meta property="og:image:width" content="1200">
@@ -24,7 +24,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Security reviews | SolWhale Labs">
-<meta name="twitter:description" content="Security reviews of published DeFi code carried out during bug bounty programmes, with scope, outcome and disclosure policy for each.">
+<meta name="twitter:description" content="Security reviews of published DeFi code, with scope, outcome and disclosure policy for each.">
 <meta name="twitter:image" content="https://solwhalelabs.com/og.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: get back the SOL locked in your empty token accounts.">
 <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
@@ -32,7 +32,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebPage","name":"Security reviews","url":"https://solwhalelabs.com/security-reviews/","description":"Coverage notes from security reviews of live protocols under their open bug-bounty programmes, with links to each disclosure policy.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebPage","name":"Security reviews","url":"https://solwhalelabs.com/security-reviews/","description":"Coverage notes from security reviews of live protocols under their published security research rules, with links to each disclosure policy.","isPartOf":{"@type":"WebSite","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}}]}</script>
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228t1">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -44,7 +45,8 @@
       <ul class="nav-groups nav-lanes">
         <li><a class="nav-link" href="/security/">Security</a></li>
         <li><a class="nav-link" href="/tools/">Tools</a></li>
-        <li><a class="nav-link" href="/client-work/">Client Work</a></li>
+        <li><a class="nav-link" href="/reports/">Reports</a></li>
+        <li><a class="nav-link" href="/contact/">Contact</a></li>
       </ul>
       <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
     </nav>
@@ -62,8 +64,8 @@
     <section class="page-hero">
       <div class="wrap">
         <h1 id="hero-title">Security reviews</h1>
-        <p class="lead">Coverage notes from our security reviews of live protocols, under their open bug-bounty programmes. Each row states what we checked, the result, and how issues are disclosed.</p>
-        <p>Reviews were done independently under each protocol&rsquo;s published bug-bounty rules.</p>
+        <p class="lead">Coverage notes from our security reviews of live protocols, under their published security research rules. Each row states what we checked, the result, and how issues are disclosed.</p>
+        <p>Reviews were done independently under each protocol&rsquo;s published security research rules.</p>
         <p>These reviews were done by SolWhale Labs. Dates are calendar dates in Asia/Nicosia. Aave V4 source is source-available under a Business Source License.</p>
       </div>
     </section>
@@ -74,11 +76,11 @@
           <table class="reviews-table stack"><caption class="sr-only">Security reviews</caption>
             <thead><tr><th scope="col">Protocol</th><th scope="col">Date</th><th scope="col">Scope summary</th><th scope="col">Result</th><th scope="col">Disclosure policy</th></tr></thead>
             <tbody>
-                            <tr><td data-label="Protocol">Aave V4 — tokenization vault</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available ERC-4626 vault spoke that holds one Hub asset position, and the Hub deposit and withdraw paths it uses (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
-              <tr><td data-label="Protocol">Aave V4 — position managers</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available position-manager contracts that let a user delegate supply, withdraw, borrow and repay, including signed permissions (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
+                            <tr><td data-label="Protocol">Aave V4 — tokenization vault</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available ERC-4626 vault spoke that holds one Hub asset position, and the Hub deposit and withdraw paths it uses</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="mailto:hello@solwhalelabs.com">Contact SolWhale Labs</a></td></tr>
+              <tr><td data-label="Protocol">Aave V4 — position managers</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Source-available position-manager contracts that let a user delegate supply, withdraw, borrow and repay, including signed permissions</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="mailto:hello@solwhalelabs.com">Contact SolWhale Labs</a></td></tr>
               <tr><td data-label="Protocol">marginfi v2 — liquidation tagging</td><td data-label="Date">28 Nov 2026</td><td data-label="Scope summary">Liquidation tagging and its use in classic and receivership liquidation, including the time-based premium cap</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://github.com/0dotxyz/marginfi-v2/blob/main/SECURITY.md">marginfi-v2 security policy</a></td></tr>
-              <tr><td data-label="Protocol">Aave V4 — liquidation</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available liquidation logic and bonus and fee math on the spoke and Hub path (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
-              <tr><td data-label="Protocol">Aave V4 — Hub interest and premium accrual</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available Hub interest accrual, risk-premium accounting, fee accrual and share conversion math (Sherlock bug bounty #300, Medium/Low track)</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://audits.sherlock.xyz/bug-bounties/300">Aave V4 bug bounty (Sherlock)</a>; <a href="https://docs.sherlock.xyz/bug-bounties/post-launch-bounty/platform-rules">Sherlock bug-bounty platform rules</a></td></tr>
+              <tr><td data-label="Protocol">Aave V4 — liquidation</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available liquidation logic and bonus and fee math on the spoke and Hub path</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="mailto:hello@solwhalelabs.com">Contact SolWhale Labs</a></td></tr>
+              <tr><td data-label="Protocol">Aave V4 — Hub interest and premium accrual</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Source-available Hub interest accrual, risk-premium accounting, fee accrual and share conversion math</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="mailto:hello@solwhalelabs.com">Contact SolWhale Labs</a></td></tr>
               <tr><td data-label="Protocol">marginfi v2 — bank, oracle and integration pricing</td><td data-label="Date">29 Nov 2026</td><td data-label="Scope summary">Bank share and interest math, Pyth and Switchboard oracle handling, health checks, and the collateral pricing paths for integrated venues (Kamino, JupLend, Solend, staked SOL, Marinade, PT and Scope), including emode and circuit-breaker logic</td><td data-label="Result">No reportable issues in scope</td><td data-label="Disclosure policy"><a href="https://github.com/0dotxyz/marginfi-v2/blob/main/SECURITY.md">marginfi-v2 security policy</a></td></tr>
             </tbody>
           </table>
@@ -89,53 +91,8 @@
   
 </main>
 <!-- swl:footer:start -->
-<footer class="site-footer">
-  <div class="wrap footer-main">
-    <div class="footer-brand">
-      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-      <p class="footer-tagline">Internet security tools, authorised business defence, and fixed-price website hardening.</p>
-      <a class="footer-email" href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>
-    </div>
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h2>Security</h2>
-        <ul>
-          <li><a href="/website-scanner/">Website Scanner</a></li>
-          <li><a href="/security/">Business Security</a></li>
-          <li><a href="/website-scanner/#buy-fixes">Fixed-Price Fix Packs</a></li>
-          <li><a href="/client-work/">Client Work</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Tools</h2>
-        <ul>
-          <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
-          <li><a href="/breach-check/">Email Breach Check</a></li>
-          <li><a href="/device-check/">Device Check (PWA)</a></li>
-          <li><a href="/wifi-check/">Home Wi-Fi Check</a></li>
-          <li><a href="/tools/">All Tools</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Company</h2>
-        <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <p>&copy; 2026 SolWhale Labs.</p>
-    <ul class="footer-legal-links">
-      <li><a href="/terms/">Terms</a></li>
-      <li><a href="/privacy/">Privacy</a></li>
-      <li><a href="/refunds/">Refunds</a></li>
-    </ul>
-  </div>
-</footer>
+<nav class="swl-site-links" aria-label="Site and legal links"><a href="/tools/">Tools</a><a href="/reports/">Reports</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
+<footer class="site-footer"><div class="wrap footer-copyright"><p>&copy; 2026 SolWhale Labs.</p></div></footer>
 <!-- swl:footer:end -->
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->

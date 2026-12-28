@@ -14,7 +14,7 @@ export class AssistantMount {
   /**
    * The first chat message once the visitor has a key: what the assistant can do here.
    */
-  static GREETING = "Ask me about a Solana token mint: paste its address and I will read its public on-chain facts and risk flags. I can compare two or three mints, or explain a flag. I only read, and I give no verdict and no financial advice.";
+  static GREETING = "Ask me about a Solana token mint: paste its address and I will read its openly accessible on-chain facts and risk flags. I can compare two or three mints, or explain a flag. I only read, and I give no verdict and no financial advice.";
 
   /**
    * The confirmation dialog's words for each irreversible action. Name each button after

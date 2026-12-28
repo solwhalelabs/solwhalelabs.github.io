@@ -1,0 +1,117 @@
+/* Unified site footer */
+body > footer,
+footer.site-footer,
+footer.hs-footer,
+footer.sw-footer {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  padding: 32px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+  text-align: center;
+}
+footer .footer-copyright {
+  margin: 0 auto;
+  padding: 0;
+  text-align: center;
+}
+footer .footer-copyright p {
+  margin: 0;
+  color: #a1a1aa;
+  font-size: 13px;
+  line-height: 1.6;
+}
+.sc-st-unknown {
+  color: #b4b4be;
+  border-color: rgba(180, 180, 190, 0.35);
+}
+.swl-directory {
+  margin: 48px 0 24px;
+  padding-top: 32px;
+  border-top: 1px solid rgba(255, 255, 255, 0.09);
+}
+.swl-directory-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+.swl-directory h2 {
+  margin: 0 0 12px;
+  font-size: 17px;
+  line-height: 1.4;
+  color: #f3f5f8;
+}
+.swl-directory ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.swl-directory a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
+  color: #c4c4cc;
+  font-size: 14px;
+  text-decoration: none;
+}
+.swl-directory a:hover,
+.swl-directory a:focus-visible {
+  color: #fff;
+  text-decoration: underline;
+}
+@media (max-width: 700px) {
+  .swl-directory-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+}
+@media (max-width: 360px) {
+  .swl-directory-grid { grid-template-columns: 1fr; }
+}
+@media print {
+  body > footer { display: none; }
+}
+
+/* Site navigation, kept separate from the copyright footer */
+.swl-site-links {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1160px;
+  margin: 32px auto 0;
+  padding: 0 20px 24px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 22px;
+  text-align: center;
+}
+.swl-site-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  color: #b4b4be;
+  font-size: 13px;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.swl-site-links a:hover,
+.swl-site-links a:focus-visible {
+  color: #ffffff;
+  text-decoration: underline;
+}
+@media (max-width: 460px) {
+  .swl-site-links { gap: 2px 16px; padding-bottom: 20px; }
+  header.sw-header {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+  }
+  header.sw-header .sw-brand { white-space: nowrap; }
+  header.sw-header .sw-nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+}
+@media print {
+  .swl-site-links { display: none; }
+}

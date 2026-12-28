@@ -79,7 +79,7 @@
     statusEl.hidden = false;
     btn.disabled = true;
 
-    fetch(API + "?domain=" + encodeURIComponent(val))
+    window.SWLScanFetch(API + "?domain=" + encodeURIComponent(val))
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
       .then(function (res) {
         statusEl.hidden = true;
@@ -91,10 +91,10 @@
         }
         render(res.body);
       })
-      .catch(function () {
+      .catch(function (scanErr) {
         statusEl.hidden = true;
         btn.disabled = false;
-        errEl.textContent = "Network error contacting the check service. Try again shortly.";
+        errEl.textContent = window.SWLScanError(scanErr, "Network error contacting the check service. Try again shortly.");
         errEl.hidden = false;
       });
   }

@@ -10,12 +10,13 @@
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="assistant.css">
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228t1">
 </head>
 <body>
 <header>
   <h1>SolWhale Token Check Agent <span class="tag">open source &middot; read-only</span></h1>
-  <p class="lead">Paste a Solana token mint address. This page reads public on-chain data from an RPC node and lists <strong>facts and flags</strong>, each with a severity (<code>high</code>, <code>warn</code>, <code>info</code>). It gives no rating and no verdict.</p>
-  <p class="banner">This tool reports facts read from public on-chain data at one moment in time. A report with no high or warn flags does not mean a token has no risk, and a flag does not mean a token is a scam. It is not a security review, and it gives no rating and no verdict.</p>
+  <p class="lead">Paste a Solana token mint address. This page reads openly accessible on-chain data from an RPC node and lists <strong>facts and flags</strong>, each with a severity (<code>high</code>, <code>warn</code>, <code>info</code>). It gives no rating and no verdict.</p>
+  <p class="banner">This tool reports facts read from openly accessible on-chain data at one moment in time. A report with no high or warn flags does not mean a token has no risk, and a flag does not mean a token is a scam. It is not a security review, and it gives no rating and no verdict.</p>
 </header>
 
 <main>
@@ -23,13 +24,13 @@
     <h2 id="check-h">Check a token</h2>
     <label for="mint">Token mint address</label>
     <input id="mint" type="text" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="e.g. EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v" maxlength="64">
-    <p class="muted small">Examples: <button type="button" class="link" id="ex-usdc">USDC</button> &middot; <button type="button" class="link" id="ex-ray">RAY</button> (public mint addresses, for trying the page).</p>
+    <p class="muted small">Examples: <button type="button" class="link" id="ex-usdc">USDC</button> &middot; <button type="button" class="link" id="ex-ray">RAY</button> (example mint addresses, for trying the page).</p>
 
     <details>
       <summary>Options: RPC node, liquidity pool</summary>
       <label for="rpc">RPC URL (optional)</label>
       <input id="rpc" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="300">
-      <p class="muted small">Every check is a read-only JSON-RPC call from your browser to this URL, and the URL is not stored anywhere. Only its host name is shown in results. The default is a public RPC node. The official <code>api.mainnet-beta.solana.com</code> refuses requests that come from web pages, and many public nodes refuse <code>getTokenLargestAccounts</code>, so <strong>holder concentration and LP burn often show as &ldquo;not checked&rdquo;</strong> unless you enter an RPC URL that allows that method. Whoever runs the RPC node can see the address you look up and your IP address.</p>
+      <p class="muted small">Every check is a read-only JSON-RPC call from your browser to this URL, and the URL is not stored anywhere. Only its host name is shown in results. The default is an open RPC node. The official Solana mainnet RPC node refuses requests that come from web pages, and many open RPC nodes refuse <code>getTokenLargestAccounts</code>, so <strong>holder concentration and LP burn often show as &ldquo;not checked&rdquo;</strong> unless you enter an RPC URL that allows that method. Whoever runs the RPC node can see the address you look up and your IP address.</p>
       <label for="pool">Raydium AMM v4 pool address (optional, for LP burn)</label>
       <input id="pool" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
       <label for="lpmint">or LP token mint address (optional, for LP burn)</label>
@@ -98,10 +99,8 @@
   </section>
 </main>
 
-<footer>
-  <p>Made by <a href="https://github.com/solwhalelabs" rel="noopener noreferrer">SolWhale Labs</a>. MIT licensed.</p>
-  <p class="muted small">Facts from public on-chain data at one moment in time. No rating, no verdict.</p>
-</footer>
+<nav class="swl-site-links" aria-label="Site and legal links"><a href="/tools/">Tools</a><a href="/reports/">Reports</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
+<footer class="sw-footer"><div class="wrap footer-copyright"><p>&copy; 2026 SolWhale Labs.</p></div></footer>
 <script src="js/stc-util.js"></script>
 <script src="js/stc.js"></script>
 <script src="present.js"></script>

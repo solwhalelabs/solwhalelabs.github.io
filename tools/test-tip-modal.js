@@ -39,7 +39,7 @@ ok(!/nav-tip"|nav-sheet-tip"/.test(header), "header has no nav tip links");
 ok(header.includes('<script src="/assets/ui.js?v=u1" defer></script>') && header.includes('<script src="/assets/tip/tip-modal.js?v=t2" defer></script>'), "header loads ui.js and tip-modal.js with ?v=");
 ok((footer.match(/data-tip-open/g) || []).length === 0, "2.0 rebrand: Tip jar left the global footer (page /tip/ still works)");
 /* 2.0 rebrand (23 Dec): link removed from the 14-link global footer */
-eq(footer.indexOf("<footer"), 0, "footer partial still starts with the footer");
+ok(footer.startsWith('<nav class="swl-site-links"') && footer.split(String.fromCharCode(10))[1].startsWith("<footer"), "footer partial starts with site links followed by the footer");
 
 const pages = walk(ROOT, []);
 let shell = 0;

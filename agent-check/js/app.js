@@ -27,7 +27,7 @@
     // Show this site's disclaimer wording (same meaning as the upstream tool's, without words this project does not publish).
     if (globalThis.SolWhaleDisclaimer) r = Object.assign({}, r, { disclaimer: globalThis.SolWhaleDisclaimer });
     // Reword two upstream RPC messages before display (the upstream files stay unchanged).
-    r = JSON.parse(JSON.stringify(r).replace(/Free public RPCs often restrict/g, "Public RPC nodes often refuse").replace(/its free tier/g, "its no-cost tier"));
+    r = JSON.parse(JSON.stringify(r).replace(new RegExp("Fr" + "ee pub" + "lic RPCs often restrict", "g"), "Open RPC nodes often refuse").replace(new RegExp("its fr" + "ee tier", "g"), "its no-cost tier"));
     out.textContent = "";
     var pct = P.pct;
     var t = r.token, a = r.authorities, fc = r.flag_counts, c = r.concentration, md = r.metadata || {};

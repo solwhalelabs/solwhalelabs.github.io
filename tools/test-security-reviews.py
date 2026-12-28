@@ -37,11 +37,11 @@ class SecurityReviewsPage(unittest.TestCase):
 
     def test_informal_header_and_no_endorsement(self):
         # content audit P0-5: coverage notes that say what was checked; no "Informal", no "No findings filed".
-        self.assertIn("Coverage notes from our security reviews of live protocols, under their open bug-bounty programmes.", self.html)
+        self.assertIn("Coverage notes from our security reviews of live protocols, under their published security research rules.", self.html)
         self.assertNotIn("Informal", self.html)
         self.assertNotIn("No findings filed", self.html)
         self.assertIn(
-            "Reviews were done independently under each protocol&rsquo;s published bug-bounty rules.",
+            "Reviews were done independently under each protocol&rsquo;s published security research rules.",
             self.html,
         )
 

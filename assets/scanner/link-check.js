@@ -28,18 +28,29 @@
       ? "Domain age: " + data.rdap.ageDays + " days"
       : "RDAP age: unavailable";
     metaEl.textContent = "Final HTTP " + (data.finalStatus || "n/a") + " | " + data.redirectCount + " redirect(s) | " + ageTxt;
+    // An unavailable data source is not evidence of a problem with the target.
+    var unavailable = function (c) { return c.id === "domain-age" && data.rdap && data.rdap.available === false; };
+    var checks = (data.checks || []).map(function (c) {
+      if (c.status === "warn" && unavailable(c)) {
+        var copy = Object.assign({}, c, { status: "unknown" });
+        delete copy.fixHint;
+        return copy;
+      }
+      return c;
+    });
+    var unknownCount = checks.filter(function (c) { return c.status === "unknown"; }).length;
     cntFail.textContent = String(data.counts.fail || 0);
-    cntWarn.textContent = String(data.counts.warn || 0);
+    cntWarn.textContent = String(Math.max(0, (data.counts.warn || 0) - unknownCount));
     cntPass.textContent = String(data.counts.pass || 0);
 
     (function () {
-      var list = (data.checks || []);
-      var rank = { fail: 0, warn: 1, pass: 2 };
+      var list = checks;
+      var rank = { fail: 0, warn: 1, unknown: 2, pass: 3 };
       var issues = list.filter(function (c) { return c.status !== "pass"; }).sort(function (a, b) { return (rank[a.status] || 0) - (rank[b.status] || 0); });
       var passed = list.filter(function (c) { return c.status === "pass"; });
       function card(c) {
         return '<article class="sc-check sc-st-' + esc(c.status) + '">'
-          + '<div class="sc-check-head"><span class="sc-badge">' + esc(c.status.toUpperCase()) + '</span><h4>' + esc(c.title) + '</h4></div>'
+          + '<div class="sc-check-head"><span class="sc-badge">' + esc(c.status === "unknown" ? "NOT CHECKED" : c.status.toUpperCase()) + '</span><h4>' + esc(c.title) + '</h4></div>'
           + '<p class="sc-check-detail">' + esc(c.detail) + '</p>'
           
           + '</article>';
@@ -76,7 +87,7 @@
     statusEl.hidden = false;
     btn.disabled = true;
 
-    fetch(API + "?url=" + encodeURIComponent(val))
+    window.SWLScanFetch(API + "?url=" + encodeURIComponent(val))
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
       .then(function (res) {
         statusEl.hidden = true;
@@ -88,10 +99,10 @@
         }
         render(res.body);
       })
-      .catch(function () {
+      .catch(function (scanErr) {
         statusEl.hidden = true;
         btn.disabled = false;
-        errEl.textContent = "Network error contacting the check service. Try again shortly.";
+        errEl.textContent = window.SWLScanError(scanErr, "Network error contacting the check service. Try again shortly.");
         errEl.hidden = false;
       });
   }

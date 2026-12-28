@@ -5,7 +5,7 @@
       "name": "solwhale_token_check",
       "front_man": "token_check_assistant",
       "hocon": "./solwhale_token_check.network.json",
-      "description": "Ask about a Solana token mint: public on-chain facts, risk flags, side-by-side comparisons and flag explanations.",
+      "description": "Ask about a Solana token mint: openly accessible on-chain facts, risk flags, side-by-side comparisons and flag explanations.",
       "tags": [
         "agentified-website",
         "solana",
@@ -35,7 +35,7 @@
     "network": "solwhale_token_check",
     "front_man": "token_check_assistant",
     "available": false,
-    "reason": "This is a static bundle; a public MCP facade requires an application host."
+    "reason": "This is a static bundle; a shared MCP facade requires an application host."
   },
   "theme": {
     "primary": "#1f4e79"

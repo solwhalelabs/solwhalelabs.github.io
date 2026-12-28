@@ -17,14 +17,14 @@
 <meta property="og:title" content="Methodology &amp; Scoring | SolWhale Labs">
 <meta property="og:description" content="How SolWhale Labs collects passive external telemetry, calculates the SolWhale Score, and handles corrections and re-checks.">
 <meta property="og:url" content="https://solwhalelabs.com/reports/methodology/">
-<meta property="og:image" content="https://solwhalelabs.com/assets/og/bank-of-cyprus-incident-20261228.png">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/home.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:type" content="image/png">
-<meta property="og:image:alt" content="Cyber incident report — Bank of Cyprus. Blue 3D glass shield by SolWhale Labs.">
+<meta property="og:image:alt" content="SolWhale Labs methodology and scoring for passive security observations. SolWhale Labs homepage artwork asking: What do you want to protect today?">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/bank-of-cyprus-incident-20261228.png">
-<meta name="twitter:image:alt" content="Cyber incident report — Bank of Cyprus. Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/home.png">
+<meta name="twitter:image:alt" content="SolWhale Labs methodology and scoring for passive security observations. SolWhale Labs homepage artwork asking: What do you want to protect today?">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:title" content="Methodology &amp; Scoring | SolWhale Labs">
 <meta name="twitter:description" content="How SolWhale Labs collects passive external telemetry, calculates the SolWhale Score, and handles corrections and re-checks.">
@@ -36,11 +36,12 @@
 <link rel="stylesheet" href="/assets/reports-live.css?v=20261228f">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Methodology & Scoring", "url": "https://solwhalelabs.com/reports/methodology/", "description": "How SolWhale Labs collects passive external telemetry, calculates the SolWhale Score, and handles corrections and re-checks.", "publisher": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/"}}</script>
 <link rel="stylesheet" href="/assets/reports-intelligence.css?v=20261228a">
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228t1">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
 <header class="sw-header">
-<a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale</span></a>
+<a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale Labs</span></a>
 <nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
 </header>
 <main id="main" class="sw-main sw-test">
@@ -53,19 +54,22 @@
 <a href="#sources">Data sources</a><a href="#boundaries">Legal boundaries</a><a href="#scoring">Scoring</a><a href="#confidence">Confidence</a><a href="#limitations">Limitations</a><a href="#corrections">Corrections</a>
 </nav>
 <section id="sources" class="live-section ix"><h2>Passive Data Sources</h2>
-<p class="live-intro">We use only externally observable information and attributed reporting. Each dossier records the source and collection time of its observations in UTC and Eastern European Time (EET).</p><div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Source</th><th scope="col">What we collect</th><th scope="col">What it tells us</th></tr></thead><tbody><tr><td><strong>DNS records</strong></td><td>A, AAAA, CNAME, MX, NS, SOA, TXT and CAA records, including SPF, DKIM selectors, DMARC, MTA-STS, TLS-RPT, BIMI and DNSSEC (DS/DNSKEY).</td><td>Email authentication, DNS hosting, mail providers and domain delegation.</td></tr><tr><td><strong>TLS handshakes</strong></td><td>Standard TLS connections to openly reachable websites, recording protocol, certificate issuer, validity and chain status.</td><td>Transport encryption and certificate configuration.</td></tr><tr><td><strong>Certificate Transparency</strong></td><td>Certificate logs retrieved through services such as crt.sh and CertSpotter, reported mainly as aggregate counts.</td><td>Certificate issuance and the breadth of named infrastructure.</td></tr><tr><td><strong>HTTPS response headers</strong></td><td>A single standard HTTPS request to each selected page, reviewing security headers and cookie attributes without recording cookie values. Standard disclosure files, such as security.txt and MTA-STS policies, may also be read.</td><td>Browser protections and session-cookie settings.</td></tr><tr><td><strong>RDAP, ASN and BGP</strong></td><td>Registration and routing metadata from RDAP/WHOIS and RIPEstat, including autonomous systems and RPKI status.</td><td>Network and cloud attribution and routing resilience.</td></tr><tr><td><strong>Official and news disclosures</strong></td><td>Statements from affected organizations, regulators and established news outlets, attributed to their source.</td><td>Incident context, kept separate from our own technical observations.</td></tr></tbody></table></div>
+<p class="live-intro">We use only externally observable information and attributed reporting. Each dossier records the source and collection time of its observations in UTC and Eastern European Time (EET).</p><div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Source</th><th scope="col">What we collect</th><th scope="col">What it tells us</th></tr></thead><tbody><tr><td><strong>DNS records</strong></td><td>A, AAAA, CNAME, MX, NS, SOA, TXT and CAA records, including SPF, DKIM selectors, DMARC, MTA-STS, TLS-RPT, BIMI and DNSSEC (DS/DNSKEY).</td><td>Email authentication, DNS hosting, mail providers and domain delegation.</td></tr><tr><td><strong>TLS handshakes</strong></td><td>Standard TLS connections to openly reachable websites, recording protocol, certificate issuer, validity and chain status.</td><td>Transport encryption and certificate configuration.</td></tr><tr><td><strong>Certificate Transparency</strong></td><td>Certificate logs retrieved through services such as crt.sh and CertSpotter, reported mainly as aggregate counts.</td><td>Certificate issuance and the breadth of named infrastructure.</td></tr><tr><td><strong>HTTPS response headers</strong></td><td>A single standard HTTPS request to each selected page, reviewing security headers and cookie attributes without recording cookie values. Standard disclosure files, such as security.txt and MTA-STS policies, may also be read.</td><td>Browser protections and session-cookie settings.</td></tr><tr><td><strong>RDAP, ASN and BGP</strong></td><td>Registration and routing metadata from RDAP/WHOIS and RIPEstat, including autonomous systems and RPKI status. Incidental personal data in RDAP/WHOIS records is discarded; only role-based organizational contacts are used.</td><td>Network and cloud attribution and routing resilience.</td></tr><tr><td><strong>Official and news disclosures</strong></td><td>Statements from affected organizations, regulators and established news outlets, attributed to their source.</td><td>Incident context, kept separate from our own technical observations.</td></tr></tbody></table></div>
 </section>
 <section id="boundaries" class="live-section ix"><h2>Zero-Intrusion Legal &amp; Ethical Boundary</h2>
 
 <p class="live-intro">Our research uses strictly externally observable telemetry: zero active scanning or probing, zero authentication bypass, zero exploitation, and zero personal data collection.</p>
-<p>We conduct this work with regard to the UK Computer Misuse Act 1990, the US Computer Fraud and Abuse Act (CFAA), the EU NIS2 Directive, and the EU and UK GDPR. We do not attempt to access restricted systems, test credentials, run port or vulnerability scans, or collect customer records. Cookie checks record attribute names and settings only.</p>
+<p>We conduct this work with regard to the UK Computer Misuse Act 1990, the US Computer Fraud and Abuse Act (CFAA), the EU NIS2 Directive, and the EU and UK GDPR. We do not attempt to access restricted systems, test credentials, run port or vulnerability scans, or collect customer records. Cookie checks record attribute names and settings only. We do not brute-force passwords or accounts, exceed any authorized access, or bypass restrictions. We stop at any technical access barrier, including login pages, paywalls, and HTTP 401 or 403 responses.</p>
+<p>In line with the EU NIS2 Directive, our notifications are designed not to disrupt the recipient. SolWhale Labs does not interfere with an organization’s incident response or with its 24-hour early warning or 72-hour incident notification to a CSIRT. During active incidents, we withhold actionable exploitation details.</p>
 <h3>What we never publish</h3>
 <ul>
 <li>Live administration panels, VPN endpoints or management interfaces.</li>
 <li>Sensitive subdomains during active incidents; these are summarized only as category counts.</li>
 <li>Exploit code or proof-of-concept attacks.</li>
-<li>Unattributed breach claims.</li>
+<li>Unconfirmed breach or compromise claims, allegations of negligence or root cause without official confirmation, or unconfirmed attribution.</li>
+<li>Personal data, leaked credentials, tokens, or confidential documents.</li>
 </ul>
+<p>Third-party claims are attributed to their source and are never adopted by SolWhale Labs as fact.</p>
 <p>An externally observed configuration gap is not treated as evidence of an incident’s cause. Parked or similar domains held by third parties are not described as malicious without evidence.</p>
 
 </section>
@@ -106,14 +110,19 @@
 <li>Provider names inferred from DNS or headers indicate an association, not the full nature of a commercial relationship.</li>
 <li>The SolWhale Score is not a certification, a measure of overall organizational security, or a determination of incident cause.</li>
 </ul>
+<p><strong>Disclaimer:</strong> Reports and scores are informational snapshots, provided as is and without warranty of any kind. They are not legal advice and are not a substitute for a dedicated security assessment.</p>
 
 </section>
 <section id="corrections" class="live-section ix"><h2>Right of Reply, Corrections &amp; Re-Checks</h2>
 
+<h3>Notice before release</h3>
+<p>Before releasing a dossier that names an organization, we notify that organization through its official security, press or legal channels and share the exact observable facts. We allow a reasonable response window, by default 24–48 hours. For breaking incidents, we send immediate notice and commit to rapid updates. We record the notice and include official responses fairly, including responses received after release.</p>
+<h3>Corrections and redaction after release</h3>
 <p class="live-intro">Affected organizations and other readers can contact <a href="mailto:hello@solwhalelabs.com?subject=Dossier%20Correction%20or%20Re-check">hello@solwhalelabs.com</a>.</p>
 <ul>
 <li><strong>Official updates:</strong> send a statement or additional context, and identify the dossier it concerns.</li>
 <li><strong>Factual corrections:</strong> identify the statement, explain the error and include supporting information where possible.</li>
+<li><strong>Redaction or removal:</strong> email <a href="mailto:hello@solwhalelabs.com?subject=Dossier%20Redaction%20or%20Removal">hello@solwhalelabs.com</a> to request redaction or removal of sensitive endpoints, personal data, or credentials. Identify the dossier and the affected section without repeating the sensitive content. Completed redactions and removals are recorded in the dossier’s update log without repeating the removed material.</li>
 <li><strong>Re-checks:</strong> tell us which controls have changed. We will repeat the relevant passive checks and update the score if the result differs.</li>
 </ul>
 <p>Accepted corrections and confirmed fixes are recorded in the dossier’s update log, and resolved issues are reflected in Remediation Progress. Please do not send passwords, personal data or other sensitive information.</p>
@@ -123,14 +132,13 @@
 <p class="ix-eyebrow">An AI-powered External Attack Surface Intelligence Platform</p>
 <h2>Intelligence for every level of decision</h2>
 <p class="live-intro">SolWhale Labs brings externally observable telemetry, attributed incident reporting and defensive guidance into one intelligence platform.</p>
-<div class="ix-grid-3"><article class="ix-card ix-tier"><span class="ix-num">01</span><h3>Briefing Dossier</h3><p>High-level observations and the overall SolWhale Score, with the main business risks and priorities.</p></article><article class="ix-card ix-tier"><span class="ix-num">02</span><h3>Professional Dossier</h3><p>Detailed evidence logs, historical tracking and a prioritized remediation playbook for security teams.</p></article><article class="ix-card ix-tier"><span class="ix-num">03</span><h3>Enterprise Monitoring</h3><p>Continuous monitoring, alerts and historical posture dashboards for organizations tracking their external attack surface.</p></article></div>
+<div class="ix-grid-3"><article class="ix-card ix-tier"><span class="ix-num">01</span><h3>Briefing Dossier</h3><p>High-level observations and the overall SolWhale Score, with the main business risks and priorities.</p></article><article class="ix-card ix-tier"><span class="ix-num">02</span><h3>Professional Dossier</h3><p>Detailed evidence logs, historical tracking and a prioritized remediation playbook for security teams.</p></article><article class="ix-card ix-tier"><span class="ix-num">03</span><h3>Enterprise Monitoring</h3><p>Scheduled passive monitoring, alerts and historical posture dashboards for organizations tracking their external attack surface.</p></article></div>
 <div class="ix-actions"><a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Dossier%20Correction%20or%20Re-check">Contact hello@solwhalelabs.com</a><a class="live-btn" href="/reports/methodology/">Methodology &amp; Scoring</a></div>
-<p class="ix-center-note">Organizations can request corrections, provide an official update, ask for a re-check or discuss deeper engagement.</p>
+<p class="ix-center-note">Organizations can request corrections, provide an official update, ask for a re-check or discuss deeper engagement. To request redaction or removal of sensitive endpoints, personal data, or credentials, email <a href="mailto:hello@solwhalelabs.com?subject=Dossier%20Redaction%20or%20Removal">hello@solwhalelabs.com</a>; completed changes are recorded in the update log.</p>
 </section>
 </main>
-<footer class="sw-footer">
-<p>© 2026 SolWhale Labs.</p>
-</footer>
+<nav class="swl-site-links" aria-label="Site and legal links"><a href="/tools/">Tools</a><a href="/reports/">Reports</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
+<footer class="sw-footer"><div class="wrap footer-copyright"><p>&copy; 2026 SolWhale Labs.</p></div></footer>
 <script src="/assets/sw-register.js?v=1" defer></script>
 </body>
 </html>

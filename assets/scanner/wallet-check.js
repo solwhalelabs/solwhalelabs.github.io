@@ -205,7 +205,7 @@
     }
     if (btn) btn.disabled = true;
     try {
-      var res = await fetch(API + "?address=" + encodeURIComponent(q) + "&chain=" + encodeURIComponent(chain), { referrerPolicy: "no-referrer", cache: "no-store" });
+      var res = await window.SWLScanFetch(API + "?address=" + encodeURIComponent(q) + "&chain=" + encodeURIComponent(chain), { referrerPolicy: "no-referrer", cache: "no-store" });
       var data = null;
       try { data = await res.json(); } catch (e) { data = null; }
       if (!res.ok || !data || data.error || data.status !== "ok") {
@@ -214,7 +214,7 @@
         renderResults(data);
       }
     } catch (e) {
-      showError("Could not reach the check endpoint. Check your connection and try again.");
+      showError(window.SWLScanError(e, "Could not reach the check endpoint. Check your connection and try again."));
     } finally {
       if (statusEl) statusEl.hidden = true;
       if (btn) btn.disabled = false;

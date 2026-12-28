@@ -66,7 +66,7 @@ export const API_KEY_PROVIDERS = [
     model: "models/gemini-3.8-flash",
     // AI Studio now creates "AQ." keys; keys made earlier start with "AIza".
     keyPrefixes: ["AIza", "AQ."],
-    accessNote: "Free tier",
+    accessNote: "No-cost tier",
   },
   {
     name: "Groq",
@@ -74,7 +74,7 @@ export const API_KEY_PROVIDERS = [
     router: "https://api.groq.com/openai/v1",
     model: "openai/gpt-oss-120b",
     keyPrefixes: ["gsk_"],
-    accessNote: "Free tier",
+    accessNote: "No-cost tier",
   },
   // The Connect with OpenRouter button (openrouter-connect.js) gets a key without pasting.
   // This entry is for a pasted OpenRouter key, and it lets the panel recognize either one.
@@ -84,7 +84,7 @@ export const API_KEY_PROVIDERS = [
     router: OpenRouterConnect.ROUTER,
     model: OpenRouterConnect.MODEL,
     keyPrefixes: [OpenRouterConnect.KEY_PREFIX],
-    accessNote: "Free tier",
+    accessNote: "No-cost tier",
   },
   {
     name: "OpenAI",
@@ -129,7 +129,7 @@ export function providerButtons() {
 const BASE_CSS = PRESENTATION_CSS + `
 /* Legacy themes get two resizable panes side by side. Composed themes provide
    header/chat/agents mount slots and own their placement; the runtime continues
-   to own the components' internal layout and behavior. */
+   to own the components' inner layout and behavior. */
 .ns-app{display:grid;
   grid-template-columns:minmax(300px,var(--ns-mainw,1fr)) 8px minmax(220px,var(--ns-railw,340px));
   grid-template-rows:auto 1fr;column-gap:8px;row-gap:12px;height:100%;min-height:0;
@@ -373,11 +373,11 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
       <label>Saved setup <select id="ns-profile"></select></label>
       <div class="ns-key-help"${needsByok ? "" : " hidden"}>
         <strong>Don't have an API key?</strong>
-        <p>An API key is a private code from an AI provider. It lets this page use that provider for you; it is not your password.</p>
+        <p>An API key is a confidential code from an AI provider. It lets this page use that provider for you; it is not your password.</p>
         <a href="${API_KEY_HELP_URL}" target="_blank" rel="noopener noreferrer">What is an API key and how do I get one? <span aria-hidden="true">↗</span></a>
         <p>Choose a provider below and create a key. Its recommended settings will be filled in for you.</p>
         <div class="ns-key-providers">${providerLinksHtml}</div>
-        <div class="ns-hint">Free tiers have usage limits and may vary by region. Other providers may require billing.</div>
+        <div class="ns-hint">No-cost tiers have usage limits and may vary by region. Other providers may require billing.</div>
       </div>
       <label><span>API key <span aria-hidden="true">*</span></span><input id="ns-key" type="password" autocomplete="off" placeholder="Paste your API key" required aria-required="true"></label>
       <div class="ns-openrouter-key" hidden>
@@ -396,7 +396,7 @@ export function mountApp(root, { engine, trace, manifest, connect = null }) {
         <button id="ns-connect-openrouter" type="button">Connect with OpenRouter</button>` : ""}
       </div>
       ${canConnectOtari ? `<div class="ns-hint">Connect with Otari: sign in to otari.ai and approve a key for this site, with nothing to copy. You choose its spending limit and when it expires.</div>` : ""}
-      ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It uses a free model, which has a daily limit.</div>` : ""}
+      ${canConnect ? `<div class="ns-hint">Connect with OpenRouter: sign in and approve a key for this site, with nothing to copy. It uses a no-cost model, which has a daily limit.</div>` : ""}
       <details class="ns-settings-advanced">
         <summary>Advanced settings (optional)</summary>
         <div class="ns-settings-advanced-body">
@@ -1539,7 +1539,7 @@ function renderPrivateNote(msgs, changes) {
   const note = addBubble(msgs, "bot", "");
   note.classList.add("ns-private-note");
   const heading = document.createElement("strong");
-  heading.textContent = "Private to you. The assistant can't see this.";
+  heading.textContent = "Only you can see this. The assistant can't see this.";
   note.append(heading);
   for (const change of changes) {
     const line = document.createElement("div");

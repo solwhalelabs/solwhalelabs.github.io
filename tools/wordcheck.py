@@ -20,12 +20,17 @@ SKIP_DIRS = {".git", "node_modules", "tests", "test", ".github", ".githooks"}
 # Every exclusion, with its reason. Keep this list short.
 # 1) Phrases removed from a line before it is checked: (path suffix or "", phrase regex, reason)
 ALLOW = [
+    ("assets/scanner/mvt-indicators.json", r'"(?:flying-free\.online|free-local-events\.info)"', "exact spyware indicator domains; changing them would break detection"),
+    ("agent-check/runtime/openrouter-connect.js", r"google/gemma-4-31b-it:free", "exact model identifier required by the provider"),
+    ("agent-check/runtime/ui.js", r"ns-private-(?:note|value)", "existing CSS class names"),
     ("", r"\bprivate keys?\b", "security term in 'we never ask for private keys'; not a claim about the product"),
     ("samples/wallet-DWo8SNtd.html", r"\bFrEe\.\.XtTy\b", "a shortened token mint address in the sample wallet report, not a word"),
 ]
 # 3) Comment lines in .js files (see strip_allowed).
 # 2) Files not checked at all: (path prefix or exact path, reason)
 SKIP_PATHS = [
+    ("agent-check/runtime/LICENSE.txt", "third-party licence text, reproduced word for word as the licence requires"),
+    ("agent-check/runtime/generated/agent-runner.bundle.js", "vendored third-party agent runtime; matches are library code and API paths"),
     ("assets/LICENSES/", "third-party licence texts (Apache-2.0), reproduced word for word as the licence requires"),
     ("assets/wallet.js", "vendored, minified Wallet Standard bundle; matches are code identifiers, not copy"),
     ("autocall/app/assets/", "Vite-built AutoCall SPA bundle; first-tier hits are library strings such as 'public key' and 'private key', not page copy. Wrapper copy at autocall/index.html is checked."),

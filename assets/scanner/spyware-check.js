@@ -24,8 +24,15 @@
 
   function loadIndicators() {
     if (indicatorSet) return Promise.resolve(indicatorSet);
-    return fetch(IND_URL)
-      .then(function (r) { return r.json(); })
+    return window.SWLScanFetch(IND_URL)
+      .then(function (r) {
+        if (!r.ok) throw new Error("Indicator list unavailable");
+        return r.json();
+      })
+      .then(function (j) {
+        if (!j || !Array.isArray(j.domains)) throw new Error("Indicator list unavailable");
+        return j;
+      })
       .then(function (j) {
         indicatorSet = new Set((j.domains || []).map(function (d) { return String(d).toLowerCase().trim(); }));
         indicatorUpdated = j.updated || "";

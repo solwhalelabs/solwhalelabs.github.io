@@ -160,7 +160,7 @@
     if (btn) btn.disabled = true;
 
     try {
-      var res = await fetch(API + "?url=" + encodeURIComponent(q));
+      var res = await window.SWLScanFetch(API + "?url=" + encodeURIComponent(q));
       var data = await res.json();
       if (!res.ok || data.error) {
         showError(data.error || ("Check failed (HTTP " + res.status + ")."));
@@ -168,7 +168,7 @@
         renderResults(data);
       }
     } catch (e) {
-      showError("Could not reach the scanner endpoint. Check your connection and try again.");
+      showError(window.SWLScanError(e, "Could not reach the scanner endpoint. Check your connection and try again."));
     } finally {
       if (statusEl) statusEl.hidden = true;
       if (btn) btn.disabled = false;

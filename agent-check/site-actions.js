@@ -2,7 +2,7 @@
 // agent-manifest.json loads this module through "actions.module". Only the names in
 // "actions.agentTools" become model tools, called website_<name>.
 //
-// Every action only reads public on-chain data (read-only Solana JSON-RPC) or explains a flag id.
+// Every action only reads openly accessible on-chain data (read-only Solana JSON-RPC) or explains a flag id.
 // There is no write and no irreversible action: no wallet, no signing, no transaction.
 import { TokenAgent } from "./js/token-agent.js";
 
@@ -34,7 +34,7 @@ class SiteActions {
       },
       {
         name: "check_token",
-        description: "Read public on-chain facts and risk flags for one Solana token mint: program, supply, mint and freeze authority, Token-2022 extensions, metadata mutability, holder concentration, LP burn (only with a pool or LP mint) and age. Returns ok false with a reason for an invalid address or a mint that cannot be read. Read-only.",
+        description: "Read openly accessible on-chain facts and risk flags for one Solana token mint: program, supply, mint and freeze authority, Token-2022 extensions, metadata mutability, holder concentration, LP burn (only with a pool or LP mint) and age. Returns ok false with a reason for an invalid address or a mint that cannot be read. Read-only.",
         effect: "read",
         inputSchema: {
           type: "object",

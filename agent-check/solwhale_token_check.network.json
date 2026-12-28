@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "description": "Ask in plain words about a Solana token mint: read its public on-chain facts and risk flags, compare two or three mints, and get any flag explained.",
+    "description": "Ask in plain words about a Solana token mint: read its openly accessible on-chain facts and risk flags, compare two or three mints, and get any flag explained.",
     "sample_queries": [
       "Check the USDC mint EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v. Who can mint or freeze it?",
       "Compare EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v and 2b1kV6DkPAnxd5ixfnxCpjxmKwqjjaYmCZfHsFu24GXo. Which flags differ?",
@@ -26,7 +26,7 @@
     {
       "name": "token_check_assistant",
       "function": {
-        "description": "Answers questions about Solana token mints from public on-chain facts and risk flags, compares mints, and explains flag ids.",
+        "description": "Answers questions about Solana token mints from openly accessible on-chain facts and risk flags, compares mints, and explains flag ids.",
         "parameters": {
           "type": "object",
           "properties": {
@@ -40,7 +40,7 @@
           ]
         }
       },
-      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors and other agent sites read the public on-chain facts of Solana token mints and understand the risk flags.\n{grounding_rules}\nHow to work:\n- For one mint, call website_check_token. For two or three mints side by side, call website_compare_tokens.\n- When the visitor asks what a flag means, call website_explain_flag with that flag id.\n- When the visitor asks what this site can do, call website_get_site_info.\n- For a full check, list the authorities, the flags with their severity, and what was not checked.\n{cruse_rules}\n",
+      "instructions": "\nYou are the assistant on the {site_name} website. You help visitors and other agent sites read the openly accessible on-chain facts of Solana token mints and understand the risk flags.\n{grounding_rules}\nHow to work:\n- For one mint, call website_check_token. For two or three mints side by side, call website_compare_tokens.\n- When the visitor asks what a flag means, call website_explain_flag with that flag id.\n- When the visitor asks what this site can do, call website_get_site_info.\n- For a full check, list the authorities, the flags with their severity, and what was not checked.\n{cruse_rules}\n",
       "tools": [
         "website_get_site_info",
         "website_check_token",

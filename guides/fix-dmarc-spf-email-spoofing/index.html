@@ -31,6 +31,7 @@
 <link rel="stylesheet" href="/assets/site.css?v=v3f">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Fix DMARC and SPF to stop email spoofing","description":"Check your domain's SPF and DMARC records, see if attackers can spoof your email, and follow clear steps to fix spam folder issues with correct DNS records.","url":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/","mainEntityOfPage":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/","datePublished":"2026-12-23","dateModified":"2026-12-23","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Guides","item":"https://solwhalelabs.com/guides/"},{"@type":"ListItem","position":3,"name":"Fix DMARC & SPF","item":"https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a DMARC SPF checker do?","acceptedAnswer":{"@type":"Answer","text":"It looks up the SPF and DMARC DNS records for your domain and reports whether they exist and are set up correctly."}},{"@type":"Question","name":"Why do my emails go to spam?","acceptedAnswer":{"@type":"Answer","text":"Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving servers cannot confirm the mail really came from your domain."}},{"@type":"Question","name":"What DMARC policy should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with p=none to collect reports, then move to quarantine and finally reject once all your sending services pass."}}]}]}</script>
 <link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228t1">
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -94,54 +95,8 @@
 </article>
 </main>
 <!-- swl:footer:start -->
-<footer class="site-footer">
-  <div class="wrap footer-main">
-    <div class="footer-brand">
-      <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
-      <p class="footer-tagline">Internet security tools, authorised business defence, and fixed-price website hardening.</p>
-      <a class="footer-email" href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>
-    </div>
-    <div class="footer-cols">
-      <div class="footer-col">
-        <h2>Security</h2>
-        <ul>
-          <li><a href="/website-scanner/">Website Scanner</a></li>
-          <li><a href="/security/">Business Security</a></li>
-          <li><a href="/website-scanner/#buy-fixes">Fixed-Price Fix Packs</a></li>
-          <li><a href="/client-work/">Client Work</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Tools</h2>
-        <ul>
-          <li><a href="/email-check/">SPF &amp; DMARC Check</a></li>
-          <li><a href="/breach-check/">Email Breach Check</a></li>
-          <li><a href="/spyware-check/">Spyware Check</a></li>
-          <li><a href="/dust-sweeper/">Solana Dust Sweeper</a></li>
-          <li><a href="/tools/">All Tools</a></li>
-        </ul>
-      </div>
-      <div class="footer-col">
-        <h2>Company</h2>
-        <ul>
-          <li><a href="/about/">About</a></li>
-          <li><a href="/guides/">Guides</a></li>
-          <li><a href="/contact/">Contact</a></li>
-          <li><a href="https://github.com/solwhalelabs" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="https://x.com/solwhalelabs" rel="noopener noreferrer">X (@solwhalelabs)</a></li>
-        </ul>
-      </div>
-    </div>
-  </div>
-  <div class="wrap footer-bottom">
-    <p>&copy; 2026 SolWhale Labs.</p>
-    <ul class="footer-legal-links">
-      <li><a href="/terms/">Terms</a></li>
-      <li><a href="/privacy/">Privacy</a></li>
-      <li><a href="/refunds/">Refunds</a></li>
-    </ul>
-  </div>
-</footer>
+<nav class="swl-site-links" aria-label="Site and legal links"><a href="/tools/">Tools</a><a href="/reports/">Reports</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
+<footer class="site-footer"><div class="wrap footer-copyright"><p>&copy; 2026 SolWhale Labs.</p></div></footer>
 <!-- swl:footer:end -->
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/currency.js?v=v3f" defer></script>
