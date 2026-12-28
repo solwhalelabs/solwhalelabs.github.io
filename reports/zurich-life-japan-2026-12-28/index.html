@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="/assets/reports-visuals.css?v=20261228a">
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 <link rel="stylesheet" href="/assets/reports-pricing.css?v=20261228p1">
+<link rel="stylesheet" href="/assets/reports-dossier-top.css?v=20261228strip1">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
@@ -54,26 +55,42 @@
 <main id="main" class="sw-main sw-test">
 
 
-<section class="sw-hero live-hero" aria-labelledby="report-title">
-<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>OPEN · LIVE INVESTIGATION</span></p>
+<section class="sw-hero live-hero dossier-hero" aria-labelledby="report-title">
 <h1 id="report-title">Zurich Life Japan Data Leak: Live Investigation</h1>
-<p class="sw-hero-sub">Open threat-intelligence dossier on the unauthorized access disclosed by Zurich Life Insurance Company Ltd. (チューリッヒ生命保険株式会社, Zurich Life Japan), the Tokyo-based life insurer of the Zurich Insurance Group. In a first report dated 25 December 2026, the company said a third party had gained unauthorized access to its systems and that some information, including customers' personal information, had leaked. It said it detected the unauthorized access to its customer site and its agent site on 22 December 2026, stopped both sites the same day and blocked access to them from the internet; both remained stopped at the time of the report. Its FAQ, marked as of 25 December 2026, says the unauthorized access ran from 19:00 on 21 December to 15:00 on 22 December 2026 (Japan time). As of 20:00 on 24 December, the company put the leak at up to 1.5 million records, and its FAQ says this figure counts data records, not people. The leaked items are policy numbers, names, dates of birth, telephone numbers, addresses, email addresses, customer numbers, solicitor codes and solicitor registration numbers. The company said leaks of account information, credit card information, My Number (individual number) and sensitive information such as customers' health information have not been confirmed. The people covered include current customers (policyholders, insured persons and beneficiaries), former customers, people who applied or requested materials, and life insurance solicitors. The cause is under investigation, the company has reported the matter to the police, and it warned customers about fraud by phone or email impersonating the company. Examined with SolWhale Labs external telemetry to map perimeter gaps, impersonation risk, MITRE ATT&amp;CK vectors and concrete hardening steps.</p>
-<p class="live-meta">Target: Zurich Life Japan external domain <code>zurichlife.co.jp</code> (related Zurich domains <code>zurich.co.jp</code> and <code>zurich.com</code> as context) · Sector: Life insurance (Japan) · Last updated: <time datetime="2026-12-28T19:00:00+02:00">28 Dec 2026, 19:00 EET</time></p>
-<p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
+<p class="dossier-hero-score"><a href="#posture-score" aria-label="SolWhale Score 52/100 · F">SolWhale Score <strong>52 · F</strong></a></p>
 </section>
 
 
 
 
 
-<section id="continuous-monitoring" class="ix ix-monitor" aria-label="Continuous monitoring">
-<div class="ix-monitor-grid">
-<div><span>Continuous Monitoring</span><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
-<div><span>Last Checked</span><strong>28 Dec 2026, 18:55 EET (16:55 UTC)</strong></div>
-<div><span>Cadence</span><strong>Hourly Passive Re-Check</strong></div>
-<div><span>Alert Status</span><strong>Baseline — <code>www.zurichlife.co.jp</code> responded HTTP 200; the apex <code>zurichlife.co.jp</code> returned no address record</strong></div>
+<section id="continuous-monitoring" class="ix ix-monitor dossier-monitor" aria-label="Continuous monitoring">
+<div class="dossier-monitor-strip">
+<div class="dossier-monitor-status"><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
+<div class="dossier-monitor-cadence"><strong>Hourly Passive Re-Check</strong></div>
+<div class="dossier-monitor-checked"><span>Last checked</span> <strong>28 Dec 2026, 18:55 EET<span class="dossier-monitor-utc"> (16:55 UTC)</span></strong></div>
+<div class="dossier-monitor-alert"><strong title="Alert status">Baseline</strong></div>
 </div>
+<div class="dossier-disclosures">
+<details class="dossier-disclosure dossier-collection-details">
+<summary>Collection details</summary>
+<div class="dossier-collection-body">
+<p class="ix-small"><strong>Continuous Monitoring:</strong> Open investigation · <strong>Last Checked:</strong> 28 Dec 2026, 18:55 EET (16:55 UTC) · <strong>Cadence:</strong> Hourly Passive Re-Check</p>
+<p class="ix-small"><strong>Alert Status:</strong> Baseline — <code>www.zurichlife.co.jp</code> responded HTTP 200; the apex <code>zurichlife.co.jp</code> returned no address record</p>
 <p class="ix-small">Last Checked refers to the baseline set of passive observations collected on 28 Dec 2026, 18:52–18:55 EET (16:52–16:55 UTC): DNS over HTTPS through the Google resolver, RIPEstat routing data, a Certificate Transparency sample from Cert Spotter, similar-name DNS checks, plus a single standard HTTPS request to the homepage, single requests for <code>security.txt</code>, and one TLS connection. The affected customer and agent portals are described only generically and were not requested. Because the investigation into the incident is ongoing, certificate hostnames are reported only as counts. <a href="#configuration-log">Configuration Change Log</a></p>
+</div>
+</details>
+<details class="dossier-disclosure dossier-background-details">
+<summary>Incident background</summary>
+<div class="dossier-background-body">
+<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>OPEN · LIVE INVESTIGATION</span></p>
+
+<p class="sw-hero-sub">Open threat-intelligence dossier on the unauthorized access disclosed by Zurich Life Insurance Company Ltd. (チューリッヒ生命保険株式会社, Zurich Life Japan), the Tokyo-based life insurer of the Zurich Insurance Group. In a first report dated 25 December 2026, the company said a third party had gained unauthorized access to its systems and that some information, including customers' personal information, had leaked. It said it detected the unauthorized access to its customer site and its agent site on 22 December 2026, stopped both sites the same day and blocked access to them from the internet; both remained stopped at the time of the report. Its FAQ, marked as of 25 December 2026, says the unauthorized access ran from 19:00 on 21 December to 15:00 on 22 December 2026 (Japan time). As of 20:00 on 24 December, the company put the leak at up to 1.5 million records, and its FAQ says this figure counts data records, not people. The leaked items are policy numbers, names, dates of birth, telephone numbers, addresses, email addresses, customer numbers, solicitor codes and solicitor registration numbers. The company said leaks of account information, credit card information, My Number (individual number) and sensitive information such as customers' health information have not been confirmed. The people covered include current customers (policyholders, insured persons and beneficiaries), former customers, people who applied or requested materials, and life insurance solicitors. The cause is under investigation, the company has reported the matter to the police, and it warned customers about fraud by phone or email impersonating the company. Examined with SolWhale Labs external telemetry to map perimeter gaps, impersonation risk, MITRE ATT&amp;CK vectors and concrete hardening steps.</p>
+<p class="live-meta">Target: Zurich Life Japan external domain <code>zurichlife.co.jp</code> (related Zurich domains <code>zurich.co.jp</code> and <code>zurich.com</code> as context) · Sector: Life insurance (Japan) · Last updated: <time datetime="2026-12-28T19:00:00+02:00">28 Dec 2026, 19:00 EET</time></p>
+<p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
+</div>
+</details>
+</div>
 </section>
 
 

@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="/assets/reports-visuals.css?v=20261228a">
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 <link rel="stylesheet" href="/assets/reports-pricing.css?v=20261228p1">
+<link rel="stylesheet" href="/assets/reports-dossier-top.css?v=20261228strip1">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
@@ -52,25 +53,41 @@
 <nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
 </header>
 <main id="main" class="sw-main sw-test">
-<section class="sw-hero live-hero" aria-labelledby="report-title">
-<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>OPEN · LIVE INVESTIGATION</span></p>
+<section class="sw-hero live-hero dossier-hero" aria-labelledby="report-title">
 <h1 id="report-title">Krakow City Hall Cyberattack: Live Investigation</h1>
-<p class="sw-hero-sub">Open threat-intelligence dossier on the cyberattack affecting Urząd Miasta Krakowa (Krakow City Hall), the municipal administration of Poland's second-largest city. The city said the attack on its IT infrastructure took place on 23–24 December 2026, and that most electronic services and systems used to serve residents are temporarily unavailable. In agreement with CSIRT NASK, the city disconnected its infrastructure from the internet to protect data and prevent further harm. Deputy Mayor Karol Wałachowski said protective steps began on the morning of 24 December, and that most systems remain technically operational, with some electronic services switched off while the incident is examined. The city is working with CSIRT NASK and the police, including the Central Bureau for Combating Cybercrime. It said no encryption or mass destruction of data had been found, and that it still has operational control of the isolated infrastructure. It has not confirmed whether residents' personal data was included, and said that possibility cannot be ruled out. No restoration date and no threat-actor claim were stated. The Record reported the incident on 28 December 2026, and Computerworld.pl reported the city's notice the same day. Examined with SolWhale Labs external telemetry to map perimeter gaps, impersonation risk, MITRE ATT&amp;CK vectors and concrete hardening steps.</p>
-<p class="live-meta">Target: Krakow City Hall external domains · Sector: Local government (Poland) · Last updated: <time datetime="2026-12-28T15:40:00+02:00">28 Dec 2026, 15:40 EET</time></p>
-<p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
+<p class="dossier-hero-score"><a href="#posture-score" aria-label="SolWhale Score 69/100 · D">SolWhale Score <strong>69 · D</strong></a></p>
 </section>
 
 
 
 
-<section id="continuous-monitoring" class="ix ix-monitor" aria-label="Continuous monitoring">
-<div class="ix-monitor-grid">
-<div><span>Continuous Monitoring</span><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
-<div><span>Last Checked</span><strong>28 Dec 2026, 15:27 EET (13:27 UTC)</strong></div>
-<div><span>Cadence</span><strong>Hourly Passive Re-Check</strong></div>
-<div><span>Alert Status</span><strong>Baseline — city information portal and BIP responded over HTTPS</strong></div>
+<section id="continuous-monitoring" class="ix ix-monitor dossier-monitor" aria-label="Continuous monitoring">
+<div class="dossier-monitor-strip">
+<div class="dossier-monitor-status"><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
+<div class="dossier-monitor-cadence"><strong>Hourly Passive Re-Check</strong></div>
+<div class="dossier-monitor-checked"><span>Last checked</span> <strong>28 Dec 2026, 15:27 EET<span class="dossier-monitor-utc"> (13:27 UTC)</span></strong></div>
+<div class="dossier-monitor-alert"><strong title="Alert status">Baseline</strong></div>
 </div>
+<div class="dossier-disclosures">
+<details class="dossier-disclosure dossier-collection-details">
+<summary>Collection details</summary>
+<div class="dossier-collection-body">
+<p class="ix-small"><strong>Continuous Monitoring:</strong> Open investigation · <strong>Last Checked:</strong> 28 Dec 2026, 15:27 EET (13:27 UTC) · <strong>Cadence:</strong> Hourly Passive Re-Check</p>
+<p class="ix-small"><strong>Alert Status:</strong> Baseline — city information portal and BIP responded over HTTPS</p>
 <p class="ix-small">Last Checked refers to the baseline set of passive observations collected on 28 Dec 2026, 15:25–15:27 EET (13:25–13:27 UTC): DNS over HTTPS through the Google resolver, RIPEstat routing data, Certificate Transparency counts from crt.sh, similar-name checks, plus single low-rate HTTPS, HTTP and TLS connections. Because the investigation into the incident is ongoing, certificate hostnames are reported only as category counts. <a href="#configuration-log">Configuration Change Log</a></p>
+</div>
+</details>
+<details class="dossier-disclosure dossier-background-details">
+<summary>Incident background</summary>
+<div class="dossier-background-body">
+<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>OPEN · LIVE INVESTIGATION</span></p>
+
+<p class="sw-hero-sub">Open threat-intelligence dossier on the cyberattack affecting Urząd Miasta Krakowa (Krakow City Hall), the municipal administration of Poland's second-largest city. The city said the attack on its IT infrastructure took place on 23–24 December 2026, and that most electronic services and systems used to serve residents are temporarily unavailable. In agreement with CSIRT NASK, the city disconnected its infrastructure from the internet to protect data and prevent further harm. Deputy Mayor Karol Wałachowski said protective steps began on the morning of 24 December, and that most systems remain technically operational, with some electronic services switched off while the incident is examined. The city is working with CSIRT NASK and the police, including the Central Bureau for Combating Cybercrime. It said no encryption or mass destruction of data had been found, and that it still has operational control of the isolated infrastructure. It has not confirmed whether residents' personal data was included, and said that possibility cannot be ruled out. No restoration date and no threat-actor claim were stated. The Record reported the incident on 28 December 2026, and Computerworld.pl reported the city's notice the same day. Examined with SolWhale Labs external telemetry to map perimeter gaps, impersonation risk, MITRE ATT&amp;CK vectors and concrete hardening steps.</p>
+<p class="live-meta">Target: Krakow City Hall external domains · Sector: Local government (Poland) · Last updated: <time datetime="2026-12-28T15:40:00+02:00">28 Dec 2026, 15:40 EET</time></p>
+<p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
+</div>
+</details>
+</div>
 </section>
 
 

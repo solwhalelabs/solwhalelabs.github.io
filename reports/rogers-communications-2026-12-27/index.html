@@ -44,6 +44,7 @@
 <link rel="stylesheet" href="/assets/reports-visuals.css?v=20261228a">
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 <link rel="stylesheet" href="/assets/reports-pricing.css?v=20261228p1">
+<link rel="stylesheet" href="/assets/reports-dossier-top.css?v=20261228strip1">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
@@ -52,22 +53,38 @@
 <nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
 </header>
 <main id="main" class="sw-main sw-test">
-<section class="sw-hero live-hero" aria-labelledby="report-title">
-<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
+<section class="sw-hero live-hero dossier-hero" aria-labelledby="report-title">
 <h1 id="report-title">Rogers Communications Data Breach: Live Investigation</h1>
+<p class="dossier-hero-score"><a href="#posture-score" aria-label="SolWhale Score 48/100 · F">SolWhale Score <strong>48 · F</strong></a></p>
+</section>
+
+<section id="continuous-monitoring" class="ix ix-monitor dossier-monitor" aria-label="Continuous monitoring">
+<div class="dossier-monitor-strip">
+<div class="dossier-monitor-status"><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
+<div class="dossier-monitor-cadence"><strong>Hourly Passive Re-Check</strong></div>
+<div class="dossier-monitor-checked"><span>Last checked</span> <strong>28 Dec 2026, 02:36:54 EET<span class="dossier-monitor-utc"> (00:36:54 UTC)</span></strong></div>
+<div class="dossier-monitor-alert"><strong title="Alert status">No alerts</strong></div>
+</div>
+<div class="dossier-disclosures">
+<details class="dossier-disclosure dossier-collection-details">
+<summary>Collection details</summary>
+<div class="dossier-collection-body">
+<p class="ix-small"><strong>Continuous Monitoring:</strong> Open investigation · <strong>Last Checked:</strong> 28 Dec 2026, 02:36:54 EET (00:36:54 UTC) · <strong>Cadence:</strong> Hourly Passive Re-Check</p>
+<p class="ix-small"><strong>Alert Status:</strong> Baseline — no change alerts recorded</p>
+<p class="ix-small">Last Checked refers to the latest full set of baseline observations. A supplemental DNS check of the main domain’s mail and nameserver records ran on 28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC). <a href="#configuration-log">Configuration Change Log</a></p>
+</div>
+</details>
+<details class="dossier-disclosure dossier-background-details">
+<summary>Incident background</summary>
+<div class="dossier-background-body">
+<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
+
 <p class="sw-hero-sub">Open threat-intelligence dossier on the 27 Dec 2026 Rogers Communications customer data breach, examined with SolWhale Labs external security tools to map exposed perimeter gaps, post-breach phishing risk, MITRE ATT&amp;CK vectors, and concrete hardening steps.</p>
 <p class="live-meta">Target: <code>rogers.com</code> · Sector: Telecommunications (Canada) · Official X: <code>@Rogers</code> · Last updated: <time datetime="2026-12-28T02:15:00+02:00">28 Dec 2026, 02:15 EET</time></p>
 <p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
-</section>
-
-<section id="continuous-monitoring" class="ix ix-monitor" aria-label="Continuous monitoring">
-<div class="ix-monitor-grid">
-<div><span>Continuous Monitoring</span><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
-<div><span>Last Checked</span><strong>28 Dec 2026, 02:36:54 EET (00:36:54 UTC)</strong></div>
-<div><span>Cadence</span><strong>Hourly Passive Re-Check</strong></div>
-<div><span>Alert Status</span><strong>Baseline — no change alerts recorded</strong></div>
 </div>
-<p class="ix-small">Last Checked refers to the latest full set of baseline observations. A supplemental DNS check of the main domain’s mail and nameserver records ran on 28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC). <a href="#configuration-log">Configuration Change Log</a></p>
+</details>
+</div>
 </section>
 <section id="one-minute-summary" class="live-section ix"><p class="ix-eyebrow">Board and leadership brief</p><h2>1-Minute Executive Summary</h2>
 <div class="ix-tabs" data-tabs><div class="ix-tablist" role="tablist" aria-label="Analysis level" hidden><button type="button" role="tab" id="layers-tab-0" aria-controls="layers-panel-0" aria-selected="true" tabindex="0">Executive Summary</button><button type="button" role="tab" id="layers-tab-1" aria-controls="layers-panel-1" aria-selected="false" tabindex="-1">Technical Summary</button><button type="button" role="tab" id="layers-tab-2" aria-controls="layers-panel-2" aria-selected="false" tabindex="-1">Plain-English Explanation</button></div><div class="ix-tabpanel" id="layers-panel-0" role="tabpanel" aria-labelledby="layers-tab-0"><div class="ix-card"><h3>Executive Summary</h3>
