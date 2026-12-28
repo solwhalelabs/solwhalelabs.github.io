@@ -526,6 +526,7 @@ pragma: akamai-x-cache-on, akamai-x-cache-remote-on, akamai-x-check-cacheable, a
 <tr><td>27 Dec 2026 · 18:54 EET</td><td>The Independent publishes Vodafone's full statement, including "no further suspicious activity since the incident".</td><td>The Independent (27 Dec, 11:54 EST)</td></tr>
 <tr><td>28 Dec 2026 · 04:30 EET</td><td>SolWhale Labs completes passive DNS, email-authentication, CAA, DNSSEC, RIPEstat BGP/RPKI, CertSpotter CT, and TLS/HTTP header checks across Vodafone UK and related brand domains.</td><td>SolWhale Labs telemetry</td></tr>
 <tr><td>28 Dec 2026 · 04:36 EET</td><td>Passive cookie and session-protection snapshot recorded for <code>www.vodafone.co.uk</code>.</td><td>SolWhale Labs telemetry</td></tr>
+<tr><td>28 Dec 2026 · 06:28 EET (04:28 UTC)</td><td>SolWhale Labs passive re-check found no change to the observed Vodafone UK DNS, email-authentication, TLS or HTTP header configuration. The BleepingComputer figures already recorded above remain the latest reported scope.</td><td>SolWhale Labs telemetry</td></tr>
 </tbody>
 </table>
 </div>
@@ -646,13 +647,14 @@ GET https://www.vodafone.com/.well-known/security.txt -&gt; HTTP/2 404</pre>
 <li><strong>28 Dec 2026, 04:45 EET (02:45 UTC)</strong><span>Baseline SolWhale Score recorded: 60 / 100 · Grade D.</span></li>
 <li><strong>28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC)</strong><span>Supplemental DNS check of the main domain. SPF policy matched the baseline; the full score was not recalculated.</span></li>
 <li><strong>28 Dec 2026, 05:59 EET (03:59 UTC)</strong><span>Intelligence sections added. SolWhale Score unchanged at 60 / 100.</span></li>
+<li><strong>28 Dec 2026, 06:28:54 EET (04:28:54 UTC)</strong><span>Passive re-check: DNS, DMARC, TLS and HTTP headers matched the baseline. SolWhale Score unchanged at 60 / 100 (delta 0).</span></li>
 </ol></div>
 <h3>Remediation Progress</h3>
 <p>Current status: <strong>Baseline Active — tracking live</strong>. 0 of 7 issues have a confirmed fix. When a subsequent check confirms that a control is resolved, this dossier will mark the issue as resolved, record the date, and recalculate the affected pillar and total score using the itemized scoring breakdown. If a control regresses, the score will be recalculated in the same way.</p>
 <details class="ix-details"><summary>View remediation status for all 7 issues</summary>
 <div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Issue</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Potential score change</th></tr></thead><tbody><tr><td><a href="#issue-1">Missing security headers on UK website</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-status">Open at baseline</span></td><td>Web &amp; TLS: up to +10</td></tr><tr><td><a href="#issue-2">No DNSSEC; missing CAA</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-status">Open at baseline</span></td><td>DNS &amp; Routing: up to +10</td></tr><tr><td><a href="#issue-3">Weak subdomain DMARC and softfail SPF</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Email: up to +5; Brand: up to +3</td></tr><tr><td><a href="#issue-4">No MTA-STS or BIMI</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Email: up to +3</td></tr><tr><td><a href="#issue-5">Non-production names in certificate logs</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Brand: up to +3</td></tr><tr><td><a href="#issue-6">No standard security.txt</a></td><td><span class="ix-rate ix-low">Low</span></td><td><span class="ix-status">Open at baseline</span></td><td>Brand: up to +4</td></tr><tr><td><a href="#issue-7">RPKI unknown and diagnostic headers</a></td><td><span class="ix-rate ix-low">Low</span></td><td><span class="ix-status">Open at baseline</span></td><td>DNS &amp; Routing: up to +1</td></tr></tbody></table></div></details>
 <div id="configuration-log"><h3>Configuration Change Log</h3>
-<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Time</th><th scope="col">Observation</th><th scope="col">Result</th></tr></thead><tbody><tr><td>28 Dec 2026, 04:45 EET (02:45 UTC)</td><td>Initial external configuration baseline</td><td>Baseline recorded</td></tr><tr><td>28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC)</td><td>Main-domain DNS MX, NS and SPF TXT</td><td>SPF consistent with baseline; MX and NS recorded for provider attribution</td></tr></tbody></table></div></div>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Time</th><th scope="col">Observation</th><th scope="col">Result</th></tr></thead><tbody><tr><td>28 Dec 2026, 04:45 EET (02:45 UTC)</td><td>Initial external configuration baseline</td><td>Baseline recorded</td></tr><tr><td>28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC)</td><td>Main-domain DNS MX, NS and SPF TXT</td><td>SPF consistent with baseline; MX and NS recorded for provider attribution</td></tr><tr><td>28 Dec 2026, 06:28:54 EET (04:28:54 UTC)</td><td>Passive re-check of vodafone.co.uk DNS, DMARC, TLS certificate and www HTTP headers</td><td>No change from baseline; SolWhale Score unchanged at 60 / 100 (delta 0)</td></tr></tbody></table></div></div>
 </section>
 </section>
 <section id="benchmarking" class="live-section ix"><h2>Peer &amp; Standards Benchmarking</h2>
@@ -702,6 +704,11 @@ GET https://www.vodafone.com/.well-known/security.txt -&gt; HTTP/2 404</pre>
 <section id="update-log" class="live-section">
 <h2>9. Live Update Log</h2>
 <ol class="live-log"><li>
+<time datetime="2026-12-28T06:32:00+02:00">28 Dec 2026, 06:32 EET (04:32 UTC)</time>
+<h3>Passive Re-Check · SolWhale Score unchanged at 60 / 100 (delta 0)</h3>
+<p>Passive re-check at 06:28:54 EET (04:28:54 UTC): vodafone.co.uk still resolves to the same Cloudflare addresses, DMARC remains <code>p=reject</code>, no DS or CAA records were returned, the Google Trust Services certificate is unchanged, and www.vodafone.co.uk still returns HTTP 200 without HSTS or Content-Security-Policy. No configuration change was observed. The <a href="https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/" rel="noopener noreferrer">BleepingComputer report of 27 Dec 2026</a> that fewer than 25,000 UK customers were affected, and the listed data categories, were already recorded in this dossier when it opened. No newer official Vodafone statement was located. SolWhale Score remains 60 / 100 · Grade D.</p>
+</li>
+<li>
 <time datetime="2026-12-28T05:59:07+02:00">28 Dec 2026, 05:59 EET (03:59 UTC)</time>
 <h3>Intelligence Platform Upgrade</h3>
 <p>Added the Organisation Trust Profile, layered summaries, threat forecast, evidence panels, benchmarking and remediation tracking. SolWhale Score remains 60 / 100.</p>
