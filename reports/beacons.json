@@ -1,5 +1,19 @@
 [
   {
+    "id": "nexi-2026-12-28",
+    "org": "Nexi",
+    "city": "Milan",
+    "country": "Italy",
+    "lat": 45.4642,
+    "lon": 9.19,
+    "score": 57,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T22:06:00+02:00",
+    "url": "/reports/nexi-2026-12-28/",
+    "summary": "Unauthorised access detected 10 Dec; card data for about 42,000 transactions — DMARC p=none on nexi.it & no HSTS."
+  },
+  {
     "id": "cleverreach-2026-12-28",
     "org": "CleverReach",
     "city": "Rastede",
