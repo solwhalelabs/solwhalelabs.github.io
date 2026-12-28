@@ -709,7 +709,7 @@ a, .btn, .card, .nav-link { transition: color .18s ease, background-color .18s e
 
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-/* Token Check app (/sol-token-check/) */
+/* Legacy styles */
 .stc-app .card { padding: 16px 18px; margin: 14px 0; display: block; }
 .stc-app .card:hover { transform: none; }
 .stc-app label { display: block; font-weight: 600; margin: 12px 0 4px; }
@@ -733,7 +733,7 @@ a, .btn, .card, .nav-link { transition: color .18s ease, background-color .18s e
 .stc-app .funnel p { margin: 4px 0; }
 @media (max-width: 560px) { .stc-app th { width: 38%; } }
 
-/* Wallet slot in the header (filled by /assets/wallet.js) */
+/* Legacy styles */
 .hdr-wallet { display: flex; align-items: center; }
 .hdr-wallet:empty { display: none; }
 @media (max-width: 919px) { .hdr-wallet { width: 100%; } .hdr-wallet > * { width: 100%; } }
@@ -933,7 +933,7 @@ h1, h2, h3, h4 { color: #fff; }
 .x-hero .hl { font-size: clamp(2.5rem, 4.4vw + 1rem, 4.5rem); max-width: 20ch; margin-bottom: 28px; }
 .x-hero .lead { color: var(--text-2); font-size: clamp(1.125rem, .4vw + 1rem, 1.3125rem); line-height: 1.45; max-width: 31rem; margin: 0 0 40px; }
 .x-hero .x-actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-.x-aurora { position: absolute; z-index: -1; right: -6%; bottom: -8%; width: min(980px, 95vw); aspect-ratio: 3 / 2; background: url(/assets/aurora.svg) right bottom / contain no-repeat; pointer-events: none; animation: x-float 14s ease-in-out infinite alternate; }
+.x-aurora { position: absolute; z-index: -1; right: -6%; bottom: -8%; width: min(980px, 95vw); aspect-ratio: 3 / 2; background: none; pointer-events: none; animation: x-float 14s ease-in-out infinite alternate; }
 .x-hero::after { content: ""; position: absolute; z-index: -2; right: -10%; bottom: -30%; width: 70%; height: 80%; background: radial-gradient(closest-side, rgba(139,92,246,.22), transparent 70%); }
 @keyframes x-float { from { transform: translate3d(0,0,0); } to { transform: translate3d(-24px,-14px,0); } }
 @media (max-width: 760px) { .x-aurora { width: 140vw; right: -40%; bottom: -14%; opacity: .8; } .x-hero .hl { font-size: 2.5rem; } }
@@ -1054,7 +1054,7 @@ h1, h2, h3, h4 { color: #fff; }
 .footer-icons { display: flex; gap: 18px; }
 .footer-icons a { color: #c9c9d1; display: inline-flex; min-height: 32px; align-items: center; }
 .footer-icons .ico { width: 20px; height: 20px; }
-.footer-art { height: 140px; background: url(/assets/footer-art.svg) center bottom / 100% 100% no-repeat; opacity: .9; }
+.footer-art { height: 140px; background: none; opacity: .9; }
 
 /* ---------- Motion (off under reduced motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
@@ -1367,7 +1367,7 @@ a.swl-see-registry { color: var(--link); text-decoration: underline; text-underl
 a.swl-see-registry:hover { text-decoration-thickness: 2px; }
 .cc-sections li { margin-bottom: .4em; }
 .cc-sample-note { margin-top: 1.5rem; }
-/* r4: Request a tool (/request/) and the requests board (/requests/) */
+/* Legacy styles */
 .rq-choice { border: 0; padding: 0; margin: 0 0 1rem; }
 .rq-choice legend { font-weight: 600; margin-bottom: .4rem; }
 .rq-choice .oc-check { display: flex; align-items: center; gap: .5rem; min-height: 44px; }
@@ -1397,9 +1397,7 @@ a.swl-see-registry:hover { text-decoration-thickness: 2px; }
   .work-toc { display: block; }
 }
 
-/* ---- Wallet in-app browsers (pages with <body class="swl-touch">: /dust-sweeper/, /evm-token-check/) ----
-   Those pages set viewport-fit=cover, so content keeps clear of notches and the home bar through the
-   screen insets (CSS env()); header buttons get 44px touch targets; long values wrap instead of widening the page. */
+/* Legacy styles */
 .swl-touch { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 .swl-touch .site-header { padding-top: env(safe-area-inset-top, 0px); }
 .swl-touch .site-footer { padding-bottom: calc(var(--s-6, 24px) + env(safe-area-inset-bottom, 0px)); }
@@ -1701,10 +1699,7 @@ h1, h2, h3, .hl, .rf-h2 { font-family: var(--font); font-weight: 800; text-trans
 .hdr-wallet .swlw-btn.is-connected, .swlw-bar .swlw-chip.is-connected { background: transparent; border-color: transparent; color: #c9c9d1; }
 @media (max-width: 919px) { .swlw-chip { border-radius: 0; } }
 
-/* Service cards: homepage Services and /security/ Services (CSS only, 15 Dec 2026).
-   Each service is a card (#111827, 1px rgba(255,255,255,.08) border, 16px radius, 24px padding, 16px gap).
-   Homepage: heading, description, then "From $X" on the left and the button on the right on one line;
-   under 360px the price and button stack and the button goes full width. Buttons are pinned to the bottom. */
+/* Legacy styles */
 .hv2-service-cards { gap: 16px; align-items: stretch; }
 .hv2-service-card {
   display: grid;
@@ -1821,7 +1816,7 @@ h1, h2, h3, .hl, .rf-h2 { font-family: var(--font); font-weight: 800; text-trans
 .rd-cta .rd-cta-lead { color: #d6d6e2; max-width: 38rem; margin: 14px 0 0; font-size: 1.05rem; }
 @media (max-width: 560px) { .rd-cta .rd-cta-lead { margin-left: auto; margin-right: auto; } }
 
-/* Lane pages: /client-work/ and the Business Security lane block on /security/ */
+/* Legacy styles */
 .rd-lane-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .rd-lane-grid.rd-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .rd-lane-item { padding: 24px; border-radius: 16px; background: #111827; border: 1px solid rgba(255,255,255,.08); }
@@ -3073,7 +3068,7 @@ a:hover { color: var(--accent-hover); }
 @media (prefers-reduced-motion:reduce){.home-v3 .v3-panel{animation:none}.home-v3 .v3-thumb,.home-v3 .v3-glow,.home-v3 .v3-pill,.home-v3 .v3-orb,.home-v3 .v3-btn{transition:none}}
 
 
-/* ===== Subpages v3: /security/ and /tools/ ===== */
+/* Legacy styles */
 .home-v3 .v3-packages{scroll-margin-top:80px}
 .home-v3 .v3-cards-packs{grid-template-columns:repeat(4,minmax(0,1fr))}
 .home-v3 .v3-pack-top{display:flex;align-items:flex-start;justify-content:space-between;width:100%;gap:12px}

@@ -21,36 +21,17 @@ SKIP_DIRS = {".git", "node_modules", "tests", "test", ".github", ".githooks"}
 # 1) Phrases removed from a line before it is checked: (path suffix or "", phrase regex, reason)
 ALLOW = [
     ("assets/scanner/mvt-indicators.json", r'"(?:flying-free\.online|free-local-events\.info)"', "exact spyware indicator domains; changing them would break detection"),
-    ("agent-check/runtime/openrouter-connect.js", r"google/gemma-4-31b-it:free", "exact model identifier required by the provider"),
-    ("agent-check/runtime/ui.js", r"ns-private-(?:note|value)", "existing CSS class names"),
     ("", r"\bprivate keys?\b", "security term in 'we never ask for private keys'; not a claim about the product"),
-    ("samples/wallet-DWo8SNtd.html", r"\bFrEe\.\.XtTy\b", "a shortened token mint address in the sample wallet report, not a word"),
 ]
 # 3) Comment lines in .js files (see strip_allowed).
 # 2) Files not checked at all: (path prefix or exact path, reason)
 SKIP_PATHS = [
-    ("agent-check/runtime/LICENSE.txt", "third-party licence text, reproduced word for word as the licence requires"),
-    ("agent-check/runtime/generated/agent-runner.bundle.js", "vendored third-party agent runtime; matches are library code and API paths"),
-    ("assets/LICENSES/", "third-party licence texts (Apache-2.0), reproduced word for word as the licence requires"),
-    ("assets/wallet.js", "vendored, minified Wallet Standard bundle; matches are code identifiers, not copy"),
 ]
 
 
 COPY_WORDS = re.compile(r"\b(safe|safety|safely|profits?|profitable|guarantee\w*|audit(?:s|ed|ing|ors?)?|insider|verified|unverified|beta|mainnet-beta)\b", re.I)
-# The exact Contract Check line is required wording; its 'audit' is not a claim. Removed before the copy tier runs.
-COPY_EXEMPT = [
-    "Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm.",
-    "Prepared by SolWhale Labs. This review covers the items listed under What is covered below; for a full independent security audit, engage a dedicated audit firm.",
-    "Prepared by SolWhale Labs. This review covers the items listed in the Contract Check terms; for a full independent security audit, engage a dedicated audit firm.",
-    "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm.",
-    "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm.",
-]   # CEO 4 Dec: Contract Check prepared-by lines (each contains audit)
-
-# Exact sentences allowed on one page only (same list as build-contract-check.py EXEMPT_COPY_BY_SLUG):
-# a registry removal rule that says the client must not claim a guarantee; it is not a claim by us.
-COPY_EXEMPT_BY_PATH = {
-    "contract-check/registry/index.html": ("The client states or implies that SolWhale Labs guarantees, insures or certifies anything.",),
-}
+COPY_EXEMPT = []
+COPY_EXEMPT_BY_PATH = {}
 COPY_KEYS = {"name", "summary", "description", "refund_policy", "refund_terms", "delivery_instructions", "disclaimer", "note", "notes"}
 
 

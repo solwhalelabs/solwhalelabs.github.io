@@ -47,7 +47,7 @@ class Manifest(unittest.TestCase):
         self.assertEqual(m["display"], "standalone")
         self.assertEqual(m["theme_color"], "#05070B")   # monochrome PWA, 24 Dec
         self.assertEqual(m["background_color"], "#05070B")
-        self.assertTrue((ROOT / "check" / "index.html").exists())
+        self.assertTrue((ROOT / "index.html").exists())
         self.assertTrue(m["start_url"].startswith(m["scope"]))
 
     def test_icons(self):
@@ -78,8 +78,8 @@ class Pages(unittest.TestCase):
             self.assertIn('<link rel="apple-touch-icon"', t, rel)
             self.assertIn('<meta name="theme-color" content="%s">' % MANIFEST["theme_color"], t, rel)
             self.assertIn('<meta name="color-scheme" content="dark">', t, rel)
-            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">', t, rel)
-            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=20261228stripe2', ''), rel)
+            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=20261228purge">', t, rel)
+            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=20261228purge', ''), rel)
             self.assertTrue(
                 t.index('<meta charset="utf-8">') < t.index('<meta name="color-scheme" content="dark">') < t.index('<meta name="theme-color"'),
                 rel + " color-scheme must sit after charset and before theme-color",
@@ -113,7 +113,7 @@ class Pages(unittest.TestCase):
 
     def test_cache_name_versioned_and_old_caches_deleted(self):
         self.assertRegex(SW, r'const VERSION = "\d{4}-\d{2}-\d{2}-r\d+";')
-        self.assertIn('const CACHE = "swl-pwa-" + VERSION;', SW)
+        self.assertIn('const CACHE = "sw-20261228u2" + VERSION;', SW)
         for s in ("caches.delete", "k !== CACHE", "self.clients.claim()", "self.skipWaiting()"):
             self.assertIn(s, SW)
 
@@ -136,14 +136,15 @@ class Pages(unittest.TestCase):
         self.assertEqual(sorted(puts), ["req.url", "shellKey(url)", "shellKey(url)"])
 
     def test_checkout_and_payment_paths_pass_through(self):
-        for path in ("/sw.js",
-                     "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js",
-                     "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper",
-                     "/contract-check/", "/sol-token-check/"):
-            self.assertIn('"%s"' % path, SW, path)
-        self.assertNotIn('"/dust-sweeper/"', SW.split("const SHELL", 1)[1].split("]", 1)[0])
-        # "/dust-sweeper" (no trailing slash) also matches /dust-sweeper/ via startsWith.
+        self.assertIn('const PASS_THROUGH = ["/sw.js"];', SW)
         self.assertIn('url.pathname.startsWith(p)', SW)
+        shell = json.loads(re.search(r"const SHELL = (\[.*?\]);", SW).group(1))
+        for url in shell:
+            path = url.split("?", 1)[0].lstrip("/")
+            target = ROOT / path
+            if not path or path.endswith("/"):
+                target = target / "index.html"
+            self.assertTrue(target.is_file(), url)
 
     def test_privacy_mentions_device_copies(self):
         priv = (ROOT / "privacy" / "index.html").read_text(encoding="utf-8")

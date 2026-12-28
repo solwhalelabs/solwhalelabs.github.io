@@ -495,9 +495,7 @@ html body.reports-hub .hub-jumps a:focus-visible {
   }
 }
 
-/* =========================================================================
-   5. DARK-MODE UNIFICATION FOR /agent-check/ (FORMERLY LIGHT-MODE STRAY)
-   ========================================================================= */
+/* Legacy styles */
 /* Harmonize /contact/ accent & primary button to unified #F8FAFC + #22D3EE palette */
 body.contact-page .contact-kicker {
   color: var(--swu-accent);
@@ -533,7 +531,7 @@ body.contact-page .contact-ticket-link {
   color: var(--swu-accent);
 }
 
-/* Keep /agent-check/ inline example buttons subtle */
+/* Legacy styles */
 body.swu-agent-check button.link,
 body.swu-agent-check .ex-btn {
   background: rgba(34, 211, 238, 0.10);

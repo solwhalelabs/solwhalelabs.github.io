@@ -8,17 +8,15 @@
  *  - static files (js, css, images, icons): a versioned address (?v=...) is served cache first; an
  *    unversioned one is network first with the stored copy as fallback; an address with any other query
  *    string is not intercepted;
- *  - Dust Sweeper (with or without a trailing slash),
- *    Contract Check, Token Check, the wallet scripts, and the wallet logos under /assets/wallets/: not intercepted;
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-28-r69";
+const VERSION = "2026-12-28-r70";
 const CACHE = "sw-20261228u2" + VERSION;
-const SHELL = ["/", "/services/", "/assets/site.css?v=20261228u2", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228u2", "/assets/footer-unified.css?v=20261228u4", "/assets/unified.css?v=20261228u4", "/icons/icon-192.png", "/assets/home-v4.css?v=20261228u2", "/assets/home-v5.css?v=v5c", "/assets/home-search.js?v=hs4", "/assets/services-plans.css?v=fresh1227", "/assets/services-plans.js?v=sp2", "/assets/currency.js?v=20261228u2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1", "/community/", "/assets/community.css?v=cm3", "/assets/community.js?v=cm2"];
+const SHELL = ["/", "/assets/site.css?v=20261228purge", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228u2", "/assets/footer-unified.css?v=20261228u4", "/assets/unified.css?v=20261228purge", "/icons/icon-192.png", "/assets/home-v4.css?v=20261228u2", "/assets/home-v5.css?v=v5c", "/assets/home-search.js?v=20261228purge", "/assets/services-plans.css?v=20261228purge", "/assets/currency.js?v=20261228u2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
-const PASS_THROUGH = ["/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper", "/contract-check/", "/sol-token-check/"];
+const PASS_THROUGH = ["/sw.js"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
@@ -62,7 +60,7 @@ async function pageNetworkFirst(req, url) {
     if (url.search === "" && storable(res)) await putSafe(cache, shellKey(url), res.clone());
     return res;
   } catch (e) {
-    const hit = (await cache.match(shellKey(url))) || (await cache.match(self.location.origin + "/")) || (await cache.match(self.location.origin + "/check/"));
+    const hit = (await cache.match(shellKey(url))) || (await cache.match(self.location.origin + "/"));
     if (hit) return hit;
     return new Response("You are offline. Open SolWhale Labs again when you are back online.", { status: 503, headers: { "content-type": "text/plain; charset=utf-8" } });
   }
@@ -98,3 +96,7 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (PASS_THROUGH.some((p) => url.pathname.startsWith(p))) return;
   if (isPage(req, url)) { event.respondWith(pageNetworkFirst(req, url)); return; }
+  if (!STATIC_FILE.test(url.pathname)) return;
+  if (VERSIONED.test(url.search)) { event.respondWith(staticCacheFirst(req)); return; }
+  if (url.search === "") { event.respondWith(staticNetworkFirst(req, url)); return; }
+});

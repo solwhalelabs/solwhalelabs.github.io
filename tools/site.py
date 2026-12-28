@@ -27,14 +27,7 @@ SRC = os.path.dirname(HERE)
 SKIP_DIRS = {".git", "node_modules", "_partials", "vendor", "tests", "test", ".github"}
 CSS_HREF = "/assets/site.css"
 # Page stylesheets allowed after site.css, each with its reason. Keep this list short.
-PAGE_CSS = {
-    "/assets/dust-sweeper/dust-sweeper.css": "Dust Sweeper page and home scan module; kept out of site.css until the relaunch merge",
-    "/assets/evm-token-check/etc.css": "EVM Token Check page (report blocks and the stacked selector table); used by that page only",
-    "/assets/check/check.css": "Check page and its method page (result cards, rule table); used by /check/ only",
-    "/assets/gas/gas.css": "Gas Fee Calculator page (fee cards, estimate rows); used by /gas/ only",
-    "/assets/post-checker/post-checker.css": "Post checker page (example buttons and result motion); used by /post-checker/ only",
-    "/assets/terminal/terminal.css": "Terminal page (example buttons and result motion); used by /terminal/ only",
-}
+PAGE_CSS = {}
 
 # Cloudflare Web Analytics (cookieless). The token is public by design.
 SCRIPT_BEACON = "https://static.cloudflareinsights.com"

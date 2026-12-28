@@ -109,14 +109,7 @@
     box.appendChild(ol);
     out.appendChild(box);
     var actions = el("div", "bc-actions");
-    var fix = link("Security + Email Fix (€99)", "https://buy.stripe.com/3cI28j3Uw7B2bFUc4R1wY06", "hv4-btn-white");
-    fix.setAttribute("data-eur", "99");
-    fix.setAttribute("data-eur-prefix", "Security + Email Fix (");
-    fix.setAttribute("data-eur-suffix", ")");
-    fix.setAttribute("data-stripe-service", "security-email-fix");
-    actions.appendChild(fix);
-    if (window.SWLCurrency) window.SWLCurrency.refresh();
-    actions.appendChild(link("See all fix packs", "/security/#packages", "hv4-btn-outline"));
+    actions.appendChild(link("View Personal plans", "/personal/", "hv4-btn-outline"));
     out.appendChild(actions);
   }
 

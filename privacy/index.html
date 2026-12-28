@@ -34,10 +34,10 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<link rel="stylesheet" href="/assets/site.css?v=20261228purge">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u4">
-<link rel="stylesheet" href="/assets/unified.css?v=20261228u4">
+<link rel="stylesheet" href="/assets/unified.css?v=20261228purge">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -83,12 +83,9 @@
       <li>An entry you put in a check box can appear in the page URL, so it may be in your browser history.</li>
     </ul>
 
-    <h2 id="lookups">3. Crypto lookups</h2>
+    <h2 id="lookups">3. Wallet security checks</h2>
     <ul>
-      <li>Our read-only crypto tools ask blockchain data providers for on-chain records. By default Solana reads go to PublicNode's Solana RPC (solana-rpc.publicnode.com), and Base reads go to Base's own RPC (mainnet.base.org). These are third-party services we don't run, and like any web service they can see your IP address and the address you look up.</li>
-      <li>Some Solana holder and token-age reads, and Ethereum and Robinhood Chain reads, go through our lookup service at <code>check-api.solwhalelabs.com</code>, a Cloudflare Worker that asks Alchemy's node for that chain. Alchemy can see the address and the IP address of our Worker, not yours. We don't log the address or keep a list of lookups. Some answers are cached for a short time, and token creation dates for up to 30 days.</li>
-      <li>Dust Sweeper runs in your browser. For a full scan, the wallet address goes to our server (<code>api.solwhalelabs.com</code>), which asks a Solana RPC provider for that wallet's token accounts. We don't store or log the address. Signing happens only in your own wallet.</li>
-      <li>If you use Connect wallet, your browser may remember that choice on your device. Connecting only shares your wallet address with the page; it never shares keys or signs anything.</li>
+      <li>The read-only Wallet Drainer Check sends the wallet address you enter to our scanner service at <code>solwhale-site-scanner.solwhalelabs.workers.dev</code> on Cloudflare to look up on-chain records. It never asks you to connect a wallet, sign a transaction or share a key.</li>
     </ul>
 
     <h2 id="accounts">4. Signing in and orders</h2>
@@ -99,8 +96,8 @@
       <li>We never sell your personal data or share it for marketing.</li>
     </ul>
 
-    <h2 id="tool-requests">5. Tool requests</h2>
-    <p>The <a href="/request/">Request a tool</a> form opens your own email app with a message to <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>. We use your email only to reply about the request and never publish it. The <a href="/requests/">requests board</a> shows only entries we have reviewed and written up in our own words, without names or email addresses.</p>
+    <h2 id="tool-requests">5. Email requests</h2>
+    <p>You can email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a> with a question or suggestion. We use your email only to reply and never publish it.</p>
 
     <h2 id="android">6. SolWhale Android app</h2>
     <ul>

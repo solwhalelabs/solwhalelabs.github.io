@@ -1,16 +1,10 @@
 #!/usr/bin/env python3
-"""audit-10 fixes (CEO decisions, 29 Nov 2026): socials and meta on every page, one disclaimer line on the
-Contract Check form and one in Terms, the sweeper first in the shared copy,
-per-page OG images, /security-reviews/ unlisted, 404 without a canonical, heading order.
+"""Social metadata, privacy disclosures, unlisted pages and heading order.
 Run: python3 tools/test-audit10.py   (standard library only)"""
 import os, re, struct, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-LINE = "Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security audit, engage a dedicated audit firm."
-LINE_TERMS = "Prepared by SolWhale Labs. This review covers the items listed under What is covered below; for a full independent security audit, engage a dedicated audit firm."
-LINE_PAGE = "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm."
-LINE_ENTRY = "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm."
 REDDIT = "https://www.reddit.com/user/SolWhaleLabs/"
 SKIP = ("_partials/",)
 
@@ -50,133 +44,73 @@ class Audit10(unittest.TestCase):
 
     def test_og_images_1200x630_with_text(self):
         expect = {"index.html": "assets/og-solwhale-2026.png", "tools/index.html": "assets/og-solwhale-2026.png",
-                  "contract-check/index.html": "assets/og-solwhale-2026.png",
-                  "gas/index.html": "assets/og-solwhale-2026.png"}
+                  "reports/index.html": "assets/og-reports-2026.png"}
         for rel, img in expect.items():
             self.assertIn('content="https://solwhalelabs.com/%s"' % img, (ROOT / rel).read_text(), rel)
-        for img in ["og.png"] + ["assets/og/%s.png" % n for n in (
-                "dust-sweeper", "token-check", "reports", "contract-check", "order", "tools", "check",
-                "home", "gas", "post-checker", "evm-token-check", "health-check",
-                "solana-whale-tracker", "terminal")]:
+        for img in set(expect.values()):
             b = (ROOT / img).read_bytes()
             self.assertEqual(struct.unpack(">II", b[16:24]), (1200, 630), img)
             self.assertLess(len(b), 120_000, img)
 
+
     def test_footer_follow_and_contact(self):
         f = (ROOT / "_partials" / "footer.html").read_text()
-        # 2.0 rebrand (23 Dec): Company column carries GitHub and X; contact email sits under the brand
-        company = f.split("<h2>Company</h2>", 1)[1].split("</div>", 1)[0]
-        for h in ("/about/", "/news/", "/contact/", "https://github.com/solwhalelabs", "https://x.com/solwhalelabs"):
-            self.assertIn('href="%s"' % h, company)
-        self.assertIn('href="mailto:hello@solwhalelabs.com"', f)
+        for h in ("/about/", "/contact/", "/privacy/", "/terms/"):
+            self.assertIn('href="%s"' % h, f)
+        self.assertIn("&copy; 2026 SolWhale Labs.", f)
         self.assertNotIn(REDDIT, f)
-        self.assertIn("Internet security tools, authorised business defence, and fixed-price website hardening.", f)
         c = (ROOT / "contact" / "index.html").read_text()
-        for s in ("mailto:hello@solwhalelabs.com", "mailto:support@solwhalelabs.com", 'href="https://github.com/solwhalelabs"'):
-            self.assertIn(s, c)
+        self.assertIn("hello@solwhalelabs.com", c)
         self.assertNotIn(REDDIT, c)
         self.assertNotIn(">Reddit<", c)
+
 
     def test_header_has_no_devnet_demo(self):
         self.assertNotIn("devnet demo", (ROOT / "_partials" / "header.html").read_text())
 
     def test_third_party_rpc_disclosed(self):
-        # audit-10 r2 honesty guard: tool pages drop the provider name, so /privacy/#lookups names it plainly.
         priv = (ROOT / "privacy" / "index.html").read_text()
-        sec = priv[priv.index('id="lookups"'):priv.index("<h2>Orders and requests</h2>")]
-        for tool in ("Token Check", "Dust Sweeper", "SolWhale Terminal", "Crypto post checker"):
-            self.assertIn(tool, sec)
-        self.assertGreaterEqual(sec.count("PublicNode"), 3)
-        self.assertIn("third-party", sec)
-        self.assertIn("can see your IP address", sec)
-        for rel in ("check/index.html", "terminal/index.html", "post-checker/index.html", "dust-sweeper/index.html"):
-            self.assertIn('href="/privacy/#lookups">Where lookups go</a>', (ROOT / rel).read_text(), rel)
+        sec = priv[priv.index('id="lookups"'):priv.index('<h2 id="accounts">')]
+        self.assertIn("Wallet Drainer Check", sec)
+        self.assertIn("solwhale-site-scanner.solwhalelabs.workers.dev", sec)
+
 
     def test_lookups_anchor_is_the_paragraph(self):
-        # CEO r3 (a): #lookups is the "Where lookups go" paragraph itself, once, not a heading.
         priv = (ROOT / "privacy" / "index.html").read_text()
         self.assertEqual(priv.count('id="lookups"'), 1)
-        self.assertIn('<p id="lookups"><strong>Where lookups go.</strong> Our read-only tools ask a Solana RPC node', priv)
-        self.assertNotIn('<h2 id="lookups"', priv)
-        self.assertIn("<h2>Browsing the site</h2>", priv)
-        self.assertIn(".prose p[id] { scroll-margin-top: 96px; }", (ROOT / "assets" / "site.css").read_text())
-        # Every link to the anchor uses the same root-relative href.
         for rel, t in pages():
             for m in re.findall(r'href="([^"]*#lookups)"', t):
                 self.assertEqual(m, "/privacy/#lookups", rel)
 
-    def test_dust_sweeper_lookups_links(self):
-        # Safety r3 F1: below Scan my wallet (hero) and below the address box, outside any <details>.
-        html = (ROOT / "dust-sweeper" / "index.html").read_text()
-        link = '<a class="tap" href="/privacy/#lookups">Where lookups go</a>'
-        go, ro = html.index('id="ds-hero-go"'), html.index('id="ds-readonly"')
-        self.assertTrue(go < ro and link in html[ro:html.index("</p>", ro)])
-        box, msg = html.index('id="ds-preview"'), html.index('id="ds-addr-msg"')
-        lk = html.index('<p class="fine ds-lookups" id="ds-lookups">' + link + '</p>')
-        self.assertTrue(box < msg < lk < html.index('<details class="ds-options"'))
-        for d in re.findall(r"<details[\s\S]*?</details>", html):
-            self.assertNotIn('id="ds-lookups"', d)
-            self.assertNotIn('id="ds-readonly"', d)
+
 
     def test_noindex_on_unlisted_pages(self):
-        # Safety r3 F4: every page left out of the sitemap carries robots noindex.
         sm = (ROOT / "sitemap.xml").read_text()
-        locs = set(re.findall(r"<loc>https://solwhalelabs.com(/[^<]*)</loc>", sm))
+        locs = set(re.findall(r'<loc>https://solwhalelabs.com(/[^<]*)</loc>', sm))
         for rel, t in pages():
             url = "/" + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
             if url not in locs:
-                self.assertIn('<meta name="robots" content="noindex">', t, rel)
-        self.assertIn('<meta name="robots" content="noindex">', (ROOT / "security-reviews" / "index.html").read_text())
+                self.assertRegex(t, r'<meta name="robots" content="noindex[^"]*">', rel)
+
 
     def test_one_disclaimer_on_the_form_and_one_in_terms(self):
-        # CEO 4 Dec: the prepared-by line is adapted to each page; "AI review system" is gone.
         self.assertEqual([rel for rel, t in pages() if "AI review system" in t], [])
-        expected = {
-            "contract-check/index.html": LINE,
-            "terms/index.html": LINE_TERMS,
-            "contract-check/process/index.html": LINE_PAGE,
-            "contract-check/sample-report/index.html": LINE_PAGE,
-            "contract-check/registry/index.html": LINE_ENTRY,
-        }
-        self.assertEqual({rel: t.count(expected[rel]) for rel, t in pages() if rel in expected},
-                         {rel: 1 for rel in expected})
-        # No page carries a prepared-by variant that does not belong on it.
-        all_lines = (LINE, LINE_TERMS, LINE_PAGE, LINE_ENTRY)
-        for rel, t in pages():
-            if rel in expected:
-                for other in all_lines:
-                    if other != expected[rel]:
-                        self.assertNotIn(other, t, rel)
-            else:
-                for line in all_lines:
-                    self.assertNotIn(line, t, rel)
-        self.assertIn("<li>%s</li>" % LINE, (ROOT / "contract-check" / "index.html").read_text())
-        self.assertIn("<p>%s</p>" % LINE_TERMS, (ROOT / "terms" / "index.html").read_text())
 
-    def test_sweeper_leads(self):
-        h = (ROOT / "_partials" / "header.html").read_text()
-        self.assertIn('<a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>', h)   # brand change 15 Dec: header CTA is Get a quote, to the home Services section
-        self.assertIn('"description": "Stop hackers before they get in. Website, store, AI-app, Wi-Fi, wallet, and spyware checks by SolWhale Labs."', (ROOT / "manifest.webmanifest").read_text())
-        t = (ROOT / "tools" / "index.html").read_text()
-        self.assertIn("<h1>Security &amp; web check tools. No account needed.</h1>", t)
-        self.assertIn("<title>Internet Security &amp; Web Check Tools | SolWhale Labs</title>", t)
-        tools_desc = "Website, email, breach, phone and Wi-Fi checks, plus Dust Sweeper."
-        self.assertIn('<meta name="description" content="%s">' % tools_desc, t)
-        self.assertIn('<meta property="og:description" content="%s">' % tools_desc, t)
-        self.assertIn('<meta name="twitter:description" content="%s">' % tools_desc, t)
-        self.assertIn('"description":"%s"' % tools_desc, t)
-        self.assertLess(t.index(">Dust Sweeper</h2>"), t.index(">Token Check</h2>"))
+
+    def test_not_found_page(self):
         nf = (ROOT / "404.html").read_text()
-        self.assertIn('<a class="btn btn-primary" href="/dust-sweeper/">Scan my wallet</a>', nf)
+        self.assertIn('<a class="btn btn-primary" href="/reports/">Read investigations</a>', nf)
         self.assertNotIn('rel="canonical"', nf)
         self.assertIn('content="noindex', nf)
 
+
     def test_heading_order(self):
-        for rel in ("contact/index.html", "services/index.html", "tools/index.html"):
-            main = (ROOT / rel).read_text().split('<main id="main">', 1)[1].split("</main>", 1)[0]
+        for rel in ("contact/index.html", "business/index.html", "tools/index.html"):
+            main = re.search(r"<main\b[^>]*>(.*?)</main>", (ROOT / rel).read_text(), re.S).group(1)
             levels = [int(x) for x in re.findall(r"<h([1-6])\b", main)]
             for a, b in zip(levels, levels[1:]):
                 self.assertLessEqual(b - a, 1, rel)
+
 
     def test_titles_and_descriptions(self):
         for rel, t in pages():
@@ -185,8 +119,6 @@ class Audit10(unittest.TestCase):
             self.assertLessEqual(len(title.replace("&#x27;", "'").replace("&amp;", "&")), 62, rel)
             self.assertLessEqual(len(desc.replace("&#x27;", "'").replace("&amp;", "&")), 160, rel)
 
-    def test_security_reviews_unlisted(self):
-        self.assertNotIn("/security-reviews/", (ROOT / "sitemap.xml").read_text())
 
 
 if __name__ == "__main__":

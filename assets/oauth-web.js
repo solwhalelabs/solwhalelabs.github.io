@@ -55,7 +55,7 @@
     return n;
   }
   function finish(next) {
-    var dest = next || (document.body.getAttribute("data-oauth-return") === "community" ? "/community/" : "/account/");
+    var dest = next || "/account/";
     window.location.replace(dest);
   }
 
@@ -75,9 +75,7 @@
         if (next) window.sessionStorage.setItem(NEXT_KEY, next);
         else window.sessionStorage.removeItem(NEXT_KEY);
       } catch (_) {}
-      var back = window.location.origin === "https://solwhalelabs.com" && window.location.pathname === "/community/"
-        ? "https://solwhalelabs.com/community/"
-        : "https://solwhalelabs.com/login/";
+      var back = "https://solwhalelabs.com/login/";
       var u = API + "/v1/auth/oauth/" + provider + "/start" +
         "?redirect_uri=" + encodeURIComponent(back) +
         "&state=" + encodeURIComponent(state) +

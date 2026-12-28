@@ -20,11 +20,11 @@ class AboutPage(unittest.TestCase):
 
     def test_agents_lines_here_not_in_hero(self):
         # r4 CONTENT-AUDIT P1-3: the "builds and runs" line became a plain "Who we are" paragraph.
-        self.assertIn("We&rsquo;re a small, independent team building open-source Solana tools.", self.html)
+        self.assertIn("We&rsquo;re a small, independent team. We build tools that help protect phones, browsing and websites from hacking and tracking.", self.html)
         self.assertNotIn("AI agents", self.html)
-        # audit-10 P1-4: the AI review line is stated once on the Contract Check form and once in Terms only.
+        # The AI review line must not appear.
         self.assertNotIn("AI review system", self.html)
-        self.assertIn('<a href="/dust-sweeper/"><strong>Dust Sweeper</strong></a>: get back the SOL locked in empty token accounts.', self.html)
+        self.assertIn('<a href="/reports/"><strong>Live cyberattack investigations</strong></a>', self.html)
         h1 = re.search(r"<h1[^>]*>(.*?)</h1>", self.html, re.S).group(1)
         self.assertNotIn("AI", h1)
         desc = re.search(r'<meta name="description" content="([^"]+)"', self.html).group(1)

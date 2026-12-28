@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
-"""Heading accent (.grad) on /check/, home, /check/method/ and /gas/:
-solid colour only (no clipped gradient text), at least 7:1 on #000.
+"""Heading accent (.grad): solid colour only, at least 7:1 on a dark canvas.
 Run: python3 tools/test-hero-grad.py
 """
 import re
@@ -10,16 +9,10 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "assets" / "site.css").read_text(encoding="utf-8")
 MIN_RATIO = 7.0
-CSS_HREF = '/assets/site.css?v=20261228stripe2'
-NO_GRAD_SPAN = {
-    "index.html": '<h1 id="door-h">Internet security, made simple.</h1>',
-    "check/index.html": '<h1 id="ck-title">Check a Solana or EVM wallet, token or transaction for risk points</h1>',
-}
+CSS_HREF = '/assets/site.css?v=20261228purge'
 PAGES = [
-    ("index.html", "door-band"),
-    ("check/index.html", "rf-hero"),
-    ("check/method/index.html", "rf-hero"),
-    ("gas/index.html", "rf-hero"),
+    ("404.html", "home-hero"),
+    ("about/index.html", "page-hero"),
 ]
 
 
@@ -120,11 +113,8 @@ class HeroGrad(unittest.TestCase):
         for rel, hero in PAGES:
             html = (ROOT / rel).read_text(encoding="utf-8")
             self.assertIn('class="' + hero, html, rel + " hero class")
-            if rel in NO_GRAD_SPAN:
-                # brand copy 15 Dec: the /check/ h1 is plain text, with no accent span
-                self.assertIn(NO_GRAD_SPAN[rel], html, rel + " h1")
-                continue
-            self.assertRegex(html, r"<span class=\"grad\">[^<]+</span>", rel + " grad span")
+            self.assertEqual(len(re.findall(r"<h1\b", html)), 1, rel)
+
 
     def test_first_root_and_winning_root_define_the_same_solid_accent(self):
         blocks = root_blocks(CSS)

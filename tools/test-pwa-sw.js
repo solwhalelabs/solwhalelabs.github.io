@@ -5,7 +5,7 @@ const fs = require("fs"), path = require("path"), vm = require("vm"), assert = r
 const ORIGIN = "https://solwhalelabs.com";
 class SwRequest extends Request { constructor(u, i) { super(typeof u === "string" && u.startsWith("/") ? ORIGIN + u : u, i); } } // relative addresses resolve against the worker address
 const src = fs.readFileSync(path.join(__dirname, "..", "sw.js"), "utf8");
-const CACHE_NAME = "swl-pwa-" + src.match(/const VERSION = "([^"]+)"/)[1];
+const CACHE_NAME = "sw-20261228u2" + src.match(/const VERSION = "([^"]+)"/)[1];
 
 function makeEnv(opts = {}) {
   const stores = new Map(); // cache name -> Map(url -> Response)
@@ -72,47 +72,45 @@ const get = (url, init = {}) => {
     const e = await call(t, u); assert.ok(!e.responded, "cross-origin intercepted: " + u);
   }
   for (const m of ["POST", "PUT", "DELETE"]) {
-    const ev = { request: { url: ORIGIN + "/check/", method: m, mode: "navigate", headers: new Headers() } };
+    const ev = { request: { url: ORIGIN + "/link-check/", method: m, mode: "navigate", headers: new Headers() } };
     await fire(t.handlers, "fetch", ev); assert.ok(!ev.responded, m + " intercepted");
   }
   const rng = { request: { url: ORIGIN + "/assets/x.js", method: "GET", mode: "no-cors", headers: new Headers({ range: "bytes=0-9" }) } };
   await fire(t.handlers, "fetch", rng); assert.ok(!rng.responded, "range intercepted");
-  for (const u of ["/sw.js", "/data/labels.json", "/assets/x.js?cb=1&q=abc",
-                    "/assets/dust-sweeper/", "/assets/dust-sweeper/dust-wallet.js?v=ds6", "/assets/wallet.js", "/assets/wallet-detect.js",
-                    "/assets/wallets/", "/assets/wallets/phantom.svg", "/assets/evm-token-check/",
-                    "/dust-sweeper", "/dust-sweeper/", "/contract-check/", "/sol-token-check/"]) {
+  for (const u of ["/sw.js", "/data/labels.json", "/assets/x.js?cb=1&q=abc"]) {
     const e = await call(t, ORIGIN + u); assert.ok(!e.responded, "should pass through: " + u);
   }
   assert.strictEqual(t.log.put.length, 0, "nothing stored by pass-through requests");
 
   // page with query: network, never stored
   t = makeEnv();
-  let e = await call(t, ORIGIN + "/check/?q=EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", { navigate: true });
+  let e = await call(t, ORIGIN + "/link-check/?q=example", { navigate: true });
   assert.ok(e.responded); assert.strictEqual(e.result.status, 200);
   assert.strictEqual(t.log.put.length, 0, "query page stored: " + t.log.put);
 
   // page without query: stored under its query-less address
-  e = await call(t, ORIGIN + "/check/", { navigate: true });
-  assert.deepStrictEqual(t.log.put, [ORIGIN + "/check/"]);
+  e = await call(t, ORIGIN + "/link-check/", { navigate: true });
+  assert.deepStrictEqual(t.log.put, [ORIGIN + "/link-check/"]);
 
-  // offline: a query page falls back to the stored query-less shell; an unknown page falls back to /check/
+  // offline: a query page falls back to the stored query-less shell; an unknown page falls back to the home page
   const off = makeEnv({ offline: true });
-  await off.env.caches.open(CACHE_NAME).then((c) => c.put(ORIGIN + "/check/", new Response("shell", { status: 200 })));
+  await off.env.caches.open(CACHE_NAME).then((c) => c.put(ORIGIN + "/link-check/", new Response("shell", { status: 200 })));
   off.log.put.length = 0;
-  e = await call(off, ORIGIN + "/check/?q=abc", { navigate: true });
+  e = await call(off, ORIGIN + "/link-check/?q=abc", { navigate: true });
   assert.strictEqual(await e.result.text(), "shell"); assert.strictEqual(off.log.put.length, 0);
+  await off.env.caches.open(CACHE_NAME).then((c) => c.put(ORIGIN + "/", new Response("home", { status: 200 })));
   e = await call(off, ORIGIN + "/learn/", { navigate: true });
-  assert.strictEqual(await e.result.text(), "shell");
+  assert.strictEqual(await e.result.text(), "home");
   const empty = makeEnv({ offline: true });
   e = await call(empty, ORIGIN + "/learn/", { navigate: true });
   assert.strictEqual(e.result.status, 503);
 
   // static files
   t = makeEnv({ respond: () => new Response("js", { status: 200, headers: { "content-type": "text/javascript" } }) });
-  e = await call(t, ORIGIN + "/assets/check/rules.js?v=c1");
-  assert.ok(e.responded); assert.deepStrictEqual(t.log.put, [ORIGIN + "/assets/check/rules.js?v=c1"]);
+  e = await call(t, ORIGIN + "/assets/home-search.js?v=20261228purge");
+  assert.ok(e.responded); assert.deepStrictEqual(t.log.put, [ORIGIN + "/assets/home-search.js?v=20261228purge"]);
   t.log.fetched.length = 0;
-  e = await call(t, ORIGIN + "/assets/check/rules.js?v=c1");
+  e = await call(t, ORIGIN + "/assets/home-search.js?v=20261228purge");
   assert.strictEqual(t.log.fetched.length, 0, "versioned file is served from cache");
   e = await call(t, ORIGIN + "/assets/site.css");
   assert.ok(e.responded); assert.ok(t.log.put.includes(ORIGIN + "/assets/site.css"));
@@ -126,12 +124,12 @@ const get = (url, init = {}) => {
   }
   // a failed cache write must still return the network response, not the stored copy
   t = makeEnv({ putFails: true, respond: () => new Response("fresh", { status: 200, headers: { "content-type": "text/html" } }) });
-  t.stores.set(CACHE_NAME, new Map([[ORIGIN + "/check/", new Response("stale", { status: 200 })]]));
-  e = await call(t, ORIGIN + "/check/", { navigate: true });
+  t.stores.set(CACHE_NAME, new Map([[ORIGIN + "/link-check/", new Response("stale", { status: 200 })]]));
+  e = await call(t, ORIGIN + "/link-check/", { navigate: true });
   assert.ok(e.responded);
   assert.strictEqual(await e.result.text(), "fresh");
-  assert.ok(t.log.put.includes(ORIGIN + "/check/"), "put was attempted");
-  const still = await (await t.env.caches.open(CACHE_NAME)).match(ORIGIN + "/check/");
+  assert.ok(t.log.put.includes(ORIGIN + "/link-check/"), "put was attempted");
+  const still = await (await t.env.caches.open(CACHE_NAME)).match(ORIGIN + "/link-check/");
   assert.strictEqual(await still.text(), "stale", "failed put must not overwrite the stored copy");
 
   console.log("ok: test-pwa-sw (install, activate, pass-through, query pages, offline, static files, unstorable responses, failed put)");
