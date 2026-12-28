@@ -112,15 +112,19 @@
       };
     }
     svg.setAttribute('viewBox', [view.x, view.y, view.w, view.h].map(function (n) { return n.toFixed(2); }).join(' '));
-    stage.style.aspectRatio = String(view.w / view.h);
+    stage.style.aspectRatio = 'auto';
+    svg.style.aspectRatio = String(view.w / view.h);
+    root.classList.toggle('is-zoomed', region !== 'world');
   }
 
   function layout() {
-    var width = stage.clientWidth, height = stage.clientHeight;
+    var svgRect = svg.getBoundingClientRect(), stageRect = stage.getBoundingClientRect();
+    var width = svgRect.width, height = svgRect.height;
+    var offsetX = svgRect.left - stageRect.left, offsetY = svgRect.top - stageRect.top;
     if (!width || !height) return;
     var small = mobile();
-    var minDist = small ? 23 : 29;
-    var margin = small ? 12 : 16;
+    var minDist = small ? (region === 'world' ? 17 : 25) : (region === 'world' ? 27 : 30);
+    var margin = small ? 10 : 16;
     var nodes = [];
     positions = {};
 
@@ -145,7 +149,7 @@
               var angle = (i + j + 1) * 2.39996;
               dx = Math.cos(angle); dy = Math.sin(angle); dist = 1;
             }
-            var push = (minDist - dist) / 2 + 0.15;
+            var push = (minDist - dist) / 2 + 0.01;
             var ux = dx / dist, uy = dy / dist;
             a.x -= ux * push; a.y -= uy * push;
             c.x += ux * push; c.y += uy * push;
@@ -154,6 +158,10 @@
         }
       }
       nodes.forEach(function (n) {
+        if (iter < 120) {
+          n.x += (clamp(n.ox, margin, width - margin) - n.x) * 0.012;
+          n.y += (clamp(n.oy, margin, width - margin) - n.y) * 0.012;
+        }
         n.x = clamp(n.x, margin, width - margin);
         n.y = clamp(n.y, margin, height - margin);
       });
@@ -167,8 +175,8 @@
       if (!pin) return;
       pin.hidden = !n;
       if (!n) return;
-      pin.style.left = n.x.toFixed(2) + 'px';
-      pin.style.top = n.y.toFixed(2) + 'px';
+      pin.style.left = (n.x + offsetX).toFixed(2) + 'px';
+      pin.style.top = (n.y + offsetY).toFixed(2) + 'px';
       var dx = n.x - n.ox, dy = n.y - n.oy;
       if (Math.sqrt(dx * dx + dy * dy) > 5) {
         var ox = view.x + n.ox / width * view.w;
@@ -179,6 +187,10 @@
         g.appendChild(svgEl('line', { x1: ox.toFixed(2), y1: oy.toFixed(2), x2: x.toFixed(2), y2: y.toFixed(2) }));
         leaders.appendChild(g);
       }
+    });
+    Object.keys(positions).forEach(function (id) {
+      positions[id].x += offsetX;
+      positions[id].y += offsetY;
     });
     if (selected) placeCard();
   }
@@ -358,15 +370,14 @@
     pins.textContent = '';
     jumps.textContent = '';
     pinEls = {};
-    count.textContent = home ? data.length + ' Active' :
-      data.length + (data.length === 1 ? ' ACTIVE INVESTIGATION' : ' ACTIVE INVESTIGATIONS');
+    count.textContent = String(data.length);
+    count.setAttribute('aria-label', data.length + (data.length === 1 ? ' active investigation' : ' active investigations'));
 
     data.forEach(function (b, i) {
       var pin = el('button', 'swm-pin swm-' + band(b));
       pin.type = 'button';
       pin.setAttribute('aria-label', b.org + ', ' + locationText(b) + ', SolWhale Score ' + b.score + ' out of 100, grade ' + b.grade);
       pin.appendChild(el('span', 'swm-ring'));
-      pin.appendChild(el('span', 'swm-ring swm-ring-late'));
       pin.appendChild(el('span', 'swm-core'));
       pin.style.setProperty('--swm-delay', (-(i % 6) * 0.37) + 's');
       bind(pin, b.id);
@@ -418,6 +429,25 @@
       layout();
     });
   });
+
+  pins.addEventListener('click', function (ev) {
+    if (!ev.detail) return;
+    var hit = ev.target.closest('.swm-pin');
+    if (!hit) return;
+    var rect = stage.getBoundingClientRect();
+    var x = ev.clientX - rect.left, y = ev.clientY - rect.top;
+    var nearest = null, best = Infinity;
+    Object.keys(positions).forEach(function (id) {
+      var n = positions[id];
+      var d = (n.x - x) * (n.x - x) + (n.y - y) * (n.y - y);
+      if (d < best) { best = d; nearest = id; }
+    });
+    if (nearest && nearest !== hit.getAttribute('data-swm-id')) {
+      ev.preventDefault();
+      ev.stopPropagation();
+      showCard(nearest, true);
+    }
+  }, true);
 
   card.addEventListener('pointerenter', function () { clearTimeout(hideTimer); });
   card.addEventListener('pointerleave', function (ev) {

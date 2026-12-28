@@ -43,8 +43,8 @@ for name in ("index.html", "reports/index.html"):
     s, n = re.subn(r'(<g class="swm-initials">).*?(</g>)', lambda m: m.group(1) + initial + m.group(2), s, flags=re.S)
     assert n == 1, name
     count = len(active)
-    label = f"{count} Active" if name == "index.html" else f'{count} ACTIVE {"INVESTIGATION" if count == 1 else "INVESTIGATIONS"}'
-    s, n = re.subn(r'(<span data-swm-count>).*?(</span>)', lambda m: m.group(1) + label + m.group(2), s)
+    label = str(count)
+    s, n = re.subn(r'(<span[^>]* data-swm-count[^>]*>).*?(</span>)', lambda m: m.group(1) + label + m.group(2), s)
     assert n == 1, name
     p.write_text(s)
 print(f"Synced {len(active)} active beacons to homepage and reports hub.")
