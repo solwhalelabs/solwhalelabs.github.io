@@ -13,7 +13,7 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-28-r50";
+const VERSION = "2026-12-28-r51";
 const CACHE = "swl-pwa-" + VERSION;
 const SHELL = ["/", "/services/", "/assets/site.css?v=v3f", "/assets/nav.js", "/assets/mark.svg", "/icons/icon-192.png", "/assets/home-v4.css?v=v4c", "/assets/home-v5.css?v=v5c", "/assets/home-search.js?v=hs4", "/assets/services-plans.css?v=fresh1227", "/assets/services-plans.js?v=sp2", "/assets/gumroad-overlay.css?v=go2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1", "/community/", "/assets/community.css?v=cm3", "/assets/community.js?v=cm2"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
