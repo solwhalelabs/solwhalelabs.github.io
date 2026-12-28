@@ -133,7 +133,6 @@
 <p><a href="#risk-register">Review every issue and its evidence</a></p></div></div>
 <div class="ix-tabpanel" id="layers-panel-2" role="tabpanel" aria-labelledby="layers-tab-2"><div class="ix-card"><h3>Plain-English Explanation</h3><p>Dicker Data, an Australian technology distributor, said that someone used stolen login details to get into the systems it uses to manage Microsoft cloud services for its reseller partners. The intruder got past multi-factor sign-in using Temporary Access Passes, a Microsoft feature, and then used Dicker Data's delegated administrator access to create accounts, give them administrator rights and reset passwords in some partners' and customers' Microsoft environments. Dicker Data says the incident is contained and that it has found no evidence that data was taken. It warned that the intruder may have left other ways back into affected environments, so those organisations should check them. From the outside, Dicker Data does a good job of stopping fake email that pretends to come from its domains. Its domains are not protected by DNSSEC, which helps prove that internet address lookups are genuine, and they do not limit which companies may issue security certificates for them. Its websites use encryption but send fewer browser security instructions than many large organisations. None of these outside observations shows how the incident happened.</p></div></div></div>
 </section>
-</section>
 
 
 
@@ -268,8 +267,6 @@
 </section>
 
 
-</section>
-
 
 
 
@@ -338,7 +335,6 @@
 </figure>
 
 </section>
-</section>
 
 
 
@@ -363,7 +359,6 @@
 <h3>Certificate Transparency</h3>
 <p>crt.sh returned 2,115 entries for <code>dickerdata.com.au</code> and names under it, covering 97 distinct names, of which 1 was a wildcard name. By issuer, 1,247 were from Let's Encrypt, 364 from Google Trust Services, 290 from Sectigo and 142 from DigiCert, with smaller numbers from Cloudflare, cPanel and others. The latest certificate start date in those results was 13 October 2026. For <code>dickerdata.co.nz</code>, crt.sh returned 836 entries covering 16 distinct names, including 1 wildcard, with a latest start date of 6 October 2026. For <code>dickerdata.com</code>, crt.sh returned 117 entries covering 2 distinct names. Cert Spotter returned 68 issuances for <code>dickerdata.com.au</code> covering 28 distinct in-domain names, of which 7 issuances had start dates from 15 December 2026, including 22, 27 and 28 December; 27 issuances for <code>dickerdata.co.nz</code> covering 9 distinct names, none starting after 1 December 2026; and 4 issuances for <code>dickerdata.com</code>. Certificate issuance alone does not indicate compromise. Hostnames are reported only as counts.</p>
 </section>
-</section>
 
 
 <section id="executive-summary" class="exec-card" aria-labelledby="exec-title">
@@ -375,7 +370,6 @@
 <p>Dicker Data said it notified the ACSC and engaged Microsoft. It has not said whether it notified the Office of the Australian Information Commissioner, and it has found no evidence that data was stolen or lost. Its tenancy guide advises organisations to get advice on their notification obligations if personal information may be involved. This dossier does not assess whether or how Australian privacy or SOCI obligations apply, and it does not assess compliance with the UK Computer Misuse Act 1990, the US CFAA, the EU NIS2 Directive or the GDPR.</p>
 <h3>72-Hour Leadership Action</h3>
 <p>Downstream tenants: complete the tenancy review in Dicker Data's guide, including partner relationships and Temporary Access Pass settings (immediate). Dicker Data perimeter: publish CAA records and add framing protection and nosniff on the homepages (1 week), and sign DNSSEC for both main domains and publish MTA-STS and TLS-RPT (1 month).</p>
-</section>
 </section>
 
 
@@ -533,7 +527,6 @@ dickerdata.net, dickerdata.org, dickerdata.biz NS: ns1-3.netregistry.net; A 202.
 <p><strong>Data and scope:</strong> Dicker Data said it has found no evidence that data was stolen or lost. It warned that the unauthorised party may have established independent means of access to affected tenancies, such as additional administrator accounts or application registrations, and that affected tenancies should be considered potentially vulnerable until reviewed. It said its investigation into the cause and full extent continues. It has not named who was responsible or how the credentials were obtained. No affected partner or customer tenant is named in this dossier.</p>
 <p><strong>External telemetry, 28 Dec 2026:</strong> Between 23:53 and 23:59 EET, the homepages on <code>www.dickerdata.com.au</code> and <code>www.dickerdata.co.nz</code> returned HTTP 200 over HTTPS. DMARC on <code>dickerdata.com.au</code> and <code>dickerdata.co.nz</code> is <code>p=reject</code>. Neither domain is DNSSEC signed, and neither returned a CAA record. These observations describe the reachable website and domain configuration; they are not evidence of incident cause.</p>
 </section>
-</section>
 
 
 
@@ -557,7 +550,6 @@ dickerdata.net, dickerdata.org, dickerdata.biz NS: ns1-3.netregistry.net; A 202.
 <h3>Remediation Progress</h3>
 <p>Dicker Data said it revoked all active sessions and removed accounts and application integrations created or used by the unauthorised party; removed, reissued or rotated every key, password, access token and application integration it uses for these environments; temporarily disabled the creation of Temporary Access Passes; strengthened conditional access policies and restricted administrative access to approved Dicker Data network locations; completed a review of user accounts, application integrations and permissions, removing or disabling anything that could not be confirmed and removing excess permissions; and commenced removing default Microsoft GDAP access to partner tenancies. The ASX announcement said it revoked the compromised credentials, removed the third party's access and strengthened authentication controls. On 24 December it said the review and termination of high-privilege delegated access is an ongoing security measure. It said its investigation continues. Progress will be recorded here when official updates or passive re-checks confirm changes.</p>
 </section>
-</section>
 
 
 
@@ -573,7 +565,6 @@ dickerdata.net, dickerdata.org, dickerdata.biz NS: ns1-3.netregistry.net; A 202.
 <tr><td><code>dickerdata.online</code> (related brand, context)</td><td><code>-all</code></td><td><code>p=reject</code></td><td>Not queried</td><td>Not queried</td><td>Not queried</td><td>Not queried</td></tr>
 </tbody></table></div>
 <p>MX for <code>dickerdata.com.au</code> and <code>dickerdata.co.nz</code> points to Microsoft 365 (<code>dickerdata-com-au.mail.protection.outlook.com</code> and <code>dickerdata-co-nz.mail.protection.outlook.com</code>, priority 10). SPF on both authorises <code>ip4:103.248.44.8/29</code> and includes <code>spf.ddata.zone</code>, which includes Microsoft 365 and Salesforce and ends in <code>-all</code>. DKIM: Microsoft 365 <code>selector1</code> (1024-bit) on both domains; SendGrid <code>s1</code> (2048-bit) and <code>s2</code> (1024-bit) on <code>dickerdata.com.au</code>; Mailchimp <code>k2</code> and <code>k3</code> (2048-bit) on both. DMARC reporting addresses for <code>dickerdata.co.nz</code> are on <code>dickerdata.online</code>.</p>
-</section>
 </section>
 
 
@@ -655,7 +646,6 @@ dickerdata.com.au incl. subdomains: 68 issuances, 28 distinct in-domain names; 7
 dickerdata.co.nz incl. subdomains: 27 issuances, 9 distinct in-domain names; latest notBefore 2026-12-01
 dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 </section>
-</section>
 
 
 <section id="session-resistance" class="live-section">
@@ -670,7 +660,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <li>Set-Cookie attributes observed: <code>HttpOnly</code>, <code>SameSite=None</code>, <code>Secure</code>, <code>Partitioned</code> (on <code>__cf_bm</code>), Path and Domain</li>
 </ul>
 </section>
-</section>
 
 
 
@@ -681,7 +670,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <p><strong>CT surface:</strong> crt.sh returned 2,115 entries for <code>dickerdata.com.au</code> and names under it, covering 97 distinct names, mostly issued by Let's Encrypt, and 836 entries for <code>dickerdata.co.nz</code>, covering 16 distinct names. Cert Spotter showed issuances for <code>dickerdata.com.au</code> dated 22, 27 and 28 December 2026 from Google Trust Services, Let's Encrypt and GeoTrust; issuance alone does not indicate compromise. Sensitive hostnames are not listed.</p>
 <p><strong>Live website:</strong> On 28 Dec 2026 at 23:54 EET, the homepages on <code>www.dickerdata.com.au</code> and <code>www.dickerdata.co.nz</code> returned HTTP 200 over HTTPS. The websites remaining reachable is consistent with Dicker Data's statement that its website was not accessed, but it does not show the state of the Microsoft CSP management environments involved in the incident. No partner, login, administrative or restricted area was requested.</p>
 </section>
-</section>
 
 
 
@@ -690,7 +678,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <section id="could-prevented" class="live-section">
 <h2>7. Could This Have Been Prevented?</h2>
 <p>Dicker Data said the unauthorised party used stolen credentials and bypassed MFA by using Temporary Access Passes, and that it is still investigating the cause and full extent. It has not said how the credentials were obtained. External DNS, email and website observations cannot show whether a perimeter setting contributed to the incident, and they cannot show that a different setting would have stopped it. As analyst inference, the controls most relevant to the reported path are identity controls in the Microsoft environments: phishing-resistant authentication for administrators, tight control and alerting of Temporary Access Pass issuance, and least-privilege delegated access. Dicker Data said it has since restricted Temporary Access Pass creation, strengthened conditional access, restricted administrative access to approved network locations, and begun removing default GDAP access. The external gaps recorded here are forward-looking exposure items.</p>
-</section>
 </section>
 
 
@@ -708,7 +695,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <tr><td>Low</td><td>Publish MTA-STS in enforce mode and TLS-RPT; consider moving Microsoft 365 DKIM to 2048-bit keys.</td><td>1 month</td></tr>
 <tr><td>Low</td><td>Consider a ROA for <code>103.248.44.0/22</code> originated by AS133417; publish DMARC for <code>dickerdata.com</code> (for example <code>p=reject</code> if it sends no mail); publish an RFC 9116 <code>security.txt</code>; monitor similar names.</td><td>1 month</td></tr>
 </tbody></table></div>
-</section>
 </section>
 
 
@@ -732,7 +718,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 </tbody></table></div>
 <h3 id="configuration-log">Configuration Change Log</h3>
 <p>29 Dec 2026, 00:06 EET · Baseline recorded. No later configuration change has been measured.</p>
-</section>
 </section>
 
 
@@ -776,7 +761,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <tr><td>OWASP ASVS</td><td>Browser security headers and secure cookie attributes.</td><td>Partial. HSTS and Cloudflare cookies with <code>Secure</code> and <code>HttpOnly</code> were observed, but the homepages sent no framing protection, nosniff or Permissions-Policy, and the CSP contains only <code>upgrade-insecure-requests</code>.</td></tr>
 <tr><td>MITRE ATT&amp;CK T1199 / T1078</td><td>Trusted relationships and valid accounts should be limited, monitored and reviewed.</td><td>Context only. Dicker Data described abuse of its delegated administrative access through a trusted CSP relationship. Downstream tenants are advised to review partner relationships and administrator changes.</td></tr>
 </tbody></table></div>
-</section>
 </section>
 
 
@@ -823,7 +807,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 </tbody></table></div>
 <p>Risk ratings are qualitative analyst assessments. They are not predictions that an attack will occur. The last row reflects the path described by Dicker Data, not an external observation.</p>
 </section>
-</section>
 
 
 
@@ -835,7 +818,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <p>The observations describe externally observable configuration and do not establish the cause of the reported incident. Third-party statements are attributed to their sources. No affected partner or customer tenant is named.</p>
 <p><strong>Right of reply:</strong> Dicker Data Limited is invited to send official statements, corrections or additional context to <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>, or to request a fresh check after remediation. Corrections are reviewed and, where supported, reflected in this dossier. See <a href="/reports/methodology/">Right of Reply, Corrections &amp; Re-Checks</a>.</p>
 </section>
-</section>
 
 
 
@@ -843,7 +825,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <h2>9. Live Update Log</h2>
 <p><strong>29 Dec 2026, 00:06 EET · Live Dossier Opened · SolWhale Score 69 / 100</strong></p>
 <p>Opened the Dicker Data live investigation from Dicker Data's "Cyber Security Incident Update" (21 December 2026), its ASX announcement (22 December 2026), its tenancy guide (22 December 2026) and its GDAP and Azure permissions update (24 December 2026), with coverage from BleepingComputer, ARN and OzBreach, plus DNS and email-authentication checks, RIPEstat routing and RPKI, RDAP, Certificate Transparency results, similar-name DNS checks, and single low-rate HTTPS, HTTP and TLS connections. Baseline score: 69 / 100 · Moderate Hardening · Grade D. Dicker Data said the incident has been contained and that it has found no evidence that data was stolen or lost; its investigation continues.</p>
-</section>
 </section>
 
 
@@ -866,7 +847,6 @@ dickerdata.com incl. subdomains: 4 issuances, 2 distinct names</pre></div>
 <h2 id="related-investigations-title">Related investigations and security tools</h2>
 <div class="ix-grid-3"><article class="ix-card"><h3><a href="/reports/usps-2026-12-28/">USPS Cyber Incident</a></h3></article><article class="ix-card"><h3><a href="/reports/nexi-2026-12-28/">Nexi Cyber Incident</a></h3></article><article class="ix-card"><h3><a href="/reports/cleverreach-2026-12-28/">CleverReach Security Incident</a></h3></article></div>
 <p>Browse <a href="/reports/">all live investigations</a> or explore the <a href="/tools/">SolWhale Labs security tools</a>, including <a href="/email-check/">Email &amp; Spoof Check</a> and <a href="/attack-surface/">Attack Surface</a>.</p>
-</section>
 </section>
 
 
