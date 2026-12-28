@@ -1,5 +1,19 @@
 [
   {
+    "id": "fwb-belgium-2026-12-28",
+    "org": "Wallonia-Brussels Federation",
+    "city": "Brussels",
+    "country": "Belgium",
+    "lat": 50.8503,
+    "lon": 4.3517,
+    "score": 41,
+    "grade": "F",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T14:45:00+02:00",
+    "url": "/reports/fwb-belgium-2026-12-28/",
+    "summary": "Major cybersecurity incident disrupted Federation services from 27 Dec — no DMARC on cfwb.be & portal domains returning SERVFAIL."
+  },
+  {
     "id": "spark-nz-2026-12-28",
     "org": "Spark NZ",
     "city": "Auckland",
