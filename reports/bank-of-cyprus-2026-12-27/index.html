@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/overhaul.css?v=2">
-<link rel="stylesheet" href="/assets/reports-live.css?v=20261228c">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228f">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
@@ -46,7 +46,7 @@
 <p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
 <h1 id="report-title">Bank of Cyprus Live Investigation</h1>
 <p class="sw-sub">SolWhale Labs is running an active threat-intelligence investigation into the 27 December 2026 Bank of Cyprus disruption using our external security tools — mapping exposed infrastructure, tracking live portal availability, and pinpointing preventable spoofing and hardening gaps. This case stays open and continuously updated until our full report is finalized.</p>
-<p class="live-updated">Last updated <time datetime="2026-12-28T01:45:00+02:00">28 Dec 2026, 01:45 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
+<p class="live-updated">Last updated <time datetime="2026-12-28T02:05:00+02:00">28 Dec 2026, 02:05 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
 </section>
 
 <section id="posture-score" class="posture-card" aria-labelledby="posture-title">
@@ -146,6 +146,53 @@
 <p class="posture-reply">Configurations change; email <a href="mailto:hello@solwhalelabs.com?subject=Fresh%20Posture%20Check">hello@solwhalelabs.com</a> to request a fresh check after remediation.</p>
 </section>
 
+<section id="executive-summary" class="exec-card" aria-labelledby="exec-title">
+<p class="exec-eyebrow">Board-Level Executive Summary</p>
+<h2 id="exec-title">What Board Members &amp; Executives Need to Know</h2>
+<p>On 27 December 2026, Bank of Cyprus suspended five digital platforms as a precaution after detecting suspicious activity that may be connected to a cyberattack. The bank stated that investigations so far show no indications of leaked personal data or unauthorized transactions. Our external perimeter telemetry scores the group at <strong>51 / 100 (Partial Hardening)</strong>: core domains enforce strong email authentication and routing protections, while certificate, legacy-domain, and lookalike-domain gaps remain.</p>
+<div class="exec-grid">
+<div class="exec-box">
+<h3>Immediate Business Risk</h3>
+<p>With 1bank Web Banking and myEurolife Portal offline, the unacquired <code>boc.com.cy</code> and unprotected <code>bankofcyprus.co.uk</code> increase the risk of impersonation and customer phishing.</p>
+</div>
+<div class="exec-box">
+<h3>Regulatory &amp; Trust Impact</h3>
+<p>As an EU bank, Bank of Cyprus operates under DORA and GDPR oversight. Clear customer updates and prompt restoration help preserve trust; the default certificate on <code>www.gic.com.cy</code> causes browser warnings.</p>
+</div>
+<div class="exec-box">
+<h3>72-Hour Board Action</h3>
+<p>Lock down email on <code>bankofcyprus.co.uk</code> (30 minutes), replace the <code>www.gic.com.cy</code> certificate (2 hours), and begin acquiring <code>boc.com.cy</code> (1 week).</p>
+</div>
+</div>
+</section>
+
+<section id="enterprise-charts" class="live-section" aria-labelledby="charts-title" data-charts='{"pillars":[{"name":"Email Authentication","short":"Email Auth","score":15},{"name":"DNS &amp; Routing","short":"DNS/BGP","score":15},{"name":"Web &amp; TLS Hardening","short":"Web/TLS","score":10},{"name":"Brand &amp; Lookalike Protection","short":"Brand","score":11}],"severity":{"critical":3,"high":4,"medium":3,"low":1},"trend":[{"short":"28 Dec 01:40","label":"28 Dec 2026 01:40 EET (Baseline)","score":51,"note":"Initial external telemetry"}]}'>
+<h2 id="charts-title">Interactive Telemetry &amp; Risk Analytics</h2>
+<div class="charts-grid">
+<div class="chart-card">
+<div class="chart-head">
+<h3>Pillar Score Breakdown (4 × 25)</h3>
+<div class="chart-toggle" role="group" aria-label="Pillar chart view">
+<button type="button" class="is-active" data-pillar-mode="bar">Bar</button>
+<button type="button" data-pillar-mode="radar">Radar</button>
+</div>
+</div>
+<div id="chart-pillars" class="chart-canvas"></div>
+<p id="readout-pillars" class="chart-readout">Select or hover a pillar to inspect its exact score.</p>
+</div>
+<div class="chart-card">
+<div class="chart-head"><h3>Weakness Severity Distribution</h3></div>
+<div id="chart-severity" class="chart-canvas"></div>
+<p id="readout-severity" class="chart-readout">11 tracked external weaknesses across 4 severity tiers.</p>
+</div>
+<div class="chart-card">
+<div class="chart-head"><h3>Posture Score Trend &amp; History</h3></div>
+<div id="chart-trend" class="chart-canvas"></div>
+<p id="readout-trend" class="chart-readout">Baseline recorded 28 Dec 2026 01:40 EET; re-checks plot here automatically.</p>
+</div>
+</div>
+</section>
+
 <div class="live-kpis" aria-label="Investigation summary">
 <div class="live-kpi">
 <p class="live-kpi-label">Incident Status</p>
@@ -171,9 +218,13 @@
 
 <nav class="live-nav" aria-label="Report sections">
 <a href="#posture-score">Posture score</a>
+<a href="#executive-summary">Executive summary</a>
+<a href="#enterprise-charts">Charts</a>
+<a href="#risk-register">Risk register</a>
 <a href="#what-we-know">What we know</a>
 <a href="#timeline">Timeline</a>
 <a href="#dns-matrix">DNS &amp; email matrix</a>
+<a href="#proof-captures">Proof captures</a>
 <a href="#bgp-routing">BGP &amp; routing</a>
 <a href="#ct-surface">CT attack surface</a>
 <a href="#portal-telemetry">Live portal telemetry</a>
@@ -183,8 +234,97 @@
 <a href="#help">Get help</a>
 </nav>
 
+<section id="risk-register" class="live-section">
+<h2>1. Prioritized Risk Register (Severity · CVSS · MITRE ATT&amp;CK · Effort)</h2>
+<p>MITRE ATT&amp;CK entries describe potential abuse of observed weaknesses, not the confirmed cause of this incident.</p>
+<div class="live-table-wrap">
+<table class="live-table">
+<thead><tr><th>Severity</th><th>Observed Weakness</th><th>CVSS</th><th>MITRE ATT&amp;CK</th><th>Est. Effort</th></tr></thead>
+<tbody>
+<tr>
+<td><span class="sev-badge sev-critical">Critical</span></td>
+<td><code>www.gic.com.cy</code> serves factory-default F5 self-signed cert (<code>O=MyCompany / localhost.localdomain</code>)</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td>
+<td><span class="effort-tag">2 hours</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-critical">Critical</span></td>
+<td><code>boc.com.cy</code> listed for sale on Atom.com with zero SPF/DMARC</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1583.001</span> Acquire Infrastructure: Domains</td>
+<td><span class="effort-tag">1 week</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-critical">Critical</span></td>
+<td>Legacy <code>bankofcyprus.co.uk</code> has active nameservers and zero SPF/DMARC</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1566.002</span> Phishing: Spearphishing Link</td>
+<td><span class="effort-tag">30 minutes</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-high">High</span></td>
+<td><code>online.bankofcyprus.com</code> and <code>portal.eurolife.com.cy</code> dropped TLS handshakes during the precautionary suspension</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1566</span> Phishing</td>
+<td><span class="effort-tag">1 day</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-high">High</span></td>
+<td>F5 pool-name leakage (<code>BIGipServerTEST-www.bankofcyprus.com_8151</code>, <code>BIGipServerPool_GennikesInsurance</code>) &amp; unprotected <code>TS01*</code> cookies</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1539</span> Steal Web Session Cookie</td>
+<td><span class="effort-tag">2 hours</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-high">High</span></td>
+<td>Missing CSP &amp; clickjacking headers on <code>www.eurolife.com.cy</code>; relaxed <code>unsafe-inline</code>/<code>unsafe-eval</code> CSP on <code>www.bankofcyprus.com</code></td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1185</span> Browser Session Hijacking</td>
+<td><span class="effort-tag">1 day</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-high">High</span></td>
+<td>Short 31-day HSTS (<code>max-age=2678400</code>) without <code>includeSubDomains</code> or <code>preload</code></td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td>
+<td><span class="effort-tag">2 hours</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-medium">Medium</span></td>
+<td>Zero CAA and zero DNSSEC across all five legacy core domains</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td>
+<td><span class="effort-tag">1 week</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-medium">Medium</span></td>
+<td>25+ SIT/UAT/test/dev hostnames broadcast in external CT logs</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1596.003</span> Search Open Technical Databases: Digital Certificates</td>
+<td><span class="effort-tag">1 week</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-medium">Medium</span></td>
+<td>Missing <code>MTA-STS</code>, <code>TLS-RPT</code>, and <code>BIMI</code> across the group</td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td>
+<td><span class="effort-tag">1 day</span></td>
+</tr>
+<tr>
+<td><span class="sev-badge sev-low">Low</span></td>
+<td>Missing RFC 9116 <code>/.well-known/security.txt</code></td>
+<td><span class="cvss-tag">N/A (policy/config)</span></td>
+<td><span class="mitre-tag">T1590</span> Gather Victim Network Information</td>
+<td><span class="effort-tag">30 minutes</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+
 <section id="what-we-know" class="live-section">
-<h2>1. What We Know So Far</h2>
+<h2>2. What We Know So Far</h2>
 <p class="live-intro">Early on Sunday, 27 December 2026, Bank of Cyprus security systems detected suspicious activity that may be connected to a cyberattack. The bank stated its cybersecurity team mobilized immediately, contained the incident, and took several digital services offline as a precaution while security checks run.</p>
 
 <div class="live-grid-2">
@@ -215,7 +355,7 @@
 </section>
 
 <section id="timeline" class="live-section">
-<h2>2. Incident Timeline (EET · UTC+2)</h2>
+<h2>3. Incident Timeline (EET · UTC+2)</h2>
 <ol class="live-log">
 <li>
 <time datetime="2026-12-28T01:31:00+02:00">28 Dec 2026 · 01:27–01:31 EET</time>
@@ -251,7 +391,7 @@
 </section>
 
 <section id="dns-matrix" class="live-section">
-<h2>3. Multi-Domain DNS, Email-Spoofing &amp; Routing Matrix</h2>
+<h2>4. Multi-Domain DNS, Email-Spoofing &amp; Routing Matrix</h2>
 <p class="live-intro">Using SolWhale Labs passive DNS tooling across nine Bank of Cyprus group and lookalike domains, we mapped authoritative nameservers, mail routing, SPF, DMARC, CAA, and DNSSEC posture.</p>
 
 <div class="live-table-wrap">
@@ -349,11 +489,6 @@
 <td>None</td>
 <td>None</td>
 </tr>
-<tr>
-<td><span class="sev sev-med">Medium</span></td>
-<td>Missing <code>MTA-STS</code>, <code>TLS-RPT</code>, <code>BIMI</code>, and RFC 9116 <code>security.txt</code> across the group</td>
-<td>Publish <code>_mta-sts</code> + <code>_smtp._tls</code> records to enforce inbound SMTP TLS, deploy <code>default._bimi</code> with VMC for visual brand authentication in customer inboxes, and host a plain-text <code>/.well-known/security.txt</code> contact file.</td>
-</tr>
 </tbody>
 </table>
 </div>
@@ -361,14 +496,63 @@
 <h3>Key External DNS Observations</h3>
 <ul>
 <li><strong>Tightly coupled legacy estate:</strong> All five core banking and insurance domains (<code>bankofcyprus.com</code>, <code>bankofcyprus.com.cy</code>, <code>eurolife.com.cy</code>, <code>gic.com.cy</code>, and <code>genikesinsurance.com.cy</code>) resolve to the exact same IPv4 address (<code>62.228.230.243</code>), share the same three nameservers, use the same backup MX (<code>50 mail-relay.cytanet.com.cy</code>) and outbound SPF relay (<code>81.4.190.114</code>), and feed DMARC telemetry into the same RedSift mailbox (<code>64868ef6@inbox.eu.redsift.cloud</code>). That shared edge explains why banking and insurance web properties sit on a single perimeter.</li>
-<li><strong>Strong core DMARC vs exposed lookalike &amp; legacy domains:</strong> The core group domains enforce strict <code>p=reject; pct=100</code> DMARC and hard-fail <code>-all</code> SPF. By contrast, short-form <code>boc.com.cy</code> is actively listed for sale on Atom.com with zero SPF/DMARC, and legacy <code>bankofcyprus.co.uk</code> has active nameservers with zero SPF/DMARC — leaving both open to impersonation or acquisition during high-anxiety outage windows.</li>
-<li><strong>Missing email transport &amp; brand authentication (MTA-STS, TLS-RPT, BIMI):</strong> Across all six active group domains (<code>bankofcyprus.com</code>, <code>bankofcyprus.com.cy</code>, <code>eurolife.com.cy</code>, <code>gic.com.cy</code>, <code>genikesinsurance.com.cy</code>, and <code>jinius.com.cy</code>), SolWhale Labs DNS checks found <strong>zero</strong> <code>_mta-sts</code> policies, <strong>zero</strong> <code>_smtp._tls</code> (TLS-RPT) reporting records, and <strong>zero</strong> <code>default._bimi</code> brand-indicator records. Without MTA-STS, inbound SMTP transport is not locked against TLS downgrade; without BIMI, customer inboxes lack an authenticated brand emblem to distinguish genuine bank messages from phishing lures.</li>
-<li><strong>Modernization gap:</strong> Bank of Cyprus's newer digital commerce platform <code>jinius.com.cy</code> (confirmed group-linked via the identical RedSift DMARC address) uses Azure DNS, Cloudflare CDN edge protection, and strict CAA records (<code>certadmin@platform.cy</code>). None of the five legacy core domains have CAA or DNSSEC enabled.</li>
+<li><strong>Strong core DMARC vs exposed lookalike &amp; legacy domains:</strong> The core group domains enforce strict <code>p=reject; pct=100</code> DMARC and hard-fail <code>-all</code> SPF. By contrast, short-form <code>boc.com.cy</code> is actively listed for sale on Atom.com with zero SPF/DMARC, and legacy <code>bankofcyprus.co.uk</code> has active nameservers with zero SPF/DMARC — leaving both open to impersonation or acquisition during high-anxiety outage windows.<span class="live-tags"><span class="sev-badge sev-critical">Critical</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1583.001</span> Acquire Infrastructure: Domains</span> <span class="effort-tag">Est. 1 week</span></span><span class="live-tags"><span class="sev-badge sev-critical">Critical</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1566.002</span> Phishing: Spearphishing Link</span> <span class="effort-tag">Est. 30 minutes</span></span></li>
+<li><strong>Missing email transport &amp; brand authentication (MTA-STS, TLS-RPT, BIMI):</strong> Across all six active group domains (<code>bankofcyprus.com</code>, <code>bankofcyprus.com.cy</code>, <code>eurolife.com.cy</code>, <code>gic.com.cy</code>, <code>genikesinsurance.com.cy</code>, and <code>jinius.com.cy</code>), SolWhale Labs DNS checks found <strong>zero</strong> <code>_mta-sts</code> policies, <strong>zero</strong> <code>_smtp._tls</code> (TLS-RPT) reporting records, and <strong>zero</strong> <code>default._bimi</code> brand-indicator records. Without MTA-STS, inbound SMTP transport is not locked against TLS downgrade; without BIMI, customer inboxes lack an authenticated brand emblem to distinguish genuine bank messages from phishing lures.<span class="live-tags"><span class="sev-badge sev-medium">Medium</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 1 day</span></span></li>
+<li><strong>Modernization gap:</strong> Bank of Cyprus's newer digital commerce platform <code>jinius.com.cy</code> (confirmed group-linked via the identical RedSift DMARC address) uses Azure DNS, Cloudflare CDN edge protection, and strict CAA records (<code>certadmin@platform.cy</code>). None of the five legacy core domains have CAA or DNSSEC enabled.<span class="live-tags"><span class="sev-badge sev-medium">Medium</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 1 week</span></span></li>
 </ul>
 </section>
 
+<section id="proof-captures" class="live-section">
+<h2>5. Passive Telemetry Proof Captures</h2>
+<p>Redacted summaries of passive DNS, TLS, and certificate observations recorded on <strong>28 Dec 2026 (EET)</strong>.</p>
+<div class="proof-grid">
+<div class="proof-block">
+<div class="proof-bar"><span>Proof 1 · Portal TLS Handshake Capture</span><code>28 Dec 2026 · 01:27–01:31 EET</code></div>
+<pre class="proof-term">online.bankofcyprus.com:443
+A: 62.228.230.xxx
+Observed: 01:27 EET
+TLS: handshake reset (unexpected eof)
+
+portal.eurolife.com.cy:443
+A: 62.228.230.xxx
+Observed: 01:31 EET
+TLS: handshake reset (unexpected eof)</pre>
+</div>
+<div class="proof-block">
+<div class="proof-bar"><span>Proof 2 · Default F5 Certificate Capture</span><code>28 Dec 2026 · 01:27–01:31 EET</code></div>
+<pre class="proof-term">www.gic.com.cy:443
+A: 62.228.230.xxx
+subject: O=MyCompany, L=Seattle, CN=localhost.localdomain
+certificate: self-signed F5 BIG-IP default (2024–2034)
+CT: zero active certificates recorded for *.gic.com.cy</pre>
+</div>
+<div class="proof-block">
+<div class="proof-bar"><span>Proof 3 · Unacquired Lookalike Domain Capture</span><code>28 Dec 2026 · EET</code></div>
+<pre class="proof-term">boc.com.cy
+A: 52.20.84.xxx (AWS / Atom.com)
+NS: ns1.atom.com, ns2.atom.com
+SPF: (no record)
+DMARC: (no record)
+
+www.boc.com.cy
+TLS 1.3 · Let's Encrypt (issued 25 Dec 2026)
+HTTP 302 -&gt; https://domains.atom.com/lpd/name/boc.com.cy</pre>
+</div>
+<div class="proof-block">
+<div class="proof-bar"><span>Proof 4 · Legacy Domain Email Authentication Capture</span><code>28 Dec 2026 · EET</code></div>
+<pre class="proof-term">bankofcyprus.co.uk
+A: (no record)
+NS: auth0020.ns.eu.uu.net, auth0030.ns.eu.uu.net
+SPF: (no record)
+DMARC: (no record)
+CAA: (no record)
+DNSSEC: not enabled</pre>
+</div>
+</div>
+</section>
+
 <section id="bgp-routing" class="live-section">
-<h2>4. BGP, ASN &amp; Edge Architecture</h2>
+<h2>6. BGP, ASN &amp; Edge Architecture</h2>
 <p class="live-intro">RIPE RDAP and RIPEstat routing telemetry show Bank of Cyprus operates its own Autonomous System (<code>AS24655</code>, <code>BOC-AS</code>) in Cyprus rather than fronting its core web portals behind a cloud reverse proxy.</p>
 
 <div class="live-grid-2">
@@ -393,7 +577,7 @@
 </section>
 
 <section id="ct-surface" class="live-section">
-<h2>5. Certificate Transparency &amp; External Attack-Surface Footprint</h2>
+<h2>7. Certificate Transparency &amp; External Attack-Surface Footprint</h2>
 <p class="live-intro">Passive Certificate Transparency log analysis (<code>crt.sh</code>) reveals the breadth of Bank of Cyprus's externally named infrastructure and highlights significant non-production naming leakage.</p>
 
 <div class="live-table-wrap">
@@ -453,11 +637,11 @@
 <li><strong>Mail &amp; Collaboration:</strong> <code>1mail.bankofcyprus.com</code>, <code>autodiscover.bankofcyprus.com</code>, <code>smtp365.bankofcyprus.com</code>, <code>content.email.bankofcyprus.com</code>.</li>
 </ul>
 
-<p class="live-note"><strong>Non-production naming:</strong> Certificate Transparency logs include 25+ SIT/UAT/ERP test hostnames on <code>bankofcyprus.com</code> and 3 test hostnames on <code>eurolife.com.cy</code> — exact hostnames withheld while containment remains active. Issuing externally trusted certificates for non-production SIT, UAT, and dev systems broadcasts naming conventions and backend API structures to anyone monitoring CT logs.</p>
+<p class="live-note"><strong>Non-production naming:</strong> Certificate Transparency logs include 25+ SIT/UAT/ERP test hostnames on <code>bankofcyprus.com</code> and 3 test hostnames on <code>eurolife.com.cy</code> — exact hostnames withheld while containment remains active. Issuing externally trusted certificates for non-production SIT, UAT, and dev systems broadcasts naming conventions and backend API structures to anyone monitoring CT logs.<span class="live-tags"><span class="sev-badge sev-medium">Medium</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1596.003</span> Search Open Technical Databases: Digital Certificates</span> <span class="effort-tag">Est. 1 week</span></span></p>
 </section>
 
 <section id="portal-telemetry" class="live-section">
-<h2>6. Live Passive Portal &amp; TLS Telemetry</h2>
+<h2>8. Live Passive Portal &amp; TLS Telemetry</h2>
 <p class="live-intro">External TLS and HTTP posture checks performed by SolWhale Labs tools between <code>01:27</code> and <code>01:31 EET</code> on 28 December 2026 captured the live state of key portals and their defensive header posture.</p>
 
 <div class="live-table-wrap">
@@ -475,49 +659,49 @@
 <td><code>www.bankofcyprus.com</code></td>
 <td><span class="sev sev-ok">HTTP 200</span></td>
 <td>TLS 1.3 · DigiCert/Thawte EV (exp. 5 Feb 2027)</td>
-<td>HSTS 31 days only (<code>max-age=2678400</code>, no <code>includeSubDomains</code>/<code>preload</code>); CSP allows <code>'unsafe-inline'</code> &amp; <code>'unsafe-eval'</code>; missing <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>; leaks <code>BIGipServerTEST-www.bankofcyprus.com_8151</code>; F5 <code>TS01*</code> cookies lack <code>Secure</code>/<code>HttpOnly</code>.</td>
+<td>HSTS 31 days only (<code>max-age=2678400</code>, no <code>includeSubDomains</code>/<code>preload</code>); CSP allows <code>'unsafe-inline'</code> &amp; <code>'unsafe-eval'</code>; missing <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>; leaks <code>BIGipServerTEST-www.bankofcyprus.com_8151</code>; F5 <code>TS01*</code> cookies lack <code>Secure</code>/<code>HttpOnly</code>.<span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 2 hours</span></span><span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1185</span> Browser Session Hijacking</span> <span class="effort-tag">Est. 1 day</span></span><span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1539</span> Steal Web Session Cookie</span> <span class="effort-tag">Est. 2 hours</span></span></td>
 </tr>
 <tr>
 <td><code>online.bankofcyprus.com</code></td>
 <td><span class="sev sev-crit">TLS Dropped</span></td>
 <td>Handshake reset (<code>unexpected eof</code>)</td>
-<td>Confirms 1bank Web Banking remains cut off at the edge (<code>62.228.230.245</code>) as of 01:27 EET.</td>
+<td>Confirms 1bank Web Banking remains cut off at the edge (<code>62.228.230.245</code>) as of 01:27 EET.<span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1566</span> Phishing</span> <span class="effort-tag">Est. 1 day</span></span></td>
 </tr>
 <tr>
 <td><code>portal.eurolife.com.cy</code></td>
 <td><span class="sev sev-crit">TLS Dropped</span></td>
 <td>Handshake reset (<code>unexpected eof</code>)</td>
-<td>Confirms myEurolife Portal remains cut off at the edge (<code>62.228.230.240</code>) as of 01:31 EET.</td>
+<td>Confirms myEurolife Portal remains cut off at the edge (<code>62.228.230.240</code>) as of 01:31 EET.<span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1566</span> Phishing</span> <span class="effort-tag">Est. 1 day</span></span></td>
 </tr>
 <tr>
 <td><code>www.eurolife.com.cy</code></td>
 <td><span class="sev sev-ok">HTTP 200</span></td>
 <td>TLS 1.3 · Thawte RSA CA G1 (exp. 19 May 2027)</td>
-<td>HSTS 31 days only; <strong>zero</strong> CSP, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, or <code>Permissions-Policy</code>; leaks <code>BIGipServerGROUP_WebServers</code>; F5 <code>TS01*</code> cookies lack <code>Secure</code>/<code>HttpOnly</code>.</td>
+<td>HSTS 31 days only; <strong>zero</strong> CSP, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, or <code>Permissions-Policy</code>; leaks <code>BIGipServerGROUP_WebServers</code>; F5 <code>TS01*</code> cookies lack <code>Secure</code>/<code>HttpOnly</code>.<span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1185</span> Browser Session Hijacking</span> <span class="effort-tag">Est. 1 day</span></span><span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 2 hours</span></span><span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1539</span> Steal Web Session Cookie</span> <span class="effort-tag">Est. 2 hours</span></span></td>
 </tr>
 <tr>
 <td><code>www.genikesinsurance.com.cy</code></td>
 <td><span class="sev sev-ok">HTTP 200</span></td>
 <td>TLS 1.3 · Valid CA cert</td>
-<td>HSTS 31 days only; same relaxed CSP (<code>'unsafe-inline'</code>, <code>'unsafe-eval'</code>); missing <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>; leaks <code>BIGipServerPool_GennikesInsurance</code>; insecure <code>TS01*</code> cookies.</td>
+<td>HSTS 31 days only; same relaxed CSP (<code>'unsafe-inline'</code>, <code>'unsafe-eval'</code>); missing <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code>, <code>Permissions-Policy</code>; leaks <code>BIGipServerPool_GennikesInsurance</code>; insecure <code>TS01*</code> cookies.<span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 2 hours</span></span><span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1185</span> Browser Session Hijacking</span> <span class="effort-tag">Est. 1 day</span></span><span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1539</span> Steal Web Session Cookie</span> <span class="effort-tag">Est. 2 hours</span></span></td>
 </tr>
 <tr>
 <td><code>www.gic.com.cy</code></td>
 <td><span class="sev sev-crit">TLS Error</span></td>
 <td>Self-signed F5 default (<code>O=MyCompany, L=Seattle, CN=localhost.localdomain</code>, 2024–2034)</td>
-<td>Factory-default F5 BIG-IP certificate served on live IP <code>62.228.230.243</code>; browsers block access with a certificate-authority warning.</td>
+<td>Factory-default F5 BIG-IP certificate served on live IP <code>62.228.230.243</code>; browsers block access with a certificate-authority warning.<span class="live-tags"><span class="sev-badge sev-critical">Critical</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 2 hours</span></span></td>
 </tr>
 <tr>
 <td><code>www.bankofcyprus.com.cy</code></td>
 <td><span class="sev sev-ok">HTTP 302</span></td>
 <td>TLS 1.3 · DigiCert/Thawte EV (exp. 18 Mar 2027)</td>
-<td>Redirects to <code>https://www.bankofcyprus.com</code>; explicitly exposes <code>Server: BigIP</code>.</td>
+<td>Redirects to <code>https://www.bankofcyprus.com</code>; explicitly exposes <code>Server: BigIP</code>.<span class="live-tags"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1539</span> Steal Web Session Cookie</span> <span class="effort-tag">Est. 2 hours</span></span></td>
 </tr>
 <tr>
 <td><code>www.boc.com.cy</code></td>
 <td><span class="sev sev-high">HTTP 302</span></td>
 <td>TLS 1.3 · Let's Encrypt (issued 25 Dec 2026)</td>
-<td>Redirects to <code>https://domains.atom.com/lpd/name/boc.com.cy</code> (third-party domain marketplace listing).</td>
+<td>Redirects to <code>https://domains.atom.com/lpd/name/boc.com.cy</code> (third-party domain marketplace listing).<span class="live-tags"><span class="sev-badge sev-critical">Critical</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1583.001</span> Acquire Infrastructure: Domains</span> <span class="effort-tag">Est. 1 week</span></span></td>
 </tr>
 </tbody>
 </table>
@@ -525,7 +709,7 @@
 
 <h3>Standard Well-Known Metadata &amp; Platform Fingerprint</h3>
 <ul>
-<li><strong>Missing RFC 9116 <code>/.well-known/security.txt</code>:</strong> Requesting <code>https://www.bankofcyprus.com/.well-known/security.txt</code> returns a 253 KB Greek HTML soft-200 page rather than a plain-text security disclosure contact, leaving external researchers without a standardized vulnerability reporting channel.</li>
+<li><strong>Missing RFC 9116 <code>/.well-known/security.txt</code>:</strong> Requesting <code>https://www.bankofcyprus.com/.well-known/security.txt</code> returns a 253 KB Greek HTML soft-200 page rather than a plain-text security disclosure contact, leaving external researchers without a standardized vulnerability reporting channel.<span class="live-tags"><span class="sev-badge sev-low">Low</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1590</span> Gather Victim Network Information</span> <span class="effort-tag">Est. 30 minutes</span></span></li>
 <li><strong><code>/robots.txt</code> CMS fingerprint:</strong> <code>https://www.bankofcyprus.com/robots.txt</code> returns HTTP 200 with <code>Disallow: /episerver</code> and <code>Sitemap: https://www.bankofcyprus.com/sitemap.xml</code>, confirming the corporate web estate runs on <strong>Optimizely / Episerver CMS</strong> over ASP.NET (<code>ASP.NET_SessionId</code>).</li>
 </ul>
 
@@ -533,7 +717,7 @@
 </section>
 
 <section id="phishing-risk" class="live-section">
-<h2>7. Phishing, Impersonation &amp; Customer Protection</h2>
+<h2>9. Phishing, Impersonation &amp; Customer Protection</h2>
 <p class="live-intro">Major banking disruptions immediately trigger opportunistic phishing waves. Attackers exploit customer urgency with SMS, WhatsApp, and email lures claiming "your 1bank account is locked" or offering "emergency web banking access." With short-form <code>boc.com.cy</code> listed for sale and zero SPF/DMARC on legacy <code>bankofcyprus.co.uk</code>, lookalike impersonation risk is heightened right now.</p>
 
 <p><strong>Lookalike domain watch:</strong> Direct domain checks already flag high-risk short-form <code>boc.com.cy</code> (fresh Let's Encrypt certificate issued 25 Dec 2026; listed for sale on Atom.com with zero SPF/DMARC) and legacy <code>bankofcyprus.co.uk</code> (active nameservers, zero SPF/DMARC). Broader wildcard lookalike queries against <code>crt.sh</code> timed out during this pass and will be re-checked on subsequent updates. The Atom.com marketplace listing is not evidence of malicious activity by the current domain holder; the exposure is that an unacquired short-form domain with no SPF or DMARC could be acquired and weaponized for phishing.</p>
@@ -551,62 +735,65 @@
 </section>
 
 <section id="remediation" class="live-section">
-<h2>8. Prioritized Defensive Remediation Roadmap</h2>
+<h2>10. Prioritized Defensive Remediation Roadmap</h2>
 <p class="live-intro">Based strictly on the external gaps flagged by SolWhale Labs tools, below is a ranked hardening plan applicable to Bank of Cyprus's external perimeter and any financial organization running similar F5/hybrid estates.</p>
 
-<div class="live-table-wrap">
-<table class="live-table">
-<thead>
-<tr>
-<th>Priority</th>
-<th>External Gap Observed</th>
-<th>Concrete Defensive Fix</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td><span class="sev sev-crit">Critical</span></td>
-<td><code>www.gic.com.cy</code> serves factory-default F5 self-signed cert (<code>O=MyCompany / localhost.localdomain</code>)</td>
-<td>Bind a valid CA-issued TLS certificate to the <code>www.gic.com.cy</code> virtual server or cleanly decommission its listener and redirect to <code>www.genikesinsurance.com.cy</code>.</td>
-</tr>
-<tr>
-<td><span class="sev sev-crit">Critical</span></td>
-<td><code>boc.com.cy</code> listed for sale on Atom.com; <code>bankofcyprus.co.uk</code> has zero SPF/DMARC</td>
-<td>Acquire/park high-risk brand domains defensively and publish null email records (<code>v=spf1 -all</code> and <code>v=DMARC1; p=reject;</code>) on every non-sending legacy domain.</td>
-</tr>
-<tr>
-<td><span class="sev sev-high">High</span></td>
-<td>F5 pool-name leakage (<code>BIGipServerTEST-www.bankofcyprus.com_8151</code>, <code>BIGipServerPool_GennikesInsurance</code>) &amp; unprotected <code>TS01*</code> cookies</td>
-<td>Switch F5 persistence profiles to opaque/encrypted cookie names, strip <code>Server: BigIP</code>, and enforce <code>Secure; HttpOnly; SameSite=Lax</code> on all ASM <code>TS01*</code> cookies.</td>
-</tr>
-<tr>
-<td><span class="sev sev-high">High</span></td>
-<td>Missing CSP &amp; clickjacking headers on <code>www.eurolife.com.cy</code>; relaxed <code>unsafe-inline</code>/<code>unsafe-eval</code> CSP on <code>www.bankofcyprus.com</code></td>
-<td>Deploy strict nonce/hash-based CSP, <code>X-Frame-Options: SAMEORIGIN</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, and <code>Permissions-Policy</code> uniformly at the edge.</td>
-</tr>
-<tr>
-<td><span class="sev sev-high">High</span></td>
-<td>Short 31-day HSTS (<code>max-age=2678400</code>) without <code>includeSubDomains</code> or <code>preload</code></td>
-<td>Extend HSTS across all banking and insurance hosts to <code>Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</code>.</td>
-</tr>
-<tr>
-<td><span class="sev sev-med">Medium</span></td>
-<td>Zero CAA and zero DNSSEC across all five legacy core domains</td>
-<td>Replicate <code>jinius.com.cy</code>'s CAA policy (restricting issuance to DigiCert with <code>iodef</code> reporting) and sign zones with DNSSEC across <code>ns1/ns2.bankofcyprus.com</code> and <code>ns2.cytanet.com.cy</code>.</td>
-</tr>
-<tr>
-<td><span class="sev sev-med">Medium</span></td>
-<td>25+ SIT/UAT/test/dev hostnames broadcast in external CT logs</td>
-<td>Move non-production test, SIT, and UAT services onto an enterprise certificate authority so non-production topology and naming are never logged externally.</td>
-</tr>
-</tbody>
-</table>
-</div>
+<ul class="rem-list">
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-critical">Critical</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 2 hours</span> <strong>Replace the default certificate on <code>www.gic.com.cy</code></strong></div>
+<p>Bind a valid CA-issued TLS certificate to the <code>www.gic.com.cy</code> virtual server or cleanly decommission its listener and redirect to <code>www.genikesinsurance.com.cy</code>.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-critical">Critical</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1583.001</span> Acquire Infrastructure: Domains</span> <span class="effort-tag">Est. 1 week</span> <strong>Acquire and lock down <code>boc.com.cy</code></strong></div>
+<p>Acquire/park high-risk brand domains defensively and publish null email records (<code>v=spf1 -all</code> and <code>v=DMARC1; p=reject;</code>) on every non-sending legacy domain.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-critical">Critical</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1566.002</span> Phishing: Spearphishing Link</span> <span class="effort-tag">Est. 30 minutes</span> <strong>Block email spoofing on <code>bankofcyprus.co.uk</code></strong></div>
+<p>Publish <code>v=spf1 -all</code> and <code>v=DMARC1; p=reject;</code> for <code>bankofcyprus.co.uk</code> after confirming it sends no legitimate mail.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1566</span> Phishing</span> <span class="effort-tag">Est. 1 day</span> <strong>Restore suspended portals through official channels</strong></div>
+<p>Restore 1bank Web Banking and myEurolife Portal only after security checks complete, and announce restoration through official bank channels.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1539</span> Steal Web Session Cookie</span> <span class="effort-tag">Est. 2 hours</span> <strong>Hide F5 pool names and protect WAF cookies</strong></div>
+<p>Switch F5 persistence profiles to opaque/encrypted cookie names, strip <code>Server: BigIP</code>, and enforce <code>Secure; HttpOnly; SameSite=Lax</code> on all ASM <code>TS01*</code> cookies.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1185</span> Browser Session Hijacking</span> <span class="effort-tag">Est. 1 day</span> <strong>Tighten browser security headers</strong></div>
+<p>Deploy strict nonce/hash-based CSP, <code>X-Frame-Options: SAMEORIGIN</code>, <code>X-Content-Type-Options: nosniff</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, and <code>Permissions-Policy</code> uniformly at the edge.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-high">High</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 2 hours</span> <strong>Extend HSTS across group hosts</strong></div>
+<p>Extend HSTS across all banking and insurance hosts to <code>Strict-Transport-Security: max-age=31536000; includeSubDomains; preload</code>.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-medium">Medium</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 1 week</span> <strong>Enable CAA and DNSSEC</strong></div>
+<p>Replicate <code>jinius.com.cy</code>'s CAA policy (restricting issuance to DigiCert with <code>iodef</code> reporting) and sign zones with DNSSEC across <code>ns1/ns2.bankofcyprus.com</code> and <code>ns2.cytanet.com.cy</code>.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-medium">Medium</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1596.003</span> Search Open Technical Databases: Digital Certificates</span> <span class="effort-tag">Est. 1 week</span> <strong>Reduce non-production exposure in certificate logs</strong></div>
+<p>Move non-production test, SIT, and UAT services onto an enterprise certificate authority so non-production topology and naming are never logged externally.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-medium">Medium</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</span> <span class="effort-tag">Est. 1 day</span> <strong>Deploy email transport and brand authentication</strong></div>
+<p>Publish <code>_mta-sts</code> + <code>_smtp._tls</code> records to enforce inbound SMTP TLS and deploy <code>default._bimi</code> with VMC for visual brand authentication in customer inboxes.</p>
+</li>
+<li class="rem-item">
+<div class="rem-head"><span class="sev-badge sev-low">Low</span> <span class="cvss-tag">N/A (policy/config)</span> <span><span class="mitre-tag">T1590</span> Gather Victim Network Information</span> <span class="effort-tag">Est. 30 minutes</span> <strong>Publish a security contact file</strong></div>
+<p>Host a plain-text <code>/.well-known/security.txt</code> contact file.</p>
+</li>
+</ul>
 </section>
 
 <section id="update-log" class="live-section">
-<h2>9. Live Update Log</h2>
+<h2>11. Live Update Log</h2>
 <ol class="live-log">
+<li>
+<time datetime="2026-12-28T02:05:00+02:00">28 Dec 2026 · 02:05 EET</time>
+<h3>Enterprise Upgrade: Board Executive Summary, Interactive Charts, MITRE ATT&amp;CK &amp; Proof Captures</h3>
+<p>Added the Board-Level Executive Summary, interactive Pillar/Severity/Trend SVG charts, Prioritized Risk Register with Severity badges, CVSS notation, MITRE ATT&amp;CK mappings, estimated remediation effort, and timestamped redacted passive DNS/TLS/certificate captures. Posture score remains <strong>51 / 100 · Partial Hardening</strong>.</p>
+</li>
 <li>
 <time datetime="2026-12-28T01:45:00+02:00">28 Dec 2026 · 01:45 EET</time>
 <h3>External Perimeter Posture Score Added (51 / 100)</h3>
@@ -643,6 +830,7 @@
 <footer class="sw-footer">
 <p>© 2026 SolWhale Labs.</p>
 </footer>
+<script src="/assets/reports-enterprise.js?v=1" defer></script>
 <script src="/assets/sw-register.js?v=1" defer></script>
 </body>
 </html>

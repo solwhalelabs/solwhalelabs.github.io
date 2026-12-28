@@ -33,7 +33,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/overhaul.css?v=2">
-<link rel="stylesheet" href="/assets/reports-live.css?v=20261228d">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228f">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
@@ -44,37 +44,34 @@
 <main id="main" class="sw-main sw-test">
 <section class="sw-hero live-hero" aria-labelledby="hub-title">
 <h1 id="hub-title">Live Investigations</h1>
-<p class="sw-sub">When major cyber incidents break, we investigate them with SolWhale Labs external security tools — tracking confirmed incident developments, mapping exposed infrastructure, and pinpointing preventable security gaps.</p>
+<p class="sw-sub">Major cyber incidents, tracked live.</p>
 </section>
 
-<section class="live-section" aria-label="Active cases">
-<article class="sw-result live-hub-card">
-<a href="/reports/rogers-communications-2026-12-27/">
-<span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span>
-<span class="posture-pill">Posture Score <strong>48 / 100</strong> · Partial Hardening</span>
-<h2 class="live-hub-title">Rogers Communications — 27 Dec 2026 Data Breach</h2>
-<p class="sw-result-detail">Full threat-intelligence dossier: confirmed breach timeline across ON/NB/NL internet &amp; TV subscribers, 7-domain DNS/DMARC matrix showing monitor-only <code>p=none</code> across 5 core brands during active phishing warnings, apex TLS chain gap (code 21), RIPEstat BGP/RPKI checks, 529-host CertSpotter CT footprint, and remediation roadmap. Last updated 28 Dec 2026, 02:05 EET.</p>
-<span class="live-hub-more">Open live dossier →</span>
+<section class="live-section report-card-list" aria-label="Active cases">
+<article class="report-card-item">
+<a class="report-card" href="/reports/rogers-communications-2026-12-27/">
+<span class="report-card-top"><span class="report-card-status"><span class="live-dot" aria-hidden="true"></span>LIVE · OPEN</span><span class="report-card-score report-card-score-low" title="Partial Hardening"><span class="report-card-score-dot" aria-hidden="true"></span><span class="report-card-sr">Posture score </span>48/100</span></span>
+<h2 class="report-card-title">Rogers Communications</h2>
+<p class="report-card-summary">Customer data breach — DMARC p=none across 5 brands &amp; apex TLS chain gap.</p>
+<span class="report-card-bottom"><time datetime="2026-12-28T02:05:00+02:00">28 Dec · 02:05 EET</time><span class="report-card-cta">View dossier <span aria-hidden="true">→</span></span></span>
 </a>
 </article>
 
-<article class="sw-result live-hub-card">
-<a href="/reports/coinbase-2026-12-25/">
-<span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span>
-<span class="posture-pill">Posture Score <strong>72 / 100</strong> · Moderate Hardening</span>
-<h2 class="live-hub-title">Coinbase — 25 Dec 2026 ~$86M Christmas Day Exploit</h2>
-<p class="sw-result-detail">Full threat-intelligence dossier: on-chain timeline of 43–44 wallets withdrawing ~$85.6M–$87.5M across Ethereum, Base, Arbitrum &amp; Optimism, 5-domain DNS/DMARC/CAA/DNSSEC matrix, Cloudflare AS13335 BGP/RPKI validation, 145-host CT footprint, expired RFC 9116 <code>security.txt</code> (Jun 2024), and perimeter hardening roadmap. Last updated 28 Dec 2026, 02:05 EET.</p>
-<span class="live-hub-more">Open live dossier →</span>
+<article class="report-card-item">
+<a class="report-card" href="/reports/coinbase-2026-12-25/">
+<span class="report-card-top"><span class="report-card-status"><span class="live-dot" aria-hidden="true"></span>LIVE · OPEN</span><span class="report-card-score report-card-score-mid" title="Moderate Hardening"><span class="report-card-score-dot" aria-hidden="true"></span><span class="report-card-sr">Posture score </span>72/100</span></span>
+<h2 class="report-card-title">Coinbase</h2>
+<p class="report-card-summary">~$86M deposit-bug exploit — expired security.txt &amp; coinbase.com DNSSEC off.</p>
+<span class="report-card-bottom"><time datetime="2026-12-28T02:05:00+02:00">28 Dec · 02:05 EET</time><span class="report-card-cta">View dossier <span aria-hidden="true">→</span></span></span>
 </a>
 </article>
 
-<article class="sw-result live-hub-card">
-<a href="/reports/bank-of-cyprus-2026-12-27/">
-<span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span>
-<span class="posture-pill">Posture Score <strong>51 / 100</strong> · Partial Hardening</span>
-<h2 class="live-hub-title">Bank of Cyprus — 27 Dec 2026 Disruption</h2>
-<p class="sw-result-detail">Full threat-intelligence dossier: press &amp; official timeline, 9-domain DNS/DMARC/MTA-STS/BIMI/CAA/DNSSEC matrix, AS24655 BGP &amp; RPKI ROA analysis, 149-hostname Certificate Transparency footprint, live TLS telemetry confirming 1bank Web Banking &amp; myEurolife Portal remain offline, and a prioritized defensive remediation roadmap. Last updated 28 Dec 2026, 01:45 EET.</p>
-<span class="live-hub-more">Open live dossier →</span>
+<article class="report-card-item">
+<a class="report-card" href="/reports/bank-of-cyprus-2026-12-27/">
+<span class="report-card-top"><span class="report-card-status"><span class="live-dot" aria-hidden="true"></span>LIVE · OPEN</span><span class="report-card-score report-card-score-low" title="Partial Hardening"><span class="report-card-score-dot" aria-hidden="true"></span><span class="report-card-sr">Posture score </span>51/100</span></span>
+<h2 class="report-card-title">Bank of Cyprus</h2>
+<p class="report-card-summary">Precautionary service suspension — TLS outages, unacquired lookalike &amp; zero DNSSEC.</p>
+<span class="report-card-bottom"><time datetime="2026-12-28T02:05:00+02:00">28 Dec · 02:05 EET</time><span class="report-card-cta">View dossier <span aria-hidden="true">→</span></span></span>
 </a>
 </article>
 </section>
