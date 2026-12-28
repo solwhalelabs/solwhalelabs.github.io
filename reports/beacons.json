@@ -1,5 +1,19 @@
 [
   {
+    "id": "dataiku-2026-12-28",
+    "org": "Dataiku",
+    "city": "Paris",
+    "country": "France",
+    "lat": 48.8566,
+    "lon": 2.3522,
+    "score": 64,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T16:55:00+02:00",
+    "url": "/reports/dataiku-2026-12-28/",
+    "summary": "Unauthorized access to some Dataiku Cloud customer environments on 18 Dec — DMARC p=none & CSP report-only."
+  },
+  {
     "id": "krakow-city-hall-2026-12-28",
     "org": "Krakow City Hall",
     "city": "Krakow",

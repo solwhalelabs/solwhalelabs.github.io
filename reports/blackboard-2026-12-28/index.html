@@ -449,6 +449,8 @@ blackboard-login.com, blackboard-sso.com: NXDOMAIN</pre></details></div></td></t
 <tr><td>28 Dec 2026, 11:04 EET (04:04 ET)</td><td>SecurityWeek reports the breach and global outage, nearly 1,000 institutions in more than 70 countries using the LMS, and no known group claiming the intrusion.</td><td>SecurityWeek</td></tr>
 <tr><td>28 Dec 2026, 12:14–12:18 EET (10:14–10:18 UTC)</td><td>SolWhale Labs baseline passive checks. <code>www.blackboard.com</code> returned HTTP 200.</td><td>SolWhale Labs passive telemetry</td></tr>
 <tr><td>28 Dec 2026, 12:22 EET</td><td>Live dossier opened with a baseline SolWhale Score of 84 / 100, Grade B.</td><td>SolWhale Labs</td></tr>
+<tr><td>28 Dec 2026, 15:35 EET (08:35 EST)</td><td>Status page: all Blackboard LMS instances have been restored across all environments, except for the small number of customers impacted and notified regarding the recent security incident.</td><td>Blackboard status page</td></tr>
+<tr><td>28 Dec 2026, 16:43 EET (14:43 UTC)</td><td>SolWhale Labs passive re-check. No tracked external configuration change was confirmed. SolWhale Score unchanged at 84 / 100.</td><td>SolWhale Labs passive telemetry</td></tr>
 </tbody></table></div>
 </section>
 
@@ -549,7 +551,7 @@ CertSpotter blackboard.com sample: 100 issuances, 104 distinct names, validity s
 <p>The chart shows recorded scores only. Editorial updates to this dossier do not create new score measurements.</p>
 <p>28 Dec 2026, 12:22 EET · Baseline SolWhale Score recorded: 84 / 100 · Grade B.</p>
 <h3>Remediation Progress</h3>
-<p>Current status: Baseline Active — tracking live. 0 of 7 issues have a confirmed fix. Score delta: 0. Service restoration is tracked separately from configuration fixes. When a later check confirms a fix, this dossier will mark the issue resolved and recalculate the affected pillar.</p>
+<p>Current status: Baseline Active — tracking live. 0 of 7 issues have a confirmed fix. Score delta: 0. Service restoration reported by Blackboard at 15:35 EET is tracked separately from configuration fixes. Service restoration is tracked separately from configuration fixes. When a later check confirms a fix, this dossier will mark the issue resolved and recalculate the affected pillar.</p>
 <div class="live-table-wrap"><table class="live-table"><thead><tr><th>Issue</th><th>Severity</th><th>Status</th></tr></thead><tbody>
 <tr><td>Content-Security-Policy allows inline scripts and <code>eval</code></td><td>Medium</td><td>Open at baseline</td></tr>
 <tr><td>Certificate name mismatch on <code>blackboardlearn.com</code></td><td>Low</td><td>Open at baseline</td></tr>
@@ -560,7 +562,7 @@ CertSpotter blackboard.com sample: 100 issuances, 104 distinct names, validity s
 <tr><td>Similar names parked on third-party marketplaces</td><td>Low</td><td>Open at baseline</td></tr>
 </tbody></table></div>
 <h3 id="configuration-log">Configuration Change Log</h3>
-<p>Baseline recorded 28 Dec 2026, 12:14–12:18 EET (10:14–10:18 UTC). No later passive re-check has been recorded, so no configuration change is logged.</p>
+<p>Baseline recorded 28 Dec 2026, 12:14–12:18 EET (10:14–10:18 UTC). Passive re-check at 28 Dec 2026, 16:43 EET (14:43 UTC): no configuration change observed on the checked DNS, TLS and HTTPS responses. Score delta: 0.</p>
 </section>
 
 <section id="benchmarking" class="live-section ix">
@@ -633,6 +635,8 @@ CertSpotter blackboard.com sample: 100 issuances, 104 distinct names, validity s
 
 <section id="update-log" class="live-section">
 <h2>9. Live Update Log</h2>
+<p><strong>28 Dec 2026, 16:45 EET · Status update recorded · SolWhale Score unchanged at 84 / 100</strong></p>
+<p>Blackboard's status page, in an update posted at 08:35 EST on 28 December (15:35 EET), says all Blackboard LMS instances have been restored across all environments except for the small number of customers impacted and notified regarding the recent security incident. This status change was not recorded in the previous hourly run. A passive re-check at 16:43 EET (14:43 UTC) found DMARC on <code>blackboard.com</code> still <code>p=reject; sp=reject</code>, SPF still ending in <code>-all</code>, DNSSEC still signed, and <code>www.blackboard.com</code> still returning HTTP 200 with HSTS and a Content-Security-Policy that still allows <code>'unsafe-inline'</code> and <code>'unsafe-eval'</code> in <code>script-src</code>. The certificate presented for <code>www.blackboardlearn.com</code> still names <code>*.blackboardanalytics.com</code> and does not name <code>blackboardlearn.com</code>. No tracked configuration issue was confirmed fixed. SolWhale Score remains 84 / 100 · Grade B. Score delta: 0.</p>
 <p><strong>28 Dec 2026, 12:22 EET · Live Dossier Opened · SolWhale Score 84 / 100</strong></p>
 <p>Opened the Blackboard live investigation from Blackboard's status page and CEO letter, with coverage from SecurityWeek, plus DNS and email-authentication checks, RDAP, RIPEstat routing and RPKI, Certificate Transparency samples, lookalike checks, and single low-rate HTTPS, HTTP and TLS connections. Baseline score: 84 / 100 · Strong Hardening · Grade B. Blackboard's latest status update, posted at 02:00 EET on 28 December, said restoration had begun for most customers.</p>
 </section>
