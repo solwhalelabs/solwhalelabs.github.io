@@ -998,125 +998,27 @@ a.swu-btn-secondary:visited {
   font-size: 24px;
   line-height: 1.2;
   letter-spacing: -0.02em;
-  color: #F8FAFC;
-}
-.swp-section-sub {
-  margin: 0 0 20px;
-  font-size: 14.5px;
-  line-height: 1.55;
-  color: var(--swu-text-muted);
-  max-width: 64ch;
-}
-.swp-grid-3 {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
-}
-.swp-grid-2 {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
-}
-.swp-grid-4 {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
-}
-@media (max-width: 960px) {
-  .swp-grid-3, .swp-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-}
-@media (max-width: 640px) {
-  .swp-grid-2, .swp-grid-3, .swp-grid-4 { grid-template-columns: 1fr; }
-}
-.swp-card {
-  display: flex;
-  flex-direction: column;
-  padding: 22px;
-  background: var(--swu-surface);
-  border: 1px solid var(--swu-border);
-  border-radius: 16px;
-}
-.swp-card.is-featured {
-  border-color: rgba(34, 211, 238, 0.48);
-  background: linear-gradient(180deg, rgba(34, 211, 238, 0.05) 0%, var(--swu-surface) 100%);
-}
-.swp-badge {
-  display: inline-block;
-  align-self: flex-start;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--swu-accent);
-  background: rgba(34, 211, 238, 0.10);
-  border: 1px solid rgba(34, 211, 238, 0.28);
-  padding: 3px 9px;
-  border-radius: 999px;
-  margin-bottom: 12px;
-}
-.swp-card h3 {
-  margin: 0 0 8px;
-  font-size: 18px;
-  color: #F8FAFC;
-  letter-spacing: -0.015em;
-}
-.swp-price {
-  margin: 4px 0 12px;
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  color: #F8FAFC;
-}
-.swp-price small {
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--swu-text-muted);
-}
-.swp-card p {
-  margin: 0 0 14px;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--swu-text-muted);
-}
-.swp-list {
-  margin: 0 0 20px;
+/* Ensure zero browser default body margin and crisp 1-row mobile header at 390px & 320px */
+html, body {
+  margin: 0;
   padding: 0;
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  flex: 1;
 }
-.swp-list li {
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: #CBD5E1;
-  padding-left: 18px;
-  position: relative;
-}
-.swp-list li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 7px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--swu-accent);
-}
-.swp-card-link {
-  margin-top: auto;
-  font-size: 13.5px;
-  font-weight: 600;
-  color: var(--swu-accent);
-  text-decoration: none;
-}
-.swp-card-link:hover {
-  color: #FFFFFF;
-}
-.swp-note {
-  margin-top: 14px;
-  font-size: 12.5px;
-  color: var(--swu-text-dim);
-  line-height: 1.5;
+@media (max-width: 460px) {
+  html body header.swu-header .swu-header-inner {
+    padding: 10px 12px !important;
+    gap: 6px !important;
+  }
+  html body header.swu-header a.swu-brand img.osa-lockup {
+    width: 112px !important;
+    height: auto !important;
+  }
+  html body header.swu-header .swu-nav {
+    gap: 4px !important;
+  }
+  html body header.swu-header a.swu-pill,
+  html body header.swu-header a.swu-pill:visited {
+    padding: 0 9px !important;
+    min-height: 30px !important;
+    font-size: 11.5px !important;
+  }
 }
