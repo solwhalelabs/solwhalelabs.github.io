@@ -22,14 +22,25 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/home.png">
 <meta name="twitter:image:alt" content="SolWhale Labs — Live Cyberattack Investigations &amp; Threat Intelligence">
+<link rel="stylesheet" href="/assets/unified.css?v=20261228u1">
 </head>
-<body>
-<header>
-  <a class="osa-brand osa-agent-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-light-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
-    <h1>SolWhale Token Check Agent <span class="tag">open source &middot; read-only</span></h1>
+<body class="swu-agent-check">
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/tools/">Tools</a>
+      <a class="swu-pill" href="/contact/">Contact</a>
+      <a class="swu-pill swu-pill-primary hv4-signin" href="/login/">Sign in</a>
+    </nav>
+  </div>
+</header>
+<section class="agent-hero">
+  <h1>SolWhale Token Check Agent <span class="tag">open source &middot; read-only</span></h1>
   <p class="lead">Paste a Solana token mint address. This page reads openly accessible on-chain data from an RPC node and lists <strong>facts and flags</strong>, each with a severity (<code>high</code>, <code>warn</code>, <code>info</code>). It gives no rating and no verdict.</p>
   <p class="banner">This tool reports facts read from openly accessible on-chain data at one moment in time. A report with no high or warn flags does not mean a token has no risk, and a flag does not mean a token is a scam. It is not a security review, and it gives no rating and no verdict.</p>
-</header>
+</section>
 
 <main>
   <section class="card" aria-labelledby="check-h">

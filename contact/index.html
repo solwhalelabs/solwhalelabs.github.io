@@ -36,24 +36,20 @@
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 <link rel="stylesheet" href="/assets/contact.css?v=20261228contact1">
 <script src="/assets/contact.js?v=20261228contact1" defer></script>
+<link rel="stylesheet" href="/assets/unified.css?v=20261228u1">
 </head>
 <body class="contact-page">
 <a class="skip" href="#main">Skip to content</a>
 <!-- swl:header:start -->
-<header class="site-header" id="top">
-  <div class="wrap header-inner">
-    <a class="brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
-    <nav class="site-nav" id="site-nav" aria-label="Main">
-      <ul class="nav-groups nav-lanes">
-        <li><a class="nav-link" href="/security/">Security</a></li>
-        <li><a class="nav-link" href="/tools/">Tools</a></li>
-        <li><a class="nav-link" href="/reports/">Reports</a></li>
-        <li><a class="nav-link" href="/contact/" aria-current="page">Contact</a></li>
-      </ul>
-      <a class="btn btn-primary nav-sheet-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/tools/">Tools</a>
+      <a class="swu-pill" href="/contact/" aria-current="page">Contact</a>
+      <a class="swu-pill swu-pill-primary hv4-signin" href="/login/">Sign in</a>
     </nav>
-    <a class="btn btn-primary nav-cta" href="mailto:hello@solwhalelabs.com">Get a quote</a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg class="ico i-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg><svg class="ico i-close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
 <script src="/assets/nav.js"></script>
@@ -67,9 +63,9 @@
       <div class="contact-hero-row">
         <h1 id="contact-title">How can we<br class="contact-desktop-break"> help you?</h1>
         <div class="contact-intro">
-          <p>Connect directly with the team behind SolWhale Labs. Choose a department or open a ticket, and we'll take it from there.</p>
+          <p>Connect directly with the team behind SolWhale Labs. Choose a department below or send us a message, and we'll take it from there.</p>
           <div class="contact-hero-actions">
-            <a class="contact-primary" href="#open-ticket">Open a Ticket <span aria-hidden="true">→</span></a>
+            <a class="contact-primary" href="#open-ticket">Send a message <span aria-hidden="true">→</span></a>
             <span class="contact-reply"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg>We aim to reply within 1 business day.</span>
           </div>
         </div>
@@ -84,42 +80,42 @@
         <h2 id="contact-support-title"><a class="contact-select" href="#open-ticket" data-select-department="support">Customer Support</a></h2>
         <p>SolWhale Android, SolWhale Browser, orders &amp; account help</p>
         <a class="contact-email-link" href="mailto:support@solwhalelabs.com"><span>support@solwhalelabs.com</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-        <a class="contact-card-action" href="#open-ticket" data-select-department="support" aria-label="Open a ticket with Customer Support">Open a ticket <span aria-hidden="true">→</span></a>
+        <a class="contact-card-action" href="#open-ticket" data-select-department="support" aria-label="Select Customer Support">Select <span aria-hidden="true">→</span></a>
       </article>
       <article class="contact-card" id="business" data-department="business" aria-labelledby="contact-business-title">
         <div class="contact-card-top"><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 12h18M11 12v2h2v-2"/></svg></span><span class="contact-index" aria-hidden="true">02</span></div>
         <h2 id="contact-business-title"><a class="contact-select" href="#open-ticket" data-select-department="business">Business &amp; Enterprise</a></h2>
         <p>Enterprise Monitoring, custom briefings &amp; commercial inquiries</p>
         <a class="contact-email-link" href="mailto:business@solwhalelabs.com"><span>business@solwhalelabs.com</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-        <a class="contact-card-action" href="#open-ticket" data-select-department="business" aria-label="Open a ticket with Business &amp; Enterprise">Open a ticket <span aria-hidden="true">→</span></a>
+        <a class="contact-card-action" href="#open-ticket" data-select-department="business" aria-label="Select Business &amp; Enterprise">Select <span aria-hidden="true">→</span></a>
       </article>
       <article class="contact-card" id="legal" data-department="legal" aria-labelledby="contact-legal-title">
         <div class="contact-card-top"><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3 4.5 6v5.5c0 4.7 3.1 7.8 7.5 9.5 4.4-1.7 7.5-4.8 7.5-9.5V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.3-4.4"/></svg></span><span class="contact-index" aria-hidden="true">03</span></div>
         <h2 id="contact-legal-title"><a class="contact-select" href="#open-ticket" data-select-department="legal">Legal &amp; Compliance</a></h2>
         <p>Legal notices, data-protection requests &amp; compliance inquiries</p>
         <a class="contact-email-link" href="mailto:legal@solwhalelabs.com"><span>legal@solwhalelabs.com</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-        <a class="contact-card-action" href="#open-ticket" data-select-department="legal" aria-label="Open a ticket with Legal &amp; Compliance">Open a ticket <span aria-hidden="true">→</span></a>
+        <a class="contact-card-action" href="#open-ticket" data-select-department="legal" aria-label="Select Legal &amp; Compliance">Select <span aria-hidden="true">→</span></a>
       </article>
       <article class="contact-card" id="press" data-department="press" aria-labelledby="contact-press-title">
         <div class="contact-card-top"><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h13v14H6a2 2 0 0 1-2-2V5Z"/><path d="M17 9h3v8a2 2 0 0 1-2 2h-1M7.5 9h6M7.5 12.5h6M7.5 16h4"/></svg></span><span class="contact-index" aria-hidden="true">04</span></div>
         <h2 id="contact-press-title"><a class="contact-select" href="#open-ticket" data-select-department="press">Press &amp; Media</a></h2>
         <p>Journalists, interviews &amp; cyberattack dossier citations</p>
         <a class="contact-email-link" href="mailto:press@solwhalelabs.com"><span>press@solwhalelabs.com</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-        <a class="contact-card-action" href="#open-ticket" data-select-department="press" aria-label="Open a ticket with Press &amp; Media">Open a ticket <span aria-hidden="true">→</span></a>
+        <a class="contact-card-action" href="#open-ticket" data-select-department="press" aria-label="Select Press &amp; Media">Select <span aria-hidden="true">→</span></a>
       </article>
       <article class="contact-card" id="marketing" data-department="marketing" aria-labelledby="contact-marketing-title">
         <div class="contact-card-top"><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m3 11 3 0 11-5v12L6 13H3z"/><path d="m6 13 2 7h3l-2-6M20 9v6"/></svg></span><span class="contact-index" aria-hidden="true">05</span></div>
         <h2 id="contact-marketing-title"><a class="contact-select" href="#open-ticket" data-select-department="marketing">Marketing &amp; Partnerships</a></h2>
         <p>Collaborations, sponsorships &amp; brand inquiries</p>
         <a class="contact-email-link" href="mailto:marketing@solwhalelabs.com"><span>marketing@solwhalelabs.com</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-        <a class="contact-card-action" href="#open-ticket" data-select-department="marketing" aria-label="Open a ticket with Marketing &amp; Partnerships">Open a ticket <span aria-hidden="true">→</span></a>
+        <a class="contact-card-action" href="#open-ticket" data-select-department="marketing" aria-label="Select Marketing &amp; Partnerships">Select <span aria-hidden="true">→</span></a>
       </article>
       <article class="contact-card" id="corrections" data-department="hello" aria-labelledby="contact-hello-title">
         <div class="contact-card-top"><span class="contact-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 11.5a7.5 7.5 0 0 1-8 7.5 8.6 8.6 0 0 1-3.5-.8L4 20l1.7-4.3A7.1 7.1 0 0 1 4 11.5 7.5 7.5 0 0 1 12 4a7.5 7.5 0 0 1 8 7.5Z"/><path d="M8.5 11.5h7M8.5 14.5h4"/></svg></span><span class="contact-index" aria-hidden="true">06</span></div>
         <h2 id="contact-hello-title"><a class="contact-select" href="#open-ticket" data-select-department="hello">Right of Reply &amp; Corrections</a></h2>
         <p>Official company statements, remediation re-checks &amp; general inquiries</p>
         <a class="contact-email-link" href="mailto:hello@solwhalelabs.com"><span>hello@solwhalelabs.com</span><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 17 17 7M7 7h10v10"/></svg></a>
-        <a class="contact-card-action" href="#open-ticket" data-select-department="hello" aria-label="Open a ticket with Right of Reply &amp; Corrections">Open a ticket <span aria-hidden="true">→</span></a>
+        <a class="contact-card-action" href="#open-ticket" data-select-department="hello" aria-label="Select Right of Reply &amp; Corrections">Select <span aria-hidden="true">→</span></a>
       </article>
       </div>
     </div>

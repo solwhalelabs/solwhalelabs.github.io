@@ -13,9 +13,9 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-28-r65";
+const VERSION = "2026-12-28-r66";
 const CACHE = "swl-pwa-" + VERSION;
-const SHELL = ["/", "/services/", "/assets/site.css?v=20261228stripe2", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa", "/assets/footer-unified.css?v=20261228osa", "/icons/icon-192.png", "/assets/home-v4.css?v=20261228stripe2", "/assets/home-v5.css?v=v5c", "/assets/home-search.js?v=hs4", "/assets/services-plans.css?v=fresh1227", "/assets/services-plans.js?v=sp2", "/assets/currency.js?v=20261228stripe2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1", "/community/", "/assets/community.css?v=cm3", "/assets/community.js?v=cm2"];
+const SHELL = ["/", "/services/", "/assets/site.css?v=20261228stripe2", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa", "/assets/footer-unified.css?v=20261228osa", "/assets/unified.css?v=20261228u1", "/icons/icon-192.png", "/assets/home-v4.css?v=20261228stripe2", "/assets/home-v5.css?v=v5c", "/assets/home-search.js?v=hs4", "/assets/services-plans.css?v=fresh1227", "/assets/services-plans.js?v=sp2", "/assets/currency.js?v=20261228stripe2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1", "/community/", "/assets/community.css?v=cm3", "/assets/community.js?v=cm2"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
 const PASS_THROUGH = ["/sw.js", "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js", "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper", "/contract-check/", "/sol-token-check/"];

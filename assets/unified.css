@@ -1,0 +1,565 @@
+/* SolWhale Labs — Canonical Unified Design System
+ * Single source of truth for palette, obsidian canvas, header, pills, buttons,
+ * inputs, cards, typography, and footer across every page of solwhalelabs.com.
+ */
+:root {
+  color-scheme: dark;
+  --swu-bg: #05070B;
+  --swu-surface: #0A0E16;
+  --swu-surface-2: #0F141F;
+  --swu-surface-hover: #141B29;
+  --swu-border: rgba(255, 255, 255, 0.09);
+  --swu-border-strong: rgba(255, 255, 255, 0.19);
+  --swu-text: #F8FAFC;
+  --swu-text-muted: #94A3B8;
+  --swu-text-dim: #64748B;
+  --swu-accent: #22D3EE;
+  --swu-accent-hover: #0891B2;
+  --swu-font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", "Segoe UI", Roboto, system-ui, sans-serif;
+
+  /* Harmonize legacy CSS custom properties */
+  --bg: #05070B;
+  --sw-bg: #05070B;
+  --surface: #0A0E16;
+  --surface-2: #0F141F;
+  --sw-surface: #0A0E16;
+  --sw-surface-2: #0F141F;
+  --text: #F8FAFC;
+  --sw-text: #F8FAFC;
+  --muted: #94A3B8;
+  --sw-text-muted: #94A3B8;
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.19);
+  --accent: #22D3EE;
+  --hero-grad: none;
+  --v3-a: #22D3EE;
+  --v3-b: #0891B2;
+}
+
+/* =========================================================================
+   1. UNIFIED #05070B OBSIDIAN CANVAS — ZERO LEGACY RADIAL GLOWS
+   ========================================================================= */
+html {
+  background-color: var(--swu-bg);
+  color: var(--swu-text);
+  font-family: var(--swu-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html body,
+html body.home-v4,
+html body.home-v4.hs-body,
+html body.home-v3,
+html body.reports-hub,
+html body.contact-page,
+html body.cm-body,
+html body.sw-body {
+  background-color: var(--swu-bg) !important;
+  background-image: none !important;
+  color: var(--swu-text);
+  font-family: var(--swu-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Eliminate all mismatched legacy blue/purple/green radial glow blobs */
+.v3-glow,
+.x-aurora,
+.x-hero::before,
+.x-hero::after {
+  display: none !important;
+  background: none !important;
+}
+
+.hero,
+.page-hero,
+.home-hero,
+.sc-hero,
+.cc-hero,
+.contact-page .contact-hero {
+  background-image: none !important;
+  background-color: transparent !important;
+}
+
+.contact-page .contact-hero {
+  border-bottom: 1px solid var(--swu-border);
+}
+
+/* =========================================================================
+   2. ONE IDENTICAL STICKY HEADER / NAVBAR ON EVERY PAGE
+   ========================================================================= */
+html body header.swu-header {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  background: rgba(5, 7, 11, 0.84);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+html body header.swu-header .swu-header-inner {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 1120px;
+  min-height: 62px;
+  margin: 0 auto;
+  padding: 12px 20px;
+}
+
+html body header.swu-header a.swu-brand,
+html body header.swu-header a.swu-brand:visited {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 36px;
+  margin: 0;
+  padding: 0;
+  text-decoration: none;
+  border: 0;
+  background: transparent;
+}
+
+html body header.swu-header a.swu-brand:hover {
+  opacity: 0.92;
+}
+
+html body header.swu-header a.swu-brand img.osa-lockup {
+  display: block;
+  flex: none;
+  width: 172px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 934 / 204;
+  object-fit: contain;
+  border: 0;
+  margin: 0;
+}
+
+html body header.swu-header nav.swu-nav {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex-wrap: nowrap;
+  margin: 0;
+  padding: 0;
+  width: auto;
+  position: static;
+  background: transparent;
+  border: 0;
+  transform: none;
+  visibility: visible;
+}
+
+html body header.swu-header a.swu-pill,
+html body header.swu-header a.swu-pill:visited {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.035);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  color: #E2E8F0;
+  font-family: var(--swu-font);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+html body header.swu-header a.swu-pill:hover {
+  border-color: rgba(34, 211, 238, 0.48);
+  background: rgba(34, 211, 238, 0.09);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+html body header.swu-header a.swu-pill[aria-current="page"] {
+  border-color: rgba(34, 211, 238, 0.52);
+  background: rgba(34, 211, 238, 0.11);
+  color: #FFFFFF;
+}
+
+html body header.swu-header a.swu-pill.swu-pill-primary,
+html body header.swu-header a.swu-pill.swu-pill-primary:visited {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+html body header.swu-header a.swu-pill.swu-pill-primary:hover {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #05070B;
+}
+
+html body header.swu-header a.swu-pill:focus-visible,
+html body header.swu-header a.swu-brand:focus-visible {
+  outline: 2px solid var(--swu-accent);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+@media (max-width: 600px) {
+  html body header.swu-header .swu-header-inner {
+    padding: 10px 12px;
+    gap: 8px;
+    min-height: 54px;
+  }
+  html body header.swu-header a.swu-brand {
+    min-height: 30px;
+  }
+  html body header.swu-header a.swu-brand img.osa-lockup {
+    width: 112px;
+  }
+  html body header.swu-header nav.swu-nav {
+    gap: 4px;
+  }
+  html body header.swu-header a.swu-pill,
+  html body header.swu-header a.swu-pill:visited {
+    height: 30px;
+    min-height: 30px;
+    padding: 0 8.5px;
+    font-size: 11.5px;
+  }
+}
+
+@media (max-width: 359px) {
+  html body header.swu-header .swu-header-inner {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 8px 10px;
+    gap: 6px;
+  }
+  html body header.swu-header a.swu-brand img.osa-lockup {
+    width: 124px;
+  }
+  html body header.swu-header nav.swu-nav {
+    width: 100%;
+    justify-content: center;
+    gap: 5px;
+  }
+  html body header.swu-header a.swu-pill,
+  html body header.swu-header a.swu-pill:visited {
+    height: 29px;
+    min-height: 29px;
+    padding: 0 9px;
+    font-size: 11.5px;
+  }
+}
+
+@media print {
+  html body header.swu-header { display: none; }
+}
+
+/* =========================================================================
+   3. UNIFIED COMPONENT LANGUAGE (BUTTONS, INPUTS, PILLS, CARDS)
+   ========================================================================= */
+
+/* Eliminate chunky navy #0A215C rectangular buttons on Website Scanner & v3 tools */
+.home-v3 .v3-btn,
+.home-v3 a.v3-btn,
+.home-v3 button.v3-btn,
+.spy-v3 .v3-btn,
+.spy-v3 .spy-btn,
+.btn-primary,
+.sc-btn-white {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 22px;
+  border-radius: 999px !important;
+  border: 1px solid #F8FAFC !important;
+  background: #F8FAFC !important;
+  background-image: none !important;
+  color: #05070B !important;
+  font-family: var(--swu-font);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  box-shadow: none !important;
+  cursor: pointer;
+  transition: background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, transform 0.14s ease;
+}
+
+.home-v3 .v3-btn:hover,
+.home-v3 a.v3-btn:hover,
+.home-v3 button.v3-btn:hover,
+.spy-v3 .v3-btn:hover,
+.spy-v3 .spy-btn:hover,
+.btn-primary:hover,
+.sc-btn-white:hover {
+  background: var(--swu-accent) !important;
+  border-color: var(--swu-accent) !important;
+  color: #05070B !important;
+}
+
+.home-v3 .v3-btn:focus-visible,
+.spy-v3 .spy-btn:focus-visible,
+.btn-primary:focus-visible {
+  outline: 2px solid var(--swu-accent);
+  outline-offset: 2px;
+}
+
+/* Unified secondary buttons & demo chips */
+.spy-chip,
+.spy-sol,
+.btn-secondary,
+.btn-ghost,
+.v3-pill {
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: var(--swu-surface-2);
+  color: #E2E8F0;
+  font-family: var(--swu-font);
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+.spy-chip:hover,
+.spy-sol:hover,
+.btn-secondary:hover,
+.btn-ghost:hover,
+.v3-pill:hover {
+  border-color: rgba(34, 211, 238, 0.5);
+  background: rgba(34, 211, 238, 0.09);
+  color: #FFFFFF;
+}
+
+/* Unified inputs across scanner & tool pages */
+.home-v3 .sc-form input,
+.spy-v3 .sc-form.spy-tool input,
+.sc-form input,
+.scan-bar input,
+.sc-textarea {
+  background: var(--swu-surface) !important;
+  color: var(--swu-text) !important;
+  border: 1px solid rgba(255, 255, 255, 0.14) !important;
+  border-radius: 14px;
+  font-family: var(--swu-font);
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.home-v3 .sc-form input::placeholder,
+.spy-v3 .sc-form.spy-tool input::placeholder,
+.sc-form input::placeholder,
+.scan-bar input::placeholder {
+  color: var(--swu-text-muted) !important;
+}
+
+.home-v3 .sc-form input:focus,
+.spy-v3 .sc-form.spy-tool input:focus,
+.sc-form input:focus,
+.scan-bar input:focus,
+.sc-textarea:focus {
+  outline: none !important;
+  border-color: var(--swu-accent) !important;
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18) !important;
+}
+
+/* Unified v3 hero orb & spacing on Website Scanner & tool pages */
+.home-v3 .v3-orb,
+.spy-v3 .spy-orb {
+  background: var(--swu-surface-2) !important;
+  border: 1px solid rgba(34, 211, 238, 0.28) !important;
+  color: var(--swu-accent) !important;
+  box-shadow: none !important;
+}
+
+.home-v3 .v3-wrap {
+  padding-top: clamp(32px, 5vw, 56px);
+}
+
+.home-v3 .v3-hero h1 {
+  color: var(--swu-text);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.home-v3 .v3-sub {
+  color: var(--swu-text-muted);
+}
+
+/* Unified card elevation on tool/scanner/services pages */
+.home-v3 .v3-card,
+.sc-summary-card,
+.sc-top-box,
+.card {
+  background: var(--swu-surface);
+  border: 1px solid var(--swu-border);
+  border-radius: 18px;
+}
+
+/* =========================================================================
+   4. /REPORTS/ HERO STRIP HIGH-CONTRAST CLEANUP (ask-qmz3nv)
+   ========================================================================= */
+html body.reports-hub main.sw-main.sw-test > .hub-hero {
+  padding: 20px 0 14px;
+  gap: 12px 16px;
+}
+
+html body.reports-hub main.sw-main.sw-test > .hub-hero h1 {
+  color: #F8FAFC;
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+html body.reports-hub main.sw-main.sw-test .hub-hero .sw-sub {
+  color: #CBD5E1;
+  font-size: 14.5px;
+  line-height: 1.45;
+  margin-top: 4px;
+}
+
+html body.reports-hub .hub-jumps {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+}
+
+html body.reports-hub .hub-jumps a,
+html body.reports-hub .hub-jumps a:visited {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.20);
+  background: var(--swu-surface-2);
+  color: #F8FAFC;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, background-color 0.16s ease, color 0.16s ease;
+}
+
+html body.reports-hub .hub-jumps a span {
+  color: var(--swu-accent);
+  font-weight: 600;
+}
+
+html body.reports-hub .hub-jumps a:hover {
+  border-color: rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.11);
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+html body.reports-hub .hub-jumps a:focus-visible {
+  outline: 2px solid var(--swu-accent);
+  outline-offset: 2px;
+}
+
+@media (max-width: 767.98px) {
+  html body.reports-hub main.sw-main.sw-test > .hub-hero {
+    padding: 14px 0 12px;
+  }
+  html body.reports-hub .hub-jumps {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  html body.reports-hub .hub-jumps a,
+  html body.reports-hub .hub-jumps a:visited {
+    min-height: 34px;
+    padding: 0 13px;
+    font-size: 12.5px;
+  }
+}
+
+/* =========================================================================
+   5. DARK-MODE UNIFICATION FOR /agent-check/ (FORMERLY LIGHT-MODE STRAY)
+   ========================================================================= */
+/* Harmonize /contact/ accent & primary button to unified #F8FAFC + #22D3EE palette */
+body.contact-page .contact-kicker {
+  color: var(--swu-accent);
+}
+body.contact-page .contact-kicker > span {
+  background: var(--swu-accent);
+  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.14);
+}
+body.contact-page .contact-primary,
+body.contact-page button.contact-primary,
+body.contact-page a.contact-primary {
+  background: #F8FAFC !important;
+  border: 1px solid #F8FAFC !important;
+  color: #05070B !important;
+  border-radius: 999px !important;
+  box-shadow: none !important;
+}
+body.contact-page .contact-primary:hover,
+body.contact-page button.contact-primary:hover,
+body.contact-page a.contact-primary:hover {
+  background: var(--swu-accent) !important;
+  border-color: var(--swu-accent) !important;
+  color: #05070B !important;
+}
+body.contact-page .contact-card-icon,
+body.contact-page .contact-icon {
+  color: var(--swu-accent);
+  border-color: rgba(34, 211, 238, 0.28);
+  background: rgba(34, 211, 238, 0.08);
+}
+body.contact-page .contact-card-cta,
+body.contact-page .contact-ticket-link {
+  color: var(--swu-accent);
+}
+
+/* Keep /agent-check/ inline example buttons subtle */
+body.swu-agent-check button.link,
+body.swu-agent-check .ex-btn {
+  background: rgba(34, 211, 238, 0.10);
+  border: 1px solid rgba(34, 211, 238, 0.30);
+  color: var(--swu-accent);
+  padding: 2px 8px;
+  font-size: 12px;
+  font-weight: 500;
+}
+body.swu-agent-check button.link:hover,
+body.swu-agent-check .ex-btn:hover {
+  background: rgba(34, 211, 238, 0.20);
+  color: #FFFFFF;
+}
+body.swu-agent-check h1 .tag {
+  display: inline-block;
+  margin-left: 6px;
+  background: var(--swu-surface-2);
+  border-color: var(--swu-border-strong);
+  color: var(--swu-text-muted);
+  white-space: nowrap;
+}
+
+body.contact-page .contact-card-action {
+  color: var(--swu-accent);
+}
+body.contact-page .contact-card-action:hover {
+  color: #FFFFFF;
+}
