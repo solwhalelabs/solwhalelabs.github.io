@@ -115,3 +115,41 @@ footer .footer-copyright p {
 @media print {
   .swl-site-links { display: none; }
 }
+
+/* Optical Sonar Aperture — site and dossier headers */
+html body a.osa-brand {
+  display: inline-flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  max-width: 100%;
+  text-decoration: none;
+  vertical-align: middle;
+}
+html body a.osa-brand img.osa-lockup {
+  display: block;
+  flex: none;
+  width: 210px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 934 / 204;
+  object-fit: contain;
+  border: 0;
+  margin: 0;
+}
+html body a.osa-agent-brand { margin-bottom: 20px; }
+@media (max-width: 700px) {
+  html body a.osa-brand img.osa-lockup { width: 164px; }
+}
+@media (max-width: 360px) {
+  html body a.osa-brand img.osa-lockup { width: 150px; }
+}
+@media (max-width: 460px) {
+  html body .hs-top-inner {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  html body header.hv4-header:has(.hs-top-inner) {
+    height: auto;
+  }
+}

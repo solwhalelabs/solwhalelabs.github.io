@@ -147,8 +147,8 @@ t("page script: no signing method names, no innerHTML, no pop-ups or new tabs", 
 });
 t("page: loads the scripts, links the manifest and icons, viewport-fit, nav and sitemap entries", () => {
   const html = fs.readFileSync(path.join(ROOT, "evm-token-check", "app", "index.html"), "utf8");
-  for (const s of ['<link rel="manifest" href="/manifest.webmanifest">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">',
-    'viewport-fit=cover', '<body class="swl-touch et-app">', '<meta name="theme-color" content="#000000">',
+  for (const s of ['<link rel="manifest" href="/manifest.webmanifest">', '<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">',
+    'viewport-fit=cover', '<body class="swl-touch et-app">', '<meta name="theme-color" content="#05070B">',
     '/assets/wallet-detect.js', '/assets/evm-token-check/etc-core.js', '/assets/evm-token-check/etc-app.js',
     '<link rel="canonical" href="https://solwhalelabs.com/evm-token-check/app/">']) assert.ok(html.includes(s), s);
   const opts = [...html.matchAll(/<option value="([^"]+)"/g)].map((m) => m[1]).sort();
@@ -166,7 +166,7 @@ t("manifest and icons exist at the sizes the pages declare", () => {
   const m = JSON.parse(fs.readFileSync(path.join(ROOT, "manifest.webmanifest"), "utf8"));
   assert.strictEqual(m.name, "SolWhale Labs");
   const sizes = m.icons.map((i) => i.sizes + ":" + i.purpose).sort();
-  assert.deepStrictEqual(sizes, ["192x192:any", "192x192:maskable", "512x512:any", "512x512:maskable"]);
+  assert.deepStrictEqual(sizes, ["1024x1024:any", "192x192:any", "192x192:maskable", "512x512:any", "512x512:maskable"]);
   const png = (f) => { const b = fs.readFileSync(path.join(ROOT, f)); return [b.readUInt32BE(16), b.readUInt32BE(20)]; };
   m.icons.forEach((i) => assert.deepStrictEqual(png(i.src.slice(1)), i.sizes.split("x").map(Number), i.src));
   assert.deepStrictEqual(png("apple-touch-icon.png"), [180, 180]);

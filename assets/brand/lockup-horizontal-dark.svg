@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 934 204" width="934" height="204" role="img" aria-label="SolWhale Labs">
+  <title>SolWhale Labs</title>
+  <rect width="934" height="204" fill="#05070B"/>
+  <g transform="translate(-9.894040 -9.894040) scale(0.43708609)">
+    <path d="M 149 340 A 136 136 0 0 1 340 149" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="butt"/>
+    <path d="M 363 172 A 136 136 0 0 1 172 363" fill="none" stroke="#FFFFFF" stroke-width="30" stroke-linecap="butt"/>
+    <path d="M 202 202 A 76 76 0 0 1 332 256" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="butt"/>
+    <path d="M 310 310 A 76 76 0 0 1 180 256" fill="none" stroke="#FFFFFF" stroke-width="22" stroke-linecap="butt"/>
+    <circle cx="256" cy="256" r="22" fill="#22D3EE"/>
+  </g>
+  <text x="201.500" y="129.646" font-family="Inter, 'Helvetica Neue', Arial, sans-serif" font-size="76" font-weight="600" letter-spacing="6.08" fill="#FFFFFF">SOLWHALE LABS</text>
+</svg>

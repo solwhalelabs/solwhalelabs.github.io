@@ -70,6 +70,8 @@ class OgImages(unittest.TestCase):
         rel, html = page_html(url_path)
         img = ABS % slug
         alt = "SolWhale Labs: " + line
+        if slug == "home":
+            alt = "SolWhale Labs — Live Cyberattack Investigations &amp; Threat Intelligence"
         self.assertIn('<meta property="og:image" content="%s">' % img, html, rel)
         self.assertIn('<meta property="og:image:width" content="1200">', html, rel)
         self.assertIn('<meta property="og:image:height" content="630">', html, rel)

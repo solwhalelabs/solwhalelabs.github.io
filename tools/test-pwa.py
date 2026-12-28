@@ -45,13 +45,13 @@ class Manifest(unittest.TestCase):
         self.assertEqual(m["start_url"], "/")
         self.assertEqual(m["scope"], "/")
         self.assertEqual(m["display"], "standalone")
-        self.assertEqual(m["theme_color"], "#000000")   # monochrome PWA, 24 Dec
-        self.assertEqual(m["background_color"], "#000000")
+        self.assertEqual(m["theme_color"], "#05070B")   # monochrome PWA, 24 Dec
+        self.assertEqual(m["background_color"], "#05070B")
         self.assertTrue((ROOT / "check" / "index.html").exists())
         self.assertTrue(m["start_url"].startswith(m["scope"]))
 
     def test_icons(self):
-        want = {("192x192", "any"), ("512x512", "any"), ("192x192", "maskable"), ("512x512", "maskable")}
+        want = {("1024x1024", "any"), ("192x192", "any"), ("512x512", "any"), ("192x192", "maskable"), ("512x512", "maskable")}
         self.assertEqual({(i["sizes"], i["purpose"]) for i in MANIFEST["icons"]}, want)
         for i in MANIFEST["icons"] + [x for s in MANIFEST["shortcuts"] for x in s["icons"]]:
             self.assertEqual(i["type"], "image/png")

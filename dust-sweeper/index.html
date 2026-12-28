@@ -9,7 +9,7 @@
 <title>Solana Dust Sweeper: Close Empty Accounts | SolWhale Labs</title>
 <meta name="description" content="Solana dust sweeper: close empty token accounts and reclaim the SOL rent locked in them. Runs in your browser with your own wallet. You approve every step.">
 <link rel="canonical" href="https://solwhalelabs.com/dust-sweeper/">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#05070B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Solana Dust Sweeper: Close Empty Accounts | SolWhale Labs">
@@ -26,22 +26,24 @@
 <meta name="twitter:description" content="Solana dust sweeper: close empty token accounts and reclaim the SOL rent locked in them. Runs in your browser with your own wallet. You approve every step.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/dust-sweeper.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: Sweep the crumbs out of your wallet.">
-<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
-<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261228osa">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261228osa">
+<link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=20261228apps">
 <link rel="stylesheet" href="/assets/dust-sweeper/dust-sweeper.css?v=ds12">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"Reclaim SOL locked in empty Solana token accounts with the Dust Sweeper.","applicationCategory":"FinanceApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","name":"SolWhale Dust Sweeper","url":"https://solwhalelabs.com/dust-sweeper/","description":"Reclaim SOL locked in empty Solana token accounts with the Dust Sweeper.","applicationCategory":"FinanceApplication","operatingSystem":"Web","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Solana Dust Sweeper","item":"https://solwhalelabs.com/dust-sweeper/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a Solana dust sweeper do?","acceptedAnswer":{"@type":"Answer","text":"It finds empty SPL token accounts in your connected wallet and lets you close them in your browser to reclaim the SOL rent deposit locked in each account."}},{"@type":"Question","name":"Do I keep control of my wallet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Everything runs in your browser with your own wallet, and you review and sign every transaction yourself."}},{"@type":"Question","name":"Which accounts are closed?","acceptedAnswer":{"@type":"Answer","text":"Only zero-balance token accounts that you select. Non-empty balances are not closed unless you explicitly choose to handle them."}}]}]}</script>
-<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228t1">
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 </head>
 <body class="swl-touch">
 <a class="skip" href="#main">Skip to content</a>
 <!-- swl:header:start -->
 <header class="site-header" id="top">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label="SolWhale Labs home"><svg class="brand-mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true" focusable="false"><rect x="0.5" y="0.5" width="31" height="31" rx="8" fill="#141a23" stroke="rgba(255,255,255,0.16)"/><path d="M16 6.5 23.5 9.8v5.6c0 4.9-3.2 8.7-7.5 10.1-4.3-1.4-7.5-5.2-7.5-10.1V9.8L16 6.5Z" fill="none" stroke="#f3f5f8" stroke-width="1.75" stroke-linejoin="round"/><path d="M11.8 16.4c1.3-1.1 2.7-1.1 4.2 0s2.9 1.1 4.2 0" fill="none" stroke="#58a6ff" stroke-width="1.75" stroke-linecap="round"/></svg><span>SolWhale <span class="brand-sub">Labs</span></span></a>
+    <a class="brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="nav-groups nav-lanes">
         <li><a class="nav-link" href="/security/">Security</a></li>
