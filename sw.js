@@ -13,7 +13,7 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-28-r66";
+const VERSION = "2026-12-28-r67";
 const CACHE = "swl-pwa-" + VERSION;
 const SHELL = ["/", "/services/", "/assets/site.css?v=20261228stripe2", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa", "/assets/footer-unified.css?v=20261228osa", "/assets/unified.css?v=20261228u1", "/icons/icon-192.png", "/assets/home-v4.css?v=20261228stripe2", "/assets/home-v5.css?v=v5c", "/assets/home-search.js?v=hs4", "/assets/services-plans.css?v=fresh1227", "/assets/services-plans.js?v=sp2", "/assets/currency.js?v=20261228stripe2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1", "/community/", "/assets/community.css?v=cm3", "/assets/community.js?v=cm2"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
@@ -98,7 +98,3 @@ self.addEventListener("fetch", (event) => {
   if (url.origin !== self.location.origin) return;
   if (PASS_THROUGH.some((p) => url.pathname.startsWith(p))) return;
   if (isPage(req, url)) { event.respondWith(pageNetworkFirst(req, url)); return; }
-  if (!STATIC_FILE.test(url.pathname)) return;
-  if (VERSIONED.test(url.search)) { event.respondWith(staticCacheFirst(req)); return; }
-  if (url.search === "") { event.respondWith(staticNetworkFirst(req, url)); return; }
-});
