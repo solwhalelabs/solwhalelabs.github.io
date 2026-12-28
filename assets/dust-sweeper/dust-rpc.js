@@ -33,7 +33,7 @@
     getMinimumBalanceForRentExemption: 1, sendTransaction: 1 };
   var CHUNK = 10;                 // PublicNode accepts at most 10 accounts per getMultipleAccounts
   var HISTORY_LIMIT = 100;        // recent signatures read when the RPC does not list token accounts
-  // SOL/USD from the same Raydium SOL/USDC pool vaults the checkout reads (assets/checkout/wallet-pay-core.js).
+  // SOL/USD from Raydium SOL/USDC pool vaults.
   var RAYDIUM_SOL_VAULT = "DQyrAcCrDXQ7NeoqGgDCZwBvWDcYmFCjSb9JtteuvPpz";
   var RAYDIUM_USDC_VAULT = "HLmqeL62xR1QoZ1HKKbXRrdN1p3phKpxRMb2VVopvBBz";
   var COMMON_MINTS = C.COMMON_MINTS;   // widely held mints, defined with their price rules in dust-core.js

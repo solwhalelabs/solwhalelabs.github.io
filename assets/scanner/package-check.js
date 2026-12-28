@@ -342,10 +342,6 @@
 
   if (retryBtn) retryBtn.addEventListener("click", function () { runCheck(); });
 
-  if (window.SWLPay && typeof window.SWLPay.wirePayButtons === "function") {
-    window.SWLPay.wirePayButtons(document, function () { return lastName; });
-  }
-
   var params = new URLSearchParams(window.location.search);
   var initialRepo = params.get("repo");
   if (initialRepo) {

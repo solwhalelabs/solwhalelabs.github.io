@@ -26,7 +26,6 @@ SAME_AS = [
     "https://www.youtube.com/@solwhalelabs",
     "https://solwhalelabs.hashnode.dev",
     "https://medium.com/@solwhalelabs",
-    "https://solwhalelabs.gumroad.com/",
 ]
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 

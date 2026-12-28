@@ -39,10 +39,9 @@ PAGES = [
     ("assets/og/android.png", ["SolWhale Android", "Your data. Your phone. Your rules."], ""),
     ("assets/og/browser.png", ["SolWhale Browser", "Built-in Tor. 1-Tap Burn.", "Zero Server History."], ""),
     ("assets/og/testers.png", ["SolWhale Android Testers"], "1 Month of Apex ($19.99 Value) at $0 via Google Play"),
-    ("assets/og/order.png", ["Order a written", "Solana report."], "Token report 3 USDC · Wallet report 5 USDC · pay in USDC"),
+    ("assets/og/order.png", ["Order a written", "Solana report."], "Token report €3 · Wallet report €5 · pay by card through Stripe"),
     ("assets/og/token-check.png", ["Check any Solana token", "before you buy."], "Token Check · mint, freeze, metadata and extensions"),
     ("og-request.png", ["Request a tool."], "Tell us what to build next on Solana"),
-    ("og-tip.png", ["Back the tools you use."], "Tip SolWhale Labs in SOL or on EVM networks"),
     ("og-work.png", ["Built in the open."], "Our tools, the code behind them, and our reviews"),
 ]
 

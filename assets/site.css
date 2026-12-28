@@ -480,23 +480,6 @@ dt { font-weight: 600; margin-top: var(--s-2); } dd { margin: 2px 0 0; }
   .oc-summary dd { margin-bottom: var(--s-2); }
   .oc-row { flex-direction: column; }
 }
-/* v4: the connected-wallet card appears inside the checkout panel once an order exists. */
-.swl-online > .wrap > #wallet-pay { display: none; }
-
-/* v5: Solana Pay pieces from the checkout fixes: the 'Pays with Solana Pay' line, the phone one-tap button and the QR. */
-#oc-sp-note { display: flex; align-items: center; gap: 8px; width: fit-content; max-width: 100%; margin: var(--s-3) 0; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface-2); }
-#oc-sp-note:empty { display: none; }
-#oc-sp-note::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: linear-gradient(135deg, #9945ff, #14f195); }
-.oc-mobile-pay { margin: var(--s-4) 0; padding: var(--s-4); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-2); }
-.oc-mobile-pay[hidden] { display: none; }
-.oc-mobile-pay p { margin: 0; }
-.oc-mobile-pay p + p { margin-top: var(--s-2); }
-.oc-mobile-pay .btn-big { margin-top: 0; }
-.oc-qr { margin: 0 auto var(--s-3); box-shadow: 0 0 0 1px var(--line); }
-.oc-fallback-body > p { text-align: left; }
-#oc-link { width: 100%; justify-content: center; }
-@media (min-width: 640px) { #oc-link { width: auto; } }
-
 /* ---- Contract Check ---- */
 .kicker { display: block; color: var(--accent); font-weight: 800; font-size: var(--fs-xs); letter-spacing: .08em; text-transform: uppercase; margin-bottom: var(--s-3); }
 .cc-disclaimer { background: var(--warn-bg); color: var(--warn-text); border: 1px solid var(--warn-line); border-radius: var(--radius); padding: var(--s-3) var(--s-4); }
@@ -1374,16 +1357,6 @@ a.swl-reviewed:focus-visible, .cc-wording a.swl-reviewed:focus-visible { outline
 .work-grid .offer .actions { margin-top: auto; padding-top: var(--s-3); display: flex; flex-wrap: wrap; gap: 8px; }
 .work-tags { list-style: none; padding: 0; margin: var(--s-2) 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .work-tags li { font-size: var(--fs-sm); color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 10px; }
-/* /tip/ */
-.tip-hero-grid { display: grid; gap: var(--s-6); align-items: center; }
-@media (min-width: 900px) { .tip-hero-grid { grid-template-columns: 1.1fr 1fr; } }
-.tip-art { width: 100%; height: auto; border-radius: var(--radius-lg); display: block; }
-.tip-card { align-items: flex-start; }
-.tip-card h3 { margin: 0; }
-.tip-qr { width: 200px; height: 200px; border-radius: 12px; background: #fff; padding: 8px; box-sizing: content-box; }
-.tip-label { margin: 0; font-size: var(--fs-sm); color: var(--muted); }
-.tip-addr { display: block; width: 100%; box-sizing: border-box; font-size: .95rem; line-height: 1.5; padding: 10px 12px; border: 1px solid var(--line-strong); border-radius: 10px; overflow-wrap: anywhere; word-break: break-all; user-select: all; }
-.tip-card .actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
 /* content audit r4: four trust lines with a sentence each; four tool cards (2 x 2 on wide screens) */
 @media (min-width: 861px) { .x-trust-grid { grid-template-columns: repeat(4, 1fr); } }
 .x-trust-grid li span { font-weight: 500; }
@@ -1529,9 +1502,9 @@ a.swl-chip { text-decoration: none; }
 @media (min-width: 760px) { .rf-hero h1 { max-width: 20ch; } }
 
 /* ==========================================================================
-   Shared motion, example chips, and the tip button and modal.
+   Shared motion and example chips.
    Motion rules sit inside prefers-reduced-motion: no-preference, so reduced motion gets none of them.
-   JS side: assets/ui.js (scroll reveal, chips) and assets/tip/tip-modal.js (the modal).
+   JS side: assets/ui.js (scroll reveal, chips).
    ========================================================================== */
 
 /* example chips: <div class="swl-chips"><button class="swl-chip" ...>Label</button></div> */

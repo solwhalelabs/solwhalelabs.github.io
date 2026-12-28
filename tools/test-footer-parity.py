@@ -28,7 +28,6 @@ ROOT = Path(__file__).resolve().parent.parent
 BASE = "fb09cb24a642d1f41ea3a3036472f02560d5f20c"
 # Follow column additions (7 Dec): (href, visible link text, aria-label)
 ALLOWED_NEW_LINKS = [
-    ("https://solwhalelabs.gumroad.com/", "Gumroad shop", ""),
     ("https://medium.com/@solwhalelabs", "Medium", ""),
     ("https://solwhalelabs.hashnode.dev/", "Hashnode", ""),
     ("https://dev.to/solwhalelabs", "dev.to", ""),

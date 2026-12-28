@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Poisoned Package Check — npm Typosquats | SolWhale Labs</title>
 <meta name="description" content="Paste a package.json or GitHub repo link to catch typosquatted dependencies, hidden install scripts, unpinned sources, and hijacked npm packages.">
@@ -32,11 +32,10 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
-<link rel="stylesheet" href="/assets/home-v4.css?v=v4c">
+<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<link rel="stylesheet" href="/assets/home-v4.css?v=20261228stripe2">
 <link rel="stylesheet" href="/assets/anti-hack-tool.css?v=ah3">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/package-check/#app","name":"SolWhale Labs Poisoned Package Check","url":"https://solwhalelabs.com/package-check/","description":"Check a package.json or GitHub repository for typosquatted dependencies, risky install scripts, unpinned sources, and npm registry warning signs.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Protection","item":"https://solwhalelabs.com/services/"},{"@type":"ListItem","position":3,"name":"Poisoned Package Check","item":"https://solwhalelabs.com/package-check/"}]}]}</script>
-<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/package-check/#app","name":"SolWhale Labs Poisoned Package Check","url":"https://solwhalelabs.com/package-check/","description":"Check a package.json or GitHub repository for typosquatted dependencies, risky install scripts, unpinned sources, and npm registry warning signs.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Protection","item":"https://solwhalelabs.com/services/"},{"@type":"ListItem","position":3,"name":"Poisoned Package Check","item":"https://solwhalelabs.com/package-check/"}]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 </head>
 <body class="home-v4 ah-page">
@@ -105,43 +104,25 @@
         <article class="ah-card">
           <div class="ah-card-head">
             <h3>Supply-Chain &amp; Repo Lockdown</h3>
-            <span class="ah-price" data-usd="149">$149</span>
+            <span class="ah-price" data-eur="149">€149</span>
           </div>
           <p>Written lockdown of your repository dependencies, lockfiles, install scripts, and CI install settings, with a re-check afterwards.</p>
           <div class="ah-card-btns">
-            <a class="hv4-btn hv4-btn-white" href="https://solwhalelabs.gumroad.com/l/brand-device-review-149" target="_blank" rel="noopener noreferrer" data-usd="149" data-usd-prefix="Supply-Chain Lockdown (" data-usd-suffix=")">Supply-Chain Lockdown ($149)</a>
-            <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="149" data-pack="Supply-Chain &amp; Repo Lockdown" data-tag="SC149">Pay 149 USDC (Solana &middot; 0% platform fee)</button>
+            <a class="hv4-btn hv4-btn-white" href="https://buy.stripe.com/bJe5kv62Eg7y39o8SF1wY0g" target="_blank" rel="noopener noreferrer" data-eur="149" data-eur-prefix="Supply-Chain Lockdown (" data-eur-suffix=")" data-stripe-service="supply-chain-lockdown">Supply-Chain Lockdown (€149)</a>
           </div>
         </article>
         <article class="ah-card">
           <div class="ah-card-head">
-            <h3>Continuous Watchdog</h3>
-            <span class="ah-price" data-usd="49" data-usd-suffix="/mo">$49/mo</span>
+            <h3>Dependency Watchdog</h3>
+            <span class="ah-price" data-eur="49" data-eur-suffix="/mo">€49/mo</span>
           </div>
-          <p>Monthly monitoring for new risky dependencies, changed install scripts, and lookalike package names in your repositories.</p>
+          <p>Scheduled passive monitoring for new risky dependencies, changed install scripts, and lookalike package names in your repositories.</p>
           <div class="ah-card-btns">
-            <a class="hv4-btn hv4-btn-outline" href="https://solwhalelabs.gumroad.com/l/checked-badge-monthly" target="_blank" rel="noopener noreferrer" data-usd="49" data-usd-prefix="Start Watchdog (" data-usd-suffix="/mo)">Start Watchdog ($49/mo)</a>
-            <button type="button" class="hv4-btn hv4-btn-outline" data-pay-sol data-amount="49" data-pack="Continuous Watchdog (Monthly)" data-tag="CW49">Pay 49 USDC (Solana &middot; 0% platform fee)</button>
+            <a class="hv4-btn hv4-btn-outline" href="https://buy.stripe.com/6oUfZ9dv6dZq39od8V1wY0u" target="_blank" rel="noopener noreferrer" data-eur="49" data-eur-prefix="Start Watchdog (" data-eur-suffix="/mo)" data-stripe-service="dependency-watchdog">Start Watchdog (€49/mo)</a>
           </div>
         </article>
       </div>
-      <p class="ah-pay-note">Card checkout settles in USD via Gumroad. Solana Pay USDC settles directly with 0% platform fee.</p>
-<div class="ah-swp" data-swp-panel hidden>
-  <div class="ah-swp-head">
-    <h3>Pay with Solana Pay (USDC &middot; 0% platform fee)</h3>
-    <button type="button" class="hv4-btn hv4-btn-outline" data-swp-close>Close</button>
-  </div>
-  <p class="ah-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
-  <p class="ah-swp-line"><strong>Amount:</strong> <span data-swp-amt></span></p>
-  <p class="ah-swp-line"><strong>Order Reference (Memo):</strong> <code data-swp-ref></code></p>
-  <p class="ah-swp-line"><strong>Sales SOL Wallet:</strong> <code data-swp-wallet></code></p>
-  <div class="ah-swp-actions">
-    <a class="hv4-btn hv4-btn-white" data-swp-uri href="#" rel="noopener">Open in Solana wallet</a>
-    <button type="button" class="hv4-btn hv4-btn-outline" data-swp-copy>Copy USDC payment details</button>
-    <a class="hv4-btn hv4-btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
-  </div>
-  <p class="ah-pay-note">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
-</div>
+      <p class="ah-pay-note">Pay by card through Stripe Checkout in your local currency where available.</p>
     </section>
 
     <nav class="ah-linkbar" aria-label="Protection checks">
@@ -165,13 +146,11 @@
 <footer class="site-footer"><div class="wrap footer-copyright"><p>&copy; 2026 SolWhale Labs.</p></div></footer>
 <!-- swl:footer:end -->
 <script src="/assets/sw-register.js" defer></script>
-<script src="/assets/scanner/pay-helper.js?v=s1" defer></script>
 <script src="/assets/scanner/request.js?v=20261228t1" defer></script>
-<script src="/assets/scanner/package-check.js?v=20261228t1" defer></script>
-<script src="/assets/currency.js?v=v3f" defer></script>
+<script src="/assets/scanner/package-check.js?v=20261228stripe2" defer></script>
+<script src="/assets/currency.js?v=20261228stripe2" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
-<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

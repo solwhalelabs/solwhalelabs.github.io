@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 </head>
 <body>
@@ -58,7 +58,6 @@
 <script src="/assets/nav.js"></script>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
 <main id="main">
 <section class="page-hero">
@@ -79,7 +78,7 @@
       <li><a href="/dust-sweeper/"><strong>Dust Sweeper</strong></a>: get back the SOL locked in empty token accounts.</li>
       <li><a href="/sol-token-check/"><strong>Token Check</strong></a>: reads a token's on-chain facts in your browser in seconds.</li>
       <li><a href="/terminal/"><strong>SolWhale Terminal</strong></a> and the <a href="/post-checker/"><strong>Crypto post checker</strong></a>: plain-English lookups for any address, or every address in a post.</li>
-            <li><a href="/contract-check/"><strong>Contract Check</strong></a>: a written security review of Solana or EVM smart contract code, from 49 USDC.</li>
+            <li><a href="/contract-check/"><strong>Contract Check</strong></a>: a written security review of Solana or EVM smart contract code, from <span data-eur="49">€49</span>.</li>
     </ul>
     <h2>Who we are</h2>
     <p>We&rsquo;re a small, independent team. We started by turning hard-to-read Solana records into plain answers, and now also build tools that help protect phones, browsing and websites from hacking and tracking. See how each product works on <a href="/how-we-built-it/">How we built it</a>.</p>
@@ -90,7 +89,7 @@
     <h2>The basics</h2>
     <ul>
       <li>SolWhale Labs has no token. Unrelated tokens may use a similar name; we did not issue them.</li>
-      <li>App subscriptions are billed through Google Play. Website services can be paid by card through Gumroad or in USDC on Solana, by a transfer you approve in your own wallet.</li>
+      <li>App subscriptions are billed through Google Play. Website services are paid by card through Stripe Checkout, in your local currency where available.</li>
       <li>We never ask for approvals, private keys or your recovery phrase.</li>
     </ul>
     <div class="next-step"><p>Questions about our apps or tools?</p><a class="btn btn-primary" href="/contact/">Contact us</a></div>
@@ -104,5 +103,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="/assets/currency.js?v=20261228stripe2" defer></script>
 </body>
 </html>

@@ -7,4 +7,4 @@ tabs.forEach(function(t,i){t.addEventListener("click",function(){go(t.getAttribu
 t.addEventListener("keydown",function(e){if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();var n=tabs[(i+(e.key==="ArrowRight"?1:tabs.length-1))%tabs.length];set(n.getAttribute("data-mode"),true);}});});
 window.addEventListener("hashchange",function(){var h=(location.hash||"").slice(1);if(h==="personal"||h==="business")set(h);});
 set(fromHash());
-if(window.SWLPay&&window.SWLPay.wirePayButtons)window.SWLPay.wirePayButtons(document);})();
+})();

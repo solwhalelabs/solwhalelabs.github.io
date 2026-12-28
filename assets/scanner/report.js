@@ -248,12 +248,6 @@
     });
   }
 
-  if (window.SWLPay) {
-    window.SWLPay.wirePayButtons(document, function () {
-      return lastData ? (activeDomain + " (Grade " + String(lastData.grade || "-") + ")") : "";
-    });
-  }
-
   var params = new URLSearchParams(window.location.search);
   var initial = params.get("d") || params.get("url");
   if (initial) {

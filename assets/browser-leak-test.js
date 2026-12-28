@@ -382,7 +382,7 @@
     new MutationObserver(function () {
       breach.querySelectorAll("a").forEach(function (a) {
         var href = a.getAttribute("href") || "";
-        if (/gumroad\.com/i.test(href) || href.indexOf("/security/#packages") === 0) a.remove();
+        if (/buy\.stripe\.com/i.test(href) || href.indexOf("/security/#packages") === 0) a.remove();
       });
     }).observe(breach, { childList: true, subtree: true });
   }

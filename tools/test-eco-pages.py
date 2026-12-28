@@ -70,7 +70,7 @@ class EcoPages(unittest.TestCase):
                 self.assertIsNone(re.search(r'\sstyle="', html))
                 sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', html)
                 hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-                self.assertEqual(hrefs, ["/assets/site.css?v=20261228apps"])
+                self.assertEqual(hrefs, ["/assets/site.css?v=20261228stripe2"])
 
     def test_copy_rules(self):
         for slug, html in self.html.items():
@@ -106,7 +106,6 @@ class EcoPages(unittest.TestCase):
             "https://www.solana-program.com/docs/token-2022",
             "https://www.metaplex.com",
             "https://www.circle.com/usdc",
-            "https://solanapay.com",
             "https://solscan.io",
         ):
             self.assertIn(f'href="{url}"', h)

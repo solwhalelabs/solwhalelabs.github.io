@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 </head>
 <body>
@@ -58,7 +58,6 @@
 <script src="/assets/nav.js"></script>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
 <main id="main">
 <section class="page-hero">
@@ -114,15 +113,15 @@
     <h2 id="payments">6. Payments</h2>
     <ul>
       <li><strong>Android app subscriptions.</strong> Shield ($4.99/month), Command ($9.99/month) and Apex ($19.99/month) inside the Android app are sold, billed and managed only through Google Play Billing. Subscriptions renew automatically each month at the stated Google Play price unless you cancel before the next renewal date in Google Play under Payments &amp; subscriptions. Google handles your payment details, renewals and cancellation, and Google Play's terms also apply.</li>
-      <li><strong>Website card checkout.</strong> Plans, reports and one-time fix packs bought on the website are paid by card through our Gumroad checkout, in USD.</li>
-      <li><strong>USDC.</strong> Website plans and services can also be paid in USDC on Solana, by a transfer you approve in your own wallet.</li>
+      <li><strong>Website card checkout.</strong> Plans, reports and one-time fix packs bought on the website are paid only by card through Stripe Checkout. Base prices are in euros (EUR); Stripe Checkout displays your local currency where available.</li>
+
       <li>There are no outside checkout links inside the Android app.</li>
     </ul>
 
     <h2 id="services">7. Paid services, reports and fix packs</h2>
     <ul>
       <li>One-time fix packs and hands-on lockdowns are delivered as described on the page where you bought them, after payment and after you confirm in writing that we may work on your site or systems.</li>
-      <li>Monthly plans such as Watchdog run while the subscription is active. You can cancel a website subscription through the checkout provider you used, or by emailing us.</li>
+      <li>Monthly and annual plans such as Watchdog and Annual Badge + Hardening renew automatically while the subscription is active. You can cancel a website subscription by emailing <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>; cancellation stops the next renewal.</li>
       <li>Delivery times, where given, start once payment is confirmed.</li>
     </ul>
 
@@ -137,12 +136,12 @@
     <p>Contract Check is a written code review of the published or customer-provided Solana or EVM code you name, at one commit.</p>
     <h3>Tiers</h3>
     <div class="table-scroll"><table class="stack"><thead><tr><th>Tier</th><th>Price</th><th>Size of code</th><th>Delivery</th></tr></thead><tbody>
-      <tr><td data-label="Tier">Quick</td><td data-label="Price">49 USDC</td><td data-label="Size of code">1 contract, up to about 300 lines</td><td data-label="Delivery">within 48 hours</td></tr>
-      <tr><td data-label="Tier">Standard</td><td data-label="Price">149 USDC</td><td data-label="Size of code">up to about 1,000 lines (one repo or module)</td><td data-label="Delivery">3 to 4 days</td></tr>
-      <tr><td data-label="Tier">Custom</td><td data-label="Price">from 299 USDC, quoted</td><td data-label="Size of code">more than about 1,000 lines, several modules or a tight deadline</td><td data-label="Delivery">agreed in the quote</td></tr>
+      <tr><td data-label="Tier">Quick</td><td data-label="Price"><span data-eur="49">€49</span></td><td data-label="Size of code">1 contract, up to about 300 lines</td><td data-label="Delivery">within 48 hours</td></tr>
+      <tr><td data-label="Tier">Standard</td><td data-label="Price"><span data-eur="149">€149</span></td><td data-label="Size of code">up to about 1,000 lines (one repo or module)</td><td data-label="Delivery">3 to 4 days</td></tr>
+      <tr><td data-label="Tier">Custom</td><td data-label="Price">from <span data-eur="299">€299</span>, quoted</td><td data-label="Size of code">more than about 1,000 lines, several modules or a tight deadline</td><td data-label="Delivery">agreed in the quote</td></tr>
     </tbody></table></div>
     <ul>
-      <li>Delivery time is counted from when your payment is confirmed on-chain and matched to your request.</li>
+      <li>Delivery time is counted from when your Stripe payment is confirmed and matched to your request.</li>
       <li>We read the in-scope source code as written and send a written report with each issue rated by severity, its location, impact and a suggested fix. We do not run the code or touch live systems.</li>
       <li>Not covered unless the quote says so: economic or governance design, off-chain parts such as front ends and servers, mainnet testing, and fixing your code.</li>
       <li>The review is time-boxed and limited to the agreed scope. A report with no issues listed does not mean the code has no bugs. For high-value launches, also get a full review from an established security firm.</li>
@@ -174,5 +173,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="/assets/currency.js?v=20261228stripe2" defer></script>
 </body>
 </html>

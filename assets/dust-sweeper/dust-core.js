@@ -12,7 +12,7 @@
  *   - decode a built message again and check it against an instruction allow-list before any
  *     wallet prompt: rent always goes back to the owner, and the ONLY other destination allowed is the
  *     Sales address below, for exactly the computed fee (never more than 5% of the rent being returned).
- * The base58 / message / PDA helpers follow assets/checkout/wallet-pay-core.js (an earlier SolWhale Labs file, MIT).
+ * The base58 / message / PDA helpers follow an earlier SolWhale Labs file (MIT).
  */
 (function (root, factory) {
   "use strict";

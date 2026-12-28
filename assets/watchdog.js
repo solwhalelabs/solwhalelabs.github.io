@@ -31,7 +31,4 @@
     window.location.assign("/report/?d=" + encodeURIComponent(host));
   });
 
-  if (window.SWLPay && typeof window.SWLPay.wirePayButtons === "function") {
-    window.SWLPay.wirePayButtons(document);
-  }
 })();

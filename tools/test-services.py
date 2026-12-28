@@ -45,10 +45,6 @@ class ServicesPage(unittest.TestCase):
         self.assertIn("/contract-check/", self.html)
         self.assertIn("5% of the SOL", self.html)
         self.assertIn("Dust Sweeper", self.html)
-        self.assertIn("49 USDC", self.html)
-        self.assertIn("149 USDC", self.html)
-        self.assertIn("from 299 USDC", self.html)
-        self.assertIn("USDC", self.html)
         self.assertNotIn("USDC or SOL", self.html)
         # Quick and Standard are requested and paid on /contract-check/ (8 Dec 2026); the button links there, no order button.
         self.assertIn('href="/contract-check/#request">Request a check</a>', self.html)

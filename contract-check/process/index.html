@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>How a Contract Check request works | SolWhale Labs</title>
-<meta name="description" content="How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.">
+<meta name="description" content="How to request a Contract Check: fixed prices from €49, paying by card through Stripe, when the delivery clock starts, and what the written report covers.">
 <link rel="canonical" href="https://solwhalelabs.com/contract-check/process/">
 <meta name="theme-color" content="#05070B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="How a Contract Check request works | SolWhale Labs">
-<meta property="og:description" content="How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.">
+<meta property="og:description" content="How to request a Contract Check: fixed prices from €49, paying by card through Stripe, when the delivery clock starts, and what the written report covers.">
 <meta property="og:url" content="https://solwhalelabs.com/contract-check/process/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="How a Contract Check request works | SolWhale Labs">
-<meta name="twitter:description" content="How to request a Contract Check: fixed prices from 49 USDC, paying in USDC on Solana, when the delivery clock starts, and what the written report covers.">
+<meta name="twitter:description" content="How to request a Contract Check: fixed prices from €49, paying by card through Stripe, when the delivery clock starts, and what the written report covers.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/contract-check.png">
 <meta name="twitter:image:alt" content="SolWhale Labs: What's really in this contract?">
 <link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 </head>
 <body>
@@ -58,37 +58,36 @@
 <script src="/assets/nav.js"></script>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
 <main id="main">
-<section class="page-hero"><div class="wrap"><span class="kicker">How a request works</span><h1>From request to written report</h1><p class="lead">Send your request, pay in USDC, and get written issues by email. Quick and Standard are ordered on the Contract Check page; Custom is quoted by email. This page covers requests, quotes, payment, delivery and what we decline. Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security review, engage a dedicated review firm.</p></div></section>
+<section class="page-hero"><div class="wrap"><span class="kicker">How a request works</span><h1>From request to written report</h1><p class="lead">Choose a tier, pay by card through Stripe, and get written issues by email. Quick and Standard are ordered on the Contract Check page; Custom is quoted by email. This page covers requests, quotes, payment, delivery and what we decline. Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security review, engage a dedicated review firm.</p></div></section>
 <section class="section"><div class="wrap-narrow prose"><h2>Request</h2>
-<p>For Quick and Standard, use the request form on the <a href="/contract-check/#request">Contract Check page</a>. For Custom, email <strong>hello@solwhalelabs.com</strong>. Include the details below either way, so we get everything we need.</p>
+<p>For Quick and Standard, choose Quick or Standard on the <a href="/contract-check/#request">Contract Check page</a>. For Custom, email <strong>hello@solwhalelabs.com</strong>. Include the details below either way, so we get everything we need.</p>
 <ol><li><strong>Repository URL or contract address.</strong> For a published repo, paste the URL. For a contract that is not in a published repo, paste a link to the published source, or describe how we can get the source. We work from source code only.</li>
-<li><strong>Tier:</strong> Quick (49 USDC), Standard (149 USDC), or Custom (from 299 USDC, quoted).</li>
-<li><strong>Notes and scope.</strong> Please include the full 40-character commit hash, the files you want reviewed (or "everything under <code>src/</code>"), what to leave out, the chain and language, any deadline, and anything else we should know. The report is sent to the contact email you enter in the form, or to the address you write from for a Custom quote.</li>
+<li><strong>Tier:</strong> Quick (<span data-eur="49">€49</span>), Standard (<span data-eur="149">€149</span>), or Custom (from <span data-eur="299">€299</span>, quoted).</li>
+<li><strong>Notes and scope.</strong> Please include the full 40-character commit hash, the files you want reviewed (or "everything under <code>src/</code>"), what to leave out, the chain and language, any deadline, and anything else we should know. The report is sent to the email address you enter at Stripe Checkout, or to the address you write from for a Custom quote.</li>
 <li><strong>Registry listing</strong> (optional, off by default). A listing needs your written confirmation, by email, that names the project and the exact commit or contract address and says you agree to a registry entry. See <a href="#registry">Registry</a> below.</li>
 </ol>
 <p>Only submit code that is published or that you have the right to share with us. Do not include private keys, seed phrases, API keys or passwords. If you include any by mistake, tell us and we will delete them.</p>
 
 <h2>Quote</h2>
-<ol><li><strong>Quick (49 USDC)</strong> and <strong>Standard (149 USDC)</strong> have fixed prices. After you submit the form, you pay online at checkout at that price. We count physical lines of the in-scope files at your commit. If the count is well over the tier limit, we offer the next tier or a Custom quote before the clock starts. Details: see <a href="/terms/#contract-check">Contract Check terms</a>.</li>
-<li><strong>Custom (from 299 USDC)</strong> is quoted on request by email. We reply within 1 business day, with a written scope and price: what is in scope, what is out, the delivery time, and the price in USDC.</li>
+<ol><li><strong>Quick (<span data-eur="49">€49</span>)</strong> and <strong>Standard (<span data-eur="149">€149</span>)</strong> have fixed prices. You pay by card through Stripe Checkout at that price. We count physical lines of the in-scope files at your commit. If the count is well over the tier limit, we offer the next tier or a Custom quote before the clock starts. Details: see <a href="/terms/#contract-check">Contract Check terms</a>.</li>
+<li><strong>Custom (from <span data-eur="299">€299</span>)</strong> is quoted on request by email. We reply within 1 business day, with a written scope and price: what is in scope, what is out, the delivery time, and the price in EUR.</li>
 <li>A Custom quote is valid for 7 days.</li>
 <li>We may decline a job (see What we decline). If we decline before starting, you owe nothing.</li>
 </ol>
 
 <h2>Pay</h2>
-<p>Quick and Standard are paid at checkout right after you submit the form. Checkout shows an order ID (it looks like <code>SWP-XXXXXXXX</code>), the exact USDC amount and a Solana Pay link and QR code. The payment session is valid for 24 hours. For Custom, once the scope and price are confirmed, we tell you how to pay.</p>
-<ol><li>Pay in <strong>USDC</strong> on Solana (this is true even when your contract is on an EVM chain).</li>
+<p>Quick and Standard are paid through Stripe Checkout. Enter your repository URL or contract address in the required target field. For Custom, once the scope and price are confirmed, we send you a Stripe payment link.</p>
+<ol><li>Pay by card through <strong>Stripe Checkout</strong>, whether your contract is on Solana or an EVM chain.</li>
 <li>Pay the confirmed amount. Do not change it.</li>
 <li>We never ask you to approve a spending allowance, permit, or other approval, or to share a key.</li>
 <li>Questions or refunds: <strong>hello@solwhalelabs.com</strong>.</li>
 </ol>
 <p>Contract Check refunds and credits:</p>
-<ul><li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from on-chain confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at <strong>hello@solwhalelabs.com</strong>. Paid after your order expired? Send us the transaction ID and we will match it.</li><li><strong>Paid too much?</strong> Email <strong>hello@solwhalelabs.com</strong> with your order ID and we&rsquo;ll credit the difference toward a future Contract Check.</li><li><strong>One re-check</strong>, included, of the listed issues if you send a fix commit within 14 days of delivery.</li></ul>
+<ul><li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from payment confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at <strong>hello@solwhalelabs.com</strong>.</li><li><strong>Paid too much?</strong> Email <strong>hello@solwhalelabs.com</strong> with your order ID and we&rsquo;ll credit the difference toward a future Contract Check.</li><li><strong>One re-check</strong>, included, of the listed issues if you send a fix commit within 14 days of delivery.</li></ul>
 <h2>Delivery</h2>
-<ol><li><strong>Scope check.</strong> We confirm we can read the code and that the line count matches the tier or quote.</li><li><strong>Payment confirmed.</strong> When your payment is final on-chain and matched to your request, we email you "started". <strong>The delivery clock starts then</strong>.</li><li><strong>Review.</strong> We read the code. This is a static read: we do not run, build or execute your code or its tests.</li><li><strong>Second check.</strong> Reports are prepared by static reading of the source, with automated pattern checks, and reviewed by SolWhale Labs.</li><li><strong>Delivery by email.</strong> We email the report to your contact address, as a Markdown or PDF attachment. No links in the email body.</li><li><strong>One round of questions.</strong> Reply to that email with questions within 7 days. If you fix the issues and send a fix commit within 14 days, we do one re-check, at no extra cost, of the listed issues and tell you the result.</li></ol>
+<ol><li><strong>Scope check.</strong> We confirm we can read the code and that the line count matches the tier or quote.</li><li><strong>Payment confirmed.</strong> When your Stripe payment is confirmed and matched to your request, we email you "started". <strong>The delivery clock starts then</strong>.</li><li><strong>Review.</strong> We read the code. This is a static read: we do not run, build or execute your code or its tests.</li><li><strong>Second check.</strong> Reports are prepared by static reading of the source, with automated pattern checks, and reviewed by SolWhale Labs.</li><li><strong>Delivery by email.</strong> We email the report to your contact address, as a Markdown or PDF attachment. No links in the email body.</li><li><strong>One round of questions.</strong> Reply to that email with questions within 7 days. If you fix the issues and send a fix commit within 14 days, we do one re-check, at no extra cost, of the listed issues and tell you the result.</li></ol>
 <p>Delivery times: Quick within 48 hours, Standard in 3 to 4 days, Custom as quoted. If we see we will be late, we tell you before the deadline.</p>
 <h2 id="registry">Registry</h2>
 <ul><li><strong>Listing in the Contract Check registry is off by default.</strong> We do not list you, name you, or publish your report unless we hold your <strong>written confirmation</strong>, sent by email, that names the project and the exact commit or contract address and says you agree to a registry entry.</li>
@@ -111,5 +110,6 @@
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
+<script src="/assets/currency.js?v=20261228stripe2" defer></script>
 </body>
 </html>

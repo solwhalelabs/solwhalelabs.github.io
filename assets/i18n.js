@@ -15,7 +15,7 @@
       "tools.h1": "Las 11 herramientas de seguridad.",
       "tools.sub": "Controles instant\u00e1neos. Sin cuentas. Sin jerga.",
       "sec.h1": "Seguridad a precio fijo.",
-      "sec.sub": "Paga con tarjeta o Solana USDC. Sin jerga.",
+      "sec.sub": "Paga con tarjeta a trav\u00e9s de Stripe. Sin jerga.",
       "ns.h1": "SolWhale Android.",
       "ns.sub": "SolWhale Android v2.9.1. Pruebas cerradas en Google Play.",
       "ns.dl_apk": "Descargar APK v2.9.1",
@@ -50,7 +50,7 @@
       "chk.h1": "Insignia Revisada.",
       "chk.sub": "P\u00e1gina con fecha e insignia HTML integrable.",
       "chk.btn": "Ejecutar control",
-      "pay.note": "El pago con tarjeta se liquida en USD v\u00eda Gumroad."
+      "pay.note": "Paga con tarjeta a trav\u00e9s de Stripe Checkout en tu moneda local cuando est\u00e9 disponible."
     },
     fr: {
       "nav.tools": "Outils",
@@ -65,7 +65,7 @@
       "tools.h1": "Les 11 outils de s\u00e9curit\u00e9.",
       "tools.sub": "Contr\u00f4les instantan\u00e9s. Sans compte. Sans jargon.",
       "sec.h1": "S\u00e9curit\u00e9 \u00e0 prix fixe.",
-      "sec.sub": "Payez par carte ou Solana USDC. Sans jargon.",
+      "sec.sub": "Payez par carte via Stripe. Sans jargon.",
       "ns.h1": "SolWhale Android.",
       "ns.sub": "SolWhale Android v2.9.1. Tests ferm\u00e9s sur Google Play.",
       "ns.dl_apk": "T\u00e9l\u00e9charger APK v2.9.1",
@@ -100,7 +100,7 @@
       "chk.h1": "Badge Contr\u00f4l\u00e9.",
       "chk.sub": "Page dat\u00e9e et badge HTML int\u00e9grable.",
       "chk.btn": "Lancer le contr\u00f4le",
-      "pay.note": "Le paiement par carte est r\u00e9gl\u00e9 en USD via Gumroad."
+      "pay.note": "Payez par carte via Stripe Checkout dans votre devise locale lorsqu\u2019elle est disponible."
     },
     de: {
       "nav.tools": "Werkzeuge",
@@ -115,7 +115,7 @@
       "tools.h1": "Alle 11 Sicherheits-Tools.",
       "tools.sub": "Sofortige Pr\u00fcfung. Kein Konto. Kein Fachjargon.",
       "sec.h1": "Festpreis-Sicherheit.",
-      "sec.sub": "Karte oder Solana USDC. Kein Fachjargon.",
+      "sec.sub": "Bezahlen Sie per Karte \u00fcber Stripe. Kein Fachjargon.",
       "ns.h1": "SolWhale Android.",
       "ns.sub": "SolWhale Android v2.9.1. Closed Testing bei Google Play.",
       "ns.dl_apk": "APK v2.9.1 laden",
@@ -150,7 +150,7 @@
       "chk.h1": "Gepr\u00fcft-Badge.",
       "chk.sub": "Datierte Pr\u00fcfseite und einbettbares HTML-Badge.",
       "chk.btn": "Pr\u00fcfung starten",
-      "pay.note": "Kartenzahlung erfolgt in USD \u00fcber Gumroad."
+      "pay.note": "Bezahlen Sie per Karte \u00fcber Stripe Checkout, soweit verf\u00fcgbar in Ihrer Landesw\u00e4hrung."
     },
     pt: {
       "nav.tools": "Ferramentas",
@@ -165,7 +165,7 @@
       "tools.h1": "Todas as 11 ferramentas.",
       "tools.sub": "Checagens imediatas. Sem conta. Sem jarg\u00e3o.",
       "sec.h1": "Seguran\u00e7a a pre\u00e7o fixo.",
-      "sec.sub": "Cart\u00e3o ou Solana USDC. Sem jarg\u00e3o.",
+      "sec.sub": "Pague com cart\u00e3o atrav\u00e9s do Stripe. Sem jarg\u00e3o.",
       "ns.h1": "SolWhale Android.",
       "ns.sub": "SolWhale Android v2.9.1. Teste fechado no Google Play.",
       "ns.dl_apk": "Baixar APK v2.9.1",
@@ -200,7 +200,7 @@
       "chk.h1": "Selo Checado.",
       "chk.sub": "P\u00e1gina datada e selo HTML incorpor\u00e1vel.",
       "chk.btn": "Executar checagem",
-      "pay.note": "Pagamento por cart\u00e3o liquidado em USD via Gumroad."
+      "pay.note": "Pague com cart\u00e3o atrav\u00e9s do Stripe Checkout na sua moeda local, quando dispon\u00edvel."
     }
   };
 

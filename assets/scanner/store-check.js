@@ -186,10 +186,6 @@
     });
   }
 
-  if (window.SWLPay && typeof window.SWLPay.wirePayButtons === "function") {
-    window.SWLPay.wirePayButtons(document, function () { return lastHost; });
-  }
-
   var initial = new URLSearchParams(window.location.search).get("url");
   if (initial) {
     input.value = initial;

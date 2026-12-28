@@ -232,10 +232,6 @@
     });
   }
 
-  if (window.SWLPay && typeof window.SWLPay.wirePayButtons === "function") {
-    window.SWLPay.wirePayButtons(document, function () { return lastAddress ? lastAddress.slice(0, 12) : ""; });
-  }
-
   var params = new URLSearchParams(window.location.search);
   var initialChain = params.get("chain");
   if (initialChain && /^(solana|ethereum|base)$/.test(initialChain)) setChain(initialChain);

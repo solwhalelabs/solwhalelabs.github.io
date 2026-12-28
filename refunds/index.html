@@ -7,13 +7,13 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Refunds | SolWhale Labs</title>
-<meta name="description" content="Refunds for SolWhale Android subscriptions through Google Play, website plans, reports and fix packs, and USDC payments.">
+<meta name="description" content="Refunds for SolWhale Android subscriptions through Google Play, website plans, reports and fix packs.">
 <link rel="canonical" href="https://solwhalelabs.com/refunds/">
 <meta name="theme-color" content="#05070B">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SolWhale Labs">
 <meta property="og:title" content="Refunds | SolWhale Labs">
-<meta property="og:description" content="Refunds for SolWhale Android subscriptions through Google Play, website plans, reports and fix packs, and USDC payments.">
+<meta property="og:description" content="Refunds for SolWhale Android subscriptions through Google Play, website plans, reports and fix packs.">
 <meta property="og:url" content="https://solwhalelabs.com/refunds/">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/home.png">
 <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="Refunds | SolWhale Labs">
-<meta name="twitter:description" content="Refunds for SolWhale Android subscriptions through Google Play, website plans, reports and fix packs, and USDC payments.">
+<meta name="twitter:description" content="Refunds for SolWhale Android subscriptions through Google Play, website plans, reports and fix packs.">
 <meta name="twitter:image" content="https://solwhalelabs.com/assets/og/home.png">
 <meta name="twitter:image:alt" content="SolWhale Labs — Live Cyberattack Investigations &amp; Threat Intelligence">
 <link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
@@ -32,8 +32,8 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]}]}</script>
+<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 </head>
 <body>
@@ -58,14 +58,13 @@
 <script src="/assets/nav.js"></script>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
 <main id="main">
 <section class="page-hero">
   <div class="wrap">
     <span class="kicker">Refunds</span>
     <h1>Refunds</h1>
-    <p class="lead">How refunds work for app subscriptions, website orders and crypto payments.</p>
+    <p class="lead">How refunds work for app subscriptions and website orders.</p>
     <p class="muted">Effective 24 December 2026</p>
   </div>
 </section>
@@ -85,18 +84,14 @@
       <li><strong>Not delivered:</strong> if a paid order is not delivered within its stated time, we deliver it or refund you, whichever you prefer.</li>
       <li><strong>Monthly website plans:</strong> you can cancel at any time. Cancelling stops the next renewal; the current month is not refunded unless something went wrong on our side.</li>
       <li><strong>Billing issues:</strong> contact us within 14 days of the charge, for example for a duplicate charge or a wrong amount, and we will sort it out.</li>
-      <li>Card payments are refunded to the card you paid with, through the checkout provider.</li>
+      <li>Card payments are refunded to the card you paid with, through Stripe.</li>
     </ul>
 
-    <h2 id="crypto">3. USDC and crypto payments</h2>
-    <ul>
-      <li>Payments made in USDC or other crypto are final once confirmed on-chain, unless we agree otherwise with you in writing.</li>
-      <li>If a refund of a crypto payment is agreed, it goes back to the wallet that paid, in the asset we received.</li>
-      <li>If you paid the wrong amount or your payment was not matched to an order, email us with the transaction ID and we will match it.</li>
-    </ul>
+    <h2 id="legacy-orders">3. Legacy orders</h2>
+    <p>For support with an earlier order, email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a> with your order ID or receipt. Earlier orders remain covered by the refund terms shown at the time of purchase.</p>
 
     <h2 id="contract-check">4. Contract Check</h2>
-    <p>If your Contract Check is not delivered within its stated time (48 hours for Quick, 3 to 4 days for Standard, from on-chain confirmation), we deliver it or refund you. See the <a href="/terms/#contract-check">Contract Check terms</a>.</p>
+    <p>If your Contract Check is not delivered within its stated time (48 hours for Quick, 3 to 4 days for Standard, from payment confirmation), we deliver it or refund you. See the <a href="/terms/#contract-check">Contract Check terms</a>.</p>
 
     <h2 id="how">5. How to ask</h2>
     <p>Email <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a> with your order ID or receipt, the date of payment and what went wrong. We reply by email with the outcome. Every request is reviewed before anything is sent back.</p>

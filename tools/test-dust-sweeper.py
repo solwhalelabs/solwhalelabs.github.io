@@ -55,12 +55,12 @@ class DustSweeperPage(unittest.TestCase):
         self.assertNotIn("unsafe-inline", csp)
         self.assertNotIn("unsafe-eval", csp)
         hrefs = re.findall(r'<link[^>]+rel="stylesheet"[^>]+href="([^"]+)"', self.html)
-        self.assertEqual(hrefs, ["/assets/site.css?v=20261228apps", "/assets/dust-sweeper/dust-sweeper.css?v=ds12", "/assets/footer-unified.css?v=20261228osa"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=20261228stripe2", "/assets/dust-sweeper/dust-sweeper.css?v=ds12", "/assets/footer-unified.css?v=20261228osa"])
         srcs = re.findall(r'<script[^>]+src="([^"]+)"', self.html)
         self.assertEqual(srcs, ["/assets/nav.js", "/assets/sw-register.js",
-                           "/assets/ui.js?v=u1", "/assets/tip/tip-modal.js?v=t2", "/assets/crypto-wallet-mount.js", "/assets/wallet.js",
-                           "/assets/dust-sweeper/dust-core.js?v=ds11",
-                           "/assets/dust-sweeper/dust-rpc.js?v=ds8",
+                           "/assets/ui.js?v=u1", "/assets/crypto-wallet-mount.js", "/assets/wallet.js",
+                           "/assets/dust-sweeper/dust-core.js?v=20261228stripe2",
+                           "/assets/dust-sweeper/dust-rpc.js?v=20261228stripe2",
                            "/assets/wallet-detect.js?v=wd1",
                            "/assets/dust-sweeper/dust-wallet.js?v=ds7",
                            "/assets/dust-sweeper/dust-app.js?v=ds15"])

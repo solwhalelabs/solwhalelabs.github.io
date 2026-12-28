@@ -62,7 +62,4 @@
   document.querySelectorAll("[data-demo-domain]").forEach(function (c) {
     c.addEventListener("click", function () { input.value = c.getAttribute("data-demo-domain"); run(input.value); });
   });
-  if (window.SWLPay) {
-    window.SWLPay.wirePayButtons(document, function () { return lastDomain ? ("Email DNS for " + lastDomain) : ""; });
-  }
 })();

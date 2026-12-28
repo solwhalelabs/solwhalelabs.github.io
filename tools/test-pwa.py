@@ -78,8 +78,8 @@ class Pages(unittest.TestCase):
             self.assertIn('<link rel="apple-touch-icon"', t, rel)
             self.assertIn('<meta name="theme-color" content="%s">' % MANIFEST["theme_color"], t, rel)
             self.assertIn('<meta name="color-scheme" content="dark">', t, rel)
-            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=20261228apps">', t, rel)
-            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=wave2', ''), rel)
+            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">', t, rel)
+            self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=20261228stripe2', ''), rel)
             self.assertTrue(
                 t.index('<meta charset="utf-8">') < t.index('<meta name="color-scheme" content="dark">') < t.index('<meta name="theme-color"'),
                 rel + " color-scheme must sit after charset and before theme-color",
@@ -136,7 +136,7 @@ class Pages(unittest.TestCase):
         self.assertEqual(sorted(puts), ["req.url", "shellKey(url)", "shellKey(url)"])
 
     def test_checkout_and_payment_paths_pass_through(self):
-        for path in ("/assets/checkout/", "/solwhale-watch-pay/", "/sw.js",
+        for path in ("/sw.js",
                      "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js",
                      "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper",
                      "/contract-check/", "/sol-token-check/"):

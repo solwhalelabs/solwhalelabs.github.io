@@ -191,12 +191,6 @@
     });
   }
 
-  if (window.SWLPay) {
-    window.SWLPay.wirePayButtons(document, function () {
-      return lastData ? (lastData.finalUrl + " (Grade " + lastData.grade + ")") : "";
-    });
-  }
-
   var params = new URLSearchParams(window.location.search);
   var q = params.get("url");
   if (q) {

@@ -503,12 +503,6 @@
     });
   }
 
-  if (window.SWLPay && window.SWLPay.wirePayButtons) {
-    window.SWLPay.wirePayButtons(document, function () {
-      return modelEl && modelEl.value ? modelEl.value.trim() : "";
-    });
-  }
-
   var existing = loadState();
   if (existing) {
     applyState(existing);

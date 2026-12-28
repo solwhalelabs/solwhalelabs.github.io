@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com https://gumroad.com https://assets.gumroad.com; style-src 'self' https://assets.gumroad.com; img-src 'self' data: https://assets.gumroad.com; font-src https://assets.gumroad.com; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src https://gumroad.com https://*.gumroad.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Offline Spyware Check | SolWhale Labs</title>
 <meta name="description" content="Check links and logs for spyware and Pegasus indicators offline in your browser. Runs locally, nothing uploaded.">
@@ -32,9 +32,8 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/spyware-check/#app","name":"Spyware and Pegasus Indicator Check by SolWhale Labs","url":"https://solwhalelabs.com/spyware-check/","description":"Runs locally in your browser: match exported logs or URLs against Amnesty Tech MVT indicator lists, with zero upload.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Spyware Check","item":"https://solwhalelabs.com/spyware-check/"}]}]}</script>
-<link rel="stylesheet" href="/assets/gumroad-overlay.css?v=go2">
+<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/spyware-check/#app","name":"Spyware and Pegasus Indicator Check by SolWhale Labs","url":"https://solwhalelabs.com/spyware-check/","description":"Runs locally in your browser: match exported logs or URLs against Amnesty Tech MVT indicator lists, with zero upload.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Spyware Check","item":"https://solwhalelabs.com/spyware-check/"}]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 </head>
 <body class="home-no-wallet home-v3 spy-v3">
@@ -48,7 +47,6 @@
 </header>
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/ui.js?v=u1" defer></script>
-<script src="/assets/tip/tip-modal.js?v=t2" defer></script>
 <!-- swl:header:end -->
 <script src="/assets/hide-header-wallet.js"></script>
 <main id="main" class="v3-main" data-mode="personal">
@@ -125,27 +123,10 @@
         <p>Written step-by-step review and hardening.</p>
       </div>
       <div class="spy-buy-btns">
-        <a class="v3-btn" href="https://solwhalelabs.gumroad.com/l/brand-device-review-149" target="_blank" rel="noopener noreferrer" data-usd="149" data-usd-prefix="Pay " data-usd-suffix=" by Card">Pay $149 by Card</a>
-        <button type="button" class="spy-sol" data-pay-sol data-amount="149" data-pack="Deep Spyware & Device Lockdown Review" data-tag="DS149">Pay 149 USDC (Solana)</button>
+        <a class="v3-btn" href="https://buy.stripe.com/fZu14fbmYg7ydO26Kx1wY0i" target="_blank" rel="noopener noreferrer" data-eur="149" data-eur-prefix="Pay " data-eur-suffix=" by Card" data-stripe-service="deep-spyware-review">Pay €149 by Card</a>
       </div>
     </div>
-    <p class="v3-pay-note" data-i18n="pay.note">Card checkout settles in USD via Gumroad.</p>
-    <div class="sc-swp-panel" data-swp-panel hidden>
-      <div class="sc-swp-head">
-        <h3>Pay with Solana Pay (USDC, 0% platform fee)</h3>
-        <button type="button" class="btn btn-outline btn-small" data-swp-close>Close</button>
-      </div>
-      <p class="sc-swp-line"><strong>Pack:</strong> <span data-swp-pack></span></p>
-      <p class="sc-swp-line"><strong>Amount:</strong> <span data-swp-amt></span></p>
-      <p class="sc-swp-line"><strong>Order Reference (Memo):</strong> <code data-swp-ref></code></p>
-      <p class="sc-swp-line"><strong>Sales SOL Wallet:</strong> <code data-swp-wallet></code></p>
-      <div class="sc-swp-actions">
-        <a class="btn sc-btn-white" data-swp-uri href="#" rel="noopener">Open in Solana wallet</a>
-        <button type="button" class="btn btn-outline" data-swp-copy>Copy USDC payment details</button>
-        <a class="btn btn-outline" data-swp-confirm href="mailto:hello@solwhalelabs.com">Send order reference</a>
-      </div>
-      <p class="muted">USDC Mint: <code>EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v</code>. Written client consent and no-liability terms apply before any work starts.</p>
-    </div>
+    <p class="v3-pay-note" data-i18n="pay.note">Pay by card through Stripe Checkout in your local currency where available.</p>
   </section>
 
   <nav class="v3-linkbar" aria-label="More"><a href="/guides/android-spyware-check-offline/">Offline Spyware Guide &rarr;</a><span aria-hidden="true">&middot;</span><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a></nav>
@@ -155,14 +136,12 @@
 <nav class="swl-site-links" aria-label="Site and legal links"><a href="/tools/">Tools</a><a href="/reports/">Reports</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/terms/">Terms</a><a href="/privacy/">Privacy</a><a href="/refunds/">Refunds</a></nav>
 <footer class="site-footer"><div class="wrap footer-copyright"><p>&copy; 2026 SolWhale Labs.</p></div></footer>
 <!-- swl:footer:end -->
-<script src="/assets/scanner/pay-helper.js?v=w2" defer></script>
 <script src="/assets/scanner/request.js?v=20261228t1" defer></script>
-<script src="/assets/scanner/spyware-check.js?v=20261228t1" defer></script>
-<script src="/assets/currency.js?v=v3f" defer></script>
-<script src="/assets/i18n.js?v=20261228apps" defer></script>
+<script src="/assets/scanner/spyware-check.js?v=20261228stripe2" defer></script>
+<script src="/assets/currency.js?v=20261228stripe2" defer></script>
+<script src="/assets/i18n.js?v=20261228stripe2" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
-<script src="https://gumroad.com/js/gumroad.js" defer></script>
 </body>
 </html>

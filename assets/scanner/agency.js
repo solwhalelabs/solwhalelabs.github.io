@@ -297,7 +297,4 @@
     });
   }
 
-  if (window.SWLPay) {
-    window.SWLPay.wirePayButtons(document, function () { return ""; });
-  }
 })();

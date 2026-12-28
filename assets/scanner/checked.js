@@ -123,10 +123,6 @@
     });
   });
 
-  if (window.SWLPay) {
-    window.SWLPay.wirePayButtons(document, function () { return lastDomain; });
-  }
-
   var qDom = new URLSearchParams(window.location.search).get("domain");
   if (qDom) {
     input.value = qDom;

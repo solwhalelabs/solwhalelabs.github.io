@@ -111,7 +111,7 @@ class PostCheckerPage(unittest.TestCase):
     def test_stylesheet_and_no_inline_style_or_script(self):
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        self.assertEqual(hrefs, ["/assets/site.css?v=20261228apps", "/assets/post-checker/post-checker.css?v=pc1", "/assets/footer-unified.css?v=20261228osa"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=20261228stripe2", "/assets/post-checker/post-checker.css?v=pc1", "/assets/footer-unified.css?v=20261228osa"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         # Scripts: JSON-LD, the shared header files, and this page's script. No inline JS.
@@ -133,7 +133,6 @@ class PostCheckerPage(unittest.TestCase):
             "/assets/wallet.js",
             "/assets/sw-register.js",  # PWA: registers /sw.js
             "/assets/ui.js?v=u1",  # shared motion and example chips
-            "/assets/tip/tip-modal.js?v=t2",  # tip button and modal, every page
             "/assets/addr-ui.js",  # audit-10 r3: display helpers
             "https://static.cloudflareinsights.com/beacon.min.js",
         }

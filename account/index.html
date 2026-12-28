@@ -8,7 +8,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://auth.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <title>Account | SolWhale Labs</title>
-<meta name="description" content="Your SolWhale Labs account portal: recent website scans, Watchdog alerts, SolWhale apps, and Gumroad receipts.">
+<meta name="description" content="Your SolWhale Labs account portal: recent website scans, Watchdog alerts, SolWhale apps, and Stripe orders and receipts.">
 <link rel="canonical" href="https://solwhalelabs.com/account/">
 <meta name="theme-color" content="#05070B">
 <link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
@@ -17,8 +17,8 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
-<link rel="stylesheet" href="/assets/home-v4.css?v=v4c">
+<link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
+<link rel="stylesheet" href="/assets/home-v4.css?v=20261228stripe2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Account | SolWhale Labs","url":"https://solwhalelabs.com/account/"}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
 <meta property="og:image" content="https://solwhalelabs.com/assets/og/home.png">
@@ -105,12 +105,17 @@
       </section>
 
       <section class="hv4-account-sec" aria-labelledby="sec-orders">
-        <p class="hv4-eyebrow" id="sec-orders">GUMROAD ORDERS &amp; RECEIPTS</p>
+        <p class="hv4-eyebrow" id="sec-orders">ORDERS &amp; BILLING</p>
         <ul class="hv4-account-list">
           <li>
-            <a class="hv4-account-row" href="https://app.gumroad.com/library" target="_blank" rel="noopener noreferrer">
-              <span><strong>Gumroad library &amp; receipts</strong><small>View invoices and downloads for past purchases</small></span>
-              <span class="hv4-account-meta"><span>Gumroad</span><span aria-hidden="true">&rarr;</span></span>
+            <a class="hv4-account-row" href="mailto:hello@solwhalelabs.com?subject=Manage%20website%20billing">
+              <span><strong>Manage Stripe billing &amp; receipts</strong><small>Email hello@solwhalelabs.com to manage or cancel a website subscription, update payment details, or request a receipt</small></span>
+              <span class="hv4-account-meta"><span>Email</span></span></a>
+          </li>
+          <li>
+            <a class="hv4-account-row" href="mailto:hello@solwhalelabs.com?subject=Legacy%20order%20support">
+              <span><strong>Legacy order support</strong><small>For support with an earlier order, email hello@solwhalelabs.com</small></span>
+              <span class="hv4-account-meta"><span>Email</span><span aria-hidden="true">&rarr;</span></span>
             </a>
           </li>
           <li>

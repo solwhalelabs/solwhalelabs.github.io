@@ -161,7 +161,4 @@
     });
   });
 
-  if (window.SWLPay) {
-    window.SWLPay.wirePayButtons(document, function () { return "Deep Spyware & Device Lockdown Review"; });
-  }
 })();

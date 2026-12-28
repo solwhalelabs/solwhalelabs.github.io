@@ -77,7 +77,7 @@ const get = (url, init = {}) => {
   }
   const rng = { request: { url: ORIGIN + "/assets/x.js", method: "GET", mode: "no-cors", headers: new Headers({ range: "bytes=0-9" }) } };
   await fire(t.handlers, "fetch", rng); assert.ok(!rng.responded, "range intercepted");
-  for (const u of ["/assets/checkout/pay.js", "/solwhale-watch-pay/", "/sw.js", "/data/labels.json", "/assets/x.js?cb=1&q=abc",
+  for (const u of ["/sw.js", "/data/labels.json", "/assets/x.js?cb=1&q=abc",
                     "/assets/dust-sweeper/", "/assets/dust-sweeper/dust-wallet.js?v=ds6", "/assets/wallet.js", "/assets/wallet-detect.js",
                     "/assets/wallets/", "/assets/wallets/phantom.svg", "/assets/evm-token-check/",
                     "/dust-sweeper", "/dust-sweeper/", "/contract-check/", "/sol-token-check/"]) {
