@@ -1,5 +1,19 @@
 [
   {
+    "id": "hellofresh-2026-12-28",
+    "org": "HelloFresh",
+    "city": "Berlin",
+    "country": "Germany",
+    "lat": 52.52,
+    "lon": 13.405,
+    "score": 62,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T18:06:00+02:00",
+    "url": "/reports/hellofresh-2026-12-28/",
+    "summary": "Attackers used AI-powered methods to access some customer information across brands — DMARC p=none on hellofreshgroup.com & DNSSEC unsigned."
+  },
+  {
     "id": "dataiku-2026-12-28",
     "org": "Dataiku",
     "city": "Paris",
