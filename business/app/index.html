@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261228purge">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261228b1">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261228b2">
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -93,7 +93,7 @@
       </div>
     </div>
 
-    <div class="bw-grid-4" style="margin-bottom:18px">
+    <div class="bw-grid-4 bw-mb-18">
       <div class="bw-stat"><div class="bw-stat-label">Monitored Domains</div><div class="bw-stat-val" id="bw-stat-domains">0 / 5</div></div>
       <div class="bw-stat"><div class="bw-stat-label">Average SolWhale Score</div><div class="bw-stat-val" id="bw-stat-avg">&mdash;</div></div>
       <div class="bw-stat"><div class="bw-stat-label">Tracked Vendors</div><div class="bw-stat-val" id="bw-stat-vendors">0</div></div>
@@ -157,7 +157,7 @@
     <div id="panel-device-backup" class="bw-panel">
       <div class="bw-card">
         <span class="bw-badge">Desktop Workstation Utility &middot; Local-Only</span>
-        <h2 style="margin-top:8px">Authorized Corporate Device Backup &amp; Export</h2>
+        <h2 class="bw-mt-8">Authorized Corporate Device Backup &amp; Export</h2>
         <p class="bw-sub"><strong>Corporate Device Backup</strong> is distributed strictly as a desktop workstation utility (macOS, Linux, Windows &mdash; never a mobile store package). It supports overt, operator-present archival of organization-owned unlocked Android devices over physical USB (ADB/MTP) with explicit on-device trust confirmation, generating a local <code>manifest.json</code> and <code>.sha256</code> Chain-of-Custody Log with optional AES-256 local encryption. Zero file data or telemetry is uploaded to SolWhale Labs.</p>
         <p class="bw-sub" id="bw-backup-meta">Package metadata loading&hellip;</p>
 
@@ -182,7 +182,7 @@
         <label class="bw-check-label"><input type="checkbox" id="att-cb2"><span>I confirm the device is physically present, unlocked, and the on-device USB/ADB/MTP trust prompt will be explicitly accepted without lock-screen or MDM bypass.</span></label>
         <label class="bw-check-label"><input type="checkbox" id="att-cb3"><span>I confirm this export is scoped to authorized business categories or Work Profile data, stored locally on my workstation under applicable data-protection law, with zero upload to SolWhale Labs.</span></label>
 
-        <div class="bw-form-row" style="margin-top:14px">
+        <div class="bw-form-row bw-mt-14">
           <button type="button" id="bw-backup-download-btn" class="bw-btn" disabled>Download Desktop Utility (.zip)</button>
         </div>
         <p id="bw-backup-msg" class="bw-msg"></p>
@@ -205,9 +205,9 @@
             <tbody id="bw-lookalike-tbody"></tbody>
           </table>
         </div>
-        <div style="margin-top:18px">
-          <div class="bw-form-row" style="justify-content:space-between">
-            <h3 style="margin:0">Abuse Takedown Email Template</h3>
+        <div class="bw-mt-18">
+          <div class="bw-form-row bw-between">
+            <h3 class="bw-m-0">Abuse Takedown Email Template</h3>
             <button type="button" id="bw-copy-takedown" class="bw-btn bw-btn-ghost bw-btn-sm no-print">Copy Email</button>
           </div>
           <pre id="bw-takedown-pre" class="bw-pre">Run a lookalike scan above to generate a targeted registrar abuse notice.</pre>
@@ -218,7 +218,7 @@
     <!-- TAB 4: Vendor & Third-Party Risk Scorecard -->
     <div id="panel-vendors" class="bw-panel">
       <div class="bw-card">
-        <div class="bw-form-row" style="justify-content:space-between">
+        <div class="bw-form-row bw-between">
           <div>
             <h2>Vendor &amp; Third-Party Risk Scorecard</h2>
             <p class="bw-sub">Track supplier and third-party domains side-by-side using passive SolWhale Scores.</p>
@@ -260,7 +260,7 @@
         <p class="bw-sub">Paste raw email headers (.eml) and/or a suspicious URL to trace Received hops, check live sender SPF/DMARC records, flag From/Return-Path/Reply-To mismatches, and get an IT help-desk verdict.</p>
         <form id="bw-phish-form">
           <textarea id="bw-phish-headers" class="bw-textarea" placeholder="Paste raw email headers (From, Return-Path, Reply-To, Authentication-Results, Received...)"></textarea>
-          <div class="bw-form-row" style="margin-top:10px">
+          <div class="bw-form-row bw-mt-10">
             <input id="bw-phish-url" class="bw-input" type="url" placeholder="Optional suspicious URL (https://...)">
             <button type="submit" class="bw-btn">Analyze Headers &amp; URL</button>
           </div>
@@ -287,12 +287,12 @@
     <!-- TAB 8: Cyber Insurance & NIS2 Readiness Pack -->
     <div id="panel-readiness" class="bw-panel">
       <div class="bw-card">
-        <div class="bw-form-row" style="justify-content:space-between">
+        <div class="bw-form-row bw-between">
           <div>
             <h2>Cyber Insurance &amp; NIS2 Readiness Pack</h2>
             <p class="bw-sub">Boardroom PDF and structured JSON evidence bundle compiled from live Business Workspace telemetry.</p>
           </div>
-          <div class="bw-form-row no-print" style="margin:0">
+          <div class="bw-form-row no-print bw-m-0">
             <button type="button" id="bw-download-json" class="bw-btn">Download JSON Evidence</button>
             <button type="button" class="bw-btn bw-btn-ghost" data-print-pdf="1">Print / Save Boardroom PDF</button>
           </div>
@@ -303,7 +303,7 @@
             <tbody id="bw-nis2-tbody"></tbody>
           </table>
         </div>
-        <h3 style="margin-top:18px">Structured JSON Evidence Preview</h3>
+        <h3 class="bw-mt-18">Structured JSON Evidence Preview</h3>
         <pre id="bw-readiness-json" class="bw-pre">Loading readiness pack&hellip;</pre>
       </div>
     </div>
@@ -322,6 +322,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261228u2" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20261228b1" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261228b2" defer></script>
 </body>
 </html>

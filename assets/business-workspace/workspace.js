@@ -141,7 +141,7 @@
     var tbody = document.getElementById("bw-domains-tbody");
     if (tbody) {
       if (!primary.length) {
-        tbody.innerHTML = '<tr><td colspan="6" style="color:#94A3B8">No monitored domains yet. Add your first primary domain above to run an immediate passive check.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="bw-muted-cell">No monitored domains yet. Add your first primary domain above to run an immediate passive check.</td></tr>';
       } else {
         tbody.innerHTML = primary.map(function (d) {
           var g = d.latest_grade || "—";
@@ -151,7 +151,7 @@
           return "<tr>" +
             "<td><strong>" + esc(d.domain) + "</strong></td>" +
             '<td><span class="bw-grade bw-grade-' + esc(g) + '">' + esc(g) + "</span> <strong>" + esc(d.latest_score != null ? d.latest_score : "—") + "</strong></td>" +
-            '<td style="color:#94A3B8;font-size:0.82rem">' + esc(posture) + "</td>" +
+            '<td class="bw-muted-cell">' + esc(posture) + "</td>" +
             "<td>" + esc(fmtDate(d.last_checked_at)) + "</td>" +
             '<td><button class="bw-btn bw-btn-ghost bw-btn-sm" data-history="' + esc(d.id) + '" data-dname="' + esc(d.domain) + '">History</button> ' +
             '<button class="bw-btn bw-btn-ghost bw-btn-sm" data-rescan="' + esc(d.id) + '">Re-scan</button> ' +
@@ -165,7 +165,7 @@
     var vbody = document.getElementById("bw-vendors-tbody");
     if (vbody) {
       if (!vendors.length) {
-        vbody.innerHTML = '<tr><td colspan="5" style="color:#94A3B8">No vendor domains added yet. Add a supplier domain above for side-by-side passive scoring.</td></tr>';
+        vbody.innerHTML = '<tr><td colspan="5" class="bw-muted-cell">No vendor domains added yet. Add a supplier domain above for side-by-side passive scoring.</td></tr>';
       } else {
         vbody.innerHTML = vendors.map(function (d) {
           var g = d.latest_grade || "—";
@@ -187,7 +187,7 @@
     if (abody) {
       var alerts = ov.alerts || [];
       if (!alerts.length) {
-        abody.innerHTML = '<tr><td colspan="4" style="color:#94A3B8">No drift or expiry alerts recorded yet.</td></tr>';
+        abody.innerHTML = '<tr><td colspan="4" class="bw-muted-cell">No drift or expiry alerts recorded yet.</td></tr>';
       } else {
         abody.innerHTML = alerts.map(function (a) {
           var cls = a.severity === "high" ? "bw-badge-bad" : "bw-badge-warn";
@@ -212,7 +212,7 @@
       if (!tb) return;
       var items = d.expiries || [];
       if (!items.length) {
-        tb.innerHTML = '<tr><td colspan="5" style="color:#94A3B8">No TLS or RDAP expiry dates observed yet. Add and scan domains in Domain Monitor first.</td></tr>';
+        tb.innerHTML = '<tr><td colspan="5" class="bw-muted-cell">No TLS or RDAP expiry dates observed yet. Add and scan domains in Domain Monitor first.</td></tr>';
         return;
       }
       tb.innerHTML = items.map(function (it) {
@@ -442,8 +442,8 @@
           var rot = (d.credential_rotation_checklist || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
           out.innerHTML = '<div class="bw-card"><h3>Passive Exposure Summary — ' + esc(d.domain) + " (" + esc(d.score) + "/100 · " + esc(d.grade) + ")</h3>" +
             '<p class="bw-sub">CT Subdomains Observed: ' + esc(d.ct_subdomain_count) + " · security.txt: " + (d.has_security_txt ? "Present" : "Missing") + "</p>" +
-            "<h4>Observations</h4><ul class="bw-list">" + obs + "</ul>" +
-            "<h4 style="margin-top:16px">Credential-Rotation &amp; Hardening Checklist</h4><ul class="bw-list">" + rot + "</ul></div>";
+            '<h4>Observations</h4><ul class="bw-list">' + obs + "</ul>" +
+            '<h4 class="bw-mt-16">Credential-Rotation &amp; Hardening Checklist</h4><ul class="bw-list">' + rot + "</ul></div>";
         }
       }).catch(function (err) { setMsg("bw-exposure-msg", err.message, true); });
     });

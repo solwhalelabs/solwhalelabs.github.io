@@ -322,3 +322,13 @@
   body, .bw-wrap, .bw-card { background: #fff !important; color: #111 !important; border-color: #ccc !important; }
   .bw-panel { display: block !important; }
 }
+
+.bw-mt-8 { margin-top: 8px; }
+.bw-mt-10 { margin-top: 10px; }
+.bw-mt-14 { margin-top: 14px; }
+.bw-mt-16 { margin-top: 16px; }
+.bw-mt-18 { margin-top: 18px; }
+.bw-mb-18 { margin-bottom: 18px; }
+.bw-m-0 { margin: 0; }
+.bw-between { justify-content: space-between; }
+.bw-muted-cell { color: var(--bw-muted); font-size: 0.84rem; }
