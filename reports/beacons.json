@@ -1,5 +1,19 @@
 [
   {
+    "id": "phoenix-contact-2026-12-28",
+    "org": "Phoenix Contact",
+    "city": "Blomberg",
+    "country": "Germany",
+    "lat": 51.9433,
+    "lon": 9.0906,
+    "score": 78,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T20:25:00+02:00",
+    "url": "/reports/phoenix-contact-2026-12-28/",
+    "summary": "Cyberattack on 26 Dec with data theft and signs of ransomware preparation — DNSSEC unsigned & HSTS only one day."
+  },
+  {
     "id": "zurich-life-japan-2026-12-28",
     "org": "Zurich Life Japan",
     "city": "Tokyo",
