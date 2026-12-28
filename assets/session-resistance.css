@@ -1,0 +1,43 @@
+/* Account and session protection */
+.shr{margin:36px 0;padding:32px 0 8px;border-top:1px solid rgba(255,255,255,.14);color:#f2f2f2;text-align:left;min-width:0}
+.shr *{box-sizing:border-box}
+.shr-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.shr .shr-eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#999;margin:0 0 10px}
+.shr .shr-title{font-size:clamp(23px,3vw,30px);font-weight:500;letter-spacing:-.035em;line-height:1.2;margin:0;color:#f5f5f5}
+.shr-badge{display:inline-flex;align-items:center;border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:6px 12px;font-size:12px;line-height:1.3;color:#eee;white-space:nowrap}
+.shr .shr-intro{max-width:760px;color:#bdbdbd;font-size:15px;line-height:1.7;margin:18px 0 12px}
+.shr .shr-meta{font-size:12px;color:#929292;line-height:1.6;margin:0 0 22px;overflow-wrap:anywhere}
+.shr .shr-list,.shr .shr-cookies{list-style:none;padding:0;margin:0}
+.shr .shr-row{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;margin:0;padding:19px 0;border-top:1px solid rgba(255,255,255,.1)}
+.shr-icon{margin-top:2px;color:#aaa}
+.shr-row.shr-pass>.shr-icon{color:#f5f5f5}
+.shr-row.shr-fail>.shr-icon{color:#fff}
+.shr-content{min-width:0}
+.shr-row-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px 16px;flex-wrap:wrap}
+.shr .shr-row h3{font-size:16px;font-weight:500;line-height:1.4;margin:0;color:#f2f2f2;letter-spacing:-.01em}
+.shr-state{font-size:12px;color:#aaa;line-height:1.4}
+.shr .shr-row p{font-size:14px;line-height:1.65;color:#aaa;margin:7px 0 0;overflow-wrap:anywhere}
+.shr .shr-row .shr-fix{color:#d8d8d8}
+.shr-fix strong{font-weight:500;color:#fff}
+.shr .shr-scope{border-top:1px solid rgba(255,255,255,.1);padding-top:18px;margin:0;color:#b5b5b5;font-size:13px;line-height:1.65}
+.shr-details{margin-top:18px}
+.shr-details summary{cursor:pointer;color:#eee;font-size:14px;font-weight:500;padding:8px 0;text-decoration:none}
+.shr .shr-cookies li{display:block;margin:0;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.shr .shr-cookie-name{font-size:13px;color:#f2f2f2;overflow-wrap:anywhere;background:none;padding:0}
+.shr-flags{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:8px}
+.shr-flag{font-size:12px;line-height:1.5;color:#aaa}
+.shr-on{color:#ededed}
+.shr .shr-cookie-meta{font-size:12px;line-height:1.6;color:#999;margin:6px 0 0;overflow-wrap:anywhere}
+.shr-headers{margin:8px 0 0}
+.shr-headers>div{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.shr-headers dt{font-size:12px;color:#999;margin-bottom:5px}
+.shr-headers dd{margin:0;min-width:0}
+.shr .shr-headers code{display:block;font-size:12px;line-height:1.7;color:#ddd;white-space:normal;overflow-wrap:anywhere;background:none;padding:0}
+.shr .shr-note{font-size:12px;line-height:1.65;color:#929292;margin:14px 0 0}
+@media(max-width:600px){
+ .shr{margin:28px 0;padding-top:26px}
+ .shr-head{gap:12px}
+ .shr .shr-row{gap:10px;padding:17px 0}
+ .shr-row-head{display:block}
+ .shr-state{display:block;margin-top:4px}
+}

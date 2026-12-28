@@ -85,6 +85,7 @@
   }
 
   function renderResults(d, host) {
+    if (window.SWLSessionResistance) window.SWLSessionResistance.mount("rep-session-resistance", d.sessionResistance);
     lastData = d;
     activeDomain = host;
     if (errorEl) errorEl.hidden = true;

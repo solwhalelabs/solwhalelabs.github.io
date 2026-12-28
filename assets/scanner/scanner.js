@@ -49,6 +49,7 @@
   }
 
   function renderResults(d) {
+    if (window.SWLSessionResistance) window.SWLSessionResistance.mount("res-session-resistance", d.sessionResistance);
     lastData = d;
     saveRecentScan(d);
     if (errorEl) errorEl.hidden = true;
