@@ -1,5 +1,19 @@
 [
   {
+    "id": "spark-nz-2026-12-28",
+    "org": "Spark NZ",
+    "city": "Auckland",
+    "country": "New Zealand",
+    "lat": -36.8485,
+    "lon": 174.7633,
+    "score": 67,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T13:32:00+02:00",
+    "url": "/reports/spark-nz-2026-12-28/",
+    "summary": "Information from about 85,000 customers accessed after suspicious activity on Boxing Day — DMARC p=quarantine & DNSSEC unsigned."
+  },
+  {
     "id": "blackboard-2026-12-28",
     "org": "Blackboard",
     "city": "Reston, Virginia",
