@@ -1,5 +1,19 @@
 [
   {
+    "id": "university-of-arizona-2026-12-28",
+    "org": "University of Arizona",
+    "city": "Tucson",
+    "country": "United States",
+    "lat": 32.2319,
+    "lon": -110.9501,
+    "score": 57,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T00:59:00+02:00",
+    "url": "/reports/university-of-arizona-2026-12-28/",
+    "summary": "Cyberattack on 24 Dec led the university to remove access to NetID systems and delay winter classes — DMARC sp=none & HSTS only five minutes."
+  },
+  {
     "id": "dicker-data-2026-12-28",
     "org": "Dicker Data",
     "city": "Sydney",
