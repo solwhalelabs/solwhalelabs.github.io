@@ -1,0 +1,30 @@
+/* SolWhale Personal web subscription controls. */
+#plans .pbs-price { margin-bottom: 4px; overflow-wrap: anywhere; }
+#plans .pbs-local { min-height: 22px; margin: 0 0 14px; font-size: 13px; color: #22D3EE; }
+#plans .pbs-subscribe { width: 100%; box-sizing: border-box; margin-top: auto; cursor: pointer; }
+#plans .pbs-subscribe[aria-disabled="true"] { opacity: .7; pointer-events: none; }
+#plans .pbs-manage { margin-top: 18px; }
+#plans .pbs-manage:empty { display: none; }
+.pbs-note a, .pbs-manage a { color: #22D3EE; text-decoration: underline; text-underline-offset: 3px; }
+.pbs-account {
+  margin: 0 0 28px; padding: 24px; border: 1px solid rgba(148,163,184,.22);
+  border-radius: 16px; background: #0B1018; color: #F8FAFC;
+}
+.pbs-account-head { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+.pbs-account h2 { margin:0; font-size:14px; line-height:1.4; letter-spacing:.06em; text-transform:uppercase; color:#94A3B8; }
+.pbs-tier { font-size:30px; line-height:1.2; font-weight:700; color:#F8FAFC; letter-spacing:-.02em; }
+.pbs-account p { margin:12px 0 0; color:#CBD5E1; font-size:14px; line-height:1.6; overflow-wrap:anywhere; }
+.pbs-account .pbs-sync { color:#94A3B8; font-size:13px; }
+.pbs-account .pbs-error { color:#FCA5A5; }
+.pbs-account p:empty { display:none; }
+.pbs-actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; }
+.pbs-actions button { font-family:inherit; cursor:pointer; }
+.pbs-actions button:disabled { opacity:.65; cursor:wait; }
+.pbs-account [hidden], #account-checkout-signedout[hidden] { display:none !important; }
+#account-checkout-signedout { margin-bottom:16px; padding:16px; border:1px solid rgba(34,211,238,.35); border-radius:12px; color:#E2E8F0; background:#0B1018; line-height:1.6; }
+@media(max-width:640px){
+ .pbs-account{padding:20px}
+ .pbs-actions>*{flex:1 1 100%;box-sizing:border-box}
+}
+#plans .pbs-note { color: #94A3B8; font-size: 13px; }
+#plans article > a.swu-btn-secondary { width: 100%; box-sizing: border-box; }

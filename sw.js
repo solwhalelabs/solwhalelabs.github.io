@@ -13,7 +13,7 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2026-12-28-r68";
+const VERSION = "2026-12-28-r69";
 const CACHE = "sw-20261228u2" + VERSION;
 const SHELL = ["/", "/services/", "/assets/site.css?v=20261228u2", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228u2", "/assets/footer-unified.css?v=20261228u4", "/assets/unified.css?v=20261228u4", "/icons/icon-192.png", "/assets/home-v4.css?v=20261228u2", "/assets/home-v5.css?v=v5c", "/assets/home-search.js?v=hs4", "/assets/services-plans.css?v=fresh1227", "/assets/services-plans.js?v=sp2", "/assets/currency.js?v=20261228u2", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=sm1", "/community/", "/assets/community.css?v=cm3", "/assets/community.js?v=cm2"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
