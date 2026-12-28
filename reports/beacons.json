@@ -1,5 +1,19 @@
 [
   {
+    "id": "cleverreach-2026-12-28",
+    "org": "CleverReach",
+    "city": "Rastede",
+    "country": "Germany",
+    "lat": 53.2456,
+    "lon": 8.1972,
+    "score": 57,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T21:15:00+02:00",
+    "url": "/reports/cleverreach-2026-12-28/",
+    "summary": "Unauthorized access on 22 Dec exposed customer data, DKIM keys and OAuth tokens — no HSTS on www.cleverreach.com & DNSSEC unsigned."
+  },
+  {
     "id": "phoenix-contact-2026-12-28",
     "org": "Phoenix Contact",
     "city": "Blomberg",
