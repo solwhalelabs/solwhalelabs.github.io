@@ -1,5 +1,19 @@
 [
   {
+    "id": "usps-2026-12-28",
+    "org": "USPS",
+    "city": "Washington, D.C.",
+    "country": "United States",
+    "lat": 38.9072,
+    "lon": -77.0369,
+    "score": 72,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T23:12:00+02:00",
+    "url": "/reports/usps-2026-12-28/",
+    "summary": "USPS said a cybersecurity incident was contained after extortion claims — usps.com not DNSSEC signed & no CAA."
+  },
+  {
     "id": "nexi-2026-12-28",
     "org": "Nexi",
     "city": "Milan",
