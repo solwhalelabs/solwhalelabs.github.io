@@ -52,7 +52,7 @@
 <p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>LIVE INVESTIGATION · OPEN</span></p>
 <h1 id="report-title">Bank of Cyprus Live Investigation</h1>
 <p class="sw-sub">SolWhale Labs is running an active threat-intelligence investigation into the 27 December 2026 Bank of Cyprus disruption using our external security tools — mapping exposed infrastructure, tracking live portal availability, and pinpointing preventable spoofing and hardening gaps. This case stays open and continuously updated until our full report is finalized.</p>
-<p class="live-updated">Last updated <time datetime="2026-12-28T02:05:00+02:00">28 Dec 2026, 02:05 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
+<p class="live-updated">Last updated <time datetime="2026-12-28T11:26:00+02:00">28 Dec 2026, 11:26 EET (UTC+2)</time> · External infrastructure &amp; threat intelligence</p>
 <p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
 </section>
 
@@ -642,6 +642,11 @@ content-type: text/html; charset=utf-8</pre></details></div></td></tr>
 <h2>3. Incident Timeline (EET · UTC+2)</h2>
 <ol class="live-log">
 <li>
+<time datetime="2026-12-28T11:05:00+02:00">28 Dec 2026 · 11:05 EET</time>
+<h3>Bank of Cyprus Says All Services Are Fully Available</h3>
+<p><a href="https://cyprus-mail.com/2026/12/28/bank-of-cyprus-restores-services-after-suspected-cyberattack" rel="noopener noreferrer">Cyprus Mail</a> reports a Bank of Cyprus statement on Monday saying “All services are now fully available and operating normally,” and that the bank described the earlier disruption as a temporary technical problem that has been solved. The bank said the incident appears to have been part of a broader, global automated cyberattack attempt, and had said on Sunday that investigations so far found no indications of a leak of personal data or unauthorised transactions. At 11:24 EET, a single HTTPS request to <code>online.bankofcyprus.com</code> returned HTTP 200.</p>
+</li>
+<li>
 <time datetime="2026-12-28T01:31:00+02:00">28 Dec 2026 · 01:27–01:31 EET</time>
 <h3>SolWhale Labs Telemetry Confirms Ongoing Outage &amp; Cert Anomalies</h3>
 <p>External TLS telemetry confirms <code>online.bankofcyprus.com</code> (<code>62.228.230.245</code>) and <code>portal.eurolife.com.cy</code> (<code>62.228.230.240</code>) are actively dropping TLS handshakes at the edge. Sister insurance domain <code>www.gic.com.cy</code> (<code>62.228.230.243</code>) presents a factory-default F5 BIG-IP self-signed certificate (<code>O=MyCompany, CN=localhost.localdomain</code>).</p>
@@ -1095,7 +1100,7 @@ DNSSEC: not enabled</pre>
 <details class="ix-details"><summary>View remediation status for all 11 issues</summary>
 <div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Issue</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Potential score change</th></tr></thead><tbody><tr><td><a href="#issue-1">Default certificate on www.gic.com.cy</a></td><td><span class="ix-rate ix-critical">Critical</span></td><td><span class="ix-status">Open at baseline</span></td><td>Web &amp; TLS: up to +5</td></tr><tr><td><a href="#issue-2">Unacquired boc.com.cy domain</a></td><td><span class="ix-rate ix-critical">Critical</span></td><td><span class="ix-status">Open at baseline</span></td><td>Brand: up to +5</td></tr><tr><td><a href="#issue-3">Unprotected legacy bankofcyprus.co.uk</a></td><td><span class="ix-rate ix-critical">Critical</span></td><td><span class="ix-status">Open at baseline</span></td><td>Email: up to +3; Brand: up to +3</td></tr><tr><td><a href="#issue-4">Suspended portals dropping TLS</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-status">Open at baseline</span></td><td>No separate deduction recorded</td></tr><tr><td><a href="#issue-5">F5 cookie names and attributes</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-status">Open at baseline</span></td><td>Web &amp; TLS: up to +2</td></tr><tr><td><a href="#issue-6">Missing or relaxed content security policies</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-status">Open at baseline</span></td><td>Web &amp; TLS: up to +5</td></tr><tr><td><a href="#issue-7">Short HSTS duration</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-status">Open at baseline</span></td><td>Web &amp; TLS: up to +3</td></tr><tr><td><a href="#issue-8">No CAA or DNSSEC on core domains</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>DNS &amp; Routing: up to +10</td></tr><tr><td><a href="#issue-9">Non-production names in certificate logs</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Brand: up to +3</td></tr><tr><td><a href="#issue-10">No MTA-STS, TLS-RPT or BIMI</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Email: up to +7</td></tr><tr><td><a href="#issue-11">No standard security.txt</a></td><td><span class="ix-rate ix-low">Low</span></td><td><span class="ix-status">Open at baseline</span></td><td>Brand: up to +3</td></tr></tbody></table></div></details>
 <div id="configuration-log"><h3>Configuration Change Log</h3>
-<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Time</th><th scope="col">Observation</th><th scope="col">Result</th></tr></thead><tbody><tr><td>28 Dec 2026, 01:40 EET (27 Dec 2026, 23:40 UTC)</td><td>Initial external configuration baseline</td><td>Baseline recorded</td></tr><tr><td>28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC)</td><td>Main-domain DNS MX, NS and SPF TXT</td><td>SPF consistent with baseline; MX and NS recorded for provider attribution</td></tr></tbody></table></div></div>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Time</th><th scope="col">Observation</th><th scope="col">Result</th></tr></thead><tbody><tr><td>28 Dec 2026, 01:40 EET (27 Dec 2026, 23:40 UTC)</td><td>Initial external configuration baseline</td><td>Baseline recorded</td></tr><tr><td>28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC)</td><td>Main-domain DNS MX, NS and SPF TXT</td><td>SPF consistent with baseline; MX and NS recorded for provider attribution</td></tr><tr><td>28 Dec 2026, 11:24 EET (09:24 UTC)</td><td>Single HTTPS request to online.bankofcyprus.com</td><td>HTTP 200; service restoration reported by Cyprus Mail at 11:05 EET. No configuration fix confirmed.</td></tr></tbody></table></div></div>
 </section>
 </section>
 <section id="benchmarking" class="live-section ix"><h2>Peer &amp; Standards Benchmarking</h2>
@@ -1145,6 +1150,11 @@ DNSSEC: not enabled</pre>
 <section id="update-log" class="live-section">
 <h2>11. Live Update Log</h2>
 <ol class="live-log"><li>
+<time datetime="2026-12-28T11:26:00+02:00">28 Dec 2026, 11:26 EET (09:26 UTC)</time>
+<h3>Service Restoration Reported · SolWhale Score unchanged at 51 / 100</h3>
+<p><a href="https://cyprus-mail.com/2026/12/28/bank-of-cyprus-restores-services-after-suspected-cyberattack" rel="noopener noreferrer">Cyprus Mail</a> reported at 11:05 EET on 28 December 2026 that Bank of Cyprus said all services are now fully available and operating normally. A single HTTPS request to <code>online.bankofcyprus.com</code> at 11:24 EET returned HTTP 200, whereas earlier telemetry recorded that host dropping TLS handshakes. This is a restoration milestone, not a confirmed fix of the configuration issues tracked here. SolWhale Score remains 51 / 100. The investigation stays open for any further official statement.</p>
+</li>
+<li>
 <time datetime="2026-12-28T05:59:07+02:00">28 Dec 2026, 05:59 EET (03:59 UTC)</time>
 <h3>Intelligence Platform Upgrade</h3>
 <p>Added the Organisation Trust Profile, layered summaries, threat forecast, evidence panels, benchmarking and remediation tracking. SolWhale Score remains 51 / 100.</p>
