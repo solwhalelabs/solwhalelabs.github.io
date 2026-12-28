@@ -1,0 +1,653 @@
+<!doctype html>
+<!-- Copyright (c) 2026 SolWhale Labs. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="Copyright 2026 SolWhale Labs. All rights reserved.">
+<title>Toss (Viva Republica) Vendor-Linked Staff Data Exposure (Dec 2026) Investigation | SolWhale Labs</title>
+<meta name="description" content="Live investigation into the December 2026 exposure of personal data of staff at Toss affiliates and partner companies after a breach at a security-solution provider, with the SolWhale Score, MITRE ATT&amp;CK mapping, evidence captures and hardening steps.">
+<link rel="canonical" href="https://solwhalelabs.com/reports/toss-2026-12-28/">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Toss (Viva Republica) Vendor-Linked Staff Data Exposure (Dec 2026) Investigation | SolWhale Labs">
+<meta property="og:description" content="Live investigation into the December 2026 exposure of personal data of staff at Toss affiliates and partner companies after a breach at a security-solution provider, with the SolWhale Score, MITRE ATT&amp;CK mapping, evidence captures and hardening steps.">
+<meta property="og:url" content="https://solwhalelabs.com/reports/toss-2026-12-28/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/toss-2026-12-28-20261228.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Cyber incident report — Toss (Viva Republica). Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/toss-2026-12-28-20261228.png">
+<meta name="twitter:image:alt" content="Cyber incident report — Toss (Viva Republica). Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:title" content="Toss (Viva Republica) Vendor-Linked Staff Data Exposure (Dec 2026) Investigation | SolWhale Labs">
+<meta name="twitter:description" content="Live investigation into the December 2026 exposure of personal data of staff at Toss affiliates and partner companies after a breach at a security-solution provider, with the SolWhale Score, MITRE ATT&amp;CK mapping, evidence captures and hardening steps.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/overhaul.css?v=2">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228i">
+<link rel="stylesheet" href="/assets/session-resistance.css?v=1">
+<meta property="article:published_time" content="2026-12-28T08:35:00Z">
+<meta property="article:modified_time" content="2026-12-28T08:35:00Z">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "Toss Vendor-Linked Staff Data Exposure — Live Investigation (Dec 2026)", "description": "Live investigation into the December 2026 exposure of staff data at Toss affiliates and partner companies after a breach at a security-solution provider.", "url": "https://solwhalelabs.com/reports/toss-2026-12-28/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://solwhalelabs.com/reports/toss-2026-12-28/"}, "datePublished": "2026-12-28T08:35:00Z", "dateModified": "2026-12-28T08:35:00Z", "author": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/", "logo": {"@type": "ImageObject", "url": "https://solwhalelabs.com/apple-touch-icon.png"}}, "publisher": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/", "logo": {"@type": "ImageObject", "url": "https://solwhalelabs.com/apple-touch-icon.png"}}, "image": ["https://solwhalelabs.com/assets/og/toss-2026-12-28-20261228.png"], "articleSection": "Cyberattack Investigations", "keywords": ["Toss data exposure Dec 2026", "Viva Republica vendor breach", "Nightfall security vendor", "SolWhale Score"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://solwhalelabs.com/"}, {"@type": "ListItem", "position": 2, "name": "Reports", "item": "https://solwhalelabs.com/reports/"}, {"@type": "ListItem", "position": 3, "name": "Toss Staff Data Exposure (Dec 2026)", "item": "https://solwhalelabs.com/reports/toss-2026-12-28/"}]}]}</script>
+<link rel="stylesheet" href="/assets/reports-intelligence.css?v=20261228a">
+<link rel="stylesheet" href="/assets/reports-visuals.css?v=20261228a">
+</head>
+<body>
+<a class="sw-skip" href="#main">Skip to content</a>
+<header class="sw-header">
+<a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale</span></a>
+<nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
+</header>
+<main id="main" class="sw-main sw-test">
+<section class="sw-hero live-hero" aria-labelledby="report-title">
+<p><span class="live-pill"><span class="live-dot" aria-hidden="true"></span>OPEN · LIVE INVESTIGATION</span></p>
+<h1 id="report-title">Toss (Viva Republica) Live Investigation</h1>
+<p class="sw-hero-sub">Open threat-intelligence dossier on the personal-data exposure Toss disclosed on 27 December 2026. In its official notice, Toss said a breach at a security-solution company it uses led to a secondary compromise, and that an access key Toss had issued to that provider was stolen and used to view information in workplace tools between 04:47 and 09:30 KST on 24 December 2026. The exposed records belong to executives and employees of Toss affiliates and partner companies. Chosunbiz reported the number of affected people as 4,507 and named the provider as Nightfall, a US data-loss-prevention company. Examined with SolWhale Labs external telemetry to map perimeter gaps, impersonation risk, MITRE ATT&amp;CK vectors and concrete hardening steps.</p>
+<p class="live-meta">Target: Toss (Viva Republica) external domains · Sector: Financial technology (South Korea) · Last updated: <time datetime="2026-12-28T10:35:00+02:00">28 Dec 2026, 10:35 EET</time></p>
+<p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
+</section>
+<section id="continuous-monitoring" class="ix ix-monitor" aria-label="Continuous monitoring">
+<div class="ix-monitor-grid">
+<div><span>Continuous Monitoring</span><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
+<div><span>Last Checked</span><strong>28 Dec 2026, 10:19 EET (08:19 UTC)</strong></div>
+<div><span>Cadence</span><strong>Hourly Passive Re-Check</strong></div>
+<div><span>Alert Status</span><strong>Baseline — no change alerts recorded</strong></div>
+</div>
+<p class="ix-small">Last Checked refers to the baseline set of passive observations collected on 28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC): DNS over HTTPS, RDAP, RIPEstat routing data, Certificate Transparency category counts, plus single low-rate HTTPS, HTTP and TLS connections. Because the incident is active, sensitive hostnames are reported only as category counts. <a href="#configuration-log">Configuration Change Log</a></p>
+</section>
+
+<section id="one-minute-summary" class="live-section ix">
+<p class="ix-eyebrow">Board and leadership brief</p><h2>1-Minute Executive Summary</h2>
+<div class="ix-tabs" data-tabs><div class="ix-tablist" role="tablist" aria-label="Analysis level" hidden><button type="button" role="tab" id="layers-tab-0" aria-controls="layers-panel-0" aria-selected="true" tabindex="0">Executive Summary</button><button type="button" role="tab" id="layers-tab-1" aria-controls="layers-panel-1" aria-selected="false" tabindex="-1">Technical Summary</button><button type="button" role="tab" id="layers-tab-2" aria-controls="layers-panel-2" aria-selected="false" tabindex="-1">Plain-English Explanation</button></div>
+<div class="ix-tabpanel" id="layers-panel-0" role="tabpanel" aria-labelledby="layers-tab-0"><div class="ix-card"><h3>Executive Summary</h3>
+<p class="ix-lead">Toss has a SolWhale Score of <strong>55 / 100</strong>, grade <strong>D</strong>. SPF on the main domain ends in <code>-all</code>, four AWS nameservers are authoritative, mail is routed through a cloud email-security gateway, and the certificate is an organisation-validated DigiCert certificate. The main observed gaps are DMARC <code>p=none</code>, unsigned DNSSEC, no CAA records, no HSTS or Content-Security-Policy on the main-site response, no MTA-STS, TLS-RPT or BIMI, no <code>security.txt</code>, and a TLS 1.3 handshake that was refused while TLS 1.2 succeeded.</p>
+<div class="ix-grid-2">
+<div><h4>Business impact</h4><p>Toss said in its 27 December 2026 notice that personal data of executives and employees of Toss affiliates and partner companies was exposed after a breach at a security-solution provider, and that it has found no sign so far that the Toss app or financial-service systems were compromised. Toss warned that the exposed data could be misused for smishing or phishing. Chosunbiz reported 4,507 affected people. These external observations do not establish how the provider was breached.</p></div>
+<div><h4>Top 3 priorities</h4><ol><li><strong>Move DMARC on the main domain from monitoring (<code>p=none</code>) toward quarantine and then reject, using the aggregate reports already requested.</strong> <span>High · 1 week</span></li><li><strong>Publish HSTS and a Content-Security-Policy on the main site.</strong> <span>Medium · 1 week</span></li><li><strong>Sign DNSSEC and publish CAA records.</strong> <span>Medium · 1 week</span></li></ol></div>
+</div>
+<h4>Prioritised Remediation Plan</h4>
+<ol><li><strong>Tighten DMARC from <code>p=none</code>.</strong> <span>High · 1 week</span></li><li><strong>Add HSTS and Content-Security-Policy.</strong> <span>Medium · 1 week</span></li><li><strong>Enable DNSSEC and publish CAA.</strong> <span>Medium · 1 week</span></li><li><strong>Publish MTA-STS and TLS-RPT, and review TLS 1.3 support.</strong> <span>Low · 1 week</span></li><li><strong>Publish <code>security.txt</code> and monitor similar domain names.</strong> <span>Low · 1 day</span></li></ol>
+</div></div>
+<div class="ix-tabpanel" id="layers-panel-1" role="tabpanel" aria-labelledby="layers-tab-1"><div class="ix-card"><h3>Technical Summary</h3>
+<p>Four pillars, each scored out of 25: Email Authentication <strong>15</strong>, DNS &amp; Routing <strong>13</strong>, Web &amp; TLS Hardening <strong>12</strong>, and Brand &amp; Lookalike Protection <strong>15</strong>. The risk register tracks 8 issues.</p>
+<ul>
+<li><strong>DMARC monitor-only (<code>p=none</code>) on the main domain</strong> — High. DNS TXT.</li>
+<li><strong>DNSSEC not signed</strong> — Medium. DNS DS/DNSKEY.</li>
+<li><strong>No HSTS header on the main-site response</strong> — Medium. HTTP headers.</li>
+<li><strong>No CAA records</strong> — Medium. DNS CAA.</li>
+<li><strong>Similar names resolve on other DNS, including a name registered in October 2026</strong> — Medium. DNS; RDAP.</li>
+<li><strong>No MTA-STS, TLS-RPT or BIMI</strong> — Low. DNS TXT.</li>
+<li><strong>No Content-Security-Policy; locale cookie without Secure or HttpOnly</strong> — Low. HTTP headers.</li>
+<li><strong>No <code>security.txt</code></strong> — Low. HTTPS.</li>
+</ul>
+<p>SPF ending in <code>-all</code>, TLS 1.2 with an AEAD cipher, a valid DigiCert organisation-validated certificate, and an HTTP-to-HTTPS redirect were observed. A TLS 1.3-only handshake was refused. Cookie values were not recorded.</p>
+<p><a href="#risk-register">Review every issue and its evidence</a></p></div></div>
+<div class="ix-tabpanel" id="layers-panel-2" role="tabpanel" aria-labelledby="layers-tab-2"><div class="ix-card"><h3>Plain-English Explanation</h3><p>Toss says a security company it hired was hacked, and the hackers used a key Toss had given that company to look at staff details in Toss's workplace tools. Toss says its app and banking services show no sign of being broken into. From the outside, Toss's email rules stop unauthorised senders firmly, but its DMARC setting only watches forged mail instead of telling receivers to block it. The main website also does not send some common browser-protection instructions. None of those outside observations shows how the provider was breached.</p></div></div></div>
+</section>
+<section id="posture-score" class="posture-card" aria-labelledby="posture-title">
+<div class="posture-top">
+<div class="posture-heading">
+<p class="posture-eyebrow">Security Trust Score · <a class="ix-inline" href="/reports/methodology/#scoring">Methodology</a></p>
+<h2 id="posture-title"><a class="ix-score-link" href="/reports/methodology/#scoring">SolWhale Score</a></h2>
+<p class="posture-sub">Internet-Facing DNS, Email, TLS &amp; Domain Telemetry</p>
+</div>
+<div class="posture-metric">
+<p class="posture-score"><span class="posture-num">55</span><span> / 100</span></p>
+<a class="ix-top-grade" href="/reports/methodology/#scoring">Grade D</a> <span class="posture-band">Moderate Hardening</span>
+</div>
+</div>
+<div class="posture-track posture-track-total" role="img" aria-label="Overall score 55 of 100"><span class="posture-fill posture-w55"></span></div>
+<div id="trust-profile" class="ix ix-trust">
+<div class="ix-trust-head"><div><p class="ix-eyebrow">Organisation Trust Profile</p><h3>SolWhale Score <span>55 / 100</span></h3></div><div class="ix-grade" aria-label="Overall security grade D"><span>D</span><small>Grade</small></div></div>
+<p>The SolWhale Score is SolWhale Labs’ Security Trust Score for externally observable security posture. <a href="/reports/methodology/#scoring">How the score and A–F grades are calculated</a></p>
+<div class="ix-metrics">
+<div><span>Time to Fix</span><strong>Baseline Active — tracking live</strong></div>
+<div><span>Response-to-Exposure</span><strong>Baseline Active — tracking live</strong></div>
+<div><span>Tracked issues</span><strong>8 open · 0 confirmed resolved</strong></div>
+</div>
+<h4>Posture trajectory</h4>
+<div class="ix-tabs" data-tabs><div class="ix-tablist" role="tablist" aria-label="Posture trajectory period" hidden><button type="button" role="tab" id="trajectory-tab-0" aria-controls="trajectory-panel-0" aria-selected="true" tabindex="0">30 days</button><button type="button" role="tab" id="trajectory-tab-1" aria-controls="trajectory-panel-1" aria-selected="false" tabindex="-1">90 days</button><button type="button" role="tab" id="trajectory-tab-2" aria-controls="trajectory-panel-2" aria-selected="false" tabindex="-1">365 days</button></div>
+<div class="ix-tabpanel" id="trajectory-panel-0" role="tabpanel" aria-labelledby="trajectory-tab-0"><svg class="ix-trend" viewBox="0 0 720 190" role="img" aria-label="30-day SolWhale Score trajectory: one recorded baseline of 55 out of 100">
+<g stroke="#26272f" stroke-width="1"><path d="M52 40H700"/><path d="M52 95H700"/><path d="M52 150H700"/></g>
+<g fill="#92929d" font-size="12"><text x="12" y="44">100</text><text x="20" y="99">50</text><text x="28" y="154">0</text></g>
+<circle cx="360" cy="80.7" r="11" fill="#60a5fa" opacity=".16"/><circle cx="360" cy="80.7" r="5" fill="#93c5fd"/>
+<text x="360" y="60.7" text-anchor="middle" fill="#f5f5f7" font-size="16" font-weight="600">55 / 100</text>
+<text x="52" y="178" fill="#92929d" font-size="12">Before baseline: no score recorded</text>
+<text x="700" y="178" text-anchor="end" fill="#92929d" font-size="12">Baseline · 28 Dec 2026</text>
+</svg>
+<p>30-day window: one recorded SolWhale Score, 55 / 100, at 28 Dec 2026, 10:35 EET (08:35 UTC). No earlier scores were recorded, so no trend direction is calculated.</p>
+</div><div class="ix-tabpanel" id="trajectory-panel-1" role="tabpanel" aria-labelledby="trajectory-tab-1"><svg class="ix-trend" viewBox="0 0 720 190" role="img" aria-label="90-day SolWhale Score trajectory: one recorded baseline of 55 out of 100">
+<g stroke="#26272f" stroke-width="1"><path d="M52 40H700"/><path d="M52 95H700"/><path d="M52 150H700"/></g>
+<g fill="#92929d" font-size="12"><text x="12" y="44">100</text><text x="20" y="99">50</text><text x="28" y="154">0</text></g>
+<circle cx="360" cy="80.7" r="11" fill="#60a5fa" opacity=".16"/><circle cx="360" cy="80.7" r="5" fill="#93c5fd"/>
+<text x="360" y="60.7" text-anchor="middle" fill="#f5f5f7" font-size="16" font-weight="600">55 / 100</text>
+<text x="52" y="178" fill="#92929d" font-size="12">Before baseline: no score recorded</text>
+<text x="700" y="178" text-anchor="end" fill="#92929d" font-size="12">Baseline · 28 Dec 2026</text>
+</svg>
+<p>90-day window: one recorded SolWhale Score, 55 / 100, at 28 Dec 2026, 10:35 EET (08:35 UTC). No earlier scores were recorded, so no trend direction is calculated.</p>
+</div><div class="ix-tabpanel" id="trajectory-panel-2" role="tabpanel" aria-labelledby="trajectory-tab-2"><svg class="ix-trend" viewBox="0 0 720 190" role="img" aria-label="365-day SolWhale Score trajectory: one recorded baseline of 55 out of 100">
+<g stroke="#26272f" stroke-width="1"><path d="M52 40H700"/><path d="M52 95H700"/><path d="M52 150H700"/></g>
+<g fill="#92929d" font-size="12"><text x="12" y="44">100</text><text x="20" y="99">50</text><text x="28" y="154">0</text></g>
+<circle cx="360" cy="80.7" r="11" fill="#60a5fa" opacity=".16"/><circle cx="360" cy="80.7" r="5" fill="#93c5fd"/>
+<text x="360" y="60.7" text-anchor="middle" fill="#f5f5f7" font-size="16" font-weight="600">55 / 100</text>
+<text x="52" y="178" fill="#92929d" font-size="12">Before baseline: no score recorded</text>
+<text x="700" y="178" text-anchor="end" fill="#92929d" font-size="12">Baseline · 28 Dec 2026</text>
+</svg>
+<p>365-day window: one recorded SolWhale Score, 55 / 100, at 28 Dec 2026, 10:35 EET (08:35 UTC). No earlier scores were recorded, so no trend direction is calculated.</p>
+</div>
+</div>
+
+<h3>How this score is calculated</h3>
+<h3>Email Authentication — 15 / 25</h3>
+<ul>
+<li>+7 SPF is published on <code>toss.im</code>, ending in <code>-all</code></li>
+<li>+2 DMARC is published with <code>p=none</code> and aggregate reporting</li>
+<li>+3 DKIM selectors <code>google</code>, <code>s1</code> and <code>s2</code> publish RSA keys</li>
+<li>+3 MX records point to a cloud email-security gateway</li>
+<li>−6 DMARC is <code>p=none</code> (monitor only)</li>
+<li>−2 No MTA-STS record</li>
+<li>−1 No TLS-RPT record</li>
+<li>−1 No BIMI record</li>
+</ul>
+<p>7 + 2 + 3 + 3 = 15 earned · 25 − 6 − 2 − 1 − 1 = 15 / 25</p>
+<h3>DNS &amp; Routing — 13 / 25</h3>
+<ul>
+<li>+7 Four AWS Route 53 authoritative nameservers</li>
+<li>+6 Apex address announced by AS131093 (Viva Republica)</li>
+<li>−5 DNSSEC is not signed: no DS or DNSKEY record was returned</li>
+<li>−4 No CAA records</li>
+<li>−3 RPKI status unknown: no validating ROA was returned for <code>103.42.61.0/24</code></li>
+</ul>
+<p>7 + 6 = 13 earned · 25 − 5 − 4 − 3 = 13 / 25</p>
+<h3>Web &amp; TLS Hardening — 12 / 25</h3>
+<ul>
+<li>+6 TLS 1.2 with ECDHE-RSA-AES256-GCM-SHA384 and a valid DigiCert organisation-validated certificate</li>
+<li>+4 HTTP redirects to HTTPS</li>
+<li>+2 X-Content-Type-Options, Referrer-Policy and Cross-Origin-Opener-Policy observed on the not-found response</li>
+<li>−5 No Strict-Transport-Security header on the main-site response</li>
+<li>−4 No Content-Security-Policy observed</li>
+<li>−2 A TLS 1.3-only handshake was refused with a handshake-failure alert</li>
+<li>−1 Locale cookie lacks Secure and HttpOnly</li>
+<li>−1 <code>x-powered-by: Next.js</code> is disclosed</li>
+</ul>
+<p>6 + 4 + 2 = 12 earned · 25 − 5 − 4 − 2 − 1 − 1 = 12 / 25</p>
+<h3>Brand &amp; Lookalike Protection — 15 / 25</h3>
+<ul>
+<li>+8 The official incident notice names a privacy contact for affected staff</li>
+<li>+7 The certificate is organisation-validated to Viva Republica, Inc.</li>
+<li>−5 Similar name <code>toss-im.com</code> was registered on 6 October 2026 and did not respond to a single HTTP or HTTPS request</li>
+<li>−3 Other similar names (<code>toss.co.kr</code>, <code>tos.im</code>, <code>toss.kr</code>) resolve on other DNS</li>
+<li>−2 <code>security.txt</code> returned HTTP 404</li>
+</ul>
+<p>8 + 7 = 15 earned · 25 − 5 − 3 − 2 = 15 / 25</p>
+<p>Total: 15 + 13 + 12 + 15 = 55 / 100 · Band: Moderate Hardening · Grade D</p>
+<p>This score reflects SolWhale Labs' weighted technical assessment of openly observable external DNS, email, TLS, and domain configurations recorded on 28 Dec 2026 (EET); it does not measure core operational controls, workplace tools, supplier systems, identity controls, or incident root cause. Phishing-feed lists could not be retrieved during this baseline, so no feed credit or deduction is applied.</p>
+<p>Right of reply: Toss can send official statements or corrections to <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>, or request a fresh check after remediation.</p>
+</div>
+</section>
+<section id="threat-forecast" class="live-section ix">
+<h2>7-Vector Threat Forecast</h2>
+<p><span class="ix-tag">Analyst Inference</span> <span class="ix-tag">Medium Confidence</span></p>
+<p>Forward-looking exposure based on the recorded external observations and the incident notice. These ratings are not predictions that an attack will occur, and they do not describe how the reported incident happened.</p>
+<div class="ix-grid-2">
+<article><div><h3>Credential Phishing</h3><p><span class="sev-badge sev-high">High</span></p></div><p>Toss warned that the exposed staff data could be misused for smishing or phishing. DMARC on the main domain is monitor-only, which does not instruct receivers to quarantine or reject forged mail that uses the domain.</p></article>
+<article><div><h3>Business Email Compromise (BEC)</h3><p><span class="sev-badge sev-high">High</span></p></div><p>Work email addresses and company names of staff were among the exposed items listed by Toss. Combined with DMARC <code>p=none</code>, this raises the relevance of impersonation of colleagues or partners. SPF hard fail and the inbound email-security gateway reduce, but do not remove, that exposure.</p></article>
+<article><div><h3>DNS Hijack</h3><p><span class="sev-badge sev-medium">Medium</span></p></div><p>DNSSEC is not signed and no CAA records were observed. RPKI status for the announced prefix is unknown. These are forward-looking DNS and certificate-issuance gaps.</p></article>
+<article><div><h3>Brand Impersonation</h3><p><span class="sev-badge sev-medium">Medium</span></p></div><p>Similar names resolve on other DNS, and <code>toss-im.com</code> was registered on 6 October 2026. No website on those names was treated as malicious, and ownership is not established.</p></article>
+<article><div><h3>Externally Observable Ransomware Exposure</h3><p><span class="sev-badge sev-low">Low</span></p></div><p>No ransomware claim is recorded in the reporting reviewed for this dossier. Hidden exposure cannot be assessed from outside. Sensitive certificate names are summarized only as category counts.</p></article>
+<article><div><h3>Supply-Chain Exposure</h3><p><span class="sev-badge sev-high">High</span></p></div><p>Toss said the exposure followed a breach at a security-solution provider and the theft of an access key Toss had issued to it. DNS TXT records also show verification tokens for many SaaS services. These are exposure-context observations, not evidence of how the provider was breached.</p></article>
+<article><div><h3>Session Hijack</h3><p><span class="sev-badge sev-medium">Medium</span></p></div><p>The main-site response set a locale cookie with SameSite=Lax and without Secure or HttpOnly. No HSTS and no device-bound session registration header were observed. Responses received without signing in do not show how sessions behave after sign-in.</p></article>
+</div>
+</section>
+
+<section id="defender-priorities" class="live-section ix">
+<h2>Would an Adversary Target This?</h2>
+<p>Defender’s Prioritisation Matrix. <span class="ix-tag">Analyst Inference</span></p>
+<p>Ratings help defenders decide which controls to improve first.</p>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th>Risk</th><th>Rating</th><th>Reason</th></tr></thead><tbody>
+<tr><td>Phishing</td><td><span class="sev-badge sev-high">High</span></td><td>Toss warned affected staff about smishing and phishing, and DMARC is monitor-only on the main domain.</td></tr>
+<tr><td>DNS Abuse</td><td><span class="sev-badge sev-medium">Medium</span></td><td>DNSSEC is unsigned and no CAA records were observed; RPKI status is unknown.</td></tr>
+<tr><td>Email Spoofing</td><td><span class="sev-badge sev-medium">Medium</span></td><td>SPF ends in <code>-all</code>, but DMARC <code>p=none</code> does not instruct receivers to act on alignment failures.</td></tr>
+<tr><td>Web Exploitation</td><td><span class="sev-badge sev-low">Low</span></td><td>TLS 1.2 and an HTTP-to-HTTPS redirect were observed, but HSTS and CSP were not. No exploitable web flaw was tested.</td></tr>
+<tr><td>Brand Abuse</td><td><span class="sev-badge sev-medium">Medium</span></td><td>Similar names resolve on other DNS, including one registered in October 2026.</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="defensive-path" class="live-section ix"><h2>Defensive Attack Path Diagram</h2>
+<figure class="ix-figure">
+<svg class="ix-diagram" viewBox="0 0 960 322" role="img" aria-labelledby="ix-diagram-title ix-diagram-desc">
+<title id="ix-diagram-title">Defensive hardening diagram for Toss</title>
+<desc id="ix-diagram-desc">Observed external gaps, the associated risk areas, and the defensive controls that reduce each risk.</desc>
+<g class="ix-svg-label"><text x="143" y="26" text-anchor="middle">OBSERVED GAP</text><text x="471" y="26" text-anchor="middle">RISK AREA</text><text x="808" y="26" text-anchor="middle">DEFENSIVE CONTROL</text></g>
+<g>
+<rect x="8" y="48" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="143" y="84" text-anchor="middle">DMARC monitor-only on main domain</text>
+<path d="M286 79h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="336" y="48" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="471" y="84" text-anchor="middle">Spoofed mail using the brand</text>
+<path d="M614 79h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="664" y="48" width="288" height="62" rx="12" fill="#12201b" stroke="#2d5a48"/>
+<text x="808" y="84" text-anchor="middle">DMARC quarantine, then reject</text>
+</g><g>
+<rect x="8" y="140" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="143" y="176" text-anchor="middle">Similar names on other DNS</text>
+<path d="M286 171h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="336" y="140" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="471" y="176" text-anchor="middle">Brand impersonation lures</text>
+<path d="M614 171h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="664" y="140" width="288" height="62" rx="12" fill="#12201b" stroke="#2d5a48"/>
+<text x="808" y="176" text-anchor="middle">Lookalike monitoring</text>
+</g><g>
+<rect x="8" y="232" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="143" y="268" text-anchor="middle">DNSSEC not signed</text>
+<path d="M286 263h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="336" y="232" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="471" y="268" text-anchor="middle">Weaker DNS authenticity</text>
+<path d="M614 263h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="664" y="232" width="288" height="62" rx="12" fill="#12201b" stroke="#2d5a48"/>
+<text x="808" y="268" text-anchor="middle">Enable DNSSEC signing</text>
+</g></svg>
+<ol class="ix-diagram-mobile"><li><span>DMARC monitor-only on main domain</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Spoofed mail using the brand</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>DMARC quarantine, then reject</strong></li><li><span>Similar names on other DNS</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Brand impersonation lures</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Lookalike monitoring</strong></li><li><span>DNSSEC not signed</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Weaker DNS authenticity</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Enable DNSSEC signing</strong></li></ol>
+<figcaption>Analyst Inference · Defensive relationships only. These observations are not evidence of how the reported incident occurred.</figcaption>
+</figure>
+</section>
+<section id="threat-intelligence" class="live-section ix">
+<h2>Threat Intelligence Context</h2>
+<h3>Sector and incident context</h3>
+<p><span class="ix-tag ix-direct">External Reporting</span></p>
+<p>Toss published a notice dated 27 December 2026 on its notices page, titled as guidance on the exposure of personal data of employees and partner-company employees. The notice says a breach at a security-solution company used by Toss caused a secondary compromise of Toss systems, and that Toss confirmed personal data of executives and employees of Toss affiliates and partner companies was exposed. For affiliate staff, Toss listed names, company names, company email addresses, profile photos and management numbers. For partner-company staff, it listed names, company names, company email addresses, account IDs and profile photos, and said the items differ by person.</p>
+<p>The notice says that between 04:47 and 09:30 Korean time on 24 December 2026, an access key Toss had granted to the security-solution company was stolen in that company's breach, and that the attacker used it to access workplace tools and view information. Toss says it learned of the incident at 17:02 on 24 December from a notice by the security-solution company, then disconnected the integration, revoked the exposed access key and blocked IP addresses suspected of belonging to the attacker. It says it reported the incident to the Personal Information Protection Commission and the Korea Internet &amp; Security Agency (KISA), and that no sign has been found so far that the Toss app or financial-service systems were compromised.</p>
+<p>Chosunbiz reported on 27 December 2026 that 4,507 employees of Toss and its partners were affected, and named the provider as Nightfall, a US data-loss-prevention company. Chosunbiz also listed gender, personal email addresses and mobile phone numbers among exposed items, which the official notice does not list. KBS and The Kyunghyang Shinmun reported the notice on 27 December 2026. The official notice does not state the number of affected people, so the 4,507 figure is attributed to Chosunbiz.</p>
+<p>Sector context, attributed only: data-loss-prevention services that inspect collaboration tools are typically granted read access to those tools. That context explains why a stolen vendor key matters. It is not evidence of how the provider was breached.</p>
+<h3>Lookalike domain watch</h3>
+<p><span class="ix-tag ix-direct">Direct Telemetry</span></p>
+<p><code>toss-im.com</code> uses Cloudflare nameservers and, according to Verisign RDAP, was registered on 6 October 2026. Single HTTP and HTTPS requests to it received no response from this check. <code>toss.co.kr</code> resolves to <code>222.122.213.211</code> on Cafe24 nameservers and publishes its own SPF record ending in <code>~all</code>. <code>tos.im</code> resolves on Giant Panda nameservers and its HTTP page showed a placeholder title. <code>toss.kr</code> resolves to <code>182.163.228.47</code>. <code>viva-republica.com</code> served a page titled as a turn-based nation-building game. <code>tosss.im</code> returned no address. <code>tossbank.com</code> uses AWS nameservers and shares several SPF IP addresses with <code>toss.im</code>; no DMARC record was returned for it. No website on the similar names was treated as malicious, and ownership of the similar names is not established here.</p>
+<p>Similar names, parking or missing DNS records do not by themselves indicate malicious intent.</p>
+<h3>Certificate Transparency and phishing feeds</h3>
+<p><span class="ix-tag ix-direct">Direct Telemetry</span></p>
+<p>CertSpotter returned 94 issuances for names under <code>toss.im</code> on 28 Dec 2026. The distinct DNS names in that set include the apex, regional and service wildcards, and other service names. Sensitive hostnames are withheld. crt.sh did not return JSON and was not used. The OpenPhish community feed redirected and the Phishing.Database active domain list returned a not-found response, so neither feed could be checked in this baseline.</p>
+<p>Subsequent checks compare newly observed certificates and feed entries with this baseline.</p>
+</section>
+
+<section id="executive-summary" class="exec-card" aria-labelledby="exec-title">
+<h2 id="exec-title">What Board Members &amp; Executives Need to Know</h2>
+<p>Toss disclosed on 27 December 2026 that personal data of executives and employees of Toss affiliates and partner companies was exposed after a breach at a security-solution provider. Toss said a stolen access key was used to view information in workplace tools on 24 December 2026, and that no sign has been found so far that the Toss app or financial-service systems were compromised. Chosunbiz reported 4,507 affected people. Our external checks on 28 December 2026 score the Toss web, mail and domain perimeter at <strong>55 / 100 (Moderate Hardening, Grade D)</strong>.</p>
+<h3>Immediate Operational Risk</h3>
+<p>Toss warned that the exposed data could be misused for smishing or phishing, and asked affected people not to open unclear messages or share passwords or verification codes. Staff communication and impersonation monitoring are the time-sensitive items described in the notice. External mail-authentication gaps are separate hardening items.</p>
+<h3>Regulatory &amp; Trust Impact</h3>
+<p>The notice cites Article 34 of Korea's Personal Information Protection Act and related enforcement-decree provisions, and says Toss reported the incident to the Personal Information Protection Commission and KISA. This dossier does not assess compliance with Korean law, NIS2 or GDPR.</p>
+<h3>72-Hour Leadership Action</h3>
+<p>Review DMARC aggregate reports and plan a move from <code>p=none</code> toward quarantine (1 week), publish HSTS and a Content-Security-Policy (1 week), plan DNSSEC signing and CAA records (1 week), publish MTA-STS and TLS-RPT (1 week), and monitor similar names (ongoing).</p>
+</section>
+
+<section id="enterprise-charts" class="live-section" aria-labelledby="charts-title" data-charts='{"pillars": [{"name": "Email Authentication", "short": "Email Auth", "score": 15}, {"name": "DNS &amp; Routing", "short": "DNS/BGP", "score": 13}, {"name": "Web &amp; TLS Hardening", "short": "Web/TLS", "score": 12}, {"name": "Brand &amp; Lookalike Protection", "short": "Brand", "score": 15}], "severity": {"critical": 0, "high": 1, "medium": 4, "low": 3}, "trend": [{"short": "28 Dec 10:35", "label": "28 Dec 2026 10:35 EET (Baseline)", "score": 55, "note": "Initial external telemetry"}]}'>
+<h2 id="charts-title">Interactive Telemetry &amp; Risk Analytics</h2>
+<div class="charts-grid">
+<div class="chart-card">
+<div class="chart-head">
+<h3>Pillar Score Breakdown (4 × 25)</h3>
+<div class="chart-toggle" role="group" aria-label="Pillar chart view">
+<button type="button" class="is-active" data-pillar-mode="bar">Bar</button>
+<button type="button" data-pillar-mode="radar">Radar</button>
+</div>
+</div>
+<div id="chart-pillars" class="chart-canvas"></div>
+<p id="readout-pillars" class="chart-readout">Select or hover a pillar to inspect its exact score.</p>
+</div>
+<div class="chart-card">
+<div class="chart-head"><h3>Weakness Severity Distribution</h3></div>
+<div id="chart-severity" class="chart-canvas"></div>
+<p id="readout-severity" class="chart-readout">8 tracked external weaknesses across 3 severity tiers.</p>
+</div>
+<div class="chart-card">
+<div class="chart-head"><h3>Posture Score Trend &amp; History</h3></div>
+<div id="chart-trend" class="chart-canvas"></div>
+<p id="readout-trend" class="chart-readout">Baseline recorded 28 Dec 2026 10:35 EET; future re-checks will be added here.</p>
+</div>
+</div>
+</section>
+
+<div class="live-kpis" aria-label="Investigation summary">
+<div class="live-kpi"><p class="live-kpi-label">Incident Status</p><p class="live-kpi-val">Under Investigation</p><p class="live-kpi-sub">Staff data of Toss affiliates and partner companies exposed via a security-provider breach</p></div>
+<div class="live-kpi"><p class="live-kpi-label">Domains Checked</p><p class="live-kpi-val">4 domains checked</p><p class="live-kpi-sub">DNSSEC unsigned; DMARC <code>p=none</code> on the main domain</p></div>
+<div class="live-kpi"><p class="live-kpi-label">CT Log Footprint</p><p class="live-kpi-val">94 Issuances</p><p class="live-kpi-sub">CertSpotter for <code>toss.im</code>; hostnames summarized only as category counts</p></div>
+<div class="live-kpi"><p class="live-kpi-label">Threat Attribution</p><p class="live-kpi-val">Undisclosed</p><p class="live-kpi-sub">Toss attributes access to a stolen provider access key; no attacker named</p></div>
+</div>
+<section id="risk-register" class="live-section ix-register">
+<h2>1. Prioritized Risk Register (Severity · CVSS · MITRE ATT&amp;CK · Effort)</h2><div class="live-table-wrap"><table class="live-table"><thead><tr><th>Severity</th><th>Observed Weakness</th><th>CVSS</th><th>MITRE ATT&amp;CK</th><th>Est. Effort</th></tr></thead><tbody>
+<tr id="issue-1" class="ix-issue"><td><span class="sev-badge sev-high">High</span></td><td>DMARC on <code>toss.im</code> is <code>p=none</code>. Receivers are not instructed to quarantine or reject unaligned mail. Aggregate reporting is requested.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1566</span> Phishing</td><td><span class="effort-tag">1 week</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 1</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:14 EET (08:14 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS TXT (_dmarc)</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the DMARC record was directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>DNS over HTTPS · 28 Dec 2026, 10:14 EET (08:14 UTC)
+_dmarc.toss.im TXT "v=DMARC1; p=none; rua=mailto:dmarc-reports@toss.im" AD=false</pre></details></div></td></tr>
+<tr id="issue-2" class="ix-issue"><td><span class="sev-badge sev-medium">Medium</span></td><td>DNSSEC is not signed for <code>toss.im</code>. No DS or DNSKEY record was returned. If left unsigned, DNS answers lack this authenticity check.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1584.001</span> Compromise Infrastructure: Domains</td><td><span class="effort-tag">1 week</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 2</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:14 EET (08:14 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS DS; DNSKEY</dd></div>
+<div><dt>Confidence Score</dt><dd>High — DS and DNSKEY absence was directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>DNS over HTTPS · 28 Dec 2026, 10:14 EET (08:14 UTC)
+toss.im DS: no answer, status 0, AD=false
+toss.im DNSKEY: no answer, status 0</pre></details></div></td></tr>
+<tr id="issue-3" class="ix-issue"><td><span class="sev-badge sev-medium">Medium</span></td><td>The main-site HTTPS response did not include a Strict-Transport-Security header. Without HSTS, browsers are not told to use HTTPS on later visits.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td><td><span class="effort-tag">1 week</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 3</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:15 EET (08:15 UTC)</dd></div>
+<div><dt>Source</dt><dd>HTTPS response headers</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the response headers were directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>HTTPS GET https://toss.im/ · 28 Dec 2026, 10:15 EET (08:15 UTC)
+HTTP/1.1 200 OK
+server: nginx
+strict-transport-security: not present
+content-security-policy: not present</pre></details></div></td></tr>
+<tr id="issue-4" class="ix-issue"><td><span class="sev-badge sev-medium">Medium</span></td><td>No CAA records were observed for <code>toss.im</code>. Without CAA, the domain does not restrict which certificate authorities may issue certificates for it.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1587.003</span> Develop Capabilities: Digital Certificates</td><td><span class="effort-tag">1 day</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 4</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:14 EET (08:14 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS CAA</dd></div>
+<div><dt>Confidence Score</dt><dd>High — CAA absence was directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>DNS over HTTPS · 28 Dec 2026, 10:14 EET (08:14 UTC)
+toss.im CAA: no answer, status 0</pre></details></div></td></tr>
+<tr id="issue-5" class="ix-issue"><td><span class="sev-badge sev-medium">Medium</span></td><td>Similar names resolve on other DNS. <code>toss-im.com</code> was registered on 6 October 2026 according to RDAP. <code>toss.co.kr</code>, <code>tos.im</code> and <code>toss.kr</code> also resolve. Ownership and intent are not established.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1583.001</span> Acquire Infrastructure: Domains</td><td><span class="effort-tag">1 week</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 5</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:16 EET (08:16 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS; RDAP</dd></div>
+<div><dt>Confidence Score</dt><dd>High — DNS answers and the RDAP registration date were directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>DNS over HTTPS · 28 Dec 2026, 10:16 EET (08:16 UTC)
+toss-im.com NS cameron.ns.cloudflare.com, sandra.ns.cloudflare.com
+toss.co.kr A 222.122.213.211
+tos.im NS giantpanda nameservers
+toss.kr A 182.163.228.47
+RDAP toss-im.com registration 2026-10-06T13:35:06Z</pre></details></div></td></tr>
+<tr id="issue-6" class="ix-issue"><td><span class="sev-badge sev-low">Low</span></td><td>No MTA-STS, TLS-RPT or BIMI TXT record was observed for <code>toss.im</code>.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td><td><span class="effort-tag">1 week</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 6</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:14 EET (08:14 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS TXT</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the absence of these records was directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>DNS over HTTPS · 28 Dec 2026, 10:14 EET (08:14 UTC)
+_mta-sts.toss.im TXT status 3 (NXDOMAIN)
+_smtp._tls.toss.im TXT status 3 (NXDOMAIN)
+default._bimi.toss.im TXT status 3 (NXDOMAIN)</pre></details></div></td></tr>
+<tr id="issue-7" class="ix-issue"><td><span class="sev-badge sev-low">Low</span></td><td>No Content-Security-Policy was observed on the main-site response, and the locale cookie was set with SameSite=Lax but without Secure or HttpOnly. The response also discloses <code>x-powered-by: Next.js</code>.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1059.007</span> Command and Scripting Interpreter: JavaScript</td><td><span class="effort-tag">1 week</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 7</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:15 EET (08:15 UTC)</dd></div>
+<div><dt>Source</dt><dd>HTTPS response headers</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the response headers and cookie attributes were directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>HTTPS GET https://toss.im/ · 28 Dec 2026, 10:15 EET (08:15 UTC)
+content-security-policy: not present
+x-powered-by: Next.js
+set-cookie: TOSS_IM_LOCALE=ko-kr; Path=/; SameSite=lax
+(cookie value is a locale setting; no session cookie value recorded)</pre></details></div></td></tr>
+<tr id="issue-8" class="ix-issue"><td><span class="sev-badge sev-low">Low</span></td><td><code>security.txt</code> returned HTTP 404. A published security contact file helps researchers report issues through a standard channel. The incident notice separately names a privacy contact.<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td><td><span class="cvss-tag">N/A (policy/config)</span></td><td><span class="mitre-tag">T1592</span> Gather Victim Host Information</td><td><span class="effort-tag">1 day</span></td></tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence"><div class="ix-evidence-title">Evidence Panel · Issue 8</div><dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 10:15 EET (08:15 UTC)</dd></div>
+<div><dt>Source</dt><dd>HTTPS</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the 404 response was directly observed.</dd></div>
+<div><dt>Trust Indicator</dt><dd>Direct Telemetry</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS, TLS or HTTPS</dd></div>
+</dl><details class="vp-raw"><summary>View raw passive telemetry excerpt</summary><pre>HTTPS GET https://toss.im/.well-known/security.txt · 28 Dec 2026, 10:15 EET (08:15 UTC)
+HTTP/1.1 404 Not Found</pre></details></div></td></tr>
+</tbody></table></div>
+</section>
+<section id="what-we-know" class="live-section">
+<h2>2. What We Know So Far</h2>
+<p><strong>Toss official notice, 27 Dec 2026:</strong> A breach at a security-solution company used by Toss caused a secondary compromise, exposing personal data of executives and employees of Toss affiliates and partner companies. Between 04:47 and 09:30 Korean time on 24 December 2026, an access key Toss had granted to that company was stolen and used to access workplace tools and view information. Toss learned of the incident at 17:02 on 24 December from the provider's notice, disconnected the integration, revoked the key, blocked suspected attacker IP addresses, and reported to the Personal Information Protection Commission and KISA. Toss said no sign has been found so far that the Toss app or financial-service systems were compromised.</p>
+<p><strong>Reported by Chosunbiz, 27 Dec 2026:</strong> 4,507 employees of Toss and its partners were affected, and the provider was Nightfall, a US data-loss-prevention company. Chosunbiz listed additional items, including gender, personal email addresses and mobile phone numbers, and said Toss is notifying affected people individually.</p>
+<p><strong>Reported by KBS and The Kyunghyang Shinmun, 27 Dec 2026:</strong> Both outlets reported the notice and the provider breach. The Kyunghyang Shinmun said Toss did not specify the scale of the leak in the notice, and reported that the provider was reported to be Nightfall.</p>
+<p><strong>Not disclosed in the official notice:</strong> the number of affected people, the provider's name, how the provider was breached, and whether other customers of the provider were affected.</p>
+<p><strong>External telemetry, 28 Dec 2026:</strong> SPF <code>-all</code>, DMARC <code>p=none</code>, DNSSEC unsigned, no CAA, no HSTS or CSP on the main-site response, TLS 1.2 observed. These observations are not evidence of incident cause.</p>
+</section>
+
+<section id="timeline" class="live-section">
+<h2>3. Confirmed Incident Timeline (EET · UTC+2)</h2>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th>Timestamp (EET)</th><th>Event</th><th>Source</th></tr></thead><tbody>
+<tr><td>24 Dec 2026, 04:47–09:30 KST (23 Dec 23:47 – 24 Dec 04:30 EET)</td><td>Toss says an access key it had granted to its security-solution provider was stolen in the provider's breach and used to access workplace tools and view information.</td><td>Toss notice, 27 Dec 2026</td></tr>
+<tr><td>24 Dec 2026, 17:02 KST (12:02 EET)</td><td>Toss says it learned of the incident from a notice by the security-solution company, then disconnected the integration, revoked the exposed key and blocked suspected attacker IP addresses.</td><td>Toss notice, 27 Dec 2026</td></tr>
+<tr><td>27 Dec 2026</td><td>Toss publishes its notice on the exposure of personal data of employees and partner-company employees.</td><td>Toss notices page</td></tr>
+<tr><td>27 Dec 2026, 14:41 KST (09:41 EET)</td><td>Chosunbiz reports 4,507 affected employees and names the provider as Nightfall.</td><td>Chosunbiz</td></tr>
+<tr><td>27 Dec 2026, 19:11 KST (14:11 EET)</td><td>KBS reports the notice, the provider breach and the reports to the Personal Information Protection Commission and KISA.</td><td>KBS</td></tr>
+<tr><td>27 Dec 2026, 23:18 KST (18:18 EET)</td><td>The Kyunghyang Shinmun reports the leak and says the notice did not specify the scale.</td><td>The Kyunghyang Shinmun</td></tr>
+<tr><td>28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC)</td><td>SolWhale Labs collected the passive external baseline for this dossier.</td><td>SolWhale Labs passive telemetry</td></tr>
+<tr><td>28 Dec 2026, 10:35 EET (08:35 UTC)</td><td>Live dossier opened with a baseline SolWhale Score of 55 / 100, Grade D.</td><td>SolWhale Labs</td></tr>
+</tbody></table></div>
+</section>
+
+<section id="dns-matrix" class="live-section">
+<h2>4. Multi-Domain DNS, Email &amp; Brand-Auth Matrix</h2>
+<p>Passive DNS telemetry captured at 28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC).</p>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th>Domain</th><th>SPF</th><th>DMARC</th><th>MTA-STS / TLS-RPT</th><th>BIMI</th><th>CAA</th><th>DNSSEC</th></tr></thead><tbody>
+<tr><td><code>toss.im</code></td><td><code>-all</code></td><td><code>p=none</code></td><td>None / None</td><td>None</td><td>None</td><td>Not signed</td></tr>
+<tr><td><code>tossbank.com</code></td><td><code>-all</code></td><td>None</td><td>Not queried separately</td><td>Not queried separately</td><td>None</td><td>Not signed</td></tr>
+<tr><td><code>toss-im.com</code></td><td>None observed</td><td>None</td><td>Not queried separately</td><td>Not queried separately</td><td>None</td><td>Not signed</td></tr>
+<tr><td><code>toss.co.kr</code></td><td><code>~all</code></td><td>None</td><td>Not queried separately</td><td>Not queried separately</td><td>None</td><td>Not signed</td></tr>
+</tbody></table></div>
+<p><code>tossbank.com</code> shares several SPF IP addresses and AWS nameserver hosting with <code>toss.im</code>, and the Toss website lists Toss Bank among Toss affiliates. <code>toss-im.com</code> and <code>toss.co.kr</code> are listed as similar names. Ownership of those two names by Toss is not confirmed.</p>
+</section>
+
+<section id="proof-captures" class="live-section">
+<h2>5. Passive Telemetry Proof Captures</h2>
+<p>Passive DNS, routing, Certificate Transparency and HTTPS captures recorded on 28 Dec 2026 (10:14–10:19 EET). Cookie values are never recorded.</p>
+<h3>DNS and email authentication · 28 Dec 2026, 10:14 EET (08:14 UTC)</h3>
+<pre>toss.im A 103.42.61.201 AD=false
+toss.im AAAA none
+toss.im MX 10 primary.us.email.fireeyecloud.com; 20 alt1.us.email.fireeyecloud.com; 30 alt2.us.email.fireeyecloud.com; 40 alt3.us.email.fireeyecloud.com
+toss.im NS ns-1327.awsdns-37.org, ns-16.awsdns-02.com, ns-1836.awsdns-37.co.uk, ns-538.awsdns-03.net
+toss.im SPF v=spf1 ... include:spf.protection.outlook.com include:_spf.google.com include:_spf.fireeyecloud.com include:amazonses.com include:mailgun ... -all
+toss.im CAA none
+toss.im DS none
+toss.im DNSKEY none
+_dmarc.toss.im "v=DMARC1; p=none; rua=mailto:dmarc-reports@toss.im"
+google._domainkey.toss.im RSA key published
+s1._domainkey.toss.im CNAME s1._domainkey.atlassian.net; RSA key published
+s2._domainkey.toss.im CNAME s2._domainkey.atlassian.net; RSA key published
+</pre>
+<h3>HTTPS and TLS · 28 Dec 2026, 10:15 EET (08:15 UTC)</h3>
+<pre>https://toss.im/ status 200, server nginx, x-powered-by Next.js
+TLS 1.2 ECDHE-RSA-AES256-GCM-SHA384
+TLS 1.3-only handshake: alert handshake failure
+certificate subject C=KR, O=Viva Republica, Inc., CN=*.toss.im
+certificate issuer DigiCert Global G2 TLS RSA SHA256 2020 CA1; valid 15 Sep 2026 to 1 Apr 2027; verify ok
+strict-transport-security: not present
+content-security-policy: not present
+http://toss.im/ status 302 Location https://toss.im/
+https://www.toss.im/ status 302 Location https://toss.im/
+https://toss.im/.well-known/security.txt status 404
+Set-Cookie attributes on main site: TOSS_IM_LOCALE Path=/; SameSite=lax
+No Sec-Session-Registration or Secure-Session-Registration header observed
+Not-found response headers: x-content-type-options nosniff; referrer-policy same-origin; cross-origin-opener-policy same-origin
+</pre>
+<h3>RDAP and routing · 28 Dec 2026, 10:16 EET (08:16 UTC)</h3>
+<pre>RIPEstat 103.42.61.201 prefix 103.42.61.0/24 AS131093 VIVATOSS-AS-KR-KR - viva republica
+RPKI 103.42.61.0/24 origin 131093 status unknown (no validating ROA)
+RDAP toss-im.com registration 2026-10-06T13:35:06Z
+RDAP tossbank.com registrar Megazone Corp., dba HOSTING.KR; registered 2015-03-08
+CertSpotter toss.im: 94 issuances returned
+</pre>
+</section>
+
+<section id="session-resistance" class="live-section shr" aria-labelledby="session-resistance-title">
+<h2 class="shr-title" id="session-resistance-title">2FA &amp; Session Hijack Resistance</h2>
+<p><span class="sev-badge sev-medium">Observed with limits</span></p>
+<p>After sign-in, even with 2FA, a website gives the browser a session cookie. Cookie attributes can reduce replay risk. This check records attribute names only, never cookie values, and it does not test the sign-in or 2FA process.</p>
+<p>28 Dec 2026, 10:15 EET · SolWhale Labs passive check · single HTTPS request to the main site</p>
+<p>The main-site response set a cookie named <code>TOSS_IM_LOCALE</code> with <code>SameSite=Lax</code> and without <code>Secure</code> or <code>HttpOnly</code>. That cookie stores a locale setting, not a session identifier. No session cookie was observed on the unauthenticated main-site response. No <code>Sec-Session-Registration</code> or <code>Secure-Session-Registration</code> header was observed. Responses received without signing in do not show how authentication or sessions behave after sign-in.</p>
+<ul>
+<li>Content-Security-Policy: not observed</li>
+<li>Strict-Transport-Security: not observed</li>
+<li>Set-Cookie attributes: SameSite=Lax on the locale cookie; Secure and HttpOnly not set</li>
+<li>Sec-Session-Registration: not observed</li>
+<li>Secure-Session-Registration: not observed</li>
+</ul>
+<p>Cookie values are never displayed or stored.</p>
+</section>
+<section id="bgp-routing" class="live-section">
+<h2>6. BGP / ASN Routing, CT Surface &amp; Live Portal Telemetry</h2>
+<p><strong>Routing:</strong> The main-site address <code>103.42.61.201</code> sits in <code>103.42.61.0/24</code>, originated by AS131093 (VIVATOSS-AS-KR-KR, Viva Republica). RIPEstat returned RPKI status unknown for that prefix and origin, with no validating ROA.</p>
+<p><strong>CT surface:</strong> CertSpotter returned 94 issuances for names under <code>toss.im</code>. The distinct names include the apex, regional and service wildcards, and other service names. Sensitive hostnames are not listed. crt.sh did not return JSON.</p>
+<p><strong>Live portal:</strong> On 28 Dec 2026 at 10:15 EET, a single HTTPS request to the main site returned status 200. <code>www.toss.im</code> redirected to the apex. The notices page listed the 27 December 2026 exposure notice.</p>
+<p><strong>TLS:</strong> The main site negotiated TLS 1.2 with ECDHE-RSA-AES256-GCM-SHA384. A handshake limited to TLS 1.3 was refused with a handshake-failure alert. This is a configuration observation from one vantage point.</p>
+</section>
+
+<section id="could-prevented" class="live-section">
+<h2>7. Could This Have Been Prevented?</h2>
+<p>Toss attributes the exposure to a breach at a security-solution provider and the theft of an access key Toss had issued to that provider. How the provider was breached has not been disclosed. External DNS, email and certificate observations cannot show whether a perimeter setting contributed to the incident, and they cannot show that a different setting would have stopped it. The gaps recorded here are forward-looking exposure items. If left unfixed, DMARC <code>p=none</code> leaves forged mail using the domain without a quarantine or reject instruction, which matters more while affected staff are being warned about phishing. Unsigned DNSSEC and missing CAA leave DNS authenticity and certificate issuance less constrained, and similar names increase impersonation exposure.</p>
+</section>
+
+<section id="remediation" class="live-section">
+<h2>8. Prioritized Defensive Remediation Roadmap</h2>
+<p><span class="sev-badge sev-high">High</span> <strong>Tighten DMARC</strong> Review aggregate reports, then move the main domain from <code>p=none</code> toward quarantine and reject. Consider DMARC on <code>tossbank.com</code> if it sends mail. Estimated effort: 1 week.</p>
+<p><span class="sev-badge sev-medium">Medium</span> <strong>Publish HSTS and a Content-Security-Policy</strong> Add Strict-Transport-Security on HTTPS responses, and a Content-Security-Policy appropriate to the site. Estimated effort: 1 week.</p>
+<p><span class="sev-badge sev-medium">Medium</span> <strong>Enable DNSSEC and publish CAA</strong> Sign the zone, publish DS records, and list the certificate authorities allowed to issue for the domain. Estimated effort: 1 week.</p>
+<p><span class="sev-badge sev-medium">Medium</span> <strong>Monitor similar names</strong> Track similar names, including <code>toss-im.com</code>, and pursue takedown only if abuse is confirmed. Estimated effort: 1 week.</p>
+<p><span class="sev-badge sev-low">Low</span> <strong>Publish MTA-STS, TLS-RPT and security.txt, and review TLS 1.3</strong> Publish mail-transport policy and reporting, publish a security contact file, and review why a TLS 1.3-only handshake was refused. Estimated effort: 1 week.</p>
+</section>
+
+<section id="score-history" class="live-section ix">
+<h2>Historical Timeline &amp; Remediation Progress</h2>
+<p>The chart shows recorded scores only. Editorial updates to this dossier do not create new score measurements.</p>
+<p>28 Dec 2026, 10:35 EET (08:35 UTC) · Baseline SolWhale Score recorded: 55 / 100 · Grade D.</p>
+<h3>Remediation Progress</h3>
+<p>Current status: Baseline Active — tracking live. 0 of 8 issues have a confirmed fix. Score delta: 0. When a later check confirms a fix, this dossier will mark the issue resolved and recalculate the affected pillar.</p>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th>Issue</th><th>Severity</th><th>Status</th></tr></thead><tbody>
+<tr><td>DMARC monitor-only on the main domain</td><td>High</td><td>Open at baseline</td></tr>
+<tr><td>DNSSEC not signed</td><td>Medium</td><td>Open at baseline</td></tr>
+<tr><td>No HSTS header on the main-site response</td><td>Medium</td><td>Open at baseline</td></tr>
+<tr><td>No CAA records</td><td>Medium</td><td>Open at baseline</td></tr>
+<tr><td>Similar names on other DNS</td><td>Medium</td><td>Open at baseline</td></tr>
+<tr><td>No MTA-STS, TLS-RPT or BIMI</td><td>Low</td><td>Open at baseline</td></tr>
+<tr><td>No Content-Security-Policy; locale cookie without Secure or HttpOnly</td><td>Low</td><td>Open at baseline</td></tr>
+<tr><td>No security.txt</td><td>Low</td><td>Open at baseline</td></tr>
+</tbody></table></div>
+<h3 id="configuration-log">Configuration Change Log</h3>
+<p>Baseline recorded 28 Dec 2026, 10:14–10:19 EET (08:14–08:19 UTC). No later passive re-check has been recorded, so no configuration change is logged.</p>
+</section>
+
+<section id="benchmarking" class="live-section ix">
+<h2>Peer &amp; Standards Benchmarking</h2>
+<p>Toss scores 55 / 100. Compared with the nine previously published SolWhale Labs dossiers, that is above Samsung Electronics (51), Bank of Cyprus (51) and Rogers Communications (48), and below Vodafone UK (60), Maybank Singapore (61), Mistral AI (63), New Zealand Police (63), J&amp;T Banka (68) and Coinbase (72). This is a small cross-sector cohort, not a percentile ranking.</p>
+<ul>
+<li>Coinbase — 72</li>
+<li>J&amp;T Banka — 68</li>
+<li>Mistral AI — 63</li>
+<li>New Zealand Police — 63</li>
+<li>Maybank Singapore — 61</li>
+<li>Vodafone UK — 60</li>
+<li>Toss (this dossier) — 55</li>
+<li>Samsung Electronics — 51</li>
+<li>Bank of Cyprus — 51</li>
+<li>Rogers Communications — 48</li>
+</ul>
+<h3>Comparison with published standards</h3>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th>Standard</th><th>Expectation</th><th>Observed</th></tr></thead><tbody>
+<tr><td>RFC 7489 DMARC</td><td>A reject policy gives receivers a clear instruction for unaligned mail.</td><td>Partial. DMARC is published at <code>p=none</code> with aggregate reporting.</td></tr>
+<tr><td>RFC 8461 MTA-STS</td><td>MTA-STS can require TLS for inbound mail.</td><td>Not observed.</td></tr>
+<tr><td>NIST CSF 2.0 PR.DS</td><td>Protect data in transit and authenticate communications.</td><td>Partial. TLS 1.2 is in place and HTTP redirects to HTTPS; HSTS was not observed and DNSSEC is not signed.</td></tr>
+<tr><td>CIS Controls v8 9.5</td><td>Implement DMARC and SPF to reduce spoofed email.</td><td>Partial. SPF ends in <code>-all</code>; DMARC is monitor-only.</td></tr>
+<tr><td>OWASP ASVS</td><td>Browser security headers and session cookie attributes reduce common web risks.</td><td>Partial. Some headers were observed on the not-found response; HSTS and Content-Security-Policy were not observed on the main-site response.</td></tr>
+</tbody></table></div>
+</section>
+<section id="third-party-exposure" class="live-section ix"><h2>Third-Party SaaS, Cloud &amp; Exposure History</h2>
+<p class="live-intro"><span class="ix-tag">Direct Telemetry</span> Providers identified from DNS, routing and certificates. A provider association does not imply involvement in the incident.</p>
+<div id="infrastructure-map" class="vp vp-card">
+<div class="vp-head"><h3>Infrastructure Geo Map</h3><span>Passive DNS, ASN and IP geolocation</span></div>
+<svg class="vp-world" viewBox="0 0 960 378.7" role="img" aria-labelledby="vp-world-title"><title id="vp-world-title">Infrastructure locations for Mistral AI</title>
+<rect width="960" height="378.7" rx="12" fill="#0a0b0f"/>
+<g fill="none" stroke="#1b1d24" stroke-width="1"><path d="M160.0 0V378.7"/><path d="M320.0 0V378.7"/><path d="M480.0 0V378.7"/><path d="M640.0 0V378.7"/><path d="M800.0 0V378.7"/><path d="M960.0 0V378.7"/><path d="M0 304.0H960"/><path d="M0 224.0H960"/><path d="M0 144.0H960"/><path d="M0 64.0H960"/></g>
+<path d="M299.3,367.6L302.8,369.2L306.5,369.9L305.3,371.2L302.8,371.4L301.4,370.4L300.6,371.5L298.3,372.3L295.4,372L293.4,371.2L290.7,370.8L287.3,369.4L284.6,367.9L280.9,364.9L283.1,365.5L286.8,367.3L290.4,368.2L291.8,367L292.6,365.2L295.1,364.1L297,364.4L298,365.6L299.3,367.6ZM323.9,360.3L326,361.5L325.2,362.4L321.6,363.2L320.4,362.3L318.1,363.5L316.8,362.3L320,360.7L322.3,361.4L323.9,360.3ZM667.4,356.6L663.3,356.8L663.3,355.3L663.6,354.2L663.8,353.7L665.5,354.5L668.1,354.9L668.2,355.4L667.4,356.6ZM867.7,332.8L870.3,333.7L871.8,333.4L873.8,332.9L875.4,333L875.6,336.2L874.7,337.1L874.4,339.3L873.5,338.5L871.7,340.4L871.1,340.2L869.5,340.2L867.8,337.9L867.5,336.1L865.9,333.8L866,332.6L867.7,332.8ZM941.4,333.1L942,334.2L943.9,333.2L944.7,334.3L944.7,335.4L943.7,336.7L941.9,338.6L940.6,339.7L941.5,341L939.5,341L937.2,342L936.5,343.8L935,346.5L932.9,347.6L931.6,348.4L929.1,348.4L927.4,347.5L924.5,347.3L924,346.3L925.5,344.3L928.8,341.7L930.5,341.2L932.4,340.2L934.7,338.8L936.3,337.4L937.5,335.4L938.5,334.7L938.9,333.2L940.8,332L941.4,333.1ZM945.6,320.4L947.6,323.3L947.6,321.4L948.8,322.2L949.2,324.2L951.4,325L953.2,325.3L954.7,324.2L956,324.5L955.4,326.9L954.6,328.5L952.6,328.4L951.8,329.2L952.1,330.4L951.7,330.9L950.7,332.3L949.4,334.1L947.3,335.2L946.8,334.5L945.7,334.1L947.3,331.9L946.4,330.5L943.5,329.4L943.6,328.4L945.5,327.5L946,325.4L945.9,323.7L944.8,321.9L944.9,321.5L943.6,320.4L941.5,318L940.4,316.1L941.4,315.9L942.8,317.4L944.9,318.1L945.6,320.4ZM925.7,283.1L924.6,283.8L923.2,283L921.3,281.8L919.5,280.4L917.8,278.5L917.4,277.6L918.6,277.7L920.1,278.6L921.2,279.5L922.1,280.2L924.3,281.9L925.7,283.1ZM955.7,270.3L956.6,271L956.1,272.4L954.5,272.8L953,272.5L952.8,271.3L953.8,270.4L955,270.7L955.7,270.3ZM958.3,268.8L956.6,269.4L956.3,268.4L957.6,267.8L958.4,267.7L960,266.9L960,268.2L958.3,268.8ZM0.2,268L0,268.2L0,266.9L0.6,266.7L0.2,268ZM927.6,267.9L926.7,268.3L925.8,267.1L925.9,266.4L927.6,267.9ZM925.6,263.8L926.1,266L925.3,265.7L924.8,265.8L924.4,265.1L924.3,263L925.6,263.8ZM613.5,260.2L613.9,263.4L614.6,264.6L614.3,265.9L613.9,266.7L613,265.1L612.5,265.9L613,267.9L612.7,269L612,269.6L611.8,271.9L610.8,275L609.5,278.7L607.8,283.7L606.8,287.4L605.6,290.5L603.4,291.2L601.1,292.3L599.6,291.6L597.4,290.7L596.7,289.3L596.5,286.9L595.6,284.8L595.3,282.8L595.8,280.9L597,280.5L597.1,279.6L598.3,277.6L598.6,275.9L598,274.6L597.4,272.9L597.2,270.5L598.2,269L598.5,267.3L599.9,267.2L601.3,266.6L602.3,266.1L603.5,266.1L605,264.6L607.2,262.9L608,261.6L607.7,260.5L608.8,260.8L610.3,258.9L610.3,257.3L611.2,256.1L612.1,257.3L612.8,258.4L613.5,260.2ZM862.8,260.7L863.8,262.8L865.5,261.8L866.4,262.9L867.7,264L867.4,265.2L868,267.5L868.4,268.8L869,269.1L869.8,271.4L869.5,272.8L870.4,274.6L873.3,276L875.1,277.2L876.9,278.4L876.6,279L878.1,280.7L879.1,283.6L880.2,283L881.3,284.2L881.9,283.8L882.4,286.6L884.3,288.2L885.5,289.2L887.6,291.4L888.4,293.5L888.4,295.1L888.2,296.7L889.5,299L889.4,301.3L888.9,302.6L888.2,305L888.2,306.5L887.7,308.4L886.5,310.8L884.6,312.1L883.6,314.2L882.7,315.5L881.9,317.8L880.9,319.2L880.2,321.1L879.9,323L880,323.8L878.5,324.8L875.5,324.9L873,325.9L871.8,327L870.2,328.1L868,326.9L866.3,326.5L866.8,325.1L865.3,325.6L863,327.5L860.7,326.8L859.1,326.4L857.6,326.2L855,325.4L853.3,323.8L852.8,321.7L852.2,320.4L850.9,319.3L848.3,319L849.2,317.7L848.6,315.7L847.3,317.6L844.9,318.1L846.3,316.6L846.7,315L847.7,313.7L847.5,311.8L845.3,314L843.7,314.9L842.6,317.1L840.6,316L840.6,314.6L839,312.6L837.6,311.6L838.1,311L834.6,309.4L832.8,309.3L830.2,308L825.4,308.3L822,309.2L818.9,310.1L816.4,309.9L813.6,311.3L811.3,311.9L810.7,313.3L809.8,314.4L807.5,314.5L805.8,314.7L803.5,314.2L801.5,314.5L799.7,314.6L798.1,316.1L797.4,315.9L796,316.7L794.7,317.5L792.8,317.4L791,317.4L788.2,315.7L786.7,315.2L786.8,313.7L788.1,313.3L788.6,312.7L788.5,311.8L788.8,309.9L788.5,308.3L787.1,305.6L786.7,304.1L786.8,302.6L785.7,300.9L785.6,300.1L784.5,299L784.1,296.9L782.6,294.8L782.2,293.7L783.4,294.8L782.5,292.3L783.8,293.1L784.6,294.2L784.6,292.8L783.3,290.7L783,289.8L782.4,289.1L782.7,287.5L783.2,286.9L783.6,285.5L783.3,284L784.4,282L784.6,284.1L785.7,282.2L787.9,281.3L789.2,280.2L791.2,279.2L792.4,279L793.2,279.3L795.3,278.4L796.9,278.1L797.3,277.5L798,277.2L799.5,277.3L802.3,276.5L803.7,275.3L804.4,273.9L806,272.6L806.1,271.5L806.2,270L808,267.8L809.2,270.1L810.3,269.5L809.3,268.3L810.2,267L811.4,267.6L811.7,265.5L813.1,264.2L813.8,263.2L815.1,262.7L815.2,262L816.3,262.3L816.4,261.6L817.6,261.2L818.8,260.9L820.8,262.1L822.3,263.7L824,263.7L825.7,263.9L825.1,262.5L826.4,260.3L827.6,259.6L827.2,259L828.3,257.5L829.9,256.5L831.3,256.8L833.5,256.3L833.5,255L831.5,254.1L833,253.7L834.7,254.4L836.1,255.5L838.4,256.1L839.1,255.9L840.8,256.7L842.4,255.9L843.4,256.2L844,255.6L845.2,257L844.5,258.4L843.5,259.5L842.6,259.6L842.9,260.6L842.1,262L841.1,263.3L841.3,264L843.5,265.5L845.5,266.3L846.9,267.3L848.8,268.8L849.6,268.8L851,269.5L851.4,270.3L853.9,271.3L855.7,270.3L856.2,268.9L856.7,267.7L857.1,266.3L857.9,264.1L857.5,262.9L857.7,262.1L857.4,260.6L857.7,258.5L858.2,258L857.8,257.1L858.5,255.7L859,254.2L859,253.5L860,252.5L860.8,253.8L861,255.4L861.6,255.8L861.8,256.9L862.7,258.2L862.9,259.8L862.8,260.7ZM912.3,252L913.1,252.9L911.2,252.9L910.2,251.2L911.8,251.9L912.3,252ZM801.9,251.3L800.8,251.4L797.2,249.5L799.7,249L801.1,249.8L802.1,250.6L801.9,251.3ZM908.9,250.3L907.9,250.4L906.3,250.1L905.7,249.7L905.9,248.7L907.6,249.1L908.5,249.6L908.9,250.3ZM911.1,249.6L910.7,250.1L908.8,247.8L908.2,246.2L909.1,246.2L910.1,248.3L911.1,249.6ZM811.8,251.1L809.5,251.6L809.2,251.3L809.5,250.4L810.6,248.8L813.2,247.7L813.6,247.1L815.9,246.5L817.7,246.4L818.6,246.1L819.6,246.4L818.6,247.1L815.8,248.3L813.6,249.1L811.8,251.1ZM794.4,245.6L795.4,246.3L797,246.1L797.7,247.2L794.6,247.8L792.7,248.1L791.3,248.1L792.2,246.6L793.7,246.6L794.4,245.6ZM807.7,245.6L807.4,247.1L803.3,247.8L799.8,247.5L799.8,246.5L801.9,246L803.6,246.8L805.4,246.6L807.7,245.6ZM906.3,246.3L906.4,246.8L904.4,245.7L902.9,244.7L901.9,243.8L902.3,243.5L903.5,244.2L905.7,245.4L906.3,246.3ZM900.1,243.6L899.6,243.8L898.4,243.2L897.3,242.1L897.4,241.6L899,242.7L900.1,243.6ZM769.7,242.1L774.8,242.4L775.4,241.3L780.3,242.5L781.3,244.3L785.3,244.8L788.5,246.3L785.5,247.4L782.6,246.3L780.2,246.4L777.4,246.2L774.9,245.7L771.8,244.7L769.8,244.4L768.7,244.7L763.9,243.6L763.4,242.5L761,242.3L762.8,239.7L766,239.9L768.2,240.9L769.3,241.1L769.7,242.1ZM839.3,240.6L837.9,242.4L837.6,240.4L838.1,239.4L838.7,238.5L839.3,239.3L839.3,240.6ZM895.7,242.2L894.9,242.5L893.8,241.5L892.6,239.8L892,237.7L892.4,237.5L892.7,238.3L893.5,238.9L894.8,240.6L896.1,241.5L895.7,242.2ZM885.3,238.6L883.9,238.8L883.5,239.6L882,240.2L880.6,240.9L879.2,240.9L877,240.1L875.5,239.3L875.7,238.5L878.1,238.9L879.6,238.7L880,237.4L880.4,237.4L880.6,238.8L882.2,238.6L882.9,237.7L884.4,236.7L884.1,235.1L885.7,235.1L886.2,235.5L886.2,237L885.3,238.6ZM819.3,233.2L818.3,234.1L816.5,233.6L816,232.5L818.7,232.4L819.3,233.2ZM827.9,232.3L828.9,234.3L826.6,233.2L824.4,233L822.9,233.2L821.1,233.1L821.7,231.6L825,231.5L827.9,232.3ZM888.4,236L887.5,236.7L887,235.2L886.4,234.1L885.2,233.3L883.7,232.1L881.8,231.3L882.5,230.7L883.9,231.4L884.9,232L886,232.7L887,233.8L888.1,234.6L888.4,236ZM837.7,227.1L838.5,231.4L841.2,233L843.4,230.2L846.5,228.6L848.9,228.6L851.2,229.5L853.1,230.4L856,231L860.6,232.8L865.6,234.3L867.4,235.7L868.9,237L869.3,238.6L873.7,240.2L874.4,241.7L871.9,241.9L872.5,243.7L874.9,245.5L876.6,248.3L878.2,248.2L878,249.4L880.1,249.8L879.3,250.3L882.1,251.5L881.8,252.2L880.1,252.4L879.4,251.7L877.1,251.4L874.4,251L872.4,249.3L870.8,247.9L869.5,245.5L866,244.4L863.7,245.1L862.1,246L862.4,248L860.3,248.9L858.8,248.4L856.1,248.3L853.7,246.1L851,245.6L850.4,246.4L847,246.5L848.1,244.3L849.8,243.5L849.1,240.6L847.8,238.4L842.6,236.1L840.4,235.9L836.4,233.5L835.6,234.8L834.6,235L834,234L834,232.9L832,231.5L834.8,230.6L836.7,230.6L836.5,229.9L832.6,229.9L831.6,228.3L829.2,227.8L828.1,226.5L831.6,225.9L833,225L837.3,226.1L837.7,227.1ZM814,220.2L811.8,222.9L809.8,223.4L807.3,222.9L802.8,223L800.5,223.4L800.1,225.4L802.5,227.8L803.9,226.6L808.9,225.7L808.7,226.9L807.5,226.5L806.4,228.1L804,229.1L806.5,232.5L806.1,233.4L808.5,236.5L808.4,238.3L807,239L806,238.1L807.3,235.9L804.6,237L804,236.2L804.3,235.2L802.4,233.6L802.6,231L800.8,231.8L801,234.9L801.1,238.8L799.5,239.2L798.3,238.4L799.1,235.9L798.7,233.3L797.5,233.3L796.7,231.5L797.8,229.7L798.2,227.6L799.5,223.6L800.1,222.5L802.4,220.5L804.4,221.3L807.8,221.7L810.9,221.6L813.5,219.6L814,220.2ZM823.2,221L823,223.3L821.7,223.1L821.2,224.7L822.3,226.1L821.6,226.4L820.5,224.7L819.7,221.3L820.3,219.2L821.2,218.2L821.3,219.7L822.9,219.9L823.2,221ZM762.2,239.6L759.2,239.7L757,237.5L753.6,235.3L752.4,233.7L750.4,231.5L749.1,229.5L747,225.8L744.7,223.5L743.9,221.2L742.9,219.2L740.5,217.5L739.1,215.2L737.1,213.7L734.3,210.8L734.1,209.4L735.8,209.5L740,210L742.3,212.6L744.4,214.4L745.9,215.6L748.4,218.4L751.1,218.5L753.3,220.3L754.9,222.5L756.9,223.7L755.8,225.9L757.4,226.8L758.3,226.9L758.8,228.8L759.7,230.3L761.7,230.5L763,232.2L762.3,235.5L762.2,239.6ZM794.3,219.1L797.3,221.6L794.2,221.9L793.3,223.7L793.4,226.2L790.8,228L790.8,230.6L789.7,234.7L789.3,233.8L786.3,235L785.2,233.3L783.3,233.2L782,232.3L778.8,233.3L777.9,232L776.1,232.2L773.9,231.8L773.5,228.3L772.2,227.5L770.9,225.2L770.5,222.9L770.9,220.4L772.4,218.7L774.4,219.6L776.5,219.1L777,216.8L778.1,216.3L781.3,215.7L783.2,213.6L784.5,211.9L785.6,211L787.9,209.5L789.9,207.6L791.3,205.6L792.3,205.5L793.7,206.9L793.8,208.1L795.6,208.8L797.8,209.6L797.6,210.6L795.8,210.8L796.3,212.1L794.4,213L792.8,215.4L794.8,217.9L794.3,219.1ZM817,201.6L817.3,203.4L817.4,204.8L816.5,207.3L815.6,204.6L814.3,205.9L815.2,207.9L814.4,209.1L811.3,207.6L810.5,205.7L811.3,204.4L809.6,203.1L808.8,204.2L807.5,204.1L805.6,205.6L805.1,204.8L806.2,202.6L807.8,201.8L809.3,200.8L810.2,202L812.3,201.3L812.7,200.1L814.6,200.1L814.4,198L816.6,199.3L816.8,200.6L817,201.6ZM696.6,207.5L694.3,208.1L693,206L692.5,202.1L693.7,197.8L695.6,199.3L696.8,201.2L698.1,204L697.7,206.7L696.6,207.5ZM317.5,197.1L315.3,197.4L314.8,197.1L315.6,196.4L315.5,195.3L317.1,195L317.6,195.1L317.5,197.1ZM810.6,196.6L809.7,197.5L808.8,199.2L808,200L806.3,198.1L806.9,197.4L807.6,196.7L807.9,195L809.3,194.8L808.9,196.6L810.9,194.1L810.6,196.6ZM796,199.2L792.5,201.7L793.8,199.8L795.7,198.2L797.3,196.3L798.7,193.7L799.2,195.9L797.4,197.3L796,199.2ZM805,192.3L806.6,193.1L808.3,193.1L808.3,194.2L807,195.4L805.3,196.2L805.2,194.9L805.4,193.6L805,192.3ZM814.7,191.6L815.4,194.6L813.4,193.9L813.4,194.7L814.1,196.4L812.8,197L812.7,195.1L811.9,195L811.5,193.4L813,193.6L813,192.6L811.4,190.5L813.9,190.6L814.7,191.6ZM804.1,189.2L803.4,191.5L802.2,190.1L800.9,188.1L803.1,188.2L804.1,189.2ZM803.5,174.7L805.2,175.4L806,174.7L806.2,175.4L805.8,176.5L806.7,178.4L806,180.6L804.4,181.5L804,183.7L804.6,185.8L806,186.1L807.2,185.8L810.5,187.3L810.3,188.7L811.2,189.4L810.9,190.6L808.8,189.3L807.8,187.9L807.1,188.9L805.4,187.3L803,187.7L801.7,187.1L801.8,186L802.6,185.3L801.8,184.7L801.5,185.6L800.2,184.1L799.8,182.9L799.7,180.4L800.8,181.3L801,177.1L801.9,174.7L803.5,174.7ZM305.1,175.4L304.4,176.1L302.4,176.1L300.8,176.2L300.7,175L301.1,174.6L303.2,174.6L304.6,174.9L305.1,175.4ZM274.9,176.4L274.1,176.8L272.6,176.4L271.1,175.4L271.4,174.8L272.5,174.6L273.1,174.7L274.9,174.9L276.4,175.6L276.8,176.3L274.9,176.4ZM286.5,171L288.8,171.4L289.1,171L291.2,171L292.8,171.7L293.5,171.6L293.9,172.6L295.4,172.5L295.3,173.3L296.5,173.4L297.8,174.4L296.8,175.5L295.6,174.9L294.3,175L293.5,174.9L293,175.4L292,175.5L291.5,174.9L290.7,175.3L289.6,177.1L288.9,176.7L288.8,175.9L287,175.4L285.7,175.6L284.1,175.4L282.9,175.9L281.4,175.1L281.7,174.2L284.1,174.6L286.1,174.8L287.1,174.2L285.9,173.1L285.9,172.1L284.2,171.6L284.8,170.9L286.5,171ZM774.2,174.2L771.9,175.5L769.7,174.7L769.7,172.4L771,171.2L773.9,170.4L775.4,170.5L776,171.5L774.9,172.7L774.2,174.2ZM65.2,173.1L64.8,173.6L64.2,173.2L64.2,172.4L63.8,171.5L63.9,171.2L64.4,170.7L64.2,170.2L64.4,170L64.6,170L65.6,170.5L66.1,170.7L66.5,171.1L67.2,172L67.1,172.1L66.1,172.7L65.2,173.1ZM63.8,169L62.9,169.2L62.4,168.6L62.1,168.4L62.1,168.2L62.4,168L63.3,168.2L64,168.6L63.8,169ZM62,167.5L61.9,167.8L60.5,167.8L60.7,167.4L62,167.5ZM59.6,167.2L59.4,167.3L59.3,167.3L58.3,167.2L58,166.6L57.9,166.5L58.6,166.1L58.8,166.3L59.6,167.2ZM55.1,165.4L54.8,165.7L53.9,165.2L54,165L54.4,164.7L55,164.8L55.1,165.4ZM267.5,163.3L268.6,164.3L271.1,164L272,164.6L274.3,166.3L275.9,167.5L276.8,167.4L278.4,168L278.2,168.7L280.2,168.8L282.2,169.9L281.9,170.5L280.1,170.9L278.3,171L276.5,170.8L272.7,171.1L274.4,169.6L273.4,168.9L271.6,168.7L270.7,167.9L270.1,166.4L268.6,166.5L266.1,165.8L265.3,165.2L261.8,164.8L260.9,164.3L261.9,163.6L259.3,163.5L257.3,164.9L256.2,164.9L255.9,165.6L254.5,165.9L253.4,165.6L254.8,164.8L255.4,163.8L256.6,163.2L258,162.7L260,162.5L260.6,162.2L262.9,162.4L265,162.4L267.5,163.3ZM273.2,160.7L272.6,160.8L271.9,159.3L270.9,158.5L271.5,156.8L272.3,156.9L273.2,159.1L273.2,160.7ZM803.1,163.2L802,165.4L800.6,163.2L800.3,161.2L801.9,158.6L804,156.6L805.2,157.4L804.7,159L803.1,163.2ZM272.5,153.1L269.6,153.6L269.4,152.6L270.6,152.4L272.4,152.4L272.5,153.1ZM274.7,153.1L274.2,155L273.7,154.7L273.8,153.3L272.6,152.2L272.6,151.9L274.7,153.1ZM839,132.9L839.4,133.9L837.9,135.5L836.8,134.6L835.4,135.2L834.7,136.8L833,136L833,134.8L834.5,133.2L836,133.5L837.1,132.4L839,132.9ZM572.2,128.9L570.4,130L570.6,130.5L570.7,130.7L567.9,131.8L566.6,131.5L566,130.4L567.3,130.3L567.5,130.3L567.9,129.6L569.8,129.7L572.2,128.9ZM543.2,128.8L544.7,129.7L546.7,129.5L548.7,129.7L548.7,130.2L550.1,129.9L549.8,130.7L545.9,130.9L546,130.5L542.7,129.9L543.2,128.8ZM521.4,122.1L520.4,124.2L520.8,125L520.3,126.4L518.2,125.4L516.9,125.1L513.1,123.7L513.5,122.3L516.6,122.6L519.4,122.3L521.4,122.1ZM504.6,114.1L506.2,116L505.8,119.5L504.6,119.4L503.5,120.3L502.5,119.6L502.4,116.3L501.8,114.8L503.2,114.9L504.6,114.1ZM855.9,125L854.9,127.1L855.4,128.4L854,130.3L850.6,131.6L845.9,131.7L842.1,134.8L840.3,133.7L840.2,131.8L835.6,132.3L832.4,133.6L829.3,133.6L832,135.6L830.2,140.1L828.5,141.3L827.2,140.2L827.9,137.8L826.2,137.1L825.1,135.2L827.6,134.4L829,132.7L831.7,131.3L833.6,129.5L839,128.7L841.8,129.3L844.6,124.5L846.4,125.8L850.3,123.1L851.8,122.1L853.5,118.8L853,115.8L854.1,114.2L857,113.7L858.4,117.4L858.4,119.5L855.9,122.2L855.9,125ZM505.5,111.6L504.6,113.7L503.4,113.1L502.8,111.3L503.3,110.3L505,109.3L505.5,111.6ZM863.8,106.2L865.6,106.8L867.5,105.7L868.1,108.6L864.2,109.4L861.8,112L857.6,110.2L856.2,113.1L853.2,113.2L852.8,110.5L854.2,108.5L857,108.3L857.8,104.6L858.6,102.5L861.7,105.3L863.8,106.2ZM310.2,99.9L312.2,100.2L314.6,100.2L313.3,101.3L312.3,101.4L309,100.3L308.3,99.4L309.3,98.6L310.2,99.9ZM315.2,93.1L313.9,93.1L310.4,92.3L307.9,91L308.9,90.8L312.4,91.5L315.1,92.6L315.2,93.1ZM150.6,94.6L149.3,95L144.9,93.8L144.1,92.9L141.7,91.9L141.3,91.2L138.5,90.7L137.5,89.2L137.7,88.6L140.5,89.2L142.1,89.6L144.7,89.9L145.6,90.8L146.9,92.1L149.5,93.2L150.6,94.6ZM330.3,88.8L328.5,91.2L330.3,90.3L332.1,90.8L331.1,91.8L333.5,92.5L334.7,91.9L337.4,92.7L336.6,94.6L338.4,94.2L338.8,95.6L339.6,97.2L338.5,99.6L337.3,99.7L335.5,99.2L336.1,97L335.4,96.7L332.3,99L330.7,98.9L332.6,97.6L330,97L327.1,97.1L322,97.1L321.5,96.3L323.2,95.3L322,94.6L324.3,93L327,88.8L328.7,87.2L331,86.3L332.2,86.4L331.7,87.2L330.3,88.8ZM126.1,79.9L128.7,79.7L127.9,82.7L130.2,84.9L129.1,84.9L127.5,83.6L126.5,82.4L125.2,81.6L124.7,80.4L124.9,79.6L126.1,79.9ZM863.1,88.7L865.7,93.4L861.8,92.5L860.2,96.4L862.8,99.1L862.7,101L860.7,99.4L858.9,101.4L858.4,99.2L858.7,96.6L858.4,93.7L859,91.7L859.1,88.1L857.6,85.5L857.8,81.9L860.3,80.6L859.2,79.4L860.4,79L861.1,80.8L862,83.4L862,86L863.1,88.7ZM461.9,84.6L457.2,86.2L453.4,85.8L455.6,83L454.2,80.3L457.8,78.2L459.8,77L462,76.9L464.9,78.5L463.5,80.4L463.9,82.3L461.9,84.6ZM513.8,75.7L512.2,77.9L509.4,76.4L509.1,75.3L513,74.4L513.8,75.7ZM72,71.7L69.3,72.7L68,72L67.5,70.8L70,69.8L71.4,69.4L73.2,69.6L74.3,70.4L72,71.7ZM472,67.6L469.1,70.5L471.9,70.2L474.8,70.2L474.1,72.4L471.7,74.7L474.4,74.9L477,78.3L478.9,78.8L480.5,81.8L481.3,82.9L484.5,83.4L484.2,85.1L482.8,85.9L483.9,87.2L481.5,88.6L477.9,88.6L473.4,89.3L472.1,88.8L470.4,90.1L467.9,89.8L466,90.8L464.6,90.2L468.5,87.4L470.9,86.9L466.7,86.4L466,85.4L468.7,84.5L467.3,83.1L467.8,81.4L471.8,81.6L472.1,80L470.3,78.4L467.1,77.9L466.4,77.2L467.4,76L466.5,75.2L465.1,76.5L464.9,73.9L463.6,72.6L464.6,69.8L466.6,67.7L468.8,67.9L472,67.6ZM38.5,64.2L36.8,64.7L35.1,64.2L33.5,63.4L36.1,63L38.2,63.2L38.5,64.2ZM268.6,58.2L267.6,59.7L266.4,59.4L265.7,58.6L265.8,58.4L266.9,57.6L267.9,57.7L268.6,58.2ZM261.6,56.8L258.5,58.2L256.6,58.2L256,57.5L258,56.2L261.7,56.3L261.6,56.8ZM22,53.9L23.7,54.4L25.4,54.2L27.5,54.9L30.2,55.2L29.9,55.5L27.9,56.1L25.9,55.5L24.9,55L22.5,55.2L21.9,54.9L22,53.9ZM252.9,48.9L253.4,50.1L254.8,49.7L256.3,50.4L259.2,51.3L262.3,52.1L262.5,53.4L264.5,53.2L266.4,54.1L264,54.9L259.9,54.3L258.4,53.1L255.7,54.5L251.9,55.9L251,54.3L247.4,54.6L249.7,53.2L250.1,51.1L251,48.7L252.9,48.9ZM441.3,46.8L440.7,48.5L443.7,50.3L440.2,52.4L432.5,54.2L430.3,54.7L426.7,54.3L419.3,53.4L421.9,52.3L416.1,51L420.8,50.4L420.7,49.7L415.1,49L416.9,47.3L421,46.9L425.1,48.7L429.2,47.3L432.5,48L436.9,46.6L441.3,46.8ZM277.7,44.9L274.7,45.1L274,43.8L275.2,42.3L277.6,41.9L279.7,42.6L279.7,43.8L279.4,44.2L277.7,44.9ZM13.3,46.4L15.1,47.1L14.5,45.2L21.7,45.6L26.9,48.1L24.3,49.2L19.9,49.5L19.9,52.1L18.8,52.7L16.3,52.6L14.3,51.7L10.7,50.9L10.1,49.7L7.4,49.3L4.4,49.6L2.9,48.7L3.5,47.7L0.3,48.3L1.5,49.6L0,50.7L0,40.1L6.5,42.1L13.5,44.8L13.3,46.4ZM224.9,39.7L223.3,40.7L219.7,39.8L217.5,40.1L213.9,38.9L216.2,38.1L218.1,37L220.9,37.7L222.5,38.2L223.3,38.7L224.9,39.7ZM960,35.1L957.1,35.3L956.6,34.4L960,33.3L960,35.1ZM3.5,35L0,35.1L0,33.3L0.3,33.2L2.6,33.2L6.5,34L6.2,34.3L3.5,35ZM238.5,38.7L238.5,41.4L242.1,39.3L245.3,41L244.5,43L247.1,44.8L249.9,42.9L251.8,40.6L251.9,37.7L255.7,37.9L259.7,38.2L263.3,39.6L263.4,40.9L261.4,42.3L263.3,43.7L263,45L257.7,46.9L254,47.3L251.3,46.5L250.5,47.9L247.9,50.1L247.1,51.3L244,53.1L240.2,53.3L238.1,54.4L237.9,56.1L234.8,56.4L231.6,58.6L228.7,61.6L227.7,63.7L227.5,66.8L231.4,67.3L232.6,69.8L233.9,71.8L237.6,71.2L242.6,72.4L245.2,73.4L247.1,74.7L250.5,75.4L253.3,76.5L257.7,76.7L260.6,76.9L260.2,79.3L261,81.9L262.9,84.9L266.9,87.5L269,86.6L270.4,83.8L269,79.6L267.1,78.2L271.4,77L274.4,75.1L275.9,73.2L275.7,71.5L273.9,69.2L270.6,67.2L273.8,64.4L272.6,62L271.7,57.8L273.6,57.2L278.1,57.9L280.9,58.2L283.1,57.5L285.6,58.4L288.9,59.9L289.7,61L294.4,61.2L294.3,63.4L295.2,66.8L297.7,67.2L299.6,68.8L303.5,67.3L306,64.4L307.8,63.1L309.9,65.5L313.3,68.9L316.3,72.1L315.2,73.8L318.8,75.3L321.1,76.8L325.4,77.5L327.1,78.3L328.2,80.6L330.2,80.9L331.3,82L331.5,84.9L329.6,86L327.7,86.9L323.3,87.8L319.9,90L315.4,90.5L309.7,89.9L305.7,89.9L302.9,90.1L300.7,92L297.3,93.2L293.5,96.7L290.4,99.2L292.7,98.7L296.9,95.2L302.5,93L306.5,92.7L308.9,94L306.4,95.8L307.2,98.7L308.1,100.7L311.5,102L315.9,101.7L318.6,98.7L318.8,100.6L320.5,101.6L317.2,103.3L311.3,104.9L308.7,106L305.7,107.9L303.7,107.7L303.6,105.4L308.2,103.2L303.9,103.3L301,103.6L301.4,104.5L298.6,105.8L295.8,106.7L293,107.5L291.5,109.3L291.2,109.7L291.1,111.1L292,112.5L293.1,112.6L292.8,111.6L293.6,112.2L293.4,113L291.6,113.4L290.3,113.4L288.4,113.8L287.2,114L285.7,114.1L283.4,114.9L287.4,114.4L288.1,114.9L284.4,115.7L282.7,115.7L282.8,115.3L282,116.1L282.8,116.2L282.2,118.1L280.3,120.2L280.1,119.5L279.5,119.3L278.6,118.7L279.1,120.1L279.8,120.6L279.8,121.6L279,122.6L277.5,124.8L277.3,124.7L278.1,122.8L276.7,121.8L276.4,119.6L275.9,120.8L276.5,122.5L274.8,122.1L276.5,122.9L276.6,125.4L277.4,125.6L277.7,126.5L278.1,129.2L276.4,131.2L273.6,132L271.9,133.5L270.5,133.7L269.2,134.7L268.8,135.6L265.9,137.3L264.4,138.6L263.1,140.2L262.7,142.1L263.2,143.9L264.1,146.2L265.2,148.1L265.3,149.2L266.5,152.3L266.4,154.1L266.3,155.2L265.7,156.8L264.9,157.1L263.5,156.8L263.1,155.6L262.1,155L260.7,152.7L259.5,150.7L259.1,149.6L259.6,147.9L258.9,146.4L256.8,144.2L255.7,143.8L253,145L252.6,144.8L251.3,143.6L249.6,142.9L246.6,143.3L244.2,143L242.2,143.2L241.1,143.5L241.6,144.3L241.5,145.4L242.1,145.9L241.6,146.3L240.6,145.9L239.6,146.4L237.7,146.3L235.7,144.9L233.3,145.2L231.4,144.6L229.7,144.8L227.5,145.4L225.1,147.4L222.4,148.5L221,149.8L220.3,151L220.3,152.8L220.5,154.1L221,155L219.9,157.4L219.5,159.3L219.3,162.9L219,164.2L219.5,165.6L220.3,166.9L220.8,169L222.6,171L223.2,172.5L224.3,173.8L227.1,174.5L228.2,175.6L230.5,174.9L232.6,174.6L234.6,174.1L236.2,173.7L237.9,172.6L238.6,171L238.8,168.8L239.3,168L241.1,167.3L243.9,166.7L246.2,166.8L247.9,166.6L248.5,167.1L248.4,168.4L247,170L246.3,171.6L246.8,172.1L246.4,173.2L245.8,175.3L245.1,174.6L244.5,174.7L244.5,175.1L245,175.1L245,175.8L244.6,177L244.8,177.4L244.5,178.3L244.7,178.6L244.4,179.9L243.9,180.6L243.4,180.7L242.9,181.6L243.7,182.1L244,181.7L244.7,182.1L245,182.2L245.6,181.7L246.4,181.7L246.6,181.9L247,181.8L248.3,182L249.5,181.9L250.3,181.6L250.7,181.3L251.5,181.5L252.1,181.7L252.8,181.6L253.4,181.4L254.6,181.7L255,181.8L255.8,182.3L256.6,182.9L257.6,183.3L258.3,184L258,184.3L257.9,184.9L258.2,185.9L257.6,186.8L257.3,187.8L257.2,189L257.3,189.7L257.4,190.9L257,191.2L256.7,192.3L256.9,193L256.4,193.7L256.5,194.4L256.9,194.8L257.6,196.3L258.6,197.4L259.9,198.5L260.8,199.5L260.8,200L261.8,200.1L262.1,199.9L262.8,200.6L264.1,200.4L265.3,199.7L266.9,199.2L267.8,198.4L269.3,198.5L269.2,198.8L270.7,198.9L271.9,199.4L272.7,200.2L273.7,200.9L275.1,201L277.1,199.1L278.2,198.8L278.2,198L278.7,195.7L280.2,194.5L281.9,194.4L282.1,193.9L284.2,194.1L286.3,192.7L287.4,192.1L288.7,190.9L289.6,191L290.3,191.7L289.8,192.6L289.7,193.2L288.1,193.6L289,194.8L289,196.2L287.8,197.7L288.8,199.8L290,199.7L290.6,197.7L289.7,196.8L289.6,194.8L292.9,193.7L292.5,192.4L293.5,191.6L294.4,193.5L296.3,193.5L298,195L298.1,195.9L300.5,195.9L303.4,195.6L304.9,196.8L307,197.1L308.5,196.3L308.5,195.6L311.8,195.5L315,195.4L312.7,196.2L313.6,197.5L315.8,197.7L317.8,199L318.2,201.1L319.6,201.1L320.6,201.7L322.4,202.7L324,204.4L324.1,205.8L325.1,205.9L326.6,207.2L327.6,208.1L330.8,208.6L331.1,208.1L333.2,208L336.1,208.7L337,209L339,209.6L341.8,211.8L342.2,212.9L343.2,212.8L343.8,214.3L345.3,218.9L346.7,219.4L346.8,221.2L344.8,223.4L345.6,224.2L350.3,224.6L350.4,227.3L352.5,225.6L355.8,226.5L360.3,228.2L361.6,229.7L361.1,231.2L364.2,230.4L369.4,231.8L373.4,231.7L377.3,233.9L380.7,236.9L382.8,237.6L385.1,237.8L386,238.6L386.9,242L387.4,243.6L386.3,248L385,249.8L381.2,253.5L379.5,256.5L377.5,258.8L376.9,258.8L376.1,260.8L376.3,265.8L375.6,269.9L375.3,271.7L374.4,272.7L374,276.3L371.3,279.8L370.8,282.5L368.7,283.7L368,285.3L365.1,285.3L360.9,286.3L359.1,287.5L356.1,288.3L352.9,290.4L350.7,293L350.3,295L350.7,296.5L350.2,299.2L349.6,300.5L347.8,302L344.8,306.7L342.5,308.8L340.7,310L339.4,312.6L337.7,314.1L336.5,315.8L333.5,317.2L331.5,316.7L330.1,317L327.6,315.8L325.8,315.9L324.2,314.5L324,315.8L327.4,318.1L327,320L328.7,321.1L328.6,322.4L326,325.9L322,327.3L316.7,327.8L313.8,327.6L314.3,329.2L313.8,331.2L314.3,332.5L312.7,333.4L309.9,333.8L307.4,332.8L306.4,333.5L306.7,336.2L308.5,337L310,336.1L310.8,337.5L308.3,338.4L306.2,340L305.8,342.7L305.2,344.1L302.6,344.1L300.5,345.5L299.8,347.5L302.4,349.5L305,350L304,352.4L300.9,353.9L299.2,357L296.7,358.1L295.6,359.3L296.5,362.1L298.3,363.6L297.1,363.5L294.8,363.5L293.5,364.1L291.1,365.1L290.6,367.6L289.5,367.6L286.5,366.8L283.5,364.9L280.1,363.4L279.3,361.7L280.1,360.1L278.7,358.4L278.4,353.8L279.5,351.3L282.3,349.2L278.3,348.4L280.8,346.1L281.7,341.6L284.7,342.6L286.1,337.1L284.3,336.3L283.5,339.7L281.8,339.3L282.6,335.5L283.5,330.5L284.8,328.7L284,326.1L283.8,323.1L284.9,323L286.5,318.7L288.4,314.5L289.5,310.5L288.9,306.5L289.7,304.3L289.4,301L290.9,297.7L291.4,292.6L292.3,287L293.1,281.1L292.9,276.7L292.3,273L289.7,271.4L289.4,270.3L284.1,267.6L279.4,264.7L277.3,263.1L276.2,260.9L276.6,260.1L274.4,256.6L271.8,251.7L269.2,246.4L268.1,245.2L267.3,243.2L265.2,241.5L263.3,240.4L264.2,239.2L262.9,236.7L263.7,234.8L265.9,233.1L267.3,231.1L266.7,229.9L265.7,231.2L264.1,230L264.6,229.3L264.2,226.8L265.1,226.4L265.6,224.8L266.6,223.1L266.4,222L267.9,221.4L269.7,220.3L269.4,219.5L270.4,219.3L270.2,218L270.9,217L272.2,216.8L273.3,215.2L274.3,213.8L273.3,213.1L273.8,211.6L273.2,209.1L273.8,208.4L273.4,206.2L272.3,204.8L271.4,204L270.9,202.5L271.5,201.8L270.8,201.7L270.3,200.8L269,200L267.8,200.2L267.3,201.1L266.2,201.8L265.6,201.9L265.4,202.4L266.7,203.9L265.9,204.2L265.5,204.6L264.3,204.8L263.8,203.2L263.5,203.6L262.6,203.5L262.1,202.4L261,202.2L260.3,201.9L259.1,201.9L259.1,202.5L258.8,202.1L257.3,201.5L256.8,200.9L257.1,200.5L257,199.9L256.2,199.2L255.2,198.7L254.3,198.4L254.1,197.6L253.4,197.1L253.6,197.9L253,198.5L252.4,197.8L251.6,197.5L251.2,197L251.2,196.2L251.6,195.3L250.8,195L251.4,194.4L250.5,193.6L249.3,192.5L248.7,191.6L247.6,190.8L246.2,189.6L246.5,189.2L247,189.6L247.2,189.4L246.7,188.6L245.9,188.3L245.6,189L244,188.9L243.1,188.7L242,188.1L240.5,188L239.7,187.4L238.4,186.9L236.7,186.9L235.5,186.3L234.1,185.2L231,182.4L229.7,181.5L227.5,180.8L226,181L223.9,182L222.5,182.3L220.6,181.6L218.6,181.1L216.1,179.8L214.1,179.5L211.1,178.2L208.9,177L208.2,176.2L206.7,176.1L204,175.2L202.9,174L200,172.5L198.7,170.8L198,169.5L198.9,169.3L198.7,168.5L199.3,167.8L199.3,166.9L198.4,165.7L198.2,164.6L197.3,163.3L194.9,160.6L192.2,158.6L190.9,156.9L188.6,155.8L188.1,155.1L188.6,153.5L187.2,152.9L185.6,151.6L185,149.7L183.5,149.5L182,148.1L180.7,146.8L180.6,146L179.2,144L178.2,141.9L178.3,140.9L176.3,139.8L175.5,139.9L173.9,139.2L173.5,140.3L173.9,141.6L174.2,143.6L175.1,144.7L177.1,146.5L177.5,147.1L177.9,147.3L178.3,148.2L178.8,148.2L179.3,149.9L180.1,150.6L180.7,151.6L182.4,152.9L183.2,155.4L184,156.6L184.8,157.8L184.9,159.2L186.2,159.3L187.3,160.5L188.2,161.7L188.2,162.2L187.1,163.2L186.6,163.2L185.9,161.5L184.1,160L182.2,158.7L180.8,158L180.9,156.1L180.5,154.6L179.3,153.8L177.4,152.6L177.1,153L176.4,152.3L174.8,151.6L173.2,150.1L173.4,149.9L174.5,150L175.5,149L175.6,147.8L173.5,145.9L172,145.2L171,143.5L170,141.8L168.7,139.7L167.7,137.3L167.2,135.9L165.5,134.4L164.2,134L163.9,133.3L162.5,133.1L161.5,132.4L159,132.2L158.3,131.7L158,130.3L155.4,127.6L153.2,123.9L153.3,123.3L152.1,122.4L150.1,120.1L149.7,118L148.3,116.5L148.9,114.3L148.8,112L147.9,110L149,107.5L149.6,102.6L149.1,99L148.3,96.8L147.5,95.5L147.8,95L151.7,95.9L153.1,98.4L153.8,97.7L153.3,95.5L152.4,93.3L152.1,93.3L146.9,90.7L145,89.6L140.2,88.5L138.7,86.1L139.1,84.5L135.7,83.3L135.2,81.2L132,79.2L131.9,77.9L130.4,76.9L128.1,76L127.3,73.7L123.9,71.5L122.5,69L119.9,68.8L115.7,68.8L112.5,68L107,65.2L104.5,64.7L99.8,63.8L96.1,64L90.9,62.8L87.7,61.6L84.7,62.2L85.3,64.1L83.8,64.2L80.7,64.8L78.4,65.7L75.4,66.3L75,64.7L76.2,62.1L79.1,61.2L78.3,60.6L74.9,62.1L73.1,63.8L69.3,65.7L71.2,67L68.7,68.9L65.8,70.1L63.2,70.9L62.5,72.1L58.4,73.4L57.5,74.7L54.4,75.8L52.6,75.6L50.1,76.4L47.4,77.3L45.1,78.2L40.6,78.9L40.2,78.5L43.1,77.2L45.7,76.4L48.5,75L51.8,74.7L53.1,73.6L56.8,72L57.4,71.4L59.4,70.5L59.9,68.5L61.2,66.9L58.1,67.7L57.3,67.2L55.8,68.2L54.1,66.9L53.4,67.8L52.4,66.5L49.7,67.6L48.1,67.5L47.9,66L48.3,65L46.6,64L43.2,64.5L40.9,63.3L39.1,62.7L39.1,61.1L37,60L38,58.5L40.2,57L41.2,55.6L43.3,55.4L45.2,55.8L47.3,54.6L49.2,54.8L51.3,54L50.8,52.7L49.3,52.3L51.3,51.2L49.6,51.3L46.8,51.8L46,52.4L43.9,51.8L40.1,52.1L36.2,51.5L35.1,50.4L31.7,48.9L35.5,47.8L41.4,46.5L43.6,46.5L43.2,47.8L48.9,47.7L46.7,46L43.4,45L41.5,43.7L39,42.6L35.3,41.7L36.8,40.3L41.5,40.2L44.9,39L45.5,37.7L48.2,36.4L50.8,36.1L55.9,35L58.3,35.1L62.5,33.7L66.5,34.3L68.4,35.5L69.6,35L74.1,35.1L73.9,35.7L78,36.2L80.7,35.9L86.4,36.8L91.5,37L93.5,37.4L97.1,36.9L101.1,37.7L104,38.1L109,38.7L113.2,40L116,40.3L118.3,39.2L121.6,38.3L125.5,38.7L129.5,37.5L133.9,36.8L135.7,37.9L137.7,37.3L138.3,36L140.1,36.3L144.6,38.7L148.2,36.9L148.6,38.9L151.8,38.5L152.8,37.7L156.1,37.9L160.2,39L166.4,40L170.1,40.4L172.7,40.3L176.3,41.6L172.5,42.9L177.3,43.5L184.5,43.2L186.8,42.7L189.7,44.3L192.6,43L189.8,41.8L191.6,40.9L194.8,40.8L196.9,40.5L199.1,41.2L201.8,42.6L204.7,42.4L209.5,43.6L213.6,43.2L217.5,43.3L217.2,41.6L219.5,41.1L223.7,42L223.7,44.6L225.4,42.4L227.5,42.5L228.7,39.8L225.9,38.2L222.7,37.1L223,34.1L226.1,32.2L229.6,32.6L232.3,33.8L235.9,36.8L233.6,38.1L238.5,38.7ZM175.6,29L174.2,30.3L180.2,29.5L183.9,30.8L186.9,29.4L189.3,30.3L191.5,32.9L192.8,31.8L190.9,29.1L193.3,28.7L195.9,29.1L198.9,30.2L200.6,32.8L201.4,34.7L205.9,36L210.7,37.3L210.4,38.4L206.1,38.7L207.8,39.7L206.9,40.7L202,40.2L197.4,39.5L194.3,39.7L189.3,40.6L181.4,41.1L177.8,41.2L176.4,40L172.7,39.3L170.4,39.6L167.1,37.4L168.9,37.2L173,36.7L176.7,36.8L180.2,36.4L175.1,35.7L169.4,35.9L165.6,35.9L164.2,34.9L170.4,33.8L166.3,33.9L161.6,33.2L163.8,31.2L165.7,30.1L172.8,28.5L175.6,29ZM201.3,28.2L199,30L194.8,28.1L195.7,27.7L199.3,27.6L201.3,28.2ZM276.4,29.1L276.7,29.8L273.8,29.7L271,29.7L268,30L267.3,29.9L264.3,28.4L264.4,27.5L265.7,27.3L271.8,27.6L276.4,29.1ZM249.2,28.9L251.3,30.6L253.7,28.4L260.5,27.3L265.1,30.1L264.7,31.8L269.9,31.1L272.5,30L278.4,31.4L282.1,32.6L282.4,33.8L287.4,33.2L290.1,34.9L296.6,35.9L298.9,37L301.4,39.5L296.5,40.7L302.8,42.5L307,43.1L310.9,45.5L315.1,45.7L314.2,47.6L309.6,50.7L306.3,49.5L302.1,47L298.6,47.3L298.3,48.8L301.1,50.4L304.7,51.6L305.8,52.3L307.5,55L306.6,56.9L303.3,56.2L296.6,54L300.3,56.3L303.1,57.9L303.6,58.9L296.3,57.8L290.6,56.2L287.4,54.9L288.3,54.2L284.3,52.8L280.4,51.5L280.5,52.3L272.8,52.7L270.5,51.8L272.3,49.8L277.3,49.8L282.8,49.5L281.9,48.5L282.8,47.2L286.3,44.6L285.5,43.4L284.5,42.5L280.4,41.2L275,40.3L276.7,39.6L273.9,38L271.6,37.8L269.4,36.9L268,37.7L263.2,38L253.5,37.4L247.8,36.6L243.5,36.2L241.3,35.3L244.1,34.1L240.3,34.1L239.5,31.4L241.5,29L244.2,27.9L251.1,27.2L249.2,28.9ZM212.4,27.1L215.6,27.6L220.3,27.3L221,28.1L218.5,29.4L222.6,30.5L222.1,32.9L217.7,33.9L215.1,33.7L213.3,32.7L206.7,30.6L206.7,29.8L212.2,30.1L209.2,28.4L212.4,27.1ZM862.9,28.8L858.9,28.8L853.4,28.5L853,28.3L855.5,27.3L858.8,27L862.6,28.1L862.9,28.8ZM231.5,29.9L228.6,31.9L225.6,31.8L223.9,29.5L224,28.2L225.3,27L228,26.3L233.5,26.4L238.6,27.1L234.7,29.4L231.5,29.9ZM158.8,33.6L151.8,34.9L150.3,33.8L144.2,32.4L145.1,31.5L147.2,29.3L149.5,27.5L146.9,25.9L155.9,25.5L159.7,26L166.5,26.2L169.1,26.9L172,28.1L168.6,28.7L162.1,30.6L158.8,32.5L158.8,33.6ZM882,23.8L878.9,24.8L874.6,24.6L869.7,23.5L870.3,22.7L875.3,23.1L882,23.8ZM230.4,24.1L228.9,25.1L225,24.9L221.8,24.2L223.2,23L227.1,22.3L229.4,23.2L230.4,24.1ZM866.9,22.5L864.8,24.5L855,24.4L850.5,25L845.3,23.3L846.7,21.5L850.2,21L857.3,21.1L866.9,22.5ZM217.3,19.4L219.4,20.7L219.5,22L218.2,24L213.8,24.3L211,23.8L211,22.3L206.7,22.5L206.5,20.4L209.4,20.5L213.4,19.6L217.1,19.8L217.3,19.4ZM191.4,20.8L192.5,21.7L194.9,21.3L197.7,21.4L198.1,22.7L196.5,24L187.5,24.4L180.7,25.6L176.7,25.6L176.3,24.7L181.9,23.6L169.8,23.9L166.1,23.4L169.7,20.8L172.3,20.1L179.8,21L184.5,22.5L189.2,22.7L185.3,20.2L187.8,19.2L190.5,19.5L191.4,20.8ZM633.4,35.4L631.9,35.6L623.1,35.3L622.4,34.1L617.6,33.4L617.2,32L619.9,31.4L619.9,29.9L625.1,27.7L622.7,27.3L629.1,25L628.4,23.8L634.3,22.4L643.1,20.7L652,20.2L656.6,19.2L661.8,18.8L663.6,19.9L661.8,20.7L652.4,22L644.2,23.3L635.9,25.8L632,28.4L627.8,31L628.3,33.2L633.4,35.4ZM227.5,18.4L230.5,19.3L235.7,19.3L238,20.1L237.4,21.1L240.5,21.7L242.2,22.4L245.8,22.5L249.7,22.7L253.9,22.1L259.3,21.9L263.7,22.1L266.5,23.1L267.1,24.2L265.4,24.9L261.5,25.5L258.1,25.2L250.4,25.6L244.9,25.6L240.6,25.3L233.5,24.4L232.6,23L232.3,21.6L229.6,20.5L224.1,20.2L221,19.3L222,18.2L227.5,18.4ZM170.1,16.9L169.8,19L167.7,19.9L165.2,20.1L160.3,21.2L156,21.6L152.4,21L156.9,19L162.4,17.3L166.5,17.3L170.1,16.9ZM765.3,18.7L766,20.1L768.4,19.4L776.2,19.4L782.2,20.7L784.4,21.7L783.7,23.1L780.7,23.9L773.7,25.4L771.7,26.2L775,26.6L779,27.2L781.4,26.7L782.7,28.4L783.9,27.7L788.2,27.3L796.7,27.8L797.4,29L808.5,29.4L808.7,27.4L814.3,27.8L818.6,27.8L822.9,29.2L824.1,30.9L822.6,32.1L825.9,34.2L830.1,35.2L832.7,32.4L837,33.6L841.5,32.9L846.7,33.7L848.6,33L853,33.4L851.1,30.9L854.6,29.7L878.7,31.5L880.9,33.1L887.9,35.1L898.7,34.6L904,35L906.2,36.1L905.9,38.1L909.2,38.8L912.7,38.3L917.5,38.2L922.5,38.7L927.6,38.4L932.2,40.8L935.5,40L933.4,38.3L934.5,37.1L943.1,37.8L948.6,37.7L956.3,38.9L960,40.1L960,50.7L956.6,51.9L953.1,51.7L955.5,53.1L957.1,55.3L958.3,56.1L958.6,57.2L957.9,57.9L953,57.3L945.5,59.3L943.1,59.6L939.1,61.5L935.2,63.1L934.2,64.3L930.4,62.5L923.5,64.6L922.2,63.6L919.7,64.7L916.1,64.4L915.2,66.1L912,68.7L912.1,69.8L915.2,70.4L914.8,74.2L912.3,74.3L911.2,76.6L912.3,77.7L907.7,79.1L906.7,82.1L902.7,82.8L902,85.5L898.1,88L897.1,86.1L896,82.3L894.5,76.3L895.8,72.6L898,71L898.2,69.8L902.3,69.2L907.1,65.8L911.7,63.1L916.5,61L918.6,57.2L915.4,57.4L913.8,59.6L907,62.6L904.8,59.3L897.9,60.2L891.2,64.7L893.5,66.3L887.5,67L883.4,67.3L883.6,65.3L879.4,64.9L876.1,66.2L868,65.8L859.2,66.6L850.6,71.8L840.3,78.1L844.5,78.4L845.8,80.1L848.4,80.7L850.1,79.3L853.1,79.5L856.9,82.4L857,84.7L854.9,87.4L854.7,90.6L853.5,94.8L849.5,98.7L848.6,100.5L845,103.6L841.4,106.7L839.7,108.3L836.1,109.8L834.4,109.9L832.7,108.6L829.2,110.5L828.7,111.4L827.7,111.3L826.6,112.2L825.8,113.1L825.9,115L824.5,115.6L824,116L823,116.8L821.2,117.3L820.1,118L820,119.1L819.7,119.4L820.8,119.9L822.3,121L824.6,124.2L825.2,125.9L825.2,129L824.2,130.5L821.8,131L819.7,132.1L817.3,132.3L817,130.9L817.5,128.9L816.3,126.1L818.3,125.6L816.5,123.3L815.2,122.8L814.8,123.3L814.1,123.6L814,123.1L813.3,122.8L812.6,122.4L813.3,121.2L813.9,120.9L813.7,120.4L814.4,119L814.2,118.5L812.6,118.2L811.4,117.5L807.6,118.3L805.7,119.6L802.8,120.3L804.2,119L803.7,118L805.8,116.2L804.4,114.8L802,115.8L799,117.6L797.4,119.3L794.8,119.5L793.4,120.7L794.8,122.5L797,123L797.1,124.1L799.2,124.9L802.2,123L804.6,124.1L806.3,124.1L806.7,125.5L802.9,126.3L801.7,127.7L799.1,129.1L797.7,130.9L800.6,132.4L801.7,135L803.3,137.5L805.1,139.5L805,141.5L803.4,142.2L804,143.6L805.6,144.5L805.2,146.6L804.5,148.7L803,149L801.1,151.9L798.9,155.4L796.4,158.6L792.8,161L789,163.3L786,163.6L784.4,164.8L783.5,163.9L782,165.2L778.2,166.5L775.4,167L774.5,169.8L773,169.9L772.3,168L773,167L769.4,166.1L768.1,166.5L764.6,168.8L762.4,171.3L761.8,173.2L763.8,176L766.3,179.5L768.7,181.1L770.3,183.3L771.6,188.2L771.2,192.9L769,194.7L765.9,196.4L763.7,198.6L760.4,201.1L759.5,199.4L760.2,197.6L758.2,196.1L756,195.7L754.9,194.3L753.6,191.5L751.2,190.3L748.9,190.3L749.3,188.2L746.9,188.3L746.7,191.2L745.3,195.1L744.4,197.4L744.6,199.4L746.3,199.5L747.4,201.9L747.9,204.2L749.4,205.7L751,206L752.4,207.4L753,207.7L754.6,209.3L755.7,211.1L755.8,212.9L755.6,214.1L755.8,215L756,216.6L756.9,217.3L758,219.7L757.9,220.6L756.1,220.7L753.5,218.8L750.4,216.7L750.1,215.3L748.5,213.5L748.2,211.3L747.2,209.9L747.5,207.9L746.9,206.8L745.8,205.8L745.4,204.4L744,202.9L742.7,201.7L742.2,203.2L741.7,201.8L742,200.1L742.8,197.5L742.6,195.5L743.4,193.5L742.5,191.9L742.7,189L741.6,187.6L740.7,184.5L740.3,181.1L739.1,178.9L737.3,180.2L734.3,182.1L732.8,181.9L731.2,181.2L732.1,177.9L731.5,175.4L729.4,172.4L729.8,171.4L728.2,171.1L726.3,168.9L725.6,167.5L725.4,166.1L724.9,164.9L723.8,163.3L721.3,163.2L721.6,164.3L720.7,165.8L719.6,165.2L719.2,165.7L718.5,165.4L717.4,165.2L717,166.2L715.2,166.1L711.9,166.7L712.1,168.7L710.7,170.3L706.8,172.1L703.8,175.2L701.8,176.9L699.2,178.6L699.2,179.9L697.8,180.5L695.4,181.5L694.2,181.6L693.4,183.7L694,187.1L694.1,189.3L693,191.9L693,196.4L691.6,196.5L690.4,198.6L691.2,199.4L688.7,200.2L687.8,202L686.8,202.8L684.2,200.3L683,196.6L682,193.9L681.1,192.6L679.6,190L679,186.7L678.5,185L676.1,181.4L675,176.2L674.2,172.8L674.2,169.6L673.7,167.1L669.8,168.7L667.9,168.3L664.4,165.1L665.7,164.1L664.9,163.1L661.8,160.8L659.8,160.2L659.1,158.2L657,156.2L652.1,156.7L647.7,156.8L644,157.1L639,156.3L636.1,155.7L633.1,155.4L631.9,152.1L630.6,151.6L628.6,152.1L625.9,153.4L622.6,152.5L620,150.5L617.4,149.7L615.6,147.2L613.6,143.6L612.2,144.1L610.5,143.2L609.5,144.2L607.9,144.1L608.5,145.3L608.3,145.9L609.1,147.9L610.2,150.2L611.5,150.8L611.9,151.7L613.7,152.8L613.9,153.9L613.6,154.8L614,155.7L614.7,156.5L615.1,157.3L615.5,158L615.3,156.1L616,154.7L616.8,154.4L617.6,155.2L617.6,156.8L617,158.3L617.5,159.4L618,159.2L618.1,160L620.2,159.5L622.4,159.6L624,159.7L625.8,157.9L627.8,156.2L629.5,154.5L630.3,153.6L630.6,153.9L630.4,155L630,155.4L630.4,157.5L631.6,159.4L633.1,160.3L635,160.7L636.6,161.2L637.8,162.7L638.5,163.6L639.5,163.9L639.5,164.5L638.5,166.1L638.1,166.9L637,167.7L636,169.5L634.8,169.4L634.2,170L633.8,171.4L634.1,173.2L633.9,173.5L632.6,173.5L631,174.5L630.7,175.8L630.1,176.3L628.4,176.3L627.4,177L627.4,178.1L626.1,178.8L624.6,178.6L622.9,179.5L621.6,179.6L619.7,180.3L619.2,181.5L619.1,182.4L616.5,183.5L612.2,184.8L609.8,186.7L608.6,186.8L607.8,186.7L606.3,187.8L604.6,188.3L602.3,188.4L601.7,188.6L601.1,189.3L600.4,189.5L600,190.2L598.7,190.1L597.8,190.5L596,190.3L595.3,188.8L595.3,187.3L594.9,186.5L594.4,184.5L593.6,183.4L594.1,183.3L593.9,182.1L594.2,181.6L594.1,180.4L593.7,179.3L592.9,178.5L592.7,177.4L591.3,176.5L589.9,174.2L589.2,172.1L587.3,170.2L586.1,169.8L584.4,167.2L584.1,165.4L584.2,163.8L582.6,160.8L581.4,159.8L580,159.3L579.1,157.7L579.2,157.1L578.5,155.7L577.7,155.1L576.7,153.2L575,151L573.7,149.2L572.4,149.2L572.8,147.7L572.9,146.8L573.2,145.7L573.1,145.3L572.4,146.4L571.8,148.4L571.1,149.8L570.5,150.3L569.6,149.4L568.4,148.2L566.5,144.4L566.2,144.7L567.3,147.5L568.9,150.1L570.9,154.3L571.9,155.8L572.8,157.3L575.2,160.2L574.6,160.7L574.7,162.4L577.8,164.8L578.3,165.3L579.2,168L578.6,168.4L579,171.2L580,174.4L581,175L582.4,176L584,179.1L584.7,181.6L586.2,182.9L589.8,185.4L591.3,186.9L592.7,188.4L593.6,189.3L594.9,190.2L595.5,191L595.4,192.1L593.9,192.7L595.1,193.5L595.9,193.9L596.4,195L597.6,196.2L599,196.2L601.5,195.5L604.4,195.2L606.7,194.3L608.1,194.2L609,193.7L610.5,193.6L611.4,193.5L612.6,193.1L614,192.9L615.3,192L616.3,192L616.4,192.7L616.1,194.2L616.1,195.6L615.6,196.6L614.8,199.5L613.5,202.5L611.9,205.9L609.6,209.8L607.3,212.8L604.2,216.4L601.5,218.6L597.5,221.2L595,223.2L592.1,226.5L591.5,227.9L590.9,228.5L589,229.6L588.4,230.7L587.4,230.9L587,232.8L586.1,233.8L585.6,235.6L584.5,236.5L583.3,239.8L583.5,241.3L585.2,242.3L585.3,243L584.5,244.6L584.7,245.4L584.5,246.6L585.4,248.3L586.5,251L587.5,251.5L587.9,252.7L587.8,255.4L588.2,257.7L588.3,261.9L588.7,263.2L587.9,265.1L586.9,267L585.2,268.6L582.8,269.6L579.8,270.9L576.8,273.8L575.7,274.3L573.9,276.2L572.8,276.8L572.5,278.7L573.8,280.7L574.3,282.3L574.4,283.1L574.8,282.9L574.8,285.5L574.3,286.8L575,287.2L574.6,288.4L573.4,289.3L571.2,290.2L568,291.6L566.9,292.6L567.1,293.8L567.8,293.9L567.5,295.3L566.9,297.3L566.6,299.5L565.9,300.7L564.1,302L563.5,302.4L562.4,303.8L561.7,305.2L560.1,307.1L557.1,309.8L555.3,311.4L553.2,312.6L550.5,313.7L549.1,313.8L548.7,314.5L547.1,314.2L545.8,314.7L542.9,314.1L541.3,314.5L540.2,314.3L537.4,315.4L535.2,315.8L533.5,316.8L532.3,316.9L531.2,315.9L530.3,315.9L529.1,314.7L529,315.1L528.7,314.3L528.7,312.8L527.8,311L528.7,310.5L528.6,308.5L526.8,306L525.5,303.7L523.6,300.2L521.6,298.2L520.6,296.3L520,293.7L519.3,291.7L518.4,287.6L518.4,284.4L518,283L517,281.9L515.6,279.7L514.2,276.5L513.6,274.8L511.5,272.2L511.3,270.2L511,268.5L511.4,266.1L512.3,263.7L512.5,262.6L513.3,260.2L514,259.1L515.5,257.3L516.4,256.1L516.6,254.1L516.5,252.6L515.7,251.7L515,250.1L514.3,248.5L514.5,247.9L515.3,246.9L514.5,244.3L513.9,242.5L512.6,240.8L512.9,240.3L512.5,239.5L511.8,237.5L509.6,234.6L506.8,231.9L505.1,229.7L503.5,227L503.5,226.1L504.1,225.2L504.8,223.3L505.3,221.3L504.8,220.9L505.7,217.9L506.1,215.8L505.1,214.1L503.9,213.6L503.3,212.4L502.6,212L502.7,211.3L499.9,212.3L498.9,212.1L497.9,212.7L495.7,212.7L494.3,211L493.4,209.1L491.5,207.3L489.5,207.3L487.2,207.3L485,207.6L482.8,208.2L478.6,209.8L477.2,210.7L474.8,211.5L472.4,210.7L471.2,210.7L469.3,210.2L467.6,210.2L464.4,210.7L462.6,211.5L459.9,212.4L459.4,212.4L458.7,212.4L456,211.1L453.6,209.1L451.3,207.6L449.5,205.9L448.8,205.7L446.9,204.7L445.5,203.2L445,202.2L444.7,200.3L443.5,198.7L442.5,197.7L441.8,197.3L441.1,196.8L440.8,195.6L440.4,195L439.7,194.6L438.2,193.5L437.1,193.3L436.5,192.5L436.5,192.1L435.7,191.6L435.5,191L435.1,188.9L435.4,187.8L434.3,185.7L433,184.7L434.2,184.2L435.5,182.4L436.1,181L435.9,179.6L436.6,178.2L436.9,175.7L436.6,173.1L436.3,171.8L436.6,170.4L435.9,169.2L434.5,168L434.6,166.9L434.7,165.7L435.8,164.9L436.6,163.5L436.5,162.6L437.4,160.8L438.9,159.1L439.8,158.6L440.5,157.1L440.5,155.7L441.5,154L443.3,153L445,150.3L446.3,149.2L448.8,148.9L450.9,147.1L452.3,146.4L454.5,144.2L453.8,140.9L454.8,138.6L455.2,137.2L456.9,135.4L459.6,134.2L461.6,133.1L463.3,130.3L464.2,128.7L466.1,128.7L467.8,129.8L470.3,129.6L473.1,130.2L474.2,130.2L476.8,128.8L479.7,128.3L481.3,127.2L483.9,126.4L488.4,125.9L492.8,125.7L494.2,126.1L496.7,125L499.5,125L500.6,125.6L502.5,125.5L505.4,124.4L507.2,124.7L507.1,126.1L509.4,125.1L509.6,125.6L508.3,126.9L508.2,128.2L509.2,128.8L508.8,131.1L507.1,132.5L507.6,133.9L509,134L509.6,135.2L510.6,135.6L513.8,136.6L514.9,136.3L517.1,136.8L520.7,138L521.9,140.3L524.3,140.9L528.1,142L530.9,143.3L532.2,142.6L533.5,141.4L532.9,139.3L533.7,138L535.6,136.8L537.4,136.4L541.1,137L542,138.2L543,138.2L543.8,138.6L546.5,138.9L547.1,139.8L550.7,139.8L553.2,140.5L555.9,141.3L557.1,141.7L559.2,140.8L560.3,140.1L562.6,139.9L564.5,140.2L565.2,141.5L565.8,140.7L568,141.3L570.1,141.4L571.4,140.8L572.2,139.9L572,139.7L572.7,138.5L573.2,136.5L573.6,135.8L573.7,135.8L574.6,133.6L575.9,131.7L576,131.6L575.7,129.6L576.4,128.5L575.4,127.3L576.4,126.3L574.8,126.5L572.6,125.9L570.7,127.4L566.7,127.7L564.5,126.3L561.7,126.2L561,127.3L559.2,127.6L556.6,126.2L553.7,126.3L552.1,123.6L550.2,122.1L551.5,120L549.8,118.8L552.7,116.2L556.9,116.1L558,114.1L563.1,114.4L566.3,112.7L569.4,112L573.8,111.9L578.4,113.8L582.3,114.8L585.4,114.4L587.7,114.6L590.8,113.2L591.2,112.1L590.5,110.3L589,109.3L587.5,109L586.5,108.2L583.1,105.9L580.1,104.9L577.8,103.4L579.7,102.9L582,100.7L580.5,99.6L584.4,98.6L584.3,98L581.9,98.4L579.8,98.6L578,99.5L575.5,99.6L573.2,100.6L573.4,102.3L574.7,102.9L577.4,102.8L576.9,103.7L574,104.2L570.4,105.7L568.9,105.2L569.5,103.9L566.5,103.1L567,102.6L569.6,101.7L568.8,101.1L564.7,100.5L564.5,99.5L562,99.8L561,101.3L558.9,103.2L559,103.9L557.7,104.5L556.9,104.2L556.2,107.5L554.8,108.6L553.8,110.5L554.7,112L555,113L557.3,113.9L556.8,114.5L553.7,114.7L552.5,115.5L550.3,116.9L549.4,115.7L549.5,115.1L547.9,115.1L546.5,114.8L543.2,115.5L545.1,117L543.7,117.4L542.2,117.4L540.8,116.1L540.3,116.7L540.9,118.3L542.3,119.5L541.3,120.1L542.7,121.3L544.1,122.1L544.1,123.6L541.6,122.9L542.4,124.3L540.7,124.5L541.7,126.9L540,126.9L537.8,125.8L536.8,123.6L536.3,121.8L535.3,120.6L533.9,119.1L533.7,118.3L533.3,118.2L533.2,117.6L531.7,116.7L531.5,115.4L531.7,113.6L532.1,112.8L531.7,112.3L531.1,112.1L530.4,111.3L529.2,110.7L526.7,109.7L525.1,108.8L522.7,108L520.5,106L521,105.8L519.8,104.7L519.7,103.8L518,103.4L517.2,104.5L516.4,103.6L516.5,102.7L516.6,102.7L517.2,102.4L515,102L512.9,103L513,104.3L512.7,105.1L513.6,106.4L516.1,107.8L517.4,110L520.4,112.1L522.5,112.1L523.1,112.7L522.4,113.2L524.8,114.2L526.7,115L529,116.4L529.3,116.9L528.8,117.8L527.3,116.6L525,116.2L523.9,117.9L525.8,118.9L525.5,120.3L524.4,120.4L522.9,122.7L521.8,122.9L521.8,122.1L522.4,120.7L523,120.1L521.9,118.6L521.1,117.2L520,116.9L519.2,115.7L517.5,115.2L516.3,114.2L514.4,114L512.3,112.8L509.8,111.1L508,109.5L507.2,106.9L505.9,106.6L503.7,105.7L502.5,106.1L500.9,107.3L499.8,107.5L497.4,109L492.2,108.3L488.3,109.1L488,110.7L488.1,112.3L485.6,114.1L482.2,114.6L481.9,115.5L480.3,117L479.3,119.2L480.3,120.7L478.8,121.9L478.2,123.6L476.2,124.2L474.3,126.2L470.9,126.3L468.3,126.2L466.7,127.1L465.7,128.2L464.4,127.9L463.4,127L462.6,125.5L460.1,125.1L459.1,125.8L457.6,125.4L456.3,125.7L456.7,123.6L456.4,122L455.2,121.7L454.6,120.7L454.8,119L455.9,118L456.1,116.9L456.6,115.3L456.6,114.2L456,113.2L455.9,112.3L456,110.4L455,109.3L458.7,107.3L462,107.8L465.6,107.8L468.4,108.3L470.6,108.1L474.9,108.2L476.3,106.6L476.8,101.3L474.1,98.5L472.1,97.2L468,96.1L467.8,94.2L471.2,93.6L475.7,94.3L474.8,91.3L477.4,92.4L483.6,90.3L484.4,88.1L486.7,87.6L488.8,87.1L490.2,86.4L492.5,82.4L496.2,81.3L498.4,81.4L498.9,80.8L501.2,80.7L501.7,81.3L503.5,80L502.9,79L502.7,77.4L501.7,76L501.6,73.2L502,72.5L502.8,71.7L505.1,71.5L506.1,70.8L508.2,70.1L508.1,71.4L507.3,72.3L507.7,73L509.1,73.4L508.4,74.5L507.7,74.2L505.7,76.1L506.5,77.4L506.5,78.4L509.2,79L509.2,80L511.9,79.5L513.4,78.8L516.4,79.8L517.7,80.7L519.5,79.9L523.6,78.6L527,77.7L529.7,78.2L529.9,78.8L532.4,78.9L533,77.7L536.7,76.8L536.1,74.6L536.2,72.6L537.6,70.9L540.1,70L542.2,72L544.3,71.9L544.8,69.9L545.1,68.3L544.2,68.7L542.5,67.7L542.2,66.2L545.6,65.4L549,65L551.9,65.5L554.6,65.4L557.6,63.9L554.9,62.7L550,62.9L545.3,63.9L541,64.4L539.4,63L536.9,62.1L537.5,59.5L536.2,57.1L537.4,55.5L539.8,53.8L545.9,50.9L547.7,50.4L547.5,49.2L543.7,48L539.2,48.7L536.6,50.6L537,52.2L532.7,54.4L527.6,56.7L525.7,60.4L527.6,62.3L530.1,63.8L527.7,66.8L524.9,67.4L523.9,71.9L522.3,74.4L519.1,74.1L517.6,76.3L514.5,76.4L513.7,73.9L511.4,70.8L509.4,67.1L507.6,65.4L502.4,68.5L498.8,69.1L495.1,67.8L494.2,64.9L493.3,58.7L495.8,57L502.8,54.8L508.1,52L513,48.3L519.4,43.2L523.8,41.2L531.2,37.8L537,36.7L541.4,36.8L545.5,34.6L550.3,34.7L555.1,34.2L563.4,36.1L560,36.8L562.9,38.5L565.7,37.6L570.1,39.2L577.4,39.8L587.4,42.9L589.5,44.1L589.7,45.9L586.7,47.3L582.4,48L570.4,46L568.5,46.3L572.8,48.3L573.2,52.2L576.6,53L578.7,53.7L579,52.4L577.4,51.3L579.1,50.3L585.6,51.9L587.8,51.3L586,49.3L592.2,46.7L594.7,46.9L597.2,47.8L598.8,46L596.5,44.4L597.8,42.8L595.9,41.1L603.3,42L604.9,43.5L601.5,43.8L601.5,45.3L603.6,46.2L607.7,45.6L608.4,43.9L613.9,42.7L623.2,40.4L625.3,40.5L622.6,42.1L625.9,42.4L627.8,41.5L632.8,41.4L636.8,40.3L639.8,41.9L642.9,40.2L640.1,38.6L641.5,37.7L649.3,38.5L653,39.4L662.7,42.4L664.5,41L661.8,39.6L661.7,39.1L658.5,38.8L659.4,37.5L657.9,35.4L657.9,34.6L662.8,32.2L664.5,29.8L666.5,29.2L673.6,29.9L674.1,31.4L671.6,33.6L673.3,34.4L674.1,36.3L673.5,39.9L676.4,41.6L675.3,43.4L670.1,47.2L673.1,47.5L674.2,46.6L677.1,45.9L677.8,44.6L680.1,43.3L678.6,41.8L679.8,40L676.9,39.8L676.3,38.3L678.4,35.7L674.9,33.5L679.7,31.7L679.1,29.8L680.4,29.7L681.8,31.2L680.8,33.8L683.6,34.3L682.4,32.3L686.9,31.3L692.4,31.1L697.3,32.7L695,30.4L694.7,27.6L699.3,27.1L705.7,27.2L711.5,26.8L709.4,25.4L712.4,23.7L715.5,23.6L720.7,22.3L727.7,21.9L728.6,21.2L735.6,21L737.8,21.6L743.8,20.1L748.7,20.2L749.4,19L752,17.9L758.3,16.8L762.8,17.7L759.2,18.3L765.3,18.7ZM611,113.9L612.3,115.8L613.6,115.9L614.4,116.7L612.2,116.9L611.7,118.9L611.3,119.9L610.3,120.5L610.4,121.8L611.2,123.8L613.7,124.3L615.6,125.7L619.4,126.1L623.5,125.4L623.8,124.8L623.3,122.9L623.7,120.1L621.6,119.2L622.3,117.4L620.5,117.3L621.1,115L623.6,115.7L626,114.8L624,113.2L623.3,111.7L621.1,112.4L620.8,114.3L620,112.6L619.9,111.9L620.5,110.8L620,109.9L616.9,109L615.7,106.6L614.2,105.9L614.1,105L616.7,105.3L616.8,103.4L619.1,102.9L621.4,103.3L621.9,100.7L621.4,99.1L618.8,99.2L616.5,98.5L613.4,99.7L610.9,100.3L609.7,101.9L607.1,102.3L604.5,105.1L606.9,107.6L606.6,109.4L609.6,112.5L611,113.9ZM229.8,17.3L228.5,17.4L223.5,17.2L222.8,16.4L228.2,16.5L230.1,17L229.8,17.3ZM186.2,16.8L181.2,17.6L177.2,16.7L179.4,15.9L183.3,15.6L187.1,16L186.2,16.8ZM545.9,16.4L540,17.5L535.3,16.9L537.1,16.2L535.5,15.3L541,14.8L542.1,15.8L545.9,16.4ZM187.6,14.4L184.3,14.9L179.9,14.9L179.9,14.5L182.7,13.7L184.1,13.9L187.6,14.4ZM224.5,15.8L220.5,16.4L218.3,15.8L217.2,14.8L217,13.7L220.4,13.8L222,14L225.2,14.9L224.5,15.8ZM213.2,15.1L214.2,16.2L209.9,16L205.5,15.1L199.5,15L202.1,14.2L198.9,13.6L198.7,12.5L203.9,12.9L211.1,13.9L213.2,15.1ZM760.2,15.2L745.2,16.2L750,12.7L752.2,12.4L754.2,12.6L761,14.1L760.2,15.2ZM528.7,11.5L537.5,13.5L530.7,14.5L529.3,16.5L526.9,17L525.6,19.2L522.4,19.3L516.7,17.7L519.1,16.7L515.1,15.9L509.9,13.7L507.9,11.6L515.1,10.6L516.6,11.6L520.4,11.5L521.4,10.6L525.3,10.5L528.7,11.5ZM547.9,9.6L553.1,10.5L549.1,12L541.4,12.3L533.5,11.8L533.1,11.1L529.2,11L526.3,9.8L534.5,9.1L538.4,9.7L541.1,8.9L547.9,9.6ZM616.4,9.2L612.8,9.6L610.4,9.8L610,10.2L606.9,10.6L604,10L605.5,9.2L599.6,9.1L604.8,8.6L608.8,8.6L609.4,9.3L610.9,8.7L613.4,8.2L617.4,8.8L616.4,9.2ZM746.5,13.7L740.7,14L733.3,13.2L728.8,12.2L726.8,10.3L723.1,9.8L730.1,7.9L735.8,7.3L741,8.7L747.2,11.3L746.5,13.7ZM247.9,11.6L251.2,12.4L247.5,13.2L242.6,15.2L237.9,15.4L232.3,15.1L229.5,14L229.5,13L231.6,12.3L226.7,12.3L223.8,11.5L222.1,10.2L224,9.1L225.8,8.2L228.5,8.1L227.4,7.5L233.6,7.3L237,8.7L241.5,9.3L245.8,9.8L247.9,11.6ZM297.3,2.4L304.5,2.6L310.2,2.9L315.1,3.7L314.9,4.4L308.4,5.5L302,6.1L299.6,6.7L305.4,6.6L299.1,8.3L294.7,9L290.2,11.2L284.7,11.6L283,12.2L274.9,12.5L278.6,12.8L276.7,13.3L279,14.6L276.4,15.5L272.3,16.3L271,17.3L267.3,18.1L267.7,18.7L272.2,18.6L272.3,19.3L265.2,20.9L258.2,20.1L250.4,20.5L246.4,20.2L241.4,20.1L241,18.8L246,18.2L244.6,16.3L246.3,16.1L253.4,17.2L249.8,15.5L245.4,15L247.6,14L252.3,13.3L253.1,12.4L249.3,11.4L248.2,10L255.5,10.1L257.6,10.4L261.7,9.4L255.7,9.1L246.4,9.3L241.7,8.4L239.5,7.3L236.4,6.5L235.8,5.6L239.7,5.1L242.8,5L248.1,4.6L252,3.6L255.3,3.7L258.2,4.5L260.2,3L263.7,2.6L268.5,2.3L276.7,2.2L278.1,2.5L285.8,2L291.6,2.2L297.3,2.4ZM407.7,1.3L424.4,3.4L419.5,4.4L409.3,4.5L394.9,4.8L396.3,5.3L405.7,5L413.7,5.9L418.9,5.1L421.1,6L418.2,7.6L425,6.6L438,5.6L445.9,6.1L447.4,7.2L436.6,9.1L435.1,9.7L426.5,10.2L432.7,10.3L429.6,12.3L427.5,14L427.5,17L430.7,18.7L426.6,18.8L422.2,19.7L427.1,21.1L427.7,23.3L424.9,23.6L428.3,25.9L422.4,26.1L425.5,27.2L424.6,28.1L420.9,28.5L417.2,28.5L420.5,30.3L420.5,31.5L415.3,30.4L413.9,31.1L417.5,31.8L421,33.4L422,35.6L417.2,36.1L415.2,35.1L411.9,33.5L412.8,35.3L409.7,36.7L416.7,36.8L420.4,37L413.3,39.3L406,41.4L398.2,42.3L395.3,42.3L392.5,43.4L388.8,46.2L383.1,48.1L381.2,48.2L377.7,48.8L373.8,49.4L371.5,51.1L371.5,53L370.2,54.7L365.8,56.9L366.9,58.9L365.7,61.1L364.3,63.7L360.6,63.9L356.6,61.7L351.3,61.7L348.7,60.3L346.9,57.6L342.3,54.3L341,52.6L340.6,50.2L336.9,47.7L337.9,45.8L336.1,44.8L338.7,41.7L342.7,40.7L343.8,39.6L344.3,37.5L341.3,38.5L339.8,38.9L337.4,39.2L334.2,38.4L334,36.6L335,35.1L337.5,35.1L343,35.8L338.4,34.1L336,33.2L333.3,33.6L331.1,32.9L334.1,30.4L332.5,29.4L330.3,27.6L327.1,24.8L323.7,23.7L323.8,22.6L316.6,21.1L311,20.9L303.8,21L297.3,21.2L294.2,20.3L289.6,18.6L296.6,17.8L302,17.7L290.6,17L284.5,15.9L284.9,14.8L295,13.6L304.8,12.3L305.8,11.3L298.6,10.4L300.9,9.3L310.2,7.4L314,7.1L312.9,5.9L319.2,5.2L327.4,4.8L335.6,4.8L338.6,5.6L345.6,4.2L352,5.2L355.7,5.4L361.3,6.2L354.9,4.8L355.3,3.7L364.2,2.1L373.6,2.2L377,1.2L386.4,0.9L407.7,1.3Z" fill="#22242d" stroke="#3a3c48" stroke-width=".8" stroke-linejoin="round"/>
+<g><title>Marker retained from the dossier template; not a precise location for Toss infrastructure</title><circle cx="753.7" cy="208.0" r="18" fill="#60a5fa" opacity=".15"/><circle cx="753.7" cy="208.0" r="12" fill="#dbeafe" stroke="#0b0c10" stroke-width="2"/><text x="753.7" y="212.0" text-anchor="middle">1</text></g>
+</svg>
+<ul class="vp-geo-list"><li><span class="vp-geo-num">1</span><div><strong>AS131093 Viva Republica</strong><span>Main-site address announced by Viva Republica's own network · routing attribution</span></div></li><li><span class="vp-geo-num vp-global">◎</span><div><strong>DigiCert</strong><span>Certificate issuer observed on the main site</span></div></li><li><span class="vp-geo-num vp-global">◎</span><div><strong>Cloud email-security gateway</strong><span>Mail exchangers point to FireEye cloud email hosts</span></div></li><li><span class="vp-geo-num vp-global">◎</span><div><strong>AWS Route 53</strong><span>Authoritative DNS for the main domain</span></div></li></ul>
+<p class="vp-note">28 Dec 2026, 10:16 EET (08:16 UTC) · ASN attribution is not a statement of physical server location. The map marker is inherited from the dossier template and is not a precise geolocation of Toss infrastructure.</p>
+</div>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table"><thead><tr><th>Function</th><th>Observed provider</th><th>Source</th></tr></thead><tbody>
+<tr><td><strong>Email</strong></td><td>MX hosts point to FireEye cloud email security. SPF includes Outlook, Google, FireEye cloud, Amazon SES, Mailgun and Stibee, plus listed IP addresses.</td><td>DNS MX/TXT</td></tr>
+<tr><td><strong>DMARC reporting</strong></td><td>Aggregate reports are addressed to a Toss mailbox.</td><td>DNS TXT (DMARC)</td></tr>
+<tr><td><strong>DNS</strong></td><td>Four AWS Route 53 nameservers.</td><td>DNS NS</td></tr>
+<tr><td><strong>Hosting</strong></td><td>AS131093 Viva Republica for the observed main-site address. RPKI status unknown.</td><td>DNS A; RIPEstat</td></tr>
+<tr><td><strong>Incident provider</strong></td><td>Toss said a security-solution company it uses was breached. Chosunbiz named that provider as Nightfall. This is incident reporting, not a DNS observation.</td><td>Toss notice; Chosunbiz</td></tr>
+<tr><td><strong>Service associations</strong></td><td>TXT verification tokens associated with Microsoft, Zoom, Apple, Atlassian, Facebook, Figma, GitBook, GitKraken, Google, Linear, Miro, Notion, OpenAI, Pardot, Slack, TeamViewer, TikTok and Zapier.</td><td>DNS TXT</td></tr>
+</tbody></table></div>
+<h3>Observed Exposure History</h3>
+<p>RDAP for <code>toss.im</code> was not available from the RDAP services queried, so a registration date for the main domain is not recorded here. Verisign RDAP shows <code>toss-im.com</code> registered on 6 October 2026, and <code>tossbank.com</code> registered on 8 March 2015. These registration dates are not exposure dates. No earlier Toss exposure is recorded in this dossier.</p>
+</section>
+
+<section id="standards-risk" class="live-section ix">
+<h2>Standards Mapping &amp; Risk Modelling</h2>
+<h3>Risk Heat Map</h3>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th>Issue</th><th>Likelihood</th><th>Business impact</th><th>Estimated effort</th><th>Frameworks</th></tr></thead><tbody>
+<tr><td>DMARC monitor-only on the main domain</td><td>High</td><td>Forged mail using the brand is not instructed to be quarantined or rejected, while affected staff are warned about phishing</td><td>1 week</td><td>MITRE T1566 · NIST CSF 2.0 PR.DS · CIS 9.5 · OWASP ASVS</td></tr>
+<tr><td>DNSSEC not signed</td><td>Medium</td><td>DNS answers lack DNSSEC authenticity</td><td>1 week</td><td>MITRE T1584.001 · NIST CSF 2.0 PR.DS · CIS 4</td></tr>
+<tr><td>No HSTS header on the main-site response</td><td>Medium</td><td>Browsers are not told to stay on HTTPS</td><td>1 week</td><td>MITRE T1557 · NIST CSF 2.0 PR.DS · OWASP ASVS</td></tr>
+<tr><td>No CAA records</td><td>Medium</td><td>Certificate issuance is not restricted to named authorities</td><td>1 day</td><td>MITRE T1587.003 · CIS 4</td></tr>
+<tr><td>Similar names on other DNS</td><td>Medium</td><td>Impersonation lures using similar names</td><td>1 week</td><td>MITRE T1583.001 · NIST CSF 2.0 ID.AM · CIS 1</td></tr>
+<tr><td>No MTA-STS, TLS-RPT or BIMI</td><td>Low</td><td>Less visibility and enforcement of mail transport security</td><td>1 week</td><td>MITRE T1557 · NIST CSF 2.0 PR.DS · CIS 9</td></tr>
+<tr><td>No Content-Security-Policy; locale cookie without Secure or HttpOnly</td><td>Low</td><td>Injected script would have fewer browser restrictions if a separate flaw existed</td><td>1 week</td><td>MITRE T1059.007 · OWASP Top 10 · OWASP ASVS</td></tr>
+<tr><td>No security.txt</td><td>Low</td><td>Researchers lack a standard published security contact</td><td>1 day</td><td>NIST CSF 2.0 GV.OC · CIS 17</td></tr>
+</tbody></table></div>
+<h3>Framework alignment</h3>
+<p>Each issue is a configuration or policy observation, so CVSS is N/A (policy/config). Mapping uses MITRE ATT&amp;CK, NIST CSF 2.0, CIS Controls v8 and OWASP where the control is externally observable. Alignment is descriptive and is not a compliance assessment.</p>
+</section>
+
+<section id="update-log" class="live-section">
+<h2>9. Live Update Log</h2>
+<p><strong>28 Dec 2026, 10:35 EET (08:35 UTC) · Live Dossier Opened · SolWhale Score 55 / 100</strong></p>
+<p>Opened the Toss live investigation from the Toss notice of 27 December 2026 and coverage from Chosunbiz, KBS and The Kyunghyang Shinmun, with DNS and email-authentication checks, RDAP, RIPEstat routing and RPKI, Certificate Transparency counts, lookalike checks, and single low-rate HTTPS, HTTP and TLS connections. Baseline score: 55 / 100 · Moderate Hardening · Grade D.</p>
+</section>
+
+<section id="intelligence-platform" class="live-section ix">
+<p class="ix-eyebrow">An AI-powered External Attack Surface Intelligence Platform</p>
+<h2>Intelligence for every level of decision</h2>
+<p class="live-intro">SolWhale Labs brings externally observable telemetry, attributed incident reporting and defensive guidance into one intelligence platform.</p>
+<div class="ix-grid-3"><article class="ix-card ix-tier"><span class="ix-num">01</span><h3>Briefing Dossier</h3><p>High-level observations and the overall SolWhale Score, with the main business risks and priorities.</p></article><article class="ix-card ix-tier"><span class="ix-num">02</span><h3>Professional Dossier</h3><p>Detailed evidence logs, historical tracking and a prioritized remediation playbook for security teams.</p></article><article class="ix-card ix-tier"><span class="ix-num">03</span><h3>Enterprise Monitoring</h3><p>Continuous monitoring, alerts and historical posture dashboards for organizations tracking their external attack surface.</p></article></div>
+<div class="ix-actions"><a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Dossier%20Correction%20or%20Re-check">Contact hello@solwhalelabs.com</a><a class="live-btn" href="/reports/methodology/">Methodology &amp; Scoring</a></div>
+<p class="ix-center-note">Organizations can request corrections, provide an official update, ask for a re-check or discuss deeper engagement.</p>
+</section>
+
+<section id="help" class="live-cta" aria-labelledby="help-title">
+<h2 id="help-title">Need help protecting your organization?</h2>
+<p>If your company wants to uncover exposed domains, email-spoofing gaps, certificate mistakes, or web-hardening weaknesses before an incident hits, reach out to SolWhale Labs. We run passive external checks and help teams close real attack paths cleanly. Affected organizations are also invited to send official corrections or additional context to <a href="mailto:hello@solwhalelabs.com?subject=Report%20Correction%20or%20Context">hello@solwhalelabs.com</a>.</p>
+<div class="live-cta-actions">
+<a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Organization%20Security%20Help">Email hello@solwhalelabs.com</a>
+<a class="live-btn" href="https://solwhalelabs.com/">Visit solwhalelabs.com</a>
+<a class="live-btn" href="https://x.com/solwhalelabs" rel="noopener noreferrer">@solwhalelabs on X</a>
+</div>
+</section>
+</main>
+<footer class="sw-footer">
+<p>© 2026 SolWhale Labs.</p>
+</footer>
+<script src="/assets/reports-enterprise.js?v=1" defer></script>
+<script src="/assets/sw-register.js?v=1" defer></script>
+<script src="/assets/reports-intelligence.js?v=20261228a" defer></script>
+</body>
+</html>

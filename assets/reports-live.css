@@ -131,7 +131,7 @@
  .posture-pill{margin:10px 0 0}
 }
 
-.posture-w36{width:36%}.posture-w48{width:48%}.posture-w52{width:52%}.posture-w56{width:56%}.posture-w64{width:64%}.posture-w68{width:68%}.posture-w72{width:72%}.posture-w76{width:76%}.posture-w80{width:80%}
+.posture-w36{width:36%}.posture-w48{width:48%}.posture-w52{width:52%}.posture-w55{width:55%}.posture-w56{width:56%}.posture-w64{width:64%}.posture-w68{width:68%}.posture-w72{width:72%}.posture-w76{width:76%}.posture-w80{width:80%}
 
 /* Enterprise report upgrades: Board Exec Summary, Interactive Charts, Severity/MITRE/CVSS/Effort badges, Proof Captures */
 .exec-card{margin:1.5rem 0;padding:1.35rem 1.5rem;border:1px solid rgba(147,197,253,.28);border-radius:16px;background:linear-gradient(180deg,rgba(20,28,44,.75),rgba(12,15,22,.92))}
