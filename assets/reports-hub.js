@@ -146,31 +146,6 @@
   });
   window.addEventListener('pageshow', function () { render(); });
 
-  var map = document.getElementById('investigation-map');
-  var toggle = document.getElementById('hub-map-toggle');
-  if (map && toggle) {
-    var mobile = window.matchMedia('(max-width: 767.98px)');
-    var mapOpen = window.location.hash === '#investigation-map';
-    var syncMap = function () {
-      map.classList.toggle('hub-map-open', mapOpen);
-      toggle.setAttribute('aria-expanded', String(!mobile.matches || mapOpen));
-      toggle.textContent = mapOpen ? 'Hide live map' : 'Show live map';
-    };
-    toggle.addEventListener('click', function () {
-      mapOpen = !mapOpen;
-      syncMap();
-    });
-    if (mobile.addEventListener) mobile.addEventListener('change', syncMap);
-    else if (mobile.addListener) mobile.addListener(syncMap);
-    window.addEventListener('hashchange', function () {
-      if (window.location.hash === '#investigation-map') {
-        mapOpen = true;
-        syncMap();
-      }
-    });
-    syncMap();
-  }
-
   var pricingLink = document.querySelector('[data-hub-pricing]');
   if (pricingLink) {
     pricingLink.addEventListener('click', function (event) {
