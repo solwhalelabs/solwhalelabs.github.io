@@ -1,5 +1,19 @@
 [
   {
+    "id": "dicker-data-2026-12-28",
+    "org": "Dicker Data",
+    "city": "Sydney",
+    "country": "Australia",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "score": 69,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T00:06:00+02:00",
+    "url": "/reports/dicker-data-2026-12-28/",
+    "summary": "Stolen credentials and delegated CSP admin access reached partner Microsoft tenancies — main domains not DNSSEC signed & no CAA."
+  },
+  {
     "id": "usps-2026-12-28",
     "org": "USPS",
     "city": "Washington, D.C.",
