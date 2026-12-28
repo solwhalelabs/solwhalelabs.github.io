@@ -1,0 +1,136 @@
+<!doctype html>
+<!-- Copyright (c) 2026 SolWhale Labs. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self'; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="Copyright 2026 SolWhale Labs. All rights reserved.">
+<title>Methodology &amp; Scoring | SolWhale Labs</title>
+<meta name="description" content="How SolWhale Labs collects passive external telemetry, calculates the SolWhale Score, and handles corrections and re-checks.">
+<link rel="canonical" href="https://solwhalelabs.com/reports/methodology/">
+<meta name="theme-color" content="#0a0b0f">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Methodology &amp; Scoring | SolWhale Labs">
+<meta property="og:description" content="How SolWhale Labs collects passive external telemetry, calculates the SolWhale Score, and handles corrections and re-checks.">
+<meta property="og:url" content="https://solwhalelabs.com/reports/methodology/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/bank-of-cyprus-incident-20261228.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:alt" content="Cyber incident report — Bank of Cyprus. Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/bank-of-cyprus-incident-20261228.png">
+<meta name="twitter:image:alt" content="Cyber incident report — Bank of Cyprus. Blue 3D glass shield by SolWhale Labs.">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:title" content="Methodology &amp; Scoring | SolWhale Labs">
+<meta name="twitter:description" content="How SolWhale Labs collects passive external telemetry, calculates the SolWhale Score, and handles corrections and re-checks.">
+<link rel="icon" href="/favicon.png" type="image/png" sizes="32x32">
+<link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/overhaul.css?v=2">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228f">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebPage", "name": "Methodology & Scoring", "url": "https://solwhalelabs.com/reports/methodology/", "description": "How SolWhale Labs collects passive external telemetry, calculates the SolWhale Score, and handles corrections and re-checks.", "publisher": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/"}}</script>
+<link rel="stylesheet" href="/assets/reports-intelligence.css?v=20261228a">
+</head>
+<body>
+<a class="sw-skip" href="#main">Skip to content</a>
+<header class="sw-header">
+<a class="sw-brand" href="/"><svg viewBox="0 0 32 32" width="24" height="24" aria-hidden="true"><path d="M16 3 6 7v8c0 6.5 4.2 11.7 10 13.8 5.8-2.1 10-7.3 10-13.8V7L16 3z" fill="none" stroke="#ffffff" stroke-width="1.75" stroke-linejoin="round"/><path d="M10.5 18.2c2.2-1.8 4.2-1.8 6 0 1.6 1.5 3.3 1.5 5 0" fill="none" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round"/></svg><span>SolWhale</span></a>
+<nav class="sw-nav" aria-label="Main"><a href="/app/">Android</a><a href="/browser/">Browser</a><a href="/reports/">Reports</a><a href="/services/">Services</a></nav>
+</header>
+<main id="main" class="sw-main sw-test">
+<section class="sw-hero live-hero" aria-labelledby="method-title">
+<p><span class="ix-pill">An AI-powered External Attack Surface Intelligence Platform</span></p>
+<h1 id="method-title">Methodology &amp; Scoring</h1>
+<p class="sw-hero-sub">How SolWhale Labs collects evidence, calculates the SolWhale Score, and corrects its dossiers.</p>
+</section>
+<nav class="live-nav ix-method-nav" aria-label="Methodology contents">
+<a href="#sources">Data sources</a><a href="#boundaries">Legal boundaries</a><a href="#scoring">Scoring</a><a href="#confidence">Confidence</a><a href="#limitations">Limitations</a><a href="#corrections">Corrections</a>
+</nav>
+<section id="sources" class="live-section ix"><h2>Passive Data Sources</h2>
+<p class="live-intro">We use only externally observable information and attributed reporting. Each dossier records the source and collection time of its observations in UTC and Eastern European Time (EET).</p><div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Source</th><th scope="col">What we collect</th><th scope="col">What it tells us</th></tr></thead><tbody><tr><td><strong>DNS records</strong></td><td>A, AAAA, CNAME, MX, NS, SOA, TXT and CAA records, including SPF, DKIM selectors, DMARC, MTA-STS, TLS-RPT, BIMI and DNSSEC (DS/DNSKEY).</td><td>Email authentication, DNS hosting, mail providers and domain delegation.</td></tr><tr><td><strong>TLS handshakes</strong></td><td>Standard TLS connections to openly reachable websites, recording protocol, certificate issuer, validity and chain status.</td><td>Transport encryption and certificate configuration.</td></tr><tr><td><strong>Certificate Transparency</strong></td><td>Certificate logs retrieved through services such as crt.sh and CertSpotter, reported mainly as aggregate counts.</td><td>Certificate issuance and the breadth of named infrastructure.</td></tr><tr><td><strong>HTTPS response headers</strong></td><td>A single standard HTTPS request to each selected page, reviewing security headers and cookie attributes without recording cookie values. Standard disclosure files, such as security.txt and MTA-STS policies, may also be read.</td><td>Browser protections and session-cookie settings.</td></tr><tr><td><strong>RDAP, ASN and BGP</strong></td><td>Registration and routing metadata from RDAP/WHOIS and RIPEstat, including autonomous systems and RPKI status.</td><td>Network and cloud attribution and routing resilience.</td></tr><tr><td><strong>Official and news disclosures</strong></td><td>Statements from affected organizations, regulators and established news outlets, attributed to their source.</td><td>Incident context, kept separate from our own technical observations.</td></tr></tbody></table></div>
+</section>
+<section id="boundaries" class="live-section ix"><h2>Zero-Intrusion Legal &amp; Ethical Boundary</h2>
+
+<p class="live-intro">Our research uses strictly externally observable telemetry: zero active scanning or probing, zero authentication bypass, zero exploitation, and zero personal data collection.</p>
+<p>We conduct this work with regard to the UK Computer Misuse Act 1990, the US Computer Fraud and Abuse Act (CFAA), the EU NIS2 Directive, and the EU and UK GDPR. We do not attempt to access restricted systems, test credentials, run port or vulnerability scans, or collect customer records. Cookie checks record attribute names and settings only.</p>
+<h3>What we never publish</h3>
+<ul>
+<li>Live administration panels, VPN endpoints or management interfaces.</li>
+<li>Sensitive subdomains during active incidents; these are summarized only as category counts.</li>
+<li>Exploit code or proof-of-concept attacks.</li>
+<li>Unattributed breach claims.</li>
+</ul>
+<p>An externally observed configuration gap is not treated as evidence of an incident’s cause. Parked or similar domains held by third parties are not described as malicious without evidence.</p>
+
+</section>
+<section id="scoring" class="live-section ix"><h2>Scoring Methodology (0–100)</h2>
+
+<p class="live-intro">The <strong>SolWhale Score</strong> is SolWhale Labs’ Security Trust Score. It summarizes externally observable security posture on a scale from 0 to 100, where a higher score means more of the assessed controls were observed.</p>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Pillar</th><th scope="col">Maximum</th><th scope="col">Assessed controls</th></tr></thead><tbody><tr><td><strong>Email Auth &amp; Anti-Spoofing</strong></td><td>25</td><td>SPF, DKIM, DMARC and subdomain policies, MTA-STS, TLS-RPT and BIMI.</td></tr><tr><td><strong>DNS &amp; Routing Resilience</strong></td><td>25</td><td>DNSSEC, CAA, authoritative nameserver redundancy, and BGP routing with RPKI.</td></tr><tr><td><strong>Web, TLS &amp; Session Resistance</strong></td><td>25</td><td>TLS configuration, certificate validity, HTTPS security headers and observable cookie protections.</td></tr><tr><td><strong>Brand &amp; Lookalike Surface</strong></td><td>25</td><td>Protection of related and legacy domains, lookalike-domain exposure, certificate naming and standardized security disclosure contacts.</td></tr></tbody></table></div>
+<p><strong>SolWhale Score = Email Auth &amp; Anti-Spoofing + DNS &amp; Routing Resilience + Web, TLS &amp; Session Resistance + Brand &amp; Lookalike Surface.</strong> Each pillar ranges from 0 to 25.</p>
+<p>Weights are assigned by analysts according to the controls relevant to each organization and are itemized in the expandable scoring breakdown on every dossier. For each pillar, the points earned for observed strengths equal 25 minus the deductions recorded for gaps. The weights are not a single fixed checklist across all organizations, so readers should consult the individual breakdown when comparing dossiers. A failed or unavailable check is not, by itself, proof that a control is absent.</p>
+<h3>Grades and posture bands</h3>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">SolWhale Score</th><th scope="col">Grade</th><th scope="col">Posture band</th></tr></thead><tbody><tr><td>90–100</td><td><strong>A</strong></td><td>Extensive Hardening</td></tr><tr><td>80–89</td><td><strong>B</strong></td><td>Strong Hardening</td></tr><tr><td>70–79</td><td><strong>C</strong></td><td>Moderate Hardening</td></tr><tr><td>55–69</td><td><strong>D</strong></td><td>Moderate Hardening</td></tr><tr><td>0–54</td><td><strong>F</strong></td><td>Partial Hardening</td></tr></tbody></table></div>
+<p class="ix-small">The A–F scale was introduced on 28 December 2026 and applies to the existing scores without changing them. Grade E is not used. The existing posture-band labels are retained.</p>
+<h3>Severity, forecasts and benchmarks</h3>
+<p>Issues are rated Critical, High, Medium or Low according to their potential effect and the surrounding controls. CVSS is shown only where an applicable vulnerability supports it; otherwise the issue is marked as a configuration or policy observation. Threat forecasts, the defender prioritisation matrix and risk models are qualitative analyst assessments.</p>
+<p>Benchmarks compare a dossier with selected published standards, including NCSC guidance, NIST CSF 2.0, CIS Controls v8, OWASP ASVS, RFC 7489 and RFC 8461, and with the other SolWhale Labs dossiers. We do not calculate sector percentiles from this small, cross-sector cohort.</p>
+<h3>History and remediation</h3>
+<p>Score history contains only recorded measurements. A projected improvement is labeled as a projection and is not a measured score. Open dossiers are scheduled for hourly passive re-checks. When a later check confirms a fix, the dossier records the change and recalculates the affected pillar. Time to Fix measures the interval from first recorded observation to a confirmed fix. Response-to-Exposure measures the interval from first recorded observation to the organization’s first acknowledged response. Both remain at baseline until the necessary events are recorded.</p>
+
+</section>
+<section id="confidence" class="live-section ix"><h2>Confidence Levels &amp; Trust Indicators</h2>
+
+<h3>Confidence levels</h3>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Level</th><th scope="col">Definition</th></tr></thead><tbody><tr><td><strong>High Confidence</strong></td><td>The observation is direct and unambiguous, or an incident fact is clearly stated by an authoritative source.</td></tr><tr><td><strong>Medium Confidence</strong></td><td>The available evidence supports the assessment, but coverage is incomplete or some interpretation is required.</td></tr><tr><td><strong>Low Confidence</strong></td><td>The evidence is limited or indirect. The statement should be treated as provisional.</td></tr></tbody></table></div>
+<h3>Trust indicators</h3>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Indicator</th><th scope="col">Definition</th></tr></thead><tbody><tr><td><strong>Direct Telemetry</strong></td><td>An observation collected from DNS, TLS, HTTPS responses, routing metadata or Certificate Transparency logs.</td></tr><tr><td><strong>Analyst Inference</strong></td><td>An assessment of risk, business impact or priority derived from the recorded evidence.</td></tr><tr><td><strong>External Reporting</strong></td><td>An incident statement or fact attributed to an official source or a named news outlet.</td></tr></tbody></table></div>
+<p>Every issue includes an Evidence Panel with the collection timestamp, source, confidence, last checked time and reproducibility. Last Checked changes only when that observation is checked again.</p>
+
+</section>
+<section id="limitations" class="live-section ix"><h2>Scope &amp; Limitations</h2>
+
+<p class="live-intro">External passive telemetry is a snapshot. It cannot see an organization’s on-network security controls, WAF rules behind CDNs, undisclosed mitigations, or identity and access management.</p>
+<ul>
+<li>We review selected domains and websites, not every asset an organization operates.</li>
+<li>DNS, certificates and headers can differ by location and can change after collection.</li>
+<li>Responses received without signing in do not show how authentication, multi-factor authentication or sessions behave after sign-in.</li>
+<li>Checking common DKIM selectors cannot prove that an organization does not sign its email.</li>
+<li>Certificate Transparency results depend on the log service and the number of records returned.</li>
+<li>Provider names inferred from DNS or headers indicate an association, not the full nature of a commercial relationship.</li>
+<li>The SolWhale Score is not a certification, a measure of overall organizational security, or a determination of incident cause.</li>
+</ul>
+
+</section>
+<section id="corrections" class="live-section ix"><h2>Right of Reply, Corrections &amp; Re-Checks</h2>
+
+<p class="live-intro">Affected organizations and other readers can contact <a href="mailto:hello@solwhalelabs.com?subject=Dossier%20Correction%20or%20Re-check">hello@solwhalelabs.com</a>.</p>
+<ul>
+<li><strong>Official updates:</strong> send a statement or additional context, and identify the dossier it concerns.</li>
+<li><strong>Factual corrections:</strong> identify the statement, explain the error and include supporting information where possible.</li>
+<li><strong>Re-checks:</strong> tell us which controls have changed. We will repeat the relevant passive checks and update the score if the result differs.</li>
+</ul>
+<p>Accepted corrections and confirmed fixes are recorded in the dossier’s update log, and resolved issues are reflected in Remediation Progress. Please do not send passwords, personal data or other sensitive information.</p>
+
+</section>
+<section id="intelligence-platform" class="live-section ix">
+<p class="ix-eyebrow">An AI-powered External Attack Surface Intelligence Platform</p>
+<h2>Intelligence for every level of decision</h2>
+<p class="live-intro">SolWhale Labs brings externally observable telemetry, attributed incident reporting and defensive guidance into one intelligence platform.</p>
+<div class="ix-grid-3"><article class="ix-card ix-tier"><span class="ix-num">01</span><h3>Briefing Dossier</h3><p>High-level observations and the overall SolWhale Score, with the main business risks and priorities.</p></article><article class="ix-card ix-tier"><span class="ix-num">02</span><h3>Professional Dossier</h3><p>Detailed evidence logs, historical tracking and a prioritized remediation playbook for security teams.</p></article><article class="ix-card ix-tier"><span class="ix-num">03</span><h3>Enterprise Monitoring</h3><p>Continuous monitoring, alerts and historical posture dashboards for organizations tracking their external attack surface.</p></article></div>
+<div class="ix-actions"><a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Dossier%20Correction%20or%20Re-check">Contact hello@solwhalelabs.com</a><a class="live-btn" href="/reports/methodology/">Methodology &amp; Scoring</a></div>
+<p class="ix-center-note">Organizations can request corrections, provide an official update, ask for a re-check or discuss deeper engagement.</p>
+</section>
+</main>
+<footer class="sw-footer">
+<p>© 2026 SolWhale Labs.</p>
+</footer>
+<script src="/assets/sw-register.js?v=1" defer></script>
+</body>
+</html>

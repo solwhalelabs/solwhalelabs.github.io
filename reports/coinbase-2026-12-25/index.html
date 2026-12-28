@@ -38,6 +38,7 @@
 <meta property="article:published_time" content="2026-12-27T23:55:30Z">
 <meta property="article:modified_time" content="2026-12-28T00:01:06Z">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"NewsArticle","headline":"Coinbase $86M Christmas Exploit — Live Investigation (25 Dec 2026)","description":"Live investigation into the 25 Dec 2026 Coinbase $86M Christmas exploit: executive summary, interactive charts, MITRE ATT&CK mapping, captures, and fixes.","url":"https://solwhalelabs.com/reports/coinbase-2026-12-25/","mainEntityOfPage":{"@type":"WebPage","@id":"https://solwhalelabs.com/reports/coinbase-2026-12-25/"},"datePublished":"2026-12-27T23:55:30Z","dateModified":"2026-12-28T00:01:06Z","author":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/apple-touch-icon.png"}},"publisher":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/apple-touch-icon.png"}},"image":["https://solwhalelabs.com/apple-touch-icon.png"],"articleSection":"Cyberattack Investigations","keywords":["Coinbase Christmas exploit","Coinbase $86M hack Dec 2026","Coinbase exploit investigation"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Reports","item":"https://solwhalelabs.com/reports/"},{"@type":"ListItem","position":3,"name":"Coinbase $86M Christmas Exploit (25 Dec 2026)","item":"https://solwhalelabs.com/reports/coinbase-2026-12-25/"}]}]}</script>
+<link rel="stylesheet" href="/assets/reports-intelligence.css?v=20261228a">
 </head>
 <body>
 <a class="sw-skip" href="#main">Skip to content</a>
@@ -51,21 +52,79 @@
 <h1 id="report-title">Coinbase Live Investigation</h1>
 <p class="sw-hero-sub">Open threat-intelligence dossier on the 25 Dec 2026 Coinbase Christmas Day deposit-processing exploit (~$85.6M–$87.5M traced on-chain), examined with SolWhale Labs external security tools to benchmark internet-facing perimeter resilience, MITRE ATT&amp;CK exposure, and remaining hardening gaps.</p>
 <p class="live-meta">Target: <code>coinbase.com</code> · Sector: Cryptocurrency Exchange (US) · Official X: <code>@Coinbase</code> / <code>@CoinbaseSupport</code> · Last updated: <time datetime="2026-12-28T02:15:00+02:00">28 Dec 2026, 02:15 EET</time></p>
+<p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
+</section>
+
+<section id="continuous-monitoring" class="ix ix-monitor" aria-label="Continuous monitoring">
+<div class="ix-monitor-grid">
+<div><span>Continuous Monitoring</span><strong><span class="live-dot" aria-hidden="true"></span> Open investigation</strong></div>
+<div><span>Last Checked</span><strong>28 Dec 2026, 02:36:54 EET (00:36:54 UTC)</strong></div>
+<div><span>Cadence</span><strong>Hourly Passive Re-Check</strong></div>
+<div><span>Alert Status</span><strong>Baseline — no change alerts recorded</strong></div>
+</div>
+<p class="ix-small">Last Checked refers to the latest full set of baseline observations. A supplemental DNS check of the main domain’s mail and nameserver records ran on 28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC). <a href="#configuration-log">Configuration Change Log</a></p>
+</section>
+<section id="one-minute-summary" class="live-section ix"><p class="ix-eyebrow">Board and leadership brief</p><h2>1-Minute Executive Summary</h2>
+<div class="ix-tabs" data-tabs><div class="ix-tablist" role="tablist" aria-label="Analysis level" hidden><button type="button" role="tab" id="layers-tab-0" aria-controls="layers-panel-0" aria-selected="true" tabindex="0">Executive Summary</button><button type="button" role="tab" id="layers-tab-1" aria-controls="layers-panel-1" aria-selected="false" tabindex="-1">Technical Summary</button><button type="button" role="tab" id="layers-tab-2" aria-controls="layers-panel-2" aria-selected="false" tabindex="-1">Plain-English Explanation</button></div><div class="ix-tabpanel" id="layers-panel-0" role="tabpanel" aria-labelledby="layers-tab-0"><div class="ix-card"><h3>Executive Summary</h3>
+<p class="ix-lead">Coinbase has a SolWhale Score of <strong>72 / 100</strong>, grade <strong>C</strong>. The primary coinbase.com domain does not use DNSSEC. Brand-adjacent coinbase.cloud is parked by a third party, and coinbase.net has neither SPF nor DMARC.</p>
+<div class="ix-grid-2">
+<div><h4>Business impact</h4><p>Following a widely reported loss of corporate funds, customers may encounter messages that imitate Coinbase. The main domain’s strict email authentication limits direct spoofing, but it does not cover other domains.</p></div>
+<div><h4>Top 3 priorities</h4><ol class="ix-priorities"><li><strong>Enable DNSSEC on coinbase.com and add CAA records to base.org.</strong> <span>High · 1 day</span></li><li><strong>Monitor coinbase.cloud and assess email protections for coinbase.net if Coinbase controls it.</strong> <span>Medium · 1 week</span></li><li><strong>Add CSP and framing protection to status.coinbase.com.</strong> <span>Medium · 2 hours</span></li></ol></div>
+</div></div></div><div class="ix-tabpanel" id="layers-panel-1" role="tabpanel" aria-labelledby="layers-tab-1"><div class="ix-card"><h3>Technical Summary</h3>
+<p>Four pillars, each scored out of 25: Email Authentication <strong>17</strong>, DNS &amp; Routing <strong>19</strong>, Web &amp; TLS Hardening <strong>20</strong>, and Brand &amp; Lookalike Protection <strong>16</strong>. The risk register tracks 7 issues.</p>
+<ul><li><strong>DNSSEC off on coinbase.com; no CAA on base.org</strong> — High. DNS CAA, DS/DNSKEY.</li><li><strong>Brand-adjacent domains</strong> — Medium. DNS NS/TXT; domain records.</li><li><strong>Missing status-page browser protections</strong> — Medium. HTTPS Response Headers.</li><li><strong>No MTA-STS, TLS-RPT or BIMI</strong> — Medium. DNS TXT (MTA-STS/TLS-RPT/BIMI).</li><li><strong>Weaker HSTS and CSP on Base</strong> — Medium. HTTPS Response Headers.</li></ul>
+<p><a href="#risk-register">Review every issue and its evidence</a></p></div></div><div class="ix-tabpanel" id="layers-panel-2" role="tabpanel" aria-labelledby="layers-tab-2"><div class="ix-card"><h3>Plain-English Explanation</h3><p class="ix-lead">Coinbase’s main website and email have strong protections. A few related web addresses are less protected, which could help someone pretend to be Coinbase. Check the full web address before signing in, and never share recovery codes.</p>
+<p>This review looks only at information that can be observed from outside the organization. It does not establish what caused the reported incident.</p></div></div></div><div class="ix-incident"><span class="ix-tag">External Reporting</span><span class="ix-tag">High Confidence</span><p>Coinbase said a deposit-processing bug was exploited and patched, and that customer funds and customer accounts were unaffected.</p><p class="ix-small">Source: Coinbase statements, reported by BleepingComputer, Reuters and The Block · Reported 26 Dec 2026, 17:32 EET (15:32 UTC). <a href="#what-we-know">Incident context</a></p></div>
+<details class="ix-details"><summary>Prioritised Remediation Plan — ordered by risk reduction</summary>
+<p class="ix-small">Ordered by recorded severity, then by the existing priority order. Potential score changes reflect the deductions itemized in this dossier and apply only after a re-check confirms the fix.</p>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">#</th><th scope="col">Action</th><th scope="col">Severity</th><th scope="col">Effort</th><th scope="col">Potential score change</th></tr></thead><tbody><tr><td>1</td><td><a href="#issue-1">DNSSEC off on coinbase.com; no CAA on base.org</a><div class="ix-small">Enable DNSSEC on coinbase.com and add CAA records to base.org.</div></td><td><span class="ix-rate ix-high">High</span></td><td>1 day</td><td>DNS &amp; Routing: up to +6</td></tr><tr><td>2</td><td><a href="#issue-2">Brand-adjacent domains</a><div class="ix-small">Monitor coinbase.cloud and assess email protections for coinbase.net if Coinbase controls it.</div></td><td><span class="ix-rate ix-medium">Medium</span></td><td>1 week</td><td>Email: up to +1; Brand: up to +3</td></tr><tr><td>3</td><td><a href="#issue-3">Missing status-page browser protections</a><div class="ix-small">Add CSP and framing protection to status.coinbase.com.</div></td><td><span class="ix-rate ix-medium">Medium</span></td><td>2 hours</td><td>Web &amp; TLS: up to +2</td></tr><tr><td>4</td><td><a href="#issue-4">No MTA-STS, TLS-RPT or BIMI</a><div class="ix-small">Add explicit MTA-STS and TLS-RPT records and consider BIMI.</div></td><td><span class="ix-rate ix-medium">Medium</span></td><td>2 hours</td><td>Email: up to +7</td></tr><tr><td>5</td><td><a href="#issue-5">Weaker HSTS and CSP on Base</a><div class="ix-small">Extend HSTS on www.base.org and replace permissive CSP directives.</div></td><td><span class="ix-rate ix-medium">Medium</span></td><td>2 hours</td><td>Web &amp; TLS: up to +3</td></tr><tr><td>6</td><td><a href="#issue-6">Expired security.txt</a><div class="ix-small">Renew the security.txt expiry date and schedule periodic updates.</div></td><td><span class="ix-rate ix-low">Low</span></td><td>30 minutes</td><td>Brand: up to +3</td></tr><tr><td>7</td><td><a href="#issue-7">Non-production names in certificate logs</a><div class="ix-small">Review certificate naming and monitor new certificate issuance.</div></td><td><span class="ix-rate ix-low">Low</span></td><td>1 week</td><td>Brand: up to +3</td></tr></tbody></table></div></details>
 </section>
 
 <section id="posture-score" class="posture-card" aria-labelledby="posture-title">
 <div class="posture-top">
 <div class="posture-heading">
-<p class="posture-eyebrow">SolWhale Labs Score Review</p>
-<h2 id="posture-title">External Perimeter Posture Score</h2>
+<p class="posture-eyebrow">Security Trust Score · <a class="ix-inline" href="/reports/methodology/#scoring">Methodology</a></p>
+<h2 id="posture-title"><a class="ix-score-link" href="/reports/methodology/#scoring">SolWhale Score</a></h2>
 <p class="posture-sub">Internet-Facing DNS, Email, TLS &amp; Domain Telemetry</p>
 </div>
 <div class="posture-metric">
 <p class="posture-score"><span class="posture-num">72</span><span class="posture-den"> / 100</span></p>
-<span class="posture-band">Moderate Hardening</span>
+<a class="ix-top-grade" href="/reports/methodology/#scoring">Grade C</a> <span class="posture-band">Moderate Hardening</span>
 </div>
 </div>
 <div class="posture-track posture-track-total" role="img" aria-label="Overall score 72 of 100"><span class="posture-fill posture-w72"></span></div>
+<div id="trust-profile" class="ix ix-trust">
+<div class="ix-trust-head"><div><p class="ix-eyebrow">Organisation Trust Profile</p><h3>SolWhale Score <span>72 / 100</span></h3></div><div class="ix-grade" aria-label="Overall security grade C"><span>C</span><small>Grade</small></div></div>
+<p class="ix-small">The SolWhale Score is SolWhale Labs’ Security Trust Score for externally observable security posture. <a href="/reports/methodology/#scoring">How the score and A–F grades are calculated</a></p>
+<div class="ix-metrics">
+<div><span>Time to Fix</span><strong>Baseline Active — tracking live</strong></div>
+<div><span>Response-to-Exposure</span><strong>Baseline Active — tracking live</strong></div>
+<div><span>Tracked issues</span><strong>7 open · 0 confirmed resolved</strong></div>
+</div>
+<h4>Posture trajectory</h4>
+<div class="ix-tabs" data-tabs><div class="ix-tablist" role="tablist" aria-label="Posture trajectory period" hidden><button type="button" role="tab" id="trajectory-tab-0" aria-controls="trajectory-panel-0" aria-selected="true" tabindex="0">30 days</button><button type="button" role="tab" id="trajectory-tab-1" aria-controls="trajectory-panel-1" aria-selected="false" tabindex="-1">90 days</button><button type="button" role="tab" id="trajectory-tab-2" aria-controls="trajectory-panel-2" aria-selected="false" tabindex="-1">365 days</button></div><div class="ix-tabpanel" id="trajectory-panel-0" role="tabpanel" aria-labelledby="trajectory-tab-0"><div><svg class="ix-trend" viewBox="0 0 720 190" role="img" aria-label="30-day view: one recorded baseline SolWhale Score of 72 out of 100">
+<g stroke="#26272f" stroke-width="1"><path d="M52 40H700"/><path d="M52 95H700"/><path d="M52 150H700"/></g>
+<g fill="#92929d" font-size="12"><text x="12" y="44">100</text><text x="20" y="99">50</text><text x="28" y="154">0</text></g>
+<circle cx="360" cy="70.8" r="11" fill="#60a5fa" opacity=".16"/><circle cx="360" cy="70.8" r="5" fill="#93c5fd"/>
+<text x="360" y="50.8" text-anchor="middle" fill="#f5f5f7" font-size="16" font-weight="600">72 / 100</text>
+<text x="52" y="178" fill="#92929d" font-size="12">Start of 30-day window</text>
+<text x="700" y="178" text-anchor="end" fill="#c4c4cc" font-size="12">Baseline · 28 Dec 2026</text>
+</svg><p class="ix-small">30-day window: one recorded SolWhale Score, 72 / 100, at 28 Dec 2026, 02:15 EET (00:15 UTC). No earlier scores were recorded, so no trend direction is calculated.</p></div></div><div class="ix-tabpanel" id="trajectory-panel-1" role="tabpanel" aria-labelledby="trajectory-tab-1"><div><svg class="ix-trend" viewBox="0 0 720 190" role="img" aria-label="90-day view: one recorded baseline SolWhale Score of 72 out of 100">
+<g stroke="#26272f" stroke-width="1"><path d="M52 40H700"/><path d="M52 95H700"/><path d="M52 150H700"/></g>
+<g fill="#92929d" font-size="12"><text x="12" y="44">100</text><text x="20" y="99">50</text><text x="28" y="154">0</text></g>
+<circle cx="360" cy="70.8" r="11" fill="#60a5fa" opacity=".16"/><circle cx="360" cy="70.8" r="5" fill="#93c5fd"/>
+<text x="360" y="50.8" text-anchor="middle" fill="#f5f5f7" font-size="16" font-weight="600">72 / 100</text>
+<text x="52" y="178" fill="#92929d" font-size="12">Start of 90-day window</text>
+<text x="700" y="178" text-anchor="end" fill="#c4c4cc" font-size="12">Baseline · 28 Dec 2026</text>
+</svg><p class="ix-small">90-day window: one recorded SolWhale Score, 72 / 100, at 28 Dec 2026, 02:15 EET (00:15 UTC). No earlier scores were recorded, so no trend direction is calculated.</p></div></div><div class="ix-tabpanel" id="trajectory-panel-2" role="tabpanel" aria-labelledby="trajectory-tab-2"><div><svg class="ix-trend" viewBox="0 0 720 190" role="img" aria-label="365-day view: one recorded baseline SolWhale Score of 72 out of 100">
+<g stroke="#26272f" stroke-width="1"><path d="M52 40H700"/><path d="M52 95H700"/><path d="M52 150H700"/></g>
+<g fill="#92929d" font-size="12"><text x="12" y="44">100</text><text x="20" y="99">50</text><text x="28" y="154">0</text></g>
+<circle cx="360" cy="70.8" r="11" fill="#60a5fa" opacity=".16"/><circle cx="360" cy="70.8" r="5" fill="#93c5fd"/>
+<text x="360" y="50.8" text-anchor="middle" fill="#f5f5f7" font-size="16" font-weight="600">72 / 100</text>
+<text x="52" y="178" fill="#92929d" font-size="12">Start of 365-day window</text>
+<text x="700" y="178" text-anchor="end" fill="#c4c4cc" font-size="12">Baseline · 28 Dec 2026</text>
+</svg><p class="ix-small">365-day window: one recorded SolWhale Score, 72 / 100, at 28 Dec 2026, 02:15 EET (00:15 UTC). No earlier scores were recorded, so no trend direction is calculated.</p></div></div></div>
+</div>
 <div class="posture-pillars">
 <div class="posture-pillar">
 <div class="posture-pillar-head"><h3>Email Authentication</h3><span class="posture-pts">17 / 25</span></div>
@@ -148,6 +207,59 @@
 <p class="posture-method">This score reflects SolWhale Labs' weighted technical assessment of openly observable external DNS, email, TLS, and domain configurations recorded on 28 Dec 2026 (EET); it does not measure core operational controls, back-office systems, or incident root cause.</p>
 <p class="posture-reply">Configurations change; email <a href="mailto:hello@solwhalelabs.com?subject=Fresh%20Posture%20Check%20-%20Coinbase">hello@solwhalelabs.com</a> to request a fresh check after remediation.</p>
 </section>
+<section id="threat-forecast" class="live-section ix"><h2>7-Vector Threat Forecast</h2>
+<p class="live-intro"><span class="ix-tag">Analyst Inference</span> <span class="ix-tag">Medium Confidence</span> Forward-looking exposure based on the recorded external observations. These ratings are not predictions that an attack will occur.</p><div class="ix-vectors"><article class="ix-vector"><div><h3>Credential Phishing</h3><span class="ix-rate ix-medium">Medium</span></div><p>coinbase.com enforces strict DMARC, but coinbase.cloud is parked and coinbase.net has no SPF or DMARC.</p></article><article class="ix-vector"><div><h3>Business Email Compromise (BEC)</h3><span class="ix-rate ix-low">Low</span></div><p>coinbase.com and base.org use SPF -all and DMARC p=reject; coinbase.net remains an exception outside those core domains.</p></article><article class="ix-vector"><div><h3>DNS Hijack</h3><span class="ix-rate ix-medium">Medium</span></div><p>DNSSEC is off on coinbase.com, while Cloudflare DNS, CAA and valid RPKI provide other protections.</p></article><article class="ix-vector"><div><h3>Brand Impersonation</h3><span class="ix-rate ix-medium">Medium</span></div><p>coinbase.cloud is parked on ParkLogic and coinbase.net is unprotected; no malicious use was observed.</p></article><article class="ix-vector"><div><h3>Externally Observable Ransomware Exposure</h3><span class="ix-rate ix-low">Low</span></div><p>No 2026 Coinbase listing appeared on Ransomware.live as of 02:00 EET; the reported incident concerned a deposit-processing bug.</p></article><article class="ix-vector"><div><h3>Supply-Chain Exposure</h3><span class="ix-rate ix-medium">Medium</span></div><p>Coinbase relies on Cloudflare for DNS and web delivery, and its SPF authorizes Google and Amazon SES.</p></article><article class="ix-vector"><div><h3>Session Hijack</h3><span class="ix-rate ix-low">Low</span></div><p>The main site uses one-year HSTS with preload and a nonce-based CSP; status.coinbase.com and www.base.org have weaker headers.</p></article></div>
+</section>
+<section id="defender-priorities" class="live-section ix"><h2>Would an Adversary Target This?</h2>
+<p class="live-intro">Defender’s Prioritisation Matrix. <span class="ix-tag">Analyst Inference</span> Ratings help defenders decide which controls to improve first.</p><div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Risk</th><th scope="col">Rating</th><th scope="col">Reason</th></tr></thead><tbody><tr><td><strong>Phishing</strong></td><td><span class="ix-rate ix-medium">Medium</span></td><td>Core email authentication is strict, but two brand-adjacent domains lack equivalent protection.</td></tr><tr><td><strong>DNS Abuse</strong></td><td><span class="ix-rate ix-medium">Medium</span></td><td>DNSSEC is disabled on coinbase.com and base.org has no CAA; coinbase.com itself has five CAA records.</td></tr><tr><td><strong>Email Spoofing</strong></td><td><span class="ix-rate ix-low">Low</span></td><td>coinbase.com uses SPF -all and strictly aligned DMARC p=reject; only coinbase.net lacked both among the related domains checked.</td></tr><tr><td><strong>Web Exploitation</strong></td><td><span class="ix-rate ix-low">Low</span></td><td>The main site returned strong browser protections; gaps were limited to status.coinbase.com and www.base.org.</td></tr><tr><td><strong>Brand Abuse</strong></td><td><span class="ix-rate ix-medium">Medium</span></td><td>coinbase.cloud is parked by a third party and coinbase.net has no email authentication.</td></tr></tbody></table></div>
+</section>
+<section id="defensive-path" class="live-section ix"><h2>Defensive Attack Path Diagram</h2>
+<figure class="ix-figure">
+<svg class="ix-diagram" viewBox="0 0 960 322" role="img" aria-labelledby="ix-diagram-title ix-diagram-desc">
+<title id="ix-diagram-title">Defensive hardening diagram for Coinbase</title>
+<desc id="ix-diagram-desc">Observed external gaps, the associated risk areas, and the defensive controls that reduce each risk.</desc>
+<g class="ix-svg-label"><text x="143" y="26" text-anchor="middle">OBSERVED GAP</text><text x="471" y="26" text-anchor="middle">RISK AREA</text><text x="808" y="26" text-anchor="middle">DEFENSIVE CONTROL</text></g>
+<g>
+<rect x="8" y="48" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="143" y="84" text-anchor="middle">Unsigned primary domain</text>
+<path d="M286 79h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="336" y="48" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="471" y="84" text-anchor="middle">DNS answers lack DNSSEC validation</text>
+<path d="M614 79h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="664" y="48" width="288" height="62" rx="12" fill="#12201b" stroke="#2d5a48"/>
+<text x="808" y="84" text-anchor="middle">Enable DNSSEC on coinbase.com</text>
+</g><g>
+<rect x="8" y="140" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="143" y="176" text-anchor="middle">Brand-adjacent domains</text>
+<path d="M286 171h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="336" y="140" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="471" y="176" text-anchor="middle">Imitation exchange messages</text>
+<path d="M614 171h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="664" y="140" width="288" height="62" rx="12" fill="#12201b" stroke="#2d5a48"/>
+<text x="808" y="176" text-anchor="middle">Domain monitoring and DMARC</text>
+</g><g>
+<rect x="8" y="232" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="143" y="268" text-anchor="middle">Weaker secondary web headers</text>
+<path d="M286 263h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="336" y="232" width="270" height="62" rx="12" fill="#15161c" stroke="#343640"/>
+<text x="471" y="268" text-anchor="middle">Reduced browser protection</text>
+<path d="M614 263h42m-7-6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/>
+<rect x="664" y="232" width="288" height="62" rx="12" fill="#12201b" stroke="#2d5a48"/>
+<text x="808" y="268" text-anchor="middle">Align CSP and HSTS</text>
+</g>
+</svg>
+<ol class="ix-diagram-mobile"><li><span>Unsigned primary domain</span><span class="ix-arrow" aria-hidden="true">↓</span><span>DNS answers lack DNSSEC validation</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Enable DNSSEC on coinbase.com</strong></li><li><span>Brand-adjacent domains</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Imitation exchange messages</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Domain monitoring and DMARC</strong></li><li><span>Weaker secondary web headers</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Reduced browser protection</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Align CSP and HSTS</strong></li></ol>
+<figcaption>Analyst Inference · Defensive relationships only. These observations are not evidence of how the reported incident occurred.</figcaption>
+</figure>
+</section>
+<section id="threat-intelligence" class="live-section ix"><h2>Threat Intelligence Context</h2>
+<div class="ix-grid-3">
+<article class="ix-card"><span class="ix-tag">External Reporting</span><h3>Sector and incident context</h3><p>The reported incident involved a deposit-processing bug affecting corporate funds. On-chain researchers described earlier low-value withdrawals from August 2026. No separate sector campaign is attributed here.</p></article>
+<article class="ix-card"><span class="ix-tag">Direct Telemetry</span><h3>Lookalike domain watch</h3><p>coinbase.co.uk is defensively held with null SPF and DMARC p=reject. coinbase.cloud is parked and coinbase.net lacks SPF and DMARC. No dedicated homoglyph or newly registered domain assessment was recorded.</p><p class="ix-small">Similar names, parking or missing DNS records do not by themselves indicate malicious intent.</p></article>
+<article class="ix-card"><span class="ix-tag">Direct Telemetry</span><h3>Certificate Transparency watch</h3><p>CertSpotter showed 28 non-production or test-pattern hostnames on coinbase.com and none on base.org. Individual names are withheld.</p><p class="ix-small">Subsequent checks compare newly observed certificates with this baseline.</p></article>
+</div>
+</section>
+
 
 <section id="executive-summary" class="exec-card" aria-labelledby="exec-title">
 <p class="exec-eyebrow">Board-Level Executive Summary</p>
@@ -219,61 +331,131 @@
 </div>
 </div>
 
-<section id="risk-register" class="live-section">
+<section id="risk-register" class="live-section ix-register">
 <h2>1. Prioritized Risk Register (Severity · CVSS · MITRE ATT&amp;CK · Effort)</h2>
 <div class="live-table-wrap">
 <table class="live-table">
 <thead><tr><th>Severity</th><th>Observed Weakness</th><th>CVSS</th><th>MITRE ATT&amp;CK</th><th>Est. Effort</th></tr></thead>
 <tbody>
-<tr>
+<tr id="issue-1" class="ix-issue">
 <td><span class="sev-badge sev-high">High</span></td>
-<td>DNSSEC disabled on primary <code>coinbase.com</code> (despite being active on <code>base.org</code>) + missing CAA on <code>base.org</code></td>
+<td>DNSSEC disabled on primary <code>coinbase.com</code> (despite being active on <code>base.org</code>) + missing CAA on <code>base.org</code><div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td>
 <td><span class="cvss-tag">N/A — Config/Policy</span></td>
 <td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td>
 <td><span class="effort-tag">1 day</span></td>
 </tr>
-<tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence">
+<div class="ix-evidence-title">Evidence Panel · Issue 1</div>
+<dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 01:55 EET (27 Dec 2026, 23:55 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS CAA, DS/DNSKEY</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the recorded value was directly observed.</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 01:55 EET (27 Dec 2026, 23:55 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS</dd></div>
+
+</dl></div></td></tr>
+<tr id="issue-2" class="ix-issue">
 <td><span class="sev-badge sev-medium">Medium</span></td>
-<td>Unacquired brand-adjacent <code>coinbase.cloud</code> (ParkLogic) &amp; unprotected <code>coinbase.net</code> (zero SPF/DMARC)</td>
+<td>Unacquired brand-adjacent <code>coinbase.cloud</code> (ParkLogic) &amp; unprotected <code>coinbase.net</code> (zero SPF/DMARC)<div class="ix-badges"><span class="ix-tag">Medium Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td>
 <td><span class="cvss-tag">N/A — Config/Policy</span></td>
 <td><span class="mitre-tag">T1583.001</span> Acquire Infrastructure: Domains</td>
 <td><span class="effort-tag">1 week</span></td>
 </tr>
-<tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence">
+<div class="ix-evidence-title">Evidence Panel · Issue 2</div>
+<dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 01:55 EET (27 Dec 2026, 23:55 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS NS/TXT; domain records</dd></div>
+<div><dt>Confidence Score</dt><dd>Medium — the observation is recorded, but classification or scope involves interpretation.</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 01:55 EET (27 Dec 2026, 23:55 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS</dd></div>
+
+</dl></div></td></tr>
+<tr id="issue-3" class="ix-issue">
 <td><span class="sev-badge sev-medium">Medium</span></td>
-<td>Missing CSP and <code>X-Frame-Options</code> clickjacking protection on <code>status.coinbase.com</code></td>
+<td>Missing CSP and <code>X-Frame-Options</code> clickjacking protection on <code>status.coinbase.com</code><div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td>
 <td><span class="cvss-tag">N/A — Config/Policy</span></td>
 <td><span class="mitre-tag">T1185</span> Browser Session Hijacking</td>
 <td><span class="effort-tag">2 hours</span></td>
 </tr>
-<tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence">
+<div class="ix-evidence-title">Evidence Panel · Issue 3</div>
+<dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Source</dt><dd>HTTPS Response Headers</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the recorded value was directly observed.</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive HTTPS</dd></div>
+
+</dl></div></td></tr>
+<tr id="issue-4" class="ix-issue">
 <td><span class="sev-badge sev-medium">Medium</span></td>
-<td>Zero MTA-STS, TLS-RPT, or BIMI on <code>coinbase.com</code> (wildcard TXT <code>v=spf1 -all</code> fallback)</td>
+<td>Zero MTA-STS, TLS-RPT, or BIMI on <code>coinbase.com</code> (wildcard TXT <code>v=spf1 -all</code> fallback)<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td>
 <td><span class="cvss-tag">N/A — Config/Policy</span></td>
 <td><span class="mitre-tag">T1557</span> Adversary-in-the-Middle</td>
 <td><span class="effort-tag">2 hours</span></td>
 </tr>
-<tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence">
+<div class="ix-evidence-title">Evidence Panel · Issue 4</div>
+<dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 01:55 EET (27 Dec 2026, 23:55 UTC)</dd></div>
+<div><dt>Source</dt><dd>DNS TXT (MTA-STS/TLS-RPT/BIMI)</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the recorded value was directly observed.</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 01:55 EET (27 Dec 2026, 23:55 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive DNS</dd></div>
+
+</dl></div></td></tr>
+<tr id="issue-5" class="ix-issue">
 <td><span class="sev-badge sev-medium">Medium</span></td>
-<td>Short 30-day HSTS (<code>max-age=2592000</code>, no <code>includeSubDomains</code>/<code>preload</code>) &amp; <code>'unsafe-inline'</code> CSP on <code>www.base.org</code></td>
+<td>Short 30-day HSTS (<code>max-age=2592000</code>, no <code>includeSubDomains</code>/<code>preload</code>) &amp; <code>'unsafe-inline'</code> CSP on <code>www.base.org</code><div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td>
 <td><span class="cvss-tag">N/A — Config/Policy</span></td>
 <td><span class="mitre-tag">T1059.007</span> JavaScript</td>
 <td><span class="effort-tag">2 hours</span></td>
 </tr>
-<tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence">
+<div class="ix-evidence-title">Evidence Panel · Issue 5</div>
+<dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Source</dt><dd>HTTPS Response Headers</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the recorded value was directly observed.</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via passive HTTPS</dd></div>
+
+</dl></div></td></tr>
+<tr id="issue-6" class="ix-issue">
 <td><span class="sev-badge sev-low">Low</span></td>
-<td>RFC 9116 <code>/.well-known/security.txt</code> expired on <code>2024-06-01T00:00:00z</code> (2.5+ years overdue)</td>
+<td>RFC 9116 <code>/.well-known/security.txt</code> expired on <code>2024-06-01T00:00:00z</code> (2.5+ years overdue)<div class="ix-badges"><span class="ix-tag">High Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td>
 <td><span class="cvss-tag">N/A — Config/Policy</span></td>
 <td><span class="mitre-tag">T1590</span> Gather Victim Network Info</td>
 <td><span class="effort-tag">30 minutes</span></td>
 </tr>
-<tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence">
+<div class="ix-evidence-title">Evidence Panel · Issue 6</div>
+<dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Source</dt><dd>HTTPS Response (/.well-known/security.txt)</dd></div>
+<div><dt>Confidence Score</dt><dd>High — the recorded value was directly observed.</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via a standard HTTPS request</dd></div>
+
+</dl></div></td></tr>
+<tr id="issue-7" class="ix-issue">
 <td><span class="sev-badge sev-low">Low</span></td>
-<td>28 non-production/test-pattern hostnames in latest <code>coinbase.com</code> CertSpotter CT issuances</td>
+<td>28 non-production/test-pattern hostnames in latest <code>coinbase.com</code> CertSpotter CT issuances<div class="ix-badges"><span class="ix-tag">Medium Confidence</span><span class="ix-tag ix-direct">Direct Telemetry</span></div></td>
 <td><span class="cvss-tag">N/A — Config/Policy</span></td>
 <td><span class="mitre-tag">T1596.003</span> Digital Certificates</td>
 <td><span class="effort-tag">1 week</span></td>
 </tr>
+<tr class="ix-evidence-row"><td colspan="5"><div class="ix-evidence">
+<div class="ix-evidence-title">Evidence Panel · Issue 7</div>
+<dl>
+<div><dt>Timestamp</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Source</dt><dd>CT Logs</dd></div>
+<div><dt>Confidence Score</dt><dd>Medium — the observation is recorded, but classification or scope involves interpretation.</dd></div>
+<div><dt>Last Checked</dt><dd>28 Dec 2026, 01:55–02:00 EET (27 Dec 2026, 23:55 UTC–28 Dec 2026, 00:00 UTC)</dd></div>
+<div><dt>Reproducibility</dt><dd>Reproducible via CT log counts; sensitive names withheld</dd></div>
+
+</dl></div></td></tr>
 </tbody>
 </table>
 </div>
@@ -399,9 +581,64 @@ content-security-policy: default-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' .
 </ul>
 </section>
 
+<section id="score-history" class="live-section ix"><h2>Historical Timeline &amp; Remediation Progress</h2>
+
+<p class="live-intro">The chart shows recorded scores only. Editorial updates to this dossier do not create new score measurements.</p>
+<div class="ix-card"><svg class="ix-trend" viewBox="0 0 720 190" role="img" aria-label="Score history: one recorded baseline SolWhale Score of 72 out of 100">
+<g stroke="#26272f" stroke-width="1"><path d="M52 40H700"/><path d="M52 95H700"/><path d="M52 150H700"/></g>
+<g fill="#92929d" font-size="12"><text x="12" y="44">100</text><text x="20" y="99">50</text><text x="28" y="154">0</text></g>
+<circle cx="360" cy="70.8" r="11" fill="#60a5fa" opacity=".16"/><circle cx="360" cy="70.8" r="5" fill="#93c5fd"/>
+<text x="360" y="50.8" text-anchor="middle" fill="#f5f5f7" font-size="16" font-weight="600">72 / 100</text>
+<text x="52" y="178" fill="#92929d" font-size="12">Before baseline: no score recorded</text>
+<text x="700" y="178" text-anchor="end" fill="#c4c4cc" font-size="12">Baseline · 28 Dec 2026</text>
+</svg>
+<ol class="ix-timeline">
+<li><strong>28 Dec 2026, 02:15 EET (00:15 UTC)</strong><span>Baseline SolWhale Score recorded: 72 / 100 · Grade C.</span></li>
+<li><strong>28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC)</strong><span>Supplemental DNS check of the main domain. SPF policy matched the baseline; the full score was not recalculated.</span></li>
+<li><strong>28 Dec 2026, 05:59 EET (03:59 UTC)</strong><span>Intelligence sections added. SolWhale Score unchanged at 72 / 100.</span></li>
+</ol></div>
+<h3>Remediation Progress</h3>
+<p>Current status: <strong>Baseline Active — tracking live</strong>. 0 of 7 issues have a confirmed fix. When a subsequent check confirms that a control is resolved, this dossier will mark the issue as resolved, record the date, and recalculate the affected pillar and total score using the itemized scoring breakdown. If a control regresses, the score will be recalculated in the same way.</p>
+<details class="ix-details"><summary>View remediation status for all 7 issues</summary>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Issue</th><th scope="col">Severity</th><th scope="col">Status</th><th scope="col">Potential score change</th></tr></thead><tbody><tr><td><a href="#issue-1">DNSSEC off on coinbase.com; no CAA on base.org</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-status">Open at baseline</span></td><td>DNS &amp; Routing: up to +6</td></tr><tr><td><a href="#issue-2">Brand-adjacent domains</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Email: up to +1; Brand: up to +3</td></tr><tr><td><a href="#issue-3">Missing status-page browser protections</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Web &amp; TLS: up to +2</td></tr><tr><td><a href="#issue-4">No MTA-STS, TLS-RPT or BIMI</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Email: up to +7</td></tr><tr><td><a href="#issue-5">Weaker HSTS and CSP on Base</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-status">Open at baseline</span></td><td>Web &amp; TLS: up to +3</td></tr><tr><td><a href="#issue-6">Expired security.txt</a></td><td><span class="ix-rate ix-low">Low</span></td><td><span class="ix-status">Open at baseline</span></td><td>Brand: up to +3</td></tr><tr><td><a href="#issue-7">Non-production names in certificate logs</a></td><td><span class="ix-rate ix-low">Low</span></td><td><span class="ix-status">Open at baseline</span></td><td>Brand: up to +3</td></tr></tbody></table></div></details>
+<div id="configuration-log"><h3>Configuration Change Log</h3>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Time</th><th scope="col">Observation</th><th scope="col">Result</th></tr></thead><tbody><tr><td>28 Dec 2026, 02:15 EET (00:15 UTC)</td><td>Initial external configuration baseline</td><td>Baseline recorded</td></tr><tr><td>28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC)</td><td>Main-domain DNS MX, NS and SPF TXT</td><td>SPF consistent with baseline; MX and NS recorded for provider attribution</td></tr></tbody></table></div></div>
+</section>
+</section>
+<section id="benchmarking" class="live-section ix"><h2>Peer &amp; Standards Benchmarking</h2>
+
+<p class="live-intro">Coinbase scores 72 / 100, which is 13.2 points above the average of the five current SolWhale Labs dossiers.</p>
+<div class="ix-card"><div class="ix-bars"><div class="ix-bar-row is-current"><a href="/reports/coinbase-2026-12-25/">Coinbase (this dossier)</a><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" fill="#24252d"/><rect width="72" height="8" rx="2" fill="#93c5fd"/></svg><strong>72</strong></div><div class="ix-bar-row"><a href="/reports/new-zealand-police-2026-12-28/">New Zealand Police</a><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" fill="#24252d"/><rect width="63" height="8" rx="2" fill="#626470"/></svg><strong>63</strong></div><div class="ix-bar-row"><a href="/reports/vodafone-uk-2026-12-28/">Vodafone UK</a><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" fill="#24252d"/><rect width="60" height="8" rx="2" fill="#626470"/></svg><strong>60</strong></div><div class="ix-bar-row"><a href="/reports/bank-of-cyprus-2026-12-27/">Bank of Cyprus</a><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" fill="#24252d"/><rect width="51" height="8" rx="2" fill="#626470"/></svg><strong>51</strong></div><div class="ix-bar-row"><a href="/reports/rogers-communications-2026-12-27/">Rogers Communications</a><svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true"><rect width="100" height="8" rx="2" fill="#24252d"/><rect width="48" height="8" rx="2" fill="#626470"/></svg><strong>48</strong></div></div>
+<p class="ix-small">Cohort as of 28 Dec 2026: 48, 51, 60, 63 and 72. Average: 58.8 / 100. This is a small set of organizations from different sectors, each covered because of a reported incident. It is not a sector benchmark, and no sector percentile is calculated.</p></div>
+<h3>Comparison with published standards</h3>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Area and reference</th><th scope="col">Observed posture</th><th scope="col">Alignment</th></tr></thead><tbody><tr><td><strong>Email authentication</strong><div class="ix-small">NCSC email security guidance; RFC 7489 (DMARC)</div></td><td>coinbase.com and base.org enforce DMARC p=reject; coinbase.net has no DMARC.</td><td>Mostly aligned</td></tr><tr><td><strong>Mail transport</strong><div class="ix-small">RFC 8461 (MTA-STS)</div></td><td>No MTA-STS or TLS-RPT on coinbase.com.</td><td>Gap</td></tr><tr><td><strong>DNS and certificates</strong><div class="ix-small">NCSC DNS guidance; NIST CSF 2.0; CIS Controls v8</div></td><td>coinbase.com has CAA but no DNSSEC; base.org has DNSSEC but no CAA.</td><td>Partial</td></tr><tr><td><strong>Web and sessions</strong><div class="ix-small">OWASP ASVS; OWASP Top 10; CIS Controls v8</div></td><td>Main site has strong HSTS and CSP; status and Base sites have gaps.</td><td>Mostly aligned</td></tr></tbody></table></div>
+<p class="ix-small">Alignment is an analyst comparison with selected controls, not a certification or a complete assessment against any standard.</p>
+</section>
+<section id="third-party-exposure" class="live-section ix"><h2>Third-Party SaaS, Cloud &amp; Exposure History</h2>
+
+<p class="live-intro"><span class="ix-tag">Direct Telemetry</span> Providers identified from DNS, routing, certificates and response headers. A provider association does not imply involvement in the incident.</p>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Function</th><th scope="col">Observed provider</th><th scope="col">Source</th></tr></thead><tbody><tr><td><strong>Email</strong></td><td>Google Workspace (MX); SPF authorizes Google and Amazon SES.</td><td>DNS MX/TXT</td></tr><tr><td><strong>DNS, CDN and routing</strong></td><td>Cloudflare authoritative DNS and Cloudflare AS13335; the main and help sites showed Cloudflare WAF responses.</td><td>DNS NS, RIPEstat BGP, HTTPS Response Headers</td></tr><tr><td><strong>Domain management</strong></td><td>coinbase.co.uk is held through MarkMonitor. Third-party coinbase.cloud uses ParkLogic, and coinbase.net uses Dynadot nameservers.</td><td>DNS NS, domain records</td></tr><tr><td><strong>Certificates</strong></td><td>Google Trust Services on checked sites; CT records also include Amazon, DigiCert, Let’s Encrypt and SSL.com.</td><td>TLS Handshake, CT Logs</td></tr><tr><td><strong>Disclosure channel</strong></td><td>security.txt links to HackerOne, although its expiry date has passed.</td><td>HTTPS security.txt</td></tr></tbody></table></div>
+<p class="ix-small">Baseline sources and times are listed in the evidence panels. Main-domain MX, NS and SPF records were additionally checked on 28 Dec 2026, 05:54:57–05:54:59 EET (03:54:57–03:54:59 UTC).</p>
+<h3>Observed Exposure History</h3>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Date</th><th scope="col">Recorded observation</th><th scope="col">Source</th></tr></thead><tbody><tr><td>1 Jun 2024</td><td>Expiry date stated in the security.txt file observed on 28 December 2026.</td><td>HTTPS security.txt</td></tr><tr><td>28 Dec 2026</td><td>CertSpotter’s latest 100 issuances per zone covered 108 hostnames on coinbase.com and 37 on base.org. Issuance cadence over time was not measured.</td><td>CT Logs</td></tr></tbody></table></div>
+<p class="ix-small">Unless a dated historical record is shown, the current configuration is known only from the 28 December 2026 baseline. The duration of each gap before that baseline is unknown.</p>
+</section>
+<section id="standards-risk" class="live-section ix"><h2>Standards Mapping &amp; Risk Modelling</h2>
+
+<p class="live-intro"><span class="ix-tag">Analyst Inference</span> Qualitative forward-looking risk model. Likelihood and business impact are relative priorities, not measured probabilities or financial-loss estimates. Remediation effort is the estimate already recorded for each issue.</p>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table "><thead><tr><th scope="col">Issue</th><th scope="col">Likelihood</th><th scope="col">Business Impact</th><th scope="col">Estimated Remediation Effort</th></tr></thead><tbody><tr><td><a href="#issue-1">DNSSEC off on coinbase.com; no CAA on base.org</a></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-rate ix-high">High</span><div class="ix-small">Trust in domain resolution and certificates</div></td><td>1 day</td></tr><tr><td><a href="#issue-2">Brand-adjacent domains</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-rate ix-medium">Medium</span><div class="ix-small">Brand trust and impersonation</div></td><td>1 week</td></tr><tr><td><a href="#issue-3">Missing status-page browser protections</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-rate ix-medium">Medium</span><div class="ix-small">Customer browser protection</div></td><td>2 hours</td></tr><tr><td><a href="#issue-4">No MTA-STS, TLS-RPT or BIMI</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-rate ix-medium">Medium</span><div class="ix-small">Confidentiality of email in transit</div></td><td>2 hours</td></tr><tr><td><a href="#issue-5">Weaker HSTS and CSP on Base</a></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-rate ix-medium">Medium</span><div class="ix-small">Customer browser protection</div></td><td>2 hours</td></tr><tr><td><a href="#issue-6">Expired security.txt</a></td><td><span class="ix-rate ix-low">Low</span></td><td><span class="ix-rate ix-low">Low</span><div class="ix-small">Speed of receiving security reports</div></td><td>30 minutes</td></tr><tr><td><a href="#issue-7">Non-production names in certificate logs</a></td><td><span class="ix-rate ix-low">Low</span></td><td><span class="ix-rate ix-low">Low</span><div class="ix-small">Visibility of non-production naming</div></td><td>1 week</td></tr></tbody></table></div>
+<h3>Framework alignment</h3>
+<div class="live-table-wrap ix-table-wrap"><table class="live-table ix-table ix-wide"><thead><tr><th scope="col">Issue</th><th scope="col">NIST CSF 2.0</th><th scope="col">CIS Controls v8</th><th scope="col">OWASP ASVS / Top 10</th><th scope="col">MITRE ATT&amp;CK and defensive coverage</th></tr></thead><tbody><tr><td><a href="#issue-1">DNSSEC off on coinbase.com; no CAA on base.org</a></td><td>PR.DS-02; PR.IR-01</td><td>CIS 4; CIS 12</td><td>OWASP ASVS V9 Communications; OWASP Top 10 A02 Cryptographic Failures</td><td>T1557 Adversary-in-the-Middle<div class="ix-small">Defensive: M1054 Software Configuration</div></td></tr><tr><td><a href="#issue-2">Brand-adjacent domains</a></td><td>ID.AM-02; DE.CM-09</td><td>CIS 1; CIS 9</td><td>OWASP ASVS V9 Communications (supporting control)</td><td>T1583.001 Acquire Infrastructure: Domains<div class="ix-small">Defensive: M1056 Pre-compromise</div></td></tr><tr><td><a href="#issue-3">Missing status-page browser protections</a></td><td>PR.PS-01; PR.DS-02</td><td>CIS 4; CIS 16</td><td>OWASP Top 10 A05 Security Misconfiguration; ASVS V14 Configuration</td><td>T1185 Browser Session Hijacking<div class="ix-small">Defensive: M1054 Software Configuration</div></td></tr><tr><td><a href="#issue-4">No MTA-STS, TLS-RPT or BIMI</a></td><td>PR.DS-02</td><td>CIS 3; CIS 9</td><td>OWASP ASVS V9 Communications</td><td>T1557 Adversary-in-the-Middle<div class="ix-small">Defensive: M1041 Encrypt Sensitive Information</div></td></tr><tr><td><a href="#issue-5">Weaker HSTS and CSP on Base</a></td><td>PR.PS-01; PR.DS-02</td><td>CIS 4; CIS 16</td><td>OWASP Top 10 A05 Security Misconfiguration; ASVS V14 Configuration</td><td>T1059.007 JavaScript<div class="ix-small">Defensive: M1054 Software Configuration</div></td></tr><tr><td><a href="#issue-6">Expired security.txt</a></td><td>ID.AM-02; RS.CO-02</td><td>CIS 17</td><td>OWASP ASVS V14 Configuration</td><td>T1590 Gather Victim Network Info<div class="ix-small">Defensive: M1056 Pre-compromise</div></td></tr><tr><td><a href="#issue-7">Non-production names in certificate logs</a></td><td>ID.AM-02; DE.CM-09</td><td>CIS 1; CIS 12</td><td>OWASP Top 10 A05 Security Misconfiguration</td><td>T1596.003 Digital Certificates<div class="ix-small">Defensive: M1056 Pre-compromise</div></td></tr></tbody></table></div>
+<p class="ix-small">Mappings indicate relevant defensive controls and do not represent certification. CVSS remains as recorded in the risk register; configuration observations without a specific vulnerability are not assigned a CVSS value.</p>
+</section>
+
 <section id="update-log" class="live-section">
 <h2>9. Live Update Log</h2>
-<ol class="live-log">
+<ol class="live-log"><li>
+<time datetime="2026-12-28T05:59:07+02:00">28 Dec 2026, 05:59 EET (03:59 UTC)</time>
+<h3>Intelligence Platform Upgrade</h3>
+<p>Added the Organisation Trust Profile, layered summaries, threat forecast, evidence panels, benchmarking and remediation tracking. SolWhale Score remains 72 / 100.</p>
+</li>
 <li>
 <time datetime="2026-12-28T02:36:54+02:00">28 Dec 2026 · 02:36 EET</time>
 <h3>2FA &amp; Session Hijack Resistance Added</h3>
@@ -420,6 +657,15 @@ content-security-policy: default-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' .
 </ol>
 </section>
 
+<section id="intelligence-platform" class="live-section ix">
+<p class="ix-eyebrow">An AI-powered External Attack Surface Intelligence Platform</p>
+<h2>Intelligence for every level of decision</h2>
+<p class="live-intro">SolWhale Labs brings externally observable telemetry, attributed incident reporting and defensive guidance into one intelligence platform.</p>
+<div class="ix-grid-3"><article class="ix-card ix-tier"><span class="ix-num">01</span><h3>Briefing Dossier</h3><p>High-level observations and the overall SolWhale Score, with the main business risks and priorities.</p></article><article class="ix-card ix-tier"><span class="ix-num">02</span><h3>Professional Dossier</h3><p>Detailed evidence logs, historical tracking and a prioritized remediation playbook for security teams.</p></article><article class="ix-card ix-tier"><span class="ix-num">03</span><h3>Enterprise Monitoring</h3><p>Continuous monitoring, alerts and historical posture dashboards for organizations tracking their external attack surface.</p></article></div>
+<div class="ix-actions"><a class="live-btn live-btn-primary" href="mailto:hello@solwhalelabs.com?subject=Dossier%20Correction%20or%20Re-check">Contact hello@solwhalelabs.com</a><a class="live-btn" href="/reports/methodology/">Methodology &amp; Scoring</a></div>
+<p class="ix-center-note">Organizations can request corrections, provide an official update, ask for a re-check or discuss deeper engagement.</p>
+</section>
+
 <section id="help" class="live-cta" aria-labelledby="help-title">
 <h2 id="help-title">Need help protecting your organization?</h2>
 <p>If your company wants to uncover exposed domains, email-spoofing gaps, certificate mistakes, or web-hardening weaknesses before an incident hits, reach out to SolWhale Labs. We run passive external checks and help teams close real attack paths cleanly. Affected organizations are also invited to send official corrections or additional context to <a href="mailto:hello@solwhalelabs.com?subject=Report%20Correction%20or%20Context">hello@solwhalelabs.com</a>.</p>
@@ -435,5 +681,6 @@ content-security-policy: default-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' .
 </footer>
 <script src="/assets/reports-enterprise.js?v=1" defer></script>
 <script src="/assets/sw-register.js?v=1" defer></script>
+<script src="/assets/reports-intelligence.js?v=20261228a" defer></script>
 </body>
 </html>
