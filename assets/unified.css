@@ -1145,3 +1145,108 @@ html, body {
     font-size: 11px !important;
   }
 }
+
+
+/* Optical Sonar Aperture — identical footer on every page */
+html body footer.swu-footer {
+  box-sizing: border-box !important;
+  display: block !important;
+  position: relative;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 48px 0 0 !important;
+  padding: 32px 24px 28px !important;
+  border: 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.08) !important;
+  background: #05070B !important;
+  color: #94A3B8 !important;
+  font-family: Inter, "Helvetica Neue", Arial, sans-serif !important;
+  text-align: center !important;
+  box-shadow: none !important;
+}
+html body footer.swu-footer .swu-footer-inner {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0;
+}
+html body footer.swu-footer nav.swu-footer-links {
+  box-sizing: border-box;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  gap: 4px 24px !important;
+  width: 100%;
+  margin: 0 auto 16px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+}
+html body footer.swu-footer nav.swu-footer-links a,
+html body footer.swu-footer nav.swu-footer-links a:link,
+html body footer.swu-footer nav.swu-footer-links a:visited,
+html body footer.swu-footer nav.swu-footer-links a:active {
+  box-sizing: border-box;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  min-height: 32px;
+  margin: 0 !important;
+  padding: 2px 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  color: #94A3B8 !important;
+  font-family: inherit !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+  letter-spacing: normal !important;
+  text-decoration: none !important;
+  text-transform: none !important;
+  box-shadow: none !important;
+  transition: color .15s ease;
+}
+html body footer.swu-footer nav.swu-footer-links a:hover,
+html body footer.swu-footer nav.swu-footer-links a:focus-visible {
+  color: #F8FAFC !important;
+  text-decoration: none !important;
+}
+html body footer.swu-footer nav.swu-footer-links a:focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+html body footer.swu-footer p.swu-footer-copy {
+  margin: 0 !important;
+  padding: 16px 0 0 !important;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  color: #94A3B8 !important;
+  font-family: inherit !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
+}
+/* Compatibility for previously cached footer markup */
+html body .swl-site-links a:link,
+html body .swl-site-links a:visited,
+html body footer a:link,
+html body footer a:visited {
+  color: #94A3B8;
+  text-decoration: none;
+}
+@media (max-width: 600px) {
+  html body footer.swu-footer {
+    margin-top: 32px !important;
+    padding: 24px 20px 24px !important;
+  }
+  html body footer.swu-footer nav.swu-footer-links {
+    gap: 4px 18px !important;
+    margin-bottom: 12px !important;
+  }
+}
+@media print {
+  html body footer.swu-footer { display: none !important; }
+}

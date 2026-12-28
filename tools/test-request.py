@@ -93,7 +93,7 @@ class RequestForm(unittest.TestCase):
             self.assertIn("<loc>https://solwhalelabs.com/%s/</loc>" % u, sm)
         self.assertTrue((ROOT / "og-request.png").is_file())
         for h in (REQ, BOARD):
-            self.assertIn('content="https://solwhalelabs.com/og-request.png"', h)
+            self.assertIn('content="https://solwhalelabs.com/assets/og-solwhale-2026.png"', h)
             self.assertEqual(h.count("<h1"), 1)
 
 

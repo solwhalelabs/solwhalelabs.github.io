@@ -1,145 +1,39 @@
 #!/usr/bin/env python3
-"""Build 1200x630 link-preview PNGs using the official Optical Sonar Aperture card.
+"""Synchronize legacy link-preview paths with the current Optical Sonar Aperture cards.
 
 Run: python3 tools/build-og-images.py
 Optional contact sheet: python3 tools/build-og-images.py --sheet DIR
-The neutral assets/og/home.png is the approved template and is never overwritten.
-Set OG_FONT to an Inter font file if Inter is not installed system-wide.
+The current cards are assets/og-solwhale-2026.png and assets/og-reports-2026.png.
 """
 from __future__ import annotations
 
 import argparse
-import os
 import shutil
-import subprocess
-import sys
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, PngImagePlugin
-
 ROOT = Path(__file__).resolve().parent.parent
-OUT_DIR = ROOT / "assets" / "og"
-TEMPLATE = OUT_DIR / "home.png"
-W, H = 1200, 630
-BG = (5, 7, 11)
-WHITE = (255, 255, 255)
-
-# Output file, headline lines, optional supporting line.
-PAGES = [
-    ("assets/og/check.png", ["Paste an address.", "See who still holds the strings."], ""),
-    ("assets/og/gas.png", ["What will it cost?", "Find out before you hit send."], ""),
-    ("assets/og/dust-sweeper.png", ["Sweep the crumbs", "out of your wallet."], ""),
-    ("assets/og/post-checker.png", ["Too good to be true?", "Check the post first."], ""),
-    ("assets/og/evm-token-check.png", ["Who can still change", "this token?"], ""),
-    ("assets/og/contract-check.png", ["What's really in", "this contract?"], ""),
-    ("assets/og/health-check.png", ["How's your wallet", "doing, really?"], ""),
-    ("assets/og/solana-whale-tracker.png", ["See where the", "big fish swim."], ""),
-    ("assets/og/terminal.png", ["Look up a Solana", "token or wallet."], ""),
-    ("assets/og/tools.png", ["Security & Privacy Tools"], "Instant checks for sites, browsers & networks."),
-    ("assets/og/android.png", ["SolWhale Android", "Your data. Your phone. Your rules."], ""),
-    ("assets/og/browser.png", ["SolWhale Browser", "Built-in Tor. 1-Tap Burn.", "Zero Server History."], ""),
-    ("assets/og/testers.png", ["SolWhale Android Testers"], "1 Month of Apex ($19.99 Value) at $0 via Google Play"),
-    ("assets/og/order.png", ["Order a written", "Solana report."], "Token report €3 · Wallet report €5 · pay by card through Stripe"),
-    ("assets/og/token-check.png", ["Check any Solana token", "before you buy."], "Token Check · mint, freeze, metadata and extensions"),
-    ("og-request.png", ["Request a tool."], "Tell us what to build next on Solana"),
-    ("og-work.png", ["Built in the open."], "Our tools, the code behind them, and our reviews"),
-]
-
-
-def find_font() -> str:
-    if os.environ.get("OG_FONT"):
-        return os.environ["OG_FONT"]
-    if os.environ.get("OG_FONT_DIR"):
-        p = Path(os.environ["OG_FONT_DIR"]) / "Inter-VariableFont_opsz_wght.ttf"
-        if p.is_file():
-            return str(p)
-    if shutil.which("fc-match"):
-        p = subprocess.check_output(["fc-match", "-f", "%{file}", "Inter:weight=semibold"], text=True).strip()
-        if p and Path(p).is_file():
-            return p
-    raise FileNotFoundError("Inter font not found; set OG_FONT to an Inter font file.")
-
-
-def font(path: str, size: int, weight: int = 600):
-    f = ImageFont.truetype(path, size)
-    try:
-        axes = f.get_variation_axes()
-    except OSError:
-        return f
-    values = []
-    for a in axes:
-        name = a.get("name", b"")
-        if isinstance(name, bytes):
-            name = name.decode(errors="ignore")
-        if name.lower() in ("weight", "wght"):
-            values.append(weight)
-        elif name.lower() in ("optical size", "opsz"):
-            values.append(min(a["maximum"], max(a["minimum"], size)))
-        else:
-            values.append(a["default"])
-    f.set_variation_by_axes(values)
-    return f
-
-
-def write_png(path: Path, im: Image.Image) -> None:
-    info = PngImagePlugin.PngInfo()
-    info.add_text("Author", "SolWhale Labs")
-    info.add_text("Creator", "SolWhale Labs")
-    im.convert("RGB").save(path, pnginfo=info, optimize=True)
-
-
-def render_one(lines: list[str], support: str, font_path: str) -> Image.Image:
-    im = Image.open(TEMPLATE).convert("RGB")
-    if im.size != (W, H):
-        raise ValueError("The brand template must be 1200x630.")
-    d = ImageDraw.Draw(im)
-    d.rectangle((0, 240, W - 1, 500), fill=BG)
-    size = 76 if len(lines) < 3 else 60
-    while size > 30:
-        f = font(font_path, size)
-        if all(d.textlength(line, font=f) <= W - 160 for line in lines):
-            break
-        size -= 1
-    f = font(font_path, size)
-    step = round(size * 1.06)
-    total = step * len(lines) + (58 if support else 0)
-    y = 240 + (260 - total) / 2
-    for line in lines:
-        d.text((80, y), line, font=f, fill=WHITE, anchor="lt")
-        y += step
-    if support:
-        d.text((80, y + 14), support, font=font(font_path, 28, 400), fill=(213, 220, 227), anchor="lt")
-    return im
+SITE = "assets/og-solwhale-2026.png"
+REPORTS = "assets/og-reports-2026.png"
+GROUPS = {
+    SITE: ['assets/og/android.png', 'assets/og/browser.png', 'assets/og/check.png', 'assets/og/contract-check.png', 'assets/og/dust-sweeper.png', 'assets/og/evm-token-check.png', 'assets/og/gas.png', 'assets/og/health-check.png', 'assets/og/home.png', 'assets/og/order.png', 'assets/og/post-checker.png', 'assets/og/solana-whale-tracker.png', 'assets/og/terminal.png', 'assets/og/testers.png', 'assets/og/token-check.png', 'assets/og/tools.png', 'og.png', 'og-request.png', 'og-work.png', 'og-tip.png'],
+    REPORTS: ['assets/og/bank-of-cyprus-incident-20261228.png', 'assets/og/blackboard-2026-12-28-20261228.png', 'assets/og/coinbase-2026-12-25-20261228.png', 'assets/og/dataiku-2026-12-28-20261228.png', 'assets/og/fwb-belgium-2026-12-28-20261228.png', 'assets/og/hellofresh-2026-12-28-20261228.png', 'assets/og/j-t-banka-2026-12-28-20261228.png', 'assets/og/krakow-city-hall-2026-12-28-20261228.png', 'assets/og/maybank-singapore-2026-12-28-20261228.png', 'assets/og/mistral-ai-2026-12-28-20261228.png', 'assets/og/new-zealand-police-2026-12-28-20261228.png', 'assets/og/phoenix-contact-2026-12-28-20261228.png', 'assets/og/report.png', 'assets/og/reports.png', 'assets/og/rogers-communications-2026-12-27-20261228.png', 'assets/og/samsung-electronics-2026-12-28-20261228.png', 'assets/og/spark-nz-2026-12-28-20261228.png', 'assets/og/springer-nature-2026-12-28-20261228.png', 'assets/og/toss-2026-12-28-20261228.png', 'assets/og/vodafone-uk-2026-12-28-20261228.png', 'assets/og/zurich-life-japan-2026-12-28-20261228.png'],
+}
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--sheet", metavar="DIR", help="Write a contact sheet PNG into DIR")
     args = parser.parse_args()
-    try:
-        font_path = find_font()
-    except FileNotFoundError as e:
-        print(e, file=sys.stderr)
-        return 1
-
-    built = [("assets/og/home.png", Image.open(TEMPLATE).convert("RGB"))]
-    for alias in ("og.png", "assets/og/reports.png"):
-        shutil.copyfile(TEMPLATE, ROOT / alias)
-    for rel, lines, support in PAGES:
-        im = render_one(lines, support, font_path)
-        dest = ROOT / rel
-        write_png(dest, im)
-        built.append((rel, im))
-        print(f"{rel}  {dest.stat().st_size} bytes  {im.width}x{im.height}")
-
+    for source, aliases in GROUPS.items():
+        for alias in aliases:
+            shutil.copyfile(ROOT / source, ROOT / alias)
+            print(f"{alias} <- {source}")
     if args.sheet:
-        cols, tw, th = 3, 400, 230
-        sheet = Image.new("RGB", (cols * tw, ((len(built) + cols - 1) // cols) * th), BG)
-        d = ImageDraw.Draw(sheet)
-        for i, (rel, im) in enumerate(built):
-            x, y = (i % cols) * tw, (i // cols) * th
-            sheet.paste(im.resize((400, 210), Image.Resampling.LANCZOS), (x, y))
-            d.text((x + 6, y + 213), rel, fill=WHITE)
+        from PIL import Image
+        sheet = Image.new("RGB", (1200, 315), (5, 7, 11))
+        for i, source in enumerate(GROUPS):
+            with Image.open(ROOT / source) as im:
+                sheet.paste(im.convert("RGB").resize((600, 315)), (i * 600, 0))
         dest = Path(args.sheet)
         dest.mkdir(parents=True, exist_ok=True)
         sheet.save(dest / "og-images-contact-sheet.png")
@@ -147,4 +41,4 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    raise SystemExit(main())

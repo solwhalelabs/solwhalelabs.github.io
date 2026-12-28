@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Each listed page points at a 1200x630 link-preview PNG under assets/og/.
+"""Each listed page points at the current 1200x630 link-preview PNG.
 
 health-check.png is built and checked, but /health-check/ is a redirect stub
 and is not wired.
@@ -68,10 +68,8 @@ def page_html(url_path: str) -> tuple[str, str]:
 class OgImages(unittest.TestCase):
     def assert_wired(self, url_path, slug, line):
         rel, html = page_html(url_path)
-        img = ABS % slug
-        alt = "SolWhale Labs: " + line
-        if slug == "home":
-            alt = "SolWhale Labs — Live Cyberattack Investigations &amp; Threat Intelligence"
+        img = "https://solwhalelabs.com/assets/og-solwhale-2026.png"
+        alt = "SolWhale Labs — External Attack Surface Intelligence"
         self.assertIn('<meta property="og:image" content="%s">' % img, html, rel)
         self.assertIn('<meta property="og:image:width" content="1200">', html, rel)
         self.assertIn('<meta property="og:image:height" content="630">', html, rel)
@@ -113,16 +111,14 @@ class OgImages(unittest.TestCase):
     def test_health_check_stub_is_not_wired(self):
         html = (ROOT / "health-check" / "index.html").read_text(encoding="utf-8")
         self.assertIn('content="redirect"', html)
-        self.assertNotIn("og:image", html)
-        self.assertNotIn("twitter:image", html)
-        self.assertNotIn("twitter:card", html)
+        self.assertIn('<meta property="og:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">', html)
         self.assertNotIn("health-check.png", html)
         self.assert_png("health-check")
 
     def test_home_no_longer_uses_the_check_image(self):
         html = (ROOT / "index.html").read_text(encoding="utf-8")
         self.assertNotIn("assets/og/check.png", html)
-        self.assertIn("assets/og/home.png", html)
+        self.assertIn("assets/og-solwhale-2026.png", html)
 
 
 if __name__ == "__main__":
