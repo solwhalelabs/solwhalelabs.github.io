@@ -202,6 +202,18 @@
     function render(d) {
       var tier = Object.prototype.hasOwnProperty.call(NAMES,d.entitlement_tier) ? d.entitlement_tier : "core";
       setText("account-subscription-tier",NAMES[tier]);
+      var bizEl = document.getElementById("account-business-tier");
+      var bizBtn = document.getElementById("account-open-business");
+      if (bizEl) {
+        if (d.business_tier) {
+          var bName = d.business_tier === "enterprise" ? "Business Enterprise (up to 25 domains · Hourly)" : "Business Team (up to 5 domains · Daily)";
+          bizEl.textContent = "SolWhale Business: " + bName;
+          bizEl.hidden = false;
+        } else {
+          bizEl.hidden = true;
+        }
+      }
+      if (bizBtn) bizBtn.hidden = !d.business_tier;
       var s = d.subscription;
       var detail = "Your Core membership includes essential Android checks and personal web tools.";
       if (s) {

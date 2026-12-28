@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://solwhale-auth.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>SolWhale Business Workspace — Authenticated Console</title>
+<meta name="description" content="Authenticated 8-tool SolWhale Business Workspace for continuous domain monitoring, lookalike radar, vendor scorecards, expiry watchdog, phishing analysis, and NIS2 readiness.">
+<link rel="canonical" href="https://solwhalelabs.com/business/app/">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="SolWhale Business Workspace">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
+<link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/unified.css?v=20261228purge">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261228b1">
+</head>
+<body>
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/" aria-current="page">Business</a>
+      <a class="swu-pill" href="/account/">Account</a>
+    </nav>
+  </div>
+</header>
+
+<main class="bw-wrap">
+  <!-- Loading state -->
+  <section id="bw-loading" class="bw-gate">
+    <span class="bw-badge">SolWhale Business</span>
+    <h1>Loading Business Workspace&hellip;</h1>
+    <p class="bw-sub">Checking your SolWhale session and active Business plan entitlement.</p>
+  </section>
+
+  <!-- Signed-out gate -->
+  <section id="bw-signedout" class="bw-gate" hidden>
+    <span class="bw-badge">Authentication Required</span>
+    <h1>Sign in to open the SolWhale Business Workspace</h1>
+    <p class="bw-sub">Access continuous domain monitoring, drift alerts, vendor scorecards, phishing header analysis, Corporate Device Backup, and NIS2 readiness exports with your SolWhale account.</p>
+    <div class="bw-form-row">
+      <a class="bw-btn" href="/login/?next=/business/app/">Sign in to SolWhale &rarr;</a>
+      <a class="bw-btn bw-btn-ghost" href="/business/">View Business Plans</a>
+    </div>
+  </section>
+
+  <!-- Upgrade gate (signed in without Business tier) -->
+  <section id="bw-upgrade" class="bw-gate" hidden>
+    <span class="bw-badge">Business Subscription Required</span>
+    <h1>Activate SolWhale Business to unlock your Workspace</h1>
+    <p class="bw-sub">Choose Business Team (&euro;79/mo, up to 5 domains daily) or Business Enterprise (&euro;299/mo, up to 25 domains hourly). Billing is in EUR with automatic local-currency checkout via Stripe.</p>
+    <div class="bw-grid-2">
+      <div class="bw-card">
+        <h3>Business Team &mdash; <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span></h3>
+        <p class="bw-sub">Up to 5 domains, daily automated passive monitoring, drift &amp; expiry alerts, and all 8 Business tools.</p>
+        <a class="bw-btn" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" data-biz-checkout="team">Subscribe to Team</a>
+      </div>
+      <div class="bw-card">
+        <h3>Business Enterprise &mdash; <span data-eur="299" data-eur-suffix="/mo">&euro;299/mo</span></h3>
+        <p class="bw-sub">Up to 25 domains, hourly automated passive re-checks, multi-domain PDF rollups, and priority support.</p>
+        <a class="bw-btn" href="https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I" data-biz-checkout="enterprise">Subscribe to Enterprise</a>
+      </div>
+    </div>
+    <div class="bw-form-row">
+      <button type="button" class="bw-btn bw-btn-ghost" id="bw-refresh-status">Already subscribed? Refresh status</button>
+      <a class="bw-btn bw-btn-ghost" href="/account/">Go to Account</a>
+    </div>
+  </section>
+
+  <!-- Authenticated 8-tool Business Workspace -->
+  <section id="bw-workspace" hidden>
+    <div class="bw-topbar">
+      <div>
+        <span class="bw-badge" id="bw-plan-badge">Business Workspace</span>
+        <h1>SolWhale Business Workspace</h1>
+      </div>
+      <div class="bw-topbar-meta no-print">
+        <span class="bw-badge bw-badge-muted" id="bw-user-email"></span>
+        <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-print-pdf="1">Export Boardroom PDF</button>
+        <a class="bw-btn bw-btn-ghost bw-btn-sm" id="bw-portal-btn" href="https://billing.stripe.com/p/login/6oUdR162E9JabFUb0N1wY00">Manage Subscription</a>
+      </div>
+    </div>
+
+    <div class="bw-grid-4" style="margin-bottom:18px">
+      <div class="bw-stat"><div class="bw-stat-label">Monitored Domains</div><div class="bw-stat-val" id="bw-stat-domains">0 / 5</div></div>
+      <div class="bw-stat"><div class="bw-stat-label">Average SolWhale Score</div><div class="bw-stat-val" id="bw-stat-avg">&mdash;</div></div>
+      <div class="bw-stat"><div class="bw-stat-label">Tracked Vendors</div><div class="bw-stat-val" id="bw-stat-vendors">0</div></div>
+      <div class="bw-stat"><div class="bw-stat-label">Recent Alerts</div><div class="bw-stat-val" id="bw-stat-alerts">0</div></div>
+    </div>
+
+    <nav class="bw-tabs no-print" aria-label="Business Workspace tools">
+      <button type="button" class="bw-tab is-active" data-tab="monitor">1. Domain Monitor</button>
+      <button type="button" class="bw-tab" data-tab="device-backup">2. Corporate Device Backup</button>
+      <button type="button" class="bw-tab" data-tab="lookalike">3. Lookalike Radar</button>
+      <button type="button" class="bw-tab" data-tab="vendors">4. Vendor Scorecard</button>
+      <button type="button" class="bw-tab" data-tab="expiries">5. Expiry Watchdog</button>
+      <button type="button" class="bw-tab" data-tab="phishing">6. Phishing &amp; .eml</button>
+      <button type="button" class="bw-tab" data-tab="exposure">7. Exposure Check</button>
+      <button type="button" class="bw-tab" data-tab="readiness">8. NIS2 &amp; Insurance</button>
+    </nav>
+
+    <!-- TAB 1: Domain Monitor -->
+    <div id="panel-monitor" class="bw-panel is-active">
+      <div class="bw-card">
+        <h2>Continuous Attack Surface &amp; Domain Monitor</h2>
+        <p class="bw-sub">Add organization domains for automated passive monitoring across DNS, SPF, DMARC, CAA, DNSSEC, TLS, HTTP security headers, and Certificate Transparency subdomains.</p>
+        <form id="bw-add-domain-form" class="bw-form-row no-print">
+          <input id="bw-domain-input" class="bw-input" type="text" placeholder="example.com" aria-label="Primary domain" required>
+          <button type="submit" class="bw-btn">Add &amp; Scan Domain</button>
+        </form>
+        <p id="bw-domain-msg" class="bw-msg"></p>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead><tr><th>Domain</th><th>SolWhale Score</th><th>Passive Posture</th><th>Last Checked</th><th class="no-print">Actions</th></tr></thead>
+            <tbody id="bw-domains-tbody"></tbody>
+          </table>
+        </div>
+        <div id="bw-history-box" class="bw-chart-box" hidden></div>
+      </div>
+
+      <div class="bw-grid-2">
+        <div class="bw-card no-print">
+          <h3>Drift &amp; Expiry Alert Routing</h3>
+          <p class="bw-sub">Receive automated email or HTTPS webhook alerts when a domain score drops by 5+ points, changes grade, or approaches 30/14/7-day certificate or registration expiry.</p>
+          <form id="bw-settings-form">
+            <div class="bw-form-row"><input id="bw-alert-email" class="bw-input" type="email" placeholder="security@company.com" aria-label="Alert email"></div>
+            <div class="bw-form-row"><input id="bw-webhook-url" class="bw-input" type="url" placeholder="https://hooks.example.com/solwhale" aria-label="Alert webhook URL"></div>
+            <button type="submit" class="bw-btn">Save Alert Settings</button>
+            <p id="bw-settings-msg" class="bw-msg"></p>
+          </form>
+        </div>
+        <div class="bw-card">
+          <h3>Recent Drift &amp; Expiry Alerts</h3>
+          <div class="bw-table-wrap">
+            <table class="bw-table">
+              <thead><tr><th>Time</th><th>Severity</th><th>Message</th><th>Delivery</th></tr></thead>
+              <tbody id="bw-alerts-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Authorized Corporate Device Backup & Export -->
+    <div id="panel-device-backup" class="bw-panel">
+      <div class="bw-card">
+        <span class="bw-badge">Desktop Workstation Utility &middot; Local-Only</span>
+        <h2 style="margin-top:8px">Authorized Corporate Device Backup &amp; Export</h2>
+        <p class="bw-sub"><strong>Corporate Device Backup</strong> is distributed strictly as a desktop workstation utility (macOS, Linux, Windows &mdash; never a mobile store package). It supports overt, operator-present archival of organization-owned unlocked Android devices over physical USB (ADB/MTP) with explicit on-device trust confirmation, generating a local <code>manifest.json</code> and <code>.sha256</code> Chain-of-Custody Log with optional AES-256 local encryption. Zero file data or telemetry is uploaded to SolWhale Labs.</p>
+        <p class="bw-sub" id="bw-backup-meta">Package metadata loading&hellip;</p>
+
+        <h3>Mandatory Pre-Export Authorization Attestation</h3>
+        <p class="bw-sub">Complete all fields and accept all three confirmations below to unlock the authenticated desktop workstation download.</p>
+        <div class="bw-grid-2">
+          <div class="bw-form-row"><input id="att-name" class="bw-input" type="text" placeholder="Operator Full Name"></div>
+          <div class="bw-form-row"><input id="att-role" class="bw-input" type="text" placeholder="Operator Role / Title"></div>
+          <div class="bw-form-row"><input id="att-org" class="bw-input" type="text" placeholder="Organization Name"></div>
+          <div class="bw-form-row"><input id="att-serial" class="bw-input" type="text" placeholder="Device Asset / Serial ID"></div>
+        </div>
+        <div class="bw-form-row">
+          <select id="att-purpose" class="bw-select" aria-label="Business Purpose">
+            <option value="">Select Business Purpose&hellip;</option>
+            <option value="Offboarding">Offboarding</option>
+            <option value="IT Archival">IT Archival</option>
+            <option value="Incident Response">Incident Response</option>
+          </select>
+        </div>
+
+        <label class="bw-check-label"><input type="checkbox" id="att-cb1"><span>I confirm the organization owns this device or holds documented written authorization to export corporate data from it.</span></label>
+        <label class="bw-check-label"><input type="checkbox" id="att-cb2"><span>I confirm the device is physically present, unlocked, and the on-device USB/ADB/MTP trust prompt will be explicitly accepted without lock-screen or MDM bypass.</span></label>
+        <label class="bw-check-label"><input type="checkbox" id="att-cb3"><span>I confirm this export is scoped to authorized business categories or Work Profile data, stored locally on my workstation under applicable data-protection law, with zero upload to SolWhale Labs.</span></label>
+
+        <div class="bw-form-row" style="margin-top:14px">
+          <button type="button" id="bw-backup-download-btn" class="bw-btn" disabled>Download Desktop Utility (.zip)</button>
+        </div>
+        <p id="bw-backup-msg" class="bw-msg"></p>
+      </div>
+    </div>
+
+    <!-- TAB 3: Lookalike Domain Radar -->
+    <div id="panel-lookalike" class="bw-panel">
+      <div class="bw-card">
+        <h2>Brand Impersonation &amp; Lookalike Domain Radar</h2>
+        <p class="bw-sub">Check typosquat, combosquat, TLD-swap, and homoglyph variants via live passive DNS and RDAP, and generate a ready-to-send registrar/hosting abuse takedown email.</p>
+        <form id="bw-lookalike-form" class="bw-form-row no-print">
+          <input id="bw-lookalike-input" class="bw-input" type="text" placeholder="yourbrand.com" aria-label="Brand domain" required>
+          <button type="submit" class="bw-btn">Scan Lookalike Variants</button>
+        </form>
+        <p id="bw-lookalike-msg" class="bw-msg"></p>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead><tr><th>Candidate Domain</th><th>DNS Status</th><th>A Records</th><th>Registrar</th></tr></thead>
+            <tbody id="bw-lookalike-tbody"></tbody>
+          </table>
+        </div>
+        <div style="margin-top:18px">
+          <div class="bw-form-row" style="justify-content:space-between">
+            <h3 style="margin:0">Abuse Takedown Email Template</h3>
+            <button type="button" id="bw-copy-takedown" class="bw-btn bw-btn-ghost bw-btn-sm no-print">Copy Email</button>
+          </div>
+          <pre id="bw-takedown-pre" class="bw-pre">Run a lookalike scan above to generate a targeted registrar abuse notice.</pre>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Vendor & Third-Party Risk Scorecard -->
+    <div id="panel-vendors" class="bw-panel">
+      <div class="bw-card">
+        <div class="bw-form-row" style="justify-content:space-between">
+          <div>
+            <h2>Vendor &amp; Third-Party Risk Scorecard</h2>
+            <p class="bw-sub">Track supplier and third-party domains side-by-side using passive SolWhale Scores.</p>
+          </div>
+          <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm no-print" data-print-pdf="1">Print PDF Summary</button>
+        </div>
+        <form id="bw-vendor-form" class="bw-form-row no-print">
+          <input id="bw-vendor-input" class="bw-input" type="text" placeholder="vendor-domain.com" aria-label="Vendor domain" required>
+          <button type="submit" class="bw-btn">Add &amp; Score Vendor</button>
+        </form>
+        <p id="bw-vendor-msg" class="bw-msg"></p>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead><tr><th>Vendor Domain</th><th>SolWhale Score</th><th>DMARC Policy</th><th>Last Checked</th><th class="no-print">Actions</th></tr></thead>
+            <tbody id="bw-vendors-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 5: TLS & Domain Expiry Watchdog -->
+    <div id="panel-expiries" class="bw-panel">
+      <div class="bw-card">
+        <h2>TLS Certificate &amp; Domain Expiry Watchdog</h2>
+        <p class="bw-sub">Proactive 30-day, 14-day, and 7-day countdowns observed from passive Certificate Transparency and RDAP records across all monitored domains.</p>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead><tr><th>Domain</th><th>Asset Type</th><th>Observed Expiry</th><th>Days Remaining</th><th>Alert Band</th></tr></thead>
+            <tbody id="bw-expiries-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 6: Corporate Phishing & .eml Header Analyzer -->
+    <div id="panel-phishing" class="bw-panel">
+      <div class="bw-card">
+        <h2>Corporate Phishing &amp; .eml Header Analyzer</h2>
+        <p class="bw-sub">Paste raw email headers (.eml) and/or a suspicious URL to trace Received hops, check live sender SPF/DMARC records, flag From/Return-Path/Reply-To mismatches, and get an IT help-desk verdict.</p>
+        <form id="bw-phish-form">
+          <textarea id="bw-phish-headers" class="bw-textarea" placeholder="Paste raw email headers (From, Return-Path, Reply-To, Authentication-Results, Received...)"></textarea>
+          <div class="bw-form-row" style="margin-top:10px">
+            <input id="bw-phish-url" class="bw-input" type="url" placeholder="Optional suspicious URL (https://...)">
+            <button type="submit" class="bw-btn">Analyze Headers &amp; URL</button>
+          </div>
+          <p id="bw-phish-msg" class="bw-msg"></p>
+        </form>
+        <div id="bw-phish-result"></div>
+      </div>
+    </div>
+
+    <!-- TAB 7: Company Exposure Check -->
+    <div id="panel-exposure" class="bw-panel">
+      <div class="bw-card">
+        <h2>Company Exposure Check</h2>
+        <p class="bw-sub">Passive domain-level assessment of email spoofing posture, non-production CT certificate hostnames, security.txt availability, and a prioritized credential-rotation checklist.</p>
+        <form id="bw-exposure-form" class="bw-form-row no-print">
+          <input id="bw-exposure-input" class="bw-input" type="text" placeholder="company.com" aria-label="Company domain" required>
+          <button type="submit" class="bw-btn">Run Passive Exposure Check</button>
+        </form>
+        <p id="bw-exposure-msg" class="bw-msg"></p>
+        <div id="bw-exposure-result"></div>
+      </div>
+    </div>
+
+    <!-- TAB 8: Cyber Insurance & NIS2 Readiness Pack -->
+    <div id="panel-readiness" class="bw-panel">
+      <div class="bw-card">
+        <div class="bw-form-row" style="justify-content:space-between">
+          <div>
+            <h2>Cyber Insurance &amp; NIS2 Readiness Pack</h2>
+            <p class="bw-sub">Boardroom PDF and structured JSON evidence bundle compiled from live Business Workspace telemetry.</p>
+          </div>
+          <div class="bw-form-row no-print" style="margin:0">
+            <button type="button" id="bw-download-json" class="bw-btn">Download JSON Evidence</button>
+            <button type="button" class="bw-btn bw-btn-ghost" data-print-pdf="1">Print / Save Boardroom PDF</button>
+          </div>
+        </div>
+        <div class="bw-table-wrap">
+          <table class="bw-table">
+            <thead><tr><th>Control Area</th><th>Status</th><th>Observed Evidence</th></tr></thead>
+            <tbody id="bw-nis2-tbody"></tbody>
+          </table>
+        </div>
+        <h3 style="margin-top:18px">Structured JSON Evidence Preview</h3>
+        <pre id="bw-readiness-json" class="bw-pre">Loading readiness pack&hellip;</pre>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- swl:footer:start -->
+<footer class="swu-footer">
+  <div class="swu-footer-inner">
+    <nav class="swu-footer-links" aria-label="Footer navigation"><a href="/reports/">Reports</a><a href="/personal/">Personal</a><a href="/business/">Business</a><a href="/tools/">Tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/account/">Account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></nav>
+    <p class="swu-footer-copy">&copy; 2026 SolWhale Labs.</p>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+<script src="/assets/currency.js?v=20261228u2" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261228b1" defer></script>
+</body>
+</html>

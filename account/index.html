@@ -84,10 +84,12 @@
         </div>
         <p id="account-checkout-notice" role="status" aria-live="polite"></p>
         <p id="account-subscription-detail">Loading your membership…</p>
+        <p class="pbs-sync" id="account-business-tier" hidden></p>
         <p class="pbs-sync" id="account-subscription-sync" role="status" aria-live="polite">Syncing with your SolWhale account…</p>
         <p class="pbs-error" id="account-subscription-error" role="alert"></p>
         <div class="pbs-actions">
-          <button class="swu-btn-primary" id="account-manage-subscription" type="button" hidden>Manage subscription</button>
+          <a href="/business/app/" class="swu-btn-primary" id="account-open-business" hidden>Open Business Workspace &rarr;</a>
+          <button class="swu-btn-secondary" id="account-manage-subscription" type="button" hidden>Manage subscription</button>
           <a class="swu-btn-secondary" id="account-view-plans" href="/personal/#plans">View Personal plans</a>
           <button class="swu-btn-secondary" id="account-refresh-subscription" type="button">Refresh</button>
         </div>
