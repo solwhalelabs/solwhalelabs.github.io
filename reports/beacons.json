@@ -1,5 +1,19 @@
 [
   {
+    "id": "krakow-city-hall-2026-12-28",
+    "org": "Krakow City Hall",
+    "city": "Krakow",
+    "country": "Poland",
+    "lat": 50.0614,
+    "lon": 19.9366,
+    "score": 69,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T15:40:00+02:00",
+    "url": "/reports/krakow-city-hall-2026-12-28/",
+    "summary": "Cyberattack on 23–24 Dec disrupted most electronic resident services — plain HTTP not redirected & DMARC sp=none."
+  },
+  {
     "id": "fwb-belgium-2026-12-28",
     "org": "Wallonia-Brussels Federation",
     "city": "Brussels",
