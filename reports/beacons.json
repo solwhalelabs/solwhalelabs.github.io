@@ -1,5 +1,19 @@
 [
   {
+    "id": "zurich-life-japan-2026-12-28",
+    "org": "Zurich Life Japan",
+    "city": "Tokyo",
+    "country": "Japan",
+    "lat": 35.6762,
+    "lon": 139.6503,
+    "score": 52,
+    "grade": "F",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-28T19:20:00+02:00",
+    "url": "/reports/zurich-life-japan-2026-12-28/",
+    "summary": "Unauthorized access leaked up to 1.5 million records — no DMARC on zurichlife.co.jp & no HSTS on the homepage."
+  },
+  {
     "id": "hellofresh-2026-12-28",
     "org": "HelloFresh",
     "city": "Berlin",
