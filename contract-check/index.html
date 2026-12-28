@@ -34,8 +34,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]},{"@type":"Service","name":"Contract Check","serviceType":"Smart contract review","provider":{"@type":"Organization","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512}},"url":"https://solwhalelabs.com/contract-check/","description":"A written smart contract review of Solana or EVM code, published or customer-provided code at a fixed price.","offers":{"@type":"AggregateOffer","priceCurrency":"EUR","description":"Paid by card through Stripe Checkout.","lowPrice":"49.00","highPrice":"299.00","offerCount":3,"url":"https://solwhalelabs.com/contract-check/#request"}}]}</script>
-<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
-<link rel="stylesheet" href="/assets/unified.css?v=20261228u1">
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u2">
+<link rel="stylesheet" href="/assets/unified.css?v=20261228u2">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -45,9 +45,9 @@
     <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
     <nav class="swu-nav" aria-label="Primary">
       <a class="swu-pill" href="/reports/">Reports</a>
-      <a class="swu-pill" href="/tools/">Tools</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/">Business</a>
       <a class="swu-pill" href="/contact/">Contact</a>
-      <a class="swu-pill swu-pill-primary hv4-signin" href="/login/">Sign in</a>
     </nav>
   </div>
 </header>
@@ -75,18 +75,16 @@
       </div>
     </section>
 
-    <section id="tiers" class="section section-soft" aria-labelledby="tiers-title">
-      <div class="wrap">
-        <div class="section-head center"><h2 id="tiers-title">Tiers and prices</h2>
-          <p>Pay by card through Stripe Checkout in your local currency where available.</p></div>
-        <div class="grid-3 cc-tiers">
-          <article class="card"><div class="card-body"><h3>Quick</h3><p class="cc-price"><span data-eur="49">€49</span></p><p>1 contract, up to about 300 lines.</p><p class="muted">Report within 48 hours of the clock start.</p><p><a class="btn btn-primary" href="https://buy.stripe.com/5kQ28j9eQaNecJY7OB1wY0B" target="_blank" rel="noopener noreferrer" data-stripe-service="contract-check-quick">Choose Quick</a></p></div></article>
-          <article class="card"><div class="card-body"><h3>Standard</h3><p class="cc-price"><span data-eur="149">€149</span></p><p>Up to about 1,000 lines: one repo or module, a few files.</p><p class="muted">Report in 3 to 4 days.</p><p><a class="btn btn-primary" href="https://buy.stripe.com/4gMdR176I1cEh0e1qd1wY0C" target="_blank" rel="noopener noreferrer" data-stripe-service="contract-check-standard">Choose Standard</a></p></div></article>
-          <article class="card"><div class="card-body"><h3>Custom</h3><p class="cc-price">from <span data-eur="299">€299</span> <small>quoted</small></p><p>More than about 1,000 lines, several modules, an unusual stack, or a tight deadline.</p><p class="muted">Quote on request by email. Delivery time agreed in the quote.</p></div></article>
-        </div>
-        <p class="center-text cc-more"><a href="/terms/#contract-check">Full tiers, scope and terms</a> &middot; <a href="/contract-check/process/">How a request works</a> &middot; <a href="/contract-check/report-template/">Report template</a></p>
-      </div>
-    </section>
+    <section class="swu-sub-banner" aria-label="SolWhale Subscriptions">
+  <div class="swu-sub-banner-copy">
+    <h2>Included in SolWhale Personal &amp; Business</h2>
+    <p>Zero per-tool fees. Use Personal for Android, Browser, and daily checks, or Business for continuous monitoring across up to 25 domains.</p>
+  </div>
+  <div class="swu-sub-banner-actions">
+    <a class="swu-btn-secondary" href="/personal/">View Personal</a>
+    <a class="swu-btn-primary" href="/business/">View Business</a>
+  </div>
+</section>
 
     <section class="section" aria-labelledby="how-title">
       <div class="wrap">
@@ -120,31 +118,16 @@
       </div>
     </section>
 
-    <section id="request" class="section" aria-labelledby="request-title">
-      <div class="wrap-narrow">
-        <div class="section-head center"><h2 id="request-title">Request a Contract Check</h2>
-          <p>Quick and Standard: choose a tier and pay through Stripe Checkout. Custom is quoted by email.</p></div>
-        <div class="card oc-form">
-          <div class="card-body">
-            <p>At Stripe Checkout, enter the repository URL or contract address in the required target field. Use an HTTPS repository URL, an EVM address or a Solana address. Your report is sent to the email address you provide at checkout.</p>
-            <p>After checkout, email <a href="mailto:hello@solwhalelabs.com?subject=Contract%20Check%20scope">hello@solwhalelabs.com</a> with your receipt, the full 40-character commit hash and the files to review. Never include wallet keys, seed phrases, API keys or passwords.</p>
-            <details class="oc-terms-d cc-terms" open>
-              <summary>Contract Check terms</summary>
-              <ul id="cc-terms">
-                <li>Prepared by SolWhale Labs. This review covers the items listed above; for a full independent security review, engage a dedicated review firm.</li>
-                <li>One re-check of the listed issues is included if a fix commit arrives within 14 days of delivery.</li>
-                <li>If your Contract Check isn't delivered within its stated time (48 hours for Quick, 3–4 days for Standard, from payment confirmation), we deliver it or credit you for a future Contract Check. Refund requests are reviewed case by case at hello@solwhalelabs.com.</li>
-                <li>Paid too much? Email hello@solwhalelabs.com with your order ID and we'll credit the difference toward a future Contract Check.</li>
-              </ul>
-            </details>
-            <p>By purchasing, you accept the <a href="/terms/#contract-check">Contract Check terms</a>.</p>
-            <p class="actions"><a class="btn btn-primary" href="https://buy.stripe.com/5kQ28j9eQaNecJY7OB1wY0B" target="_blank" rel="noopener noreferrer" data-stripe-service="contract-check-quick">Quick — <span data-eur="49">€49</span></a> <a class="btn btn-primary" href="https://buy.stripe.com/4gMdR176I1cEh0e1qd1wY0C" target="_blank" rel="noopener noreferrer" data-stripe-service="contract-check-standard">Standard — <span data-eur="149">€149</span></a></p>
-            <p class="muted small">More than about 1,000 lines, several modules or a tight deadline? Custom (from <span data-eur="299">€299</span>) is quoted on request by email: <a href="mailto:hello@solwhalelabs.com?subject=Contract%20Check%20quote">hello@solwhalelabs.com</a>.</p>
-            <p class="muted small">Submit code that is published or that you have the right to share with us. We decline closed-source code we cannot access, scams and anything that needs keys or real funds. <a href="/contract-check/process/">What we decline</a>.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+    <section class="swu-sub-banner" aria-label="SolWhale Subscriptions">
+  <div class="swu-sub-banner-copy">
+    <h2>Included in SolWhale Personal &amp; Business</h2>
+    <p>Zero per-tool fees. Use Personal for Android, Browser, and daily checks, or Business for continuous monitoring across up to 25 domains.</p>
+  </div>
+  <div class="swu-sub-banner-actions">
+    <a class="swu-btn-secondary" href="/personal/">View Personal</a>
+    <a class="swu-btn-primary" href="/business/">View Business</a>
+  </div>
+</section>
 
     <section class="section section-soft" aria-labelledby="more-title">
       <div class="wrap-narrow">

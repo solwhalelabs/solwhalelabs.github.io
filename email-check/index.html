@@ -35,8 +35,8 @@
 <link rel="stylesheet" href="/assets/site.css?v=20261228stripe2">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/email-check/#app","name":"SolWhale Labs Email Spoofing and Deliverability Check","url":"https://solwhalelabs.com/email-check/","description":"Check MX, SPF and DMARC DNS records for your domain to spot email spoofing exposure and spam deliverability issues.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"DMARC and SPF Checker","item":"https://solwhalelabs.com/email-check/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a DMARC and SPF checker do?","acceptedAnswer":{"@type":"Answer","text":"It looks up the MX, SPF and DMARC DNS records for your domain and shows whether they exist and whether attackers could spoof email from your domain."}},{"@type":"Question","name":"Why do emails from my domain go to spam?","acceptedAnswer":{"@type":"Answer","text":"Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving mail servers cannot confirm the message came from an authorised sender."}},{"@type":"Question","name":"What DMARC policy should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with p=none to collect reports, then move to quarantine and finally reject once all legitimate sending services pass."}}]}]}</script>
-<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228osa">
-<link rel="stylesheet" href="/assets/unified.css?v=20261228u1">
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u2">
+<link rel="stylesheet" href="/assets/unified.css?v=20261228u2">
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -45,9 +45,9 @@
     <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
     <nav class="swu-nav" aria-label="Primary">
       <a class="swu-pill" href="/reports/">Reports</a>
-      <a class="swu-pill" href="/tools/">Tools</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/">Business</a>
       <a class="swu-pill" href="/contact/">Contact</a>
-      <a class="swu-pill swu-pill-primary hv4-signin" href="/login/">Sign in</a>
     </nav>
   </div>
 </header>
@@ -78,18 +78,16 @@
     <ul id="email-check-list" class="sc-check-list"></ul>
   </section>
 
-  <section class="spy-buy" id="email-fix-pack" aria-labelledby="ec-buy-h">
-    <div class="spy-buy-card">
-      <div class="spy-buy-text">
-        <h2 id="ec-buy-h">Security + Email Fix</h2>
-        <p>SPF, DMARC, HSTS and core headers.</p>
-      </div>
-      <div class="spy-buy-btns">
-        <a class="v3-btn" href="https://buy.stripe.com/3cI28j3Uw7B2bFUc4R1wY06" target="_blank" rel="noopener noreferrer" data-eur="99" data-eur-prefix="Pay " data-eur-suffix=" by Card" data-stripe-service="security-email-fix">Pay €99 by Card</a>
-      </div>
-    </div>
-    <p class="v3-pay-note" data-i18n="pay.note">Pay by card through Stripe Checkout in your local currency where available.</p>
-  </section>
+  <section class="swu-sub-banner" aria-label="SolWhale Subscriptions">
+  <div class="swu-sub-banner-copy">
+    <h2>Included in SolWhale Personal &amp; Business</h2>
+    <p>Zero per-tool fees. Use Personal for Android, Browser, and daily checks, or Business for continuous monitoring across up to 25 domains.</p>
+  </div>
+  <div class="swu-sub-banner-actions">
+    <a class="swu-btn-secondary" href="/personal/">View Personal</a>
+    <a class="swu-btn-primary" href="/business/">View Business</a>
+  </div>
+</section>
   <nav class="v3-linkbar" aria-label="More"><a href="/website-scanner/">Check Security Headers &rarr;</a><span aria-hidden="true">&middot;</span><a href="/guides/fix-dmarc-spf-email-spoofing/">SPF &amp; DMARC Guide &rarr;</a><span aria-hidden="true">&middot;</span><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a></nav>
 </div>
 </main>

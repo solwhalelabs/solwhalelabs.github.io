@@ -118,4 +118,17 @@
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
   else init();
+
+  try {
+    var eurNodes = document.querySelectorAll('[data-eur]');
+    for (var i = 0; i < eurNodes.length; i++) {
+      var el = eurNodes[i];
+      var base = el.getAttribute('data-eur');
+      var tierKey = base === '199' ? 'professional' : (base === '499' ? 'enterprise' : null);
+      if (tierKey && PRICES[tierKey] && PRICES[tierKey][currency]) {
+        var suffix = el.getAttribute('data-eur-suffix') || '';
+        el.textContent = formatAmount(PRICES[tierKey][currency], currency) + suffix;
+      }
+    }
+  } catch (e) {}
 })();

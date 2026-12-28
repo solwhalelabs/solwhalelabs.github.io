@@ -563,3 +563,560 @@ body.contact-page .contact-card-action {
 body.contact-page .contact-card-action:hover {
   color: #FFFFFF;
 }
+
+
+/* =========================================================================
+   6. HOMEPAGE CRISP TYPOGRAPHY (KILL MUDDY RAINBOW GRADIENT) & ZERO OVERFLOW
+   ========================================================================= */
+html, body {
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Crisp high-contrast white H1 on homepage (replaces dim pastel rainbow gradient) */
+html body.home-v4 h1,
+html body.home-v4 .hv4-h1,
+html body.home-v4 .hv5-h1,
+html body.home-v4 .hs-h1,
+html body.home-v4 .hv4-hero h1,
+html body.home-v4 .hv4-hero h1 span,
+html body.home-v4 h1 .grad {
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
+  -webkit-text-fill-color: #F8FAFC !important;
+  color: #F8FAFC !important;
+  letter-spacing: -0.03em;
+}
+html body.home-v4 .swu-hero-accent {
+  -webkit-text-fill-color: var(--swu-accent) !important;
+  color: var(--swu-accent) !important;
+}
+
+/* Prevent horizontal overflow on dossier tables, code blocks, and diagrams */
+main, article, section, .live-section, .ix-card, .ix-tabpanel, .ix-vector, .ix-grid {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+.live-section code,
+.live-section pre,
+.live-table td,
+.live-table th,
+.ix-card code,
+.ix-card p,
+.ix-card li {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.live-table-wrap,
+.live-section pre,
+.ix-diagram-desktop {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.live-table {
+  width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
+}
+
+/* Eliminate double-nested card borders across dossiers & hub sections */
+.live-section > .ix-card,
+.ix-tabpanel > .ix-card,
+.sw-pricing .sw-pricing-inner {
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.ix-tabpanel {
+  border: 1px solid var(--swu-border);
+  border-radius: 14px;
+  background: var(--swu-surface);
+}
+.ix-tabpanel > .ix-card {
+  background: transparent;
+}
+
+/* Kill legacy green/teal glow blobs behind /tools/ Personal/Business toggle */
+.v3-seg,
+.v3-seg::before,
+.v3-seg::after,
+.v3-seg-active,
+.v3-seg button,
+.v3-seg a {
+  box-shadow: none !important;
+  filter: none !important;
+}
+
+/* =========================================================================
+   7. PER-DOSSIER COMPACT UPGRADE BAR (.swu-dossier-cta)
+   ========================================================================= */
+.swu-dossier-cta {
+  margin: 28px 0 8px;
+  padding: 24px;
+  background: var(--swu-surface);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 16px;
+}
+.swu-dossier-cta-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--swu-accent);
+  margin-bottom: 8px;
+}
+.swu-dossier-cta h2 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.25;
+  color: #F8FAFC;
+  letter-spacing: -0.02em;
+}
+.swu-dossier-cta p.swu-dossier-cta-sub {
+  margin: 0 0 18px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--swu-text-muted);
+  max-width: 68ch;
+}
+.swu-dossier-cta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.swu-btn-primary,
+a.swu-btn-primary,
+a.swu-btn-primary:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: #F8FAFC;
+  border: 1px solid #F8FAFC;
+  color: #05070B;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.swu-btn-primary:hover {
+  background: var(--swu-accent);
+  border-color: var(--swu-accent);
+  color: #05070B;
+}
+.swu-btn-secondary,
+a.swu-btn-secondary,
+a.swu-btn-secondary:visited {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--swu-surface-2);
+  border: 1px solid var(--swu-border-strong);
+  color: #F8FAFC;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.swu-btn-secondary:hover {
+  background: var(--swu-surface-hover);
+  border-color: rgba(34, 211, 238, 0.55);
+  color: #FFFFFF;
+}
+.swu-dossier-cta-meta {
+  margin: 14px 0 0;
+  font-size: 12.5px;
+  color: var(--swu-text-dim);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+.swu-dossier-cta-meta a {
+  color: var(--swu-text-muted);
+  text-decoration: none;
+}
+.swu-dossier-cta-meta a:hover {
+  color: var(--swu-accent);
+}
+
+/* =========================================================================
+   8. TOOL-PAGE SUBSCRIPTION BANNER (REPLACES A-LA-CARTE FIX PACKS)
+   ========================================================================= */
+.swu-sub-banner {
+  margin: 28px auto;
+  padding: 22px 24px;
+  max-width: 960px;
+  background: var(--swu-surface);
+  border: 1px solid var(--swu-border-strong);
+  border-radius: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.swu-sub-banner-copy {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+.swu-sub-banner-copy h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #F8FAFC;
+  letter-spacing: -0.015em;
+}
+.swu-sub-banner-copy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--swu-text-muted);
+}
+.swu-sub-banner-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+/* =========================================================================
+   9. COMPACT LINEAR/STRIPE-GRADE /tools/ DIRECTORY (.swt-*)
+   ========================================================================= */
+.swt-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 36px 20px 64px;
+}
+.swt-hero {
+  max-width: 680px;
+  margin: 0 0 24px;
+}
+.swt-kicker {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--swu-accent);
+  margin-bottom: 10px;
+}
+.swt-hero h1 {
+  margin: 0 0 10px;
+  font-size: clamp(28px, 4.5vw, 40px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  color: #F8FAFC;
+}
+.swt-hero p {
+  margin: 0;
+  font-size: 15.5px;
+  line-height: 1.55;
+  color: var(--swu-text-muted);
+}
+.swt-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--swu-surface);
+  border: 1px solid var(--swu-border);
+  border-radius: 999px;
+  margin: 0 0 28px;
+}
+.swt-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--swu-text-muted);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  padding: 8px 18px;
+  border-radius: 999px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.swt-tab:hover {
+  color: #F8FAFC;
+}
+.swt-tab[aria-selected="true"],
+.swt-tab.is-active {
+  background: #F8FAFC;
+  color: #05070B;
+}
+.swt-section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 14px;
+}
+.swt-section-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #F8FAFC;
+  letter-spacing: -0.015em;
+}
+.swt-section-head a {
+  font-size: 13.5px;
+  color: var(--swu-accent);
+  text-decoration: none;
+  font-weight: 500;
+}
+.swt-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 32px;
+}
+@media (max-width: 960px) {
+  .swt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .swt-grid { grid-template-columns: 1fr; }
+}
+.swt-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 18px;
+  background: var(--swu-surface);
+  border: 1px solid var(--swu-border);
+  border-radius: 14px;
+  text-decoration: none;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.swt-card:hover {
+  border-color: rgba(34, 211, 238, 0.42);
+  background: var(--swu-surface-2);
+}
+.swt-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.swt-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.24);
+  color: var(--swu-accent);
+  flex: none;
+}
+.swt-meta {
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--swu-text-dim);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--swu-border);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.swt-card h3 {
+  margin: 2px 0 0;
+  font-size: 16px;
+  font-weight: 600;
+  color: #F8FAFC;
+  letter-spacing: -0.015em;
+}
+.swt-card p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--swu-text-muted);
+  flex: 1;
+}
+.swt-card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--swu-accent);
+}
+.swt-card:hover .swt-card-cta {
+  color: #FFFFFF;
+}
+
+/* =========================================================================
+   10. BOARDROOM PRODUCT PAGES (/personal/ & /business/) (.swp-*)
+   ========================================================================= */
+.swp-wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 40px 20px 72px;
+}
+.swp-hero {
+  max-width: 740px;
+  margin-bottom: 36px;
+}
+.swp-hero h1 {
+  margin: 0 0 12px;
+  font-size: clamp(30px, 5vw, 46px);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: #F8FAFC;
+}
+.swp-hero p {
+  margin: 0 0 22px;
+  font-size: 16.5px;
+  line-height: 1.55;
+  color: var(--swu-text-muted);
+  max-width: 60ch;
+}
+.swp-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.swp-section {
+  margin: 44px 0 0;
+}
+.swp-section h2 {
+  margin: 0 0 8px;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: #F8FAFC;
+}
+.swp-section-sub {
+  margin: 0 0 20px;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--swu-text-muted);
+  max-width: 64ch;
+}
+.swp-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.swp-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.swp-grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 960px) {
+  .swp-grid-3, .swp-grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .swp-grid-2, .swp-grid-3, .swp-grid-4 { grid-template-columns: 1fr; }
+}
+.swp-card {
+  display: flex;
+  flex-direction: column;
+  padding: 22px;
+  background: var(--swu-surface);
+  border: 1px solid var(--swu-border);
+  border-radius: 16px;
+}
+.swp-card.is-featured {
+  border-color: rgba(34, 211, 238, 0.48);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.05) 0%, var(--swu-surface) 100%);
+}
+.swp-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--swu-accent);
+  background: rgba(34, 211, 238, 0.10);
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  padding: 3px 9px;
+  border-radius: 999px;
+  margin-bottom: 12px;
+}
+.swp-card h3 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  color: #F8FAFC;
+  letter-spacing: -0.015em;
+}
+.swp-price {
+  margin: 4px 0 12px;
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  color: #F8FAFC;
+}
+.swp-price small {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--swu-text-muted);
+}
+.swp-card p {
+  margin: 0 0 14px;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--swu-text-muted);
+}
+.swp-list {
+  margin: 0 0 20px;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+.swp-list li {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #CBD5E1;
+  padding-left: 18px;
+  position: relative;
+}
+.swp-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--swu-accent);
+}
+.swp-card-link {
+  margin-top: auto;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--swu-accent);
+  text-decoration: none;
+}
+.swp-card-link:hover {
+  color: #FFFFFF;
+}
+.swp-note {
+  margin-top: 14px;
+  font-size: 12.5px;
+  color: var(--swu-text-dim);
+  line-height: 1.5;
+}
