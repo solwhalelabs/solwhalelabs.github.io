@@ -111,7 +111,7 @@ class PostCheckerPage(unittest.TestCase):
     def test_stylesheet_and_no_inline_style_or_script(self):
         sheets = re.findall(r'<link[^>]+rel="stylesheet"[^>]*>', self.html)
         hrefs = [re.search(r'href="([^"]+)"', s).group(1) for s in sheets]
-        self.assertEqual(hrefs, ["/assets/site.css?v=v3f", "/assets/post-checker/post-checker.css?v=pc1", "/assets/footer-unified.css?v=20261228t1"])
+        self.assertEqual(hrefs, ["/assets/site.css?v=20261228apps", "/assets/post-checker/post-checker.css?v=pc1", "/assets/footer-unified.css?v=20261228t1"])
         self.assertIsNone(re.search(r"<style[\s>]", self.html))
         self.assertIsNone(re.search(r'\sstyle="', self.html))
         # Scripts: JSON-LD, the shared header files, and this page's script. No inline JS.
@@ -225,7 +225,7 @@ class OneBreadcrumb(unittest.TestCase):
     def test_one_breadcrumb_per_page(self):
         for p in ROOT.rglob("*.html"):
             rel = p.relative_to(ROOT).as_posix()
-            if rel.startswith(("_site/", "node_modules/", "autocall/app/")):
+            if rel.startswith(("_site/", "node_modules/")):
                 continue
             self.assertLessEqual(p.read_text(encoding="utf-8").count('aria-label="Breadcrumb"'), 1, rel)
         pc = (ROOT / "post-checker" / "index.html").read_text(encoding="utf-8")

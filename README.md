@@ -20,7 +20,7 @@ Repository `solwhalelabs.github.io`, owned by `solwhalelabs`. GitHub Pages: bran
 
 ## Retired pages
 
-GitHub Pages cannot send a server 301, so retired paths (`/sealbook/`, `/tabtally/` and their demos, `/solwhale-watch/`, `/solwhale-watch/tip/`, `/health-check/`, `/contract-check/terms/`, `/offline.html`) are small stub pages: a 0-second meta refresh, a `location.replace` from `assets/redirect.js`, a canonical link to the new page and `noindex`. They are not in the sitemap, nav or footer.
+GitHub Pages cannot send a server 301, so retired paths (`/solwhale-watch/`, `/solwhale-watch/tip/`, `/health-check/`, `/contract-check/terms/`, `/offline.html`) are small stub pages: a 0-second meta refresh, a `location.replace` from `assets/redirect.js`, a canonical link to the new page and `noindex`. They are not in the sitemap, nav or footer.
 
 
 ## Dust Sweeper

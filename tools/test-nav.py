@@ -30,7 +30,7 @@ class Header(unittest.TestCase):
         checked = 0
         for p in sorted(ROOT.rglob("*.html")):
             rel = p.relative_to(ROOT).as_posix()
-            if rel.startswith(("_partials/", "autocall/app/", "agent-check/")):
+            if rel.startswith(("_partials/", "agent-check/")):
                 continue
             html = p.read_text(encoding="utf-8")
             if 'name="swl-page" content="redirect"' in html:

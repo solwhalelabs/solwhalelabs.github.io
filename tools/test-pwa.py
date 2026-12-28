@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SW = (ROOT / "sw.js").read_text(encoding="utf-8")
 REG = (ROOT / "assets" / "sw-register.js").read_text(encoding="utf-8")
 MANIFEST = json.loads((ROOT / "manifest.webmanifest").read_text(encoding="utf-8"))
-SKIP = ("_partials/", "autocall/app/")
+SKIP = ("_partials/",)
 
 
 def png_info(path):
@@ -78,7 +78,7 @@ class Pages(unittest.TestCase):
             self.assertIn('<link rel="apple-touch-icon"', t, rel)
             self.assertIn('<meta name="theme-color" content="%s">' % MANIFEST["theme_color"], t, rel)
             self.assertIn('<meta name="color-scheme" content="dark">', t, rel)
-            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=v3f">', t, rel)
+            self.assertIn('<link rel="stylesheet" href="/assets/site.css?v=20261228apps">', t, rel)
             self.assertNotIn('href="/assets/site.css"', t.replace('/assets/site.css?v=wave2', ''), rel)
             self.assertTrue(
                 t.index('<meta charset="utf-8">') < t.index('<meta name="color-scheme" content="dark">') < t.index('<meta name="theme-color"'),
@@ -139,7 +139,7 @@ class Pages(unittest.TestCase):
         for path in ("/assets/checkout/", "/solwhale-watch-pay/", "/sw.js",
                      "/assets/dust-sweeper/", "/assets/wallet.js", "/assets/wallet-detect.js",
                      "/assets/wallets/", "/assets/evm-token-check/", "/dust-sweeper",
-                     "/autocall/", "/contract-check/", "/sol-token-check/"):
+                     "/contract-check/", "/sol-token-check/"):
             self.assertIn('"%s"' % path, SW, path)
         self.assertNotIn('"/dust-sweeper/"', SW.split("const SHELL", 1)[1].split("]", 1)[0])
         # "/dust-sweeper" (no trailing slash) also matches /dust-sweeper/ via startsWith.

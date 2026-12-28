@@ -30,7 +30,7 @@
 <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/site.css?v=v3f">
+<link rel="stylesheet" href="/assets/site.css?v=20261228apps">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs","https://solwhalelabs.gumroad.com/"]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228t1">
 </head>
@@ -108,9 +108,9 @@
       <li><strong>Sign-in and account metadata (<code>auth.solwhalelabs.com</code>).</strong> The Android app supports sign-in with a 6-digit email code, Google OAuth, GitHub OAuth, X OAuth (using PKCE and single-use code exchange), and WebAuthn Passkeys. Our auth database stores only your user ID, sign-in email address, linked OAuth provider ID or handle, optional marketing opt-in preference and timestamp, hashed session tokens, hashed one-time codes, and passkey credential records (credential ID, key material, sign count, and an optional device label up to 60 characters).</li>
       <li><strong>Abuse protection and rate limiting.</strong> To prevent brute-force sign-in attempts, <code>auth.solwhalelabs.com</code> temporarily records keyed HMAC-SHA-256 hashes of the requesting IP address and email in a short-lived rate-limit table. Raw IP addresses are never stored, and rate-limit windows expire automatically within 30 minutes.</li>
       <li><strong>Zero-knowledge on-device vaults.</strong> Passwords, decoy vault entries, 2FA Authenticator secrets, Leak Watch items, Canary Traps, Email Aliases, Intruder Log entries, Dead-Drop notes, Data-Broker profiles, Scam Shield alerts, Wi-Fi baselines, and scan history stay only on your device (encrypted locally with Android Keystore AES-256-GCM) and are never uploaded to SolWhale servers.</li>
-      <li><strong>Location, Bluetooth and nearby Wi-Fi scans.</strong> <strong>Stalker Tracker</strong>, <strong>Room Sweep / Ghost Radar</strong>, <strong>Evil Twin Wi-Fi</strong>, and <strong>Wi-Fi Radar</strong> request Android Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), Bluetooth scan (<code>BLUETOOTH_SCAN</code>), or nearby Wi-Fi (<code>NEARBY_WIFI_DEVICES</code>) permissions only when you run a scan, after an in-app disclosure. All local network, Wi-Fi, and Bluetooth inspection runs on your device; location data and nearby device lists are never uploaded.</li>
+      <li><strong>Location, Bluetooth and nearby Wi-Fi scans.</strong> <strong>Stalker Tracker</strong>, <strong>Room Sweep / Ghost Radar</strong>, and <strong>Evil Twin Wi-Fi</strong> request Android Location (<code>ACCESS_FINE_LOCATION</code> / <code>ACCESS_COARSE_LOCATION</code>), Bluetooth scan (<code>BLUETOOTH_SCAN</code>), or nearby Wi-Fi (<code>NEARBY_WIFI_DEVICES</code>) permissions only when you run a scan, after an in-app disclosure. All local network, Wi-Fi, and Bluetooth inspection runs on your device; location data and nearby device lists are never uploaded.</li>
       <li><strong>Photo GPS X-Ray and Photo Cleaner.</strong> Works on your device using Android's document picker so you choose individual images. Photos and EXIF metadata are never uploaded.</li>
-      <li><strong>PassGen and QR checks.</strong> PassGen creates passwords and tokens locally on your device. QR checks use the Google Play Services code scanner, so the app does not request camera permission.</li>
+      <li><strong>Password generation and QR checks.</strong> The password generator creates passwords and tokens locally on your device. QR checks use the Google Play Services code scanner, so the app does not request camera permission.</li>
       <li><strong>Live Scam Shield.</strong> Optional opt-in Android notification listener that inspects incoming notifications locally on your device to flag likely scams. Message text never leaves your phone, and flagged snippets are stored encrypted on your device. The app does not request SMS permission.</li>
       <li><strong>Online and third-party checks.</strong> Website, AI app, store, package, wallet, and breach checks send the entry you type to <code>solwhale-site-scanner.solwhalelabs.workers.dev</code> or the relevant outside provider (Have I Been Pwned k-anonymity range API sending only the first 5 SHA-1 hex characters of a password, XposedOrNot for email breach checks, Cloudflare DNS-over-HTTPS, crt.sh, Gravatar MD5, and social platforms for Username Ghost Hunter) solely to return the result. SolWhale does not log or store your scan entries on our servers.</li>
       <li><strong>Subscriptions and account deletion.</strong> Shield ($4.99/month), Command ($9.99/month), and Apex ($19.99/month) subscriptions are handled by Google Play Billing; SolWhale Labs never sees your card number. You can delete your account at any time in the app (<strong>Account &rarr; Delete account</strong>) or via our <a href="/account-deletion/">Account Deletion</a> page.</li>
@@ -123,12 +123,10 @@
       <li>Your browsing history, tabs and bookmarks are never linked to your account or stored on SolWhale servers. If you choose to keep them, they stay only on your device.</li>
     </ul>
 
-    <h2 id="phone-scanner">8. SolWhale Desktop and in-browser spyware check</h2>
+    <h2 id="spyware-check">8. In-browser spyware check</h2>
     <ul>
-      <li>SolWhale Desktop collects no personal data and shares nothing with SolWhale Labs or anyone else.</li>
-      <li>It has no analytics, crash reporting or tracking code.</li>
-      <li>Every check runs offline on your own device. Scan results stay on your device, and nothing from a scan is uploaded.</li>
-      <li>The desktop app opens its scan page from a local address on your own computer (127.0.0.1) and makes no outbound network connections.</li>
+      <li>The in-browser spyware check collects no personal data and shares nothing with SolWhale Labs or anyone else.</li>
+      <li>Every check runs locally in your browser on your own device. Scan results stay on your device, and nothing from a scan is uploaded.</li>
     </ul>
 
     <h2 id="rights">9. Your rights, keeping and deleting data</h2>

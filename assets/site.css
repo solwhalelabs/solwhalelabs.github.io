@@ -1189,22 +1189,6 @@ h1, h2, h3, h4 { color: #fff; }
 .sys-grid .card-body ul { margin: 0; padding-left: 1.2em; }
 .sys-grid .card-body li { color: var(--text-2); margin: 0 0 var(--s-2); }
 .sys-grid .card-body .fine, .section .fine { margin-top: var(--s-7); }
-/* /autocall/ demo: same-origin SPA framed by the v5 wrapper. */
-.tool-embed {
-  display: block;
-  width: 100%;
-  border: 0;
-  height: 70vh;
-  min-height: 36rem;
-  background: var(--bg);
-}
-@media (max-width: 720px) {
-  .tool-embed {
-    height: 102rem;
-    min-height: 102rem;
-  }
-}
-
 /* ---------- Relaunch: grouped main menu (Products, Tools, Learn, Company) ---------- */
 .site-nav .nav-groups { display: flex; align-items: center; gap: 2px; list-style: none; margin: 0; padding: 0; }
 .nav-group { position: relative; }
@@ -3170,6 +3154,10 @@ a:hover { color: var(--accent-hover); }
 .spy-v3 .spy-output p{margin:6px 0 0;font-size:14px;color:#c9d1d9;overflow-wrap:anywhere}
 .spy-v3 .spy-apps{margin-top:56px}
 .spy-v3 .spy-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spy-v3 .spy-current-apps{align-items:stretch}
+.spy-v3 .spy-current-apps > .v3-card{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+.spy-v3 .spy-current-apps > .v3-card .spy-pill{margin-top:auto}
+.spy-v3 .spy-current-apps p{margin-bottom:20px}
 .spy-v3 .spy-pill{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid color-mix(in srgb,var(--v3-a) 45%,transparent);color:#d7fbf5;text-decoration:none;font-size:14px;font-weight:600}
 .spy-v3 .spy-buy{margin-top:16px}
 .spy-v3 .spy-buy-card{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px;border-radius:20px;background:linear-gradient(135deg,color-mix(in srgb,var(--v3-a) 10%,transparent),rgba(255,255,255,.03));border:1px solid color-mix(in srgb,var(--v3-a) 35%,transparent)}
@@ -3182,14 +3170,9 @@ a:hover { color: var(--accent-hover); }
 .spy-v3 .sc-swp-panel{margin-top:14px}
 @media (max-width:760px){.spy-v3 .spy-cards{grid-template-columns:1fr}.spy-v3 .spy-buy-card{flex-direction:column;align-items:stretch}.spy-v3 .spy-buy-btns{flex-direction:column}.spy-v3 .spy-buy-btns .v3-btn{width:100%}}
 
-/* ===== Release v3: download rows + linkbar arrows ===== */
-.spy-v3 .spy-os{display:flex;flex-wrap:wrap;gap:6px 12px;margin:12px 0 0;font-size:13px}
-.spy-v3 .spy-os a,.spy-v3 .spy-sub a{color:#9fe8dc;text-decoration:none;white-space:nowrap}
-.spy-v3 .spy-os a:hover,.spy-v3 .spy-sub a:hover{text-decoration:underline}
-.spy-v3 .spy-sub{margin:8px 0 0;font-size:12px;color:#8b949e}
+/* ===== Release v3: linkbar arrows ===== */
 .home-v3 .v3-linkbar a{white-space:nowrap}
 @media (max-width:420px){.home-v3 .v3-linkbar{font-size:13px;gap:6px 8px}}
-@media (max-width:420px){.spy-v3 .spy-os{gap:6px 10px;font-size:12px}}
 
 /* ===== Stage 2 Mobile Scaling, Scanner Result Cards (v3f) ===== */
 *,*::before,*::after{box-sizing:border-box}
@@ -3284,12 +3267,6 @@ code,pre,.sc-target{overflow-wrap:anywhere;word-break:break-word}
 
 .spy-v3 a.spy-sol{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
 
-.spy-v3 .spy-os { gap: 8px; margin-top: 14px; }
-.spy-v3 .spy-os a {
-  display: inline-flex; align-items: center; min-height: 44px;
-  padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-  border: 1px solid rgba(159,232,220,.28); background: rgba(159,232,220,.06);
-}
 .spy-v3 .sc-target { font-size: clamp(14px, 4vw, 16px); }
 .footer-tagline { font-family: var(--font-sans); }
 
@@ -3305,7 +3282,7 @@ code,pre,.sc-target{overflow-wrap:anywhere;word-break:break-word}
 
 /* ==========================================================================
    HUD colour (26 Dec 2026): restrained obsidian-glass accents shared with
-   SolWhale Android v2.6.0 and SolWhale Desktop v2.2.0.
+   SolWhale Android and SolWhale Browser.
    ========================================================================== */
 :root {
   --hud-canvas: #05070B;

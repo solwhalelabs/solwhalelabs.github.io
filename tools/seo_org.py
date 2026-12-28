@@ -60,7 +60,7 @@ def main(roots):
     n = 0
     for root in roots:
         for p in Path(root).rglob("*.html"):
-            if "autocall/app" in p.as_posix() or ".git" in p.parts:
+            if ".git" in p.parts:
                 continue
             t = p.read_text(encoding="utf-8")
             new = fix_page(t)

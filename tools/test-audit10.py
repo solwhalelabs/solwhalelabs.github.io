@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """audit-10 fixes (CEO decisions, 29 Nov 2026): socials and meta on every page, one disclaimer line on the
-Contract Check form and one in Terms, AutoCall out of the nav and footer, the sweeper first in the shared copy,
+Contract Check form and one in Terms, the sweeper first in the shared copy,
 per-page OG images, /security-reviews/ unlisted, 404 without a canonical, heading order.
 Run: python3 tools/test-audit10.py   (standard library only)"""
 import os, re, struct, unittest
@@ -12,7 +12,7 @@ LINE_TERMS = "Prepared by SolWhale Labs. This review covers the items listed und
 LINE_PAGE = "Prepared by SolWhale Labs. This review covers the items listed on the Contract Check page; for a full independent security audit, engage a dedicated audit firm."
 LINE_ENTRY = "Prepared by SolWhale Labs. This review covers the scope listed in this entry; for a full independent security audit, engage a dedicated audit firm."
 REDDIT = "https://www.reddit.com/user/SolWhaleLabs/"
-SKIP = ("autocall/app/", "_partials/")
+SKIP = ("_partials/",)
 
 
 def pages():
@@ -77,15 +77,8 @@ class Audit10(unittest.TestCase):
         self.assertNotIn(REDDIT, c)
         self.assertNotIn(">Reddit<", c)
 
-    def test_autocall_only_from_tools(self):
-        for part in ("header", "footer"):
-            self.assertNotIn("/autocall/", (ROOT / "_partials" / ("%s.html" % part)).read_text(), part)
+    def test_header_has_no_devnet_demo(self):
         self.assertNotIn("devnet demo", (ROOT / "_partials" / "header.html").read_text())
-        # audit-10 r2 P1-2, amended by CEO 5 Dec 2026: the /work/ AutoCall card is the only page linking AutoCall;
-        # no nav, header, footer or sitemap entry.
-        linking = [rel for rel, t in pages() if "/autocall/" in t and not rel.startswith("autocall/")]
-        self.assertEqual(linking, ["work/index.html"])
-        self.assertNotIn("/autocall/", (ROOT / "sitemap.xml").read_text())
 
     def test_third_party_rpc_disclosed(self):
         # audit-10 r2 honesty guard: tool pages drop the provider name, so /privacy/#lookups names it plainly.
@@ -126,14 +119,13 @@ class Audit10(unittest.TestCase):
             self.assertNotIn('id="ds-readonly"', d)
 
     def test_noindex_on_unlisted_pages(self):
-        # Safety r3 F4: every page left out of the sitemap carries robots noindex (AutoCall included).
+        # Safety r3 F4: every page left out of the sitemap carries robots noindex.
         sm = (ROOT / "sitemap.xml").read_text()
         locs = set(re.findall(r"<loc>https://solwhalelabs.com(/[^<]*)</loc>", sm))
         for rel, t in pages():
             url = "/" + (rel[: -len("index.html")] if rel.endswith("index.html") else rel)
             if url not in locs:
                 self.assertIn('<meta name="robots" content="noindex">', t, rel)
-        self.assertIn('<meta name="robots" content="noindex">', (ROOT / "autocall" / "index.html").read_text())
         self.assertIn('<meta name="robots" content="noindex">', (ROOT / "security-reviews" / "index.html").read_text())
 
     def test_one_disclaimer_on_the_form_and_one_in_terms(self):
