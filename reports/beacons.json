@@ -1,5 +1,31 @@
 [
   {
+    "id": "ihh-healthcare-2026-12-29",
+    "org": "IHH Healthcare",
+    "city": "Kuala Lumpur",
+    "country": "Malaysia",
+    "lat": 3.139,
+    "lon": 101.6869,
+    "score": 71,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T14:13:00+02:00",
+    "url": "/reports/ihh-healthcare-2026-12-29/",
+    "summary": "IHH Healthcare said on 29 Dec 2026 that a security review detected unauthorised access to some group and entity websites, involving website contact and feedback form submissions and corporate and doctor information already available to everyone; IHH says its Singapore hospital websites were not affected — DMARC p=quarantine on all seven assessed domains.",
+    "domain": "ihhhealthcare.com",
+    "domains": [
+      "ihhhealthcare.com",
+      "parkwaypantai.com",
+      "gleneagles.com.sg",
+      "mountelizabeth.com.sg",
+      "parkwayeast.com.sg",
+      "pantai.com.my",
+      "gleneagles.com.my"
+    ],
+    "sector": "Healthcare",
+    "keywords": "IHH Healthcare ihhhealthcare.com parkwaypantai.com gleneagles.com.sg mountelizabeth.com.sg parkwayeast.com.sg pantai.com.my gleneagles.com.my Parkway Pantai Gleneagles Mount Elizabeth Novena East Cyber incident said on 29 Dec 2026 that a security review detected unauthorised access to some group and entity websites, involving website contact feedback form submissions already openly available corporate doctor information; says its Singapore hospital websites were not affected — DMARC p=quarantine all seven assessed domains. Malaysia December information describes as available."
+  },
+  {
     "id": "washoe-county-2026-12-29",
     "org": "Washoe County",
     "city": "Reno",
