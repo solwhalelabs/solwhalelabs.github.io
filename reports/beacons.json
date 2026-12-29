@@ -1,5 +1,28 @@
 [
   {
+    "id": "google-gemini-2026-12-29",
+    "org": "Google (Alphabet)",
+    "city": "Mountain View",
+    "country": "United States",
+    "lat": 37.422,
+    "lon": -122.0841,
+    "score": 76,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T18:15:00+02:00",
+    "url": "/reports/google-gemini-2026-12-29/",
+    "summary": "Google and Alphabet disclosed on 29 Dec 2026 that an external attacker copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon in a standalone cloud testing environment; Google says access was blocked and it found no signs of access to customer, user or training data — DMARC p=reject on google.com and abc.xyz, p=none on deepmind.google; CAA; no DNSSEC delegation.",
+    "domain": "google.com",
+    "domains": [
+      "google.com",
+      "gemini.google.com",
+      "abc.xyz",
+      "deepmind.google"
+    ],
+    "sector": "Technology and artificial intelligence",
+    "keywords": "Google (Alphabet) google.com gemini.google.com abc.xyz deepmind.google Alphabet DeepMind Gemini 4 Hydrogen Carbon Artificial intelligence Technology Cyber incident and disclosed on 29 Dec 2026 that an external attacker copied code from versions of in a standalone cloud testing environment; says access was blocked it found no signs to customer, user or training data — DMARC p=reject abc.xyz, p=none deepmind.google; CAA; DNSSEC delegation. United States December environment 24 25 December."
+  },
+  {
     "id": "minnesota-department-of-revenue-2026-12-29",
     "org": "Minnesota Department of Revenue",
     "city": "Saint Paul",
