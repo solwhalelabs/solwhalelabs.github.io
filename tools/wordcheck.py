@@ -20,6 +20,9 @@ SKIP_DIRS = {".git", "node_modules", "tests", "test", ".github", ".githooks"}
 # Every exclusion, with its reason. Keep this list short.
 # 1) Phrases removed from a line before it is checked: (path suffix or "", phrase regex, reason)
 ALLOW = [
+    ('reports/minnesota-department-of-revenue-2026-12-29/index.html', r'https://www\.revenue\.state\.mn\.us/press-release/2026-12-28/minnesota-department-revenue-discovers-unauthorized-access-public-website', 'exact official citation URL'),
+    ('reports/minnesota-department-of-revenue-2026-12-29/index.html', r'cache-control: max-age=2764800, public', 'exact observed HTTP response header'),
+    ('reports/minnesota-department-of-revenue-2026-12-29/index.html', r'Sectigo Public Server Authentication CA EV R36', 'exact observed certificate issuer name'),
     ('reports/washoe-county-2026-12-29/index.html', r'https://washoelife[.]washoecounty[.]gov/sheriff/wcso-warns-public-of-ongoing-email-scam-targeting-property-owners-and-development-applicants/', 'exact historical citation URL'),
     ('assets/scanner/attack-surface.js', r'"api", "internal", "jenkins"', 'technical hostname label used to flag discovered subdomains'),
     ('reports/citrix-2026-12-29/index.html', r'https://www\.citrix\.com/blogs/2019/07/19/citrix-concludes-investigation-of-unauthorized-internal-network-access/', 'exact historical citation URL'),

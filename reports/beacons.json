@@ -1,5 +1,27 @@
 [
   {
+    "id": "minnesota-department-of-revenue-2026-12-29",
+    "org": "Minnesota Department of Revenue",
+    "city": "Saint Paul",
+    "country": "United States",
+    "lat": 44.9537,
+    "lon": -93.09,
+    "score": 69,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T16:14:00+02:00",
+    "url": "/reports/minnesota-department-of-revenue-2026-12-29/",
+    "summary": "The Minnesota Department of Revenue said on 28 Dec 2026 that a website security incident may have exposed information submitted through website forms, including some tax ID numbers and Social Security numbers; the department says other state systems were not compromised — parent domains DMARC p=reject with subdomain policy sp=none; DNSSEC.",
+    "domain": "revenue.state.mn.us",
+    "domains": [
+      "revenue.state.mn.us",
+      "state.mn.us",
+      "mn.gov"
+    ],
+    "sector": "Government",
+    "keywords": "Minnesota Department of Revenue revenue.state.mn.us state.mn.us mn.gov MNIT State Government Taxation Cyber incident The said on 28 Dec 2026 that a website security may have exposed information submitted through forms, including some tax ID numbers and Social numbers; says other systems were not compromised — parent domains DMARC p=reject with subdomain policy sp=none; DNSSEC. United States December its identification numbers."
+  },
+  {
     "id": "ihh-healthcare-2026-12-29",
     "org": "IHH Healthcare",
     "city": "Kuala Lumpur",
@@ -23,7 +45,7 @@
       "gleneagles.com.my"
     ],
     "sector": "Healthcare",
-    "keywords": "IHH Healthcare ihhhealthcare.com parkwaypantai.com gleneagles.com.sg mountelizabeth.com.sg parkwayeast.com.sg pantai.com.my gleneagles.com.my Parkway Pantai Gleneagles Mount Elizabeth Novena East Cyber incident said on 29 Dec 2026 that a security review detected unauthorised access to some group and entity websites, involving website contact feedback form submissions already openly available corporate doctor information; says its Singapore hospital websites were not affected — DMARC p=quarantine all seven assessed domains. Malaysia December information describes as available."
+    "keywords": "IHH Healthcare ihhhealthcare.com parkwaypantai.com gleneagles.com.sg mountelizabeth.com.sg parkwayeast.com.sg pantai.com.my gleneagles.com.my Parkway Pantai Gleneagles Mount Elizabeth Novena East Cyber incident said on 29 Dec 2026 that a security review detected unauthorised access to some group and entity websites, involving website contact feedback form submissions already openly available corporate doctor information; says its Singapore hospital websites were not affected — DMARC p=quarantine all seven assessed domains. Malaysia December information describes as available. everyone; everyone."
   },
   {
     "id": "washoe-county-2026-12-29",
