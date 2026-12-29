@@ -49,6 +49,54 @@
     });
   }
 
+  function pill(cls, text) {
+    return '<span class="bw-badge bw-pill ' + cls + '">' + esc(text) + "</span>";
+  }
+
+  function primaryCount() {
+    var ov = state.overview;
+    if (!ov) return null;
+    return (ov.domains || []).filter(function (d) { return d.kind === "primary"; }).length;
+  }
+
+  function updateEmptyBanners() {
+    var n = primaryCount();
+    ["bw-readiness-empty", "bw-expiry-empty"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.hidden = !(n === 0);
+    });
+  }
+
+  function activateTab(target) {
+    var btn = document.querySelector('.bw-tab[data-tab="' + target + '"]');
+    if (!btn) return;
+    document.querySelectorAll(".bw-tab").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
+    document.querySelectorAll(".bw-panel").forEach(function (p) { p.classList.toggle("is-active", p.id === "panel-" + target); });
+    var sel = document.getElementById("bw-tool-select");
+    if (sel && sel.value !== target) sel.value = target;
+    if (target === "expiries") loadExpiries();
+    if (target === "readiness") loadReadiness();
+    if (target === "device-backup") loadBackupMeta();
+    try {
+      if (btn.scrollIntoView && window.innerWidth >= 768) btn.scrollIntoView({ block: "nearest", inline: "center" });
+    } catch (_) {}
+  }
+
+  function removeFloatingTopButtons() {
+    // Defensive: drop any floating scroll-to-top control so it can never overlap workspace inputs.
+    try {
+      document.querySelectorAll("body button, body a, body div").forEach(function (el) {
+        if (el.closest && el.closest(".bw-wrap, header, footer")) return;
+        var cs = window.getComputedStyle(el);
+        if (cs.position !== "fixed") return;
+        var label = ((el.getAttribute("aria-label") || "") + " " + (el.getAttribute("title") || "") + " " + (el.textContent || "")).trim();
+        if (/^(\^|\u2191|\u2303|\u25B2|top|back to top|scroll to top)$/i.test(label) || /scroll.?top|back.?to.?top|to-top/i.test(el.id + " " + el.className)) {
+          el.remove();
+        }
+      });
+    } catch (_) {}
+  }
+
   function fmtDate(sec) {
     if (!sec) return "—";
     try {
@@ -156,7 +204,7 @@
     var tbody = document.getElementById("bw-domains-tbody");
     if (tbody) {
       if (!primary.length) {
-        tbody.innerHTML = '<tr><td colspan="6" class="bw-muted-cell">No monitored domains yet. Add your first primary domain above to run an immediate passive check.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="bw-muted-cell bw-cell-empty">No monitored domains yet. Add your first primary domain above to run an immediate passive check.</td></tr>';
       } else {
         tbody.innerHTML = primary.map(function (d) {
           var g = d.latest_grade || "—";
@@ -164,13 +212,13 @@
           var hdr = d.latest && d.latest.headers ? d.latest.headers : {};
           var posture = "DMARC: " + (dns.dmarcPolicy || "—") + " · HSTS: " + (hdr.hsts ? "Yes" : "No") + " · CT: " + (d.latest && d.latest.ct ? d.latest.ct.subdomainCount : 0);
           return "<tr>" +
-            "<td><strong>" + esc(d.domain) + "</strong></td>" +
-            '<td><span class="bw-grade bw-grade-' + esc(g) + '">' + esc(g) + "</span> <strong>" + esc(d.latest_score != null ? d.latest_score : "—") + "</strong></td>" +
-            '<td class="bw-muted-cell">' + esc(posture) + "</td>" +
-            "<td>" + esc(fmtDate(d.last_checked_at)) + "</td>" +
-            '<td><button class="bw-btn bw-btn-ghost bw-btn-sm" data-history="' + esc(d.id) + '" data-dname="' + esc(d.domain) + '">History</button> ' +
-            '<button class="bw-btn bw-btn-ghost bw-btn-sm" data-rescan="' + esc(d.id) + '">Re-scan</button> ' +
-            '<button class="bw-btn bw-btn-danger bw-btn-sm" data-del="' + esc(d.id) + '">Remove</button></td>' +
+            '<td class="bw-cell-title"><strong>' + esc(d.domain) + "</strong></td>" +
+            '<td data-label="SolWhale Score"><span><span class="bw-grade bw-grade-' + esc(g) + '">' + esc(g) + "</span> <strong>" + esc(d.latest_score != null ? d.latest_score : "—") + "</strong></span></td>" +
+            '<td class="bw-muted-cell" data-label="Passive Posture"><span>' + esc(posture) + "</span></td>" +
+            '<td data-label="Last Checked"><span>' + esc(fmtDate(d.last_checked_at)) + "</span></td>" +
+            '<td class="bw-cell-actions"><div class="bw-row-actions"><button class="bw-btn bw-btn-ghost bw-btn-sm" data-history="' + esc(d.id) + '" data-dname="' + esc(d.domain) + '">History</button>' +
+            '<button class="bw-btn bw-btn-ghost bw-btn-sm" data-rescan="' + esc(d.id) + '">Re-scan</button>' +
+            '<button class="bw-btn bw-btn-danger bw-btn-sm" data-del="' + esc(d.id) + '">Remove</button></div></td>' +
             "</tr>";
         }).join("");
       }
@@ -180,18 +228,18 @@
     var vbody = document.getElementById("bw-vendors-tbody");
     if (vbody) {
       if (!vendors.length) {
-        vbody.innerHTML = '<tr><td colspan="5" class="bw-muted-cell">No vendor domains added yet. Add a supplier domain above for side-by-side passive scoring.</td></tr>';
+        vbody.innerHTML = '<tr><td colspan="5" class="bw-muted-cell bw-cell-empty">No vendor domains added yet. Add a supplier domain above for side-by-side passive scoring.</td></tr>';
       } else {
         vbody.innerHTML = vendors.map(function (d) {
           var g = d.latest_grade || "—";
           var dns = d.latest && d.latest.dns ? d.latest.dns : {};
           return "<tr>" +
-            "<td><strong>" + esc(d.domain) + "</strong></td>" +
-            '<td><span class="bw-grade bw-grade-' + esc(g) + '">' + esc(g) + "</span> <strong>" + esc(d.latest_score != null ? d.latest_score : "—") + "</strong></td>" +
-            "<td>" + esc(dns.dmarcPolicy || "—") + "</td>" +
-            "<td>" + esc(fmtDate(d.last_checked_at)) + "</td>" +
-            '<td><button class="bw-btn bw-btn-ghost bw-btn-sm" data-rescan="' + esc(d.id) + '">Re-scan</button> ' +
-            '<button class="bw-btn bw-btn-danger bw-btn-sm" data-del="' + esc(d.id) + '">Remove</button></td>' +
+            '<td class="bw-cell-title"><strong>' + esc(d.domain) + "</strong></td>" +
+            '<td data-label="SolWhale Score"><span><span class="bw-grade bw-grade-' + esc(g) + '">' + esc(g) + "</span> <strong>" + esc(d.latest_score != null ? d.latest_score : "—") + "</strong></span></td>" +
+            '<td data-label="DMARC Policy"><span>' + esc(dns.dmarcPolicy || "—") + "</span></td>" +
+            '<td data-label="Last Checked"><span>' + esc(fmtDate(d.last_checked_at)) + "</span></td>" +
+            '<td class="bw-cell-actions"><div class="bw-row-actions"><button class="bw-btn bw-btn-ghost bw-btn-sm" data-rescan="' + esc(d.id) + '">Re-scan</button>' +
+            '<button class="bw-btn bw-btn-danger bw-btn-sm" data-del="' + esc(d.id) + '">Remove</button></div></td>' +
             "</tr>";
         }).join("");
       }
@@ -202,12 +250,12 @@
     if (abody) {
       var alerts = ov.alerts || [];
       if (!alerts.length) {
-        abody.innerHTML = '<tr><td colspan="4" class="bw-muted-cell">No drift or expiry alerts recorded yet.</td></tr>';
+        abody.innerHTML = '<tr><td colspan="4" class="bw-muted-cell bw-cell-empty">No drift or expiry alerts recorded yet.</td></tr>';
       } else {
         abody.innerHTML = alerts.map(function (a) {
           var cls = a.severity === "high" ? "bw-badge-bad" : "bw-badge-warn";
-          return "<tr><td>" + esc(fmtDate(a.created_at)) + '</td><td><span class="bw-badge ' + cls + '">' + esc(a.severity) + "</span></td><td>" + esc(a.message) + "</td><td>" +
-            (a.delivered_email ? "Email " : "") + (a.delivered_webhook ? "Webhook" : (!a.delivered_email ? "Logged" : "")) + "</td></tr>";
+          return '<tr><td class="bw-cell-title"><span>' + esc(fmtDate(a.created_at)) + '</span><span class="bw-title-pill">' + pill(cls, a.severity) + '</span>' + '</td><td class="bw-desktop-only-cell">' + pill(cls, a.severity) + '</td><td data-label="Message"><span>' + esc(a.message) + '</span></td><td data-label="Delivery"><span>' +
+            (a.delivered_email ? "Email " : "") + (a.delivered_webhook ? "Webhook" : (!a.delivered_email ? "Logged" : "")) + "</span></td></tr>";
         }).join("");
       }
     }
@@ -217,6 +265,8 @@
     return api("/business/overview", "GET").then(function (ov) {
       state.overview = ov;
       renderDomains(ov);
+      updateEmptyBanners();
+      if (state.readiness) renderReadiness(state.readiness);
       return ov;
     });
   }
@@ -227,29 +277,56 @@
       if (!tb) return;
       var items = d.expiries || [];
       if (!items.length) {
-        tb.innerHTML = '<tr><td colspan="5" class="bw-muted-cell">No TLS or RDAP expiry dates observed yet. Add and scan domains in Domain Monitor first.</td></tr>';
+        tb.innerHTML = '<tr><td colspan="5" class="bw-muted-cell bw-cell-empty">No TLS or RDAP expiry dates observed yet. Add and scan domains in Domain Monitor first.</td></tr>';
+        updateEmptyBanners();
         return;
       }
       tb.innerHTML = items.map(function (it) {
         var cls = it.band === "critical" ? "bw-badge-bad" : (it.band === "warning" || it.band === "notice" ? "bw-badge-warn" : "bw-badge-ok");
-        return "<tr><td><strong>" + esc(it.domain) + "</strong></td><td>" + esc(it.type) + "</td><td>" + esc(fmtShortDate(it.expires_at)) +
-          "</td><td>" + esc(it.days_remaining) + ' days</td><td><span class="bw-badge ' + cls + '">' + esc(it.band) + "</span></td></tr>";
+        return '<tr><td class="bw-cell-title"><strong>' + esc(it.domain) + "</strong><span class=\"bw-title-pill\">" + pill(cls, it.band) + "</span>" + '</td><td data-label="Asset Type"><span>' + esc(it.type) + '</span></td><td data-label="Observed Expiry"><span>' + esc(fmtShortDate(it.expires_at)) +
+          '</span></td><td data-label="Days Remaining"><span>' + esc(it.days_remaining) + " days</span></td><td data-label=\"Alert Band\" class=\"bw-desktop-only-cell\"><span>" + pill(cls, it.band) + "</span></td></tr>";
       }).join("");
     }).catch(function () {});
+  }
+
+  function normalizeControl(c) {
+    var status = String(c.status || "");
+    var evidence = String(c.evidence || "");
+    var n = primaryCount();
+    var zeroOfZero = /^\s*0\s*\/\s*0\b/.test(evidence);
+    var domainDependent = /primary domains/i.test(evidence);
+    if ((zeroOfZero || (n === 0 && domainDependent)) && status !== "Not Configured") {
+      status = "Not Configured";
+    }
+    return { control: c.control, status: status, evidence: evidence };
+  }
+
+  function statusClass(status) {
+    if (status === "Strong" || status === "Active" || status === "Tracked") return "bw-badge-ok";
+    if (status === "Not Configured") return "bw-badge-muted bw-pill-neutral";
+    return "bw-badge-warn";
+  }
+
+  function renderReadiness(pack) {
+    if (!pack) return;
+    var tb = document.getElementById("bw-nis2-tbody");
+    if (tb && pack.nis2_control_mapping) {
+      tb.innerHTML = pack.nis2_control_mapping.map(function (raw) {
+        var c = normalizeControl(raw);
+        return '<tr><td class="bw-cell-title"><strong>' + esc(c.control) + "</strong><span class=\"bw-title-pill\">" + pill(statusClass(c.status), c.status) + "</span>" +
+          '</td><td data-label="Status" class="bw-desktop-only-cell">' + pill(statusClass(c.status), c.status) +
+          '</td><td data-label="Observed Evidence"><span>' + esc(c.evidence) + "</span></td></tr>";
+      }).join("");
+    }
+    var pre = document.getElementById("bw-readiness-json");
+    if (pre) pre.textContent = JSON.stringify(pack, null, 2);
+    updateEmptyBanners();
   }
 
   function loadReadiness() {
     api("/business/readiness-pack", "GET").then(function (d) {
       state.readiness = d.pack;
-      var tb = document.getElementById("bw-nis2-tbody");
-      if (tb && d.pack && d.pack.nis2_control_mapping) {
-        tb.innerHTML = d.pack.nis2_control_mapping.map(function (c) {
-          var cls = (c.status === "Strong" || c.status === "Active" || c.status === "Tracked") ? "bw-badge-ok" : "bw-badge-warn";
-          return "<tr><td><strong>" + esc(c.control) + '</strong></td><td><span class="bw-badge ' + cls + '">' + esc(c.status) + "</span></td><td>" + esc(c.evidence) + "</td></tr>";
-        }).join("");
-      }
-      var pre = document.getElementById("bw-readiness-json");
-      if (pre && d.pack) pre.textContent = JSON.stringify(d.pack, null, 2);
+      renderReadiness(d.pack);
     }).catch(function () {});
   }
 
@@ -257,19 +334,46 @@
     api("/business/device-backup/meta", "GET").then(function (m) {
       state.backupMeta = m;
       var el = document.getElementById("bw-backup-meta");
-      if (el) el.textContent = m.filename + " (v" + m.version + ", " + Math.round(m.bytes / 1024) + " KB) · SHA-256: " + m.sha256;
+      if (el) {
+        el.innerHTML =
+          '<div class="bw-meta-grid">' +
+          '<div class="bw-meta-item"><span class="bw-meta-k">Package</span><span class="bw-meta-v bw-mono">' + esc(m.filename) + "</span></div>" +
+          '<div class="bw-meta-item"><span class="bw-meta-k">Version</span><span class="bw-meta-v">' + esc(m.version) + "</span></div>" +
+          '<div class="bw-meta-item"><span class="bw-meta-k">Size</span><span class="bw-meta-v">' + esc(Math.round(m.bytes / 1024)) + " KB</span></div>" +
+          "</div>" +
+          '<span class="bw-meta-k">SHA-256</span>' +
+          '<div class="bw-hash-row"><code class="bw-hash" id="bw-backup-sha">' + esc(m.sha256) + "</code>" +
+          '<button type="button" class="bw-btn bw-btn-ghost bw-btn-sm bw-copy-btn" id="bw-copy-sha">Copy SHA-256</button></div>';
+        var copyBtn = document.getElementById("bw-copy-sha");
+        if (copyBtn) copyBtn.addEventListener("click", function () {
+          var done = function () {
+            copyBtn.textContent = "Copied!";
+            setTimeout(function () { copyBtn.textContent = "Copy SHA-256"; }, 1800);
+          };
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(String(m.sha256 || "")).then(done).catch(function () {});
+          }
+        });
+      }
     }).catch(function () {});
   }
 
   function wireTabs() {
     document.querySelectorAll(".bw-tab").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var target = btn.getAttribute("data-tab");
-        document.querySelectorAll(".bw-tab").forEach(function (b) { b.classList.toggle("is-active", b === btn); });
-        document.querySelectorAll(".bw-panel").forEach(function (p) { p.classList.toggle("is-active", p.id === "panel-" + target); });
-        if (target === "expiries") loadExpiries();
-        if (target === "readiness") loadReadiness();
-        if (target === "device-backup") loadBackupMeta();
+        activateTab(btn.getAttribute("data-tab"));
+      });
+    });
+    var sel = document.getElementById("bw-tool-select");
+    if (sel) sel.addEventListener("change", function () { activateTab(sel.value); });
+    document.querySelectorAll("[data-goto-monitor]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        activateTab("monitor");
+        var input = document.getElementById("bw-domain-input");
+        if (input) {
+          try { input.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) {}
+          try { input.focus({ preventScroll: true }); } catch (_) { input.focus(); }
+        }
       });
     });
   }
@@ -391,8 +495,9 @@
         var tb = document.getElementById("bw-lookalike-tbody");
         if (tb) {
           tb.innerHTML = (d.all || []).map(function (r) {
-            return "<tr><td><strong>" + esc(r.domain) + '</strong></td><td><span class="bw-badge ' + (r.registered ? "bw-badge-bad" : "bw-badge-ok") + '">' + (r.registered ? "Active DNS" : "Unregistered") +
-              "</span></td><td>" + esc((r.a || []).join(", ") || "—") + "</td><td>" + esc(r.registrar || "—") + "</td></tr>";
+            return '<tr><td class="bw-cell-title"><strong>' + esc(r.domain) + "</strong><span class=\"bw-title-pill\">" + pill(r.registered ? "bw-badge-bad" : "bw-badge-ok", r.registered ? "Active DNS" : "Unregistered") + "</span>" +
+              '</td><td data-label="DNS Status" class="bw-desktop-only-cell">' + pill(r.registered ? "bw-badge-bad" : "bw-badge-ok", r.registered ? "Active DNS" : "Unregistered") +
+              '</td><td data-label="A Records"><span class="bw-mono">' + esc((r.a || []).join(", ") || "—") + '</span></td><td data-label="Registrar"><span>' + esc(r.registrar || "—") + "</span></td></tr>";
           }).join("");
         }
         var pre = document.getElementById("bw-takedown-pre");
@@ -530,6 +635,10 @@
   document.addEventListener("DOMContentLoaded", function () {
     wireTabs();
     wireActions();
+    removeFloatingTopButtons();
+    try {
+      new MutationObserver(removeFloatingTopButtons).observe(document.body, { childList: true });
+    } catch (_) {}
     bootstrap();
   });
 })();

@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261228b2">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261229ui2">
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -100,6 +100,20 @@
       <div class="bw-stat"><div class="bw-stat-label">Recent Alerts</div><div class="bw-stat-val" id="bw-stat-alerts">0</div></div>
     </div>
 
+    <div class="bw-tool-picker no-print">
+      <label class="bw-tool-picker-label" for="bw-tool-select">Workspace Tool</label>
+      <select id="bw-tool-select" class="bw-select bw-tool-select" aria-label="Choose a Business Workspace tool">
+        <option value="monitor">1. Domain Monitor</option>
+        <option value="device-backup">2. Corporate Device Backup</option>
+        <option value="lookalike">3. Lookalike Radar</option>
+        <option value="vendors">4. Vendor Scorecard</option>
+        <option value="expiries">5. Expiry Watchdog</option>
+        <option value="phishing">6. Phishing &amp; .eml</option>
+        <option value="exposure">7. Exposure Check</option>
+        <option value="readiness">8. NIS2 &amp; Insurance</option>
+      </select>
+    </div>
+
     <nav class="bw-tabs no-print" aria-label="Business Workspace tools">
       <button type="button" class="bw-tab is-active" data-tab="monitor">1. Domain Monitor</button>
       <button type="button" class="bw-tab" data-tab="device-backup">2. Corporate Device Backup</button>
@@ -122,7 +136,7 @@
         </form>
         <p id="bw-domain-msg" class="bw-msg"></p>
         <div class="bw-table-wrap">
-          <table class="bw-table">
+          <table class="bw-table bw-stack">
             <thead><tr><th>Domain</th><th>SolWhale Score</th><th>Passive Posture</th><th>Last Checked</th><th class="no-print">Actions</th></tr></thead>
             <tbody id="bw-domains-tbody"></tbody>
           </table>
@@ -144,7 +158,7 @@
         <div class="bw-card">
           <h3>Recent Drift &amp; Expiry Alerts</h3>
           <div class="bw-table-wrap">
-            <table class="bw-table">
+            <table class="bw-table bw-stack bw-alerts-table">
               <thead><tr><th>Time</th><th>Severity</th><th>Message</th><th>Delivery</th></tr></thead>
               <tbody id="bw-alerts-tbody"></tbody>
             </table>
@@ -158,8 +172,21 @@
       <div class="bw-card">
         <span class="bw-badge">Desktop Workstation Utility &middot; Local-Only</span>
         <h2 class="bw-mt-8">Authorized Corporate Device Backup &amp; Export</h2>
-        <p class="bw-sub"><strong>Corporate Device Backup</strong> is distributed strictly as a desktop workstation utility (macOS, Linux, Windows &mdash; never a mobile store package). It supports overt, operator-present archival of organization-owned unlocked Android devices over physical USB (ADB/MTP) with explicit on-device trust confirmation, generating a local <code>manifest.json</code> and <code>.sha256</code> Chain-of-Custody Log with optional AES-256 local encryption. Zero file data or telemetry is uploaded to SolWhale Labs.</p>
-        <p class="bw-sub" id="bw-backup-meta">Package metadata loading&hellip;</p>
+        <p class="bw-sub bw-mb-10"><strong>Corporate Device Backup</strong> is distributed strictly as a desktop workstation utility &mdash; never a mobile store package.</p>
+        <div class="bw-plat-badges" aria-label="Supported desktop platforms">
+          <span class="bw-plat">macOS</span>
+          <span class="bw-plat">Linux</span>
+          <span class="bw-plat">Windows</span>
+          <span class="bw-plat bw-plat-accent">Local-Only &middot; Zero Upload</span>
+        </div>
+        <ul class="bw-spec-list">
+          <li>Overt, operator-present archival of organization-owned unlocked Android devices over physical USB (ADB/MTP), with explicit on-device trust confirmation.</li>
+          <li>Generates a local <code>manifest.json</code> and <code>.sha256</code> Chain-of-Custody Log on your workstation.</li>
+          <li>Optional AES-256 local archive encryption. Zero file data or telemetry is uploaded to SolWhale Labs.</li>
+        </ul>
+        <div class="bw-meta-card" id="bw-backup-meta">
+          <p class="bw-sub bw-m-0">Package metadata loading&hellip;</p>
+        </div>
 
         <h3>Mandatory Pre-Export Authorization Attestation</h3>
         <p class="bw-sub">Complete all fields and accept all three confirmations below to unlock the authenticated desktop workstation download.</p>
@@ -201,7 +228,7 @@
         </form>
         <p id="bw-lookalike-msg" class="bw-msg"></p>
         <div class="bw-table-wrap">
-          <table class="bw-table">
+          <table class="bw-table bw-stack">
             <thead><tr><th>Candidate Domain</th><th>DNS Status</th><th>A Records</th><th>Registrar</th></tr></thead>
             <tbody id="bw-lookalike-tbody"></tbody>
           </table>
@@ -232,7 +259,7 @@
         </form>
         <p id="bw-vendor-msg" class="bw-msg"></p>
         <div class="bw-table-wrap">
-          <table class="bw-table">
+          <table class="bw-table bw-stack">
             <thead><tr><th>Vendor Domain</th><th>SolWhale Score</th><th>DMARC Policy</th><th>Last Checked</th><th class="no-print">Actions</th></tr></thead>
             <tbody id="bw-vendors-tbody"></tbody>
           </table>
@@ -245,8 +272,15 @@
       <div class="bw-card">
         <h2>TLS Certificate &amp; Domain Expiry Watchdog</h2>
         <p class="bw-sub">Proactive 30-day, 14-day, and 7-day countdowns observed from passive Certificate Transparency and RDAP records across all monitored domains.</p>
+        <div class="bw-empty-banner no-print" id="bw-expiry-empty" hidden>
+          <div>
+            <strong>No primary domains configured yet</strong>
+            <p class="bw-sub bw-m-0">Add a domain in Domain Monitor to start tracking TLS certificate and registration expiry countdowns.</p>
+          </div>
+          <button type="button" class="bw-btn" data-goto-monitor="1">Add your first domain in Domain Monitor &rarr;</button>
+        </div>
         <div class="bw-table-wrap">
-          <table class="bw-table">
+          <table class="bw-table bw-stack">
             <thead><tr><th>Domain</th><th>Asset Type</th><th>Observed Expiry</th><th>Days Remaining</th><th>Alert Band</th></tr></thead>
             <tbody id="bw-expiries-tbody"></tbody>
           </table>
@@ -298,14 +332,23 @@
             <button type="button" class="bw-btn bw-btn-ghost" data-print-pdf="1">Print / Save Boardroom PDF</button>
           </div>
         </div>
+        <div class="bw-empty-banner no-print" id="bw-readiness-empty" hidden>
+          <div>
+            <strong>No primary domains configured yet</strong>
+            <p class="bw-sub bw-m-0">Controls that depend on monitored domains show <em>Not Configured</em> until you add a domain in Domain Monitor.</p>
+          </div>
+          <button type="button" class="bw-btn" data-goto-monitor="1">Add your first domain in Domain Monitor &rarr;</button>
+        </div>
         <div class="bw-table-wrap">
-          <table class="bw-table">
+          <table class="bw-table bw-stack">
             <thead><tr><th>Control Area</th><th>Status</th><th>Observed Evidence</th></tr></thead>
             <tbody id="bw-nis2-tbody"></tbody>
           </table>
         </div>
-        <h3 class="bw-mt-18">Structured JSON Evidence Preview</h3>
-        <pre id="bw-readiness-json" class="bw-pre">Loading readiness pack&hellip;</pre>
+        <details class="bw-details bw-mt-18">
+          <summary>View raw JSON evidence</summary>
+          <pre id="bw-readiness-json" class="bw-pre bw-json-pre">Loading readiness pack&hellip;</pre>
+        </details>
       </div>
     </div>
   </section>
@@ -323,6 +366,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261228u2" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20261229biz1" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261229ui2" defer></script>
 </body>
 </html>
