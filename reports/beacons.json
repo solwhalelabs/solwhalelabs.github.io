@@ -1,5 +1,19 @@
 [
   {
+    "id": "ivanti-itsm-2026-12-29",
+    "org": "Ivanti",
+    "city": "South Jordan",
+    "country": "United States",
+    "lat": 40.5622,
+    "lon": -111.9297,
+    "score": 74,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T08:00:00+02:00",
+    "url": "/reports/ivanti-itsm-2026-12-29/",
+    "summary": "Ivanti suspended its ITSM cloud service after an attack using AI tooling, including ARTEX, and advised commercial customers to rotate shared credentials. ITSM and ITAM remain suspended — DNSSEC and CAA present on both main domains."
+  },
+  {
     "id": "citrix-2026-12-29",
     "org": "Citrix (Cloud Software Group)",
     "city": "Fort Lauderdale",
