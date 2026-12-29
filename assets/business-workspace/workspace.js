@@ -1,4 +1,4 @@
-/* SolWhale Business Workspace — Authenticated 8-Tool Client */
+/* SolWhale Business Workspace — Authenticated 9-Tool Client */
 (function () {
   "use strict";
   var API = "https://api.solwhalelabs.com";
@@ -616,6 +616,130 @@
             "</div></div>";
         }
       }).catch(function (err) { setMsg("bw-exposure-msg", err.message, true); });
+    });
+
+    // Tool #9: DDoS Resilience & Origin Exposure
+    var ddosForm = document.getElementById("bw-ddos-form");
+    if (ddosForm) ddosForm.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var dom = document.getElementById("bw-ddos-input").value.trim();
+      setMsg("bw-ddos-msg", "Running passive DNS, edge, and RPKI resilience check...", false);
+      api("/business/ddos/check", "POST", { domain: dom }).then(function (d) {
+        setMsg("bw-ddos-msg", "", false);
+        var out = document.getElementById("bw-ddos-result");
+        if (!out) return;
+
+        var edge = d.edge || {};
+        var dns = d.dns || {};
+        var rpki = d.rpki || {};
+        var oe = d.origin_exposure || {};
+        var sb = d.score_breakdown || null;
+
+        // Score Breakdown
+        var bdHtml = "";
+        if (sb) {
+          var ded = sb.deductions || [];
+          if (!ded.length) {
+            bdHtml = '<div class="bw-score-breakdown"><h4>Score Breakdown</h4><p class="bw-sub">' + esc(d.score) + "/100 — no passive resilience score deductions observed.</p></div>";
+          } else {
+            var dedRows = ded.map(function (x) {
+              return '<li class="bw-deduction"><span class="bw-deduction-pts">-' + esc(x.points) + ' pts</span><span class="bw-deduction-reason">' + esc(x.reason) + '<span class="bw-deduction-area">' + esc(x.area) + "</span></span></li>";
+            }).join("");
+            var sum = ded.reduce(function (n, x) { return n + Number(x.points || 0); }, 0);
+            bdHtml = '<div class="bw-score-breakdown"><h4>Score Breakdown</h4><ul class="bw-deduction-list">' + dedRows + "</ul>" +
+              '<p class="bw-score-math">' + esc(sb.max_score || 100) + " − " + esc(sum) + " = <strong>" + esc(d.score) + "/100 · " + esc(d.grade) + "</strong></p></div>";
+          }
+        }
+
+        // Stat cards
+        var cdnVal = edge.cdn_provider ? esc(edge.cdn_provider) : "Direct (No CDN)";
+        var availCls = edge.availability_alert ? " bw-val-bad" : " bw-val-ok";
+        var candCount = Number(oe.candidate_count || 0);
+        var candLabel = candCount === 0 ? "0 candidates" : (candCount + " candidate" + (candCount === 1 ? "" : "s"));
+        var candCls = candCount > 0 ? " bw-val-warn" : " bw-val-ok";
+        var rpkiShort = rpki.status === "valid" ? "Valid ROA" : (rpki.status === "invalid" ? "Invalid ROA" : (rpki.status === "unknown" ? "No ROA" : "RPKI Unavailable"));
+        var dnsLabel = (dns.dnssec ? "DNSSEC Active" : "No DNSSEC") + " · " + rpkiShort;
+
+        var statsHtml = '<div class="bw-grid-4 bw-ddos-stats">' +
+          '<div class="bw-stat"><div class="bw-stat-label">Edge / CDN</div><div class="bw-stat-val bw-stat-sm">' + cdnVal + "</div></div>" +
+          '<div class="bw-stat"><div class="bw-stat-label">Edge Availability</div><div class="bw-stat-val bw-stat-sm' + availCls + '">' + esc(edge.availability_label || "—") + "</div></div>" +
+          '<div class="bw-stat"><div class="bw-stat-label">Origin Exposure</div><div class="bw-stat-val bw-stat-sm' + candCls + '">' + esc(candLabel) + "</div></div>" +
+          '<div class="bw-stat"><div class="bw-stat-label">DNSSEC &amp; RPKI</div><div class="bw-stat-val bw-stat-sm">' + esc(dnsLabel) + "</div></div>" +
+          "</div>";
+
+        // DNS & Origin Exposure Table (stacked cards on mobile)
+        var recs = oe.records || [];
+        var recRows = recs.length ? recs.map(function (r) {
+          var pillCls = r.status === "CDN Edge" ? "bw-pill-ok" : (r.status === "Origin Exposure Candidate" ? "bw-pill-bad" : (r.status === "Hosted Mail Relay" ? "bw-pill-muted" : "bw-pill-warn"));
+          var pill = '<span class="bw-pill bw-nowrap ' + pillCls + '">' + esc(r.status) + "</span>";
+          var ipsHtml = (r.ips || []).map(function (ip) { return '<span class="bw-ip-box">' + esc(ip) + "</span>"; }).join(" ");
+          return "<tr>" +
+            '<td class="bw-cell-title"><strong>' + esc(r.host) + '</strong><span class="bw-title-pill">' + pill + "</span></td>" +
+            '<td data-label="Role"><span>' + esc(r.role) + (r.edge_provider ? ' <span class="bw-muted-inline">(' + esc(r.edge_provider) + ")</span>" : "") + "</span></td>" +
+            '<td data-label="Observed IPs"><div class="bw-ip-list">' + ipsHtml + "</div></td>" +
+            '<td class="bw-desktop-only-cell" data-label="Status">' + pill + "</td>" +
+            "</tr>";
+        }).join("") : '<tr><td colspan="4" class="bw-cell-empty">No DNS records resolved for this domain.</td></tr>';
+
+        var dnsTableHtml = '<h4 class="bw-mt-16">Observed DNS &amp; Origin Exposure Surface</h4>' +
+          '<div class="bw-table-wrap"><table class="bw-table bw-stack bw-ddos-table">' +
+          '<thead><tr><th>Host</th><th>Role</th><th>Observed IPs / Ranges</th><th>Status</th></tr></thead>' +
+          "<tbody>" + recRows + "</tbody></table></div>" +
+          '<p class="bw-sub bw-mt-8">' + esc(oe.note || "") + "</p>";
+
+        // Dynamic Controls Observed in Place vs Recommended Next Steps
+        var controls = (d.controls_in_place || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") || "<li>No passive edge resilience controls observed yet.</li>";
+        var steps = (d.recommended_next_steps || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("");
+
+        var colsHtml = '<div class="bw-exp-cols">' +
+          '<div class="bw-exp-col"><h4 class="bw-mt-16">Controls Observed in Place</h4><ul class="bw-list bw-list-ok">' + controls + "</ul></div>" +
+          '<div class="bw-exp-col"><h4 class="bw-mt-16">Recommended Next Steps</h4><ul class="bw-list">' + steps + "</ul></div>" +
+          "</div>";
+
+        // Copy-paste WAF & Origin Hardening Rules
+        var rules = d.waf_rules || [];
+        var rulesHtml = '<h4 class="bw-mt-18">Copy-Paste WAF &amp; Origin Hardening Rules</h4>' + rules.map(function (rule, idx) {
+          var openAttr = idx === 0 ? " open" : "";
+          return '<details class="bw-details bw-ddos-rule"' + openAttr + ">" +
+            "<summary>" + esc(rule.title) + "</summary>" +
+            '<div class="bw-ddos-rule-body">' +
+            '<div class="bw-rule-head"><p class="bw-sub bw-m-0">' + esc(rule.description) + "</p>" +
+            '<button type="button" class="bw-btn bw-btn-ghost bw-btn-sm bw-copy-rule" data-rule-idx="' + idx + '">Copy Rule</button></div>' +
+            '<pre class="bw-pre bw-code-pre">' + esc(rule.snippet) + "</pre>" +
+            "</div></details>";
+        }).join("");
+
+        // Under Attack Playbook
+        var playbook = (d.under_attack_playbook || []).map(function (s) { return "<li>" + esc(s) + "</li>"; }).join("");
+        var playHtml = '<h4 class="bw-mt-18">&ldquo;Under Attack&rdquo; Incident Checklist</h4><ol class="bw-list bw-ddos-playbook">' + playbook + "</ol>";
+
+        // RPKI & NS metadata line
+        var nsMeta = '<p class="bw-sub bw-mt-12"><strong>Nameservers (' + esc(dns.nameserver_count || 0) + '):</strong> ' + esc((dns.nameservers || []).join(", ") || "None observed") +
+          ' &middot; <strong>RPKI:</strong> ' + esc(rpki.label || "Unavailable") +
+          ' &middot; <strong>HTTP/3:</strong> ' + (edge.http3 ? "Advertised" : "Not observed") +
+          ' &middot; <strong>HSTS:</strong> ' + (edge.hsts ? "Active" : "Missing") + "</p>";
+
+        out.innerHTML = '<div class="bw-card bw-exp-card">' +
+          '<h3>DDoS Resilience Summary — ' + esc(d.domain) + " (" + esc(d.score) + "/100 · " + esc(d.grade) + ")</h3>" +
+          statsHtml + bdHtml + nsMeta + dnsTableHtml + colsHtml + rulesHtml + playHtml +
+          '<p class="bw-sub bw-mt-16 bw-muted-inline">' + esc(d.positioning_note || "") + "</p>" +
+          "</div>";
+
+        // Wire Copy Rule buttons
+        out.querySelectorAll(".bw-copy-rule").forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var i = Number(btn.getAttribute("data-rule-idx"));
+            var snippet = rules[i] ? rules[i].snippet : "";
+            if (!snippet) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(snippet).then(function () {
+                btn.textContent = "Copied";
+                setTimeout(function () { btn.textContent = "Copy Rule"; }, 1800);
+              }).catch(function () {});
+            }
+          });
+        });
+      }).catch(function (err) { setMsg("bw-ddos-msg", err.message, true); });
     });
 
     // Tool #8: Export JSON & Print PDF

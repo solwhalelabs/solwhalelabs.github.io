@@ -734,3 +734,65 @@
   .bw-exp-sec { flex-basis: 100%; }
   .bw-exp-sec::before { content: none; margin: 0; }
 }
+
+/* ===== 2026-12-29 Tool 9: DDoS Resilience & Origin Exposure ===== */
+.bw-ddos-notice {
+  margin: 0 0 14px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  background: rgba(34, 211, 238, 0.06);
+  color: var(--bw-text);
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.bw-ddos-stats { margin: 12px 0 14px; }
+.bw-stat-sm { font-size: 1.02rem; line-height: 1.3; overflow-wrap: anywhere; }
+.bw-val-ok { color: #34D399; }
+.bw-val-warn { color: #FBBF24; }
+.bw-val-bad { color: #F87171; }
+.bw-mt-8 { margin-top: 8px; }
+.bw-mt-12 { margin-top: 12px; }
+.bw-ip-box {
+  display: inline-block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 3px 8px;
+  margin: 2px 4px 2px 0;
+  border-radius: 7px;
+  background: rgba(15, 23, 42, 0.72);
+  border: 1px solid var(--bw-border);
+  color: #E2E8F0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.bw-ddos-rule { margin-top: 10px; }
+.bw-ddos-rule-body { padding: 10px 14px 14px; border-top: 1px solid var(--bw-border); }
+.bw-rule-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+.bw-code-pre {
+  margin: 0;
+  overflow-x: auto;
+  white-space: pre;
+  font-size: 12px;
+  line-height: 1.5;
+}
+.bw-ddos-playbook { padding-left: 20px; }
+.bw-ddos-playbook li { margin-bottom: 6px; }
+@media (max-width: 639px) {
+  .bw-rule-head { flex-direction: column; align-items: stretch; }
+  .bw-copy-rule { width: 100%; justify-content: center; }
+}
+
+.bw-ip-list { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.bw-ip-list .bw-ip-box { margin: 0; }
+@media (min-width: 768px) {
+  .bw-ddos-table td.bw-cell-title { white-space: nowrap; }
+}

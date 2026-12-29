@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>SolWhale Business Workspace — Authenticated Console</title>
-<meta name="description" content="Authenticated 8-tool SolWhale Business Workspace for continuous domain monitoring, lookalike radar, vendor scorecards, expiry watchdog, phishing analysis, and NIS2 readiness.">
+<meta name="description" content="Authenticated 9-tool SolWhale Business Workspace for scheduled passive domain monitoring, lookalike radar, vendor scorecards, expiry watchdog, phishing analysis, NIS2 readiness, and DDoS resilience.">
 <link rel="canonical" href="https://solwhalelabs.com/business/app/">
 <meta name="theme-color" content="#05070B">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261229exp2">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261229ddos1">
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -79,7 +79,7 @@
     </div>
   </section>
 
-  <!-- Authenticated 8-tool Business Workspace -->
+  <!-- Authenticated 9-tool Business Workspace -->
   <section id="bw-workspace" hidden>
     <div class="bw-topbar">
       <div>
@@ -111,6 +111,7 @@
         <option value="phishing">6. Phishing &amp; .eml</option>
         <option value="exposure">7. Exposure Check</option>
         <option value="readiness">8. NIS2 &amp; Insurance</option>
+        <option value="ddos">9. DDoS Resilience &amp; Origin Exposure</option>
       </select>
     </div>
 
@@ -123,6 +124,7 @@
       <button type="button" class="bw-tab" data-tab="phishing">6. Phishing &amp; .eml</button>
       <button type="button" class="bw-tab" data-tab="exposure">7. Exposure Check</button>
       <button type="button" class="bw-tab" data-tab="readiness">8. NIS2 &amp; Insurance</button>
+      <button type="button" class="bw-tab" data-tab="ddos">9. DDoS Resilience</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -351,6 +353,24 @@
         </details>
       </div>
     </div>
+
+    <!-- TAB 9: DDoS Resilience & Origin Exposure -->
+    <div id="panel-ddos" class="bw-panel">
+      <div class="bw-card">
+        <h2>DDoS Resilience &amp; Origin Exposure</h2>
+        <p class="bw-sub">Passive DNS origin-IP exposure checks, CDN/WAF edge posture scoring, live edge latency and 5xx/52x availability inspection, and dynamic WAF hardening rules.</p>
+        <div class="bw-ddos-notice" role="note">
+          <strong>Scope &amp; positioning:</strong> Passive DDoS resilience assessment, origin-IP exposure detection, availability monitoring, and WAF/edge hardening guidance. SolWhale Labs does not perform inline L3/L4 volumetric traffic scrubbing.
+        </div>
+        <form id="bw-ddos-form" class="bw-form-row no-print">
+          <input id="bw-ddos-input" class="bw-input" type="text" placeholder="company.com" aria-label="Domain for DDoS resilience check" required>
+          <button type="submit" class="bw-btn">Run DDoS Resilience Check</button>
+        </form>
+        <p id="bw-ddos-help" class="bw-sub no-print">Check only domains you own or are authorized to assess.</p>
+        <p id="bw-ddos-msg" class="bw-msg"></p>
+        <div id="bw-ddos-result"></div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -366,6 +386,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261228u2" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20261229exp2" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261229ddos1" defer></script>
 </body>
 </html>
