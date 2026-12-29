@@ -1,5 +1,27 @@
 [
   {
+    "id": "singapore-pools-2026-12-29",
+    "org": "Singapore Pools",
+    "city": "Singapore",
+    "country": "Singapore",
+    "lat": 1.3521,
+    "lon": 103.8198,
+    "score": 61,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T20:10:00+02:00",
+    "url": "/reports/singapore-pools-2026-12-29/",
+    "summary": "Singapore Pools disclosed on 29 Dec 2026 that personal data of about 494,000 customers was accessed without authorisation in its Customer Onboarding Module; the company says the threat was contained on 26 Dec and it found no evidence that betting accounts, passwords or balances were compromised — DMARC p=quarantine on both official email domains; no SPF or DMARC on singaporepools.com; no CAA; no DNSSEC delegation.",
+    "domain": "singaporepools.com.sg",
+    "domains": [
+      "singaporepools.com.sg",
+      "sgpoolz.com.sg",
+      "singaporepools.com"
+    ],
+    "sector": "Lottery and betting",
+    "keywords": "Singapore Pools singaporepools.com.sg sgpoolz.com.sg singaporepools.com Lottery Betting Customer Onboarding Module Singpass Cyber incident disclosed on 29 Dec 2026 that personal data of about 494,000 customers was accessed without authorisation in its Module; the company says threat contained 26 and it found no evidence accounts, passwords or balances were compromised — DMARC p=quarantine both official email domains; SPF singaporepools.com; CAA; DNSSEC delegation. December identity-checking system; December."
+  },
+  {
     "id": "google-gemini-2026-12-29",
     "org": "Google (Alphabet)",
     "city": "Mountain View",
