@@ -1,5 +1,19 @@
 [
   {
+    "id": "electrolux-2026-12-29",
+    "org": "Electrolux Group",
+    "city": "Sydney",
+    "country": "Australia",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "score": 73,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T11:04:00+02:00",
+    "url": "/reports/electrolux-2026-12-29/",
+    "summary": "Electrolux says a malicious script placed through access held by a third-party supplier affected five Australian online stores; initial estimate about 18,000 customers potentially affected, now expected to be significantly lower — DMARC p=reject on five of six assessed domains."
+  },
+  {
     "id": "ansible-galaxy-2026-12-29",
     "org": "Ansible Galaxy",
     "city": "Raleigh",
