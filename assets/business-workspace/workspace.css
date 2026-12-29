@@ -728,3 +728,9 @@
   .bw-exp-cols { grid-template-columns: 1fr; gap: 4px; }
   .bw-deduction { flex-direction: column; gap: 4px; }
 }
+.bw-exp-sec::before { content: "·"; margin-right: 6px; }
+@media (max-width: 767px) {
+  .bw-exp-meta { gap: 2px 8px; }
+  .bw-exp-sec { flex-basis: 100%; }
+  .bw-exp-sec::before { content: none; margin: 0; }
+}

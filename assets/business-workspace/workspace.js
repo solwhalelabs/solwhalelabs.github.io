@@ -575,11 +575,11 @@
           var ctCount = d.ct_subdomains_count != null ? d.ct_subdomains_count : d.ct_subdomain_count;
           var ctHtml;
           if (ctStatus !== "ok" || ctCount == null) {
-            ctHtml = '<p class="bw-sub bw-exp-meta"><span class="bw-exp-k">CT Subdomains Observed:</span> <span class="bw-pill bw-pill-neutral">Unavailable (upstream timeout)</span> <span class="bw-muted-inline">· security.txt: ' + (d.has_security_txt ? "Present" : "Missing") + "</span></p>";
+            ctHtml = '<p class="bw-sub bw-exp-meta"><span class="bw-exp-k">CT Subdomains Observed:</span> <span class="bw-pill bw-pill-neutral">Unavailable (upstream timeout)</span> <span class="bw-muted-inline bw-exp-sec">security.txt: ' + (d.has_security_txt ? "Present" : "Missing") + "</span></p>";
           } else {
             var subs = d.ct_subdomains || [];
             var src = d.ct_source ? ' <span class="bw-muted-inline">via ' + esc(d.ct_source === "hackertarget" ? "passive DNS host search" : d.ct_source + " CT logs") + "</span>" : "";
-            ctHtml = '<p class="bw-sub bw-exp-meta"><span class="bw-exp-k">CT Subdomains Observed:</span> <strong>' + esc(ctCount) + "</strong>" + src + ' <span class="bw-muted-inline">· security.txt: ' + (d.has_security_txt ? "Present" : "Missing") + "</span></p>";
+            ctHtml = '<p class="bw-sub bw-exp-meta"><span class="bw-exp-k">CT Subdomains Observed:</span> <strong>' + esc(ctCount) + "</strong>" + src + ' <span class="bw-muted-inline bw-exp-sec">security.txt: ' + (d.has_security_txt ? "Present" : "Missing") + "</span></p>";
             if (subs.length) {
               var pills = subs.map(function (h) { return '<li class="bw-host-pill">' + esc(h) + "</li>"; }).join("");
               if (subs.length > 6) {
