@@ -61,8 +61,8 @@
   <div class="wrap">
     <span class="kicker">Account Deletion</span>
     <h1>Delete your SolWhale account</h1>
-    <p class="lead">How to permanently delete your SolWhale Android (<code>com.solwhalelabs.app</code>) account and associated server data, either inside the app or by email.</p>
-    <p class="muted">Effective 24 December 2026</p>
+    <p class="lead">How to permanently delete your SolWhale account, used by SolWhale Android (<code>com.solwhalelabs.app</code>), SolWhale Browser, the website and the Business Workspace, and its associated server data, either inside the app or by email.</p>
+    <p class="muted">Effective 29 December 2026</p>
   </div>
 </section>
 <section class="section">
@@ -86,7 +86,8 @@
       <li>All active hashed session tokens for your account.</li>
       <li>All registered passkey credentials (credential ID, key material, sign count, and optional device label) and pending passkey challenges.</li>
       <li>Any pending 6-digit email sign-in codes and single-use OAuth exchange codes.</li>
-      <li>Your email rate-limit key, plus your contact entry in our email provider (Brevo) if you opted in to security updates.</li>
+      <li>Your Personal or Business subscription status linked to your account, and, for Business Workspace accounts, the domains, check history, vendor domains and alert settings (alert email address and webhook URL) saved in your workspace.</li>
+      <li>Your email rate-limit key, plus your contact entry with our email provider if you opted in to security updates.</li>
     </ul>
 
     <h2 id="on-device">4. Zero-knowledge on-device data</h2>
@@ -97,12 +98,13 @@
     <ul>
       <li><strong>Timeline:</strong> In-app account deletion takes effect immediately (0 days). Email deletion requests are completed within 7 business days (at most 30 days).</li>
       <li><strong>Rate-limit counters:</strong> Short-lived keyed HMAC-SHA-256 IP rate-limit counters are not tied to your account and expire automatically within 30 minutes.</li>
+      <li><strong>Stripe subscriptions:</strong> Deleting your SolWhale account does not by itself refund a payment. To stop future renewals of a Personal subscription bought on the website, cancel it from your <a href="/account/">Account</a> before deleting. To stop a Business Team or Business Enterprise subscription, cancel it in the Stripe Customer Portal before deleting. If you need help, email <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>.</li>
       <li><strong>Google Play subscriptions:</strong> Deleting your SolWhale account does not automatically cancel an active Google Play subscription. Cancel any active Shield, Command, or Apex subscription in <strong>Google Play &rarr; Payments &amp; subscriptions &rarr; Subscriptions</strong> to stop future renewals.</li>
       <li><strong>Support correspondence:</strong> Direct emails sent to <code>hello@solwhalelabs.com</code> for support or billing may be kept only as needed to resolve your request or meet legal and accounting obligations.</li>
     </ul>
 
     <h2 id="contact">6. Contact</h2>
-    <p>Questions about account or data deletion: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>. See also our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
+    <p>Questions about account or data deletion: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a> or <a href="mailto:support@solwhalelabs.com">support@solwhalelabs.com</a>. See also our <a href="/privacy/">Privacy Policy</a> and <a href="/terms/">Terms</a>.</p>
   </div>
 </section>
 </main>

@@ -20,7 +20,7 @@ class AboutPage(unittest.TestCase):
 
     def test_agents_lines_here_not_in_hero(self):
         # r4 CONTENT-AUDIT P1-3: the "builds and runs" line became a plain "Who we are" paragraph.
-        self.assertIn("We&rsquo;re a small, independent team. We build tools that help protect phones, browsing and websites from hacking and tracking.", self.html)
+        self.assertIn("We are a small, independent team. We help individuals and organizations understand what their domains, websites and devices expose, and we explain live cyber incidents with dated, sourced evidence.", self.html)
         self.assertNotIn("AI agents", self.html)
         # The AI review line must not appear.
         self.assertNotIn("AI review system", self.html)
