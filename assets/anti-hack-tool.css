@@ -716,6 +716,7 @@ body.home-v4.ah-page .ah-step-list strong {
   body.home-v4.ah-page .ah-field-grid { grid-template-columns: 1fr; }
   body.home-v4.ah-page .ah-panel { padding: 18px; }
   body.home-v4.ah-page .ah-actions-row .hv4-btn { width: 100%; justify-content: center; }
+}
 
 /* Wave 3: wallet-check chain choice, package-check tabs, long addresses */
 body.home-v4.ah-page .ah-choice {

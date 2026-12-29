@@ -22,10 +22,90 @@
     });
   }
 
+  var FALLBACK_API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/shadow-map?domain=";
+
+  function withFallback(data) {
+    if (data.ctStatus !== "unavailable") return Promise.resolve(data);
+    var apex = String(data.apex || data.domain || "").toLowerCase();
+    if (!apex) return Promise.resolve(data);
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    return new Promise(function (resolve) {
+      var done = false;
+      var timer = setTimeout(function () {
+        if (ctrl) ctrl.abort();
+        finish(data);
+      }, 8000);
+      function finish(result) {
+        if (done) return;
+        done = true;
+        clearTimeout(timer);
+        resolve(result);
+      }
+      Promise.resolve().then(function () {
+        return fetch(FALLBACK_API + encodeURIComponent(apex), {
+          headers: { Accept: "application/json" },
+          credentials: "omit",
+          signal: ctrl ? ctrl.signal : undefined
+        });
+      }).then(function (r) {
+        if (!r.ok) throw new Error("fallback unavailable");
+        return r.json();
+      }).then(function (j) {
+        if (!j || !j.ok || j.domain !== apex || !j.sources || j.sources.certificateTransparency !== "ok" || !Array.isArray(j.subdomains)) {
+          finish(data);
+          return;
+        }
+        var set = new Set();
+        var entries = j.subdomains.map(function (x) { return x && x.host; }).concat(Array.isArray(j.flaggedHosts) ? j.flaggedHosts : []);
+        entries.forEach(function (h) {
+          if (typeof h !== "string") return;
+          h = h.toLowerCase();
+          if (h.length <= 253 && /^[a-z0-9.-]+$/.test(h) && (h === apex || h.endsWith("." + apex))) {
+            if (h.split(".").every(function (l) { return l.length > 0 && l.length <= 63; })) set.add(h);
+          }
+        });
+        var subs = Array.from(set).sort().slice(0, 60);
+        if (!subs.length) { finish(data); return; }
+        // Match the labels flagged by the primary Attack Surface check.
+        var flagLabels = new Set(["staging", "stage", "dev", "test", "qa", "uat", "admin", "portal", "vpn", "remote", "citrix", "rdp", "mail", "webmail", "api", "internal", "jenkins", "gitlab", "grafana", "kibana", "db", "sql", "backup", "old", "legacy"]);
+        var flagged = subs.filter(function (h) {
+          return h !== apex && h.slice(0, h.length - apex.length).split(/[.-]/).some(function (label) { return flagLabels.has(label); });
+        });
+        var checks = (data.checks || []).map(function (c) {
+          if (c.id !== "ct-subdomains") return c;
+          return {
+            id: c.id,
+            category: c.category,
+            status: flagged.length ? "warn" : "pass",
+            title: subs.length + " hostname" + (subs.length === 1 ? "" : "s") + " found by the fallback lookup",
+            detail: "The primary Certificate Transparency service was unavailable. These hostnames were discovered through the fallback certificate records and passive DNS lookup. " +
+              (flagged.length ? flagged.length + " non-production, mail, or admin hostname" + (flagged.length === 1 ? "" : "s") + " spotted: " + flagged.slice(0, 5).join(", ") + "." : "No obvious staging, dev, or admin hostnames spotted."),
+            fixHint: "Retire unused staging, dev or admin hostnames and restrict access to administrative services."
+          };
+        });
+        var result = Object.assign({}, data, {
+          ctStatus: "ok",
+          ctNote: null,
+          ctFallback: true,
+          subdomains: subs,
+          subdomainCount: subs.length,
+          flaggedSubdomains: flagged,
+          checks: checks,
+          counts: {
+            pass: checks.filter(function (c) { return c.status === "pass"; }).length,
+            warn: checks.filter(function (c) { return c.status === "warn"; }).length,
+            fail: checks.filter(function (c) { return c.status === "fail"; }).length
+          }
+        });
+        finish(result);
+      }).catch(function () { finish(data); });
+    });
+  }
+
   function render(data) {
     lastTarget = data.apex || data.domain || "";
     targetEl.textContent = data.apex || data.domain;
-    metaEl.textContent = (data.ctStatus === "unavailable" ? "Certificate Transparency hostnames: not checked" : data.subdomainCount + " Certificate Transparency hostname(s) | " + (data.flaggedSubdomains || []).length + " flagged") + " | Checked " + (data.checkedAt || "").slice(0, 19).replace("T", " ") + " UTC";
+    metaEl.textContent = (data.ctStatus === "unavailable" ? "Certificate Transparency hostnames: not checked" : data.subdomainCount + (data.ctFallback ? " discovered hostname(s) from fallback lookup | " : " Certificate Transparency hostname(s) | ") + (data.flaggedSubdomains || []).length + " flagged") + " | Checked " + (data.checkedAt || "").slice(0, 19).replace("T", " ") + " UTC";
     // An unavailable data source is not evidence of a problem with the target.
     var unavailable = function (c) { return c.id === "ct-subdomains" && data.ctStatus === "unavailable"; };
     var checks = (data.checks || []).map(function (c) {
@@ -96,14 +176,18 @@
     window.SWLScanFetch(API + "?domain=" + encodeURIComponent(val))
       .then(function (r) { return r.json().then(function (j) { return { status: r.status, body: j }; }); })
       .then(function (res) {
-        statusEl.hidden = true;
-        btn.disabled = false;
         if (res.status !== 200 || !res.body || !res.body.ok) {
+          statusEl.hidden = true;
+          btn.disabled = false;
           errEl.textContent = (res.body && res.body.error) || "Could not run the exposure check right now.";
           errEl.hidden = false;
           return;
         }
-        render(res.body);
+        return withFallback(res.body).then(function (data) {
+          statusEl.hidden = true;
+          btn.disabled = false;
+          render(data);
+        });
       })
       .catch(function (scanErr) {
         statusEl.hidden = true;

@@ -232,8 +232,35 @@
     return lines.join("\n");
   }
 
+  function correctMailPosture(d) {
+    var dns = d.dns || {}, s = d.summary || {};
+    if (s.mailPosture !== "partial" || !d.mail || d.mail.text !== "SPF uses ~all (soft fail), so spoofed mail may still be delivered.") return d;
+    var spf = String(dns.spf || "").trim().toLowerCase();
+    var records = String(dns.dmarc || "").trim().split(";");
+    var tags = Object.create(null);
+    for (var i = 0; i < records.length; i++) {
+      var part = records[i].trim();
+      if (!part) continue;
+      var m = part.match(/^([a-z]+)\s*=\s*(.*)$/i);
+      if (!m) return d;
+      var key = m[1].toLowerCase();
+      if (key in tags) return d;
+      tags[key] = m[2].trim().toLowerCase();
+    }
+    var enforced = function (p) { return p === "reject" || p === "quarantine"; };
+    if (!/^v=spf1(?:\s|$)/.test(spf) || !/(?:^|\s)~all$/.test(spf)) return d;
+    if (tags.v !== "dmarc1" || !enforced(tags.p)) return d;
+    if (tags.pct !== undefined && tags.pct !== "100") return d;
+    if (tags.sp !== undefined && !enforced(tags.sp)) return d;
+    if (tags.np !== undefined && !enforced(tags.np)) return d;
+    if (tags.t !== undefined && tags.t !== "n") return d;
+    s.mailPosture = "strong";
+    d.mail = { level: "strong", text: "DMARC is enforced (p=" + tags.p + "). Receiving mail servers are told to " + (tags.p === "reject" ? "reject" : "quarantine") + " messages that fail DMARC, while SPF uses ~all (soft fail)." };
+    return d;
+  }
+
   function show(d) {
-    current = d;
+    current = d = correctMailPosture(d);
     results.hidden = false;
     renderSummary(d);
     drawMap(d);
