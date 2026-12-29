@@ -796,3 +796,19 @@
 @media (min-width: 768px) {
   .bw-ddos-table td.bw-cell-title { white-space: nowrap; }
 }
+
+/* Balanced desktop navigation and cleaner mobile DNS cards */
+@media (min-width: 1100px) {
+  .bw-tabs { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px; }
+  .bw-tab { grid-column: span 5; padding: 9px 6px; text-align: center; min-width: 0; }
+  .bw-tab:nth-child(-n+5) { grid-column: span 4; }
+  .bw-ddos-table td[data-label="Role"] { white-space: nowrap; }
+  .bw-ddos-table td[data-label="Role"] .bw-muted-inline { display: block; font-size: 0.82rem; }
+}
+@media (max-width: 767px) {
+  .bw-ddos-table.bw-stack td.bw-cell-title { flex-wrap: wrap; gap: 6px 8px; }
+  .bw-ddos-table.bw-stack td.bw-cell-title > strong { flex: 1 1 auto; font-size: 0.94rem; line-height: 1.4; }
+  .bw-ddos-table.bw-stack td.bw-cell-title > .bw-title-pill { margin-left: auto; }
+  .bw-ddos-table.bw-stack td[data-label="Observed IPs"] { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .bw-ddos-table .bw-ip-box { word-break: normal; overflow-wrap: anywhere; }
+}

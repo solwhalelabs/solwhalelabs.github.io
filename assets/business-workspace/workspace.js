@@ -674,7 +674,7 @@
           var pill = '<span class="bw-pill bw-nowrap ' + pillCls + '">' + esc(r.status) + "</span>";
           var ipsHtml = (r.ips || []).map(function (ip) { return '<span class="bw-ip-box">' + esc(ip) + "</span>"; }).join(" ");
           return "<tr>" +
-            '<td class="bw-cell-title"><strong>' + esc(r.host) + '</strong><span class="bw-title-pill">' + pill + "</span></td>" +
+            '<td class="bw-cell-title"><strong>' + esc(r.host).split(".").join(".<wbr>") + '</strong><span class="bw-title-pill">' + pill + "</span></td>" +
             '<td data-label="Role"><span>' + esc(r.role) + (r.edge_provider ? ' <span class="bw-muted-inline">(' + esc(r.edge_provider) + ")</span>" : "") + "</span></td>" +
             '<td data-label="Observed IPs"><div class="bw-ip-list">' + ipsHtml + "</div></td>" +
             '<td class="bw-desktop-only-cell" data-label="Status">' + pill + "</td>" +
