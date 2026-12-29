@@ -1,5 +1,19 @@
 [
   {
+    "id": "ansible-galaxy-2026-12-29",
+    "org": "Ansible Galaxy",
+    "city": "Raleigh",
+    "country": "United States",
+    "lat": 35.7796,
+    "lon": -78.6382,
+    "score": 57,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T10:02:00+02:00",
+    "url": "/reports/ansible-galaxy-2026-12-29/",
+    "summary": "Ansible Community leadership confirmed a security incident affecting Ansible Galaxy, offline since 26 Dec 2026. Theft or use of GitHub OAuth tokens is not confirmed — no DMARC policy observed on ansible.com."
+  },
+  {
     "id": "datasport-2026-12-29",
     "org": "Datasport",
     "city": "Gerlafingen",
