@@ -1,5 +1,25 @@
 [
   {
+    "id": "advancer-global-2026-12-30",
+    "org": "Advancer Global",
+    "city": "Singapore",
+    "country": "Singapore",
+    "lat": 1.3329,
+    "lon": 103.7436,
+    "score": 52,
+    "grade": "F",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T00:18:00+02:00",
+    "url": "/reports/advancer-global-2026-12-30/",
+    "summary": "Advancer Global detected on 26 Dec 2026 that an unidentified third party accessed information in several business systems, affecting approximately 8,000 employees and customers according to preliminary findings; its investigation continues — DMARC p=quarantine; malformed HSTS header; no CAA; no DNSSEC delegation.",
+    "domain": "advancer.sg",
+    "domains": [
+      "advancer.sg"
+    ],
+    "sector": "Workforce solutions and facilities management",
+    "keywords": "Advancer Global advancer.sg Workforce solutions Facilities management Singapore Employees Customers Cyber incident detected on 26 Dec 2026 that an unidentified third party accessed information in several business systems, affecting approximately 8,000 and according to preliminary findings; its investigation continues — DMARC p=quarantine; malformed HSTS header; no CAA; DNSSEC delegation. announced 29 December customers."
+  },
+  {
     "id": "jysk-2026-12-29",
     "org": "JYSK",
     "city": "Brabrand",
