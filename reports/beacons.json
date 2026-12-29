@@ -1,5 +1,19 @@
 [
   {
+    "id": "wyoming-state-government-2026-12-28",
+    "org": "State of Wyoming",
+    "city": "Cheyenne",
+    "country": "United States",
+    "lat": 41.14,
+    "lon": -104.8202,
+    "score": 59,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T05:02:00+02:00",
+    "url": "/reports/wyoming-state-government-2026-12-28/",
+    "summary": "Wyoming declared a state emergency on 28 Dec after a series of cyber incidents; the Governor confirmed some personal information was taken — DMARC p=none & no DNSSEC."
+  },
+  {
     "id": "university-of-arizona-2026-12-28",
     "org": "University of Arizona",
     "city": "Tucson",
