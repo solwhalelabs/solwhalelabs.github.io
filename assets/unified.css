@@ -1248,3 +1248,10 @@ html body footer a:visited {
 @media print {
   html body footer.swu-footer { display: none !important; }
 }
+
+/* Keep primary button labels readable on home-v4 pages, where links inherit the light text color. */
+body.home-v4 a.swu-btn-primary,
+body.home-v4 a.swu-btn-primary:visited,
+body.home-v4 a.swu-btn-primary:hover {
+  color: #05070B;
+}
