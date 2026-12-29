@@ -674,3 +674,57 @@
 }
 
 .bw-nowrap { white-space: nowrap; }
+
+/* ===== 2026-12-29 Tool 7 exposure accuracy (score breakdown, CT hostnames, controls) ===== */
+.bw-exp-card h3 { overflow-wrap: anywhere; }
+.bw-score-breakdown {
+  margin: 12px 0 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--bw-border);
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.04);
+}
+.bw-score-breakdown h4 { margin: 0 0 8px; }
+.bw-deduction-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.bw-deduction { display: flex; gap: 10px; align-items: flex-start; min-width: 0; }
+.bw-deduction-pts {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 1.4;
+  padding: 2px 9px;
+  border-radius: 999px;
+  color: #FBBF24;
+  background: rgba(251, 191, 36, 0.12);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+}
+.bw-deduction-reason { min-width: 0; overflow-wrap: anywhere; font-size: 0.92rem; }
+.bw-deduction-area { display: block; color: var(--bw-muted); font-size: 0.78rem; margin-top: 1px; }
+.bw-score-math { margin: 10px 0 0; font-size: 0.9rem; color: var(--bw-muted); }
+.bw-score-math strong { color: var(--bw-text); }
+.bw-exp-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.bw-exp-k { color: var(--bw-text); font-weight: 600; }
+.bw-muted-inline { color: var(--bw-muted); }
+.bw-host-list { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.bw-host-pill {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(34, 211, 238, 0.28);
+  background: rgba(34, 211, 238, 0.07);
+  color: #CFFAFE;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.bw-host-details { margin-top: 8px; }
+.bw-host-details > .bw-host-list { padding: 0 14px 12px; }
+.bw-exp-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.bw-exp-col { min-width: 0; }
+.bw-list-ok li::marker { color: #34D399; }
+@media (max-width: 767px) {
+  .bw-exp-cols { grid-template-columns: 1fr; gap: 4px; }
+  .bw-deduction { flex-direction: column; gap: 4px; }
+}

@@ -210,7 +210,9 @@
           var g = d.latest_grade || "—";
           var dns = d.latest && d.latest.dns ? d.latest.dns : {};
           var hdr = d.latest && d.latest.headers ? d.latest.headers : {};
-          var posture = "DMARC: " + (dns.dmarcPolicy || "—") + " · HSTS: " + (hdr.hsts ? "Yes" : "No") + " · CT: " + (d.latest && d.latest.ct ? d.latest.ct.subdomainCount : 0);
+          var ctInfo = d.latest && d.latest.ct ? d.latest.ct : null;
+          var ctText = !ctInfo ? "—" : (ctInfo.status === "unavailable" || ctInfo.subdomainCount == null ? "Unavailable" : ctInfo.subdomainCount);
+          var posture = "DMARC: " + (dns.dmarcPolicy || "—") + " · HSTS: " + (hdr.hsts ? "Yes" : "No") + " · CT: " + ctText;
           return "<tr>" +
             '<td class="bw-cell-title"><strong>' + esc(d.domain) + "</strong></td>" +
             '<td data-label="SolWhale Score"><span><span class="bw-grade bw-grade-' + esc(g) + '">' + esc(g) + "</span> <strong>" + esc(d.latest_score != null ? d.latest_score : "—") + "</strong></span></td>" +
@@ -563,11 +565,55 @@
         var out = document.getElementById("bw-exposure-result");
         if (out) {
           var obs = (d.observations || []).map(function (o) { return "<li><strong>[" + esc(o.severity) + "] " + esc(o.area) + ":</strong> " + esc(o.detail) + "</li>"; }).join("") || "<li>No high-priority passive exposure indicators observed.</li>";
-          var rot = (d.credential_rotation_checklist || []).map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("");
-          out.innerHTML = '<div class="bw-card"><h3>Passive Exposure Summary — ' + esc(d.domain) + " (" + esc(d.score) + "/100 · " + esc(d.grade) + ")</h3>" +
-            '<p class="bw-sub">CT Subdomains Observed: ' + esc(d.ct_subdomain_count) + " · security.txt: " + (d.has_security_txt ? "Present" : "Missing") + "</p>" +
-            '<h4>Observations</h4><ul class="bw-list">' + obs + "</ul>" +
-            '<h4 class="bw-mt-16">Credential-Rotation &amp; Hardening Checklist</h4><ul class="bw-list">' + rot + "</ul></div>";
+          var stepsArr = d.recommended_next_steps || d.credential_rotation_checklist || [];
+          var steps = stepsArr.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") || "<li>No additional hardening steps identified from passive checks.</li>";
+          var controlsArr = d.controls_in_place || [];
+          if (!d.controls_in_place && d.has_security_txt) controlsArr = ["/.well-known/security.txt is present"];
+          var controls = controlsArr.map(function (c) { return "<li>" + esc(c) + "</li>"; }).join("") || "<li>No passive controls observed on this domain yet.</li>";
+
+          var ctStatus = d.ct_status || (d.ct_subdomain_count == null ? "unavailable" : "ok");
+          var ctCount = d.ct_subdomains_count != null ? d.ct_subdomains_count : d.ct_subdomain_count;
+          var ctHtml;
+          if (ctStatus !== "ok" || ctCount == null) {
+            ctHtml = '<p class="bw-sub bw-exp-meta"><span class="bw-exp-k">CT Subdomains Observed:</span> <span class="bw-pill bw-pill-neutral">Unavailable (upstream timeout)</span> <span class="bw-muted-inline">· security.txt: ' + (d.has_security_txt ? "Present" : "Missing") + "</span></p>";
+          } else {
+            var subs = d.ct_subdomains || [];
+            var src = d.ct_source ? ' <span class="bw-muted-inline">via ' + esc(d.ct_source === "hackertarget" ? "passive DNS host search" : d.ct_source + " CT logs") + "</span>" : "";
+            ctHtml = '<p class="bw-sub bw-exp-meta"><span class="bw-exp-k">CT Subdomains Observed:</span> <strong>' + esc(ctCount) + "</strong>" + src + ' <span class="bw-muted-inline">· security.txt: ' + (d.has_security_txt ? "Present" : "Missing") + "</span></p>";
+            if (subs.length) {
+              var pills = subs.map(function (h) { return '<li class="bw-host-pill">' + esc(h) + "</li>"; }).join("");
+              if (subs.length > 6) {
+                ctHtml += '<details class="bw-details bw-host-details"><summary>Show ' + esc(subs.length) + ' observed hostnames</summary><ul class="bw-host-list">' + pills + "</ul></details>";
+              } else {
+                ctHtml += '<ul class="bw-host-list">' + pills + "</ul>";
+              }
+              if (ctCount > subs.length) ctHtml += '<p class="bw-sub bw-muted-inline">Showing ' + esc(subs.length) + " of " + esc(ctCount) + " observed subdomains.</p>";
+            }
+          }
+
+          var sb = d.score_breakdown || null;
+          var bdHtml = "";
+          if (sb) {
+            var ded = sb.deductions || [];
+            if (!ded.length) {
+              bdHtml = '<div class="bw-score-breakdown"><h4>Score Breakdown</h4><p class="bw-sub">' + esc(d.score) + "/100 — no passive score deductions observed.</p></div>";
+            } else {
+              var rows = ded.map(function (x) {
+                return '<li class="bw-deduction"><span class="bw-deduction-pts">-' + esc(x.points) + ' pts</span><span class="bw-deduction-reason">' + esc(x.reason) + '<span class="bw-deduction-area">' + esc(x.area) + "</span></span></li>";
+              }).join("");
+              var sum = ded.reduce(function (n, x) { return n + Number(x.points || 0); }, 0);
+              bdHtml = '<div class="bw-score-breakdown"><h4>Score Breakdown</h4><ul class="bw-deduction-list">' + rows + "</ul>" +
+                '<p class="bw-score-math">' + esc(sb.max_score || 100) + " − " + esc(sum) + " = <strong>" + esc(d.score) + "/100 · " + esc(d.grade) + "</strong></p></div>";
+            }
+          }
+
+          out.innerHTML = '<div class="bw-card bw-exp-card"><h3>Passive Exposure Summary — ' + esc(d.domain) + " (" + esc(d.score) + "/100 · " + esc(d.grade) + ")</h3>" +
+            bdHtml + ctHtml +
+            '<h4 class="bw-mt-16">Observations</h4><ul class="bw-list">' + obs + "</ul>" +
+            '<div class="bw-exp-cols">' +
+            '<div class="bw-exp-col"><h4 class="bw-mt-16">Controls Observed in Place</h4><ul class="bw-list bw-list-ok">' + controls + "</ul></div>" +
+            '<div class="bw-exp-col"><h4 class="bw-mt-16">Recommended Next Steps</h4><ul class="bw-list">' + steps + "</ul></div>" +
+            "</div></div>";
         }
       }).catch(function (err) { setMsg("bw-exposure-msg", err.message, true); });
     });
