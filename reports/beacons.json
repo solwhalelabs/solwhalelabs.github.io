@@ -1,5 +1,19 @@
 [
   {
+    "id": "citrix-2026-12-29",
+    "org": "Citrix (Cloud Software Group)",
+    "city": "Fort Lauderdale",
+    "country": "United States",
+    "lat": 26.1224,
+    "lon": -80.1373,
+    "score": 71,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T06:58:00+02:00",
+    "url": "/reports/citrix-2026-12-29/",
+    "summary": "Citrix says an attacker copied customer data from the Citrix Endpoint Management cloud service on 24 Dec 2026; the incident affects some CEM cloud customers, and Citrix recommends credential rotation for every CEM cloud customer. Citrix says the incident is contained — DMARC p=reject & no DNSSEC."
+  },
+  {
     "id": "orlando-health-2026-12-29",
     "org": "Orlando Health",
     "city": "Orlando",
