@@ -109,7 +109,9 @@
     box.appendChild(ol);
     out.appendChild(box);
     var actions = el("div", "bc-actions");
-    actions.appendChild(link("View Personal plans", "/personal/", "hv4-btn-outline"));
+    actions.appendChild(link("Business Team · €79/mo", "https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J", "hv4-btn-white"));
+    actions.appendChild(link("Business Enterprise · €299/mo", "https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I", "hv4-btn-outline"));
+    actions.appendChild(link("Personal Shield · €4.99/mo", "https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F", "hv4-btn-outline"));
     out.appendChild(actions);
   }
 

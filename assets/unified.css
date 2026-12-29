@@ -1255,3 +1255,84 @@ body.home-v4 a.swu-btn-primary:visited,
 body.home-v4 a.swu-btn-primary:hover {
   color: #05070B;
 }
+
+/* =========================================================================
+   CHECKOUT PANEL: direct Stripe next step after passive checks (2026-12-30)
+   ========================================================================= */
+.swu-sub-banner.swu-checkout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  padding: 24px;
+  background: #05070B;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.06), 0 18px 48px rgba(0, 0, 0, 0.35);
+  scroll-margin-top: 88px;
+}
+.swu-checkout .swu-checkout-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #22D3EE;
+}
+.swu-checkout .swu-sub-banner-copy h2 {
+  font-size: 20px;
+}
+.swu-checkout-actions {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.swu-checkout-actions .swu-checkout-btn,
+.swu-checkout-actions a.swu-checkout-btn,
+.swu-checkout-actions a.swu-checkout-btn:visited {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 50px;
+  padding: 10px 18px;
+  white-space: normal;
+  text-align: left;
+  box-sizing: border-box;
+}
+.swu-checkout-actions a.swu-btn-primary,
+.swu-checkout-actions a.swu-btn-primary:visited {
+  background: #22D3EE;
+  border-color: #22D3EE;
+  color: #05070B;
+}
+.swu-checkout-actions a.swu-btn-primary:hover {
+  background: #67E8F9;
+  border-color: #67E8F9;
+}
+.swu-checkout-price {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+.swu-checkout-note {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #94A3B8;
+}
+.swu-checkout-note a {
+  color: #22D3EE;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+@media (max-width: 767px) {
+  .swu-sub-banner.swu-checkout {
+    padding: 20px 16px;
+    margin-left: 0;
+    margin-right: 0;
+  }
+  .swu-checkout-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

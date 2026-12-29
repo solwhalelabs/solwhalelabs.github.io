@@ -31,9 +31,21 @@
     return window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
   }
   function safeNext(v) {
-    if (typeof v !== "string") return null;
-    if (!/^\/[A-Za-z0-9\-._~\/]*$/.test(v) || v.indexOf("//") === 0) return null;
-    return v;
+    // Same strict same-origin relative-path guard as assets/auth.js.
+    if (typeof v !== "string" || !v || v.length > 512) return null;
+    if (!/^\/(?!\/)[^\r\n]*$/.test(v)) return null;
+    if (/[\\\s\u0000-\u001f\u007f]/.test(v)) return null;
+    var decoded = v;
+    try { decoded = decodeURIComponent(v); } catch (_) { return null; }
+    if (/^\/[\/\\]/.test(decoded) || /[\\\u0000-\u001f\u007f]/.test(decoded)) return null;
+    try {
+      var u = new URL(v, window.location.origin);
+      if (u.origin !== window.location.origin) return null;
+      if (!/^\/(?!\/)/.test(u.pathname)) return null;
+      return u.pathname + u.search + u.hash;
+    } catch (_) {
+      return null;
+    }
   }
   function saveToken(tok) {
     try { window.localStorage.setItem(TOKEN_KEY, tok); } catch (_) {}

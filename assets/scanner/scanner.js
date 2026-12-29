@@ -79,7 +79,7 @@
     }
 
     if (buyCtxEl) {
-      buyCtxEl.textContent = "Scanned " + (d.finalUrl || d.url) + " — Grade " + d.grade + " (" + d.counts.fail + " fail, " + d.counts.warn + " warn, " + d.counts.pass + " pass). Pick the fix pack that matches your site:";
+      buyCtxEl.textContent = "Scanned " + (d.finalUrl || d.url) + " — Grade " + d.grade + " (" + d.counts.fail + " fail, " + d.counts.warn + " warn, " + d.counts.pass + " pass). Choose a monitoring plan below.";
     }
 
     // Highlight recommended pack

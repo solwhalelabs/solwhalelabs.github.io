@@ -38,7 +38,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/email-check/#app","name":"SolWhale Labs Email Spoofing and Deliverability Check","url":"https://solwhalelabs.com/email-check/","description":"Check MX, SPF and DMARC DNS records for your domain to spot email spoofing exposure and spam deliverability issues.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","provider":{"@id":"https://solwhalelabs.com/#org"}}]}</script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"DMARC and SPF Checker","item":"https://solwhalelabs.com/email-check/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a DMARC and SPF checker do?","acceptedAnswer":{"@type":"Answer","text":"It looks up the MX, SPF and DMARC DNS records for your domain and shows whether they exist and whether attackers could spoof email from your domain."}},{"@type":"Question","name":"Why do emails from my domain go to spam?","acceptedAnswer":{"@type":"Answer","text":"Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving mail servers cannot confirm the message came from an authorised sender."}},{"@type":"Question","name":"What DMARC policy should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with p=none to collect reports, then move to quarantine and finally reject once all legitimate sending services pass."}}]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u4">
-<link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
+<link rel="stylesheet" href="/assets/unified.css?v=20261230checkout1">
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -80,15 +80,18 @@
     <ul id="email-check-list" class="sc-check-list"></ul>
   </section>
 
-  <section class="swu-sub-banner" aria-label="SolWhale Subscriptions">
+  <section class="swu-sub-banner swu-checkout" aria-label="SolWhale subscriptions">
   <div class="swu-sub-banner-copy">
-    <h2>Included in SolWhale Personal &amp; Business</h2>
-    <p>Zero per-tool fees. Use Personal for Android, Browser, and daily checks, or Business for continuous monitoring across up to 25 domains.</p>
+    <p class="swu-checkout-kicker">Next step</p>
+    <h2>Keep monitoring after this check</h2>
+    <p>Go straight to Stripe checkout. Business Team and Business Enterprise add scheduled passive monitoring in the 9-tool Business Workspace. Personal Shield covers SolWhale Android, SolWhale Browser, and personal web tools.</p>
   </div>
-  <div class="swu-sub-banner-actions">
-    <a class="swu-btn-secondary" href="/personal/">View Personal</a>
-    <a class="swu-btn-primary" href="/business/">View Business</a>
+  <div class="swu-checkout-actions">
+    <a class="swu-btn-primary swu-checkout-btn" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" rel="noopener"><span>Business Team</span><span class="swu-checkout-price"><span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span></span></a>
+    <a class="swu-btn-secondary swu-checkout-btn" href="https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I" rel="noopener"><span>Business Enterprise</span><span class="swu-checkout-price"><span data-eur="299" data-eur-suffix="/mo">&euro;299/mo</span></span></a>
+    <a class="swu-btn-secondary swu-checkout-btn" href="https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F" rel="noopener"><span>Personal Shield</span><span class="swu-checkout-price"><span data-eur="4.99" data-eur-suffix="/mo">&euro;4.99/mo</span></span></a>
   </div>
+  <p class="swu-checkout-note">Prices in EUR. Stripe checkout shows your local currency where available. <a href="/business/">Compare Business plans</a> &middot; <a href="/personal/">Compare Personal plans</a></p>
 </section>
   <nav class="v3-linkbar" aria-label="More"><a href="/website-scanner/">Check Security Headers &rarr;</a><span aria-hidden="true">&middot;</span><a href="/guides/fix-dmarc-spf-email-spoofing/">SPF &amp; DMARC Guide &rarr;</a><span aria-hidden="true">&middot;</span><a href="/tools/" data-i18n="nav.all_tools">All 11 Tools &rarr;</a></nav>
 </div>
@@ -104,7 +107,7 @@
 <script src="/assets/sw-register.js" defer></script>
 <script src="/assets/scanner/request.js?v=20261228t1" defer></script>
 <script src="/assets/scanner/email-check.js?v=20261228stripe2" defer></script>
-<script src="/assets/currency.js?v=20261228stripe2" defer></script>
+<script src="/assets/currency.js?v=20261230checkout1" defer></script>
 <script src="/assets/i18n.js?v=20261228stripe2" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->

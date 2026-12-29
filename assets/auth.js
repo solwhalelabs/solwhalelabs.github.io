@@ -84,6 +84,44 @@
     }
   }
 
+  var NEXT_KEY = "swl_auth_next";
+
+  // Strict same-origin relative path: starts with exactly one "/", no backslashes,
+  // no control chars/whitespace, and resolves to this origin.
+  function safeNext(v) {
+    if (typeof v !== "string" || !v || v.length > 512) return null;
+    if (!/^\/(?!\/)[^\r\n]*$/.test(v)) return null;
+    if (/[\\\s\u0000-\u001f\u007f]/.test(v)) return null;
+    var decoded = v;
+    try { decoded = decodeURIComponent(v); } catch (_) { return null; }
+    if (/^\/[\/\\]/.test(decoded) || /[\\\u0000-\u001f\u007f]/.test(decoded)) return null;
+    try {
+      var u = new URL(v, window.location.origin);
+      if (u.origin !== window.location.origin) return null;
+      if (!/^\/(?!\/)/.test(u.pathname)) return null;
+      return u.pathname + u.search + u.hash;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function storeNext(n) {
+    try {
+      if (n) window.sessionStorage.setItem(NEXT_KEY, n);
+      else window.sessionStorage.removeItem(NEXT_KEY);
+    } catch (_) {}
+  }
+
+  function storedNext() {
+    try { return safeNext(window.sessionStorage.getItem(NEXT_KEY)); } catch (_) { return null; }
+  }
+
+  function destinationAfterSignIn(urlNext) {
+    var n = safeNext(urlNext) || storedNext();
+    storeNext(null);
+    return n || "/account/";
+  }
+
   function initLoginPage() {
     var form = document.getElementById("login-form");
     if (!form) return;
@@ -93,7 +131,9 @@
 
     var params = new URLSearchParams(window.location.search);
     var urlToken = params.get("token");
+    var urlNext = params.get("next");
     if (urlToken) {
+      var tokenNext = safeNext(urlNext);
       try {
         window.history.replaceState({}, document.title, window.location.pathname);
       } catch (_) {}
@@ -110,7 +150,7 @@
         .then(function (out) {
           if (out.ok && out.data && out.data.ok && out.data.sessionToken) {
             writeSession(out.data.email, out.data.sessionToken, out.data.expiresAt);
-            window.location.replace("/account/");
+            window.location.replace(destinationAfterSignIn(tokenNext || (out.data && out.data.next)));
             return;
           }
           setStatus(
@@ -127,12 +167,21 @@
       return;
     }
 
+    var pageNext = safeNext(urlNext);
+    if (pageNext) storeNext(pageNext);
+    else if (urlNext) storeNext(null);
+
     var existing = readSession();
     if (!existing && readAppToken() && !new URLSearchParams(window.location.search).get("code")) {
-      window.location.replace("/account/");
+      window.location.replace(pageNext || "/account/");
       return;
     }
     if (existing) {
+      if (pageNext) {
+        storeNext(null);
+        window.location.replace(pageNext);
+        return;
+      }
       setStatus(statusEl, "Signed in as " + existing.email + ". Open /account/ to view your portal.", "ok");
     }
 
@@ -150,7 +199,7 @@
       fetch(API + "/auth/request-link", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email }),
+        body: JSON.stringify(pageNext ? { email: email, next: pageNext } : { email: email }),
       })
         .then(function (res) {
           return res.json().then(function (data) { return { ok: res.ok, data: data }; });
