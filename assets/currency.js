@@ -65,13 +65,17 @@
 
   function format(amount, currency) {
     try {
+      // Whole-euro prices keep the compact no-decimal display; prices with cents (e.g. 4.99) keep two decimals.
+      var whole = Math.round(amount) === amount;
+      var zeroDecimal = ["JPY","KRW","ISK","HUF","IDR"].indexOf(currency) !== -1;
+      var dec = (whole || zeroDecimal) ? 0 : 2;
       if (currency === "CAD" || currency === "AUD" || currency === "NZD" || currency === "SGD" || currency === "HKD" || currency === "MXN") {
         var prefixes = {CAD:"CA$", AUD:"A$", NZD:"NZ$", SGD:"S$", HKD:"HK$", MXN:"MX$"};
-        return prefixes[currency] + new Intl.NumberFormat("en", {maximumFractionDigits:0}).format(amount);
+        return prefixes[currency] + new Intl.NumberFormat("en", {minimumFractionDigits:dec, maximumFractionDigits:dec}).format(amount);
       }
       return new Intl.NumberFormat("en", {
         style: "currency", currency: currency, currencyDisplay: "narrowSymbol",
-        minimumFractionDigits: 0, maximumFractionDigits: 0
+        minimumFractionDigits: dec, maximumFractionDigits: dec
       }).format(amount);
     } catch (_) {
       return currency + " " + amount;
