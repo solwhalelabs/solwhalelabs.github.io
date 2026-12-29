@@ -1,0 +1,71 @@
+/* SolWhale Labs official business postal address */
+#main .swl-postal-card {
+  box-sizing: border-box;
+  min-width: 0;
+  margin: 24px 0;
+  padding: 20px 18px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 16px;
+  background: #05070b;
+  color: #e5eaf1;
+}
+#main .swl-postal-card .swl-postal-title {
+  margin: 0 0 12px;
+  padding: 0;
+  color: #22d3ee;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+#main .swl-postal-card p.swl-postal-intro {
+  margin: 0 0 12px;
+  color: #cbd5e1;
+  font-size: 15px;
+  line-height: 1.6;
+}
+#main .swl-postal-card address {
+  margin: 0;
+  padding: 0;
+  color: #e5eaf1;
+  font: inherit;
+  font-style: normal;
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+#main .swl-postal-card address strong {
+  display: block;
+  color: #f8fafc;
+  font-weight: 600;
+}
+.contact-page #main .swl-postal-section {
+  padding: 28px 0 0;
+}
+.contact-page #main .swl-postal-section .swl-postal-card {
+  margin: 0;
+}
+@media (min-width: 768px) {
+  .contact-page #main .swl-postal-section {
+    padding-top: 32px;
+  }
+  #main .swl-postal-card {
+    padding: 24px 28px;
+  }
+  .contact-page #main .swl-postal-section .swl-postal-card {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .contact-page #main .swl-postal-title {
+    margin: 0;
+  }
+}
+
+@media (max-width: 767px) {
+  #main .swl-postal-card address {
+    font-size: 15px;
+  }
+}
