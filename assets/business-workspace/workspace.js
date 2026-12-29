@@ -325,8 +325,12 @@
 
   function loadReadiness() {
     api("/business/readiness-pack", "GET").then(function (d) {
-      state.readiness = d.pack;
-      renderReadiness(d.pack);
+      var pack = d.pack;
+      if (pack && Array.isArray(pack.nis2_control_mapping)) {
+        pack = Object.assign({}, pack, { nis2_control_mapping: pack.nis2_control_mapping.map(normalizeControl) });
+      }
+      state.readiness = pack;
+      renderReadiness(pack);
     }).catch(function () {});
   }
 

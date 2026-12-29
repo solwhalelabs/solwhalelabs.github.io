@@ -341,7 +341,11 @@
   overflow-wrap: anywhere;
   word-break: break-word;
 }
-.bw-card code, .bw-mono, .bw-hash {
+.bw-card code, .bw-mono {
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+.bw-hash {
   overflow-wrap: anywhere;
   word-break: break-all;
 }
@@ -668,3 +672,5 @@
   .bw-tabs { gap: 4px; }
   .bw-tab { padding: 9px 8px; font-size: 0.82rem; }
 }
+
+.bw-nowrap { white-space: nowrap; }
