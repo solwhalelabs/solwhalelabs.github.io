@@ -1,5 +1,19 @@
 [
   {
+    "id": "orlando-health-2026-12-29",
+    "org": "Orlando Health",
+    "city": "Orlando",
+    "country": "United States",
+    "lat": 28.5383,
+    "lon": -81.3792,
+    "score": 64,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T05:58:00+02:00",
+    "url": "/reports/orlando-health-2026-12-29/",
+    "summary": "Orlando Health took select systems offline on 20 Dec after a cyberattack involving the Artex AI tool; it believes the incident is contained and is preparing a limited Epic return — DMARC p=reject & no DNSSEC."
+  },
+  {
     "id": "wyoming-state-government-2026-12-28",
     "org": "State of Wyoming",
     "city": "Cheyenne",
