@@ -14,16 +14,31 @@
   };
 
   function readToken() {
+    // Same sources as /account/ (assets/auth.js + assets/personal-billing.js):
+    // magic-link session in sessionStorage "swl_auth_session" ({ token, email, expiresAt }),
+    // Google/GitHub/Passkey token in localStorage or sessionStorage "swl_auth_token".
     try {
-      var raw = localStorage.getItem("swl_session");
+      var raw = sessionStorage.getItem("swl_auth_session");
       if (raw) {
-        var parsed = JSON.parse(raw);
+        var s = JSON.parse(raw);
+        if (s && typeof s.token === "string" && s.token && (!s.expiresAt || Date.parse(s.expiresAt) > Date.now())) return s.token;
+      }
+    } catch (_) {}
+    try {
+      var app = localStorage.getItem("swl_auth_token") || sessionStorage.getItem("swl_auth_token");
+      if (app) return String(app);
+    } catch (_) {}
+    // Legacy keys kept as a fallback only.
+    try {
+      var legacy = localStorage.getItem("swl_session");
+      if (legacy) {
+        var parsed = JSON.parse(legacy);
         if (parsed && parsed.sessionToken) return String(parsed.sessionToken);
       }
     } catch (_) {}
     try {
-      var app = localStorage.getItem("swl_app_token");
-      if (app) return String(app);
+      var legacyApp = localStorage.getItem("swl_app_token");
+      if (legacyApp) return String(legacyApp);
     } catch (_) {}
     return "";
   }
