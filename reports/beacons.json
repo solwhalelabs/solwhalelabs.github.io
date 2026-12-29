@@ -1,5 +1,30 @@
 [
   {
+    "id": "jysk-2026-12-29",
+    "org": "JYSK",
+    "city": "Brabrand",
+    "country": "Denmark",
+    "lat": 56.15,
+    "lon": 10.112,
+    "score": 64,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T22:11:00+02:00",
+    "url": "/reports/jysk-2026-12-29/",
+    "summary": "JYSK detected on 2 Dec 2026 that unauthorised parties downloaded business customer data and copies of invoices from the B2B section of its online shop, with notices covering Poland, Czechia, Spain and Slovakia; JYSK says it blocked access to that section — DMARC p=reject on four domains, p=quarantine on jysk.pl, none on jysk.cz; no CAA; no DNSSEC delegation.",
+    "domain": "jysk.com",
+    "domains": [
+      "jysk.com",
+      "jysk.pl",
+      "jysk.es",
+      "jysk.cz",
+      "jysk.sk",
+      "jysk.dk"
+    ],
+    "sector": "Home furnishings retail",
+    "keywords": "JYSK jysk.com jysk.pl jysk.es jysk.cz jysk.sk jysk.dk Home furnishings retail Denmark Poland Czechia Spain Slovakia Business customers Invoices Cyber incident detected on 2 Dec 2026 that unauthorised parties downloaded customer data and copies of from the B2B section its online shop, with notices covering Poland, Czechia, Slovakia; says it blocked access to — DMARC p=reject four domains, p=quarantine jysk.pl, none jysk.cz; no CAA; DNSSEC delegation. Brabrand December several European countries."
+  },
+  {
     "id": "singapore-pools-2026-12-29",
     "org": "Singapore Pools",
     "city": "Singapore",
