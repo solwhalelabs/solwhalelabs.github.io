@@ -2,22 +2,26 @@
   'use strict';
   var list = document.getElementById('active-cases');
   var search = document.getElementById('hub-search');
-  if (!list || !search) return;
+  var S = window.SolWhaleInvestigationSearch;
+  if (!list || !search || !S) return;
 
   var LIMIT = 8;
   var more = document.getElementById('hub-more');
   var moreWrap = document.getElementById('hub-more-wrap');
   var empty = document.getElementById('hub-empty');
   var reset = document.getElementById('hub-reset');
+  var clear = document.getElementById('hub-clear');
   var results = document.getElementById('hub-results');
   var controls = document.getElementById('hub-controls');
   var sortButtons = Array.prototype.slice.call(document.querySelectorAll('[data-hub-sort]'));
   var gradeButtons = Array.prototype.slice.call(document.querySelectorAll('[data-hub-grade]'));
   var state = { sort: 'latest', grade: 'all', expanded: false };
+  var beaconByUrl = {};
 
-  function normalize(value) {
-    return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
-  }
+  try {
+    var initial = JSON.parse(document.getElementById('swm-fallback').textContent);
+    initial.forEach(function (b) { beaconByUrl[b.url] = b; });
+  } catch (e) { /* Card metadata remains searchable. */ }
 
   var entries = Array.prototype.slice.call(list.querySelectorAll(':scope > .report-card-item')).map(function (el, index) {
     var title = el.querySelector('.report-card-title');
@@ -25,6 +29,8 @@
     var status = el.querySelector('.report-card-status');
     var badge = el.querySelector('.report-card-score');
     var time = el.querySelector('time');
+    var link = el.querySelector('a.report-card');
+    var url = link ? link.getAttribute('href') : '';
     var score = el.hasAttribute('data-score') ? Number(el.getAttribute('data-score')) : Infinity;
     var grade = el.getAttribute('data-grade') || '';
 
@@ -36,12 +42,12 @@
       status.appendChild(dot);
       status.appendChild(document.createTextNode('LIVE'));
     }
-    if (badge && !el.hasAttribute('data-score')) {
-      var match = badge.textContent.match(/(\d+)\s*(?:\/\s*100|·)\s*·?\s*([A-F])\b/);
+    if (badge) {
+      var match = badge.textContent.match(/(\d+)\s*(?:\/\s*100|·)\s*·?\s*(?:Grade\s*)?([A-F])\b/i);
       if (match) {
         score = Number(match[1]);
-        grade = match[2];
-        var full = 'SolWhale Score ' + score + '/100 · ' + grade;
+        grade = S.gradeFromScore(score);
+        var full = 'SolWhale Score ' + score + '/100 · Grade ' + grade;
         var visible = document.createElement('span');
         visible.setAttribute('aria-hidden', 'true');
         visible.textContent = score + ' · ' + grade;
@@ -54,17 +60,22 @@
         badge.setAttribute('role', 'img');
         badge.setAttribute('aria-label', full);
         badge.setAttribute('data-grade', grade);
+        el.setAttribute('data-grade', grade);
       }
     }
     var stamp = time ? Date.parse(time.getAttribute('datetime') || '') : NaN;
-    return {
+    var entry = {
       el: el,
       index: index,
+      url: url,
+      title: title ? title.textContent : '',
+      extra: [summary ? summary.textContent : '', el.getAttribute('data-search') || ''].join(' '),
       score: score,
       grade: grade,
-      time: isNaN(stamp) ? 0 : stamp,
-      text: normalize([title ? title.textContent : '', summary ? summary.textContent : '', el.getAttribute('data-search') || ''].join(' '))
+      time: isNaN(stamp) ? 0 : stamp
     };
+    entry.record = S.record(entry.title, beaconByUrl[url], entry.extra);
+    return entry;
   });
 
   function latest(a, b) {
@@ -72,18 +83,28 @@
   }
 
   function render() {
-    var query = normalize(search.value).trim().replace(/https?:\/\//g, '').replace(/\bwww\./g, '');
-    var terms = query ? query.split(/\s+/) : [];
-    var filtered = terms.length > 0 || state.grade !== 'all';
+    var shared = S.get();
+    state.grade = shared.grade;
+    if (search.value !== shared.query) search.value = shared.query;
+    var parsed = S.parse(shared.query);
+    var searching = parsed.terms.length > 0;
+    var filtered = searching || state.grade !== 'all';
+    entries.forEach(function (entry) { entry.rank = S.rank(entry.record, parsed); });
     var sorted = entries.slice().sort(function (a, b) {
       if (state.sort === 'score') {
         if (a.score !== b.score) return a.score < b.score ? -1 : 1;
+      } else if (state.sort === 'name') {
+        return S.alpha(a.title, b.title) || latest(a, b);
+      } else if (searching && a.rank !== b.rank) {
+        return a.rank - b.rank;
+      } else if (searching) {
+        return S.alpha(a.title, b.title) || latest(a, b);
       }
       return latest(a, b);
     });
     var matches = sorted.filter(function (entry) {
       if (state.grade !== 'all' && entry.grade !== state.grade) return false;
-      return terms.every(function (term) { return entry.text.indexOf(term) !== -1; });
+      return S.matches(entry.record, parsed);
     });
     var visible = filtered || state.expanded ? matches : matches.slice(0, LIMIT);
     var fragment = document.createDocumentFragment();
@@ -106,19 +127,25 @@
     more.setAttribute('aria-expanded', String(state.expanded));
     more.textContent = state.expanded ? 'Show fewer' : 'Show all (' + entries.length + ')';
     results.textContent = 'Showing ' + visible.length + ' of ' + entries.length + ' dossiers';
+    if (clear) clear.hidden = !filtered && !shared.query;
   }
 
   function reducedMotion() {
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   }
 
-  search.addEventListener('input', render);
-  search.addEventListener('keydown', function (event) {
-    if (event.key === 'Escape' && search.value) {
-      search.value = '';
-      render();
-    }
+  S.bindInput(search);
+  S.subscribe(render);
+  document.addEventListener('solwhale:beacons', function (event) {
+    if (!event.detail || !Array.isArray(event.detail.data)) return;
+    event.detail.data.forEach(function (b) { beaconByUrl[b.url] = b; });
+    entries.forEach(function (entry) {
+      var b = beaconByUrl[entry.url];
+      entry.record = S.record(entry.title, b, entry.extra);
+    });
+    render();
   });
+
   sortButtons.forEach(function (button) {
     button.addEventListener('click', function () {
       state.sort = button.getAttribute('data-hub-sort');
@@ -127,8 +154,7 @@
   });
   gradeButtons.forEach(function (button) {
     button.addEventListener('click', function () {
-      state.grade = button.getAttribute('data-hub-grade');
-      render();
+      S.set({ grade: button.getAttribute('data-hub-grade') });
     });
   });
   more.addEventListener('click', function () {
@@ -138,13 +164,18 @@
       controls.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
     }
   });
-  reset.addEventListener('click', function () {
-    search.value = '';
-    state.grade = 'all';
-    render();
-    search.focus();
+  [reset, clear].forEach(function (button) {
+    if (!button) return;
+    button.addEventListener('click', function () {
+      S.clear();
+      render();
+      search.focus({ preventScroll: true });
+    });
   });
-  window.addEventListener('pageshow', function () { render(); });
+  window.addEventListener('pageshow', function () {
+    // Preserve a query restored by the browser on back navigation only when already shared.
+    render();
+  });
 
   var pricingLink = document.querySelector('[data-hub-pricing]');
   if (pricingLink) {
@@ -160,5 +191,6 @@
     });
   }
 
+  if (search.value) S.set({ query: search.value });
   render();
 })();

@@ -3,6 +3,8 @@
   var root = document.getElementById('investigation-map');
   if (!root) return;
 
+  var S = window.SolWhaleInvestigationSearch;
+  if (!S) return;
   var NS = 'http://www.w3.org/2000/svg';
   var W = 1000, H = 391.67, TOP = 84, BOTTOM = -57;
   var home = root.classList.contains('swm-home');
@@ -13,7 +15,24 @@
   var card = root.querySelector('.swm-card');
   var jumps = root.querySelector('.swm-jumps');
   var count = root.querySelector('[data-swm-count]');
-  var data = [], filter = 'all', region = 'world';
+  var data = [], region = 'world';
+  var mapSearch = root.querySelector('#swm-search');
+  var feedback = root.querySelector('#swm-search-feedback');
+  var feedbackStatus = root.querySelector('#swm-search-status');
+  var feedbackResults = root.querySelector('#swm-search-results');
+  var clearButton = root.querySelector('#swm-clear');
+  var records = {};
+  var cardMetadata = {};
+  Array.prototype.forEach.call(document.querySelectorAll('#active-cases > .report-card-item'), function (item) {
+    var link = item.querySelector('a.report-card');
+    if (!link) return;
+    var title = item.querySelector('.report-card-title');
+    var summary = item.querySelector('.report-card-summary');
+    cardMetadata[link.getAttribute('href')] = {
+      title: title ? title.textContent : '',
+      extra: [summary ? summary.textContent : '', item.getAttribute('data-search') || ''].join(' ')
+    };
+  });
   var selected = null, pinned = false, hideTimer = null;
   var positions = {}, pinEls = {}, lastSignature = '';
 
@@ -64,7 +83,15 @@
     for (var i = 0; i < data.length; i++) if (data[i].id === id) return data[i];
     return null;
   }
-  function matches(b) { return filter === 'all' || band(b) === filter; }
+  function currentFilter() {
+    var g = S.get().grade;
+    return g === 'all' ? 'all' : g.toLowerCase();
+  }
+  function matches(b) {
+    var state = S.get();
+    if (state.grade !== 'all' && String(b.grade || '').toUpperCase() !== state.grade) return false;
+    return !records[b.id] || S.matches(records[b.id], S.parse(state.query));
+  }
   function project(lon, lat) {
     return { x: (lon + 180) / 360 * W, y: (TOP - lat) / (TOP - BOTTOM) * H };
   }
@@ -255,8 +282,9 @@
     if (!b) return;
     clearTimeout(hideTimer);
     if (!matches(b)) {
-      filter = 'all';
+      S.clear();
       syncControls();
+      applyFilterToJumps();
       layout();
     }
     if (!positions[id]) {
@@ -347,11 +375,23 @@
     });
   }
 
+  function inRegion(b) {
+    if (region === 'world') return true;
+    var p = project(b.lon, b.lat);
+    return p.x >= view.x && p.x <= view.x + view.w && p.y >= view.y && p.y <= view.y + view.h;
+  }
+
   function syncControls() {
+    var filter = currentFilter();
+    var state = S.get();
+    var parsed = S.parse(state.query);
     Array.prototype.forEach.call(root.querySelectorAll('[data-swm-filter]'), function (e) {
       var k = e.getAttribute('data-swm-filter');
       e.setAttribute('aria-pressed', k === filter ? 'true' : 'false');
-      var n = k === 'all' ? data.length : data.filter(function (b) { return band(b) === k; }).length;
+      var n = data.filter(function (b) {
+        var gradeOk = k === 'all' || (k === 'ab' ? band(b) === 'ab' : String(b.grade).toLowerCase() === k);
+        return gradeOk && (!records[b.id] || S.matches(records[b.id], parsed));
+      }).length;
       var c = e.querySelector('.swm-filter-count');
       if (!c) { c = el('span', 'swm-filter-count'); e.appendChild(c); }
       c.textContent = String(n);
@@ -361,17 +401,85 @@
     });
   }
 
+  function ranked(next) {
+    var parsed = S.parse(S.get().query);
+    if (!parsed.terms.length) return next.slice();
+    return next.slice().sort(function (a, b) {
+      var ar = S.rank(records[a.id], parsed), br = S.rank(records[b.id], parsed);
+      return ar - br || S.alpha((cardMetadata[a.url] || {}).title || a.org, (cardMetadata[b.url] || {}).title || b.org);
+    });
+  }
+
+  function applyFilterToJumps() {
+    var state = S.get();
+    var searching = S.parse(state.query).terms.length > 0;
+    var active = searching || state.grade !== 'all' || region !== 'world';
+    var matching = ranked(data).filter(function (b) { return matches(b) && inRegion(b); });
+    var ids = {};
+    matching.forEach(function (b) { ids[b.id] = true; });
+
+    var jumpById = {};
+    Array.prototype.forEach.call(jumps.children, function (e) { jumpById[e.getAttribute('data-swm-id')] = e; });
+    ranked(data).forEach(function (b) {
+      var e = jumpById[b.id];
+      if (e) { e.hidden = !ids[b.id]; jumps.appendChild(e); }
+    });
+    jumps.scrollLeft = 0;
+
+    count.textContent = active ? matching.length + ' / ' + data.length : String(data.length);
+    count.setAttribute('aria-label', matching.length + (matching.length === 1 ? ' active investigation' : ' active investigations') + (active ? ' of ' + data.length : ''));
+    if (mapSearch && mapSearch.value !== state.query) mapSearch.value = state.query;
+
+    if (feedback && feedbackResults) {
+      feedback.hidden = !searching && state.grade === 'all';
+      feedbackStatus.textContent = matching.length ?
+        matching.length + ' matching ' + (matching.length === 1 ? 'investigation' : 'investigations') + (state.grade !== 'all' ? ' · Grade ' + state.grade : '') :
+        'No matching investigations';
+      feedbackResults.textContent = '';
+      feedbackResults.hidden = !searching || matching.length === 0;
+      if (searching) {
+        matching.forEach(function (b) {
+          var item = el('button', 'swm-search-result swm-' + band(b));
+          item.type = 'button';
+          item.appendChild(el('i'));
+          var copy = el('span', 'swm-search-copy');
+          copy.appendChild(el('strong', '', b.org));
+          copy.appendChild(el('small', '', b.country + ' · Grade ' + b.grade));
+          item.appendChild(copy);
+          bind(item, b.id);
+          feedbackResults.appendChild(item);
+        });
+        feedbackResults.scrollLeft = 0;
+      }
+    }
+    syncSelection();
+  }
+
+  function updateFilters() {
+    if (selected && (!find(selected) || !matches(find(selected)) || !inRegion(find(selected)))) closeCard();
+    syncControls();
+    applyFilterToJumps();
+    layout();
+  }
+
   function render(next, force) {
     var signature = JSON.stringify(next);
     if (!force && signature === lastSignature) return;
     lastSignature = signature;
     var previous = selected, wasPinned = pinned;
-    data = next;
+    data = next.map(function (b) {
+      var copy = Object.assign({}, b);
+      copy.grade = S.gradeFromScore(copy.score);
+      return copy;
+    });
+    records = {};
+    data.forEach(function (b) {
+      var meta = cardMetadata[b.url];
+      records[b.id] = S.record(meta ? meta.title : b.org, b, meta ? meta.extra : '');
+    });
     pins.textContent = '';
     jumps.textContent = '';
     pinEls = {};
-    count.textContent = String(data.length);
-    count.setAttribute('aria-label', data.length + (data.length === 1 ? ' active investigation' : ' active investigations'));
 
     data.forEach(function (b, i) {
       var pin = el('button', 'swm-pin swm-' + band(b));
@@ -403,30 +511,37 @@
     } else closeCard();
   }
 
-  function applyFilterToJumps() {
-    Array.prototype.forEach.call(jumps.children, function (e) {
-      var b = find(e.getAttribute('data-swm-id'));
-      e.hidden = !b || !matches(b);
-    });
-  }
-
   Array.prototype.forEach.call(root.querySelectorAll('[data-swm-filter]'), function (e) {
     e.addEventListener('click', function () {
       var k = e.getAttribute('data-swm-filter');
-      filter = filter === k && k !== 'all' ? 'all' : k;
-      closeCard();
-      syncControls();
-      applyFilterToJumps();
-      layout();
+      var next = k === 'all' ? 'all' : k.toUpperCase();
+      S.set({ grade: S.get().grade === next && next !== 'all' ? 'all' : next });
     });
+  });
+  if (mapSearch) S.bindInput(mapSearch);
+  if (clearButton) clearButton.addEventListener('click', function () {
+    S.clear();
+    if (region !== 'world') {
+      region = 'world';
+      setView();
+      updateFilters();
+    }
+    if (mapSearch) mapSearch.focus({ preventScroll: true });
+  });
+  S.subscribe(function (state, previous) {
+    // A new search should cover the whole world rather than hide results in another region.
+    if (state.query !== previous.query && S.parse(state.query).terms.length && region !== 'world') {
+      region = 'world';
+      setView();
+    }
+    updateFilters();
   });
   Array.prototype.forEach.call(root.querySelectorAll('[data-swm-region]'), function (e) {
     e.addEventListener('click', function () {
       region = e.getAttribute('data-swm-region');
       closeCard();
-      syncControls();
       setView();
-      layout();
+      updateFilters();
     });
   });
 
@@ -502,7 +617,11 @@
       return res.json();
     }).then(function (json) { return normalise(json); });
     Promise.race([request, timeout])
-      .then(function (next) { render(next, false); })
+      .then(function (next) {
+        var changed = JSON.stringify(next) !== lastSignature;
+        render(next, false);
+        if (changed) document.dispatchEvent(new CustomEvent('solwhale:beacons', { detail: { data: next } }));
+      })
       .catch(function () { /* Keep the last available data when the request fails. */ })
       .then(function () { clearTimeout(timer); loading = false; });
   }

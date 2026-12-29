@@ -374,3 +374,27 @@ body.reports-hub #intelligence-platform{scroll-margin-top:16px}
 @media(max-width:767.98px){
  body.reports-hub .hub-group:first-child .hub-pill{flex:0 0 auto;padding-left:13px;padding-right:13px}
 }
+
+/* Explicit score grades and responsive search controls */
+html body.reports-hub .hub-controls{display:flex;flex-direction:column;align-items:stretch;gap:10px;min-width:0}
+html body.reports-hub .hub-search-wrap{width:100%;flex:none}
+html body.reports-hub .hub-filters{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:12px;width:100%;overflow:visible}
+html body.reports-hub .hub-grades{display:flex;align-items:center;gap:8px;flex:0 1 auto;min-width:0;padding:0;border:0}
+html body.reports-hub .hub-grades .hub-grade-label{display:block;margin:0;font-size:12px;color:#a5b2c4}
+html body.reports-hub .hub-grade-options{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+html body.reports-hub .hub-grades .hub-pill{width:auto;min-width:0;flex:0 0 auto;padding:5px 12px;min-height:36px}
+html body.reports-hub .hub-grades .hub-pill[aria-pressed="true"]{background:#22D3EE;border-color:#22D3EE;color:#05070B}
+.hub-result-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:22px}
+body.reports-hub .hub-result-bar p{margin:0;color:#a5b2c4;font-size:12px;line-height:1.5}
+body.reports-hub .hub-clear{margin:0;padding:2px 0;border:0;background:none;color:#22D3EE;font:500 12px/1.5 Inter,ui-sans-serif,system-ui,sans-serif;cursor:pointer}
+body.reports-hub .hub-clear:hover{text-decoration:underline}
+body.reports-hub .hub-clear:focus-visible{outline:2px solid #22D3EE;outline-offset:3px}
+@media(max-width:767.98px){
+ html body.reports-hub .hub-filters{flex-direction:column;align-items:stretch;gap:10px}
+ html body.reports-hub .hub-group:first-child{display:flex;width:100%;gap:5px}
+ html body.reports-hub .hub-group:first-child .hub-pill{flex:1 1 0;min-width:0;padding:4px 6px;min-height:34px}
+ html body.reports-hub .hub-grades{display:flex;flex-direction:column;align-items:stretch;width:100%;gap:6px}
+ html body.reports-hub .hub-grades .hub-grade-label{display:block;font-size:11px}
+ html body.reports-hub .hub-grade-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+ html body.reports-hub .hub-grades .hub-pill{width:100%;padding:4px 5px;min-height:34px;font-size:12px;white-space:nowrap}
+}

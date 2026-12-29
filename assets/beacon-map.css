@@ -237,3 +237,49 @@ main.sw-main.sw-test:has(.swm-reports)>:not(.swm):not(.live-hero){max-width:880p
  body.reports-hub .swm.swm-reports .swm-head{padding-left:10px;padding-right:10px;gap:4px}
  body.reports-hub .swm.swm-reports .swm-title{font-size:11.5px;gap:4px}
 }
+
+/* Synchronized investigation search and explicit SolWhale Score grades */
+.swm .swm-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.swm .swm-searchbar{padding:0 20px 12px;min-width:0}
+.swm .swm-search{display:block;width:100%;height:42px;margin:0;padding:0 14px;border:1px solid rgba(148,163,184,.23);border-radius:10px;background:#05070B;color:#f3f6fb;font:400 14px/1.2 Inter,ui-sans-serif,system-ui,sans-serif;outline:none;appearance:none;-webkit-appearance:none}
+.swm .swm-search::placeholder{color:#91a0b5;opacity:1}
+.swm .swm-search:focus-visible{border-color:#22D3EE;box-shadow:0 0 0 2px rgba(34,211,238,.25);outline:none}
+.swm .swm-search-feedback{margin-top:10px;min-width:0}
+.swm .swm-search-status{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;color:#b6c2d3;font-size:12px;line-height:1.4}
+.swm .swm-clear{padding:4px 0;border:0;background:transparent;color:#22D3EE;font-size:12px;line-height:1.4;text-decoration:none}
+.swm .swm-clear:hover{text-decoration:underline}
+.swm .swm-search-results{display:flex;gap:7px;margin-top:8px;padding:2px 1px 7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#34445b transparent}
+.swm .swm-search-result{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;max-width:250px;min-height:44px;padding:6px 12px;border:1px solid rgba(148,163,184,.2);border-radius:10px;background:#0c1320;color:#edf4fa;text-align:left}
+.swm .swm-search-result:hover,.swm .swm-search-result.is-selected{border-color:#22D3EE;background:#12202d}
+.swm .swm-search-result i{display:block;flex:none;width:6px;height:6px;border-radius:50%;background:var(--swm-color)}
+.swm .swm-search-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.swm .swm-search-copy strong{font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.swm .swm-search-copy small{font-size:10.5px;line-height:1.25;color:#a5b2c4;white-space:nowrap}
+.swm .swm-grade-options{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0}
+html body .swm .swm-toolbar,.swm .swm-toolbar{flex-direction:column;align-items:stretch;gap:10px}
+html body .swm .swm-filters{display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;width:100%;min-width:0}
+.swm .swm-label{display:block;flex:none;font-size:11px;color:#a5b2c4}
+.swm .swm-filter,.swm .swm-filter[data-swm-filter="all"]{min-height:30px;padding:4px 10px;border-color:rgba(148,163,184,.16);font-size:11.5px}
+.swm .swm-filter[aria-pressed=true]{background:rgba(34,211,238,.12);border-color:rgba(34,211,238,.65);color:#ecfeff}
+.swm .swm-range{display:none}
+.swm .swm-regions{align-self:flex-start}
+@media(min-width:1001px){
+ html body .swm .swm-toolbar,.swm .swm-toolbar{flex-direction:row;align-items:center;justify-content:space-between}
+ html body .swm .swm-filters{width:auto;justify-content:flex-end;flex-wrap:nowrap}
+ .swm .swm-grade-options{flex-wrap:nowrap}
+}
+@media(max-width:1000px){
+ html body .swm .swm-filters{justify-content:flex-start}
+ .swm .swm-grade-options{width:100%}
+}
+@media(max-width:767.98px){
+ .swm .swm-searchbar{padding:0 10px 10px}
+ .swm .swm-search{font-size:16px;height:42px}
+ html body .swm.swm-home .swm-toolbar,html body.reports-hub .swm.swm-reports .swm-toolbar,html body .swm .swm-toolbar{display:flex;flex-direction:column;align-items:stretch;flex-wrap:wrap;gap:9px}
+ html body .swm .swm-regions{width:100%;align-self:stretch}
+ html body .swm .swm-regions button{flex:1 1 0;min-width:0}
+ html body .swm .swm-filters{display:block;width:100%}
+ .swm .swm-label{margin:0 0 6px}
+ .swm .swm-grade-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
+ html body .swm .swm-filters .swm-filter,html body .swm .swm-filters .swm-filter[data-swm-filter="all"]{width:100%;min-width:0;min-height:34px;padding:4px 5px;font-size:11.5px;white-space:nowrap}
+}
