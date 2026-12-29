@@ -1,5 +1,19 @@
 [
   {
+    "id": "washoe-county-2026-12-29",
+    "org": "Washoe County",
+    "city": "Reno",
+    "country": "United States",
+    "lat": 39.5296,
+    "lon": -119.8138,
+    "score": 62,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T12:03:00+02:00",
+    "url": "/reports/washoe-county-2026-12-29/",
+    "summary": "Washoe County, Nevada says it identified a cybersecurity incident on 24 Dec 2026 and contained unauthorised activity within two hours; no operational impact identified and possible data access remains under investigation — DMARC p=reject on both county domains."
+  },
+  {
     "id": "electrolux-2026-12-29",
     "org": "Electrolux Group",
     "city": "Sydney",
