@@ -1,5 +1,19 @@
 [
   {
+    "id": "datasport-2026-12-29",
+    "org": "Datasport",
+    "city": "Gerlafingen",
+    "country": "Switzerland",
+    "lat": 47.175,
+    "lon": 7.565,
+    "score": 75,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-29T09:00:00+02:00",
+    "url": "/reports/datasport-2026-12-29/",
+    "summary": "Datasport says unknown attackers copied around 100,000 online registrations and affected more than one million myDS athlete entries on 28 Dec 2026. Credit card details and login credentials not affected, per Datasport — DMARC p=reject on both main domains."
+  },
+  {
     "id": "ivanti-itsm-2026-12-29",
     "org": "Ivanti",
     "city": "South Jordan",
