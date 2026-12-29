@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://solwhale-site-scanner.solwhalelabs.workers.dev https://api.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>DMARC &amp; SPF Checker: Email Spoofing Test | SolWhale Labs</title>
 <meta name="description" content="Check MX, SPF and DMARC DNS records for your domain. See whether attackers can spoof your email or cause spam folder issues, then review the recommended fixes.">
@@ -39,6 +39,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"DMARC and SPF Checker","item":"https://solwhalelabs.com/email-check/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What does a DMARC and SPF checker do?","acceptedAnswer":{"@type":"Answer","text":"It looks up the MX, SPF and DMARC DNS records for your domain and shows whether they exist and whether attackers could spoof email from your domain."}},{"@type":"Question","name":"Why do emails from my domain go to spam?","acceptedAnswer":{"@type":"Answer","text":"Missing or broken SPF, DKIM or DMARC records are a common cause, because receiving mail servers cannot confirm the message came from an authorised sender."}},{"@type":"Question","name":"What DMARC policy should I start with?","acceptedAnswer":{"@type":"Answer","text":"Start with p=none to collect reports, then move to quarantine and finally reject once all legitimate sending services pass."}}]}]}</script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u4">
 <link rel="stylesheet" href="/assets/unified.css?v=20261230checkout1">
+<link rel="stylesheet" href="/assets/funnel-cta.css?v=20261230f1">
 </head>
 <body class="home-no-wallet home-v3 spy-v3" data-mode="business">
 <a class="skip" href="#main">Skip to main content</a>
@@ -78,9 +79,10 @@
   <section class="spy-results" id="email-check-results" hidden aria-live="polite">
     <h2 id="email-spoof-risk" class="v3-sec-h">DNS Check Result</h2>
     <ul id="email-check-list" class="sc-check-list"></ul>
+    <div class="swu-funnel-plan"><a class="v3-btn" href="#buy-fixes">Choose a plan</a></div>
   </section>
 
-  <section class="swu-sub-banner swu-checkout" aria-label="SolWhale subscriptions">
+  <section class="swu-sub-banner swu-checkout" id="buy-fixes" aria-label="SolWhale subscriptions">
   <div class="swu-sub-banner-copy">
     <p class="swu-checkout-kicker">Next step</p>
     <h2>Keep monitoring after this check</h2>
@@ -108,6 +110,7 @@
 <script src="/assets/scanner/request.js?v=20261228t1" defer></script>
 <script src="/assets/scanner/email-check.js?v=20261228stripe2" defer></script>
 <script src="/assets/currency.js?v=20261230checkout2" defer></script>
+<script src="/assets/funnel-cta.js?v=20261230f1" defer></script>
 <script src="/assets/i18n.js?v=20261228stripe2" defer></script>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->

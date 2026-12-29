@@ -1,0 +1,44 @@
+/* Post-scan personalized checkout panel (2026-12-30) */
+.swu-checkout .swu-funnel-domain {
+  color: #22D3EE;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.swu-checkout-actions a.swu-btn-primary .swu-funnel-domain {
+  color: inherit;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.swu-checkout-actions .swu-checkout-btn .swu-funnel-label {
+  min-width: 0;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.35;
+}
+.swu-checkout.is-personalized .swu-checkout-actions .swu-checkout-btn {
+  min-height: 52px;
+}
+.swu-funnel-plan {
+  display: flex;
+  justify-content: flex-start;
+  margin-top: 16px;
+}
+.swu-funnel-plan .v3-btn {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (max-width: 639px) {
+  .swu-checkout-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .swu-checkout-actions .swu-checkout-btn {
+    width: 100%;
+  }
+  .swu-funnel-plan .v3-btn {
+    width: 100%;
+  }
+}
