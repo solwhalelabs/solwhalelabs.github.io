@@ -37,7 +37,7 @@
       "apache.org"
     ],
     "sector": "Open-source software",
-    "keywords": "apache.org Apache Software Foundation ASF Apache Syncope CVE-2026-149407 open-source software United States The Apache Software Foundation disclosed on 21 December 2026 that an intruder used a Syncope demonstration instance to access some foundation systems, backups and stored credentials. The foundation reported containment and said it does not believe source code or releases were affected. Jio Payments Bank"
+    "keywords": "apache.org Apache Software Foundation ASF Apache Syncope CVE-2026-149407 open-source software United States The Apache Software Foundation disclosed on 21 December 2026 that an intruder used a Syncope demonstration instance to access some foundation systems, backups and stored credentials. The foundation reported containment and said it does not believe source code or releases were affected."
   },
   {
     "id": "jio-payments-bank-2026-12-30",
