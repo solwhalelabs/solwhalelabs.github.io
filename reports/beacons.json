@@ -1,5 +1,25 @@
 [
   {
+    "id": "w3c-2026-12-30",
+    "org": "World Wide Web Consortium",
+    "city": "Wakefield",
+    "country": "United States",
+    "lat": 42.5065,
+    "lon": -71.0723,
+    "score": 76,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T14:13:46+02:00",
+    "url": "/reports/w3c-2026-12-30/",
+    "summary": "W3C disclosed on 21 December 2026 that an attacker used a Nu HTML Checker flaw to access part of its infrastructure, exposing hashed account passwords, member records, email and source code. W3C discovered a secondary intrusion on 26 December. — DMARC p=reject; SPF ~all; CAA and valid RPKI; no DNSSEC.",
+    "domain": "w3.org",
+    "domains": [
+      "w3.org"
+    ],
+    "sector": "Web standards",
+    "keywords": "w3.org World Wide Web Consortium W3C Nu HTML Checker Nu.Validator CVE-2026-161211 CISA KEV web standards United States W3C disclosed on 21 December 2026 that an attacker used a Nu HTML Checker flaw to access part of its infrastructure, exposing hashed account passwords, member records, email and source code. W3C discovered a secondary intrusion on 26 December. (W3C)"
+  },
+  {
     "id": "apache-software-foundation-2026-12-30",
     "org": "Apache Software Foundation",
     "city": "Wilmington",
