@@ -90,14 +90,10 @@ main .swp-card a.swu-btn-primary:hover { background:#67E8F9; border-color:#67E8F
 .ad-join.trial-browser .ad-cross { margin:16px 0 24px; }
 .ad-join.trial-browser .ad-cross:last-child { margin:20px 0 0; }
 
-/* Stack checkout buttons when the containing panel is narrow, including drawers. */
-.swu-checkout { container-type:inline-size; container-name:trial-checkout; }
+/* Stack checkout buttons in narrow drawers. */
 dialog .swu-checkout .swu-checkout-actions,
 .hs-drawer .swu-checkout .swu-checkout-actions {
   grid-template-columns:minmax(0,1fr);
-}
-@container trial-checkout (max-width:899px) {
-  .swu-checkout .swu-checkout-actions { grid-template-columns:minmax(0,1fr); }
 }
 .swu-checkout-actions .swu-checkout-btn .swu-funnel-label {
   overflow-wrap:break-word;
