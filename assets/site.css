@@ -3339,3 +3339,20 @@ input:focus-visible, textarea:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   .hud-live-dot, .spy-v3 .ns-play-note::before { animation: none; }
 }
+
+
+/* Link Check redirect chain: keep hop labels and hosts readable on narrow screens. */
+@media (max-width: 560px) {
+  .lc-hops-wrap { overflow-x: visible; }
+  .lc-hops, .lc-hops tbody, .lc-hops tr, .lc-hops td { display: block; width: 100%; }
+  .lc-hops thead { display: none; }
+  .lc-hops tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  .lc-hops tr:last-child { border-bottom: 0; }
+  .lc-hops td { border-bottom: 0; padding: 3px 12px; word-break: normal; overflow-wrap: anywhere; }
+  .lc-hops td code { word-break: normal; overflow-wrap: anywhere; }
+  .lc-hops td::before { display: inline-block; min-width: 4.6em; margin-right: 8px; color: #94a3b8; font-size: 12px; font-weight: 600; letter-spacing: .02em; }
+  .lc-hops td:nth-child(1)::before { content: "Hop"; }
+  .lc-hops td:nth-child(2)::before { content: "Status"; }
+  .lc-hops td:nth-child(3)::before { content: "Host"; }
+  .lc-hops td:nth-child(4)::before { content: "URL"; }
+}
