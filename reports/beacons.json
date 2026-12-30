@@ -1,5 +1,25 @@
 [
   {
+    "id": "highmark-2026-12-30",
+    "org": "Highmark",
+    "city": "Pittsburgh",
+    "country": "United States",
+    "lat": 40.4406,
+    "lon": -79.9959,
+    "score": 67,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T06:12:08+02:00",
+    "url": "/reports/highmark-2026-12-30/",
+    "summary": "Highmark announced on 29 December 2026 that a social engineering attack led to unauthorised access to cloud-based employee productivity software; separate suspicious activity led it to take several systems offline. — DMARC p=quarantine; SPF -all; no DNSSEC, CAA or HSTS observed.",
+    "domain": "highmark.com",
+    "domains": [
+      "highmark.com"
+    ],
+    "sector": "Health insurance",
+    "keywords": "highmark.com Highmark Highmark Health United States Health insurance Highmark announced on 29 December 2026 that a social engineering attack led to unauthorised access to cloud-based employee productivity software; separate suspicious activity led it to take several systems offline."
+  },
+  {
     "id": "spanish-tax-agency-2026-12-30",
     "org": "Spanish Tax Agency (Agencia Tributaria)",
     "city": "Madrid",
