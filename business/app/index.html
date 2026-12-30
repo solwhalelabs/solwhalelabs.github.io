@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>SolWhale Business Workspace — Authenticated Console</title>
-<meta name="description" content="Authenticated 10-tool SolWhale Business Workspace for scheduled passive domain monitoring, lookalike radar, vendor scorecards, expiry watchdog, phishing analysis, NIS2 readiness, and DDoS resilience.">
+<meta name="description" content="Authenticated 12-tool SolWhale Business Workspace for scheduled passive domain monitoring, lookalike radar, vendor scorecards, expiry watchdog, phishing analysis, NIS2 readiness, and DDoS resilience.">
 <link rel="canonical" href="https://solwhalelabs.com/business/app/">
 <meta name="theme-color" content="#05070B">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261230brief1">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261230brief2">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -66,7 +66,7 @@
       <div class="bw-card">
         <h3>Business Team &mdash; <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span></h3>
         <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
-        <p class="bw-sub">Up to 5 domains, daily automated passive monitoring, drift &amp; expiry alerts, and all 10 Business tools.</p>
+        <p class="bw-sub">Up to 5 domains, daily automated passive monitoring, drift &amp; expiry alerts, and all 12 Business tools.</p>
         <a class="bw-btn" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" data-biz-checkout="team" aria-label="Start 3-day trial — Business Team">Start 3-day trial</a>
         <p class="trial-note">&euro;0 today, then <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span> unless canceled</p>
       </div>
@@ -84,7 +84,7 @@
     </div>
   </section>
 
-  <!-- Authenticated 10-tool Business Workspace -->
+  <!-- Authenticated 12-tool Business Workspace -->
   <section id="bw-workspace" hidden>
     <div class="bw-topbar">
       <div>
@@ -119,6 +119,8 @@
         <option value="readiness">8. NIS2 &amp; Insurance</option>
         <option value="ddos">9. DDoS Resilience &amp; Origin Exposure</option>
         <option value="leak-monitor">10. Leak &amp; Breach Monitor</option>
+        <option value="incident-clock">11. Incident Clock &amp; Response Kit</option>
+        <option value="hardening">12. DNS &amp; Email Hardening</option>
       </select>
     </div>
 
@@ -133,6 +135,8 @@
       <button type="button" class="bw-tab" data-tab="readiness">8. NIS2 &amp; Insurance</button>
       <button type="button" class="bw-tab" data-tab="ddos">9. DDoS Resilience</button>
       <button type="button" class="bw-tab" data-tab="leak-monitor">10. Leak &amp; Breach Monitor</button>
+      <button type="button" class="bw-tab" data-tab="incident-clock">11. Incident Clock</button>
+      <button type="button" class="bw-tab" data-tab="hardening">12. DNS &amp; Email Hardening</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -439,6 +443,139 @@
         </div>
       </div>
     </div>
+
+    <!-- TAB 11: NIS2 / GDPR / SEC Incident Clock & Breach Response Kit -->
+    <div id="panel-incident-clock" class="bw-panel">
+      <div class="bw-card">
+        <div class="bw-leak-head">
+          <div>
+            <h2>NIS2 / GDPR / SEC Incident Clock &amp; Breach Response Kit</h2>
+            <p class="bw-sub">Set the moment your team became aware of an incident, choose the regimes that may apply, and see exact UTC deadlines with live countdowns, a containment checklist, and ready-to-adapt response templates.</p>
+          </div>
+          <span class="bw-badge bw-pill bw-badge-info">Included in Business Team &amp; Enterprise</span>
+        </div>
+        <div class="bw-leak-disclaimer" role="note">Informational timeline and workflow kit only; not legal advice. Deadlines are calculated from the awareness time you enter and common regulatory periods; national NIS2 transposition laws, supervisory-authority guidance, and your counsel may set different triggers. Consult qualified counsel before any regulatory filing or external notification.</div>
+
+        <form id="ic-form" class="ic-form no-print" novalidate>
+          <div class="ic-field">
+            <label for="ic-aware">Incident Awareness Timestamp</label>
+            <input id="ic-aware" class="bw-input" type="datetime-local" step="60">
+          </div>
+          <div class="ic-field">
+            <label for="ic-tz">Timestamp Zone</label>
+            <select id="ic-tz" class="bw-select">
+              <option value="utc">UTC</option>
+              <option value="local">My local time</option>
+            </select>
+          </div>
+          <div class="ic-field">
+            <label for="ic-material">SEC Materiality Determination (optional)</label>
+            <input id="ic-material" class="bw-input" type="datetime-local" step="60">
+          </div>
+          <div class="ic-field ic-field-btn">
+            <button type="button" class="bw-btn bw-btn-ghost" id="ic-now">Reset to Now</button>
+          </div>
+        </form>
+        <fieldset class="ic-regimes">
+          <legend>Applicable Regimes</legend>
+          <label class="bw-check-label"><input type="checkbox" id="ic-nis2" checked><span>NIS2 &mdash; 24h early warning / 72h incident notification / 1-month final report</span></label>
+          <label class="bw-check-label"><input type="checkbox" id="ic-gdpr" checked><span>EU/UK GDPR &mdash; 72h supervisory authority notification</span></label>
+          <label class="bw-check-label"><input type="checkbox" id="ic-sec"><span>SEC Form 8-K Item 1.05 &mdash; 4 business days from materiality determination (weekends skipped)</span></label>
+        </fieldset>
+        <p class="bw-msg" id="ic-msg"></p>
+        <div id="ic-clocks" class="ic-clock-grid" aria-live="polite"></div>
+      </div>
+
+      <div class="bw-grid-2">
+        <div class="bw-card">
+          <h3>Containment Checklist</h3>
+          <p class="bw-sub">Tick each step as your team completes it. Progress stays in this browser only.</p>
+          <div id="ic-checklist" class="ic-checklist"></div>
+          <p class="bw-sub" id="ic-check-progress"></p>
+        </div>
+        <div class="bw-card">
+          <h3>Response Templates</h3>
+          <p class="bw-sub">Ready-to-adapt drafts pre-filled with your awareness time and calculated deadlines. Replace every [bracketed] placeholder before use.</p>
+          <div class="ic-template">
+            <div class="bw-form-row bw-between"><h4 class="bw-m-0">Board Briefing</h4><button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-ic-copy="ic-tpl-board">Copy</button></div>
+            <pre class="bw-pre ic-pre" id="ic-tpl-board"></pre>
+          </div>
+          <div class="ic-template">
+            <div class="bw-form-row bw-between"><h4 class="bw-m-0">Regulator Notification</h4><button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-ic-copy="ic-tpl-reg">Copy</button></div>
+            <pre class="bw-pre ic-pre" id="ic-tpl-reg"></pre>
+          </div>
+          <div class="ic-template">
+            <div class="bw-form-row bw-between"><h4 class="bw-m-0">Customer Advisory</h4><button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-ic-copy="ic-tpl-cust">Copy</button></div>
+            <pre class="bw-pre ic-pre" id="ic-tpl-cust"></pre>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 12: Instant DNS & Email Hardening Generator -->
+    <div id="panel-hardening" class="bw-panel">
+      <div class="bw-card">
+        <div class="bw-leak-head">
+          <div>
+            <h2>Instant DNS &amp; Email Hardening Generator</h2>
+            <p class="bw-sub">Generate copy-paste-ready SPF, DMARC, MTA-STS, CAA, HSTS, starter CSP, and security.txt configurations for a domain you own or are authorized to manage. Pick a monitored workspace domain to pre-fill from its latest passive check.</p>
+          </div>
+          <span class="bw-badge bw-pill bw-badge-info">Runs in your browser</span>
+        </div>
+        <form id="hg-form" class="ic-form no-print" novalidate>
+          <div class="ic-field">
+            <label for="hg-domain-select">Monitored Workspace Domain</label>
+            <select id="hg-domain-select" class="bw-select"><option value="">Type a domain below</option></select>
+          </div>
+          <div class="ic-field">
+            <label for="hg-domain">Domain</label>
+            <input id="hg-domain" class="bw-input" type="text" placeholder="example.com" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="ic-field">
+            <label for="hg-provider">Mail Provider</label>
+            <select id="hg-provider" class="bw-select">
+              <option value="google">Google Workspace</option>
+              <option value="m365">Microsoft 365</option>
+              <option value="cfroute">Cloudflare Email Routing</option>
+              <option value="custom">Custom SMTP</option>
+            </select>
+          </div>
+          <div class="ic-field">
+            <label for="hg-report">Report / Contact Email</label>
+            <input id="hg-report" class="bw-input" type="email" placeholder="dmarc@example.com" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="ic-field">
+            <label for="hg-stage">DMARC Starting Stage</label>
+            <select id="hg-stage" class="bw-select">
+              <option value="none">Stage 1 &mdash; p=none (monitoring)</option>
+              <option value="quarantine">Stage 2 &mdash; p=quarantine</option>
+              <option value="reject">Stage 3 &mdash; p=reject (enforced)</option>
+            </select>
+          </div>
+          <div class="ic-field">
+            <label for="hg-ca">Certificate Authority for CAA</label>
+            <select id="hg-ca" class="bw-select">
+              <option value="letsencrypt.org">Let&rsquo;s Encrypt</option>
+              <option value="pki.goog">Google Trust Services</option>
+              <option value="sectigo.com">Sectigo</option>
+              <option value="digicert.com">DigiCert</option>
+              <option value="ssl.com">SSL.com</option>
+            </select>
+          </div>
+          <div class="ic-field" id="hg-custom-wrap" hidden>
+            <label for="hg-custom-spf">Custom SMTP SPF Include (optional)</label>
+            <input id="hg-custom-spf" class="bw-input" type="text" placeholder="include:spf.mailprovider.example" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="ic-field ic-field-btn">
+            <button type="submit" class="bw-btn">Generate Configurations</button>
+          </div>
+        </form>
+        <p class="bw-msg" id="hg-msg"></p>
+        <div id="hg-observed" class="hg-observed" hidden></div>
+        <div id="hg-output" class="hg-output"></div>
+        <p class="bw-sub bw-mt-14">Review every record against your current DNS zone and mail flows before publishing; keep existing SPF includes for any other senders. Informational configuration guidance only, provided as is without warranty.</p>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -472,6 +609,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261230eur79" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20261230brief1" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261230brief2" defer></script>
 </body>
 </html>

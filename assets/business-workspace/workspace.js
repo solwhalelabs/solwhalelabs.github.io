@@ -1,4 +1,4 @@
-/* SolWhale Business Workspace — Authenticated 10-Tool Client */
+/* SolWhale Business Workspace — Authenticated 12-Tool Client */
 (function () {
   "use strict";
   var API = "https://api.solwhalelabs.com";
@@ -78,6 +78,8 @@
     if (target === "readiness") loadReadiness();
     if (target === "device-backup") loadBackupMeta();
     if (target === "leak-monitor") loadLeakMonitor();
+    if (target === "hardening") hgFillDomains();
+    if (target === "incident-clock") icRenderClocks();
     try {
       if (btn.scrollIntoView && window.innerWidth >= 768) btn.scrollIntoView({ block: "nearest", inline: "center" });
     } catch (_) {}
@@ -276,6 +278,7 @@
     return api("/business/overview", "GET").then(function (ov) {
       state.overview = ov;
       fillLeakDomains();
+      hgFillDomains();
       renderDomains(ov);
       updateEmptyBanners();
       if (state.readiness) renderReadiness(state.readiness);
@@ -1282,6 +1285,356 @@
     window.addEventListener("afterprint", function () { document.body.classList.remove("bb-print-brief"); });
   }
 
+
+  /* ---------- Tool 11: NIS2 / GDPR / SEC Incident Clock & Breach Response Kit ---------- */
+  var ic = { timer: null };
+
+  function icPad(n) { return (n < 10 ? "0" : "") + n; }
+  function icFmtUtc(ms) {
+    if (ms == null || isNaN(ms)) return "\u2014";
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + icPad(d.getUTCMonth() + 1) + "-" + icPad(d.getUTCDate()) + " " + icPad(d.getUTCHours()) + ":" + icPad(d.getUTCMinutes()) + " UTC";
+  }
+  function icInputValue(ms, utc) {
+    var d = new Date(ms);
+    if (utc) return d.getUTCFullYear() + "-" + icPad(d.getUTCMonth() + 1) + "-" + icPad(d.getUTCDate()) + "T" + icPad(d.getUTCHours()) + ":" + icPad(d.getUTCMinutes());
+    return d.getFullYear() + "-" + icPad(d.getMonth() + 1) + "-" + icPad(d.getDate()) + "T" + icPad(d.getHours()) + ":" + icPad(d.getMinutes());
+  }
+  function icParse(val, utc) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}):(\d{2})/.exec(val || "");
+    if (!m) return null;
+    var p = m.slice(1).map(Number);
+    return utc ? Date.UTC(p[0], p[1] - 1, p[2], p[3], p[4]) : new Date(p[0], p[1] - 1, p[2], p[3], p[4]).getTime();
+  }
+  function icAddMonths(ms, n) {
+    var d = new Date(ms);
+    var day = d.getUTCDate();
+    var t = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + n, 1, d.getUTCHours(), d.getUTCMinutes()));
+    var last = new Date(Date.UTC(t.getUTCFullYear(), t.getUTCMonth() + 1, 0)).getUTCDate();
+    t.setUTCDate(Math.min(day, last));
+    return t.getTime();
+  }
+  // SEC: 4 business days after the determination date; Saturdays and Sundays are skipped.
+  // The filing is due by the end of the 4th business day (23:59 UTC).
+  function icSecDeadline(ms) {
+    var d = new Date(ms);
+    var cur = Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate());
+    var added = 0;
+    while (added < 4) {
+      cur += 86400000;
+      var wd = new Date(cur).getUTCDay();
+      if (wd !== 0 && wd !== 6) added++;
+    }
+    return cur + 23 * 3600000 + 59 * 60000;
+  }
+  function icCountdown(deadline, now) {
+    var diff = deadline - now;
+    var past = diff < 0;
+    diff = Math.abs(diff);
+    var days = Math.floor(diff / 86400000);
+    var hrs = Math.floor((diff % 86400000) / 3600000);
+    var mins = Math.floor((diff % 3600000) / 60000);
+    var txt = (days ? days + "d " : "") + hrs + "h " + mins + "m";
+    return { past: past, text: past ? "Passed " + txt + " ago" : txt + " remaining", soon: !past && deadline - now < 12 * 3600000 };
+  }
+  function icChecked(id) { var e = document.getElementById(id); return !!(e && e.checked); }
+
+  function icCompute() {
+    var tzUtc = (document.getElementById("ic-tz") || {}).value !== "local";
+    var aware = icParse((document.getElementById("ic-aware") || {}).value, tzUtc);
+    var matRaw = (document.getElementById("ic-material") || {}).value;
+    var material = matRaw ? icParse(matRaw, tzUtc) : aware;
+    var items = [];
+    if (aware != null) {
+      if (icChecked("ic-nis2")) {
+        items.push({ regime: "NIS2", label: "Early Warning", deadline: aware + 24 * 3600000, rule: "24 hours after awareness" });
+        items.push({ regime: "NIS2", label: "Incident Notification", deadline: aware + 72 * 3600000, rule: "72 hours after awareness" });
+        items.push({ regime: "NIS2", label: "Final Report", deadline: icAddMonths(aware, 1), rule: "1 month after the incident notification" });
+      }
+      if (icChecked("ic-gdpr")) items.push({ regime: "EU/UK GDPR", label: "Supervisory Authority Notification", deadline: aware + 72 * 3600000, rule: "72 hours after becoming aware" });
+      if (icChecked("ic-sec") && material != null) items.push({ regime: "SEC Form 8-K", label: "Item 1.05 Disclosure", deadline: icSecDeadline(material), rule: "4 business days from materiality determination (weekends skipped; end of day UTC)" + (matRaw ? "" : "; using awareness time") });
+    }
+    return { aware: aware, material: material, items: items };
+  }
+
+  function icRenderClocks() {
+    var box = document.getElementById("ic-clocks");
+    if (!box) return;
+    var c = icCompute();
+    var now = Date.now();
+    if (c.aware == null) { box.innerHTML = '<p class="bw-sub">Enter the incident awareness timestamp to calculate deadlines.</p>'; icRenderTemplates(c); return; }
+    if (!c.items.length) { box.innerHTML = '<p class="bw-sub">Select at least one regime to calculate deadlines.</p>'; icRenderTemplates(c); return; }
+    box.innerHTML = '<p class="bw-sub ic-aware-line">Awareness: <strong>' + esc(icFmtUtc(c.aware)) + "</strong> &middot; Now: " + esc(icFmtUtc(now)) + "</p>" +
+      c.items.map(function (it) {
+        var cd = icCountdown(it.deadline, now);
+        var cls = cd.past ? "ic-clock-past" : (cd.soon ? "ic-clock-soon" : "");
+        return '<div class="ic-clock ' + cls + '"><div class="ic-clock-top"><span class="bw-pill bw-nowrap bw-pill-neutral">' + esc(it.regime) + '</span><span class="ic-clock-state">' + esc(cd.past ? "Deadline passed" : (cd.soon ? "Due soon" : "Upcoming")) + "</span></div>" +
+          '<h4>' + esc(it.label) + '</h4><div class="ic-clock-deadline">' + esc(icFmtUtc(it.deadline)) + '</div><div class="ic-clock-count">' + esc(cd.text) + '</div><p class="ic-clock-rule">' + esc(it.rule) + "</p></div>";
+      }).join("");
+    icRenderTemplates(c);
+  }
+
+  var IC_STEPS = [
+    "Record the awareness timestamp and open an incident log with named owners.",
+    "Contain affected systems: isolate hosts, revoke exposed sessions and rotate credentials.",
+    "Preserve logs and evidence before remediation changes them.",
+    "Assess whether personal data is affected and which individuals or customers may be impacted.",
+    "Confirm which regimes apply (NIS2 entity status, GDPR controller/processor role, SEC reporting obligations) with qualified counsel.",
+    "Prepare the NIS2 early warning and GDPR supervisory-authority notification drafts if applicable.",
+    "Prepare customer or data-subject communications where required.",
+    "Submit the NIS2 incident notification and track the 1-month final report.",
+    "Hold a post-incident review and record lessons learned and remediation owners."
+  ];
+  function icRenderChecklist() {
+    var box = document.getElementById("ic-checklist");
+    if (!box) return;
+    var saved = {};
+    try { saved = JSON.parse(localStorage.getItem("swl_incident_checklist") || "{}") || {}; } catch (_) {}
+    box.innerHTML = IC_STEPS.map(function (s, i) {
+      return '<label class="bw-check-label ic-step"><input type="checkbox" data-ic-step="' + i + '"' + (saved[i] ? " checked" : "") + "><span>" + esc(s) + "</span></label>";
+    }).join("");
+    box.querySelectorAll("[data-ic-step]").forEach(function (cb) {
+      cb.addEventListener("change", function () {
+        var st = {};
+        box.querySelectorAll("[data-ic-step]").forEach(function (x) { if (x.checked) st[x.getAttribute("data-ic-step")] = true; });
+        try { localStorage.setItem("swl_incident_checklist", JSON.stringify(st)); } catch (_) {}
+        icProgress();
+      });
+    });
+    icProgress();
+  }
+  function icProgress() {
+    var box = document.getElementById("ic-checklist");
+    var p = document.getElementById("ic-check-progress");
+    if (!box || !p) return;
+    var all = box.querySelectorAll("[data-ic-step]").length;
+    var done = box.querySelectorAll("[data-ic-step]:checked").length;
+    p.textContent = done + " of " + all + " containment steps completed.";
+  }
+
+  function icRenderTemplates(c) {
+    var b = document.getElementById("ic-tpl-board");
+    if (!b) return;
+    var lines = c.items.map(function (it) { return "- " + it.regime + " " + it.label + ": " + icFmtUtc(it.deadline); });
+    if (!lines.length) lines = ["- [Add applicable regulatory deadlines]"];
+    var aware = c.aware == null ? "[awareness time UTC]" : icFmtUtc(c.aware);
+    b.textContent = [
+      "BOARD BRIEFING \u2014 SECURITY INCIDENT",
+      "",
+      "Incident awareness: " + aware,
+      "Incident reference: [INC-YYYY-NNN]",
+      "Status: [Contained / Investigating / Monitoring]",
+      "",
+      "1. What happened: [plain-English summary of the incident and affected services]",
+      "2. Impact: [systems, data categories, customers or partners affected; state if still being assessed]",
+      "3. Containment actions taken: [actions and times in UTC]",
+      "4. Regulatory deadlines:",
+    ].concat(lines).concat([
+      "5. External communications: [regulator, customer, insurer, or law-enforcement notifications planned]",
+      "6. Decisions requested from the board: [resources, approvals, communications sign-off]",
+      "7. Next update: [date/time UTC]",
+      "",
+      "Informational draft only; not legal advice. Consult qualified counsel before regulatory filings."
+    ]).join("\n");
+    document.getElementById("ic-tpl-reg").textContent = [
+      "REGULATOR NOTIFICATION \u2014 DRAFT",
+      "",
+      "To: [Supervisory authority / national CSIRT / competent authority]",
+      "From: [Organisation name], [Data Protection Officer / security contact]",
+      "Notification type: [NIS2 early warning / NIS2 incident notification / GDPR Art. 33 notification / final report]",
+      "",
+      "Organisation: [Legal name, registration number, sector, contact details]",
+      "Incident awareness: " + aware,
+      "Applicable deadlines:",
+    ].concat(lines).concat([
+      "",
+      "Nature of the incident: [description, suspected cause, date/time detected]",
+      "Categories and approximate number of affected individuals and records: [details or 'under assessment']",
+      "Likely consequences: [assessment]",
+      "Measures taken or proposed: [containment, mitigation, customer notification]",
+      "Cross-border impact: [affected Member States / countries, if any]",
+      "Contact point for follow-up: [name, role, email, phone]",
+      "",
+      "Informational draft only; not legal advice. Consult qualified counsel before submission."
+    ]).join("\n");
+    document.getElementById("ic-tpl-cust").textContent = [
+      "CUSTOMER ADVISORY \u2014 DRAFT",
+      "",
+      "Subject: Notice of a security incident affecting [service / account]",
+      "",
+      "Dear [Customer],",
+      "",
+      "We are writing to inform you of a security incident that [we detected / we became aware of] on " + aware + ".",
+      "",
+      "What happened: [plain-English description]",
+      "What information may be involved: [data categories, or 'we are still assessing']",
+      "What we are doing: [containment and remediation steps]",
+      "What you can do: [recommended protective steps, e.g. reset passwords, enable multi-factor authentication, watch for suspicious messages]",
+      "",
+      "We will share updates at [status page / email]. For questions contact [security contact email].",
+      "",
+      "[Organisation name] Security Team",
+      "",
+      "Informational draft only; not legal advice. Consult qualified counsel before sending."
+    ].join("\n");
+  }
+
+  function icCopyText(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = "Copied"; setTimeout(function () { btn.textContent = t; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(function () {});
+  }
+
+  function wireIncidentClock() {
+    var aware = document.getElementById("ic-aware");
+    if (!aware) return;
+    aware.value = icInputValue(Date.now(), true);
+    ["ic-aware", "ic-material"].forEach(function (id) { var e = document.getElementById(id); if (e) e.addEventListener("input", icRenderClocks); });
+    var tz = document.getElementById("ic-tz");
+    tz.addEventListener("change", function () {
+      // Keep the same instant when switching the input zone.
+      ["ic-aware", "ic-material"].forEach(function (id) {
+        var e = document.getElementById(id);
+        if (!e || !e.value) return;
+        var ms = icParse(e.value, tz.value !== "local" ? false : true);
+        if (ms != null) e.value = icInputValue(ms, tz.value === "utc");
+      });
+      icRenderClocks();
+    });
+    ["ic-nis2", "ic-gdpr", "ic-sec"].forEach(function (id) { document.getElementById(id).addEventListener("change", icRenderClocks); });
+    document.getElementById("ic-now").addEventListener("click", function () {
+      aware.value = icInputValue(Date.now(), tz.value === "utc");
+      icRenderClocks();
+    });
+    document.querySelectorAll("[data-ic-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-ic-copy"));
+        if (el) icCopyText(el.textContent, btn);
+      });
+    });
+    icRenderChecklist();
+    icRenderClocks();
+    ic.timer = setInterval(function () {
+      var p = document.getElementById("panel-incident-clock");
+      if (p && p.classList.contains("is-active")) icRenderClocks();
+    }, 30000);
+  }
+
+  /* ---------- Tool 12: Instant DNS & Email Hardening Generator ---------- */
+  var HG_PROVIDERS = {
+    google: { label: "Google Workspace", spf: "include:_spf.google.com", mx: ["smtp.google.com"] },
+    m365: { label: "Microsoft 365", spf: "include:spf.protection.outlook.com", mx: ["<tenant>.mail.protection.outlook.com"] },
+    cfroute: { label: "Cloudflare Email Routing", spf: "include:_spf.mx.cloudflare.net", mx: ["route1.mx.cloudflare.net", "route2.mx.cloudflare.net", "route3.mx.cloudflare.net"] },
+    custom: { label: "Custom SMTP", spf: "mx", mx: ["<your-mail-host>"] }
+  };
+
+  function hgCleanDomain(v) {
+    v = String(v || "").trim().toLowerCase().replace(/^[a-z]+:\/\//, "").replace(/[\/?#].*$/, "").replace(/:\d+$/, "").replace(/\.$/, "");
+    return /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/.test(v) ? v : "";
+  }
+  function hgFillDomains() {
+    var sel = document.getElementById("hg-domain-select");
+    if (!sel) return;
+    var list = leakDomains();
+    var prev = sel.value;
+    sel.innerHTML = '<option value="">Type a domain below</option>' + list.map(function (d) { return '<option value="' + esc(d.domain) + '">' + esc(d.domain) + (d.kind === "vendor" ? " (vendor)" : "") + "</option>"; }).join("");
+    if (prev) sel.value = prev;
+  }
+  function hgObserved(domain) {
+    var ov = state.overview;
+    var d = ((ov && ov.domains) || []).filter(function (x) { return x.domain === domain; })[0];
+    return d && d.latest ? d.latest : null;
+  }
+  function hgBlock(id, title, host, value, note) {
+    return '<div class="hg-block"><div class="bw-form-row bw-between"><h4 class="bw-m-0">' + esc(title) + '</h4><button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-hg-copy="' + id + '">Copy</button></div>' +
+      (host ? '<p class="hg-host">Host: <code>' + esc(host) + "</code></p>" : "") +
+      '<pre class="bw-pre bw-code-pre hg-pre" id="' + id + '">' + esc(value) + "</pre>" +
+      (note ? '<p class="bw-sub hg-note">' + esc(note) + "</p>" : "") + "</div>";
+  }
+  function hgGenerate() {
+    var out = document.getElementById("hg-output");
+    var domain = hgCleanDomain(document.getElementById("hg-domain").value);
+    if (!domain) { setMsg("hg-msg", "Enter a valid domain name, for example example.com.", true); out.innerHTML = ""; return; }
+    var email = String(document.getElementById("hg-report").value || "").trim();
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMsg("hg-msg", "Enter a valid report email, for example dmarc@" + domain + ".", true); return; }
+    if (!email) email = "dmarc@" + domain;
+    setMsg("hg-msg", "", false);
+    var provKey = document.getElementById("hg-provider").value;
+    var prov = HG_PROVIDERS[provKey] || HG_PROVIDERS.google;
+    var spfMech = prov.spf;
+    if (provKey === "custom") {
+      var cs = String(document.getElementById("hg-custom-spf").value || "").trim().toLowerCase();
+      if (cs) spfMech = /^(include:|a$|mx$|ip4:|ip6:)/.test(cs) ? cs : "include:" + cs;
+    }
+    var stage = document.getElementById("hg-stage").value;
+    var ca = document.getElementById("hg-ca").value;
+
+    // Observed gaps from latest passive check
+    var L = hgObserved(domain);
+    var obs = document.getElementById("hg-observed");
+    if (L) {
+      var dns = L.dns || {}, h = L.headers || {};
+      var gaps = [];
+      if (!dns.spf) gaps.push("SPF not observed");
+      var pol = dns.dmarcPolicy || "missing";
+      if (pol !== "reject") gaps.push("DMARC p=" + pol);
+      if (!h.hsts) gaps.push("HSTS missing");
+      if (!h.csp) gaps.push("CSP missing");
+      if (!(Array.isArray(dns.caa) ? dns.caa.length : dns.caa)) gaps.push("No CAA observed");
+      if (!dns.dnssec) gaps.push("No DNSSEC observed");
+      obs.hidden = false;
+      obs.innerHTML = '<strong>Latest passive check for ' + esc(domain) + ":</strong> SolWhale Score " + esc(L.score != null ? L.score : "\u2014") + "/100 (" + esc(L.grade || "\u2014") + ") &middot; " + esc(gaps.length ? "Gaps to close: " + gaps.join(", ") : "No SPF, DMARC, HSTS, CSP, or CAA gaps observed") +
+        (pol === "none" ? " &middot; Suggested DMARC start: Stage 2 (p=quarantine) after reviewing reports." : (pol === "missing" ? " &middot; Suggested DMARC start: Stage 1 (p=none) to collect reports." : ""));
+    } else {
+      obs.hidden = true;
+      obs.innerHTML = "";
+    }
+
+    var now = new Date();
+    var id = now.getUTCFullYear() + icPad(now.getUTCMonth() + 1) + icPad(now.getUTCDate()) + icPad(now.getUTCHours()) + icPad(now.getUTCMinutes()) + icPad(now.getUTCSeconds());
+    var exp = new Date(Date.UTC(now.getUTCFullYear() + 1, now.getUTCMonth(), now.getUTCDate(), now.getUTCHours(), now.getUTCMinutes(), 0));
+    var expIso = exp.toISOString().replace(/\.\d{3}Z$/, "Z");
+    var dmarc = function (p) { return "v=DMARC1; p=" + p + "; rua=mailto:" + email + "; adkim=r; aspf=r; fo=1" + (p === "none" ? "" : "; pct=100"); };
+    var stages = ["none", "quarantine", "reject"];
+    var startIdx = Math.max(0, stages.indexOf(stage));
+
+    var html = "";
+    html += hgBlock("hg-spf", "SPF TXT (" + prov.label + ")", domain + "  (TXT)", "v=spf1 " + spfMech + " ~all", "Publish one SPF record only. Add includes for any other authorized senders before switching to -all.");
+    html += '<div class="hg-block"><div class="bw-form-row bw-between"><h4 class="bw-m-0">DMARC TXT &mdash; Staged Rollout</h4></div><p class="hg-host">Host: <code>_dmarc.' + esc(domain) + "</code> (TXT)</p>" +
+      stages.map(function (p, i) {
+        var names = ["Stage 1 \u2014 p=none (monitoring)", "Stage 2 \u2014 p=quarantine", "Stage 3 \u2014 p=reject (enforced)"];
+        return '<div class="hg-stage' + (i === startIdx ? " is-start" : "") + '"><div class="bw-form-row bw-between"><span class="hg-stage-name">' + esc(names[i]) + (i === startIdx ? ' <span class="bw-pill bw-nowrap bw-pill-ok">Start here</span>' : "") + '</span><button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-hg-copy="hg-dmarc-' + p + '">Copy</button></div><pre class="bw-pre bw-code-pre hg-pre" id="hg-dmarc-' + p + '">' + esc(dmarc(p)) + "</pre></div>";
+      }).join("") + '<p class="bw-sub hg-note">Move to the next stage after aggregate reports show all legitimate mail passing alignment, typically after 2\u20134 weeks per stage.</p></div>';
+    html += hgBlock("hg-mtasts-txt", "MTA-STS TXT", "_mta-sts." + domain + "  (TXT)", "v=STSv1; id=" + id, "Update the id whenever the policy file changes.");
+    html += hgBlock("hg-mtasts-policy", "MTA-STS Policy File", "https://mta-sts." + domain + "/.well-known/mta-sts.txt", ["version: STSv1", "mode: testing"].concat(prov.mx.map(function (m) { return "mx: " + m; })).concat(["max_age: 604800"]).join("\n"), "Serve over HTTPS with a valid certificate for mta-sts." + domain + ". Start in mode: testing, then move to mode: enforce. Add a TLS-RPT record to receive delivery reports.");
+    html += hgBlock("hg-tlsrpt", "TLS-RPT TXT", "_smtp._tls." + domain + "  (TXT)", "v=TLSRPTv1; rua=mailto:" + email, "Optional companion to MTA-STS.");
+    html += hgBlock("hg-caa", "CAA Records", domain + "  (CAA)", ['0 issue "' + ca + '"', '0 issuewild "' + ca + '"', '0 iodef "mailto:' + email + '"'].join("\n"), "Add one issue line per certificate authority you use, including any CDN-managed certificates.");
+    html += hgBlock("hg-headers", "HSTS + Starter CSP Response Headers", "HTTPS responses", ["Strict-Transport-Security: max-age=31536000; includeSubDomains", "Content-Security-Policy: default-src 'self'; img-src 'self' data: https:; style-src 'self' 'unsafe-inline'; script-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; upgrade-insecure-requests", "X-Content-Type-Options: nosniff", "Referrer-Policy: strict-origin-when-cross-origin"].join("\n"), "Test the CSP in Content-Security-Policy-Report-Only first and add the third-party origins your site needs.");
+    html += hgBlock("hg-sectxt", "security.txt (RFC 9116)", "https://" + domain + "/.well-known/security.txt", ["Contact: mailto:" + email, "Expires: " + expIso, "Preferred-Languages: en", "Canonical: https://" + domain + "/.well-known/security.txt"].join("\n"), "Expires is set one year from generation; renew it before that date.");
+    out.innerHTML = html;
+    out.querySelectorAll("[data-hg-copy]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var el = document.getElementById(btn.getAttribute("data-hg-copy"));
+        if (el) icCopyText(el.textContent, btn);
+      });
+    });
+  }
+  function wireHardening() {
+    var form = document.getElementById("hg-form");
+    if (!form) return;
+    form.addEventListener("submit", function (e) { e.preventDefault(); hgGenerate(); });
+    var sel = document.getElementById("hg-domain-select");
+    sel.addEventListener("change", function () {
+      if (!sel.value) return;
+      document.getElementById("hg-domain").value = sel.value;
+      var rep = document.getElementById("hg-report");
+      if (!rep.value || /^dmarc@/.test(rep.value)) rep.value = "dmarc@" + sel.value;
+      hgGenerate();
+    });
+    document.getElementById("hg-provider").addEventListener("change", function () {
+      document.getElementById("hg-custom-wrap").hidden = this.value !== "custom";
+    });
+  }
+
   function bootstrap() {
     state.token = readToken();
     if (!state.token) {
@@ -1307,6 +1660,8 @@
     wireActions();
     wireLeakMonitor();
     wireBoardBrief();
+    wireIncidentClock();
+    wireHardening();
     removeFloatingTopButtons();
     try {
       new MutationObserver(removeFloatingTopButtons).observe(document.body, { childList: true });
