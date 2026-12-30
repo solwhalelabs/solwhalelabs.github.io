@@ -31,7 +31,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261228b2">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261230brief1">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -55,6 +55,163 @@
     <div class="swp-hero-actions">
       <a class="swu-btn-primary" href="/business/app/">Open Business Workspace &rarr;</a>
       <a class="swu-btn-secondary" href="#business-plans">Compare Plans</a>
+    </div>
+  </section>
+
+  <section class="swp-section bb-preview" id="board-brief-preview" aria-labelledby="bb-preview-title">
+    <span class="swt-kicker">Sample Preview / Example Data</span>
+    <h2 id="bb-preview-title">See the Executive Board Brief your leadership receives</h2>
+    <p class="swp-section-sub">One click inside the Business Workspace turns live passive monitoring into a one-page, board-ready brief: SolWhale Score, DNS, TLS and header posture, DDoS resilience, Early Leak &amp; Breach Mention status, and plain-English talking points. Print it or save it as a PDF. Toggle the example scenarios below.</p>
+    <div class="bb-scn" role="group" aria-label="Sample posture scenarios">
+      <input class="bb-scn-input" type="radio" name="bb-scn" id="bb-scn-a" checked>
+      <label class="bb-scn-label" for="bb-scn-a">Healthy Posture (Grade A &middot; 94)</label>
+      <input class="bb-scn-input" type="radio" name="bb-scn" id="bb-scn-b">
+      <label class="bb-scn-label" for="bb-scn-b">Good Posture (Grade B &middot; 83)</label>
+      <input class="bb-scn-input" type="radio" name="bb-scn" id="bb-scn-c">
+      <label class="bb-scn-label" for="bb-scn-c">Action Needed (Grade C &middot; 71)</label>
+    </div>
+    <div class="bb-sheets">
+      <div class="bb-sheet bb-sheet-a" role="tabpanel" aria-label="Healthy Posture sample">
+        <article class="bb-doc">
+          <header class="bb-doc-head">
+            <div class="bb-brand"><img class="bb-logo bb-logo-dark" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt="SolWhale Labs" loading="lazy"></div>
+            <div class="bb-doc-meta"><span class="bb-doc-kind">Executive Board Brief</span><span class="bb-sample-chip">Sample Preview / Example Data</span></div>
+          </header>
+          <div class="bb-doc-title"><div><h3>External Security Posture &mdash; example-corp.com</h3><p class="bb-muted">Passive, externally observable checks &middot; Prepared for board and leadership review</p></div>
+            <div class="bb-score-box"><span class="bb-grade bb-grade-A bb-grade-lg">A</span><span class="bb-score-num">94<small>/100</small></span><span class="bb-score-cap">SolWhale Score</span></div></div>
+          <div class="bb-grid-2">
+            <section class="bb-sec"><h3>SolWhale Score Breakdown</h3><div class="bb-bars">
+            <div class="bb-bar-row"><span class="bb-bar-label">Email Authentication</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-100"></span></span><span class="bb-bar-val">30/30</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">Transport &amp; TLS</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-95"></span></span><span class="bb-bar-val">24/25</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">HTTP Security Headers</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-90"></span></span><span class="bb-bar-val">22/25</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">DNS &amp; CAA Hygiene</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-90"></span></span><span class="bb-bar-val">18/20</span></div>
+            </div></section>
+            <section class="bb-sec"><h3>DDoS Resilience &amp; Origin Exposure</h3><div class="bb-kv-grid">
+              <div class="bb-kv"><span>Resilience Score</span><strong>92/100 &middot; A</strong></div>
+              <div class="bb-kv"><span>Edge / CDN</span><strong>CDN edge observed</strong></div>
+              <div class="bb-kv"><span>Origin Exposure</span><strong>0 candidates</strong></div>
+              <div class="bb-kv"><span>RPKI</span><strong>Valid ROA</strong></div>
+            </div></section>
+          </div>
+          <section class="bb-sec"><h3>External Posture &mdash; Controls in Place &amp; Observations</h3>
+            <table class="bb-table"><thead><tr><th>Area</th><th>Observed</th><th>Status</th></tr></thead><tbody>
+              <tr><td data-label="Area"><strong>Email authentication (DMARC)</strong></td><td data-label="Observed">DMARC p=reject &middot; SPF observed</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+              <tr><td data-label="Area"><strong>Transport security (HTTPS / HSTS)</strong></td><td data-label="Observed">HTTPS active &middot; HSTS present</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+              <tr><td data-label="Area"><strong>HTTP security headers</strong></td><td data-label="Observed">4 of 4 core headers observed</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+              <tr><td data-label="Area"><strong>DNS hygiene (CAA / DNSSEC)</strong></td><td data-label="Observed">CAA set &middot; DNSSEC active</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+              <tr><td data-label="Area"><strong>TLS certificate validity</strong></td><td data-label="Observed">68 days remaining</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+            </tbody></table>
+          </section>
+          <section class="bb-sec"><h3>Early Leak &amp; Breach Mention Status</h3>
+            <div class="bb-kv-grid"><div class="bb-kv"><span>Open Mentions</span><strong>0</strong></div><div class="bb-kv"><span>Dismissed</span><strong>1</strong></div><div class="bb-kv"><span>Feed Health</span><strong>7 of 7 feeds checked</strong></div></div>
+            <p class="bb-disclaimer">Metadata &amp; mention counts only &mdash; SolWhale Labs never downloads, views, or stores leaked files, credentials, or personal data. Tracker entries are unconfirmed third-party claims (false positives and recycled listings occur) and are not confirmation of a compromise. Informational early-warning signal only, provided as is without warranty; does not replace your incident response or 24h/72h regulatory notification assessment.</p>
+          </section>
+          <section class="bb-sec bb-talk"><h3>Executive Talking Points</h3><ul class="bb-list">
+            <li>example-corp.com holds a strong external posture: SolWhale Score 94/100 (Grade A). Maintain current controls and keep monitoring cadence.</li>
+            <li>No open external posture gaps were observed in the latest passive checks; one observed strength is email authentication (DMARC).</li>
+            <li>No open unconfirmed third-party leak or breach mentions for this scope.</li>
+          </ul></section>
+          <footer class="bb-doc-foot"><span>Sample Preview / Example Data &middot; illustrative domains only.</span><span>&copy; 2026 SolWhale Labs.</span></footer>
+        </article>
+      </div>
+      <div class="bb-sheet bb-sheet-b" role="tabpanel" aria-label="Good Posture sample">
+        <article class="bb-doc">
+          <header class="bb-doc-head">
+            <div class="bb-brand"><img class="bb-logo bb-logo-dark" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt="SolWhale Labs" loading="lazy"></div>
+            <div class="bb-doc-meta"><span class="bb-doc-kind">Executive Board Brief</span><span class="bb-sample-chip">Sample Preview / Example Data</span></div>
+          </header>
+          <div class="bb-doc-title"><div><h3>External Security Posture &mdash; example-group.com</h3><p class="bb-muted">Passive, externally observable checks &middot; Prepared for board and leadership review</p></div>
+            <div class="bb-score-box"><span class="bb-grade bb-grade-B bb-grade-lg">B</span><span class="bb-score-num">83<small>/100</small></span><span class="bb-score-cap">Average SolWhale Score</span></div></div>
+          <div class="bb-grid-2">
+            <section class="bb-sec"><h3>SolWhale Score Breakdown</h3><div class="bb-bars">
+            <div class="bb-bar-row"><span class="bb-bar-label">Email Authentication</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-80"></span></span><span class="bb-bar-val">24/30</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">Transport &amp; TLS</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-90"></span></span><span class="bb-bar-val">22/25</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">HTTP Security Headers</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-75"></span></span><span class="bb-bar-val">19/25</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">DNS &amp; CAA Hygiene</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-90"></span></span><span class="bb-bar-val">18/20</span></div>
+            </div></section>
+            <section class="bb-sec"><h3>DDoS Resilience &amp; Origin Exposure</h3><div class="bb-kv-grid">
+              <div class="bb-kv"><span>Resilience Score</span><strong>81/100 &middot; B</strong></div>
+              <div class="bb-kv"><span>Edge / CDN</span><strong>CDN edge observed</strong></div>
+              <div class="bb-kv"><span>Origin Exposure</span><strong>1 candidate</strong></div>
+              <div class="bb-kv"><span>RPKI</span><strong>No ROA</strong></div>
+            </div></section>
+          </div>
+          <section class="bb-sec"><h3>External Posture &mdash; Controls in Place &amp; Observations</h3>
+            <table class="bb-table"><thead><tr><th>Area</th><th>Observed</th><th>Status</th></tr></thead><tbody>
+              <tr><td data-label="Area"><strong>Email authentication (DMARC)</strong></td><td data-label="Observed">DMARC p=quarantine &middot; SPF observed</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+              <tr><td data-label="Area"><strong>Transport security (HTTPS / HSTS)</strong></td><td data-label="Observed">HTTPS active &middot; HSTS present</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+              <tr><td data-label="Area"><strong>HTTP security headers</strong></td><td data-label="Observed">3 of 4 core headers observed (CSP missing)</td><td data-label="Status"><span class="bb-pill bb-pill-warn">Action</span></td></tr>
+              <tr><td data-label="Area"><strong>DNS hygiene (CAA / DNSSEC)</strong></td><td data-label="Observed">CAA set &middot; No DNSSEC</td><td data-label="Status"><span class="bb-pill bb-pill-warn">Action</span></td></tr>
+              <tr><td data-label="Area"><strong>TLS certificate validity</strong></td><td data-label="Observed">21 days remaining</td><td data-label="Status"><span class="bb-pill bb-pill-warn">Action</span></td></tr>
+            </tbody></table>
+          </section>
+          <section class="bb-sec"><h3>Early Leak &amp; Breach Mention Status</h3>
+            <div class="bb-kv-grid"><div class="bb-kv"><span>Open Mentions</span><strong>0</strong></div><div class="bb-kv"><span>Dismissed</span><strong>0</strong></div><div class="bb-kv"><span>Feed Health</span><strong>6 of 7 feeds checked &middot; 1 unavailable</strong></div></div>
+            <p class="bb-disclaimer">Metadata &amp; mention counts only &mdash; SolWhale Labs never downloads, views, or stores leaked files, credentials, or personal data. Tracker entries are unconfirmed third-party claims (false positives and recycled listings occur) and are not confirmation of a compromise. Informational early-warning signal only, provided as is without warranty; does not replace your incident response or 24h/72h regulatory notification assessment.</p>
+          </section>
+          <section class="bb-sec bb-talk"><h3>Executive Talking Points</h3><ul class="bb-list">
+            <li>example-group.com is in good shape with limited gaps: SolWhale Score 83/100 (Grade B). Closing the recommended actions above would lift the score further.</li>
+            <li>Top priority: HTTP security headers &mdash; add a Content-Security-Policy header.</li>
+            <li>Schedule TLS certificate renewal ahead of the 21-day mark.</li>
+            <li>No open unconfirmed third-party leak or breach mentions for this scope.</li>
+          </ul></section>
+          <footer class="bb-doc-foot"><span>Sample Preview / Example Data &middot; illustrative domains only.</span><span>&copy; 2026 SolWhale Labs.</span></footer>
+        </article>
+      </div>
+      <div class="bb-sheet bb-sheet-c" role="tabpanel" aria-label="Action Needed sample">
+        <article class="bb-doc">
+          <header class="bb-doc-head">
+            <div class="bb-brand"><img class="bb-logo bb-logo-dark" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt="SolWhale Labs" loading="lazy"></div>
+            <div class="bb-doc-meta"><span class="bb-doc-kind">Executive Board Brief</span><span class="bb-sample-chip">Sample Preview / Example Data</span></div>
+          </header>
+          <div class="bb-doc-title"><div><h3>External Security Posture &mdash; example-retail.com</h3><p class="bb-muted">Passive, externally observable checks &middot; Prepared for board and leadership review</p></div>
+            <div class="bb-score-box"><span class="bb-grade bb-grade-C bb-grade-lg">C</span><span class="bb-score-num">71<small>/100</small></span><span class="bb-score-cap">SolWhale Score</span></div></div>
+          <div class="bb-grid-2">
+            <section class="bb-sec"><h3>SolWhale Score Breakdown</h3><div class="bb-bars">
+            <div class="bb-bar-row"><span class="bb-bar-label">Email Authentication</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-55"></span></span><span class="bb-bar-val">16/30</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">Transport &amp; TLS</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-80"></span></span><span class="bb-bar-val">20/25</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">HTTP Security Headers</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-60"></span></span><span class="bb-bar-val">15/25</span></div>
+            <div class="bb-bar-row"><span class="bb-bar-label">DNS &amp; CAA Hygiene</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-100"></span></span><span class="bb-bar-val">20/20</span></div>
+            </div></section>
+            <section class="bb-sec"><h3>DDoS Resilience &amp; Origin Exposure</h3><div class="bb-kv-grid">
+              <div class="bb-kv"><span>Resilience Score</span><strong>64/100 &middot; D</strong></div>
+              <div class="bb-kv"><span>Edge / CDN</span><strong>Direct (No CDN)</strong></div>
+              <div class="bb-kv"><span>Origin Exposure</span><strong>2 candidates</strong></div>
+              <div class="bb-kv"><span>RPKI</span><strong>No ROA</strong></div>
+            </div></section>
+          </div>
+          <section class="bb-sec"><h3>External Posture &mdash; Controls in Place &amp; Observations</h3>
+            <table class="bb-table"><thead><tr><th>Area</th><th>Observed</th><th>Status</th></tr></thead><tbody>
+              <tr><td data-label="Area"><strong>Email authentication (DMARC)</strong></td><td data-label="Observed">DMARC p=none &middot; SPF observed</td><td data-label="Status"><span class="bb-pill bb-pill-warn">Action</span></td></tr>
+              <tr><td data-label="Area"><strong>Transport security (HTTPS / HSTS)</strong></td><td data-label="Observed">HTTPS active &middot; HSTS missing</td><td data-label="Status"><span class="bb-pill bb-pill-warn">Action</span></td></tr>
+              <tr><td data-label="Area"><strong>HTTP security headers</strong></td><td data-label="Observed">2 of 4 core headers observed</td><td data-label="Status"><span class="bb-pill bb-pill-warn">Action</span></td></tr>
+              <tr><td data-label="Area"><strong>DNS hygiene (CAA / DNSSEC)</strong></td><td data-label="Observed">CAA set &middot; DNSSEC active</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+              <tr><td data-label="Area"><strong>Domain registration validity</strong></td><td data-label="Observed">140 days remaining</td><td data-label="Status"><span class="bb-pill bb-pill-ok">In place</span></td></tr>
+            </tbody></table>
+          </section>
+          <section class="bb-sec"><h3>Early Leak &amp; Breach Mention Status</h3>
+            <div class="bb-kv-grid"><div class="bb-kv"><span>Open Mentions</span><strong>2</strong></div><div class="bb-kv"><span>Dismissed</span><strong>0</strong></div><div class="bb-kv"><span>Feed Health</span><strong>7 of 7 feeds checked</strong></div></div><ul class="bb-mentions"><li><span class="bb-attr">Unconfirmed third-party mention &mdash; Source: Ransomware.live &middot; Observed: 2026-12-29 06:12:00 UTC</span><span>Unconfirmed extortion listing mentioning example-retail.com</span></li><li><span class="bb-attr">Unconfirmed third-party mention &mdash; Source: Certificate Transparency &middot; Observed: 2026-12-28 14:40:00 UTC</span><span>Recently issued certificate for sensitive hostname staging.example-retail.com</span></li></ul>
+            <p class="bb-disclaimer">Metadata &amp; mention counts only &mdash; SolWhale Labs never downloads, views, or stores leaked files, credentials, or personal data. Tracker entries are unconfirmed third-party claims (false positives and recycled listings occur) and are not confirmation of a compromise. Informational early-warning signal only, provided as is without warranty; does not replace your incident response or 24h/72h regulatory notification assessment.</p>
+          </section>
+          <section class="bb-sec bb-talk"><h3>Executive Talking Points</h3><ul class="bb-list">
+            <li>example-retail.com needs attention: SolWhale Score 71/100 (Grade C). Prioritize the recommended actions above within the next 30 days.</li>
+            <li>Top priority: Email authentication (DMARC) &mdash; move DMARC toward an enforced policy (p=quarantine, then p=reject).</li>
+            <li>2 open unconfirmed third-party mentions awaiting triage in the Business Workspace. These are not confirmation of a compromise.</li>
+            <li>Readiness note: if triage confirms a personal-data breach, GDPR Article 33 sets a 72-hour supervisory-authority notification window from awareness; NIS2 essential or important entities should check the 24-hour early warning and 72-hour incident notification duties.</li>
+          </ul></section>
+          <footer class="bb-doc-foot"><span>Sample Preview / Example Data &middot; illustrative domains only.</span><span>&copy; 2026 SolWhale Labs.</span></footer>
+        </article>
+      </div>
+    </div>
+    <div class="bb-preview-cta">
+      <div class="bb-preview-cta-copy">
+        <strong>Generate this brief for your own domains.</strong>
+        <span>3-day trial &middot; &euro;0 today &middot; cancel anytime. Included in Business Team and Business Enterprise with zero per-tool charges.</span>
+      </div>
+      <div class="bb-preview-cta-actions">
+        <a class="swu-btn-primary" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" target="_blank" rel="noopener">Start 3-day trial &mdash; Team <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span></a>
+        <a class="swu-btn-secondary" href="https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I" target="_blank" rel="noopener">Start 3-day trial &mdash; Enterprise <span data-eur="299" data-eur-suffix="/mo">&euro;299/mo</span></a>
+      </div>
     </div>
   </section>
 

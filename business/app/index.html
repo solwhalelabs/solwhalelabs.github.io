@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261230leak1">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261230brief1">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -93,6 +93,7 @@
       </div>
       <div class="bw-topbar-meta no-print">
         <span class="bw-badge bw-badge-muted" id="bw-user-email"></span>
+        <button type="button" class="bw-btn bw-btn-sm bb-open-btn" id="bb-open">Executive Board Brief (Print / PDF)</button>
         <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-print-pdf="1">Export Boardroom PDF</button>
         <a class="bw-btn bw-btn-ghost bw-btn-sm" id="bw-portal-btn" href="https://billing.stripe.com/p/login/6oUdR162E9JabFUb0N1wY00">Manage Subscription</a>
       </div>
@@ -441,6 +442,24 @@
   </section>
 </main>
 
+
+<!-- Executive Board Brief modal -->
+<div id="bb-modal" class="bb-modal" role="dialog" aria-modal="true" aria-labelledby="bb-modal-title" hidden>
+  <div class="bb-dialog">
+    <div class="bb-toolbar no-print">
+      <h2 id="bb-modal-title" class="bb-toolbar-title">Executive Board Brief</h2>
+      <div class="bb-toolbar-controls">
+        <label class="bb-scope-label" for="bb-scope">Scope</label>
+        <select id="bb-scope" class="bw-select bb-scope" aria-label="Board Brief domain scope"></select>
+        <button type="button" class="bw-btn bw-btn-sm" id="bb-print">Print / Save as PDF</button>
+        <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="bb-copy">Copy Executive Summary</button>
+        <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="bb-close" aria-label="Close Executive Board Brief">Close</button>
+      </div>
+    </div>
+    <div id="bb-body" class="bb-body"></div>
+  </div>
+</div>
+
 <!-- swl:footer:start -->
 <footer class="swu-footer">
   <div class="swu-footer-inner">
@@ -453,6 +472,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261230eur79" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20261230leak1" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261230brief1" defer></script>
 </body>
 </html>

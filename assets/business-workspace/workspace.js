@@ -826,6 +826,7 @@
       setMsg("bw-ddos-msg", "Running passive DNS, edge, and RPKI resilience check...", false);
       api("/business/ddos/check", "POST", { domain: dom }).then(function (d) {
         setMsg("bw-ddos-msg", "", false);
+        state.ddos = d;
         var out = document.getElementById("bw-ddos-result");
         if (!out) return;
 
@@ -986,6 +987,301 @@
     });
   }
 
+
+  /* ---------- Executive Board Brief (Print / PDF) ---------- */
+  var BB_DISCLAIMER = "Metadata & mention counts only \u2014 SolWhale Labs never downloads, views, or stores leaked files, credentials, or personal data. Tracker entries are unconfirmed third-party claims (false positives and recycled listings occur) and are not confirmation of a compromise. Informational early-warning signal only, provided as is without warranty; does not replace your incident response or 24h/72h regulatory notification assessment.";
+  var brief = { scope: "all", leakRequested: false, lastFocus: null, text: "" };
+
+  function bbGrade(score) {
+    if (score == null || isNaN(score)) return "\u2014";
+    if (score >= 90) return "A";
+    if (score >= 80) return "B";
+    if (score >= 70) return "C";
+    if (score >= 55) return "D";
+    return "F";
+  }
+  function bbGradeClass(g) { return "bb-grade bb-grade-" + (/^[A-F]$/.test(g) ? g : "na"); }
+  function bbUtcNow() {
+    var d = new Date();
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + " UTC";
+  }
+  function bbUtcSec(sec) {
+    if (!sec) return "\u2014";
+    var d = new Date(Number(sec) * 1000);
+    if (isNaN(d.getTime())) return "\u2014";
+    function p(n) { return (n < 10 ? "0" : "") + n; }
+    return d.getUTCFullYear() + "-" + p(d.getUTCMonth() + 1) + "-" + p(d.getUTCDate()) + " " + p(d.getUTCHours()) + ":" + p(d.getUTCMinutes()) + " UTC";
+  }
+  function bbDays(sec) {
+    if (!sec) return null;
+    return Math.floor((Number(sec) * 1000 - Date.now()) / 86400000);
+  }
+  function bbPrimary() {
+    var ov = state.overview;
+    return ((ov && ov.domains) || []).filter(function (d) { return d.kind === "primary"; });
+  }
+  function bbPill(cls, text) { return '<span class="bb-pill bb-pill-' + cls + '">' + esc(text) + "</span>"; }
+
+  function bbPostureRows(d) {
+    var L = d.latest || {};
+    var dns = L.dns || {};
+    var h = L.headers || {};
+    var tls = L.tls || {};
+    var ct = L.ct || {};
+    var rows = [];
+    function add(area, ok, observed, action) { rows.push({ area: area, ok: ok, observed: observed, action: ok ? "" : action }); }
+    if (!d.latest) return rows;
+    var pol = dns.dmarcPolicy || "missing";
+    add("Email authentication (DMARC)", pol === "reject" || pol === "quarantine", "DMARC p=" + pol + (dns.spf ? " \u00b7 SPF observed" : " \u00b7 SPF not observed"), "Move DMARC toward an enforced policy (p=quarantine, then p=reject) and confirm SPF covers every sender.");
+    add("Transport security (HTTPS / HSTS)", !!(tls.https && h.hsts), (tls.https ? "HTTPS active" : "HTTPS not observed") + " \u00b7 " + (h.hsts ? "HSTS present" : "HSTS missing"), "Serve HTTPS on every hostname and add a Strict-Transport-Security header.");
+    var hdrs = [["csp", "CSP"], ["xfo", "X-Frame-Options"], ["xcto", "X-Content-Type-Options"], ["referrerPolicy", "Referrer-Policy"]];
+    var present = hdrs.filter(function (x) { return !!h[x[0]]; }).map(function (x) { return x[1]; });
+    add("HTTP security headers", present.length >= 3, present.length + " of 4 core headers observed" + (present.length ? " (" + present.join(", ") + ")" : ""), "Add the missing browser security headers (CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy).");
+    var caa = Array.isArray(dns.caa) ? dns.caa.length > 0 : !!dns.caa;
+    add("DNS hygiene (CAA / DNSSEC)", !!(caa && dns.dnssec), (caa ? "CAA set" : "No CAA") + " \u00b7 " + (dns.dnssec ? "DNSSEC active" : "No DNSSEC"), "Publish CAA records limiting certificate issuance and enable DNSSEC.");
+    var td = bbDays(tls.tlsExpiryTs || d.latest_tls_expiry);
+    if (td != null) add("TLS certificate validity", td > 30, td + " days remaining" + (tls.issuer ? " \u00b7 " + tls.issuer : ""), "Renew the TLS certificate before expiry.");
+    var dd = bbDays((L.rdap && L.rdap.domainExpiryTs) || d.latest_domain_expiry);
+    if (dd != null) add("Domain registration validity", dd > 30, dd + " days remaining" + (L.rdap && L.rdap.registrar ? " \u00b7 " + L.rdap.registrar : ""), "Renew the domain registration and enable registrar auto-renew.");
+    if (ct && ct.subdomainCount != null) rows.push({ area: "Certificate Transparency hostnames", ok: true, observed: ct.subdomainCount + " hostname" + (Number(ct.subdomainCount) === 1 ? "" : "s") + " observed in CT logs", action: "" });
+    return rows;
+  }
+
+  function bbLeakFor(scopeDomains) {
+    var d = leak.data;
+    if (!d) return null;
+    var names = {};
+    scopeDomains.forEach(function (x) { names[x.domain] = true; });
+    var mentions = (d.mentions || []).filter(function (m) { return names[m.domain]; });
+    var open = mentions.filter(function (m) { return m.status === "open"; });
+    var dismissed = mentions.filter(function (m) { return m.status === "dismissed"; });
+    var feeds = [];
+    if (d.check && d.check.feeds && names[d.check.domain]) feeds = d.check.feeds;
+    else if (d.feeds && d.feeds.length) {
+      var seen = {};
+      d.feeds.forEach(function (f) {
+        if (f.domain && !names[f.domain]) return;
+        var k = f.source || f.label;
+        if (!seen[k]) { seen[k] = true; feeds.push(f); }
+      });
+    }
+    var checked = (d.checks || []).filter(function (c) { return names[c.domain]; });
+    return { open: open, dismissed: dismissed, feeds: feeds, checked: checked.length, cadence: d.cadence };
+  }
+
+  function bbTalkingPoints(ctx) {
+    var pts = [];
+    if (ctx.empty) {
+      return ["No monitored domains are configured yet, so this brief shows the board-ready structure only.", "Add a primary domain in Domain Monitor to populate the SolWhale Score, posture observations, and leak mention status automatically."];
+    }
+    var s = ctx.score;
+    var g = ctx.grade;
+    var scopeTxt = ctx.scopeAll ? (ctx.domains.length + " monitored primary domain" + (ctx.domains.length === 1 ? "" : "s")) : ctx.domains[0].domain;
+    if (s == null) pts.push(scopeTxt + (ctx.scopeAll && ctx.domains.length > 1 ? " have" : " has") + " no completed passive check yet; run a re-scan in Domain Monitor before the board meeting.");
+    else if (s >= 90) pts.push(scopeTxt + (ctx.scopeAll && ctx.domains.length > 1 ? " hold" : " holds") + " a strong external posture: SolWhale Score " + s + "/100 (Grade " + g + "). Maintain current controls and keep monitoring cadence.");
+    else if (s >= 80) pts.push(scopeTxt + (ctx.scopeAll && ctx.domains.length > 1 ? " are" : " is") + " in good shape with limited gaps: SolWhale Score " + s + "/100 (Grade " + g + "). Closing the recommended actions above would lift the score further.");
+    else if (s >= 70) pts.push(scopeTxt + (ctx.scopeAll && ctx.domains.length > 1 ? " need" : " needs") + " attention: SolWhale Score " + s + "/100 (Grade " + g + "). Prioritize the recommended actions above within the next 30 days.");
+    else pts.push(scopeTxt + (ctx.scopeAll && ctx.domains.length > 1 ? " show" : " shows") + " material external gaps: SolWhale Score " + s + "/100 (Grade " + g + "). Assign owners and dates for the recommended actions above this week.");
+    if (ctx.gaps.length) pts.push("Top priority: " + ctx.gaps[0].area + " \u2014 " + ctx.gaps[0].action);
+    else if (s != null) pts.push("No open external posture gaps were observed in the latest passive checks; one observed strength is " + (ctx.strengths[0] ? ctx.strengths[0].area.toLowerCase() : "consistent monitoring") + ".");
+    if (ctx.gaps.length > 1) pts.push((ctx.gaps.length - 1) + " further recommended action" + (ctx.gaps.length - 1 === 1 ? "" : "s") + " listed above, ordered by observation area.");
+    var lk = ctx.leak;
+    if (!lk) pts.push("Early Leak & Breach Mention status is loading or unavailable; open Tool 10 to refresh.");
+    else if (lk.open.length) {
+      pts.push(lk.open.length + " open unconfirmed third-party mention" + (lk.open.length === 1 ? "" : "s") + " awaiting triage in the Business Workspace. These are not confirmation of a compromise.");
+      pts.push("Readiness note: if triage confirms a personal-data breach, GDPR Article 33 sets a 72-hour supervisory-authority notification window from awareness; NIS2 essential or important entities should check the 24-hour early warning and 72-hour incident notification duties.");
+    } else pts.push(lk.checked ? "No open unconfirmed third-party leak or breach mentions for this scope." : "No leak mention checks have run yet for this scope; run a check in Tool 10.");
+    if (ctx.alerts) pts.push(ctx.alerts + " recent drift or expiry alert" + (ctx.alerts === 1 ? "" : "s") + " recorded in the workspace.");
+    return pts;
+  }
+
+  function bbBuild() {
+    var ov = state.overview || {};
+    var primary = bbPrimary();
+    var empty = primary.length === 0;
+    var scopeAll = brief.scope === "all" || empty;
+    var domains = scopeAll ? primary : primary.filter(function (d) { return d.domain === brief.scope; });
+    if (!domains.length && !empty) { brief.scope = "all"; scopeAll = true; domains = primary; }
+    var scored = domains.filter(function (d) { return d.latest_score != null; });
+    var score = scored.length ? Math.round(scored.reduce(function (a, b) { return a + Number(b.latest_score); }, 0) / scored.length) : null;
+    var grade = score == null ? "\u2014" : bbGrade(score);
+    var tier = ov.business_tier === "enterprise" ? "Business Enterprise" : "Business Team";
+    var stamp = bbUtcNow();
+
+    var gaps = [], strengths = [], postureHtml = "", breakdownHtml = "", textLines = [];
+    domains.forEach(function (d) {
+      var rows = bbPostureRows(d);
+      rows.forEach(function (r) { if (r.action) gaps.push({ domain: d.domain, area: r.area, action: r.action }); else if (r.ok) strengths.push(r); });
+      postureHtml += '<div class="bb-domain-block">' + (scopeAll && domains.length > 1 ? '<h4 class="bb-domain-name">' + esc(d.domain) + ' <span class="bb-domain-score">' + esc(d.latest_grade || "\u2014") + " \u00b7 " + esc(d.latest_score != null ? d.latest_score : "\u2014") + "</span></h4>" : "");
+      if (!rows.length) postureHtml += '<p class="bb-muted">No completed passive check yet for this domain.</p>';
+      else postureHtml += '<table class="bb-table"><thead><tr><th>Area</th><th>Observed</th><th>Status</th></tr></thead><tbody>' + rows.map(function (r) {
+        return '<tr><td data-label="Area"><strong>' + esc(r.area) + '</strong></td><td data-label="Observed">' + esc(r.observed) + '</td><td data-label="Status">' + bbPill(r.ok ? "ok" : "warn", r.ok ? "In place" : "Action") + "</td></tr>";
+      }).join("") + "</tbody></table>";
+      postureHtml += "</div>";
+      var bd = d.latest && d.latest.breakdown;
+      if (bd && bd.length && (!scopeAll || domains.length === 1)) {
+        breakdownHtml = '<div class="bb-bars">' + bd.map(function (b) {
+          var pct = b.max ? Math.max(0, Math.min(100, Math.round(Number(b.points) / Number(b.max) * 100))) : 0;
+          return '<div class="bb-bar-row"><span class="bb-bar-label">' + esc(b.area) + '</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-' + (Math.round(pct / 5) * 5) + '"></span></span><span class="bb-bar-val">' + esc(b.points) + "/" + esc(b.max) + "</span></div>";
+        }).join("") + "</div>";
+      }
+    });
+    if (scopeAll && domains.length > 1) {
+      breakdownHtml = '<table class="bb-table"><thead><tr><th>Domain</th><th>SolWhale Score</th><th>Last Checked</th></tr></thead><tbody>' + domains.map(function (d) {
+        return '<tr><td data-label="Domain"><strong>' + esc(d.domain) + '</strong></td><td data-label="SolWhale Score"><span class="' + bbGradeClass(d.latest_grade) + '">' + esc(d.latest_grade || "\u2014") + "</span> " + esc(d.latest_score != null ? d.latest_score : "\u2014") + '</td><td data-label="Last Checked">' + esc(bbUtcSec(d.last_checked_at)) + "</td></tr>";
+      }).join("") + "</tbody></table>";
+    }
+
+    // Recommended actions (dedupe by area+action)
+    var seenA = {}, actions = [];
+    gaps.forEach(function (g) { var k = g.area + "|" + g.action; if (!seenA[k]) { seenA[k] = true; actions.push(g); } });
+
+    // DDoS
+    var ddosHtml;
+    var dd = state.ddos;
+    var ddMatch = dd && (scopeAll || dd.domain === brief.scope);
+    if (ddMatch) {
+      var edge = dd.edge || {}, oe = dd.origin_exposure || {}, rpki = dd.rpki || {};
+      ddosHtml = '<div class="bb-kv-grid">' +
+        '<div class="bb-kv"><span>Resilience Score</span><strong>' + esc(dd.score) + "/100 \u00b7 " + esc(dd.grade) + "</strong></div>" +
+        '<div class="bb-kv"><span>Edge / CDN</span><strong>' + esc(edge.cdn_provider || "Direct (No CDN)") + "</strong></div>" +
+        '<div class="bb-kv"><span>Origin Exposure</span><strong>' + esc(Number(oe.candidate_count || 0)) + " candidate" + (Number(oe.candidate_count || 0) === 1 ? "" : "s") + "</strong></div>" +
+        '<div class="bb-kv"><span>RPKI</span><strong>' + esc(rpki.label || rpki.status || "Unavailable") + "</strong></div></div>" +
+        '<p class="bb-muted">Domain checked: ' + esc(dd.domain) + " (this session)</p>";
+    } else {
+      ddosHtml = '<p class="bb-muted">DDoS Resilience &amp; Origin Exposure (Tool 9) has not been run for this scope in this session. Run it to include edge, CDN, and origin exposure posture here.</p>';
+    }
+
+    // Leak
+    var lk = empty ? null : bbLeakFor(domains);
+    var leakHtml = "";
+    if (empty) leakHtml = '<p class="bb-muted">Leak mention status appears here once a primary domain is monitored.</p>';
+    else if (!lk) leakHtml = '<p class="bb-muted">Loading Early Leak &amp; Breach Mention status\u2026</p>';
+    else {
+      var okF = lk.feeds.filter(function (f) { return f.status === "ok"; }).length;
+      var feedTxt = lk.feeds.length ? (okF + " of " + lk.feeds.length + " feeds checked" + (okF < lk.feeds.length ? " \u00b7 " + (lk.feeds.length - okF) + " unavailable" : "")) : (lk.checked ? "Feed status recorded per domain in Tool 10" : "No checks yet");
+      leakHtml = '<div class="bb-kv-grid">' +
+        '<div class="bb-kv"><span>Open Mentions</span><strong>' + lk.open.length + "</strong></div>" +
+        '<div class="bb-kv"><span>Dismissed</span><strong>' + lk.dismissed.length + "</strong></div>" +
+        '<div class="bb-kv"><span>Feed Health</span><strong>' + esc(feedTxt) + "</strong></div>" +
+        '<div class="bb-kv"><span>Cadence</span><strong>' + esc(lk.cadence === "hourly" ? "Hourly" : "Daily") + "</strong></div></div>";
+      if (lk.open.length) {
+        leakHtml += '<ul class="bb-mentions">' + lk.open.slice(0, 4).map(function (m) {
+          return '<li><span class="bb-attr">' + esc(m.attribution || ("Unconfirmed third-party mention \u2014 Source: " + (m.source_label || m.source))) + "</span><span>" + esc(m.title) + "</span></li>";
+        }).join("") + "</ul>" + (lk.open.length > 4 ? '<p class="bb-muted">+' + (lk.open.length - 4) + " more open mentions in Tool 10.</p>" : "");
+      } else leakHtml += '<p class="bb-muted">' + (lk.checked ? "No open unconfirmed third-party mentions for this scope." : "No checks yet for this scope.") + "</p>";
+      leakHtml += '<p class="bb-disclaimer">' + esc(BB_DISCLAIMER) + "</p>";
+    }
+
+    var alerts = (ov.alerts || []).length;
+    var points = bbTalkingPoints({ empty: empty, score: score, grade: grade, scopeAll: scopeAll, domains: domains, gaps: actions, strengths: strengths, leak: lk, alerts: alerts });
+    var scopeLabel = empty ? "No domains configured" : (scopeAll ? "All Monitored Domains (" + domains.length + ")" : domains[0].domain);
+
+    var html = '<article class="bb-doc' + (empty ? " is-empty" : "") + '">' +
+      '<header class="bb-doc-head">' +
+        '<div class="bb-brand"><img class="bb-logo bb-logo-dark" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt="SolWhale Labs"><img class="bb-logo bb-logo-light" src="/assets/brand/lockup-horizontal-light-transparent.svg?v=20261228osa" width="934" height="204" alt="SolWhale Labs"></div>' +
+        '<div class="bb-doc-meta"><span class="bb-doc-kind">Executive Board Brief</span><span>' + esc(stamp) + "</span><span>" + esc(tier) + "</span></div>" +
+      "</header>" +
+      '<div class="bb-doc-title"><div><h2>External Security Posture \u2014 ' + esc(scopeLabel) + '</h2><p class="bb-muted">Passive, externally observable checks \u00b7 Prepared for board and leadership review</p></div>' +
+        '<div class="bb-score-box"><span class="' + bbGradeClass(grade) + ' bb-grade-lg">' + esc(grade) + '</span><span class="bb-score-num">' + (score == null ? "\u2014" : esc(score) + "<small>/100</small>") + '</span><span class="bb-score-cap">' + (scopeAll && domains.length > 1 ? "Average SolWhale Score" : "SolWhale Score") + "</span></div></div>";
+
+    if (empty) {
+      html += '<div class="bb-onboard"><strong>Add your first primary domain to generate a live Board Brief.</strong> Go to <em>1. Domain Monitor</em>, enter your domain, and select <em>Add &amp; Scan Domain</em>. The outline below shows the structure your brief will follow.</div>';
+      html += '<div class="bb-grid-2"><section class="bb-sec"><h3>SolWhale Score Breakdown</h3><div class="bb-bars">' +
+        [["Email Authentication", 30], ["Transport & TLS", 25], ["HTTP Security Headers", 25], ["DNS & CAA Hygiene", 20]].map(function (b) {
+          return '<div class="bb-bar-row"><span class="bb-bar-label">' + b[0] + '</span><span class="bb-bar-track"><span class="bb-bar-fill bb-w-0"></span></span><span class="bb-bar-val">\u2014/' + b[1] + "</span></div>";
+        }).join("") + '</div></section><section class="bb-sec"><h3>Early Leak &amp; Breach Mention Status</h3>' + leakHtml + "</section></div>";
+    } else {
+      html += '<div class="bb-grid-2"><section class="bb-sec"><h3>' + (scopeAll && domains.length > 1 ? "Domain Scores" : "SolWhale Score Breakdown") + "</h3>" + (breakdownHtml || '<p class="bb-muted">Breakdown appears after the first completed passive check.</p>') + "</section>" +
+        '<section class="bb-sec"><h3>DDoS Resilience &amp; Origin Exposure</h3>' + ddosHtml + "</section></div>";
+      html += '<section class="bb-sec"><h3>External Posture \u2014 Controls in Place &amp; Observations</h3>' + postureHtml + "</section>";
+      html += '<div class="bb-grid-2"><section class="bb-sec"><h3>Recommended Actions</h3>' + (actions.length ? '<ol class="bb-list">' + actions.slice(0, 5).map(function (a) { return "<li>" + (scopeAll && domains.length > 1 ? "<strong>" + esc(a.domain) + ":</strong> " : "") + esc(a.action) + "</li>"; }).join("") + "</ol>" : '<p class="bb-muted">No recommended actions from the latest passive checks.</p>') + "</section>" +
+        '<section class="bb-sec"><h3>Early Leak &amp; Breach Mention Status</h3>' + leakHtml + "</section></div>";
+    }
+    html += '<section class="bb-sec bb-talk"><h3>Executive Talking Points</h3><ul class="bb-list">' + points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul></section>";
+    html += '<footer class="bb-doc-foot"><span>Informational summary of passive external observations; not legal advice.</span><span>&copy; 2026 SolWhale Labs.</span></footer></article>';
+
+    // Plain-text summary
+    var t = [];
+    t.push("SolWhale Labs \u2014 Executive Board Brief");
+    t.push("Scope: " + scopeLabel + " \u00b7 " + tier + " \u00b7 " + stamp);
+    t.push((scopeAll && domains.length > 1 ? "Average SolWhale Score: " : "SolWhale Score: ") + (score == null ? "\u2014" : score + "/100 (Grade " + grade + ")"));
+    if (domains.length > 1) domains.forEach(function (d) { t.push("  - " + d.domain + ": " + (d.latest_score != null ? d.latest_score : "\u2014") + " (" + (d.latest_grade || "\u2014") + ")"); });
+    if (actions.length) { t.push("Recommended actions:"); actions.slice(0, 5).forEach(function (a, i) { t.push("  " + (i + 1) + ". " + (scopeAll && domains.length > 1 ? a.domain + ": " : "") + a.action); }); }
+    if (ddMatch) t.push("DDoS resilience: " + dd.score + "/100 (" + dd.grade + ") for " + dd.domain);
+    if (lk) {
+      t.push("Early Leak & Breach Mentions: " + lk.open.length + " open, " + lk.dismissed.length + " dismissed");
+      lk.open.slice(0, 4).forEach(function (m) { t.push("  - " + (m.attribution || "Unconfirmed third-party mention") + " \u2014 " + m.title); });
+      t.push(BB_DISCLAIMER);
+    }
+    t.push("Executive talking points:");
+    points.forEach(function (p) { t.push("  \u2022 " + p); });
+    t.push("\u00a9 2026 SolWhale Labs.");
+    brief.text = t.join("\n");
+    return html;
+  }
+
+  function bbRender() {
+    var body = document.getElementById("bb-body");
+    if (body) body.innerHTML = bbBuild();
+    var sel = document.getElementById("bb-scope");
+    if (sel) {
+      var primary = bbPrimary();
+      sel.innerHTML = '<option value="all">All Monitored Domains</option>' + primary.map(function (d) { return '<option value="' + esc(d.domain) + '">' + esc(d.domain) + "</option>"; }).join("");
+      sel.value = brief.scope;
+      if (sel.value !== brief.scope) { brief.scope = "all"; sel.value = "all"; }
+      sel.disabled = primary.length === 0;
+    }
+  }
+
+  function bbOpen() {
+    var modal = document.getElementById("bb-modal");
+    if (!modal) return;
+    brief.lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("bb-modal-open");
+    bbRender();
+    if (!leak.data && !brief.leakRequested && bbPrimary().length) {
+      brief.leakRequested = true;
+      api("/business/leak-monitor", "GET").then(function (d) { applyLeakState(d); bbRender(); }).catch(function () { brief.leakRequested = false; });
+    }
+    var c = document.getElementById("bb-close");
+    if (c) c.focus();
+  }
+  function bbClose() {
+    var modal = document.getElementById("bb-modal");
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("bb-modal-open", "bb-print-brief");
+    if (brief.lastFocus && brief.lastFocus.focus) brief.lastFocus.focus();
+  }
+  function bbCopy(btn) {
+    var done = function () { btn.textContent = "Copied"; setTimeout(function () { btn.textContent = "Copy Executive Summary"; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(brief.text).then(done).catch(function () {});
+  }
+  function wireBoardBrief() {
+    var openBtn = document.getElementById("bb-open");
+    if (!openBtn) return;
+    openBtn.addEventListener("click", bbOpen);
+    var closeBtn = document.getElementById("bb-close");
+    if (closeBtn) closeBtn.addEventListener("click", bbClose);
+    var modal = document.getElementById("bb-modal");
+    if (modal) modal.addEventListener("click", function (e) { if (e.target === modal) bbClose(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") bbClose(); });
+    var sel = document.getElementById("bb-scope");
+    if (sel) sel.addEventListener("change", function () { brief.scope = sel.value || "all"; bbRender(); });
+    var pr = document.getElementById("bb-print");
+    if (pr) pr.addEventListener("click", function () { document.body.classList.add("bb-print-brief"); window.print(); });
+    var cp = document.getElementById("bb-copy");
+    if (cp) cp.addEventListener("click", function () { bbCopy(cp); });
+    window.addEventListener("beforeprint", function () {
+      var m = document.getElementById("bb-modal");
+      if (m && !m.hidden) { bbRender(); document.body.classList.add("bb-print-brief"); }
+    });
+    window.addEventListener("afterprint", function () { document.body.classList.remove("bb-print-brief"); });
+  }
+
   function bootstrap() {
     state.token = readToken();
     if (!state.token) {
@@ -1010,6 +1306,7 @@
     wireTabs();
     wireActions();
     wireLeakMonitor();
+    wireBoardBrief();
     removeFloatingTopButtons();
     try {
       new MutationObserver(removeFloatingTopButtons).observe(document.body, { childList: true });
