@@ -1,5 +1,25 @@
 [
   {
+    "id": "apache-software-foundation-2026-12-30",
+    "org": "Apache Software Foundation",
+    "city": "Wilmington",
+    "country": "United States",
+    "lat": 39.7391,
+    "lon": -75.5398,
+    "score": 78,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T12:16:01+02:00",
+    "url": "/reports/apache-software-foundation-2026-12-30/",
+    "summary": "The Apache Software Foundation disclosed on 21 December 2026 that an intruder used a Syncope demonstration instance to access some foundation systems, backups and stored credentials. The foundation reported containment and said it does not believe source code or releases were affected. — DMARC p=quarantine; SPF -all; CAA and valid RPKI; no DNSSEC.",
+    "domain": "apache.org",
+    "domains": [
+      "apache.org"
+    ],
+    "sector": "Open-source software",
+    "keywords": "apache.org Apache Software Foundation ASF Apache Syncope CVE-2026-149407 open-source software United States The Apache Software Foundation disclosed on 21 December 2026 that an intruder used a Syncope demonstration instance to access some foundation systems, backups and stored credentials. The foundation reported containment and said it does not believe source code or releases were affected. Jio Payments Bank"
+  },
+  {
     "id": "jio-payments-bank-2026-12-30",
     "org": "Jio Payments Bank",
     "city": "Mumbai",
