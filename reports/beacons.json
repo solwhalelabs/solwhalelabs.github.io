@@ -1,5 +1,27 @@
 [
   {
+    "id": "xchanging-italy-2026-12-30",
+    "org": "Xchanging Italy (DXC Technology)",
+    "city": "Cernusco sul Naviglio",
+    "country": "Italy",
+    "lat": 45.5211,
+    "lon": 9.3317,
+    "score": 55,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T00:11:45+02:00",
+    "url": "/reports/xchanging-italy-2026-12-30/",
+    "summary": "Saxo SIM and Eurizon notified customers that personal data were copied from a supplier's document-exchange environment between 30 September and 2 October 2026. Reuters reported on 30 December that the breach at DXC Technology's Xchanging Italy affected numerous Italian financial firms. — DMARC p=none on xchanging.it and no DMARC on xchanging.com; dxc.com uses DMARC p=quarantine; no DNSSEC or CAA.",
+    "domain": "xchanging.it",
+    "domains": [
+      "xchanging.it",
+      "xchanging.com",
+      "dxc.com"
+    ],
+    "sector": "IT and business process services",
+    "keywords": "xchanging.it xchanging.com dxc.com Xchanging Italy Xchanging DXC Technology Saxo SIM Eurizon Italy financial services supply chain data breach Saxo SIM and Eurizon notified customers that personal data were copied from a supplier's document-exchange environment between 30 September and 2 October 2026. Reuters reported on 30 December that the breach at DXC Technology's Xchanging Italy affected numerous Italian financial firms. (DXC Technology)"
+  },
+  {
     "id": "mazda-2026-12-30",
     "org": "Mazda Motor Corporation",
     "city": "Fuchu, Hiroshima",
