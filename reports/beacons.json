@@ -1,5 +1,28 @@
 [
   {
+    "id": "rs-group-2026-12-30",
+    "org": "RS Group plc",
+    "city": "London",
+    "country": "United Kingdom",
+    "lat": 51.5072,
+    "lon": -0.1276,
+    "score": 72,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T16:18:04+02:00",
+    "url": "/reports/rs-group-2026-12-30/",
+    "summary": "RS Group disclosed on 30 December 2026 that a cyber security incident affecting its EMEA and Asia Pacific operations had been contained. Digital commerce websites were restored, while other Services & Solutions are returning in phases over the coming weeks. — DMARC p=reject on rsgroup.com and p=quarantine on rs-online.com; SPF -all; no DNSSEC or CAA.",
+    "domain": "rsgroup.com",
+    "domains": [
+      "rsgroup.com",
+      "rs-online.com",
+      "rsdelivers.com",
+      "rsonline.cn"
+    ],
+    "sector": "Industrial and electronic components distribution",
+    "keywords": "rsgroup.com rs-online.com RS Group RS Components RS1 industrial electronic components distribution EMEA Asia Pacific United Kingdom RS Group disclosed on 30 December 2026 that a cyber security incident affecting its EMEA and Asia Pacific operations had been contained. Digital commerce websites were restored, while other Services & Solutions are returning in phases over the coming weeks. plc"
+  },
+  {
     "id": "electroline-cyprus-2026-12-30",
     "org": "Electroline Cyprus",
     "city": "Nicosia",
