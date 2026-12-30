@@ -1,0 +1,24 @@
+/* AI & MCP Endpoint Exposure card */
+.aimcp-card { margin: 16px 0; padding: 16px 18px; border: 1px solid rgba(34, 211, 238, 0.28); border-radius: 14px; background: rgba(5, 7, 11, 0.72); color: #E6F6FA; text-align: left; }
+.aimcp-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; }
+.aimcp-head h3 { margin: 0; font-size: 1.05rem; color: #E6F6FA; }
+.aimcp-summary { margin: 8px 0 12px; color: #B9D3DB; font-size: 0.94rem; line-height: 1.45; }
+.aimcp-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.aimcp-row { display: grid; grid-template-columns: minmax(0, 250px) auto minmax(0, 1fr); align-items: center; gap: 6px 12px; padding: 8px 10px; border-radius: 10px; background: rgba(34, 211, 238, 0.05); }
+.aimcp-path { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.84rem; color: #CFF6FD; overflow-wrap: anywhere; background: none; padding: 0; }
+.aimcp-note { color: #9FB8C1; font-size: 0.84rem; line-height: 1.4; min-width: 0; }
+.aimcp-pill { display: inline-block; white-space: nowrap; justify-self: start; padding: 3px 10px; border-radius: 999px; font-size: 0.76rem; font-weight: 600; line-height: 1.35; border: 1px solid transparent; }
+.aimcp-open { color: #FECACA; background: rgba(239, 68, 68, 0.14); border-color: rgba(239, 68, 68, 0.45); }
+.aimcp-auth { color: #BBF7D0; background: rgba(34, 197, 94, 0.12); border-color: rgba(34, 197, 94, 0.4); }
+.aimcp-doc { color: #A5F3FC; background: rgba(34, 211, 238, 0.12); border-color: rgba(34, 211, 238, 0.4); }
+.aimcp-none { color: #CBD5E1; background: rgba(148, 163, 184, 0.12); border-color: rgba(148, 163, 184, 0.35); }
+.aimcp-na { color: #FDE68A; background: rgba(245, 158, 11, 0.12); border-color: rgba(245, 158, 11, 0.4); }
+.aimcp-rem { margin-top: 12px; }
+.aimcp-rem summary { cursor: pointer; color: #22D3EE; font-weight: 600; font-size: 0.9rem; }
+.aimcp-rem ul { margin: 8px 0 0; padding-left: 20px; color: #B9D3DB; font-size: 0.88rem; line-height: 1.5; }
+.aimcp-method { margin: 10px 0 0; color: #7F98A1; font-size: 0.78rem; }
+@media (max-width: 640px) {
+  .aimcp-card { padding: 14px; }
+  .aimcp-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .aimcp-note { grid-column: 1 / -1; }
+}

@@ -50,6 +50,7 @@
 
   function renderResults(d) {
     if (window.SWLSessionResistance) window.SWLSessionResistance.mount("res-session-resistance", d.sessionResistance);
+    if (window.SWLAiMcp) window.SWLAiMcp.mount("res-session-resistance", d.ai_mcp_exposure, "after");
     lastData = d;
     saveRecentScan(d);
     if (errorEl) errorEl.hidden = true;

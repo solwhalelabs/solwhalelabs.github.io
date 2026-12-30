@@ -103,6 +103,7 @@
   }
 
   function render(data) {
+    if (window.SWLAiMcp) window.SWLAiMcp.mount("as-checks", data.ai_mcp_exposure, "after");
     lastTarget = data.apex || data.domain || "";
     targetEl.textContent = data.apex || data.domain;
     metaEl.textContent = (data.ctStatus === "unavailable" ? "Certificate Transparency hostnames: not checked" : data.subdomainCount + (data.ctFallback ? " discovered hostname(s) from fallback lookup | " : " Certificate Transparency hostname(s) | ") + (data.flaggedSubdomains || []).length + " flagged") + " | Checked " + (data.checkedAt || "").slice(0, 19).replace("T", " ") + " UTC";

@@ -764,6 +764,7 @@
       setMsg("bw-exposure-msg", "Running passive domain exposure check for " + dom + "…");
       api("/business/exposure/check", "POST", { domain: dom }).then(function (d) {
         setMsg("bw-exposure-msg", "Exposure check complete — SolWhale Score " + d.score + "/100 (" + d.grade + ").");
+        if (d.ai_mcp_exposure && d.domain) { state.aimcp = state.aimcp || {}; state.aimcp[String(d.domain).toLowerCase()] = d.ai_mcp_exposure; }
         var out = document.getElementById("bw-exposure-result");
         if (out) {
           var obs = (d.observations || []).map(function (o) { return "<li><strong>[" + esc(o.severity) + "] " + esc(o.area) + ":</strong> " + esc(o.detail) + "</li>"; }).join("") || "<li>No high-priority passive exposure indicators observed.</li>";
@@ -815,7 +816,7 @@
             '<div class="bw-exp-cols">' +
             '<div class="bw-exp-col"><h4 class="bw-mt-16">Controls Observed in Place</h4><ul class="bw-list bw-list-ok">' + controls + "</ul></div>" +
             '<div class="bw-exp-col"><h4 class="bw-mt-16">Recommended Next Steps</h4><ul class="bw-list">' + steps + "</ul></div>" +
-            "</div></div>";
+            "</div>" + aimcpSectionHtml(d.ai_mcp_exposure) + "</div>";
         }
       }).catch(function (err) { setMsg("bw-exposure-msg", err.message, true); });
     });
@@ -1099,6 +1100,64 @@
     return pts;
   }
 
+
+  // AI & MCP Endpoint Exposure (passive discovery paths + passive DNS), shared by Tool 7 and the Board Brief
+  var AIMCP_STATUS = {
+    open_mcp: { label: "Open MCP Surface", tone: "open" },
+    auth_protected: { label: "Auth-Gated", tone: "auth" },
+    documented_only: { label: "Documented Only", tone: "doc" },
+    none_detected: { label: "None Detected", tone: "none" }
+  };
+  function aimcpPill(cls, code, path) {
+    var label, tone;
+    if (cls === "open") { label = "Open (" + (code || 200) + ")"; tone = "open"; }
+    else if (cls === "auth_gated") { label = "Auth-Gated (" + (code || "401/403") + ")"; tone = "auth"; }
+    else if (cls === "documented") { label = path === "/llms.txt" ? "Documented (/llms.txt)" : "Documented"; tone = "doc"; }
+    else if (cls === "unreachable") { label = "Unreachable"; tone = "na"; }
+    else { label = "Not Exposed"; tone = "none"; }
+    return '<span class="aimcp-pill aimcp-' + tone + '">' + esc(label) + "</span>";
+  }
+  function aimcpSectionHtml(x) {
+    if (!x || !x.status) return "";
+    var st = AIMCP_STATUS[x.status] || AIMCP_STATUS.none_detected;
+    var rows = (x.endpoints || []).map(function (e) {
+      return '<li class="aimcp-row"><code class="aimcp-path">' + esc(e.path) + "</code>" + aimcpPill(e.classification, e.http_status, e.path) +
+        '<span class="aimcp-note">' + esc(e.note || "") + "</span></li>";
+    }).join("");
+    var m = x.mcp_subdomain;
+    if (m) {
+      var dns = m.dns_status === "resolved" ? "DNS resolved" : m.dns_status === "NXDOMAIN" ? "NXDOMAIN" : m.dns_status === "unavailable" ? "DNS unavailable" : "No DNS records";
+      rows += '<li class="aimcp-row"><code class="aimcp-path">' + esc(m.host) + "</code>" + aimcpPill(m.classification, m.http_status, "") +
+        '<span class="aimcp-note">' + esc(dns + (m.http_status != null ? " \u00b7 HTTPS " + m.http_status : "") + ". " + (m.note || "")) + "</span></li>";
+    }
+    var rem = (x.remediation || []).map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("");
+    return '<section class="aimcp-card" aria-label="AI and MCP Endpoint Exposure">' +
+      '<div class="aimcp-head"><h3>AI &amp; MCP Endpoint Exposure</h3><span class="aimcp-pill aimcp-status aimcp-' + st.tone + '">' + esc(st.label) + "</span></div>" +
+      '<p class="aimcp-summary">' + esc(x.summary || "") + "</p>" +
+      '<ul class="aimcp-list">' + rows + "</ul>" +
+      (rem ? '<details class="aimcp-rem"><summary>Remediation guidance</summary><ul>' + rem + "</ul></details>" : "") +
+      '<p class="aimcp-method">Passive check: standard HTTPS discovery paths and passive DNS for mcp.&lt;domain&gt;. No sign-in attempts.</p>' +
+      "</section>";
+  }
+  function aimcpBriefHtml(domains, scopeAll) {
+    var store = state.aimcp || {};
+    var items = domains.map(function (d) { return { domain: d.domain, x: store[d.domain] || null }; });
+    var any = items.some(function (i) { return i.x; });
+    if (!any) return '<p class="bb-muted">AI &amp; MCP Endpoint Exposure appears here after Tool 7 (Passive Exposure Check) runs for this scope in this session.</p>';
+    return items.map(function (i) {
+      var prefix = (scopeAll && domains.length > 1) ? "<strong>" + esc(i.domain) + ":</strong> " : "";
+      if (!i.x) return '<p class="bb-aimcp-line">' + prefix + '<span class="bb-muted">Not checked in this session (run Tool 7).</span></p>';
+      var st = AIMCP_STATUS[i.x.status] || AIMCP_STATUS.none_detected;
+      var eps = (i.x.endpoints || []);
+      var sub = i.x.mcp_subdomain;
+      var openN = eps.filter(function (e) { return e.classification === "open"; }).length + (sub && sub.classification === "open" ? 1 : 0);
+      var authN = eps.filter(function (e) { return e.classification === "auth_gated"; }).length + (sub && sub.classification === "auth_gated" ? 1 : 0);
+      var docN = eps.filter(function (e) { return e.classification === "documented"; }).length + (sub && sub.classification === "documented" ? 1 : 0);
+      return '<p class="bb-aimcp-line">' + prefix + '<span class="aimcp-pill aimcp-' + st.tone + '">' + esc(st.label) + "</span> " + esc(i.x.summary || "") +
+        ' <span class="bb-muted">Open ' + openN + " \u00b7 Auth-gated " + authN + " \u00b7 Documented " + docN + " of " + (eps.length + (sub ? 1 : 0)) + " checked.</span></p>";
+    }).join("");
+  }
+
   function bbBuild() {
     var ov = state.overview || {};
     var primary = bbPrimary();
@@ -1199,6 +1258,7 @@
       html += '<div class="bb-grid-2"><section class="bb-sec"><h3>' + (scopeAll && domains.length > 1 ? "Domain Scores" : "SolWhale Score Breakdown") + "</h3>" + (breakdownHtml || '<p class="bb-muted">Breakdown appears after the first completed passive check.</p>') + "</section>" +
         '<section class="bb-sec"><h3>DDoS Resilience &amp; Origin Exposure</h3>' + ddosHtml + "</section></div>";
       html += '<section class="bb-sec"><h3>External Posture \u2014 Controls in Place &amp; Observations</h3>' + postureHtml + "</section>";
+      html += '<section class="bb-sec bb-aimcp"><h3>AI &amp; MCP Endpoint Exposure</h3>' + aimcpBriefHtml(domains, scopeAll) + "</section>";
       html += '<div class="bb-grid-2"><section class="bb-sec"><h3>Recommended Actions</h3>' + (actions.length ? '<ol class="bb-list">' + actions.slice(0, 5).map(function (a) { return "<li>" + (scopeAll && domains.length > 1 ? "<strong>" + esc(a.domain) + ":</strong> " : "") + esc(a.action) + "</li>"; }).join("") + "</ol>" : '<p class="bb-muted">No recommended actions from the latest passive checks.</p>') + "</section>" +
         '<section class="bb-sec"><h3>Early Leak &amp; Breach Mention Status</h3>' + leakHtml + "</section></div>";
     }
@@ -1213,6 +1273,7 @@
     if (domains.length > 1) domains.forEach(function (d) { t.push("  - " + d.domain + ": " + (d.latest_score != null ? d.latest_score : "\u2014") + " (" + (d.latest_grade || "\u2014") + ")"); });
     if (actions.length) { t.push("Recommended actions:"); actions.slice(0, 5).forEach(function (a, i) { t.push("  " + (i + 1) + ". " + (scopeAll && domains.length > 1 ? a.domain + ": " : "") + a.action); }); }
     if (ddMatch) t.push("DDoS resilience: " + dd.score + "/100 (" + dd.grade + ") for " + dd.domain);
+    domains.forEach(function (d) { var ax = (state.aimcp || {})[d.domain]; if (ax) t.push("AI & MCP Endpoint Exposure (" + d.domain + "): " + ax.summary); });
     if (lk) {
       t.push("Early Leak & Breach Mentions: " + lk.open.length + " open, " + lk.dismissed.length + " dismissed");
       lk.open.slice(0, 4).forEach(function (m) { t.push("  - " + (m.attribution || "Unconfirmed third-party mention") + " \u2014 " + m.title); });
