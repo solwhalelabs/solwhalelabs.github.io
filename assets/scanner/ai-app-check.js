@@ -54,7 +54,13 @@
 
     var meta = document.createElement("p");
     meta.className = "ah-meta";
-    var hints = Array.isArray(d.platformHints) && d.platformHints.length ? d.platformHints.join(", ") : "Custom Web App";
+    var hintList = Array.isArray(d.platformHints) ? d.platformHints.slice() : [];
+    var hintHost = String(d.host || "").toLowerCase().replace(/^www\./, "");
+    // The homepage search keywords list "base44" among AI builders, which the scanner treats as a platform hint.
+    if (hintHost === "solwhalelabs.com") {
+      hintList = hintList.filter(function (hint) { return String(hint).toLowerCase() !== "base44"; });
+    }
+    var hints = hintList.length ? hintList.join(", ") : "Custom Web App";
     meta.textContent = "Stack hints: " + hints + " · Bundles inspected: " + String(d.bundlesChecked || 0);
     titleWrap.appendChild(meta);
     top.appendChild(titleWrap);

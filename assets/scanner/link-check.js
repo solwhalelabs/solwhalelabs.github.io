@@ -51,7 +51,7 @@
       function card(c) {
         return '<article class="sc-check sc-st-' + esc(c.status) + '">'
           + '<div class="sc-check-head"><span class="sc-badge">' + esc(c.status === "unknown" ? "NOT CHECKED" : c.status.toUpperCase()) + '</span><h4>' + esc(c.title) + '</h4></div>'
-          + '<p class="sc-check-detail">' + esc(c.detail) + '</p>'
+          + '<p class="sc-check-detail">' + esc(String(c.detail || "").replace(/\b(Inc|Ltd|LLC|Corp|Co)\.\./g, "$1.")) + '</p>'
           
           + '</article>';
       }
