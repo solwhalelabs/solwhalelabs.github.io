@@ -109,9 +109,20 @@
     box.appendChild(ol);
     out.appendChild(box);
     var actions = el("div", "bc-actions");
-    actions.appendChild(link("Business Team · €79/mo", "https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J", "hv4-btn-white"));
-    actions.appendChild(link("Business Enterprise · €299/mo", "https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I", "hv4-btn-outline"));
-    actions.appendChild(link("Personal Shield · €4.99/mo", "https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F", "hv4-btn-outline"));
+    box.appendChild(el("p", "trial-subhead", "3-day trial · €0 today — cancel anytime before billing."));
+    [
+      ["Start 3-day trial — Team", "79", "https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J", "hv4-btn-white"],
+      ["Start 3-day trial — Enterprise", "299", "https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I", "hv4-btn-outline"],
+      ["Start 3-day trial — Personal Shield", "4.99", "https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F", "hv4-btn-outline"]
+    ].forEach(function (t) {
+      var a = link(t[0] + " — ", t[2], t[3]);
+      var amount = document.createElement("span");
+      amount.setAttribute("data-eur", t[1]);
+      amount.setAttribute("data-eur-suffix", "/mo");
+      amount.textContent = "€" + t[1] + "/mo";
+      a.appendChild(amount);
+      actions.appendChild(a);
+    });
     out.appendChild(actions);
   }
 

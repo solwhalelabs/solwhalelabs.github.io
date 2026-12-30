@@ -32,7 +32,8 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
 <link rel="stylesheet" href="/assets/personal-billing.css?v=20261228personal1">
-<script src="/assets/personal-billing.js?v=20261228personal1" defer></script>
+<script src="/assets/personal-billing.js?v=20261230trial1" defer></script>
+<link rel="stylesheet" href="/assets/trial.css?v=20261230trial1">
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -125,13 +126,15 @@
         <h3>Shield</h3>
         <div class="swp-price pbs-price">€4.99 <small>/ mo</small></div>
         <p class="pbs-local">EUR · billed monthly</p>
+        <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
         <p>Continuous on-device alerts and tracker protection for everyday mobile use.</p>
         <ul class="swp-list">
           <li>Everything in Core</li>
           <li>Continuous permission alerts</li>
           <li>Enhanced tracker protection</li>
         </ul>
-        <a class="swu-btn-secondary pbs-subscribe" href="https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F" data-subscribe="shield">Subscribe to Shield</a>
+        <a class="swu-btn-secondary pbs-subscribe" href="https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F" data-subscribe="shield" aria-label="Start 3-day trial — Shield">Start 3-day trial</a>
+        <p class="trial-note">&euro;0 today, then <span data-eur="4.99" data-eur-suffix="/mo">&euro;4.99/mo</span> unless canceled</p>
       </article>
 
       <article class="swp-card is-featured" data-personal-tier="command">
@@ -139,13 +142,15 @@
         <h3>Command</h3>
         <div class="swp-price pbs-price">€9.99 <small>/ mo</small></div>
         <p class="pbs-local">EUR · billed monthly</p>
+        <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
         <p>Full personal security suite with deeper spyware checks, network alerts, and browser hardening.</p>
         <ul class="swp-list">
           <li>Everything in Shield</li>
           <li>Deep spyware &amp; sideload analysis</li>
           <li>Wi-Fi &amp; network posture alerts</li>
         </ul>
-        <a class="swu-btn-primary pbs-subscribe" href="https://buy.stripe.com/14AaEP4YAdZq8tI0m91wY0G" data-subscribe="command">Subscribe to Command</a>
+        <a class="swu-btn-primary pbs-subscribe" href="https://buy.stripe.com/14AaEP4YAdZq8tI0m91wY0G" data-subscribe="command" aria-label="Start 3-day trial — Command">Start 3-day trial</a>
+        <p class="trial-note">&euro;0 today, then <span data-eur="9.99" data-eur-suffix="/mo">&euro;9.99/mo</span> unless canceled</p>
       </article>
 
       <article class="swp-card" data-personal-tier="apex">
@@ -153,17 +158,19 @@
         <h3>Apex</h3>
         <div class="swp-price pbs-price">€19.99 <small>/ mo</small></div>
         <p class="pbs-local">EUR · billed monthly</p>
+        <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
         <p>Complete personal protection with priority updates, early feature access, and priority support.</p>
         <ul class="swp-list">
           <li>Everything in Command</li>
           <li>Priority personal support</li>
           <li>Early access to new protections</li>
         </ul>
-        <a class="swu-btn-secondary pbs-subscribe" href="https://buy.stripe.com/7sY9ALgHi08A4dsecZ1wY0H" data-subscribe="apex">Subscribe to Apex</a>
+        <a class="swu-btn-secondary pbs-subscribe" href="https://buy.stripe.com/7sY9ALgHi08A4dsecZ1wY0H" data-subscribe="apex" aria-label="Start 3-day trial — Apex">Start 3-day trial</a>
+        <p class="trial-note">&euro;0 today, then <span data-eur="19.99" data-eur-suffix="/mo">&euro;19.99/mo</span> unless canceled</p>
       </article>
     </div>
     <p class="swp-note pbs-manage" id="personal-checkout-status" role="status" aria-live="polite"></p>
-    <p class="swp-note pbs-note">Prices are based in euros (EUR). Stripe Checkout displays your local currency where available. Subscriptions renew monthly until canceled. Use the same email address at checkout and when signing in to SolWhale; you can create your account before or after subscribing. Change plans or cancel anytime from your <a href="/account/">Account</a>.</p>
+    <p class="swp-note pbs-note">Web subscriptions start with a 3-day trial (€0 today). Cancel before the trial ends to avoid being billed. Prices are based in euros (EUR). Stripe Checkout displays your local currency where available. Subscriptions renew monthly until canceled. Use the same email address at checkout and when signing in to SolWhale; you can create your account before or after subscribing. Change plans or cancel anytime from your <a href="/account/">Account</a>.</p>
     <p class="swp-note pbs-note">Prefer to subscribe inside SolWhale Android? Google Play Billing remains available in the app. If you have both a web and a Google Play subscription, your highest active tier applies. Need help? <a href="/contact/">Contact Customer Support</a>.</p>
   </section>
 </main>

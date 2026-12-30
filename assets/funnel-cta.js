@@ -20,9 +20,9 @@
   if (!panel || !results) return;
 
   var TIERS = [
-    { tier: "team", url: "https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J", eur: "79", lead: "Monitor ", tail: " daily \u2014 Business Team" },
-    { tier: "enterprise", url: "https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I", eur: "299", lead: "Monitor up to 25 domains hourly \u2014 Enterprise", tail: "" },
-    { tier: "shield", url: "https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F", eur: "4.99", lead: "Personal Shield", tail: "" }
+    { tier: "team", url: "https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J", eur: "79", lead: "Start 3-day trial for ", tail: " \u2014 Team" },
+    { tier: "enterprise", url: "https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I", eur: "299", lead: "Start 3-day trial \u2014 Enterprise", tail: "" },
+    { tier: "shield", url: "https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F", eur: "4.99", lead: "Start 3-day trial \u2014 Personal Shield", tail: "" }
   ];
 
   function send(payload) {

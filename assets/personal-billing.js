@@ -122,6 +122,11 @@
       if (!local || !PRICES[tier]) return;
       if (currency === "EUR") local.textContent = country && !COUNTRIES[country] ? "Local currency shown at Stripe Checkout where available" : "EUR · billed monthly";
       else local.textContent = format(PRICES[tier][currency], currency) + " " + currency + " / mo";
+      var trialPrice = card.querySelector(".trial-note [data-eur]");
+      if (trialPrice) {
+        trialPrice.textContent = (currency === "EUR" ? "€" + PRICES[tier].EUR.toFixed(2) : format(PRICES[tier][currency], currency)) + "/mo";
+        trialPrice.setAttribute("data-currency", currency);
+      }
     });
   }
   function initPersonal() {
