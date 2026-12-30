@@ -1,4 +1,4 @@
-/* SolWhale Business Workspace — Authenticated 9-Tool Client */
+/* SolWhale Business Workspace — Authenticated 10-Tool Client */
 (function () {
   "use strict";
   var API = "https://api.solwhalelabs.com";
@@ -77,6 +77,7 @@
     if (target === "expiries") loadExpiries();
     if (target === "readiness") loadReadiness();
     if (target === "device-backup") loadBackupMeta();
+    if (target === "leak-monitor") loadLeakMonitor();
     try {
       if (btn.scrollIntoView && window.innerWidth >= 768) btn.scrollIntoView({ block: "nearest", inline: "center" });
     } catch (_) {}
@@ -274,6 +275,7 @@
   function loadOverview() {
     return api("/business/overview", "GET").then(function (ov) {
       state.overview = ov;
+      fillLeakDomains();
       renderDomains(ov);
       updateEmptyBanners();
       if (state.readiness) renderReadiness(state.readiness);
@@ -389,6 +391,188 @@
           try { input.focus({ preventScroll: true }); } catch (_) { input.focus(); }
         }
       });
+    });
+  }
+
+
+  /* ---------- Tool 10: Early Leak & Breach Mention Monitoring ---------- */
+  var leak = { data: null, filter: "open", loading: false };
+
+  function leakDomains() {
+    var ov = state.overview;
+    var seen = {};
+    var out = [];
+    ((ov && ov.domains) || []).forEach(function (d) {
+      if (!seen[d.domain]) { seen[d.domain] = true; out.push(d); }
+    });
+    return out;
+  }
+
+  function fillLeakDomains() {
+    var sel = document.getElementById("bw-leak-domain");
+    if (!sel) return;
+    var list = leakDomains();
+    var prev = sel.value;
+    sel.innerHTML = list.length
+      ? list.map(function (d) { return '<option value="' + esc(d.domain) + '">' + esc(d.domain) + (d.kind === "vendor" ? " (vendor)" : "") + "</option>"; }).join("")
+      : '<option value="">No domains configured</option>';
+    if (prev && list.some(function (d) { return d.domain === prev; })) sel.value = prev;
+    var empty = document.getElementById("bw-leak-empty");
+    if (empty) empty.hidden = !(state.overview && list.length === 0);
+    var form = document.getElementById("bw-leak-form");
+    if (form) form.hidden = !!(state.overview && list.length === 0);
+  }
+
+  function fmtUtc(iso) {
+    if (!iso) return "—";
+    return String(iso).replace("T", " ").replace(/(\.\d+)?Z$/, " UTC");
+  }
+
+  function renderLeakFeeds(feeds, domain) {
+    var box = document.getElementById("bw-leak-feeds");
+    if (!box) return;
+    if (!feeds || !feeds.length) { box.innerHTML = ""; return; }
+    box.innerHTML = '<h4 class="bw-mt-16">Feed Status' + (domain ? " — " + esc(domain) : "") + "</h4>" +
+      '<div class="bw-leak-feed-grid">' + feeds.map(function (f) {
+        var ok = f.status === "ok";
+        var detail = ok ? ((f.matches == null ? 0 : f.matches) + " mention" + (Number(f.matches) === 1 ? "" : "s") + (f.detail ? " · " + f.detail : "")) : (f.detail || "Unavailable (upstream timeout)");
+        return '<div class="bw-leak-feed"><div class="bw-leak-feed-top"><strong>' + esc(f.label || f.source) + "</strong>" +
+          '<span class="bw-pill bw-nowrap ' + (ok ? "bw-pill-ok" : "bw-pill-warn") + '">' + (ok ? "Checked" : "Unavailable") + "</span></div>" +
+          '<span class="bw-leak-feed-detail">' + esc(detail) + "</span></div>";
+      }).join("") + "</div>";
+  }
+
+  function renderLeakList() {
+    var list = document.getElementById("bw-leak-list");
+    if (!list) return;
+    var d = leak.data;
+    var mentions = (d && d.mentions) || [];
+    var open = mentions.filter(function (m) { return m.status === "open"; });
+    var dismissed = mentions.filter(function (m) { return m.status === "dismissed"; });
+    var oc = document.getElementById("bw-leak-open-count");
+    var dc = document.getElementById("bw-leak-dismissed-count");
+    if (oc) oc.textContent = String(open.length);
+    if (dc) dc.textContent = String(dismissed.length);
+    if (!d) { list.innerHTML = '<p class="bw-sub">Loading mention items…</p>'; return; }
+    var rows = leak.filter === "dismissed" ? dismissed : open;
+    if (!rows.length) {
+      var checked = (d.checks || []).length > 0;
+      list.innerHTML = '<div class="bw-leak-none">' + (leak.filter === "dismissed"
+        ? "No dismissed mention items."
+        : (checked ? "No open unconfirmed third-party mentions for your monitored domains." : "No checks yet. Choose a monitored domain and run a leak mention check.")) + "</div>";
+      return;
+    }
+    list.innerHTML = rows.map(function (m) {
+      var ref = m.reference_url ? '<a class="bw-leak-ref" href="' + esc(m.reference_url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(m.reference_url) + "</a>" : "";
+      var action = m.status === "dismissed"
+        ? '<button type="button" class="bw-btn bw-btn-ghost bw-leak-action" data-leak-reopen="' + esc(m.id) + '">Reopen</button>'
+        : '<button type="button" class="bw-btn bw-btn-ghost bw-leak-action" data-leak-dismiss="' + esc(m.id) + '">Mark False Positive / Dismiss</button>';
+      return '<article class="bw-leak-item' + (m.status === "dismissed" ? " is-dismissed" : "") + '">' +
+        '<div class="bw-leak-attr">' + esc(m.attribution) + "</div>" +
+        '<div class="bw-leak-item-top"><h4>' + esc(m.title) + "</h4>" +
+        '<div class="bw-leak-pills"><span class="bw-pill bw-nowrap bw-pill-neutral">' + esc(m.evidence_class || "Claimed") + "</span>" +
+        (m.admiralty_grade ? '<span class="bw-pill bw-nowrap bw-pill-neutral">Grade ' + esc(m.admiralty_grade) + "</span>" : "") +
+        '<span class="bw-pill bw-nowrap ' + (m.status === "dismissed" ? "bw-pill-muted" : "bw-pill-warn") + '">' + (m.status === "dismissed" ? "Dismissed" : "Open") + "</span></div></div>" +
+        '<p class="bw-leak-domain">Domain: <code>' + esc(m.domain) + "</code></p>" +
+        '<p class="bw-leak-summary">' + esc(m.summary) + "</p>" +
+        (ref ? '<p class="bw-leak-refrow">Reference: ' + ref + "</p>" : "") +
+        '<div class="bw-leak-actions">' + action + "</div>" +
+        "</article>";
+    }).join("");
+  }
+
+  function applyLeakState(d) {
+    leak.data = d;
+    var cad = document.getElementById("bw-leak-cadence");
+    if (cad) cad.textContent = d.business_tier === "enterprise" ? "Hourly checks · up to 25 domains" : "Daily checks · up to 5 domains";
+    var exp = document.getElementById("bw-leak-export");
+    if (exp) exp.hidden = !d.export_available;
+    if (d.check && d.check.feeds) renderLeakFeeds(d.check.feeds, d.check.domain);
+    else if (d.feeds && d.feeds.length) {
+      var latest = {};
+      d.feeds.forEach(function (f) { if (!latest[f.domain]) latest[f.domain] = []; latest[f.domain].push(f); });
+      var dom = Object.keys(latest)[0];
+      renderLeakFeeds(latest[dom], dom);
+    }
+    renderLeakList();
+  }
+
+  function loadLeakMonitor() {
+    fillLeakDomains();
+    if (leak.loading) return;
+    leak.loading = true;
+    api("/business/leak-monitor", "GET").then(function (d) {
+      leak.loading = false;
+      applyLeakState(d);
+    }).catch(function (err) {
+      leak.loading = false;
+      setMsg("bw-leak-msg", err.message, true);
+    });
+  }
+
+  function wireLeakMonitor() {
+    document.querySelectorAll("[data-goto-tab]").forEach(function (b) {
+      b.addEventListener("click", function () { activateTab(b.getAttribute("data-goto-tab")); });
+    });
+    var form = document.getElementById("bw-leak-form");
+    if (form) form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var sel = document.getElementById("bw-leak-domain");
+      var dom = sel ? sel.value : "";
+      if (!dom) { setMsg("bw-leak-msg", "Add a domain in Domain Monitor first.", true); return; }
+      var btn = document.getElementById("bw-leak-run");
+      if (btn) btn.disabled = true;
+      setMsg("bw-leak-msg", "Running passive metadata checks across leak and breach mention feeds…", false);
+      api("/business/leak-monitor/check", "POST", { domain: dom }).then(function (d) {
+        if (btn) btn.disabled = false;
+        var c = d.check || {};
+        setMsg("bw-leak-msg", "Check complete for " + dom + ": " + (c.found || 0) + " mention item" + (c.found === 1 ? "" : "s") + " observed, " + (c.new_mentions || 0) + " new.", false);
+        applyLeakState(d);
+      }).catch(function (err) {
+        if (btn) btn.disabled = false;
+        setMsg("bw-leak-msg", err && err.name === "AbortError" ? "The check took too long. Please try again." : err.message, true);
+      });
+    });
+    document.querySelectorAll("[data-leak-filter]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        leak.filter = b.getAttribute("data-leak-filter");
+        document.querySelectorAll("[data-leak-filter]").forEach(function (x) { x.classList.toggle("is-active", x === b); });
+        renderLeakList();
+      });
+    });
+    var list = document.getElementById("bw-leak-list");
+    if (list) list.addEventListener("click", function (e) {
+      var b = e.target.closest ? e.target.closest("[data-leak-dismiss],[data-leak-reopen]") : null;
+      if (!b) return;
+      var dismiss = b.hasAttribute("data-leak-dismiss");
+      var id = b.getAttribute(dismiss ? "data-leak-dismiss" : "data-leak-reopen");
+      b.disabled = true;
+      api("/business/leak-monitor/" + encodeURIComponent(id) + "/" + (dismiss ? "dismiss" : "reopen"), "POST", {}).then(function (d) {
+        if (leak.data && d.mention) {
+          leak.data.mentions = (leak.data.mentions || []).map(function (m) { return m.id === d.mention.id ? d.mention : m; });
+        }
+        setMsg("bw-leak-msg", dismiss ? "Marked as false positive and dismissed." : "Mention item reopened.", false);
+        renderLeakList();
+      }).catch(function (err) {
+        b.disabled = false;
+        setMsg("bw-leak-msg", err.message, true);
+      });
+    });
+    var exp = document.getElementById("bw-leak-export");
+    if (exp) exp.addEventListener("click", function () {
+      var headers = {};
+      if (state.token) headers["Authorization"] = "Bearer " + state.token;
+      fetch(API + "/business/leak-monitor/export", { headers: headers }).then(function (r) {
+        if (!r.ok) throw new Error("Export failed (" + r.status + ")");
+        return r.blob();
+      }).then(function (blob) {
+        var a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "solwhale-leak-monitor-evidence.json";
+        document.body.appendChild(a);
+        a.click();
+        setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+      }).catch(function (err) { setMsg("bw-leak-msg", err.message, true); });
     });
   }
 
@@ -825,6 +1009,7 @@
   document.addEventListener("DOMContentLoaded", function () {
     wireTabs();
     wireActions();
+    wireLeakMonitor();
     removeFloatingTopButtons();
     try {
       new MutationObserver(removeFloatingTopButtons).observe(document.body, { childList: true });

@@ -812,3 +812,79 @@
   .bw-ddos-table.bw-stack td[data-label="Observed IPs"] { grid-template-columns: minmax(0, 1fr); gap: 6px; }
   .bw-ddos-table .bw-ip-box { word-break: normal; overflow-wrap: anywhere; }
 }
+
+/* ---------- Tool 10: Early Leak & Breach Mention Monitoring ---------- */
+.bw-leak-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+.bw-leak-disclaimer {
+  margin: 14px 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-left: 3px solid #22D3EE;
+  border-radius: 12px;
+  background: rgba(34, 211, 238, 0.06);
+  color: var(--bw-text);
+  font-size: 0.88rem;
+  line-height: 1.55;
+}
+.bw-leak-form { align-items: stretch; }
+.bw-leak-form .bw-select { flex: 1 1 240px; min-width: 0; }
+.bw-leak-feed-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; margin-top: 8px; }
+.bw-leak-feed { background: #05070B; border: 1px solid var(--bw-border); border-radius: 12px; padding: 10px 12px; min-width: 0; }
+.bw-leak-feed-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.bw-leak-feed-top strong { font-size: 0.88rem; min-width: 0; overflow-wrap: anywhere; }
+.bw-leak-feed-detail { display: block; margin-top: 6px; color: var(--bw-muted); font-size: 0.8rem; overflow-wrap: anywhere; }
+.bw-leak-listhead { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin: 22px 0 10px; }
+.bw-leak-listhead h3 { margin: 0; }
+.bw-leak-filters { display: flex; gap: 8px; }
+.bw-chip {
+  border: 1px solid var(--bw-border);
+  background: transparent;
+  color: var(--bw-muted);
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bw-chip.is-active { color: #22D3EE; border-color: rgba(34, 211, 238, 0.55); background: rgba(34, 211, 238, 0.08); }
+.bw-leak-list { display: grid; gap: 12px; }
+.bw-leak-none { padding: 16px; border: 1px dashed var(--bw-border); border-radius: 12px; color: var(--bw-muted); font-size: 0.9rem; }
+.bw-leak-item { background: #05070B; border: 1px solid var(--bw-border); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.bw-leak-item.is-dismissed { opacity: 0.72; }
+.bw-leak-attr {
+  display: block;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.78rem;
+  color: #22D3EE;
+  background: rgba(34, 211, 238, 0.07);
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 8px;
+  padding: 6px 9px;
+  margin-bottom: 10px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+.bw-leak-item-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+.bw-leak-item-top h4 { margin: 0; font-size: 0.98rem; overflow-wrap: anywhere; flex: 1 1 260px; }
+.bw-leak-pills { display: flex; gap: 6px; flex-wrap: wrap; }
+.bw-leak-pills .bw-pill { white-space: nowrap; }
+.bw-leak-domain, .bw-leak-summary, .bw-leak-refrow { margin: 8px 0 0; font-size: 0.88rem; line-height: 1.5; overflow-wrap: anywhere; }
+.bw-leak-domain code, .bw-leak-ref {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+.bw-leak-ref { color: #22D3EE; }
+.bw-leak-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+.bw-leak-guidance { margin-top: 22px; }
+.bw-leak-box { background: #05070B; border: 1px solid var(--bw-border); border-radius: 14px; padding: 14px 16px; min-width: 0; }
+.bw-leak-box h4 { margin: 0 0 8px; color: #22D3EE; }
+.bw-leak-box a { color: #22D3EE; overflow-wrap: anywhere; }
+#bw-leak-empty .bw-btn { margin-top: 10px; }
+@media (max-width: 767px) {
+  .bw-leak-form { flex-direction: column; }
+  .bw-leak-form .bw-btn, .bw-leak-form .bw-select, .bw-leak-actions .bw-btn, #bw-leak-empty .bw-btn { width: 100%; }
+  .bw-leak-feed-grid { grid-template-columns: 1fr; }
+  .bw-leak-head .bw-badge { align-self: flex-start; }
+}

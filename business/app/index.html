@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261229ddos2">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261230leak1">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -66,7 +66,7 @@
       <div class="bw-card">
         <h3>Business Team &mdash; <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span></h3>
         <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
-        <p class="bw-sub">Up to 5 domains, daily automated passive monitoring, drift &amp; expiry alerts, and all 9 Business tools.</p>
+        <p class="bw-sub">Up to 5 domains, daily automated passive monitoring, drift &amp; expiry alerts, and all 10 Business tools.</p>
         <a class="bw-btn" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" data-biz-checkout="team" aria-label="Start 3-day trial — Business Team">Start 3-day trial</a>
         <p class="trial-note">&euro;0 today, then <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span> unless canceled</p>
       </div>
@@ -84,7 +84,7 @@
     </div>
   </section>
 
-  <!-- Authenticated 9-tool Business Workspace -->
+  <!-- Authenticated 10-tool Business Workspace -->
   <section id="bw-workspace" hidden>
     <div class="bw-topbar">
       <div>
@@ -117,6 +117,7 @@
         <option value="exposure">7. Exposure Check</option>
         <option value="readiness">8. NIS2 &amp; Insurance</option>
         <option value="ddos">9. DDoS Resilience &amp; Origin Exposure</option>
+        <option value="leak-monitor">10. Leak &amp; Breach Monitor</option>
       </select>
     </div>
 
@@ -130,6 +131,7 @@
       <button type="button" class="bw-tab" data-tab="exposure">7. Exposure Check</button>
       <button type="button" class="bw-tab" data-tab="readiness">8. NIS2 &amp; Insurance</button>
       <button type="button" class="bw-tab" data-tab="ddos">9. DDoS Resilience</button>
+      <button type="button" class="bw-tab" data-tab="leak-monitor">10. Leak &amp; Breach Monitor</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -376,6 +378,66 @@
         <div id="bw-ddos-result"></div>
       </div>
     </div>
+
+    <!-- TAB 10: Early Leak & Breach Mention Monitoring -->
+    <div id="panel-leak-monitor" class="bw-panel">
+      <div class="bw-card">
+        <div class="bw-leak-head">
+          <div>
+            <h2>Early Leak &amp; Breach Mention Monitoring</h2>
+            <p class="bw-sub">Passive monitoring of externally indexed metadata and aggregate domain-level mention counts for the domains in your Business Workspace.</p>
+          </div>
+          <span class="bw-badge bw-pill bw-badge-info" id="bw-leak-cadence">Scheduled checks</span>
+        </div>
+        <div class="bw-leak-disclaimer" role="note" id="bw-leak-disclaimer">Metadata &amp; mention counts only — SolWhale Labs never downloads, views, or stores leaked files, credentials, or personal data. Tracker entries are unconfirmed third-party claims (false positives and recycled listings occur) and are not confirmation of a compromise. Informational early-warning signal only, provided as is without warranty; does not replace your incident response or 24h/72h regulatory notification assessment.</div>
+
+        <div id="bw-leak-empty" class="bw-empty-banner" hidden>
+          <strong>Not Configured</strong>
+          <p>No domains are configured yet. Add a domain in Domain Monitor first, then run a leak mention check.</p>
+          <button type="button" class="bw-btn" data-goto-tab="monitor">Add a domain in Domain Monitor</button>
+        </div>
+
+        <form id="bw-leak-form" class="bw-form-row bw-leak-form no-print">
+          <select id="bw-leak-domain" class="bw-select" aria-label="Monitored domain for leak mention check"></select>
+          <button type="submit" class="bw-btn" id="bw-leak-run">Run Leak Mention Check</button>
+          <button type="button" class="bw-btn bw-btn-ghost" id="bw-leak-export" hidden>Export JSON Evidence</button>
+        </form>
+        <p class="bw-sub no-print">Checks only domains already added to your Business Workspace. Results stay inside this workspace and are never published to the reports pages.</p>
+        <p id="bw-leak-msg" class="bw-msg"></p>
+
+        <div id="bw-leak-feeds" class="bw-leak-feeds" aria-live="polite"></div>
+
+        <div class="bw-leak-listhead">
+          <h3>Mention Items</h3>
+          <div class="bw-leak-filters no-print" role="group" aria-label="Filter mention items">
+            <button type="button" class="bw-chip is-active" data-leak-filter="open">Open <span id="bw-leak-open-count">0</span></button>
+            <button type="button" class="bw-chip" data-leak-filter="dismissed">Dismissed <span id="bw-leak-dismissed-count">0</span></button>
+          </div>
+        </div>
+        <div id="bw-leak-list" class="bw-leak-list"></div>
+
+        <div class="bw-grid-2 bw-leak-guidance">
+          <div class="bw-leak-box">
+            <h4>Containment Checklist</h4>
+            <ol class="bw-list" id="bw-leak-checklist">
+              <li>Check within your team whether any anomalous access, exfiltration, or service disruption occurred before treating this claim as confirmed.</li>
+              <li>Review high-privilege identity logs (SSO, VPN, cloud IAM) and rotate exposed tokens or credentials immediately if an exposure is corroborated.</li>
+              <li>Preserve firewall, EDR, and authentication logs intact for forensic review and legal counsel.</li>
+              <li>Review third-party vendor access and shared SaaS integrations tied to the mentioned domain.</li>
+            </ol>
+          </div>
+          <div class="bw-leak-box">
+            <h4>Regulatory Clock Reminder</h4>
+            <ul class="bw-list" id="bw-leak-clocks">
+              <li><strong>GDPR 72h:</strong> If your team&rsquo;s triage confirms a personal-data breach likely to result in a risk to individuals, EU/UK GDPR Article 33 requires notifying your supervisory authority without undue delay and within 72 hours of becoming aware.</li>
+              <li><strong>NIS2 24h / 72h:</strong> If your organisation is an essential or important entity under EU NIS2, check national CSIRT early-warning obligations (24-hour early warning / 72-hour incident notification).</li>
+              <li>SolWhale Labs never submits regulatory reports on your behalf and does not interfere with your 24h/72h timelines.</li>
+            </ul>
+            <p class="bw-sub">Source-correction or removal inquiries: <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a> or <a href="mailto:legal@solwhalelabs.com">legal@solwhalelabs.com</a>.</p>
+          </div>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -391,6 +453,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261230eur79" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20261230audit1" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261230leak1" defer></script>
 </body>
 </html>
