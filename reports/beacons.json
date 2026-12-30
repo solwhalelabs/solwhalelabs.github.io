@@ -1,5 +1,25 @@
 [
   {
+    "id": "jio-payments-bank-2026-12-30",
+    "org": "Jio Payments Bank",
+    "city": "Mumbai",
+    "country": "India",
+    "lat": 19.076,
+    "lon": 72.8777,
+    "score": 72,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T10:15:44+02:00",
+    "url": "/reports/jio-payments-bank-2026-12-30/",
+    "summary": "Jio Financial Services confirmed on 30 December 2026 that its subsidiary Jio Payments Bank identified a cyber incident on 19 December involving a vendor system used to manage its business correspondent network, and shut that system down within 32 minutes. — DMARC p=reject; SPF -all; DNSSEC and valid RPKI; no CAA.",
+    "domain": "jiopayments.bank.in",
+    "domains": [
+      "jiopayments.bank.in"
+    ],
+    "sector": "Financial Services",
+    "keywords": "jiopayments.bank.in Jio Payments Bank Jio Financial Services India Mumbai banking vendor Jio Financial Services confirmed on 30 December 2026 that its subsidiary Jio Payments Bank identified a cyber incident on 19 December involving a vendor system used to manage its business correspondent network, and shut that system down within 32 minutes."
+  },
+  {
     "id": "taiwan-mydata-2026-12-30",
     "org": "Taiwan Ministry of Digital Affairs (MyData)",
     "city": "Taipei",
