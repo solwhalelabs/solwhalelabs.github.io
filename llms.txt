@@ -1,0 +1,73 @@
+# SolWhale Labs
+
+> SolWhale Labs publishes live cyberattack investigations and builds passive security tools, SolWhale Android and SolWhale Browser to help protect devices, websites and business domains.
+
+SolWhale Labs uses passive, read-only observation of externally accessible information. Investigations separate official statements, attributed third-party claims and observed domain configuration. Corrections and right-of-reply requests: hello@solwhalelabs.com.
+
+## Main pages
+
+- [Home](https://solwhalelabs.com/): SolWhale Labs overview, live investigation map and flagship apps.
+- [Live cyberattack investigations](https://solwhalelabs.com/reports/): index of live investigation dossiers.
+- [Investigation methodology](https://solwhalelabs.com/reports/methodology/): how SolWhale Labs collects passive external telemetry and handles corrections and re-checks.
+- [SolWhale Business](https://solwhalelabs.com/business/): authenticated Business Workspace and continuous passive attack surface monitoring.
+- [SolWhale Personal](https://solwhalelabs.com/personal/): personal security membership for SolWhale Android, SolWhale Browser and personal web checks.
+- [Security tools](https://solwhalelabs.com/tools/): instant passive checks for personal devices and business domains.
+- [About](https://solwhalelabs.com/about/): about SolWhale Labs.
+- [Contact](https://solwhalelabs.com/contact/): customer support, business, legal, press, partnerships and corrections.
+
+## SolWhale Business plans
+
+- Business Team: €79/mo. Up to 5 monitored primary domains, daily automated passive checks, all 12 Business Workspace tools.
+- Business Enterprise: €299/mo. Up to 25 monitored primary domains, hourly automated passive re-checks, multi-domain executive rollups, all 12 Business Workspace tools.
+- Single Full Incident Dossier: €199 one-time purchase.
+- Web subscriptions start with a 3-day trial (€0 today). Cancel before the trial ends to avoid being billed. Prices are in euros (EUR) and billed through Stripe.
+
+## Business Workspace tools
+
+All tools are part of the authenticated Business Workspace at https://solwhalelabs.com/business/.
+
+1. Continuous Attack Surface & Domain Monitor: automated passive checks across DNS, SPF, DMARC, CAA, DNSSEC, TLS, HTTP security headers and Certificate Transparency subdomains, with drift alerts.
+2. Authorized Corporate Device Backup & Export: desktop workstation utility for company-owned unlocked Android devices over USB/ADB, with ownership attestation and local-only storage.
+3. Brand Impersonation & Lookalike Radar: DNS and RDAP lookups across typosquat, combosquat, TLD-swap and homoglyph candidates.
+4. Vendor & Third-Party Risk Scorecard: side-by-side passive comparisons of supplier and vendor domains.
+5. TLS Certificate & Domain Expiry Watchdog: 30-day, 14-day and 7-day countdowns from passive Certificate Transparency and RDAP data.
+6. Corporate Phishing & .eml Header Analyzer: SPF/DKIM/DMARC trace, Received hop inspection and mismatch checks for raw email headers or suspicious URLs.
+7. Company Exposure Check: passive domain-level spoofing exposure, non-production Certificate Transparency hostname checks and security.txt inspection.
+8. Cyber Insurance & NIS2 Readiness Pack: boardroom PDF and structured JSON evidence bundle from Business Workspace telemetry.
+9. DDoS Resilience & Origin Exposure: passive DNS origin exposure checks, CDN/WAF and RPKI edge posture, and availability monitoring.
+10. Early Leak & Breach Mention Monitoring: metadata-only monitoring of ransomware-claim tracker listings, aggregate stealer-log domain counts, code exposure signals, certificate signals and official disclosures. Mentions are labelled as unconfirmed third-party claims.
+11. NIS2 / GDPR / SEC Incident Clock & Breach Response Kit: UTC deadlines, countdowns, containment checklist and notification templates.
+12. Instant DNS & Email Hardening Generator: copy-paste SPF, staged DMARC, MTA-STS, TLS-RPT, CAA, HSTS, starter CSP and security.txt configurations.
+
+## SolWhale Personal plans
+
+- Core: €0/mo starter tier, no payment required.
+- Shield: €4.99/mo.
+- Command: €9.99/mo.
+- Apex: €19.99/mo.
+- Paid web tiers start with a 3-day trial (€0 today). Google Play Billing is also available inside SolWhale Android.
+
+## Apps
+
+- [SolWhale Android](https://solwhalelabs.com/app/): on-device app permissions inspection, stalkerware indicators, tracker blocking and Wi-Fi posture alerts for Android.
+- [SolWhale Browser](https://solwhalelabs.com/browser/): SolWhale Browser for Android with built-in Tor, add-ons, custom homepage, zero tracking and zero server history.
+
+## Web tools
+
+- [Website Scanner](https://solwhalelabs.com/website-scanner/): passive website checks for HTTPS, security headers, SPF and DMARC, plus AI and MCP endpoint exposure.
+- [Attack Surface](https://solwhalelabs.com/attack-surface/): passive Certificate Transparency subdomain discovery, staging and admin hostname highlights, HTTPS and header gaps, and AI and MCP endpoint exposure.
+- [Email Check](https://solwhalelabs.com/email-check/): SPF, DKIM, DMARC and MTA-STS checks.
+- [Breach Check](https://solwhalelabs.com/breach-check/): checks whether an email address or domain appears in openly documented breach records.
+- [Shadow Map](https://solwhalelabs.com/shadow-map/): forgotten hostnames and Certificate Transparency assets tied to a domain.
+- [Lookalike Radar](https://solwhalelabs.com/lookalike-radar/): typosquatting and brand impersonation domains.
+- [AI-Built App Check](https://solwhalelabs.com/ai-app-check/): passive check for Lovable, Bolt, v0, Replit and Base44 apps.
+- [Store Hack Check](https://solwhalelabs.com/store-check/): passive check for WordPress, WooCommerce and Shopify stores.
+- [Crypto Wallet Drainer Check](https://solwhalelabs.com/wallet-check/): read-only check of a Solana, Ethereum or Base wallet address for drainer signs.
+- [Poisoned Package Check](https://solwhalelabs.com/package-check/): typosquatted dependencies, hidden install scripts and hijacked npm packages.
+
+## Optional
+
+- [Sitemap](https://solwhalelabs.com/sitemap.xml)
+- [Privacy](https://solwhalelabs.com/privacy/)
+- [Terms](https://solwhalelabs.com/terms/)
+- [Refunds](https://solwhalelabs.com/refunds/)

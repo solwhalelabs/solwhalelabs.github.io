@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://solwhalelabs.com/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/tools/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/tools/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/guides/</loc><lastmod>2026-12-06</lastmod></url>
   <url><loc>https://solwhalelabs.com/about/</loc><lastmod>2026-12-29</lastmod></url>
-  <url><loc>https://solwhalelabs.com/contact/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://solwhalelabs.com/contact/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/privacy/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/terms/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/refunds/</loc><lastmod>2026-12-29</lastmod></url>
@@ -12,7 +12,7 @@
   <!-- /learn-batch1 -->
   <url>
     <loc>https://solwhalelabs.com/website-scanner/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/breach-check/</loc>
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://solwhalelabs.com/attack-surface/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/shadow-map/</loc>
@@ -112,18 +112,18 @@
   </url>
   <url><loc>https://solwhalelabs.com/reports/citrix-2026-12-29/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/ivanti-itsm-2026-12-29/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/jio-payments-bank-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/jio-payments-bank-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/xchanging-italy-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/mazda-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/dkv-mobility-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/rs-group-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/electroline-cyprus-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/w3c-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/apache-software-foundation-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/taiwan-mydata-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/highmark-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/spanish-tax-agency-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/french-ministry-economy-finance-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/mazda-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/dkv-mobility-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/rs-group-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/electroline-cyprus-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/w3c-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/apache-software-foundation-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/taiwan-mydata-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/highmark-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/spanish-tax-agency-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/french-ministry-economy-finance-2026-12-30/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/advancer-global-2026-12-30/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/jysk-2026-12-29/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/singapore-pools-2026-12-29/</loc><lastmod>2026-12-30</lastmod></url>
@@ -159,9 +159,9 @@
   <url><loc>https://solwhalelabs.com/reports/vodafone-uk-2026-12-28/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/bank-of-cyprus-2026-12-27/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/methodology/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/reports/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://solwhalelabs.com/reports/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/rogers-communications-2026-12-27/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://solwhalelabs.com/reports/coinbase-2026-12-25/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/personal/</loc><lastmod>2026-12-28</lastmod></url>
-  <url><loc>https://solwhalelabs.com/business/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://solwhalelabs.com/personal/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/business/</loc><lastmod>2026-12-31</lastmod></url>
 </urlset>
