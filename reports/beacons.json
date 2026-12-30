@@ -1,5 +1,27 @@
 [
   {
+    "id": "spanish-tax-agency-2026-12-30",
+    "org": "Spanish Tax Agency (Agencia Tributaria)",
+    "city": "Madrid",
+    "country": "Spain",
+    "lat": 40.4168,
+    "lon": -3.7038,
+    "score": 79,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T04:16:00+02:00",
+    "url": "/reports/spanish-tax-agency-2026-12-30/",
+    "summary": "Spain's Agencia Tributaria announced on 29 December 2026 that it detected new unauthorised access on 26 December, exposing taxpayers' names, tax addresses and dates of birth. — DMARC p=reject; SPF -all; DNSSEC on agenciatributaria.gob.es; no CAA.",
+    "domain": "agenciatributaria.es",
+    "domains": [
+      "agenciatributaria.es",
+      "agenciatributaria.gob.es",
+      "aeat.es"
+    ],
+    "sector": "Government and tax administration",
+    "keywords": "agenciatributaria.es agenciatributaria.gob.es aeat.es Spanish Tax Agency Agencia Tributaria AEAT Spain Government tax administration Spain's Agencia Tributaria announced on 29 December 2026 that it detected new unauthorised access on 26 December, exposing taxpayers' names, tax addresses and dates of birth. (Agencia Tributaria)"
+  },
+  {
     "id": "french-ministry-economy-finance-2026-12-30",
     "org": "French Ministry of Economy and Finance (DGFiP)",
     "city": "Paris",
