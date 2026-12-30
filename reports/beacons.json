@@ -1,5 +1,26 @@
 [
   {
+    "id": "french-ministry-economy-finance-2026-12-30",
+    "org": "French Ministry of Economy and Finance (DGFiP)",
+    "city": "Paris",
+    "country": "France",
+    "lat": 48.8462,
+    "lon": 2.3747,
+    "score": 78,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T02:15:00+02:00",
+    "url": "/reports/french-ministry-economy-finance-2026-12-30/",
+    "summary": "The French economy and finance ministries announced on 28 December 2026 that the DGFiP detected data theft from its cadastral map service, involving service accounts and records on properties and their owners. — DMARC p=reject; SPF -all; CAA published; no DNSSEC delegation.",
+    "domain": "economie.gouv.fr",
+    "domains": [
+      "economie.gouv.fr",
+      "impots.gouv.fr"
+    ],
+    "sector": "Government and tax administration",
+    "keywords": "economie.gouv.fr impots.gouv.fr French Ministry of Economy and Finance DGFiP Bercy France cadastre Government tax administration The French economy and finance ministries announced on 28 December 2026 that the DGFiP detected data theft from its cadastral map service, involving service accounts and records on properties and their owners. (DGFiP)"
+  },
+  {
     "id": "advancer-global-2026-12-30",
     "org": "Advancer Global",
     "city": "Singapore",
