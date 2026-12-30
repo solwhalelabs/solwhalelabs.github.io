@@ -1,5 +1,27 @@
 [
   {
+    "id": "dkv-mobility-2026-12-30",
+    "org": "DKV Mobility",
+    "city": "Ratingen",
+    "country": "Germany",
+    "lat": 51.2972,
+    "lon": 6.8494,
+    "score": 77,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T18:16:01+02:00",
+    "url": "/reports/dkv-mobility-2026-12-30/",
+    "summary": "DKV Mobility reported unauthorised access to its DKV Cockpit customer portal through a flaw in an external software component. Company, email and card-account data were apparently accessed; DKV says credentials and payment data are not affected. — DMARC p=reject and SPF -all on three DKV domains; no DNSSEC or CAA.",
+    "domain": "dkv-mobility.com",
+    "domains": [
+      "dkv-mobility.com",
+      "dkv-mobility-group.com",
+      "dkv-euroservice.com"
+    ],
+    "sector": "Fuel cards and mobility services",
+    "keywords": "dkv-mobility.com dkv-mobility-group.com dkv-euroservice.com DKV Mobility DKV Cockpit DKV Euro Service fuel cards fleet management mobility services Germany DKV Mobility reported unauthorised access to its DKV Cockpit customer portal through a flaw in an external software component. Company, email and card-account data were apparently accessed; DKV says credentials and payment data are not affected."
+  },
+  {
     "id": "rs-group-2026-12-30",
     "org": "RS Group plc",
     "city": "London",
