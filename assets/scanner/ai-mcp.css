@@ -19,6 +19,6 @@
 .aimcp-method { margin: 10px 0 0; color: #7F98A1; font-size: 0.78rem; }
 @media (max-width: 640px) {
   .aimcp-card { padding: 14px; }
-  .aimcp-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .aimcp-row { grid-template-columns: minmax(0, 1fr); }
   .aimcp-note { grid-column: 1 / -1; }
 }

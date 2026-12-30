@@ -1210,7 +1210,7 @@ body.bb-modal-open { overflow: hidden; }
 .bb-aimcp .aimcp-pill { font-size: 0.7rem; padding: 2px 8px; }
 @media (max-width: 640px) {
   .aimcp-card { padding: 14px; }
-  .aimcp-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .aimcp-row { grid-template-columns: minmax(0, 1fr); }
   .aimcp-note { grid-column: 1 / -1; }
 }
 @media print {
