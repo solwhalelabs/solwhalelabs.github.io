@@ -40,7 +40,7 @@
   function normalize(raw) {
     var d = String(raw || "").trim().toLowerCase();
     if (!d) return null;
-    d = d.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").replace(/[\/?#].*$/, "").replace(/\.$/, "");
+    d = d.replace(/^[a-z][a-z0-9+.-]*:\/\//, "").replace(/[\/?#].*$/, "").replace(/:\d+$/, "").replace(/\.$/, "");
     if (d.indexOf("@") !== -1 || d.indexOf(":") !== -1) return null;
     if (/^www\./.test(d) && d.split(".").length > 2) d = d.slice(4);
     if (!/^(?=.{4,253}$)(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(d)) return null;
@@ -281,11 +281,35 @@
           setStatus((res.j && res.j.error) || "The map could not be built right now. Try again shortly.", true);
           return;
         }
+        var dns = res.j.dns || {};
+        var noAddr = !(dns.a && dns.a.length) && !(dns.aaaa && dns.aaaa.length);
+        if (noAddr) {
+          var probeCtrl = typeof AbortController === "function" ? new AbortController() : null;
+          var probeTimer = setTimeout(function () { if (probeCtrl) probeCtrl.abort(); }, 8000);
+          return fetch("https://solwhale-site-scanner.solwhalelabs.workers.dev/scan?url=" + encodeURIComponent(res.j.domain || domain), { headers: { Accept: "application/json" }, credentials: "omit", signal: probeCtrl ? probeCtrl.signal : undefined })
+            .then(function (pr) { clearTimeout(probeTimer); return pr; }, function (err) { clearTimeout(probeTimer); throw err; })
+            .then(function (pr) { return pr.json().then(function (pj) { return { ok: pr.ok, j: pj }; }); })
+            .then(function (probe) {
+              if (id !== runId) return;
+              if (!probe.ok && probe.j && /did not resolve/i.test(String(probe.j.error || ""))) {
+                results.hidden = true;
+                setStatus("That domain did not resolve. Check the spelling and try again.", true);
+                return;
+              }
+              setStatus("");
+              show(res.j);
+            })
+            .catch(function () {
+              if (id !== runId) return;
+              setStatus("");
+              show(res.j);
+            });
+        }
         setStatus("");
         show(res.j);
         try { history.replaceState(null, "", "/shadow-map/?domain=" + encodeURIComponent(res.j.domain)); } catch (e) {}
       })
-      .catch(function () { if (id === runId) setStatus("The map could not be built right now. Check your connection and try again.", true); })
+      .catch(function (err) { if (id === runId) setStatus(err && err.name === "AbortError" ? "The map took too long and was stopped. Try again." : "The map could not be built right now. Check your connection and try again.", true); })
       .then(function () { clearTimeout(timer); if (id === runId) go.disabled = false; });
   }
 

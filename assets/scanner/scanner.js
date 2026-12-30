@@ -117,7 +117,11 @@
 
   async function runScan(rawUrl) {
     var clean = (rawUrl || "").trim();
-    if (!clean) { input.focus(); return; }
+    if (!clean) {
+      if (errorEl) { errorEl.textContent = "Enter a website or domain to check."; errorEl.hidden = false; }
+      input.focus();
+      return;
+    }
     if (errorEl) errorEl.hidden = true;
     if (statusEl) { statusEl.textContent = "Running passive checks on " + clean + "..."; statusEl.hidden = false; }
     if (btn) btn.disabled = true;

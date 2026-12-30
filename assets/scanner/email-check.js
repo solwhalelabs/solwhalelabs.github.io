@@ -17,7 +17,12 @@
 
   async function run(domain) {
     var d = (domain || "").trim();
-    if (!d) { input.focus(); return; }
+    if (!d) {
+      if (errEl) { errEl.textContent = "Enter a domain such as example.com."; errEl.hidden = false; }
+      input.focus();
+      return;
+    }
+    d = d.replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split(/[/?#]/)[0].replace(/:\d+$/, "").replace(/\.$/, "");
     if (errEl) errEl.hidden = true;
     if (btn) btn.disabled = true;
     try {
@@ -27,6 +32,19 @@
         if (resEl) resEl.hidden = true;
         if (errEl) { errEl.textContent = data.error || "Check failed."; errEl.hidden = false; }
       } else {
+        var rec = data.records || {};
+        var noMail = !(rec.mx && rec.mx.length) && !rec.spf && !rec.dmarc;
+        if (noMail) {
+          try {
+            var probe = await window.SWLScanFetch("https://solwhale-site-scanner.solwhalelabs.workers.dev/scan?url=" + encodeURIComponent(data.domain || d));
+            var probeData = await probe.json();
+            if (!probe.ok && probeData && /did not resolve/i.test(String(probeData.error || ""))) {
+              if (resEl) resEl.hidden = true;
+              if (errEl) { errEl.textContent = "That domain did not resolve. Check the spelling and try again."; errEl.hidden = false; }
+              return;
+            }
+          } catch (probeErr) {}
+        }
         lastDomain = data.domain;
         if (resEl) resEl.hidden = false;
         if (riskEl) riskEl.textContent = data.domain + " — Spoofing risk: " + data.spoofRisk;

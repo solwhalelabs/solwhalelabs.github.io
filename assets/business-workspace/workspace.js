@@ -119,11 +119,15 @@
     var headers = {};
     if (state.token) headers["Authorization"] = "Bearer " + state.token;
     if (body !== undefined) headers["Content-Type"] = "application/json";
+    var ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 45000) : null;
     return fetch(API + path, {
       method: method || "GET",
       headers: headers,
       body: body !== undefined ? JSON.stringify(body) : undefined,
+      signal: ctrl ? ctrl.signal : undefined,
     }).then(function (r) {
+      if (timer) clearTimeout(timer);
       return r.json().catch(function () { return {}; }).then(function (d) {
         if (!r.ok) {
           var err = new Error((d && d.error) || ("Request failed (" + r.status + ")"));
@@ -132,6 +136,10 @@
         }
         return d;
       });
+    }).catch(function (err) {
+      if (timer) clearTimeout(timer);
+      if (err && err.name === "AbortError") throw new Error("The check took too long and was stopped. Try again.");
+      throw err;
     });
   }
 
@@ -391,7 +399,7 @@
       e.preventDefault();
       var input = document.getElementById("bw-domain-input");
       var domain = input ? input.value.trim() : "";
-      if (!domain) return;
+      if (!domain) { setMsg("bw-domain-msg", "Enter a domain name, for example example.com.", true); return; }
       setMsg("bw-domain-msg", "Running passive DNS, TLS, header, CT, and RDAP scan for " + domain + "…");
       api("/business/domains", "POST", { domain: domain, kind: "primary" }).then(function (d) {
         if (input) input.value = "";
@@ -432,7 +440,7 @@
         api("/business/domains/" + encodeURIComponent(delId), "DELETE").then(function () {
           setMsg("bw-domain-msg", "Domain removed.");
           return loadOverview();
-        }).catch(function (err) { setMsg("bw-domain-msg", err.message, true); });
+        }).catch(function (err) { setMsg("bw-domain-msg", err.message, true); }).finally(function () { btn.disabled = false; });
         return;
       }
       var histId = btn.getAttribute("data-history");
@@ -444,7 +452,7 @@
             box.hidden = false;
             box.innerHTML = "<h3>Historical Score Timeline — " + esc(dname) + "</h3>" + renderTimelineSvg(d.checks || []);
           }
-        }).catch(function () {});
+        }).catch(function (err) { setMsg("bw-domain-msg", (err && err.message) || "Could not load scan history. Try again.", true); });
       }
     });
 
@@ -471,9 +479,13 @@
     });
     if (dlBtn) dlBtn.addEventListener("click", function () {
       setMsg("bw-backup-msg", "Preparing authenticated desktop utility download…");
+      var dlCtrl = typeof AbortController === "function" ? new AbortController() : null;
+      var dlTimer = dlCtrl ? setTimeout(function () { dlCtrl.abort(); }, 45000) : null;
       fetch(API + "/business/device-backup/download", {
         headers: { Authorization: "Bearer " + state.token },
+        signal: dlCtrl ? dlCtrl.signal : undefined,
       }).then(function (r) {
+        if (dlTimer) clearTimeout(dlTimer);
         if (!r.ok) throw new Error("Download failed (" + r.status + ")");
         return r.blob();
       }).then(function (blob) {
@@ -486,7 +498,10 @@
         a.remove();
         setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
         setMsg("bw-backup-msg", "Downloaded solwhale-corporate-device-backup-v1.0.zip. Run locally on your corporate workstation — zero data leaves your machine.");
-      }).catch(function (err) { setMsg("bw-backup-msg", err.message, true); });
+      }).catch(function (err) {
+        if (dlTimer) clearTimeout(dlTimer);
+        setMsg("bw-backup-msg", err && err.name === "AbortError" ? "The download took too long and was stopped. Try again." : err.message, true);
+      });
     });
 
     // Tool #3: Lookalike Radar
@@ -494,7 +509,7 @@
     if (lookForm) lookForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var dom = document.getElementById("bw-lookalike-input").value.trim();
-      if (!dom) return;
+      if (!dom) { setMsg("bw-lookalike-msg", "Enter a brand domain, for example example.com.", true); return; }
       setMsg("bw-lookalike-msg", "Checking typosquat, combosquat, TLD-swap, and homoglyph candidates via live DNS + RDAP…");
       api("/business/lookalike", "POST", { domain: dom }).then(function (d) {
         setMsg("bw-lookalike-msg", "Checked " + d.checked_count + " candidates — " + d.active_count + " active lookalike registrations observed.");
@@ -524,7 +539,7 @@
     if (venForm) venForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var dom = document.getElementById("bw-vendor-input").value.trim();
-      if (!dom) return;
+      if (!dom) { setMsg("bw-vendor-msg", "Enter a vendor domain, for example example.com.", true); return; }
       setMsg("bw-vendor-msg", "Scoring third-party vendor domain " + dom + "…");
       api("/business/vendors/scan", "POST", { domain: dom }).then(function (d) {
         document.getElementById("bw-vendor-input").value = "";
@@ -558,7 +573,7 @@
     if (expForm) expForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var dom = document.getElementById("bw-exposure-input").value.trim();
-      if (!dom) return;
+      if (!dom) { setMsg("bw-exposure-msg", "Enter a domain name, for example example.com.", true); return; }
       setMsg("bw-exposure-msg", "Running passive domain exposure check for " + dom + "…");
       api("/business/exposure/check", "POST", { domain: dom }).then(function (d) {
         setMsg("bw-exposure-msg", "Exposure check complete — SolWhale Score " + d.score + "/100 (" + d.grade + ").");
@@ -623,6 +638,7 @@
     if (ddosForm) ddosForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var dom = document.getElementById("bw-ddos-input").value.trim();
+      if (!dom) { setMsg("bw-ddos-msg", "Enter a domain name, for example example.com.", true); return; }
       setMsg("bw-ddos-msg", "Running passive DNS, edge, and RPKI resilience check...", false);
       api("/business/ddos/check", "POST", { domain: dom }).then(function (d) {
         setMsg("bw-ddos-msg", "", false);

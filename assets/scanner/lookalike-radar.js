@@ -68,7 +68,7 @@
   }
 
   function runCheck(raw) {
-    var val = (raw || "").trim();
+    var val = (raw || "").trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split(/[/?#]/)[0].replace(/:\d+$/, "").replace(/\.$/, "");
     if (!val) {
       errEl.textContent = "Enter a brand domain (e.g. yourcompany.com).";
       errEl.hidden = false;
@@ -89,7 +89,19 @@
           errEl.hidden = false;
           return;
         }
-        render(res.body);
+        var apex = res.body.apex || res.body.domain || val;
+        return window.SWLScanFetch("https://solwhale-site-scanner.solwhalelabs.workers.dev/scan?url=" + encodeURIComponent(apex))
+          .then(function (probe) { return probe.json().then(function (pj) { return { ok: probe.ok, body: pj }; }); })
+          .then(function (probe) {
+            if (!probe.ok && probe.body && /did not resolve/i.test(String(probe.body.error || ""))) {
+              if (resultsEl) resultsEl.hidden = true;
+              errEl.textContent = "That domain did not resolve. Check the spelling and try again.";
+              errEl.hidden = false;
+              return;
+            }
+            render(res.body);
+          })
+          .catch(function () { render(res.body); });
       })
       .catch(function (scanErr) {
         statusEl.hidden = true;

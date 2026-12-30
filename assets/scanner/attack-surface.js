@@ -162,7 +162,7 @@
   }
 
   function runCheck(raw) {
-    var val = (raw || "").trim();
+    var val = (raw || "").trim().replace(/^[a-z][a-z0-9+.-]*:\/\//i, "").split(/[/?#]/)[0].replace(/:\d+$/, "").replace(/\.$/, "");
     if (!val) {
       errEl.textContent = "Enter a company domain you own or are authorised to check.";
       errEl.hidden = false;
