@@ -1,5 +1,27 @@
 [
   {
+    "id": "mazda-2026-12-30",
+    "org": "Mazda Motor Corporation",
+    "city": "Fuchu, Hiroshima",
+    "country": "Japan",
+    "lat": 34.3964,
+    "lon": 132.5054,
+    "score": 70,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-30T22:15:01+02:00",
+    "url": "/reports/mazda-2026-12-30/",
+    "summary": "Mazda reported unauthorised access on 24–25 December 2026 through a system vulnerability. Account information, including names, email addresses, user IDs and passwords, may have leaked in up to 10,831 records; Mazda reset potentially affected passwords. — DMARC p=reject on mazda.com and mazda.co.jp, with mazda.com subdomains and mazda.jp not enforced; no DNSSEC or CAA.",
+    "domain": "mazda.com",
+    "domains": [
+      "mazda.com",
+      "mazda.co.jp",
+      "mazda.jp"
+    ],
+    "sector": "Automotive manufacturing",
+    "keywords": "mazda.com mazda.co.jp mazda.jp newsroom.mazda.com Mazda Mazda Motor Corporation マツダ automotive manufacturing Japan data breach Mazda reported unauthorised access on 24–25 December 2026 through a system vulnerability. Account information, including names, email addresses, user IDs and passwords, may have leaked in up to 10,831 records; Mazda reset potentially affected passwords."
+  },
+  {
     "id": "dkv-mobility-2026-12-30",
     "org": "DKV Mobility",
     "city": "Ratingen",
