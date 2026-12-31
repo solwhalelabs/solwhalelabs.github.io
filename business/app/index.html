@@ -8,7 +8,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>SolWhale Business Workspace — Authenticated Console</title>
-<meta name="description" content="Authenticated 12-tool SolWhale Business Workspace for scheduled passive domain monitoring, lookalike radar, vendor scorecards, expiry watchdog, phishing analysis, NIS2 readiness, and DDoS resilience.">
+<meta name="description" content="Authenticated 14-tool SolWhale Business Workspace for scheduled passive domain monitoring, subprocessor and shadow AI discovery, customer security questionnaire trust packs, lookalike radar, vendor scorecards, NIS2 readiness, and DDoS resilience.">
 <link rel="canonical" href="https://solwhalelabs.com/business/app/">
 <meta name="theme-color" content="#05070B">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261230aimcp2">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261231t14">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -84,7 +84,7 @@
     </div>
   </section>
 
-  <!-- Authenticated 12-tool Business Workspace -->
+  <!-- Authenticated 14-tool Business Workspace -->
   <section id="bw-workspace" hidden>
     <div class="bw-topbar">
       <div>
@@ -121,6 +121,8 @@
         <option value="leak-monitor">10. Leak &amp; Breach Monitor</option>
         <option value="incident-clock">11. Incident Clock &amp; Response Kit</option>
         <option value="hardening">12. DNS &amp; Email Hardening</option>
+        <option value="subprocessors">13. Subprocessor &amp; Shadow AI Radar</option>
+        <option value="trust-pack">14. Security Questionnaire &amp; Trust Pack</option>
       </select>
     </div>
 
@@ -137,6 +139,8 @@
       <button type="button" class="bw-tab" data-tab="leak-monitor">10. Leak &amp; Breach Monitor</button>
       <button type="button" class="bw-tab" data-tab="incident-clock">11. Incident Clock</button>
       <button type="button" class="bw-tab" data-tab="hardening">12. DNS &amp; Email Hardening</button>
+      <button type="button" class="bw-tab" data-tab="subprocessors">13. Subprocessor &amp; AI</button>
+      <button type="button" class="bw-tab" data-tab="trust-pack">14. Trust Pack &amp; Q&amp;A</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -576,6 +580,111 @@
         <p class="bw-sub bw-mt-14">Review every record against your current DNS zone and mail flows before publishing; keep existing SPF includes for any other senders. Informational configuration guidance only, provided as is without warranty.</p>
       </div>
     </div>
+    <!-- Tool 13: SaaS Subprocessor & Shadow AI Discovery -->
+    <div id="panel-subprocessors" class="bw-panel">
+      <div class="bw-card">
+        <span class="bw-badge">Tool #13 &middot; Passive DNS &amp; HTTP</span>
+        <h2>SaaS Subprocessor &amp; Shadow AI Discovery</h2>
+        <p class="bw-sub">Passively maps third-party SaaS vendors, email senders, cloud providers, and AI platforms from DNS TXT domain-claim records, SPF includes, MX, NS, CAA, <code>robots.txt</code> AI crawler rules, and AI/MCP discovery endpoints — ready for GDPR Art. 28 and NIS2 supply-chain registers.</p>
+        <form id="sp-form" class="bw-form" novalidate>
+          <select id="sp-domain-pick" class="bw-select sp-pick" aria-label="Choose monitored domain">
+            <option value="">Choose a monitored domain&hellip;</option>
+          </select>
+          <input id="sp-domain" class="bw-input" type="text" placeholder="Enter domain (e.g. company.com)" autocomplete="off" spellcheck="false" required>
+          <button type="submit" class="bw-btn" id="sp-submit">Discover Stack</button>
+        </form>
+        <p class="bw-msg" id="sp-msg"></p>
+        <div id="sp-results" hidden>
+          <div class="sp-stats" id="sp-stats"></div>
+          <div class="bw-actions sp-actions">
+            <button type="button" class="bw-btn bw-btn-sm" id="sp-dl-csv">Download GDPR Art. 28 CSV</button>
+            <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="sp-dl-json">Download JSON</button>
+            <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="sp-copy-robots">Copy AI Crawler robots.txt Block</button>
+          </div>
+          <div id="sp-flags" class="sp-flags"></div>
+          <h3 class="sp-sec-h">Discovered SaaS Vendors &amp; Subprocessors</h3>
+          <div class="sp-table-wrap">
+            <table class="bw-table sp-table">
+              <thead><tr><th>Vendor</th><th>Category</th><th>GDPR / Supply-Chain Role</th><th>Passive Signal</th><th>Review Note</th></tr></thead>
+              <tbody id="sp-vendors-body"></tbody>
+            </table>
+          </div>
+          <div class="sp-split">
+            <div class="sp-box">
+              <h3>AI Crawler Governance (<code>robots.txt</code>)</h3>
+              <p class="bw-sub" id="sp-robots-meta"></p>
+              <div class="sp-crawler-grid" id="sp-crawlers"></div>
+            </div>
+            <div class="sp-box">
+              <h3>AI &amp; MCP Discovery Surfaces</h3>
+              <div id="sp-aimcp"></div>
+            </div>
+          </div>
+          <p class="bw-sub bw-mt-14" id="sp-disclaimer"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tool 14: Customer Security Questionnaire & Trust Pack Generator -->
+    <div id="panel-trust-pack" class="bw-panel">
+      <div class="bw-card">
+        <span class="bw-badge">Tool #14 &middot; Buyer Proof &amp; SIG Lite / CAIQ / NIS2</span>
+        <h2>Customer Security Questionnaire &amp; Trust Pack</h2>
+        <p class="bw-sub">Answers 25 core enterprise vendor security questions (SIG Lite, CAIQ, NIS2 supply-chain, GDPR Art. 32) using your live SolWhale externally observed posture plus clearly labeled organization self-attestations. Export to Excel/Sheets CSV, JSON, or a branded 1-click Print / Save-as-PDF Customer Trust Brief.</p>
+
+        <div class="ic-form tp-form">
+          <div class="ic-field">
+            <label for="tp-domain">Monitored Domain</label>
+            <select id="tp-domain" class="bw-select"></select>
+          </div>
+          <div class="ic-field">
+            <label for="tp-org">Organization Name</label>
+            <input id="tp-org" class="bw-input" type="text" placeholder="e.g. Acme Ltd" autocomplete="off">
+          </div>
+          <div class="ic-field">
+            <label for="tp-email">Security Contact Email</label>
+            <input id="tp-email" class="bw-input" type="email" placeholder="security@company.com" autocomplete="off">
+          </div>
+          <div class="ic-field">
+            <label for="tp-region">Primary Data Hosting Region</label>
+            <select id="tp-region" class="bw-select">
+              <option value="EU / EEA">EU / EEA</option>
+              <option value="United Kingdom">United Kingdom</option>
+              <option value="United States">United States</option>
+              <option value="Global Multi-Region">Global Multi-Region</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="ic-regimes tp-attest">
+          <legend>Organization Self-Attested Controls (labeled separately from externally observed evidence)</legend>
+          <div class="tp-checks">
+            <label class="tp-check"><input type="checkbox" id="tp-c-enc" checked> <span>Data encrypted at rest (AES-256 or equivalent)</span></label>
+            <label class="tp-check"><input type="checkbox" id="tp-c-mfa" checked> <span>SSO / MFA enforced for workforce accounts</span></label>
+            <label class="tp-check"><input type="checkbox" id="tp-c-irp" checked> <span>Written incident response &amp; breach notification plan</span></label>
+            <label class="tp-check"><input type="checkbox" id="tp-c-patch" checked> <span>Documented vulnerability &amp; patch management SLA</span></label>
+            <label class="tp-check"><input type="checkbox" id="tp-c-train"> <span>Annual workforce security awareness training</span></label>
+          </div>
+        </fieldset>
+
+        <div class="bw-actions tp-actions">
+          <button type="button" class="bw-btn" id="tp-open-brief">Print / Save-as-PDF Trust Brief</button>
+          <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="tp-copy-all">Copy All 25 Answers</button>
+          <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="tp-dl-csv">Download Questionnaire CSV</button>
+          <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="tp-dl-json">Download JSON</button>
+        </div>
+        <p class="bw-msg" id="tp-msg"></p>
+
+        <div class="tp-legend">
+          <span class="tp-tag tp-tag-obs">Externally Observed (SolWhale &middot; UTC)</span>
+          <span class="tp-tag tp-tag-self">Self-Attested (Organization)</span>
+          <span class="bw-sub" id="tp-meta-line"></span>
+        </div>
+
+        <div id="tp-questions" class="tp-questions"></div>
+        <p class="bw-sub bw-mt-14">Externally observed answers reflect passive DNS, TLS, HTTP header, and discovery checks at the recorded UTC timestamp. Self-attested answers reflect selections entered by your organization and are not independently inspected by SolWhale Labs.</p>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -597,6 +706,21 @@
   </div>
 </div>
 
+<!-- Customer Trust Brief modal (Tool 14) -->
+<div id="tp-modal" class="bb-modal" role="dialog" aria-modal="true" aria-labelledby="tp-modal-title" hidden>
+  <div class="bb-dialog">
+    <div class="bb-toolbar no-print">
+      <h2 id="tp-modal-title" class="bb-toolbar-title">Customer Security Trust Brief</h2>
+      <div class="bb-toolbar-controls">
+        <button type="button" class="bw-btn bw-btn-sm" id="tp-modal-print">Print / Save as PDF</button>
+        <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="tp-modal-copy">Copy Summary</button>
+        <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="tp-modal-close" aria-label="Close Customer Trust Brief">Close</button>
+      </div>
+    </div>
+    <div id="tp-modal-body" class="bb-body"></div>
+  </div>
+</div>
+
 <!-- swl:footer:start -->
 <footer class="swu-footer">
   <div class="swu-footer-inner">
@@ -609,6 +733,6 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261230eur79" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20261230aimcp1" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20261231t14" defer></script>
 </body>
 </html>

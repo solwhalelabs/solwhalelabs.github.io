@@ -1,4 +1,4 @@
-/* SolWhale Business Workspace — Authenticated 12-Tool Client */
+/* SolWhale Business Workspace — Authenticated 14-Tool Client */
 (function () {
   "use strict";
   var API = "https://api.solwhalelabs.com";
@@ -7,6 +7,8 @@
   var PORTAL_URL = "https://billing.stripe.com/p/login/6oUdR162E9JabFUb0N1wY00";
 
   var state = {
+    subprocessorsByDomain: {},
+    lastSubprocessor: null,
     token: "",
     overview: null,
     readiness: null,
@@ -80,6 +82,8 @@
     if (target === "leak-monitor") loadLeakMonitor();
     if (target === "hardening") hgFillDomains();
     if (target === "incident-clock") icRenderClocks();
+    if (target === "subprocessors") spFillDomains();
+    if (target === "trust-pack") tpFillDomains();
     try {
       if (btn.scrollIntoView && window.innerWidth >= 768) btn.scrollIntoView({ block: "nearest", inline: "center" });
     } catch (_) {}
@@ -1696,6 +1700,491 @@
     });
   }
 
+
+  /* ===== Tool 13: SaaS Subprocessor & Shadow AI Discovery ===== */
+  function spCsvCell(v) {
+    var s = String(v == null ? "" : v);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function spDownloadBlob(filename, mime, text) {
+    var blob = new Blob([text], { type: mime });
+    var url = URL.createObjectURL(blob);
+    var a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () {
+      try { document.body.removeChild(a); URL.revokeObjectURL(url); } catch (_) {}
+    }, 250);
+  }
+
+  function spFillDomains() {
+    var sel = document.getElementById("sp-domain-pick");
+    var inp = document.getElementById("sp-domain");
+    if (!sel) return;
+    var doms = (state.overview && state.overview.domains) ? state.overview.domains : [];
+    var prev = sel.value;
+    sel.innerHTML = '<option value="">Choose a monitored domain...</option>' +
+      doms.map(function (d) {
+        return '<option value="' + esc(d.domain) + '">' + esc(d.domain) + (d.kind === "vendor" ? " (vendor)" : "") + "</option>";
+      }).join("");
+    if (prev && doms.some(function (d) { return d.domain === prev; })) {
+      sel.value = prev;
+    } else if (doms.length && inp && !inp.value) {
+      sel.value = doms[0].domain;
+      inp.value = doms[0].domain;
+    }
+  }
+
+  function spRender(data) {
+    state.lastSubprocessor = data;
+    if (data && data.domain) state.subprocessorsByDomain[data.domain] = data;
+    var wrap = document.getElementById("sp-results");
+    if (!wrap) return;
+    wrap.hidden = false;
+
+    var robots = data.robots || { blocked_count: 0, total_crawlers: 8, crawlers: [] };
+    var spf = data.spf || { lookup_count: 0, over_limit: false };
+    var stats = document.getElementById("sp-stats");
+    if (stats) {
+      stats.innerHTML =
+        '<div class="sp-stat"><span class="sp-stat-k">Discovered Vendors</span><span class="sp-stat-v is-accent">' + esc(data.vendor_count || 0) + '</span></div>' +
+        '<div class="sp-stat"><span class="sp-stat-k">AI Vendor Signals</span><span class="sp-stat-v' + (data.ai_vendor_count > 0 ? ' is-warn' : '') + '">' + esc(data.ai_vendor_count || 0) + '</span></div>' +
+        '<div class="sp-stat"><span class="sp-stat-k">AI Crawlers Blocked</span><span class="sp-stat-v">' + esc(robots.blocked_count) + '/' + esc(robots.total_crawlers) + '</span></div>' +
+        '<div class="sp-stat"><span class="sp-stat-k">SPF DNS Lookups</span><span class="sp-stat-v' + (spf.over_limit ? ' is-warn' : '') + '">' + esc(spf.lookup_count) + '/10</span></div>';
+    }
+
+    var flagsEl = document.getElementById("sp-flags");
+    if (flagsEl) {
+      var flags = data.risk_flags || [];
+      flagsEl.innerHTML = flags.length
+        ? flags.map(function (f) {
+            var cls = f.severity === "high" ? "is-high" : (f.severity === "medium" ? "is-medium" : "is-notice");
+            return '<div class="sp-flag ' + cls + '"><strong>' + esc(f.title) + '</strong><span>' + esc(f.detail) + '</span></div>';
+          }).join("")
+        : '<div class="sp-flag is-notice"><strong>No elevated Shadow AI or SPF lookup flags observed</strong><span>Continue reviewing subprocessor records quarterly for GDPR Art. 28 and NIS2 supply-chain alignment.</span></div>';
+    }
+
+    var tbody = document.getElementById("sp-vendors-body");
+    if (tbody) {
+      var vendors = data.vendors || [];
+      tbody.innerHTML = vendors.length
+        ? vendors.map(function (v) {
+            var isAi = v.category === "AI & Agentic";
+            return '<tr>' +
+              '<td><strong>' + esc(v.name) + '</strong></td>' +
+              '<td><span class="sp-cat' + (isAi ? ' sp-cat-ai' : '') + '">' + esc(v.category) + '</span></td>' +
+              '<td>' + esc(v.gdpr_role) + '</td>' +
+              '<td><span class="bw-badge">' + esc(v.evidence_type) + '</span> <code>' + esc(v.evidence_value) + '</code></td>' +
+              '<td>' + esc(v.review_note) + '</td>' +
+            '</tr>';
+          }).join("")
+        : '<tr><td colspan="5">No third-party SaaS or subprocessor DNS signals were observed on the apex domain.</td></tr>';
+    }
+
+    var rMeta = document.getElementById("sp-robots-meta");
+    if (rMeta) {
+      rMeta.textContent = robots.fetched
+        ? "Fetched " + robots.url + " (HTTP " + robots.status + "). " + robots.blocked_count + " of " + robots.total_crawlers + " major AI crawlers explicitly disallowed."
+        : "No robots.txt policy observed at " + (robots.url || ("https://" + data.domain + "/robots.txt")) + " (HTTP " + (robots.status || 404) + "). AI crawlers are not restricted.";
+    }
+    var cGrid = document.getElementById("sp-crawlers");
+    if (cGrid) {
+      cGrid.innerHTML = (robots.crawlers || []).map(function (c) {
+        var cls = c.status === "blocked" ? "sp-c-blocked" : (c.status === "partial" ? "sp-c-partial" : "sp-c-unspecified");
+        var lbl = c.status === "blocked" ? "Blocked" : (c.status === "allowed" ? "Allowed" : (c.status === "partial" ? "Partial" : "Unrestricted"));
+        return '<div class="sp-crawler" title="' + esc(c.rule) + '"><span class="sp-crawler-name">' + esc(c.agent) + '</span><span class="sp-c-pill ' + cls + '">' + esc(lbl) + '</span></div>';
+      }).join("");
+    }
+
+    var aimcpEl = document.getElementById("sp-aimcp");
+    if (aimcpEl) {
+      var am = data.ai_mcp;
+      if (am && Array.isArray(am.probes)) {
+        aimcpEl.innerHTML = '<p class="bw-sub">' + esc(am.summary || "Passive AI & MCP discovery check completed.") + '</p>' +
+          '<ul class="aimcp-list">' +
+          am.probes.map(function (p) {
+            var pillCls = p.classification === "open" ? "aimcp-open" : (p.classification === "auth_gated" ? "aimcp-auth" : (p.classification === "documented" ? "aimcp-doc" : "aimcp-none"));
+            return '<li class="aimcp-row"><code class="aimcp-path">' + esc(p.path || p.label) + '</code><span class="aimcp-pill ' + pillCls + '">' + esc(p.label_status || p.classification) + '</span><span class="aimcp-note">' + esc(p.note || "") + '</span></li>';
+          }).join("") + '</ul>';
+      } else {
+        aimcpEl.innerHTML = '<p class="bw-sub">No AI or MCP discovery endpoints observed.</p>';
+      }
+    }
+
+    var disc = document.getElementById("sp-disclaimer");
+    if (disc) disc.textContent = data.disclaimer || "";
+  }
+
+  function wireSubprocessors() {
+    var form = document.getElementById("sp-form");
+    var pick = document.getElementById("sp-domain-pick");
+    var inp = document.getElementById("sp-domain");
+    var msg = document.getElementById("sp-msg");
+    if (!form) return;
+
+    if (pick) {
+      pick.addEventListener("change", function () {
+        if (pick.value && inp) inp.value = pick.value;
+      });
+    }
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var dom = (inp && inp.value || "").trim();
+      if (!dom) { if (msg) msg.textContent = "Enter a domain name to inspect."; return; }
+      var btn = document.getElementById("sp-submit");
+      if (btn) btn.disabled = true;
+      if (msg) msg.textContent = "Running passive DNS, robots.txt, and AI/MCP stack discovery for " + dom + "...";
+      api("/business/subprocessors/discover", "POST", { domain: dom }).then(function (res) {
+        if (msg) msg.textContent = "Discovery completed for " + res.domain + " (" + (res.vendor_count || 0) + " vendors observed).";
+        spRender(res);
+        tpRender();
+      }).catch(function (err) {
+        if (msg) msg.textContent = (err && err.message) ? err.message : "Could not complete discovery.";
+      }).finally(function () {
+        if (btn) btn.disabled = false;
+      });
+    });
+
+    var dlCsv = document.getElementById("sp-dl-csv");
+    if (dlCsv) {
+      dlCsv.addEventListener("click", function () {
+        var d = state.lastSubprocessor;
+        if (!d) return;
+        var rows = [["Domain", "Observed UTC", "Vendor", "Category", "GDPR / Supply-Chain Role", "Signal Type", "Observed Record", "Review Note"]];
+        var ts = new Date((d.checked_at || Math.floor(Date.now() / 1000)) * 1000).toISOString();
+        (d.vendors || []).forEach(function (v) {
+          rows.push([d.domain, ts, v.name, v.category, v.gdpr_role, v.evidence_type, v.evidence_value, v.review_note]);
+        });
+        var csv = rows.map(function (r) { return r.map(spCsvCell).join(","); }).join("\r\n");
+        spDownloadBlob("solwhale-subprocessors-" + d.domain + ".csv", "text/csv;charset=utf-8", csv);
+        if (msg) msg.textContent = "Downloaded GDPR Art. 28 subprocessor CSV for " + d.domain + ".";
+      });
+    }
+
+    var dlJson = document.getElementById("sp-dl-json");
+    if (dlJson) {
+      dlJson.addEventListener("click", function () {
+        var d = state.lastSubprocessor;
+        if (!d) return;
+        spDownloadBlob("solwhale-subprocessors-" + d.domain + ".json", "application/json;charset=utf-8", JSON.stringify(d, null, 2));
+        if (msg) msg.textContent = "Downloaded JSON subprocessor report for " + d.domain + ".";
+      });
+    }
+
+    var copyRobots = document.getElementById("sp-copy-robots");
+    if (copyRobots) {
+      copyRobots.addEventListener("click", function () {
+        var snippet = [
+          "# SolWhale AI Training Crawler Policy (add to /robots.txt)",
+          "User-agent: GPTBot",
+          "Disallow: /",
+          "",
+          "User-agent: ClaudeBot",
+          "Disallow: /",
+          "",
+          "User-agent: Google-Extended",
+          "Disallow: /",
+          "",
+          "User-agent: PerplexityBot",
+          "Disallow: /",
+          "",
+          "User-agent: CCBot",
+          "Disallow: /",
+          "",
+          "User-agent: Bytespider",
+          "Disallow: /"
+        ].join("\n");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(snippet).then(function () {
+            if (msg) msg.textContent = "Copied AI crawler robots.txt block snippet to clipboard.";
+          }).catch(function () {
+            if (msg) msg.textContent = "Could not access clipboard; copy manually from robots.txt guidance.";
+          });
+        }
+      });
+    }
+  }
+
+  /* ===== Tool 14: Customer Security Questionnaire & Trust Pack Generator ===== */
+  function tpGetSelectedDomainRow() {
+    var sel = document.getElementById("tp-domain");
+    var dom = sel ? sel.value : "";
+    var doms = (state.overview && state.overview.domains) ? state.overview.domains : [];
+    return doms.find(function (d) { return d.domain === dom; }) || doms[0] || null;
+  }
+
+  function tpBuildPack() {
+    var row = tpGetSelectedDomainRow();
+    var dom = row ? row.domain : "your-domain.com";
+    var scan = row && row.latest ? row.latest : null;
+    var dns = scan && scan.dns ? scan.dns : {};
+    var hdr = scan && scan.headers ? scan.headers : {};
+    var aimcp = scan && scan.ai_mcp ? scan.ai_mcp : null;
+    var sp = state.subprocessorsByDomain[dom] || null;
+    var vendors = (state.overview && state.overview.domains) ? state.overview.domains.filter(function (d) { return d.kind === "vendor"; }) : [];
+    var cadence = (state.overview && state.overview.business_tier === "enterprise") ? "hourly" : "daily";
+
+    var org = (document.getElementById("tp-org") && document.getElementById("tp-org").value.trim()) || dom;
+    var contact = (document.getElementById("tp-email") && document.getElementById("tp-email").value.trim()) || ("security@" + dom);
+    var region = (document.getElementById("tp-region") && document.getElementById("tp-region").value) || "EU / EEA";
+    var cEnc = !!(document.getElementById("tp-c-enc") && document.getElementById("tp-c-enc").checked);
+    var cMfa = !!(document.getElementById("tp-c-mfa") && document.getElementById("tp-c-mfa").checked);
+    var cIrp = !!(document.getElementById("tp-c-irp") && document.getElementById("tp-c-irp").checked);
+    var cPatch = !!(document.getElementById("tp-c-patch") && document.getElementById("tp-c-patch").checked);
+    var cTrain = !!(document.getElementById("tp-c-train") && document.getElementById("tp-c-train").checked);
+
+    var checkedIso = row && row.last_checked_at
+      ? new Date(Number(row.last_checked_at) * 1000).toISOString().replace(/\.\d{3}Z$/, "Z")
+      : new Date().toISOString().replace(/\.\d{3}Z$/, "Z");
+    var scoreTxt = (row && row.latest_score != null) ? (row.latest_score + "/100 (Grade " + (row.latest_grade || "N/A") + ")") : "Pending initial scan";
+    var obsTag = "Externally Observed (SolWhale · " + checkedIso + ")";
+    var selfTag = "Self-Attested (" + org + ")";
+
+    var dmarcPol = dns.dmarcPolicy || "not observed";
+    var dmarcStrong = dmarcPol === "reject" || dmarcPol === "quarantine";
+    var spfOk = !!(dns.spf || dns.spfRecord);
+    var hstsOk = !!hdr.hsts;
+    var cspOk = !!hdr.csp;
+    var xfoOk = !!(hdr.xfo || hdr.xFrameOptions);
+    var dnssecOk = !!dns.dnssec;
+    var caaOk = !!(dns.caa && dns.caa.length);
+    var tlsDays = row && row.latest_tls_expiry ? Math.floor((Number(row.latest_tls_expiry) - Math.floor(Date.now() / 1000)) / 86400) : null;
+    var domDays = row && row.latest_domain_expiry ? Math.floor((Number(row.latest_domain_expiry) - Math.floor(Date.now() / 1000)) / 86400) : null;
+
+    var groups = [
+      {
+        section: "1. Transport & Web Security",
+        items: [
+          { id: "Q1", question: "Is data in transit encrypted over HTTPS / TLS on the primary web domain?", answer: scan ? ("Yes. HTTPS endpoint for " + dom + " responded over TLS with overall SolWhale posture score " + scoreTxt + ".") : "Run a Domain Monitor scan to populate live TLS observation.", provenance: "observed", source: obsTag },
+          { id: "Q2", question: "Is HTTP Strict Transport Security (HSTS) enabled to prevent protocol downgrade?", answer: hstsOk ? "Yes. Strict-Transport-Security header is present on HTTPS responses." : "Not currently observed on the apex HTTPS response; HSTS configuration is available in Tool #12.", provenance: "observed", source: obsTag },
+          { id: "Q3", question: "Is a Content Security Policy (CSP) header deployed to mitigate XSS and script injection?", answer: cspOk ? "Yes. Content-Security-Policy header is actively served on HTTPS responses." : "No Content-Security-Policy header was observed; starter CSP headers can be generated in Tool #12.", provenance: "observed", source: obsTag },
+          { id: "Q4", question: "Are clickjacking and MIME-sniffing protections configured?", answer: xfoOk ? "Yes. Frame-ancestors / X-Frame-Options protection is observed on HTTP responses." : "Standard frame protection header was not observed on the primary response.", provenance: "observed", source: obsTag },
+          { id: "Q5", question: "Are TLS certificates actively monitored for expiration?", answer: tlsDays != null ? ("Yes. Current TLS certificate has " + tlsDays + " days remaining and is tracked continuously on a " + cadence + " schedule via Expiry Watchdog.") : ("Yes. Automated " + cadence + " TLS certificate expiry monitoring is enabled in the SolWhale Business Workspace."), provenance: "observed", source: obsTag }
+        ]
+      },
+      {
+        section: "2. Email & Brand Protection",
+        items: [
+          { id: "Q6", question: "Does the domain publish an SPF record restricting authorized mail senders?", answer: spfOk ? "Yes. A valid v=spf1 DNS record is published for " + dom + "." : "No SPF TXT record was observed on " + dom + ".", provenance: "observed", source: obsTag },
+          { id: "Q7", question: "Is DMARC enforced (p=quarantine or p=reject) to block domain spoofing and BEC?", answer: dmarcStrong ? ("Yes. DMARC is enforced with policy p=" + dmarcPol + " on _dmarc." + dom + ".") : ("DMARC policy is currently '" + dmarcPol + "'. Staged rollout to p=reject is generated in Tool #12."), provenance: "observed", source: obsTag },
+          { id: "Q8", question: "Is MTA-STS or TLS transport policy configured for inbound email?", answer: dns.mtaSts ? "Yes. _mta-sts DNS policy record is published." : "No _mta-sts record was observed; ready-to-publish MTA-STS templates are available in Tool #12.", provenance: "observed", source: obsTag },
+          { id: "Q9", question: "Does the organization monitor for lookalike / typosquat phishing domains?", answer: "Yes. " + org + " has active access to SolWhale Lookalike Radar (Tool #3) to detect registered lookalike domains and MX-enabled impersonation risks.", provenance: "observed", source: obsTag },
+          { id: "Q10", question: "Is there a process for inspecting suspicious inbound emails and headers?", answer: "Yes. Security contacts (" + contact + ") use SolWhale Phishing & .eml Header Analyzer (Tool #6) for authentication, reply-to mismatch, and link inspection.", provenance: "observed", source: obsTag }
+        ]
+      },
+      {
+        section: "3. DNS, Infrastructure & Resilience",
+        items: [
+          { id: "Q11", question: "Is DNSSEC enabled to protect DNS resolution against cache poisoning?", answer: dnssecOk ? "Yes. DNSSEC Authenticated Data (AD) validation succeeded for " + dom + "." : "DNSSEC AD flag was not observed on " + dom + ".", provenance: "observed", source: obsTag },
+          { id: "Q12", question: "Are DNS CAA records configured to restrict which Certificate Authorities may issue certificates?", answer: caaOk ? ("Yes. CAA records are published restricting issuance (" + dns.caa.slice(0, 3).join(", ") + ").") : "No CAA record was observed on " + dom + ".", provenance: "observed", source: obsTag },
+          { id: "Q13", question: "Are edge DDoS resilience and origin exposure posture reviewed?", answer: "Yes. External edge/WAF protection and origin exposure checks are performed passively via SolWhale DDoS Resilience (Tool #9).", provenance: "observed", source: obsTag },
+          { id: "Q14", question: "Is external attack surface posture monitored continuously for configuration drift?", answer: "Yes. " + dom + " is enrolled in automated " + cadence + " passive posture monitoring with drift alerting in the SolWhale Business Workspace.", provenance: "observed", source: obsTag },
+          { id: "Q15", question: "Is domain registration renewal tracked to prevent accidental expiration or hijacking?", answer: domDays != null ? ("Yes. Domain registration has " + domDays + " days remaining and is monitored via Expiry Watchdog.") : "Yes. Domain registration expiry is monitored passively via RDAP in Expiry Watchdog.", provenance: "observed", source: obsTag }
+        ]
+      },
+      {
+        section: "4. AI, MCP & Subprocessor Governance",
+        items: [
+          { id: "Q16", question: "Are internet-facing AI and Model Context Protocol (MCP) endpoints inventoried and access-controlled?", answer: aimcp ? (aimcp.open_count > 0 ? (aimcp.open_count + " open AI/MCP discovery endpoint(s) observed on " + dom + "; under review for authentication gating.") : ("Yes. Passive AI & MCP discovery check on " + dom + " observed 0 unauthenticated open MCP endpoints.")) : "Passive AI & MCP endpoint exposure checks are integrated into Domain Monitor and Tool #13.", provenance: "observed", source: obsTag },
+          { id: "Q17", question: "Does the organization maintain a GDPR Art. 28 / NIS2 third-party subprocessor inventory?", answer: sp ? ("Yes. Passive stack discovery for " + dom + " identified " + sp.vendor_count + " DNS/mail/cloud subprocessor signal(s), exportable as a GDPR Art. 28 CSV register.") : ("Yes. Tool #13 (Subprocessor & Shadow AI Radar) passively maps DNS, SPF, MX, NS, and CAA subprocessor signals for " + dom + ". Run Tool #13 to populate exact count here."), provenance: "observed", source: obsTag },
+          { id: "Q18", question: "Are Shadow AI vendor domain claims monitored?", answer: sp ? (sp.ai_vendor_count > 0 ? (sp.ai_vendor_count + " AI vendor domain-claim TXT signal(s) observed on " + dom + " and flagged for DPA governance review.") : ("0 third-party AI vendor domain-claim TXT records observed on " + dom + ".")) : "Passive DNS TXT monitoring for AI vendor domain-claim records is active via Tool #13.", provenance: "observed", source: obsTag },
+          { id: "Q19", question: "Is an AI crawler governance policy published in robots.txt?", answer: sp && sp.robots ? (sp.robots.blocked_count + " of " + sp.robots.total_crawlers + " major AI crawlers (GPTBot, ClaudeBot, Google-Extended, PerplexityBot, CCBot) are explicitly disallowed in robots.txt.") : "AI crawler governance can be inspected and generated in Tool #13.", provenance: "observed", source: obsTag },
+          { id: "Q20", question: "Is third-party vendor external security posture tracked for supply-chain risk?", answer: vendors.length ? ("Yes. " + vendors.length + " third-party vendor domain(s) are currently scored passively in SolWhale Vendor Scorecard (Tool #4).") : "Vendor Scorecard (Tool #4) is available in the workspace to passively score key suppliers.", provenance: "observed", source: obsTag }
+        ]
+      },
+      {
+        section: "5. Incident, Leak & Regulatory Readiness",
+        items: [
+          { id: "Q21", question: "Does the organization monitor external threat feeds for early leak or ransomware mentions?", answer: "Yes. Early Leak & Breach Mention Monitoring (Tool #10) tracks metadata-only feeds (Ransomware.live, Cavalier summary counts, CT logs, CISA KEV, SEC 8-K) on a " + cadence + " cadence.", provenance: "observed", source: obsTag },
+          { id: "Q22", question: "Are NIS2 (24h/72h), EU/UK GDPR (72h), and SEC 8-K notification timelines supported?", answer: cIrp ? ("Yes. " + org + " maintains a written incident response plan supported by SolWhale Incident Clock & Response Kit (Tool #11). Security contact: " + contact + ".") : ("SolWhale Incident Clock & Response Kit (Tool #11) is available; formal written plan self-attestation is not currently checked. Security contact: " + contact + "."), provenance: "self", source: selfTag },
+          { id: "Q23", question: "Where is customer data primarily hosted, and is data encrypted at rest?", answer: "Primary hosting region: " + region + ". Encryption at rest (AES-256 or equivalent): " + (cEnc ? "Yes (self-attested)." : "Not currently self-attested."), provenance: "self", source: selfTag },
+          { id: "Q24", question: "Is SSO / Multi-Factor Authentication (MFA) enforced for workforce accounts?", answer: cMfa ? ("Yes. " + org + " self-attests that SSO/MFA is enforced for workforce access.") : "Not currently self-attested.", provenance: "self", source: selfTag },
+          { id: "Q25", question: "Are vulnerability patching SLAs and workforce security awareness training in place?", answer: "Vulnerability patching SLA: " + (cPatch ? "Yes (self-attested)." : "Not self-attested.") + " Annual workforce security training: " + (cTrain ? "Yes (self-attested)." : "Not self-attested."), provenance: "self", source: selfTag }
+        ]
+      }
+    ];
+
+    return {
+      generated_at_utc: new Date().toISOString().replace(/\.\d{3}Z$/, "Z"),
+      organization: org,
+      domain: dom,
+      security_contact: contact,
+      data_region: region,
+      solwhale_score: scoreTxt,
+      observed_utc: checkedIso,
+      groups: groups
+    };
+  }
+
+  function tpFillDomains() {
+    var sel = document.getElementById("tp-domain");
+    if (!sel) return;
+    var doms = (state.overview && state.overview.domains) ? state.overview.domains.filter(function (d) { return d.kind === "primary"; }) : [];
+    var all = doms.length ? doms : ((state.overview && state.overview.domains) || []);
+    var prev = sel.value;
+    sel.innerHTML = all.length
+      ? all.map(function (d) { return '<option value="' + esc(d.domain) + '">' + esc(d.domain) + "</option>"; }).join("")
+      : '<option value="example.com">Add a domain in Tool #1 first</option>';
+    if (prev && all.some(function (d) { return d.domain === prev; })) sel.value = prev;
+    var row = tpGetSelectedDomainRow();
+    var orgInp = document.getElementById("tp-org");
+    var emailInp = document.getElementById("tp-email");
+    if (row) {
+      if (orgInp && !orgInp.value) orgInp.value = row.domain;
+      if (emailInp && !emailInp.value) emailInp.value = "security@" + row.domain;
+    }
+    tpRender();
+  }
+
+  function tpRender() {
+    var container = document.getElementById("tp-questions");
+    if (!container) return;
+    var pack = tpBuildPack();
+    var meta = document.getElementById("tp-meta-line");
+    if (meta) {
+      meta.textContent = "Domain: " + pack.domain + " · SolWhale Score: " + pack.solwhale_score + " · Observed: " + pack.observed_utc;
+    }
+    container.innerHTML = pack.groups.map(function (g) {
+      return '<div class="tp-group"><h3>' + esc(g.section) + '</h3><div class="tp-q-list">' +
+        g.items.map(function (q) {
+          var tagCls = q.provenance === "observed" ? "tp-tag-obs" : "tp-tag-self";
+          var tagTxt = q.provenance === "observed" ? "Externally Observed" : "Self-Attested";
+          return '<div class="tp-q-item">' +
+            '<div class="tp-q-head"><span class="tp-q-title">' + esc(q.id + ". " + q.question) + '</span><span class="tp-tag ' + tagCls + '">' + esc(tagTxt) + '</span></div>' +
+            '<p class="tp-q-ans">' + esc(q.answer) + '</p>' +
+            '<p class="tp-q-ev">Source: ' + esc(q.source) + '</p>' +
+          '</div>';
+        }).join("") + '</div></div>';
+    }).join("");
+  }
+
+  function tpRenderBriefModal() {
+    var pack = tpBuildPack();
+    var body = document.getElementById("tp-modal-body");
+    if (!body) return;
+    var rowsHtml = pack.groups.map(function (g) {
+      return '<section class="bb-sec"><h3>' + esc(g.section) + '</h3><table class="bb-table"><thead><tr><th>ID</th><th>Control Question</th><th>Response</th><th>Provenance</th></tr></thead><tbody>' +
+        g.items.map(function (q) {
+          return '<tr><td><strong>' + esc(q.id) + '</strong></td><td>' + esc(q.question) + '</td><td>' + esc(q.answer) + '</td><td>' + esc(q.provenance === "observed" ? "Externally Observed" : "Self-Attested") + '</td></tr>';
+        }).join("") + '</tbody></table></section>';
+    }).join("");
+
+    body.innerHTML =
+      '<article class="bb-doc">' +
+        '<div class="bb-doc-top">' +
+          '<div><span class="bw-badge">SolWhale Business &middot; Customer Security Trust Brief</span>' +
+          '<h2 style="margin:8px 0 4px">' + esc(pack.organization) + ' &mdash; Security Posture &amp; Questionnaire Pack</h2>' +
+          '<p class="bw-sub" style="margin:0">Domain: <strong>' + esc(pack.domain) + '</strong> &middot; Security Contact: <strong>' + esc(pack.security_contact) + '</strong> &middot; Region: <strong>' + esc(pack.data_region) + '</strong></p></div>' +
+          '<div class="bb-score-box"><span class="sp-stat-k">SolWhale Score</span><strong style="font-size:1.15rem">' + esc(pack.solwhale_score) + '</strong><span class="bw-sub" style="display:block;font-size:0.72rem">Generated ' + esc(pack.generated_at_utc) + '</span></div>' +
+        '</div>' +
+        rowsHtml +
+        '<p class="bb-disclaimer" style="margin-top:12px">Externally observed items reflect passive DNS, TLS, HTTP header, and discovery metadata collected by SolWhale Labs at ' + esc(pack.observed_utc) + '. Self-attested items reflect statements provided by ' + esc(pack.organization) + ' and are not independently inspected by SolWhale Labs. Informational summary only.</p>' +
+      '</article>';
+  }
+
+  function wireTrustPack() {
+    var msg = document.getElementById("tp-msg");
+    ["tp-domain", "tp-org", "tp-email", "tp-region", "tp-c-enc", "tp-c-mfa", "tp-c-irp", "tp-c-patch", "tp-c-train"].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.addEventListener("change", tpRender);
+      if (el.tagName === "INPUT" && (el.type === "text" || el.type === "email")) {
+        el.addEventListener("input", tpRender);
+      }
+    });
+
+    var copyBtn = document.getElementById("tp-copy-all");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var pack = tpBuildPack();
+        var lines = [
+          "CUSTOMER SECURITY QUESTIONNAIRE & TRUST PACK — " + pack.organization + " (" + pack.domain + ")",
+          "SolWhale Score: " + pack.solwhale_score + " | Observed UTC: " + pack.observed_utc + " | Contact: " + pack.security_contact,
+          ""
+        ];
+        pack.groups.forEach(function (g) {
+          lines.push("=== " + g.section + " ===");
+          g.items.forEach(function (q) {
+            lines.push(q.id + ". " + q.question);
+            lines.push("Answer: " + q.answer + " [" + q.source + "]");
+            lines.push("");
+          });
+        });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(lines.join("\n")).then(function () {
+            if (msg) msg.textContent = "Copied all 25 security questionnaire answers to clipboard.";
+          }).catch(function () {
+            if (msg) msg.textContent = "Could not access clipboard; use CSV or JSON download.";
+          });
+        }
+      });
+    }
+
+    var csvBtn = document.getElementById("tp-dl-csv");
+    if (csvBtn) {
+      csvBtn.addEventListener("click", function () {
+        var pack = tpBuildPack();
+        var rows = [["ID", "Section", "Question", "Answer", "Provenance", "Source / Timestamp"]];
+        pack.groups.forEach(function (g) {
+          g.items.forEach(function (q) {
+            rows.push([q.id, g.section, q.question, q.answer, q.provenance === "observed" ? "Externally Observed" : "Self-Attested", q.source]);
+          });
+        });
+        var csv = rows.map(function (r) { return r.map(spCsvCell).join(","); }).join("\r\n");
+        spDownloadBlob("solwhale-security-questionnaire-" + pack.domain + ".csv", "text/csv;charset=utf-8", csv);
+        if (msg) msg.textContent = "Downloaded 25-question Excel/Sheets CSV for " + pack.domain + ".";
+      });
+    }
+
+    var jsonBtn = document.getElementById("tp-dl-json");
+    if (jsonBtn) {
+      jsonBtn.addEventListener("click", function () {
+        var pack = tpBuildPack();
+        spDownloadBlob("solwhale-trust-pack-" + pack.domain + ".json", "application/json;charset=utf-8", JSON.stringify(pack, null, 2));
+        if (msg) msg.textContent = "Downloaded JSON Trust Pack for " + pack.domain + ".";
+      });
+    }
+
+    var modal = document.getElementById("tp-modal");
+    var openBtn = document.getElementById("tp-open-brief");
+    var closeBtn = document.getElementById("tp-modal-close");
+    var printBtn = document.getElementById("tp-modal-print");
+    var copyModalBtn = document.getElementById("tp-modal-copy");
+
+    function closeTpModal() {
+      if (modal) modal.hidden = true;
+      document.body.classList.remove("tp-print-brief");
+    }
+
+    if (openBtn && modal) {
+      openBtn.addEventListener("click", function () {
+        tpRenderBriefModal();
+        modal.hidden = false;
+      });
+    }
+    if (closeBtn) closeBtn.addEventListener("click", closeTpModal);
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeTpModal();
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        document.body.classList.add("tp-print-brief");
+        window.print();
+        setTimeout(function () { document.body.classList.remove("tp-print-brief"); }, 600);
+      });
+    }
+    if (copyModalBtn && copyBtn) {
+      copyModalBtn.addEventListener("click", function () { copyBtn.click(); });
+    }
+  }
+
   function bootstrap() {
     state.token = readToken();
     if (!state.token) {
@@ -1723,6 +2212,8 @@
     wireBoardBrief();
     wireIncidentClock();
     wireHardening();
+    wireSubprocessors();
+    wireTrustPack();
     removeFloatingTopButtons();
     try {
       new MutationObserver(removeFloatingTopButtons).observe(document.body, { childList: true });
