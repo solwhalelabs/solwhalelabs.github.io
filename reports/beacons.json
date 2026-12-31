@@ -1,5 +1,45 @@
 [
   {
+    "id": "ns-2026-12-31",
+    "org": "NS (Nederlandse Spoorwegen)",
+    "city": "Utrecht",
+    "country": "Netherlands",
+    "lat": 52.0907,
+    "lon": 5.1214,
+    "score": 83,
+    "grade": "B",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T12:13:20+02:00",
+    "url": "/reports/ns-2026-12-31/",
+    "summary": "NS announced on 30 December 2026 that hackers viewed data of tens of thousands of job applicants and interested people at recruitment supplier Ubeeo. NS said it disconnected its systems from Ubeeo. — DNSSEC, DMARC p=reject and HSTS; no CAA or MTA-STS.",
+    "domain": "ns.nl",
+    "domains": [
+      "ns.nl"
+    ],
+    "sector": "Rail transport",
+    "keywords": "NS Nederlandse Spoorwegen Dutch Railways ns.nl Ubeeo Netherlands data breach supply chain recruitment phishing NS announced on 30 December 2026 that hackers viewed data of tens of thousands of job applicants and interested people at recruitment supplier Ubeeo. NS said it disconnected its systems from Ubeeo. (Nederlandse Spoorwegen)"
+  },
+  {
+    "id": "rfef-2026-12-31",
+    "org": "Real Federación Española de Fútbol (RFEF)",
+    "city": "Las Rozas de Madrid",
+    "country": "Spain",
+    "lat": 40.4928,
+    "lon": -3.8738,
+    "score": 57,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T12:13:20+02:00",
+    "url": "/reports/rfef-2026-12-31/",
+    "summary": "RFEF announced on 30 December 2026 that it notified the Spanish data protection authority of a cyberattack affecting Fénix, its licence-management system. It warned of temporary limitations and progressive restoration. — Cloudflare DNS and delivery; DMARC p=none; no DNSSEC, CAA or HSTS.",
+    "domain": "rfef.es",
+    "domains": [
+      "rfef.es"
+    ],
+    "sector": "Sports federation",
+    "keywords": "RFEF Real Federación Española de Fútbol Spanish Football Federation rfef.es Fénix Spain cyberattack AEPD licences football RFEF announced on 30 December 2026 that it notified the Spanish data protection authority of a cyberattack affecting Fénix, its licence-management system. It warned of temporary limitations and progressive restoration. (RFEF)"
+  },
+  {
     "id": "37signals-2026-12-31",
     "org": "37signals",
     "city": "Chicago",
