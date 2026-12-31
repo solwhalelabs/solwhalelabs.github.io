@@ -25,7 +25,10 @@
   var FALLBACK_API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/shadow-map?domain=";
 
   function withFallback(data) {
-    if (data.ctStatus !== "unavailable") return Promise.resolve(data);
+    // crt.sh can return an empty successful response even when other sources know
+    // hostnames for this domain. Verify empty results before showing a clean pass.
+    var emptyPrimary = data.ctStatus === "ok" && Array.isArray(data.subdomains) && data.subdomains.length === 0;
+    if (data.ctStatus !== "unavailable" && !emptyPrimary) return Promise.resolve(data);
     var apex = String(data.apex || data.domain || "").toLowerCase();
     if (!apex) return Promise.resolve(data);
     var ctrl = typeof AbortController === "function" ? new AbortController() : null;
@@ -78,7 +81,8 @@
             category: c.category,
             status: flagged.length ? "warn" : "pass",
             title: subs.length + " hostname" + (subs.length === 1 ? "" : "s") + " found by the fallback lookup",
-            detail: "The primary Certificate Transparency service was unavailable. These hostnames were discovered through the fallback certificate records and passive DNS lookup. " +
+            detail: (emptyPrimary ? "The primary Certificate Transparency service returned no hostnames. " : "The primary Certificate Transparency service was unavailable. ") +
+              "These hostnames were discovered through the fallback certificate records and passive DNS lookup. " +
               (flagged.length ? flagged.length + " non-production, mail, or admin hostname" + (flagged.length === 1 ? "" : "s") + " spotted: " + flagged.slice(0, 5).join(", ") + "." : "No obvious staging, dev, or admin hostnames spotted."),
             fixHint: "Retire unused staging, dev or admin hostnames and restrict access to administrative services."
           };

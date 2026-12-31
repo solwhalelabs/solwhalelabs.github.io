@@ -84,7 +84,69 @@
     parent.appendChild(box);
   }
 
+  function adjustWalletResults(original) {
+    // Correct known overstatements without hiding other findings or unknown owners.
+    if (!original || !Array.isArray(original.checks)) return original;
+    var d = Object.assign({}, original);
+    var summary = Object.assign({}, original.summary || {});
+    var flagged = Array.isArray(original.flagged) ? original.flagged.slice() : [];
+    var flaggedCount = Number(original.flaggedCount || 0);
+    var changed = false;
+    function findFlag(type) {
+      return flagged.find(function (f) { return f && f.type === type; });
+    }
+    d.checks = original.checks.map(function (c) {
+      if (!c || c.severity !== "critical") return c;
+      if (d.chain === "solana" && c.id === "account-owner") {
+        var owner = findFlag("account_owner_reassigned");
+        var program = owner && owner.ownerProgram;
+        if (program !== "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA" &&
+            program !== "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb") return c;
+        flagged = flagged.filter(function (f) { return f !== owner; });
+        flaggedCount = Math.max(0, flaggedCount - 1);
+        summary.critical = Math.max(0, Number(summary.critical || 0) - 1);
+        summary.ok = Number(summary.ok || 0) + 1;
+        changed = true;
+        return {
+          id: c.id,
+          severity: "ok",
+          title: "Address belongs to a standard Solana token program",
+          detail: "This address is owned by the standard " + (program === "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb" ? "Token-2022" : "SPL Token") +
+            " program (" + program + "). Token mints and token accounts normally use this program. This address is not a plain SOL wallet.",
+          action: "If you expected a personal wallet, check the address you entered and review any separate token delegate or close authority findings below."
+        };
+      }
+      if ((d.chain === "ethereum" || d.chain === "base") && c.id === "eip7702") {
+        var del = findFlag("eip7702_delegation");
+        var delegate = del && del.delegate;
+        if (typeof delegate !== "string" || !/^0x[a-fA-F0-9]{40}$/.test(delegate)) return c;
+        flagged = flagged.map(function (f) {
+          return f === del ? Object.assign({}, f, { riskLevel: "medium" }) : f;
+        });
+        summary.critical = Math.max(0, Number(summary.critical || 0) - 1);
+        summary.medium = Number(summary.medium || 0) + 1;
+        changed = true;
+        return {
+          id: c.id,
+          severity: "medium",
+          title: "Review wallet delegation (EIP-7702)",
+          detail: "This wallet delegates to contract " + delegate + ". Legitimate smart-wallet features use EIP-7702, but a delegation you did not approve can give another party control of your funds. This check does not determine whether the delegated contract is trustworthy.",
+          action: "Confirm that you recognise this delegation and approved it yourself. If you did not set it up, stop signing and clear the delegation with a wallet that supports EIP-7702."
+        };
+      }
+      return c;
+    });
+    if (!changed) return original;
+    d.summary = summary;
+    d.flagged = flagged;
+    d.flaggedCount = flaggedCount;
+    var order = ["critical", "high", "medium", "low"];
+    d.riskLevel = order.find(function (k) { return Number(summary[k] || 0) > 0; }) || "ok";
+    return d;
+  }
+
   function renderResults(d) {
+    d = adjustWalletResults(d);
     if (errBox) errBox.hidden = true;
     if (!outEl) return;
     clearNode(outEl);
