@@ -1,5 +1,47 @@
 [
   {
+    "id": "baylor-scott-white-health-2026-12-30",
+    "org": "Baylor Scott & White Health",
+    "city": "Dallas",
+    "country": "United States",
+    "lat": 32.7812,
+    "lon": -96.8005,
+    "score": 77,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T04:10:25+02:00",
+    "url": "/reports/baylor-scott-white-health-2026-12-30/",
+    "summary": "Baylor Scott & White Health says an unauthorised party obtained demographic information between 7 and 11 November 2026. News reports citing the Texas Attorney General put the figure at nearly 8 million Texans. The health system says its electronic health record system was not involved. — DMARC p=reject and SPF -all; no DNSSEC, CAA, MTA-STS or TLS-RPT.",
+    "domain": "bswhealth.com",
+    "domains": [
+      "bswhealth.com"
+    ],
+    "sector": "Healthcare",
+    "keywords": "Baylor Scott & White Health BSWH bswhealth.com Texas Dallas healthcare data breach Social Security numbers HIPAA Baylor Scott & White Health says an unauthorised party obtained demographic information between 7 and 11 November 2026. News reports citing the Texas Attorney General put the figure at nearly 8 million Texans. The health system says its electronic health record system was not involved."
+  },
+  {
+    "id": "tui-airways-2026-12-30",
+    "org": "TUI Airways (TUI UK)",
+    "city": "Luton",
+    "country": "United Kingdom",
+    "lat": 51.8787,
+    "lon": -0.42,
+    "score": 65,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T04:12:31+02:00",
+    "url": "/reports/tui-airways-2026-12-30/",
+    "summary": "The Telegraph reported on 30 December 2026 that TUI Airways emailed customers about unauthorised access to its flight reservation system through an external supplier between 6 and 11 December 2026, involving booking and passenger information including passport details. — DMARC p=none and SPF -all on three TUI domains; no DNSSEC, CAA, MTA-STS or TLS-RPT.",
+    "domain": "tui.co.uk",
+    "domains": [
+      "tui.co.uk",
+      "tui.com",
+      "tuigroup.com"
+    ],
+    "sector": "Airlines and travel",
+    "keywords": "TUI Airways TUI UK TUI TUI Group tui.co.uk tui.com tuigroup.com United Kingdom airline travel data breach passport supply chain The Telegraph reported on 30 December 2026 that TUI Airways emailed customers about unauthorised access to its flight reservation system through an external supplier between 6 and 11 December 2026, involving booking and passenger information including passport details. (TUI UK)"
+  },
+  {
     "id": "xchanging-italy-2026-12-30",
     "org": "Xchanging Italy (DXC Technology)",
     "city": "Cernusco sul Naviglio",
