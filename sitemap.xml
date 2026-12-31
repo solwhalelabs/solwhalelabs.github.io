@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://solwhalelabs.com/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/tools/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://solwhalelabs.com/guides/</loc><lastmod>2026-12-06</lastmod></url>
-  <url><loc>https://solwhalelabs.com/about/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://solwhalelabs.com/guides/</loc><lastmod>2026-12-28</lastmod></url>
+  <url><loc>https://solwhalelabs.com/about/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/contact/</loc><lastmod>2026-12-31</lastmod></url>
-  <url><loc>https://solwhalelabs.com/privacy/</loc><lastmod>2026-12-30</lastmod></url>
-  <url><loc>https://solwhalelabs.com/terms/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://solwhalelabs.com/privacy/</loc><lastmod>2026-12-31</lastmod></url>
+  <url><loc>https://solwhalelabs.com/terms/</loc><lastmod>2026-12-31</lastmod></url>
   <url><loc>https://solwhalelabs.com/refunds/</loc><lastmod>2026-12-29</lastmod></url>
   <!-- learn-batch1 -->
   <!-- /learn-batch1 -->
@@ -40,7 +40,7 @@
   </url>
   <url>
     <loc>https://solwhalelabs.com/spyware-check/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/attack-surface/</loc>
@@ -48,7 +48,7 @@
   </url>
   <url>
     <loc>https://solwhalelabs.com/shadow-map/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/lookalike-radar/</loc>
@@ -56,31 +56,31 @@
   </url>
   <url>
     <loc>https://solwhalelabs.com/checked/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/report/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/guides/website-security-headers-check/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/guides/android-spyware-check-offline/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/watchdog/</loc>
-    <lastmod>2026-12-30</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/agency/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/ai-app-check/</loc>
@@ -100,11 +100,11 @@
   </url>
   <url>
     <loc>https://solwhalelabs.com/browser/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/app/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://solwhalelabs.com/account-deletion/</loc>
