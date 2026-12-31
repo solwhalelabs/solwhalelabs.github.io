@@ -1,5 +1,68 @@
 [
   {
+    "id": "alpitour-2026-12-31",
+    "org": "Alpitour World",
+    "city": "Turin",
+    "country": "Italy",
+    "lat": 45.0703,
+    "lon": 7.6869,
+    "score": 51,
+    "grade": "F",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T14:20:58+02:00",
+    "url": "/reports/alpitour-2026-12-31/",
+    "summary": "Alpitour World confirmed on 29 December 2026 unauthorised access to some customer booking data. Italian media reported WhatsApp scams impersonating resorts and hotels. — Fastnet and Akamai; alpitour.it DMARC p=none; no DNSSEC, CAA or HSTS.",
+    "domain": "alpitour.it",
+    "domains": [
+      "alpitour.it",
+      "alpitourworld.it"
+    ],
+    "sector": "Tourism and travel",
+    "keywords": "Alpitour Alpitour World alpitour.it Italy Turisanda travel booking data WhatsApp scam data breach Alpitour World confirmed on 29 December 2026 unauthorised access to some customer booking data. Italian media reported WhatsApp scams impersonating resorts and hotels."
+  },
+  {
+    "id": "asloca-2026-12-31",
+    "org": "Swiss Tenants’ Association (ASLOCA / Mieterinnen- und Mieterverband)",
+    "city": "Zürich",
+    "country": "Switzerland",
+    "lat": 47.3769,
+    "lon": 8.5417,
+    "score": 51,
+    "grade": "F",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T14:20:52+02:00",
+    "url": "/reports/asloca-2026-12-31/",
+    "summary": "Swiss tenants’ associations confirmed that attackers stole personal, contact and payment data from a membership system, affecting German-speaking and French-speaking Switzerland. — Nine hosting; DMARC p=none; no DNSSEC, CAA or HSTS on the primary domain.",
+    "domain": "mieterverband.ch",
+    "domains": [
+      "mieterverband.ch",
+      "asloca.ch"
+    ],
+    "sector": "Membership association",
+    "keywords": "ASLOCA Mieterinnen- und Mieterverband Mieterverband MVD Switzerland mieterverband.ch asloca.ch data breach tenants Swiss tenants’ associations confirmed that attackers stole personal, contact and payment data from a membership system, affecting German-speaking and French-speaking Switzerland. Association (ASLOCA / Mieterverband)"
+  },
+  {
+    "id": "france-titres-2026-12-31",
+    "org": "France Titres (formerly ANTS)",
+    "city": "Charleville-Mézières",
+    "country": "France",
+    "lat": 49.7729,
+    "lon": 4.7209,
+    "score": 48,
+    "grade": "F",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T14:20:52+02:00",
+    "url": "/reports/france-titres-2026-12-31/",
+    "summary": "France’s Interior Minister confirmed on 31 December 2026 an intrusion into the France Titres driving licence application system. He said no data was exfiltrated and that the service was suspended preventively. — OVH hosting; DMARC p=none; no DNSSEC, CAA or HSTS at the apex.",
+    "domain": "ants.gouv.fr",
+    "domains": [
+      "ants.gouv.fr",
+      "france-titres.gouv.fr"
+    ],
+    "sector": "Government",
+    "keywords": "France Titres ANTS ants.gouv.fr France driving licence permis de conduire government cyberattack France’s Interior Minister confirmed on 31 December 2026 an intrusion into the France Titres driving licence application system. He said no data was exfiltrated and that the service was suspended preventively. (formerly ANTS)"
+  },
+  {
     "id": "ns-2026-12-31",
     "org": "NS (Nederlandse Spoorwegen)",
     "city": "Utrecht",
