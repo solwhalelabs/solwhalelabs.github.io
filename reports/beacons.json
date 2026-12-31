@@ -1,5 +1,45 @@
 [
   {
+    "id": "crypto-com-2026-12-31",
+    "org": "Crypto.com",
+    "city": "Singapore",
+    "country": "Singapore",
+    "lat": 1.3521,
+    "lon": 103.8198,
+    "score": 81,
+    "grade": "B",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T16:20:38+02:00",
+    "url": "/reports/crypto-com-2026-12-31/",
+    "summary": "Crypto.com said on 31 December 2026 that a security incident at third-party provider ScyllaDB may have affected only Exchange customers’ transaction data. It said customer funds were not at risk. — Cloudflare; DMARC p=reject; DNSSEC and CAA; no MTA-STS.",
+    "domain": "crypto.com",
+    "domains": [
+      "crypto.com"
+    ],
+    "sector": "Cryptocurrency exchange",
+    "keywords": "Crypto.com crypto.com ScyllaDB Scylla Cloud cryptocurrency Exchange transaction data supplier breach data breach Crypto.com said on 31 December 2026 that a security incident at third-party provider ScyllaDB may have affected only Exchange customers’ transaction data. It said customer funds were not at risk."
+  },
+  {
+    "id": "commsec-2026-12-31",
+    "org": "CommSec (Commonwealth Securities Limited)",
+    "city": "Sydney",
+    "country": "Australia",
+    "lat": -33.8688,
+    "lon": 151.2093,
+    "score": 70,
+    "grade": "C",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T16:20:38+02:00",
+    "url": "/reports/commsec-2026-12-31/",
+    "summary": "CommSec confirmed that identity documents of some international trading customers were stolen from identity-verification supplier AU10TIX in November 2026. CommSec said its own systems were not affected. — Cloudflare and Amazon DNS; DMARC p=reject; no DNSSEC or CAA.",
+    "domain": "commsec.com.au",
+    "domains": [
+      "commsec.com.au"
+    ],
+    "sector": "Financial services and online brokerage",
+    "keywords": "CommSec Commonwealth Securities CommBank Commonwealth Bank AU10TIX commsec.com.au Australia passport identity verification supplier breach CommSec confirmed that identity documents of some international trading customers were stolen from identity-verification supplier AU10TIX in November 2026. CommSec said its own systems were not affected. (Commonwealth Limited)"
+  },
+  {
     "id": "alpitour-2026-12-31",
     "org": "Alpitour World",
     "city": "Turin",
