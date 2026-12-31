@@ -1,5 +1,25 @@
 [
   {
+    "id": "university-of-nicosia-2026-12-31",
+    "org": "University of Nicosia",
+    "city": "Nicosia",
+    "country": "Cyprus",
+    "lat": 35.1856,
+    "lon": 33.3823,
+    "score": 56,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T20:30:09+02:00",
+    "url": "/reports/university-of-nicosia-2026-12-31/",
+    "summary": "Cyprus’s Digital Security Authority formed a team on 31 December 2026 to help the University of Nicosia after a cyberattack on its information systems. — Amazon DNS and CloudFront; DMARC p=none; no DNSSEC or CAA.",
+    "domain": "unic.ac.cy",
+    "domains": [
+      "unic.ac.cy"
+    ],
+    "sector": "Higher education",
+    "keywords": "University of Nicosia UNIC Πανεπιστήμιο Λευκωσίας Cyprus Digital Security Authority Blackboard unic.ac.cy cyberattack higher education Cyprus’s Digital Security Authority formed a team on 31 December 2026 to help the University of Nicosia after a cyberattack on its information systems."
+  },
+  {
     "id": "crypto-com-2026-12-31",
     "org": "Crypto.com",
     "city": "Singapore",
@@ -756,16 +776,16 @@
     "score": 64,
     "grade": "D",
     "status": "Open · Live investigation",
-    "updated": "2026-12-29T05:58:00+02:00",
+    "updated": "2026-12-31T20:29:23+02:00",
     "url": "/reports/orlando-health-2026-12-29/",
-    "summary": "Orlando Health took select systems offline on 20 Dec after a cyberattack involving the Artex AI tool; it believes the incident is contained and is preparing a limited Epic return — DMARC p=reject & no DNSSEC.",
+    "summary": "Orlando Health took select systems offline on 20 Dec after a cyberattack involving the Artex AI tool; it restored systemwide access to Epic’s core systems on 31 Dec, while pharmacy, imaging and laboratory platforms are still reconnecting — DMARC p=reject & no DNSSEC.",
     "domain": "orlandohealth.com",
     "domains": [
       "orlandohealth.com",
       "www.orlandohealth.com"
     ],
     "sector": "Healthcare",
-    "keywords": "orlandohealth.com www.orlandohealth.com Orlando Health Healthcare Cyber incident Artex took select systems offline on 20 Dec after a cyberattack involving the AI tool; it believes is contained and preparing limited Epic return — DMARC p=reject & no DNSSEC. Florida United States of Epic."
+    "keywords": "orlandohealth.com www.orlandohealth.com Orlando Health Healthcare Cyber incident Artex took select systems offline on 20 Dec after a cyberattack involving the AI tool; it believes is contained and preparing limited Epic return — DMARC p=reject & no DNSSEC. Florida United States of Epic. restored systemwide access to Epic’s core 31 Dec, while pharmacy, imaging laboratory platforms are still reconnecting reconnecting."
   },
   {
     "id": "wyoming-state-government-2026-12-28",
