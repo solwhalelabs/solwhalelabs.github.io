@@ -1293,3 +1293,15 @@ body.bb-modal-open { overflow: hidden; }
   body.tp-print-brief #tp-modal .bb-sec { border-color: #CBD5E1 !important; background: #FFFFFF !important; color: #0B1220 !important; }
   body.tp-print-brief #tp-modal .tp-tag-obs, body.tp-print-brief #tp-modal .tp-tag-self { color: #0B1220 !important; background: #F1F5F9 !important; border-color: #94A3B8 !important; }
 }
+
+@media (min-width: 1100px) {
+  .bw-tab { font-size: 0.78rem; padding: 9px 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+@media (max-width: 639px) {
+  #sp-form .bw-input, #sp-form .bw-select, #sp-form .bw-btn { width: 100%; box-sizing: border-box; flex: none; }
+}
+.tp-modal-h2 { margin: 8px 0 4px; }
+.tp-modal-sub { margin: 0; }
+.tp-modal-score { font-size: 1.15rem; }
+.tp-modal-ts { display: block; font-size: 0.72rem; }
+.tp-modal-disc { margin-top: 12px; }

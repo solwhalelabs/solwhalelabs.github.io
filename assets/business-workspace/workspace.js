@@ -2078,12 +2078,12 @@
       '<article class="bb-doc">' +
         '<div class="bb-doc-top">' +
           '<div><span class="bw-badge">SolWhale Business &middot; Customer Security Trust Brief</span>' +
-          '<h2 style="margin:8px 0 4px">' + esc(pack.organization) + ' &mdash; Security Posture &amp; Questionnaire Pack</h2>' +
-          '<p class="bw-sub" style="margin:0">Domain: <strong>' + esc(pack.domain) + '</strong> &middot; Security Contact: <strong>' + esc(pack.security_contact) + '</strong> &middot; Region: <strong>' + esc(pack.data_region) + '</strong></p></div>' +
-          '<div class="bb-score-box"><span class="sp-stat-k">SolWhale Score</span><strong style="font-size:1.15rem">' + esc(pack.solwhale_score) + '</strong><span class="bw-sub" style="display:block;font-size:0.72rem">Generated ' + esc(pack.generated_at_utc) + '</span></div>' +
+          '<h2 class="tp-modal-h2">' + esc(pack.organization) + ' &mdash; Security Posture &amp; Questionnaire Pack</h2>' +
+          '<p class="bw-sub tp-modal-sub">Domain: <strong>' + esc(pack.domain) + '</strong> &middot; Security Contact: <strong>' + esc(pack.security_contact) + '</strong> &middot; Region: <strong>' + esc(pack.data_region) + '</strong></p></div>' +
+          '<div class="bb-score-box"><span class="sp-stat-k">SolWhale Score</span><strong class="tp-modal-score">' + esc(pack.solwhale_score) + '</strong><span class="bw-sub tp-modal-ts">Generated ' + esc(pack.generated_at_utc) + '</span></div>' +
         '</div>' +
         rowsHtml +
-        '<p class="bb-disclaimer" style="margin-top:12px">Externally observed items reflect passive DNS, TLS, HTTP header, and discovery metadata collected by SolWhale Labs at ' + esc(pack.observed_utc) + '. Self-attested items reflect statements provided by ' + esc(pack.organization) + ' and are not independently inspected by SolWhale Labs. Informational summary only.</p>' +
+        '<p class="bb-disclaimer tp-modal-disc">Externally observed items reflect passive DNS, TLS, HTTP header, and discovery metadata collected by SolWhale Labs at ' + esc(pack.observed_utc) + '. Self-attested items reflect statements provided by ' + esc(pack.organization) + ' and are not independently inspected by SolWhale Labs. Informational summary only.</p>' +
       '</article>';
   }
 
