@@ -1,5 +1,26 @@
 [
   {
+    "id": "zoho-2026-12-31",
+    "org": "Zoho Corporation",
+    "city": "Chennai",
+    "country": "India",
+    "lat": 13.0569,
+    "lon": 80.2425,
+    "score": 81,
+    "grade": "B",
+    "status": "Open · Live investigation",
+    "updated": "2026-12-31T06:18:20+02:00",
+    "url": "/reports/zoho-2026-12-31/",
+    "summary": "Zoho confirmed that social engineering compromised two employee accounts and that one was used to copy customer records. Contact, billing and support information may have been exposed, raising the risk of fraudulent invoices. — Both domains have DMARC p=reject, SPF -all and TLS-RPT; no DNSSEC or MTA-STS; CAA on zoho.com only.",
+    "domain": "zoho.com",
+    "domains": [
+      "zoho.com",
+      "zohocorp.com"
+    ],
+    "sector": "Business software",
+    "keywords": "Zoho Zoho Corporation zoho.com zohocorp.com India business software data breach social engineering invoice fraud business email compromise Zoho confirmed that social engineering compromised two employee accounts and that one was used to copy customer records. Contact, billing and support information may have been exposed, raising the risk of fraudulent invoices."
+  },
+  {
     "id": "baylor-scott-white-health-2026-12-30",
     "org": "Baylor Scott & White Health",
     "city": "Dallas",
