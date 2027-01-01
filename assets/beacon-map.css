@@ -289,7 +289,9 @@ html body .swm .swm-filters{display:flex;align-items:center;justify-content:flex
 @media (max-width: 767.98px) {
   .swm .swm-regions button,
   .swm .swm-filter,
-  .swm .swm-filter[data-swm-filter="all"] {
+  .swm .swm-filter[data-swm-filter="all"],
+  html body .swm .swm-filters .swm-filter,
+  html body .swm .swm-filters .swm-filter[data-swm-filter="all"] {
     min-height: 44px;
   }
   .swm .swm-pin::after { inset: -10px; }

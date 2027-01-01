@@ -1343,8 +1343,16 @@ body.home-v4 a.swu-btn-primary:hover {
   .swp-card-link,
   .swt-card-cta,
   a.swt-card,
-  .swt-hero a {
+  .swt-hero a,
+  .swt-section-head a {
     min-height: 44px;
+  }
+  .swt-section-head a {
+    display: inline-flex;
+    align-items: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    box-sizing: border-box;
   }
   .swp-card-link,
   .swt-card-cta {
