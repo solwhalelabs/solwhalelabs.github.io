@@ -177,20 +177,6 @@
     render();
   });
 
-  var pricingLink = document.querySelector('[data-hub-pricing]');
-  if (pricingLink) {
-    pricingLink.addEventListener('click', function (event) {
-      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-      var target = document.getElementById('intelligence-platform');
-      if (!target) return;
-      event.preventDefault();
-      if (window.location.hash !== '#intelligence-platform') {
-        window.history.pushState(null, '', '#intelligence-platform');
-      }
-      target.scrollIntoView({ behavior: reducedMotion() ? 'auto' : 'smooth', block: 'start' });
-    });
-  }
-
   if (search.value) S.set({ query: search.value });
   render();
 })();

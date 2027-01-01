@@ -16,7 +16,6 @@
   var groupsEl = document.getElementById("res-groups");
   var copyBtn = document.getElementById("copy-report-btn");
   var copyLinkBtn = document.getElementById("copy-link-btn");
-  var buyCtxEl = document.getElementById("buy-fixes-context");
   var lastData = null;
 
   if (!form || !input) return;
@@ -77,10 +76,6 @@
       } else {
         topList.innerHTML = '<li class="sc-top-item sc-st-pass"><span class="sc-badge">PASS</span><span>No critical or warning issues detected in this passive snapshot.</span></li>';
       }
-    }
-
-    if (buyCtxEl) {
-      buyCtxEl.textContent = "Scanned " + (d.finalUrl || d.url) + " — Grade " + d.grade + " (" + d.counts.fail + " fail, " + d.counts.warn + " warn, " + d.counts.pass + " pass). Choose a monitoring plan below.";
     }
 
     // Highlight recommended pack

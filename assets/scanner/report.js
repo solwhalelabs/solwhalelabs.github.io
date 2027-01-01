@@ -16,7 +16,6 @@
   var topList = document.getElementById("rep-top-issues");
   var groupsEl = document.getElementById("rep-groups");
   var copyLinkBtn = document.getElementById("copy-report-link-btn");
-  var fixCtxEl = document.getElementById("rep-fix-context");
   var activeDomain = "";
   var lastData = null;
 
@@ -138,11 +137,6 @@
           topList.appendChild(li);
         });
       }
-    }
-
-    if (fixCtxEl) {
-      fixCtxEl.textContent = "Report for " + displayHost + " \u2014 Grade " + String(d.grade || "-")
-        + " (" + String(counts.fail || 0) + " fail, " + String(counts.warn || 0) + " warn, " + String(counts.pass || 0) + " pass).";
     }
 
     if (groupsEl) {
