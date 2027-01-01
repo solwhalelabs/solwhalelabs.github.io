@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.pwnedpasswords.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Password Breach Check | SolWhale Labs</title>
+<meta name="description" content="Check whether a password appears in known data breaches. Your password is hashed in your browser and never leaves your device.">
+<link rel="canonical" href="https://solwhalelabs.com/password-check/">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Password Breach Check | SolWhale Labs">
+<meta property="og:description" content="Check whether a password appears in known data breaches. Your password is hashed in your browser and never leaves your device.">
+<meta property="og:url" content="https://solwhalelabs.com/password-check/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
+<meta property="og:image:secure_url" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs — External Attack Surface Intelligence">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
+<meta name="twitter:image:alt" content="SolWhale Labs — External Attack Surface Intelligence">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:title" content="Password Breach Check | SolWhale Labs">
+<meta name="twitter:description" content="Check whether a password appears in known data breaches. Your password is hashed in your browser and never leaves your device.">
+<link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261228osa">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261228osa">
+<link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/site.css?v=20261228purge">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":{"@type":"ImageObject","url":"https://solwhalelabs.com/icons/icon-512.png","width":512,"height":512},"email":"hello@solwhalelabs.com","description":"SolWhale Labs provides passive website security diagnostics, authorised business hardening, and browser-first web, device, and network tools.","contactPoint":[{"@type":"ContactPoint","contactType":"customer support","email":"hello@solwhalelabs.com"}],"sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs","https://t.me/solwhalelabs_news","https://www.youtube.com/@solwhalelabs","https://solwhalelabs.hashnode.dev","https://medium.com/@solwhalelabs"]},{"@type":"WebApplication","@id":"https://solwhalelabs.com/password-check/#app","name":"SolWhale Labs Password Breach Check","url":"https://solwhalelabs.com/password-check/","description":"Check whether a password appears in known data breaches. Your password is hashed in your browser and never leaves your device.","applicationCategory":"SecurityApplication","operatingSystem":"Web browser","browserRequirements":"Requires JavaScript","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"provider":{"@id":"https://solwhalelabs.com/#org"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://solwhalelabs.com/"},{"@type":"ListItem","position":2,"name":"Tools","item":"https://solwhalelabs.com/tools/"},{"@type":"ListItem","position":3,"name":"Password Breach Check","item":"https://solwhalelabs.com/password-check/"}]}]}</script>
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u4">
+<link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
+<link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
+<link rel="stylesheet" href="/assets/password-check.css?v=20270101pw1">
+</head>
+<body class="home-no-wallet home-v3 spy-v3" data-mode="business">
+<a class="skip" href="#main">Skip to main content</a>
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/">Business</a>
+      <a class="swu-pill" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="v3-main" data-mode="business">
+<div class="v3-glow" aria-hidden="true"></div>
+<div class="wrap v3-wrap">
+  <section class="v3-hero spy-hero">
+    <div class="v3-orb spy-orb" aria-hidden="true"><svg viewBox="0 0 24 24" width="26" height="26"><path d="M12 3l8 4v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V7l8-4z"/><path d="M9 11V9a3 3 0 0 1 6 0v2M8.5 11h7v5h-7z"/></svg></div>
+    <h1>Password Breach Check.</h1>
+    <p class="v3-sub">See if a password appears in known data breaches.</p>
+  </section>
+
+  <form class="sc-form spy-tool" id="pw-form" autocomplete="off" novalidate aria-describedby="pw-privacy">
+    <label class="pw-label" for="pw-input">Password</label>
+    <div class="pw-row">
+      <input id="pw-input" type="password" placeholder="Enter a password to check" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" data-1p-ignore data-lpignore="true" data-bwignore="true" aria-describedby="pw-hint" required>
+      <button id="pw-toggle" class="pw-secondary" type="button" aria-controls="pw-input" aria-label="Show password">Show</button>
+      <button id="pw-clear" class="pw-secondary" type="button" aria-controls="pw-input" aria-label="Clear password and result">Clear</button>
+    </div>
+    <p id="pw-hint" class="pw-hint" hidden></p>
+    <button id="pw-btn" class="v3-btn spy-btn" type="submit">Check password</button>
+    <p id="pw-privacy" class="spy-note">Your password is hashed on your device. Only the first 5 characters of that hash are sent to Pwned Passwords. Your password is never stored or sent to SolWhale Labs.</p>
+    <p id="pw-status" class="sc-status" role="status" aria-live="polite" hidden></p>
+    <p id="pw-error" class="spy-error" role="alert" hidden></p>
+  </form>
+
+  <div role="status" aria-live="polite" aria-atomic="true">
+    <section class="spy-results" id="pw-results" hidden aria-labelledby="pw-title">
+      <p class="pw-badge" id="pw-badge"></p>
+      <h2 id="pw-title"></h2>
+      <p id="pw-detail"></p>
+    </section>
+  </div>
+
+  <section class="sc-top-box pw-guide" aria-labelledby="pw-guide-h">
+    <h2 id="pw-guide-h">Protect your accounts</h2>
+    <ul>
+      <li><strong>Change exposed passwords everywhere.</strong> Replace any password found in a breach, starting with your email account and every other account where you reused it.</li>
+      <li><strong>Use a password manager.</strong> Generate and store a long, unique password for each account.</li>
+      <li><strong>Turn on 2FA or use passkeys.</strong> Add two-factor authentication, or sign in with a passkey where supported.</li>
+    </ul>
+    <p>Data source: <a href="https://haveibeenpwned.com/Passwords" rel="noopener noreferrer">Pwned Passwords by Have I Been Pwned</a>, licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener noreferrer">CC BY 4.0</a>.</p>
+  </section>
+
+  <section class="swu-sub-banner swu-checkout" id="buy-fixes" aria-label="SolWhale subscriptions">
+  <div class="swu-sub-banner-copy">
+    <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
+    <h2>Keep monitoring after this check</h2>
+    <p class="trial-subhead">Start a 3-day trial (€0 today) — cancel anytime before billing.</p>
+    <p>Go straight to Stripe checkout. Business Team and Business Enterprise add scheduled passive monitoring in the 14-tool Business Workspace. Personal Shield covers SolWhale Android, SolWhale Browser, and personal web tools.</p>
+  </div>
+  <div class="swu-checkout-actions">
+    <a class="swu-btn-primary swu-checkout-btn" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" rel="noopener"><span class="swu-funnel-label">Start 3-day trial — Team</span><span class="swu-checkout-price"><span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span></span></a>
+    <a class="swu-btn-secondary swu-checkout-btn" href="https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I" rel="noopener"><span class="swu-funnel-label">Start 3-day trial — Enterprise</span><span class="swu-checkout-price"><span data-eur="299" data-eur-suffix="/mo">&euro;299/mo</span></span></a>
+    <a class="swu-btn-secondary swu-checkout-btn" href="https://buy.stripe.com/5kQdR10Ikf3u4ds2uh1wY0F" rel="noopener"><span class="swu-funnel-label">Start 3-day trial — Personal Shield</span><span class="swu-checkout-price"><span data-eur="4.99" data-eur-suffix="/mo">&euro;4.99/mo</span></span></a>
+  </div>
+  <p class="swu-checkout-note">Prices in EUR. Stripe checkout shows your local currency where available. <a href="/business/">Compare Business plans</a> &middot; <a href="/personal/">Compare Personal plans</a></p>
+</section>
+  <nav class="v3-linkbar" aria-label="More"><a href="/tools/" data-i18n="nav.all_tools">All tools &rarr;</a><span aria-hidden="true">&middot;</span><a href="/business/">SolWhale Business &rarr;</a></nav>
+</div>
+</main>
+<!-- swl:footer:start -->
+<footer class="swu-footer">
+  <div class="swu-footer-inner">
+    <nav class="swu-footer-links" aria-label="Footer navigation"><a href="/reports/">Reports</a><a href="/personal/">Personal</a><a href="/business/">Business</a><a href="/tools/">Tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/account/">Account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></nav>
+    <p class="swu-footer-copy">&copy; 2026 SolWhale Labs.</p>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/sw-register.js" defer></script>
+<script src="/assets/scanner/password-check.js?v=20270101pw1" defer></script>
+<script src="/assets/currency.js?v=20261230eur79" defer></script>
+<script src="/assets/i18n.js?v=20270101pw1" defer></script>
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+</body>
+</html>

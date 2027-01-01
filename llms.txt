@@ -17,8 +17,8 @@ SolWhale Labs uses passive, read-only observation of externally accessible infor
 
 ## SolWhale Business plans
 
-- Business Team: €79/mo. Up to 5 monitored primary domains, daily automated passive checks, all 12 Business Workspace tools.
-- Business Enterprise: €299/mo. Up to 25 monitored primary domains, hourly automated passive re-checks, multi-domain executive rollups, all 12 Business Workspace tools.
+- Business Team: €79/mo. Up to 5 monitored primary domains, daily automated passive checks, all 14 Business Workspace tools.
+- Business Enterprise: €299/mo. Up to 25 monitored primary domains, hourly automated passive re-checks, multi-domain executive rollups, all 14 Business Workspace tools.
 - Single Full Incident Dossier: €199 one-time purchase.
 - Web subscriptions start with a 3-day trial (€0 today). Cancel before the trial ends to avoid being billed. Prices are in euros (EUR) and billed through Stripe.
 
@@ -38,6 +38,8 @@ All tools are part of the authenticated Business Workspace at https://solwhalela
 10. Early Leak & Breach Mention Monitoring: metadata-only monitoring of ransomware-claim tracker listings, aggregate stealer-log domain counts, code exposure signals, certificate signals and official disclosures. Mentions are labelled as unconfirmed third-party claims.
 11. NIS2 / GDPR / SEC Incident Clock & Breach Response Kit: UTC deadlines, countdowns, containment checklist and notification templates.
 12. Instant DNS & Email Hardening Generator: copy-paste SPF, staged DMARC, MTA-STS, TLS-RPT, CAA, HSTS, starter CSP and security.txt configurations.
+13. SaaS Subprocessor & Shadow AI Discovery: passively maps third-party SaaS vendors, email senders, cloud providers, and AI platforms from DNS TXT domain-claim records, SPF includes, MX, NS, CAA, robots.txt AI crawler rules, and AI/MCP discovery endpoints, for GDPR Art. 28 and NIS2 supply-chain registers.
+14. Customer Security Questionnaire & Trust Pack: answers 25 core enterprise vendor security questions (SIG Lite, CAIQ, NIS2 supply-chain, GDPR Art. 32) using live externally observed posture and clearly labeled organization self-attestations, with CSV, JSON, and Print / Save-as-PDF Trust Brief exports.
 
 ## SolWhale Personal plans
 
@@ -58,6 +60,7 @@ All tools are part of the authenticated Business Workspace at https://solwhalela
 - [Attack Surface](https://solwhalelabs.com/attack-surface/): passive Certificate Transparency subdomain discovery, staging and admin hostname highlights, HTTPS and header gaps, and AI and MCP endpoint exposure.
 - [Email Check](https://solwhalelabs.com/email-check/): SPF, DKIM, DMARC and MTA-STS checks.
 - [Breach Check](https://solwhalelabs.com/breach-check/): checks whether an email address or domain appears in openly documented breach records.
+- [Password Breach Check](https://solwhalelabs.com/password-check/): checks whether a password appears in known breaches using k-anonymity; the password is hashed in the browser and never leaves the device.
 - [Shadow Map](https://solwhalelabs.com/shadow-map/): forgotten hostnames and Certificate Transparency assets tied to a domain.
 - [Lookalike Radar](https://solwhalelabs.com/lookalike-radar/): typosquatting and brand impersonation domains.
 - [AI-Built App Check](https://solwhalelabs.com/ai-app-check/): passive check for Lovable, Bolt, v0, Replit and Base44 apps.
