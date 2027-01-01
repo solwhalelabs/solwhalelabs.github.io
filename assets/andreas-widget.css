@@ -441,3 +441,156 @@
 @media (prefers-reduced-motion: reduce) {
   .swl-andreas-typing-dot { animation: none !important; opacity: 1; }
 }
+
+/* ===== Andreas v2: action chips, guided remediation, proactive signals ===== */
+.swl-andreas-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: #22d3ee;
+  color: #05070b;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 20px;
+  text-align: center;
+  box-shadow: 0 0 0 2px #05070b, 0 0 10px rgba(34, 211, 238, 0.6);
+  pointer-events: none;
+}
+.swl-andreas-badge[hidden] { display: none; }
+
+.swl-andreas-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+.swl-andreas-action {
+  pointer-events: auto;
+  appearance: none;
+  border: 1px solid rgba(34, 211, 238, 0.55);
+  background: rgba(34, 211, 238, 0.08);
+  color: #a5f3fc;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font: inherit;
+  font-size: 12.5px;
+  line-height: 1.3;
+  cursor: pointer;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+.swl-andreas-action:hover,
+.swl-andreas-action:focus-visible {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: #22d3ee;
+  outline: none;
+}
+
+.swl-andreas-remediation {
+  margin-top: 8px;
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 10px;
+  background: rgba(5, 7, 11, 0.55);
+  padding: 6px 10px;
+}
+.swl-andreas-remediation summary {
+  cursor: pointer;
+  color: #67e8f9;
+  font-weight: 600;
+  font-size: 13px;
+}
+.swl-andreas-remediation ol {
+  margin: 6px 0 2px;
+  padding-left: 20px;
+}
+.swl-andreas-remediation li { margin: 4px 0; font-size: 13px; }
+.swl-andreas-remediation label { display: flex; gap: 8px; align-items: flex-start; cursor: pointer; }
+.swl-andreas-step-check { margin-top: 3px; accent-color: #22d3ee; flex: none; }
+.swl-andreas-step-link { color: #67e8f9; text-decoration: underline; overflow-wrap: anywhere; }
+
+.swl-andreas-proactive {
+  pointer-events: auto;
+  border-bottom: 1px solid rgba(34, 211, 238, 0.18);
+  padding: 6px 12px;
+  background: rgba(34, 211, 238, 0.04);
+}
+.swl-andreas-proactive[hidden] { display: none; }
+.swl-andreas-proactive-details summary {
+  cursor: pointer;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #67e8f9;
+}
+.swl-andreas-alert-list { max-height: 220px; overflow-y: auto; margin-top: 6px; }
+.swl-andreas-alert {
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  border-left: 3px solid #22d3ee;
+  border-radius: 8px;
+  padding: 6px 8px;
+  margin: 6px 0;
+  background: rgba(5, 7, 11, 0.6);
+}
+.swl-andreas-alert.is-today { border-left-color: #fb7185; }
+.swl-andreas-alert.is-week { border-left-color: #fbbf24; }
+.swl-andreas-alert.is-monitor { border-left-color: #22d3ee; }
+.swl-andreas-pill {
+  display: inline-block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  border-radius: 999px;
+  padding: 2px 7px;
+  border: 1px solid currentColor;
+}
+.swl-andreas-pill.is-today { color: #fda4af; }
+.swl-andreas-pill.is-week { color: #fcd34d; }
+.swl-andreas-pill.is-monitor { color: #67e8f9; }
+.swl-andreas-alert-title { margin: 4px 0 2px; font-size: 12.5px; font-weight: 600; color: #e6f1f8; overflow-wrap: anywhere; }
+.swl-andreas-alert-summary { margin: 2px 0 4px; font-size: 12px; color: #b6c6d4; overflow-wrap: anywhere; }
+.swl-andreas-alert-action { margin-top: 4px; }
+
+/* Business Workspace proactive signals bar */
+.swl-bw-signals { margin: 0 0 14px; }
+.swl-bw-signals-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  border: 1px solid rgba(34, 211, 238, 0.4);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.08), rgba(5, 7, 11, 0.6));
+  color: #cffafe;
+  border-radius: 999px;
+  padding: 7px 14px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  text-align: left;
+}
+.swl-bw-signals-toggle:hover,
+.swl-bw-signals-toggle:focus-visible { border-color: #22d3ee; outline: none; }
+.swl-bw-signals-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22d3ee;
+  box-shadow: 0 0 8px rgba(34, 211, 238, 0.8);
+  flex: none;
+}
+.swl-bw-signals-panel {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 10px;
+}
+.swl-bw-signals-panel[hidden] { display: none; }
+.swl-bw-signals-panel .swl-andreas-alert { margin: 0; }
+@media print {
+  .swl-bw-signals, .swl-bw-signals-panel { display: none !important; }
+}
+
