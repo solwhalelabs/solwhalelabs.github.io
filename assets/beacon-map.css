@@ -283,3 +283,21 @@ html body .swm .swm-filters{display:flex;align-items:center;justify-content:flex
  .swm .swm-grade-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;width:100%}
  html body .swm .swm-filters .swm-filter,html body .swm .swm-filters .swm-filter[data-swm-filter="all"]{width:100%;min-width:0;min-height:34px;padding:4px 5px;font-size:11.5px;white-space:nowrap}
 }
+
+
+/* round2 tap targets */
+@media (max-width: 767.98px) {
+  .swm .swm-regions button,
+  .swm .swm-filter,
+  .swm .swm-filter[data-swm-filter="all"] {
+    min-height: 44px;
+  }
+  .swm .swm-pin::after { inset: -10px; }
+  .swm a.swm-all {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+}

@@ -1,6 +1,8 @@
 /* SolWhale Business Workspace — Authenticated 14-Tool Client */
 (function () {
   "use strict";
+  function bwEl(id) { return document.getElementById(id); }
+  function bwVal(id) { var e = bwEl(id); return e && e.value != null ? String(e.value) : ""; }
   var API = "https://api.solwhalelabs.com";
   var TEAM_LINK = "https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J";
   var ENT_LINK = "https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I";
@@ -603,8 +605,8 @@
     var setForm = document.getElementById("bw-settings-form");
     if (setForm) setForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var ae = document.getElementById("bw-alert-email").value.trim();
-      var wh = document.getElementById("bw-webhook-url").value.trim();
+      var ae = bwVal("bw-alert-email").trim();
+      var wh = bwVal("bw-webhook-url").trim();
       setMsg("bw-settings-msg", "Saving alert settings…");
       api("/business/settings", "PUT", { alert_email: ae, webhook_url: wh }).then(function () {
         setMsg("bw-settings-msg", "Alert settings saved.");
@@ -699,7 +701,7 @@
     var lookForm = document.getElementById("bw-lookalike-form");
     if (lookForm) lookForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var dom = document.getElementById("bw-lookalike-input").value.trim();
+      var dom = bwVal("bw-lookalike-input").trim();
       if (!dom) { setMsg("bw-lookalike-msg", "Enter a brand domain, for example example.com.", true); return; }
       setMsg("bw-lookalike-msg", "Checking typosquat, combosquat, TLD-swap, and homoglyph candidates via live DNS + RDAP…");
       api("/business/lookalike", "POST", { domain: dom }).then(function (d) {
@@ -729,11 +731,11 @@
     var venForm = document.getElementById("bw-vendor-form");
     if (venForm) venForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var dom = document.getElementById("bw-vendor-input").value.trim();
+      var dom = bwVal("bw-vendor-input").trim();
       if (!dom) { setMsg("bw-vendor-msg", "Enter a vendor domain, for example example.com.", true); return; }
       setMsg("bw-vendor-msg", "Scoring third-party vendor domain " + dom + "…");
       api("/business/vendors/scan", "POST", { domain: dom }).then(function (d) {
-        document.getElementById("bw-vendor-input").value = "";
+        var vendorInput = bwEl("bw-vendor-input"); if (vendorInput) vendorInput.value = "";
         setMsg("bw-vendor-msg", "Vendor " + d.domain + " scored " + d.scan.score + "/100 (" + d.scan.grade + ").");
         return loadOverview();
       }).catch(function (err) { setMsg("bw-vendor-msg", err.message, true); });
@@ -743,8 +745,8 @@
     var phForm = document.getElementById("bw-phish-form");
     if (phForm) phForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var raw = document.getElementById("bw-phish-headers").value;
-      var url = document.getElementById("bw-phish-url").value.trim();
+      var raw = bwVal("bw-phish-headers");
+      var url = bwVal("bw-phish-url").trim();
       setMsg("bw-phish-msg", "Analyzing headers, authentication results, and live SPF/DMARC…");
       api("/business/phishing/analyze", "POST", { rawHeaders: raw, url: url }).then(function (d) {
         setMsg("bw-phish-msg", "Analysis complete.");
@@ -763,7 +765,7 @@
     var expForm = document.getElementById("bw-exposure-form");
     if (expForm) expForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var dom = document.getElementById("bw-exposure-input").value.trim();
+      var dom = bwVal("bw-exposure-input").trim();
       if (!dom) { setMsg("bw-exposure-msg", "Enter a domain name, for example example.com.", true); return; }
       setMsg("bw-exposure-msg", "Running passive domain exposure check for " + dom + "…");
       api("/business/exposure/check", "POST", { domain: dom }).then(function (d) {
@@ -829,7 +831,7 @@
     var ddosForm = document.getElementById("bw-ddos-form");
     if (ddosForm) ddosForm.addEventListener("submit", function (e) {
       e.preventDefault();
-      var dom = document.getElementById("bw-ddos-input").value.trim();
+      var dom = bwVal("bw-ddos-input").trim();
       if (!dom) { setMsg("bw-ddos-msg", "Enter a domain name, for example example.com.", true); return; }
       setMsg("bw-ddos-msg", "Running passive DNS, edge, and RPKI resilience check...", false);
       api("/business/ddos/check", "POST", { domain: dom }).then(function (d) {
@@ -1501,7 +1503,7 @@
       "",
       "Informational draft only; not legal advice. Consult qualified counsel before regulatory filings."
     ]).join("\n");
-    document.getElementById("ic-tpl-reg").textContent = [
+    var icTplReg = bwEl("ic-tpl-reg"); if (icTplReg) icTplReg.textContent = [
       "REGULATOR NOTIFICATION \u2014 DRAFT",
       "",
       "To: [Supervisory authority / national CSIRT / competent authority]",
@@ -1522,7 +1524,7 @@
       "",
       "Informational draft only; not legal advice. Consult qualified counsel before submission."
     ]).join("\n");
-    document.getElementById("ic-tpl-cust").textContent = [
+    var icTplCust = bwEl("ic-tpl-cust"); if (icTplCust) icTplCust.textContent = [
       "CUSTOMER ADVISORY \u2014 DRAFT",
       "",
       "Subject: Notice of a security incident affecting [service / account]",
@@ -1555,7 +1557,7 @@
     aware.value = icInputValue(Date.now(), true);
     ["ic-aware", "ic-material"].forEach(function (id) { var e = document.getElementById(id); if (e) e.addEventListener("input", icRenderClocks); });
     var tz = document.getElementById("ic-tz");
-    tz.addEventListener("change", function () {
+    if (tz) tz.addEventListener("change", function () {
       // Keep the same instant when switching the input zone.
       ["ic-aware", "ic-material"].forEach(function (id) {
         var e = document.getElementById(id);
@@ -1565,8 +1567,8 @@
       });
       icRenderClocks();
     });
-    ["ic-nis2", "ic-gdpr", "ic-sec"].forEach(function (id) { document.getElementById(id).addEventListener("change", icRenderClocks); });
-    document.getElementById("ic-now").addEventListener("click", function () {
+    ["ic-nis2", "ic-gdpr", "ic-sec"].forEach(function (id) { var e = bwEl(id); if (e) e.addEventListener("change", icRenderClocks); });
+    var icNow = bwEl("ic-now"); if (icNow) icNow.addEventListener("click", function () {
       aware.value = icInputValue(Date.now(), tz.value === "utc");
       icRenderClocks();
     });
@@ -1576,6 +1578,8 @@
         if (el) icCopyText(el.textContent, btn);
       });
     });
+    var icForm = bwEl("ic-form");
+    if (icForm) icForm.addEventListener("submit", function (e) { e.preventDefault(); icRenderClocks(); });
     icRenderChecklist();
     icRenderClocks();
     ic.timer = setInterval(function () {
@@ -1617,21 +1621,21 @@
   }
   function hgGenerate() {
     var out = document.getElementById("hg-output");
-    var domain = hgCleanDomain(document.getElementById("hg-domain").value);
+    var domain = hgCleanDomain(bwVal("hg-domain"));
     if (!domain) { setMsg("hg-msg", "Enter a valid domain name, for example example.com.", true); out.innerHTML = ""; return; }
-    var email = String(document.getElementById("hg-report").value || "").trim();
+    var email = bwVal("hg-report").trim();
     if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMsg("hg-msg", "Enter a valid report email, for example dmarc@" + domain + ".", true); return; }
     if (!email) email = "dmarc@" + domain;
     setMsg("hg-msg", "", false);
-    var provKey = document.getElementById("hg-provider").value;
+    var provKey = bwVal("hg-provider");
     var prov = HG_PROVIDERS[provKey] || HG_PROVIDERS.google;
     var spfMech = prov.spf;
     if (provKey === "custom") {
-      var cs = String(document.getElementById("hg-custom-spf").value || "").trim().toLowerCase();
+      var cs = bwVal("hg-custom-spf").trim().toLowerCase();
       if (cs) spfMech = /^(include:|a$|mx$|ip4:|ip6:)/.test(cs) ? cs : "include:" + cs;
     }
-    var stage = document.getElementById("hg-stage").value;
-    var ca = document.getElementById("hg-ca").value;
+    var stage = bwVal("hg-stage");
+    var ca = bwVal("hg-ca");
 
     // Observed gaps from latest passive check
     var L = hgObserved(domain);
@@ -1688,15 +1692,16 @@
     if (!form) return;
     form.addEventListener("submit", function (e) { e.preventDefault(); hgGenerate(); });
     var sel = document.getElementById("hg-domain-select");
-    sel.addEventListener("change", function () {
+    if (sel) sel.addEventListener("change", function () {
       if (!sel.value) return;
-      document.getElementById("hg-domain").value = sel.value;
+      var hgDomain = bwEl("hg-domain"); if (hgDomain) hgDomain.value = sel.value;
       var rep = document.getElementById("hg-report");
-      if (!rep.value || /^dmarc@/.test(rep.value)) rep.value = "dmarc@" + sel.value;
+      if (rep && (!rep.value || /^dmarc@/.test(rep.value))) rep.value = "dmarc@" + sel.value;
       hgGenerate();
     });
-    document.getElementById("hg-provider").addEventListener("change", function () {
-      document.getElementById("hg-custom-wrap").hidden = this.value !== "custom";
+    var hgProvider = bwEl("hg-provider"); if (hgProvider) hgProvider.addEventListener("change", function () {
+      var wrap = document.getElementById("hg-custom-wrap");
+      if (wrap) wrap.hidden = this.value !== "custom";
     });
   }
 

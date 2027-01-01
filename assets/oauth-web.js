@@ -51,7 +51,7 @@
     try { window.localStorage.setItem(TOKEN_KEY, tok); } catch (_) {}
   }
   function statusEl() {
-    return document.getElementById("oauth-status") || document.getElementById("login-status") || document.getElementById("cm-auth-status");
+    return document.getElementById("login-status");
   }
   function setStatus(msg, kind) {
     var el = statusEl();

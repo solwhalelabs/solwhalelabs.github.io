@@ -127,6 +127,13 @@ body.home-v4.wl-page .wl-sheet-logo {
   object-fit: contain;
 }
 body.home-v4.wl-page .wl-sheet-logo[hidden] { display: none; }
+body.home-v4.wl-page .wl-sheet-logo:not([src]),
+body.home-v4.wl-page .wl-sheet-logo[src=""] { display: none !important; }
+@media print {
+  body.home-v4.wl-page .wl-sheet-logo[hidden],
+  body.home-v4.wl-page .wl-sheet-logo:not([src]),
+  body.home-v4.wl-page .wl-sheet-logo[src=""] { display: none !important; }
+}
 body.home-v4.wl-page .wl-sheet-agency {
   margin: 0;
   font-size: clamp(1.25rem, 2.6vw, 1.625rem);

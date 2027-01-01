@@ -946,3 +946,14 @@ body.hs-body .hs-play:focus-visible {
     transition: none;
   }
 }
+
+
+/* round2 tap targets */
+@media (max-width: 767.98px) {
+  .hs-bento-all {
+    min-height: 44px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    box-sizing: border-box;
+  }
+}

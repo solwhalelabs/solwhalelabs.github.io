@@ -93,10 +93,12 @@
 
   function setLogo(src, agency) {
     var token = ++logoToken;
+    if (!sheetLogo) return;
     sheetLogo.hidden = true;
     sheetLogo.removeAttribute("src");
     sheetLogo.alt = "";
-    if (!src) return;
+    var allowed = typeof src === "string" && (/^https:\/\//i.test(src) || /^data:image\//i.test(src));
+    if (!allowed) return;
     sheetLogo.onload = function () {
       if (token === logoToken) sheetLogo.hidden = false;
     };

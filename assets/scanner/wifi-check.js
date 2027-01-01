@@ -655,10 +655,21 @@
     renderList();
   }
 
+  var btUnavailable = "Web Bluetooth is not available in this browser. Bluetooth scanning works in Chrome on Android or desktop. On iPhone, use Room Sweep in the SolWhale Android app.";
   if (!navigator.bluetooth || typeof navigator.bluetooth.requestDevice !== "function" || !window.isSecureContext) {
     scanBtn.hidden = true;
-    if (unsupportedEl) unsupportedEl.hidden = false;
+    if (unsupportedEl) {
+      unsupportedEl.hidden = false;
+      unsupportedEl.textContent = btUnavailable;
+    }
+    setStatus(btUnavailable);
     return;
+  }
+
+  if (typeof navigator.bluetooth.getAvailability === "function") {
+    navigator.bluetooth.getAvailability().then(function (available) {
+      if (!available) setStatus("Web Bluetooth is not available on this device right now. Turn on Bluetooth, or use Chrome on Android or desktop.");
+    }).catch(function () {});
   }
 
   scanBtn.addEventListener("click", function () {

@@ -1336,3 +1336,22 @@ body.home-v4 a.swu-btn-primary:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+
+/* round2 tap targets */
+@media (max-width: 767.98px) {
+  .swp-card-link,
+  .swt-card-cta,
+  a.swt-card,
+  .swt-hero a {
+    min-height: 44px;
+  }
+  .swp-card-link,
+  .swt-card-cta {
+    display: inline-flex;
+    align-items: center;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    box-sizing: border-box;
+  }
+}

@@ -127,11 +127,21 @@
     var counts = document.createElement("div");
     counts.className = "ah-counts";
     var s = d.summary || {};
+    var checksForCount = Array.isArray(d.checks) ? d.checks : [];
+    var okCount = Number(s.ok || 0);
+    if (!okCount) {
+      var depCount = Number(d.dependenciesFound || 0);
+      var flagged = 0;
+      checksForCount.forEach(function (c) {
+        if (c && c.severity && c.severity !== "ok") flagged += 1;
+      });
+      okCount = Math.max(0, depCount - flagged);
+    }
     [
       ["critical", "Critical: " + String(s.critical || 0)],
       ["high", "High: " + String(s.high || 0)],
       ["medium", "Medium: " + String(s.medium || 0)],
-      ["ok", "OK: " + String(s.ok || 0)],
+      ["ok", "OK: " + String(okCount)],
     ].forEach(function (pair) {
       var pill = document.createElement("span");
       pill.className = "ah-pill ah-pill-" + pair[0];
@@ -139,6 +149,10 @@
       counts.appendChild(pill);
     });
     summaryBox.appendChild(counts);
+    var scope = document.createElement("p");
+    scope.className = "ah-note";
+    scope.textContent = "This check looks for supply-chain, typosquatting, install-script, and dependency-source risk signals. It does not check published vulnerability advisories.";
+    summaryBox.appendChild(scope);
     outEl.appendChild(summaryBox);
 
     var checks = Array.isArray(d.checks) ? d.checks : [];
