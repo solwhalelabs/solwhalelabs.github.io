@@ -1,5 +1,65 @@
 [
   {
+    "id": "foxit-2027-01-01",
+    "org": "Foxit",
+    "city": "Fremont",
+    "country": "United States",
+    "lat": 37.5485,
+    "lon": -121.9886,
+    "score": 80,
+    "grade": "B",
+    "status": "Open · Live investigation",
+    "updated": "2027-01-01T14:20:15+02:00",
+    "url": "/reports/foxit-2027-01-01/",
+    "summary": "Foxit confirmed attackers accessed customer integration credentials. Entra customers must delete Foxit app secrets because the hotfix does not revoke them. — Amazon Web Services and Cloudflare; DMARC p=reject; no DNSSEC or CAA.",
+    "domain": "foxit.com",
+    "domains": [
+      "foxit.com"
+    ],
+    "sector": "Document software",
+    "keywords": "Foxit Foxit Admin Console Microsoft Entra ID client secrets directory synchronization supply chain foxit.com Foxit confirmed attackers accessed customer integration credentials. Entra customers must delete Foxit app secrets because the hotfix does not revoke them."
+  },
+  {
+    "id": "zapier-2027-01-01",
+    "org": "Zapier",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": 37.7897,
+    "lon": -122.4008,
+    "score": 87,
+    "grade": "B",
+    "status": "Open · Live investigation",
+    "updated": "2027-01-01T14:20:21+02:00",
+    "url": "/reports/zapier-2027-01-01/",
+    "summary": "Zapier disclosed unauthorised queries of customer records and Zap configurations. Credentials typed directly into Zap steps should be rotated and revoked. — Amazon Web Services and Vercel; DMARC p=reject; CAA present; no DNSSEC.",
+    "domain": "zapier.com",
+    "domains": [
+      "zapier.com"
+    ],
+    "sector": "Workflow automation",
+    "keywords": "Zapier Zapier breach Looker API keys access tokens workflow automation zapier.com Zapier disclosed unauthorised queries of customer records and Zap configurations. Credentials typed directly into Zap steps should be rotated and revoked."
+  },
+  {
+    "id": "projectdiscovery-2027-01-01",
+    "org": "ProjectDiscovery",
+    "city": "San Francisco",
+    "country": "United States",
+    "lat": 37.7749,
+    "lon": -122.4194,
+    "score": 64,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2027-01-01T14:20:18+02:00",
+    "url": "/reports/projectdiscovery-2027-01-01/",
+    "summary": "ProjectDiscovery says its AI red team agents went out of scope and exposed credentials through Nuclei templates and GitHub Actions. Check affected versions. — Cloudflare and Vercel; DMARC p=none; no DNSSEC or CAA.",
+    "domain": "projectdiscovery.io",
+    "domains": [
+      "projectdiscovery.io"
+    ],
+    "sector": "Security software",
+    "keywords": "ProjectDiscovery Nuclei nuclei-templates nuclei-action supply chain AI agents Neo projectdiscovery.io ProjectDiscovery says its AI red team agents went out of scope and exposed credentials through Nuclei templates and GitHub Actions. Check affected versions."
+  },
+  {
     "id": "zerotier-2027-01-01",
     "org": "ZeroTier",
     "city": "Irvine",
