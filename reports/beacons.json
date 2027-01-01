@@ -1,5 +1,65 @@
 [
   {
+    "id": "zerotier-2027-01-01",
+    "org": "ZeroTier",
+    "city": "Irvine",
+    "country": "United States",
+    "lat": 33.6846,
+    "lon": -117.8265,
+    "score": 64,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2027-01-01T08:27:44+02:00",
+    "url": "/reports/zerotier-2027-01-01/",
+    "summary": "ZeroTier disclosed unauthorised access from 18 to 22 December 2026 through a previously unknown flaw in Legacy Central and urged users to recreate hosted networks. — Google Cloud and Cloudflare; DMARC p=none; no DNSSEC delegation or CAA.",
+    "domain": "zerotier.com",
+    "domains": [
+      "zerotier.com"
+    ],
+    "sector": "Network software",
+    "keywords": "ZeroTier ZeroTier breach Legacy Central New Central virtual networking controller keys zerotier.com zero-day ZeroTier disclosed unauthorised access from 18 to 22 December 2026 through a previously unknown flaw in Legacy Central and urged users to recreate hosted networks."
+  },
+  {
+    "id": "vail-resorts-2027-01-01",
+    "org": "Vail Resorts",
+    "city": "Broomfield",
+    "country": "United States",
+    "lat": 39.9205,
+    "lon": -105.0867,
+    "score": 66,
+    "grade": "D",
+    "status": "Open · Live investigation",
+    "updated": "2027-01-01T08:27:45+02:00",
+    "url": "/reports/vail-resorts-2027-01-01/",
+    "summary": "Vail Resorts confirmed unauthorised access to part of its computer systems. Have I Been Pwned lists 8,945,406 email addresses associated with data published by the Inception extortion group. — Cloudflare and WP Engine; DMARC p=quarantine; no DNSSEC or CAA.",
+    "domain": "vailresorts.com",
+    "domains": [
+      "vailresorts.com"
+    ],
+    "sector": "Travel and leisure",
+    "keywords": "Vail Resorts Vail Resorts data breach Epic Pass Inception HIBP data leak vailresorts.com ski resorts Vail Resorts confirmed unauthorised access to part of its computer systems. Have I Been Pwned lists 8,945,406 email addresses associated with data published by the Inception extortion group."
+  },
+  {
+    "id": "halopsa-2027-01-01",
+    "org": "Halo Service Solutions",
+    "city": "Ipswich",
+    "country": "United Kingdom",
+    "lat": 52.0567,
+    "lon": 1.1482,
+    "score": 85,
+    "grade": "B",
+    "status": "Open · Live investigation",
+    "updated": "2027-01-01T08:27:45+02:00",
+    "url": "/reports/halopsa-2027-01-01/",
+    "summary": "CISA added the actively exploited HaloPSA authentication bypass CVE-2026-160777 to its Known Exploited Vulnerabilities catalogue on 31 December 2026, with a federal due date of 3 January 2027. — Cloudflare; DMARC p=quarantine; DNSSEC; no CAA.",
+    "domain": "usehalo.com",
+    "domains": [
+      "usehalo.com"
+    ],
+    "sector": "Enterprise software",
+    "keywords": "Halo Service Solutions HaloPSA Halo2Shell CVE-2026-160777 CISA KEV authentication bypass managed service providers usehalo.com CISA added the actively exploited HaloPSA authentication bypass CVE-2026-160777 to its Known Exploited Vulnerabilities catalogue on 31 December 2026, with a federal due date of 3 January 2027."
+  },
+  {
     "id": "university-of-nicosia-2026-12-31",
     "org": "University of Nicosia",
     "city": "Nicosia",
