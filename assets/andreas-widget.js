@@ -27,7 +27,7 @@
     });
   }
   warmApiConnection();
-  var CSS_HREF = "/assets/andreas-widget.css?v=20270101v2";
+  var CSS_HREF = "/assets/andreas-widget.css?v=20270101v2b";
   var POSES = {
     "thumbs-up": { webp: "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", jpg: "/assets/mascot/andreas-thumbs-up.jpg?v=20270101a2" },
     "scanning": { webp: "/assets/mascot/andreas-scanning.webp", jpg: "/assets/mascot/andreas-scanning.jpg" },
@@ -637,6 +637,7 @@
           setPose(mood);
           var replyBubble = addMessage("assistant", privacyCopy(reply), data.links || []);
           renderActions(replyBubble, data.actions);
+          messagesEl.scrollTop = messagesEl.scrollHeight;
           if (Array.isArray(data.proactive_alerts) && data.proactive_alerts.length) renderProactive(data.proactive_alerts);
           history.push({ role: "user", content: clean.slice(0, 400) });
           history.push({ role: "assistant", content: reply.slice(0, 400) });
@@ -860,8 +861,24 @@
 
     function renderWorkspaceBar(alerts) {
       var anchor = document.querySelector("#bw-workspace .bw-topbar");
-      if (!anchor) return;
-      if (!wsBar) {
+      if (!anchor || !workspaceVisible()) {
+        // Signed-out gate: surface the same compact signals bar above the sign-in card.
+        var gate = document.getElementById("bw-signedout") || document.querySelector("main section");
+        if (!gate) return;
+        if (!wsBar) {
+          wsBar = document.createElement("div");
+          wsBar.className = "swl-bw-signals swl-bw-signals-gate no-print";
+          wsPanel = document.createElement("div");
+          wsPanel.className = "swl-bw-signals-panel";
+          wsPanel.id = "swl-bw-signals-panel";
+          wsPanel.hidden = true;
+          gate.parentNode.insertBefore(wsBar, gate);
+          wsBar.parentNode.insertBefore(wsPanel, wsBar.nextSibling);
+        }
+        anchor = null;
+      }
+      if (!wsBar) return;
+      if (!wsBar && anchor) {
         wsBar = document.createElement("div");
         wsBar.className = "swl-bw-signals no-print";
         wsPanel = document.createElement("div");
