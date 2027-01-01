@@ -50,7 +50,7 @@ All tools are part of the authenticated Business Workspace at https://solwhalela
 ## Apps
 
 - [SolWhale Android](https://solwhalelabs.com/app/): on-device app permissions inspection, stalkerware indicators, tracker blocking and Wi-Fi posture alerts for Android.
-- [SolWhale Browser](https://solwhalelabs.com/browser/): SolWhale Browser for Android with built-in Tor, add-ons, custom homepage, zero tracking and zero server history.
+- [SolWhale Browser](https://solwhalelabs.com/browser/): SolWhale Browser for Android with Always-On EU Privacy Relay, add-ons, custom homepage, zero tracking and zero server history.
 
 ## Web tools
 

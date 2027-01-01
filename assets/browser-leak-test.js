@@ -52,7 +52,7 @@
     },
     webrtc: {
       steps: "Restrict WebRTC IP handling in your browser settings or route connections through Tor / a VPN so local addresses stay hidden.",
-      cta: "Route via built-in Tor in SolWhale Browser →",
+      cta: "Route via Always-On EU Privacy Relay in SolWhale Browser →",
       href: "/browser/"
     },
     ip: {

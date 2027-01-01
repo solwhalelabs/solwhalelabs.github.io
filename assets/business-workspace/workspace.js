@@ -471,8 +471,18 @@
         : (checked ? "No open unconfirmed third-party mentions for your monitored domains." : "No checks yet. Choose a monitored domain and run a leak mention check.")) + "</div>";
       return;
     }
+    function safeHttpUrl(raw) {
+      if (!raw) return "";
+      try {
+        var u = new URL(String(raw).trim());
+        return (u.protocol === "https:" || u.protocol === "http:") ? u.href : "";
+      } catch (e) {
+        return "";
+      }
+    }
     list.innerHTML = rows.map(function (m) {
-      var ref = m.reference_url ? '<a class="bw-leak-ref" href="' + esc(m.reference_url) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(m.reference_url) + "</a>" : "";
+      var safeRef = safeHttpUrl(m.reference_url);
+      var ref = safeRef ? '<a class="bw-leak-ref" href="' + esc(safeRef) + '" target="_blank" rel="noopener noreferrer nofollow">' + esc(safeRef) + "</a>" : "";
       var action = m.status === "dismissed"
         ? '<button type="button" class="bw-btn bw-btn-ghost bw-leak-action" data-leak-reopen="' + esc(m.id) + '">Reopen</button>'
         : '<button type="button" class="bw-btn bw-btn-ghost bw-leak-action" data-leak-dismiss="' + esc(m.id) + '">Mark False Positive / Dismiss</button>';

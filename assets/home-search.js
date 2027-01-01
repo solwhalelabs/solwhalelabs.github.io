@@ -21,7 +21,7 @@
     { t: "SolWhale Business", s: "Continuous monitoring for your domains", h: "/business/", k: "business security pricing plans company" },
     { t: "Wallet Drainer Check", s: "Spot wallet drainers before you connect", h: "/wallet-check/", k: "wallet drainer crypto solana approval" },
     { t: "Poisoned Package Check", s: "Catch npm typosquats that steal crypto keys", h: "/package-check/", k: "npm package packages typosquat supply chain dependency" },
-    { t: "SolWhale Browser", s: "Built-in Tor. Zero tracking.", h: "/browser/", k: "browser android tor download apps" },
+    { t: "SolWhale Browser", s: "Always-On EU Privacy Relay. Zero tracking.", h: "/browser/", k: "browser android privacy relay download apps" },
     { t: "SolWhale Personal", s: "3-day trial · €0 today", h: "/personal/#plans", k: "personal android browser membership plans trial" },
     { t: "All Tools", s: "Browse every SolWhale tool in one place", h: "/tools/", k: "tools all" }
   ];
