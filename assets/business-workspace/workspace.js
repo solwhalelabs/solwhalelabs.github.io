@@ -2200,6 +2200,376 @@
     }
   }
 
+
+  /* ==================== Tool 15: SBOM & Lockfile Vulnerability Check ==================== */
+  var sbomState = { result: null, filter: "all" };
+
+  function validHttpUrl(u) {
+    if (typeof u !== "string") return "";
+    try {
+      var parsed = new URL(u);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") return parsed.href;
+    } catch (_) {}
+    return "";
+  }
+
+  function renderSbomTable() {
+    var wrap = document.getElementById("sbom-table-wrap");
+    if (!wrap || !sbomState.result) return;
+    var list = (sbomState.result.advisories || []).filter(function (a) {
+      return sbomState.filter === "all" || a.priority === sbomState.filter;
+    });
+    if (!list.length) {
+      wrap.innerHTML = '<p class="bw-sub">No advisories matched this filter across ' + esc(sbomState.result.packages_parsed) + ' parsed packages.</p>';
+      return;
+    }
+    var rows = list.map(function (a) {
+      var badgeCls = a.priority === "Fix Today" ? "sbom-badge-today" : (a.priority === "Fix This Week" ? "sbom-badge-week" : "sbom-badge-monitor");
+      var epssPct = a.epss !== null && a.epss !== undefined ? (Math.round(Number(a.epss) * 1000) / 10) + "%" : "—";
+      var cvssTxt = a.cvss !== null && a.cvss !== undefined ? Number(a.cvss).toFixed(1) : "—";
+      var refHref = validHttpUrl(a.reference);
+      var idHtml = refHref
+        ? '<a href="' + esc(refHref) + '" target="_blank" rel="noopener noreferrer">' + esc(a.cve || a.id) + '</a>'
+        : esc(a.cve || a.id);
+      var kevHtml = a.in_kev ? '<span class="sbom-kev-chip">CISA KEV</span>' : '';
+      return '<tr>' +
+        '<td data-label="Priority"><span class="sbom-badge ' + badgeCls + '">' + esc(a.priority) + '</span>' + kevHtml + '</td>' +
+        '<td data-label="Package"><strong>' + esc(a.package) + '</strong><br><span class="bw-muted-inline">' + esc(a.ecosystem) + ' @ ' + esc(a.version) + '</span></td>' +
+        '<td data-label="Advisory">' + idHtml + '<br><span class="bw-muted-inline">' + esc(a.id) + '</span></td>' +
+        '<td data-label="EPSS / CVSS">EPSS ' + esc(epssPct) + '<br><span class="bw-muted-inline">CVSS ' + esc(cvssTxt) + '</span></td>' +
+        '<td data-label="Fixed In">' + (a.fixed_in ? '<code>' + esc(a.fixed_in) + '</code>' : '—') + '</td>' +
+        '<td data-label="Summary">' + esc(a.summary || "") + '</td>' +
+      '</tr>';
+    }).join("");
+    wrap.innerHTML = '<div class="bw-table-wrap"><table class="bw-table bw-stack"><thead><tr><th>Priority</th><th>Package</th><th>Advisory</th><th>EPSS / CVSS</th><th>Fixed In</th><th>Summary</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  function wireSbomCheck() {
+    var form = document.getElementById("sbom-form");
+    var fileInput = document.getElementById("sbom-file");
+    var dropzone = document.getElementById("sbom-dropzone");
+    var fnInput = document.getElementById("sbom-filename");
+    var txtInput = document.getElementById("sbom-content");
+    var sampleBtn = document.getElementById("sbom-load-sample");
+    var runBtn = document.getElementById("sbom-run-btn");
+    var statusEl = document.getElementById("sbom-status");
+    var resWrap = document.getElementById("sbom-results");
+    var csvBtn = document.getElementById("sbom-export-csv");
+    var jsonBtn = document.getElementById("sbom-export-json");
+
+    function loadFile(f) {
+      if (!f) return;
+      if (f.size > 524288) {
+        if (statusEl) statusEl.textContent = "File exceeds the 512 KB limit. Upload a smaller lockfile or SBOM.";
+        return;
+      }
+      var reader = new FileReader();
+      reader.onload = function () {
+        if (fnInput) fnInput.value = f.name || "package.json";
+        if (txtInput) txtInput.value = String(reader.result || "");
+        if (statusEl) statusEl.textContent = "Loaded " + (f.name || "file") + " (" + f.size + " bytes). Click Check Dependencies to run live OSV.dev + CISA KEV + FIRST EPSS triage.";
+      };
+      reader.readAsText(f);
+    }
+
+    if (dropzone && fileInput) {
+      dropzone.addEventListener("click", function () { fileInput.click(); });
+      dropzone.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" || e.key === " ") { e.preventDefault(); fileInput.click(); }
+      });
+      dropzone.addEventListener("dragover", function (e) { e.preventDefault(); dropzone.classList.add("is-drag"); });
+      dropzone.addEventListener("dragleave", function () { dropzone.classList.remove("is-drag"); });
+      dropzone.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dropzone.classList.remove("is-drag");
+        if (e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+      });
+      fileInput.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) loadFile(fileInput.files[0]);
+      });
+    }
+
+    if (sampleBtn) {
+      sampleBtn.addEventListener("click", function () {
+        if (fnInput) fnInput.value = "package.json";
+        if (txtInput) {
+          txtInput.value = JSON.stringify({
+            name: "example-web-service",
+            version: "1.0.0",
+            dependencies: {
+              lodash: "4.17.20",
+              axios: "0.21.1",
+              express: "4.21.2"
+            }
+          }, null, 2);
+        }
+        if (statusEl) statusEl.textContent = "Loaded example package.json (example data: lodash@4.17.20, axios@0.21.1, express@4.21.2). Click Check Dependencies to query live OSV.dev + CISA KEV + FIRST EPSS.";
+      });
+    }
+
+    document.querySelectorAll("[data-sbom-filter]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        sbomState.filter = btn.getAttribute("data-sbom-filter") || "all";
+        document.querySelectorAll("[data-sbom-filter]").forEach(function (b) {
+          b.classList.toggle("is-active", b === btn);
+        });
+        renderSbomTable();
+      });
+    });
+
+    if (csvBtn) {
+      csvBtn.addEventListener("click", function () {
+        if (!sbomState.result) return;
+        var rows = [["Priority", "Package", "Version", "Ecosystem", "Advisory ID", "CVE", "CISA KEV", "EPSS", "CVSS", "Fixed In", "Summary", "Reference"]];
+        (sbomState.result.advisories || []).forEach(function (a) {
+          rows.push([
+            a.priority, a.package, a.version, a.ecosystem, a.id, a.cve || "",
+            a.in_kev ? "Yes" : "No", a.epss !== null ? String(a.epss) : "",
+            a.cvss !== null ? String(a.cvss) : "", a.fixed_in || "", a.summary || "", a.reference || ""
+          ]);
+        });
+        var csv = rows.map(function (r) { return r.map(spCsvCell).join(","); }).join("\r\n");
+        spDownloadBlob("solwhale-sbom-triage.csv", "text/csv;charset=utf-8", csv);
+      });
+    }
+
+    if (jsonBtn) {
+      jsonBtn.addEventListener("click", function () {
+        if (!sbomState.result) return;
+        spDownloadBlob("solwhale-sbom-triage.json", "application/json;charset=utf-8", JSON.stringify(sbomState.result, null, 2));
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var content = txtInput ? txtInput.value.trim() : "";
+        var filename = fnInput ? fnInput.value.trim() : "package.json";
+        if (!content) {
+          if (statusEl) statusEl.textContent = "Paste or drop a package.json, requirements.txt, go.mod, CycloneDX, or SPDX file first.";
+          return;
+        }
+        if (runBtn) { runBtn.disabled = true; runBtn.textContent = "Checking OSV + KEV + EPSS..."; }
+        if (statusEl) statusEl.textContent = "Querying live OSV.dev, CISA KEV, and FIRST EPSS feeds...";
+        api("/business/sbom/check", "POST", { filename: filename, content: content }).then(function (data) {
+          sbomState.result = data;
+          sbomState.filter = "all";
+          state.lastSbom = data;
+          document.querySelectorAll("[data-sbom-filter]").forEach(function (b) {
+            b.classList.toggle("is-active", b.getAttribute("data-sbom-filter") === "all");
+          });
+          var c = data.counts || {};
+          var e1 = document.getElementById("sbom-cnt-today"); if (e1) e1.textContent = String(c.fix_today || 0);
+          var e2 = document.getElementById("sbom-cnt-week"); if (e2) e2.textContent = String(c.fix_this_week || 0);
+          var e3 = document.getElementById("sbom-cnt-monitor"); if (e3) e3.textContent = String(c.monitor || 0);
+          var e4 = document.getElementById("sbom-cnt-clean"); if (e4) e4.textContent = String(c.clean_packages || 0);
+          if (resWrap) resWrap.hidden = false;
+          if (csvBtn) csvBtn.hidden = false;
+          if (jsonBtn) jsonBtn.hidden = false;
+          if (statusEl) statusEl.textContent = "Checked " + data.packages_parsed + " packages (" + data.format + ") at " + data.checked_at + ".";
+          renderSbomTable();
+        }).catch(function (err) {
+          if (statusEl) statusEl.textContent = (err && err.message) ? err.message : "SBOM check failed. Please try again.";
+        }).finally(function () {
+          if (runBtn) { runBtn.disabled = false; runBtn.textContent = "Check Dependencies"; }
+        });
+      });
+    }
+  }
+
+  /* ==================== Upgrade #3: One-Click NIS2 External Readiness Brief ==================== */
+  var NIS2_SHORT_CAPTION = "Passive external technical snapshot only — not legal advice, a formal assessment, or NIS2 certification. Organizational and on-network NIS2 obligations require separate review with qualified counsel.";
+  var NIS2_VERBATIM_DISCLAIMER = "Informational Notice — Not Legal Advice or a Formal Assessment: This NIS2 External Readiness Brief is an automated snapshot generated solely from passive observation of externally accessible technical signals (including DNS, TLS, email authentication, and HTTP headers) at the UTC timestamp shown. It is provided for informational and technical preparation purposes only, as is, without warranty of any kind. It does not constitute legal advice, a formal compliance assessment, or certification under Directive (EU) 2022/2555 (NIS2) or any national implementing law, and it cannot observe governance, supply-chain, organizational, or on-network controls. Organisations should consult qualified legal counsel and accredited assessors to determine their NIS2 scope and statutory obligations.";
+
+  function nis2BuildData(scopeVal) {
+    var allPrimary = (state.domains || []).filter(function (d) { return d.kind === "primary"; });
+    var vendors = (state.domains || []).filter(function (d) { return d.kind === "vendor"; });
+    var scoped = scopeVal && scopeVal !== "__all__"
+      ? allPrimary.filter(function (d) { return d.domain === scopeVal; })
+      : allPrimary;
+    var utcNow = new Date().toISOString();
+
+    var scores = scoped.map(function (d) { return Number(d.latest_score); }).filter(function (n) { return Number.isFinite(n); });
+    var avgScore = scores.length ? Math.round(scores.reduce(function (a, b) { return a + b; }, 0) / scores.length) : null;
+    var hstsCount = scoped.filter(function (d) { return d.latest && d.latest.headers && d.latest.headers.hsts; }).length;
+    var cspCount = scoped.filter(function (d) { return d.latest && d.latest.headers && d.latest.headers.csp; }).length;
+    var dmarcCount = scoped.filter(function (d) {
+      var p = d.latest && d.latest.dns && d.latest.dns.dmarcPolicy;
+      return p === "reject" || p === "quarantine";
+    }).length;
+    var spfCount = scoped.filter(function (d) { return d.latest && d.latest.dns && d.latest.dns.spf; }).length;
+    var mtaCount = scoped.filter(function (d) { return d.latest && d.latest.dns && d.latest.dns.mtaSts; }).length;
+    var sbom = state.lastSbom || null;
+
+    var themes = [
+      {
+        theme: "1. Risk Analysis & External Posture Monitoring",
+        article: "NIS2 Art. 21(2)(a)",
+        status: scoped.length > 0 && (avgScore === null || avgScore >= 70) ? "Observed" : "Needs Attention",
+        evidence: scoped.length > 0
+          ? scoped.length + " primary domain(s) under automated passive monitoring" + (avgScore !== null ? " (average SolWhale Score: " + avgScore + "/100)." : ".")
+          : "No primary domains added to Business Workspace yet. Add domains in Tool 1 to capture continuous external posture."
+      },
+      {
+        theme: "2. Incident Handling & 24h / 72h / 1-Month Notification Readiness",
+        article: "NIS2 Art. 21(2)(b) & Art. 23",
+        status: "Outside External Scope",
+        evidence: "Tool 11 (Incident Clock) provides 24h early-warning, 72h incident notification, and 1-month final report countdowns, and Tool 10 monitors third-party leak mentions. Organizational response procedures and CSIRT filing workflows cannot be observed externally."
+      },
+      {
+        theme: "3. Supply-Chain & Subprocessor Hygiene",
+        article: "NIS2 Art. 21(2)(d)",
+        status: vendors.length > 0 ? "Observed" : "Outside External Scope",
+        evidence: vendors.length > 0
+          ? vendors.length + " third-party vendor domain(s) passively scored in Tool 4 (Vendor Scorecard). Contractual supply-chain governance remains outside external observation scope."
+          : "No vendor domains tracked yet. Contractual supplier governance and on-network dependencies remain outside external observation scope."
+      },
+      {
+        theme: "4. Network, TLS & Service Hardening",
+        article: "NIS2 Art. 21(2)(e)",
+        status: scoped.length > 0 && hstsCount === scoped.length ? "Observed" : "Needs Attention",
+        evidence: scoped.length > 0
+          ? "HSTS observed on " + hstsCount + "/" + scoped.length + " domain(s); CSP observed on " + cspCount + "/" + scoped.length + " domain(s). On-network segmentation and endpoint controls are outside external scope."
+          : "Add primary domains to observe TLS, HSTS, CSP, and exposed service headers."
+      },
+      {
+        theme: "5. Email Authentication & Cryptography Hygiene",
+        article: "NIS2 Art. 21(2)(h)",
+        status: scoped.length > 0 && dmarcCount === scoped.length && spfCount === scoped.length ? "Observed" : "Needs Attention",
+        evidence: scoped.length > 0
+          ? "DMARC quarantine/reject observed on " + dmarcCount + "/" + scoped.length + " domain(s); SPF on " + spfCount + "/" + scoped.length + "; MTA-STS on " + mtaCount + "/" + scoped.length + "."
+          : "Add primary domains to inspect DMARC, SPF, DKIM, and MTA-STS records."
+      },
+      {
+        theme: "6. Vulnerability Handling & KEV/EPSS Prioritisation",
+        article: "NIS2 Art. 21(2)(e)",
+        status: sbom ? ((sbom.counts && sbom.counts.fix_today > 0) ? "Needs Attention" : "Observed") : "Outside External Scope",
+        evidence: sbom
+          ? "Latest Tool 15 SBOM check (" + sbom.packages_parsed + " packages): " + (sbom.counts.fix_today || 0) + " Fix Today, " + (sbom.counts.fix_this_week || 0) + " Fix This Week, " + (sbom.counts.monitor || 0) + " Monitor (OSV.dev + CISA KEV + FIRST EPSS)."
+          : "Run Tool 15 (SBOM & Lockfile Risk Check) to attach live OSV.dev + CISA KEV + FIRST EPSS dependency triage; on-host patching workflows remain outside external scope."
+      }
+    ];
+
+    return {
+      utc: utcNow,
+      scopeLabel: scopeVal && scopeVal !== "__all__" ? scopeVal : ("All Monitored Primary Domains (" + allPrimary.length + ")"),
+      avgScore: avgScore,
+      domains: scoped,
+      themes: themes
+    };
+  }
+
+  function nis2RenderModal() {
+    var body = document.getElementById("nis2-modal-body");
+    var scopeSel = document.getElementById("nis2-scope");
+    if (!body) return;
+    var data = nis2BuildData(scopeSel ? scopeSel.value : "__all__");
+    var rowsHtml = data.themes.map(function (t) {
+      var cls = t.status === "Observed" ? "nis2-tag-obs" : (t.status === "Needs Attention" ? "nis2-tag-attn" : "nis2-tag-out");
+      return '<div class="bb-sec">' +
+        '<div class="bw-form-row bw-between">' +
+          '<div><strong>' + esc(t.theme) + '</strong> <span class="bw-muted-inline">(' + esc(t.article) + ')</span></div>' +
+          '<span class="nis2-tag ' + cls + '">' + esc(t.status) + '</span>' +
+        '</div>' +
+        '<p class="bw-sub bw-mt-8 bw-m-0">' + esc(t.evidence) + '</p>' +
+      '</div>';
+    }).join("");
+
+    body.innerHTML =
+      '<div class="bb-doc">' +
+        '<div class="bb-head">' +
+          '<div>' +
+            '<div class="bb-kicker">SolWhale Labs &middot; Business Workspace</div>' +
+            '<h2>NIS2 External Readiness Brief</h2>' +
+            '<div class="bw-muted-inline">Scope: ' + esc(data.scopeLabel) + ' &middot; UTC Snapshot: ' + esc(data.utc) + '</div>' +
+          '</div>' +
+          '<div class="bb-score-pill">External Score: ' + (data.avgScore !== null ? esc(data.avgScore) + '/100' : 'N/A') + '</div>' +
+        '</div>' +
+        '<p class="nis2-caption">' + esc(NIS2_SHORT_CAPTION) + '</p>' +
+        rowsHtml +
+        '<div class="nis2-disclaimer"><strong>' + esc(NIS2_VERBATIM_DISCLAIMER.split(":")[0]) + ':</strong>' + esc(NIS2_VERBATIM_DISCLAIMER.slice(NIS2_VERBATIM_DISCLAIMER.indexOf(":") + 1)) + '<br><br>UTC Snapshot Timestamp: ' + esc(data.utc) + '</div>' +
+      '</div>';
+  }
+
+  function nis2PlainText(scopeVal) {
+    var data = nis2BuildData(scopeVal);
+    var lines = [
+      "SOLWHALE LABS — NIS2 EXTERNAL READINESS BRIEF",
+      "Scope: " + data.scopeLabel,
+      "UTC Snapshot: " + data.utc,
+      "Average External Score: " + (data.avgScore !== null ? data.avgScore + "/100" : "N/A"),
+      "",
+      NIS2_SHORT_CAPTION,
+      ""
+    ];
+    data.themes.forEach(function (t) {
+      lines.push(t.theme + " (" + t.article + ") — [" + t.status + "]");
+      lines.push("  " + t.evidence);
+      lines.push("");
+    });
+    lines.push(NIS2_VERBATIM_DISCLAIMER);
+    return lines.join("\n");
+  }
+
+  function wireNis2Brief() {
+    var openBtn = document.getElementById("nis2-open");
+    var modal = document.getElementById("nis2-modal");
+    var closeBtn = document.getElementById("nis2-close");
+    var scopeSel = document.getElementById("nis2-scope");
+    var printBtn = document.getElementById("nis2-print");
+    var copyBtn = document.getElementById("nis2-copy");
+
+    function populateScope() {
+      if (!scopeSel) return;
+      var primary = (state.domains || []).filter(function (d) { return d.kind === "primary"; });
+      var opts = '<option value="__all__">All Primary Domains (' + primary.length + ')</option>';
+      primary.forEach(function (d) {
+        opts += '<option value="' + esc(d.domain) + '">' + esc(d.domain) + '</option>';
+      });
+      scopeSel.innerHTML = opts;
+    }
+
+    function closeNis2() {
+      if (modal) modal.hidden = true;
+      document.body.classList.remove("nis2-print-brief");
+    }
+
+    if (openBtn && modal) {
+      openBtn.addEventListener("click", function () {
+        populateScope();
+        nis2RenderModal();
+        modal.hidden = false;
+      });
+    }
+    if (scopeSel) {
+      scopeSel.addEventListener("change", nis2RenderModal);
+    }
+    if (closeBtn) closeBtn.addEventListener("click", closeNis2);
+    if (modal) {
+      modal.addEventListener("click", function (e) {
+        if (e.target === modal) closeNis2();
+      });
+    }
+    if (printBtn) {
+      printBtn.addEventListener("click", function () {
+        document.body.classList.add("nis2-print-brief");
+        window.print();
+        setTimeout(function () { document.body.classList.remove("nis2-print-brief"); }, 600);
+      });
+    }
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var txt = nis2PlainText(scopeSel ? scopeSel.value : "__all__");
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(function () {
+            copyBtn.textContent = "Copied Brief";
+            setTimeout(function () { copyBtn.textContent = "Copy Plain-Text Brief"; }, 1800);
+          }).catch(function () {});
+        }
+      });
+    }
+  }
+
   function bootstrap() {
     state.token = readToken();
     if (!state.token) {
@@ -2229,6 +2599,8 @@
     wireHardening();
     wireSubprocessors();
     wireTrustPack();
+    wireSbomCheck();
+    wireNis2Brief();
     removeFloatingTopButtons();
     try {
       new MutationObserver(removeFloatingTopButtons).observe(document.body, { childList: true });

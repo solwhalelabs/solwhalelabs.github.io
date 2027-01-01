@@ -254,6 +254,50 @@
     </div>
   </section>
 
+
+  <section id="solwhale-mcp" class="swu-section" aria-labelledby="mcp-heading">
+    <div style="border:1px solid rgba(34,211,238,0.28);background:rgba(12,18,28,0.88);border-radius:16px;padding:24px;">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:14px;">
+        <div>
+          <span style="display:inline-block;padding:3px 10px;border-radius:999px;font-size:0.75rem;font-weight:700;background:rgba(34,211,238,0.14);color:#67E8F9;border:1px solid rgba(34,211,238,0.38);margin-bottom:8px;">MCP 2025-03-26 &middot; Read-Only JSON-RPC 2.0</span>
+          <h2 id="mcp-heading" style="margin:0 0 6px;font-size:1.35rem;color:#F8FAFC;">SolWhale MCP Server (AI Agent &amp; Developer Integration)</h2>
+          <p style="margin:0;color:#94A3B8;font-size:0.93rem;max-width:72ch;">Connect MCP-compatible AI assistants and developer tools directly to SolWhale Labs&rsquo; passive external posture, CVE priority triage, and Threat DB intelligence. Zero API keys required; rate-limited to 30 requests/minute per IP.</p>
+        </div>
+        <button type="button" class="swu-btn-secondary" data-mcp-copy="mcp-json-snippet">Copy JSON Config</button>
+      </div>
+
+      <p style="margin:0 0 12px;font-size:0.88rem;color:#CBD5E1;"><strong>Endpoint:</strong> <code>https://api.solwhalelabs.com/mcp</code> &middot; <strong>Discovery:</strong> <code>https://api.solwhalelabs.com/.well-known/mcp.json</code></p>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-bottom:16px;">
+        <div style="padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(5,7,11,0.65);">
+          <strong style="color:#67E8F9;font-size:0.86rem;"><code>solwhale_scan_domain</code></strong>
+          <p style="margin:4px 0 0;color:#94A3B8;font-size:0.82rem;">Passive domain posture &amp; AI/MCP exposure summary.</p>
+        </div>
+        <div style="padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(5,7,11,0.65);">
+          <strong style="color:#67E8F9;font-size:0.86rem;"><code>solwhale_check_cve</code></strong>
+          <p style="margin:4px 0 0;color:#94A3B8;font-size:0.82rem;">Live OSV.dev + CISA KEV + FIRST EPSS triage (Fix Today / Fix This Week / Monitor).</p>
+        </div>
+        <div style="padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(5,7,11,0.65);">
+          <strong style="color:#67E8F9;font-size:0.86rem;"><code>solwhale_threat_db_status</code></strong>
+          <p style="margin:4px 0 0;color:#94A3B8;font-size:0.82rem;">Live Threat DB manifest version and indicator counts.</p>
+        </div>
+        <div style="padding:12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(5,7,11,0.65);">
+          <strong style="color:#67E8F9;font-size:0.86rem;"><code>solwhale_ask_andreas</code></strong>
+          <p style="margin:4px 0 0;color:#94A3B8;font-size:0.82rem;">Read-only cybersecurity &amp; SolWhale Q&amp;A via Andreas.</p>
+        </div>
+      </div>
+
+      <pre id="mcp-json-snippet" style="margin:0;padding:14px;border-radius:10px;background:#05070B;border:1px solid rgba(148,163,184,0.2);color:#E2E8F0;font-size:0.8rem;overflow-x:auto;line-height:1.5;">{
+  "mcpServers": {
+    "solwhale": {
+      "url": "https://api.solwhalelabs.com/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}</pre>
+    </div>
+  </section>
+
   <section class="swu-sub-banner" aria-label="SolWhale Subscriptions">
     <div class="swu-sub-banner-copy">
       <h2>Zero per-tool fees. Two clear plans.</h2>
@@ -274,6 +318,7 @@
   </div>
 </footer>
 <!-- swl:footer:end -->
+<script src="/assets/mcp-copy.js?v=20270101u4" defer></script>
 <script src="/assets/andreas-widget.js?v=20270101a3" defer></script>
 </body>
 </html>

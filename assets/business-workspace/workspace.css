@@ -799,9 +799,8 @@
 
 /* Balanced desktop navigation and cleaner mobile DNS cards */
 @media (min-width: 1100px) {
-  .bw-tabs { display: grid; grid-template-columns: repeat(20, minmax(0, 1fr)); gap: 6px; }
-  .bw-tab { grid-column: span 5; padding: 9px 6px; text-align: center; min-width: 0; }
-  .bw-tab:nth-child(-n+5) { grid-column: span 4; }
+  .bw-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+  .bw-tab { grid-column: auto; padding: 9px 6px; text-align: center; min-width: 0; }
   .bw-ddos-table td[data-label="Role"] { white-space: nowrap; }
   .bw-ddos-table td[data-label="Role"] .bw-muted-inline { display: block; font-size: 0.82rem; }
 }
@@ -1305,3 +1304,106 @@ body.bb-modal-open { overflow: hidden; }
 .tp-modal-score { font-size: 1.15rem; }
 .tp-modal-ts { display: block; font-size: 0.72rem; }
 .tp-modal-disc { margin-top: 12px; }
+
+/* ===== 2027-01-01 Tool 15: SBOM Check & One-Click NIS2 External Readiness Brief ===== */
+.nis2-open-btn {
+  background: rgba(34, 211, 238, 0.14);
+  border: 1px solid rgba(34, 211, 238, 0.45);
+  color: #67E8F9;
+}
+.nis2-open-btn:hover { background: rgba(34, 211, 238, 0.24); color: #FFFFFF; }
+.sbom-dropzone {
+  margin-top: 12px;
+  padding: 20px 16px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(34, 211, 238, 0.38);
+  background: rgba(34, 211, 238, 0.04);
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.18s ease, background 0.18s ease;
+}
+.sbom-dropzone:hover, .sbom-dropzone.is-drag {
+  border-color: #22D3EE;
+  background: rgba(34, 211, 238, 0.10);
+}
+.sbom-drop-title { font-weight: 600; color: #F1F5F9; font-size: 0.94rem; }
+.sbom-drop-sub { margin-top: 6px; color: var(--bw-muted); font-size: 0.83rem; }
+.sbom-textarea { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.82rem; width: 100%; box-sizing: border-box; }
+.sbom-val-cyan { color: #22D3EE; }
+.sbom-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.sbom-pill {
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--bw-border);
+  background: rgba(15, 23, 42, 0.72);
+  color: var(--bw-text);
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sbom-pill.is-active {
+  background: rgba(34, 211, 238, 0.18);
+  border-color: #22D3EE;
+  color: #67E8F9;
+}
+.sbom-badge {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.sbom-badge-today { background: rgba(248, 113, 113, 0.16); color: #FCA5A5; border: 1px solid rgba(248, 113, 113, 0.45); }
+.sbom-badge-week { background: rgba(251, 191, 36, 0.16); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.45); }
+.sbom-badge-monitor { background: rgba(34, 211, 238, 0.14); color: #67E8F9; border: 1px solid rgba(34, 211, 238, 0.38); }
+.sbom-kev-chip {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(239, 68, 68, 0.24);
+  color: #FECACA;
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+.nis2-caption {
+  margin: 10px 0 14px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(34, 211, 238, 0.3);
+  background: rgba(34, 211, 238, 0.06);
+  font-size: 0.84rem;
+  line-height: 1.5;
+}
+.nis2-tag {
+  display: inline-block;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.nis2-tag-obs { background: rgba(52, 211, 153, 0.16); color: #6EE7B7; border: 1px solid rgba(52, 211, 153, 0.42); }
+.nis2-tag-attn { background: rgba(251, 191, 36, 0.16); color: #FDE68A; border: 1px solid rgba(251, 191, 36, 0.45); }
+.nis2-tag-out { background: rgba(148, 163, 184, 0.16); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.4); }
+.nis2-disclaimer {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--bw-border);
+  background: rgba(15, 23, 42, 0.65);
+  font-size: 0.8rem;
+  line-height: 1.55;
+  color: var(--bw-muted);
+}
+@media print {
+  body.nis2-print-brief > *:not(#nis2-modal) { display: none !important; }
+  body.nis2-print-brief #nis2-modal { position: static !important; display: block !important; background: #FFFFFF !important; padding: 0 !important; overflow: visible !important; }
+  body.nis2-print-brief #nis2-modal .bb-dialog { box-shadow: none !important; border: none !important; max-width: none !important; background: #FFFFFF !important; color: #0B1220 !important; padding: 0 !important; }
+  body.nis2-print-brief #nis2-modal .no-print { display: none !important; }
+  body.nis2-print-brief #nis2-modal .bb-doc { background: #FFFFFF !important; color: #0B1220 !important; border: none !important; padding: 0 !important; }
+  body.nis2-print-brief #nis2-modal .bb-sec, body.nis2-print-brief #nis2-modal .nis2-caption, body.nis2-print-brief #nis2-modal .nis2-disclaimer { border-color: #CBD5E1 !important; background: #FFFFFF !important; color: #0B1220 !important; }
+  body.nis2-print-brief #nis2-modal .nis2-tag { color: #0B1220 !important; background: #F1F5F9 !important; border-color: #94A3B8 !important; }
+}

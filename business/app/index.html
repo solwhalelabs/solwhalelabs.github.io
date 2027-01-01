@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20261231t14b">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20270101u4">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -84,7 +84,7 @@
     </div>
   </section>
 
-  <!-- Authenticated 14-tool Business Workspace -->
+  <!-- Authenticated 15-tool Business Workspace -->
   <section id="bw-workspace" hidden>
     <div class="bw-topbar">
       <div>
@@ -94,6 +94,7 @@
       <div class="bw-topbar-meta no-print">
         <span class="bw-badge bw-badge-muted" id="bw-user-email"></span>
         <button type="button" class="bw-btn bw-btn-sm bb-open-btn" id="bb-open">Executive Board Brief (Print / PDF)</button>
+        <button type="button" class="bw-btn bw-btn-sm nis2-open-btn" id="nis2-open">NIS2 Readiness Brief (Print / PDF)</button>
         <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" data-print-pdf="1">Export Boardroom PDF</button>
         <a class="bw-btn bw-btn-ghost bw-btn-sm" id="bw-portal-btn" href="https://billing.stripe.com/p/login/6oUdR162E9JabFUb0N1wY00">Manage Subscription</a>
       </div>
@@ -123,6 +124,7 @@
         <option value="hardening">12. DNS &amp; Email Hardening</option>
         <option value="subprocessors">13. Subprocessor &amp; Shadow AI Radar</option>
         <option value="trust-pack">14. Security Questionnaire &amp; Trust Pack</option>
+        <option value="sbom">15. SBOM &amp; Lockfile Risk Check</option>
       </select>
     </div>
 
@@ -141,6 +143,7 @@
       <button type="button" class="bw-tab" data-tab="hardening">12. DNS Hardening</button>
       <button type="button" class="bw-tab" data-tab="subprocessors">13. Subprocessor &amp; AI</button>
       <button type="button" class="bw-tab" data-tab="trust-pack">14. Trust Pack &amp; Q&amp;A</button>
+      <button type="button" class="bw-tab" data-tab="sbom">15. SBOM &amp; Lockfile</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -685,6 +688,62 @@
         <p class="bw-sub bw-mt-14">Externally observed answers reflect passive DNS, TLS, HTTP header, and discovery checks at the recorded UTC timestamp. Self-attested answers reflect selections entered by your organization and are not independently inspected by SolWhale Labs.</p>
       </div>
     </div>
+
+    <!-- Tool 15: SBOM & Lockfile Vulnerability Check -->
+    <div id="panel-sbom" class="bw-panel">
+      <div class="bw-card">
+        <div class="bw-form-row bw-between">
+          <div>
+            <h2>15. SBOM &amp; Lockfile Vulnerability Check</h2>
+            <p class="bw-sub">Drop or paste <code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, CycloneDX JSON, or SPDX JSON to check live against OSV.dev, CISA KEV, and FIRST EPSS with <strong>Fix Today</strong>, <strong>Fix This Week</strong>, and <strong>Monitor</strong> priority tags.</p>
+          </div>
+          <div class="bw-form-row">
+            <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="sbom-load-sample">Load Sample package.json (Example Data)</button>
+          </div>
+        </div>
+
+        <div id="sbom-dropzone" class="sbom-dropzone" tabindex="0" role="button" aria-label="Drop an SBOM or lockfile or click to choose a file">
+          <input type="file" id="sbom-file" accept=".json,.txt,.mod,.sbom,application/json,text/plain" hidden />
+          <div class="sbom-drop-title">Drop <code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, CycloneDX, or SPDX file here</div>
+          <div class="sbom-drop-sub">Or click to choose a file (up to 512 KB, up to 200 packages per check). Content is checked live and never stored.</div>
+        </div>
+
+        <form id="sbom-form" class="bw-mt-12">
+          <div class="bw-form-row bw-mb-12">
+            <label for="sbom-filename" class="bw-sr-only">Filename</label>
+            <input type="text" id="sbom-filename" class="bw-input" placeholder="Filename (for example, package.json, requirements.txt, go.mod, sbom.cdx.json)" value="package.json" />
+            <button type="submit" class="bw-btn" id="sbom-run-btn">Check Dependencies</button>
+          </div>
+          <label for="sbom-content" class="bw-sr-only">Paste manifest or SBOM content</label>
+          <textarea id="sbom-content" class="bw-textarea sbom-textarea" rows="8" placeholder="Paste package.json, requirements.txt, go.mod, CycloneDX JSON, or SPDX JSON here..."></textarea>
+          <div class="bw-form-row bw-mt-12 bw-between">
+            <p class="bw-sub bw-m-0" id="sbom-status">Ready. Priority thresholds: Fix Today (CISA KEV, EPSS &ge; 20%, or CVSS &ge; 9.0) &middot; Fix This Week (EPSS &ge; 5% or CVSS &ge; 7.0) &middot; Monitor (all other advisories).</p>
+            <div class="bw-form-row">
+              <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="sbom-export-csv" hidden>Export CSV</button>
+              <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="sbom-export-json" hidden>Export JSON</button>
+            </div>
+          </div>
+        </form>
+
+        <div id="sbom-results" hidden class="bw-mt-18">
+          <div class="bw-grid-4 bw-mb-14">
+            <div class="bw-stat sbom-stat-today"><div class="bw-stat-label">Fix Today</div><div class="bw-stat-val bw-val-bad" id="sbom-cnt-today">0</div></div>
+            <div class="bw-stat sbom-stat-week"><div class="bw-stat-label">Fix This Week</div><div class="bw-stat-val bw-val-warn" id="sbom-cnt-week">0</div></div>
+            <div class="bw-stat sbom-stat-mon"><div class="bw-stat-label">Monitor</div><div class="bw-stat-val sbom-val-cyan" id="sbom-cnt-monitor">0</div></div>
+            <div class="bw-stat sbom-stat-clean"><div class="bw-stat-label">Clean Packages</div><div class="bw-stat-val bw-val-ok" id="sbom-cnt-clean">0</div></div>
+          </div>
+
+          <div class="sbom-filters bw-mb-12" role="group" aria-label="Filter advisories by priority">
+            <button type="button" class="sbom-pill is-active" data-sbom-filter="all">All Advisories</button>
+            <button type="button" class="sbom-pill" data-sbom-filter="Fix Today">Fix Today</button>
+            <button type="button" class="sbom-pill" data-sbom-filter="Fix This Week">Fix This Week</button>
+            <button type="button" class="sbom-pill" data-sbom-filter="Monitor">Monitor</button>
+          </div>
+
+          <div id="sbom-table-wrap"></div>
+        </div>
+      </div>
+    </div>
   </section>
 </main>
 
@@ -721,6 +780,24 @@
   </div>
 </div>
 
+
+<!-- NIS2 External Readiness Brief modal -->
+<div id="nis2-modal" class="bb-modal" role="dialog" aria-modal="true" aria-labelledby="nis2-modal-title" hidden>
+  <div class="bb-dialog">
+    <div class="bb-toolbar no-print">
+      <h2 id="nis2-modal-title" class="bb-toolbar-title">NIS2 External Readiness Brief</h2>
+      <div class="bb-toolbar-controls">
+        <label class="bb-scope-label" for="nis2-scope">Scope</label>
+        <select id="nis2-scope" class="bw-select bb-scope" aria-label="NIS2 Brief domain scope"></select>
+        <button type="button" class="bw-btn bw-btn-sm" id="nis2-print">Print / Save as PDF</button>
+        <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="nis2-copy">Copy Plain-Text Brief</button>
+        <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="nis2-close" aria-label="Close NIS2 External Readiness Brief">Close</button>
+      </div>
+    </div>
+    <div id="nis2-modal-body" class="bb-body"></div>
+  </div>
+</div>
+
 <!-- swl:footer:start -->
 <footer class="swu-footer">
   <div class="swu-footer-inner">
@@ -733,7 +810,7 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261230eur79" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20270101r3" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20270101u4" defer></script>
 <script src="/assets/andreas-widget.js?v=20270101a3" defer></script>
 </body>
 </html>
