@@ -7,7 +7,27 @@
   window.__swlAndreasInit = true;
 
   var API_URL = "https://api.solwhalelabs.com/api/andreas";
-  var CSS_HREF = "/assets/andreas-widget.css?v=20270101a2";
+
+  function warmApiConnection() {
+    if (!document.head) {
+      document.addEventListener("DOMContentLoaded", warmApiConnection, { once: true });
+      return;
+    }
+    var origin = "https://api.solwhalelabs.com";
+    ["preconnect", "dns-prefetch"].forEach(function (rel) {
+      var links = document.querySelectorAll('link[rel="' + rel + '"]');
+      for (var i = 0; i < links.length; i++) {
+        if (links[i].href === origin || links[i].href === origin + "/") return;
+      }
+      var link = document.createElement("link");
+      link.rel = rel;
+      link.href = origin;
+      if (rel === "preconnect") link.setAttribute("crossorigin", "");
+      document.head.appendChild(link);
+    });
+  }
+  warmApiConnection();
+  var CSS_HREF = "/assets/andreas-widget.css?v=20270101a3";
   var POSES = {
     "thumbs-up": { webp: "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", jpg: "/assets/mascot/andreas-thumbs-up.jpg?v=20270101a2" },
     "scanning": { webp: "/assets/mascot/andreas-scanning.webp", jpg: "/assets/mascot/andreas-scanning.jpg" },
@@ -225,7 +245,7 @@
 
     addMessage(
       "assistant",
-      "Hi, I'm Andreas. Ask me about SolWhale Personal or Business plans, Android & Browser protection, or which passive security tool fits your need.",
+      "Hey, I'm Andreas 👋 Good to see you. What's going on today? Ask me anything about your phone, browser, accounts, or a link that looks dodgy.",
       []
     );
 
@@ -361,7 +381,23 @@
       startersEl.style.display = "none";
 
       addMessage("user", clean, []);
-      var scanningBubble = addMessage("assistant", "Scanning SolWhale knowledge…", []);
+      var scanningBubble = addMessage("assistant", "Andreas is typing…", []);
+      scanningBubble.setAttribute("role", "status");
+      var typingBody = scanningBubble.firstChild;
+      typingBody.textContent = "Andreas is typing";
+      var typingDots = document.createElement("span");
+      typingDots.className = "swl-andreas-typing-dots";
+      var typingEllipsis = document.createElement("span");
+      typingEllipsis.className = "swl-andreas-typing-label";
+      typingEllipsis.textContent = "…";
+      typingDots.appendChild(typingEllipsis);
+      for (var dotIndex = 0; dotIndex < 3; dotIndex++) {
+        var dot = document.createElement("span");
+        dot.className = "swl-andreas-typing-dot";
+        dot.setAttribute("aria-hidden", "true");
+        typingDots.appendChild(dot);
+      }
+      typingBody.appendChild(typingDots);
       setState("scanning");
       setPose("scanning");
 
