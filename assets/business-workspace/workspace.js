@@ -2382,8 +2382,9 @@
   var NIS2_VERBATIM_DISCLAIMER = "Informational Notice — Not Legal Advice or a Formal Assessment: This NIS2 External Readiness Brief is an automated snapshot generated solely from passive observation of externally accessible technical signals (including DNS, TLS, email authentication, and HTTP headers) at the UTC timestamp shown. It is provided for informational and technical preparation purposes only, as is, without warranty of any kind. It does not constitute legal advice, a formal compliance assessment, or certification under Directive (EU) 2022/2555 (NIS2) or any national implementing law, and it cannot observe governance, supply-chain, organizational, or on-network controls. Organisations should consult qualified legal counsel and accredited assessors to determine their NIS2 scope and statutory obligations.";
 
   function nis2BuildData(scopeVal) {
-    var allPrimary = (state.domains || []).filter(function (d) { return d.kind === "primary"; });
-    var vendors = (state.domains || []).filter(function (d) { return d.kind === "vendor"; });
+    var allDomains = (state.overview && Array.isArray(state.overview.domains)) ? state.overview.domains : (state.domains || []);
+    var allPrimary = allDomains.filter(function (d) { return d.kind === "primary"; });
+    var vendors = allDomains.filter(function (d) { return d.kind === "vendor"; });
     var scoped = scopeVal && scopeVal !== "__all__"
       ? allPrimary.filter(function (d) { return d.domain === scopeVal; })
       : allPrimary;
@@ -2521,7 +2522,8 @@
 
     function populateScope() {
       if (!scopeSel) return;
-      var primary = (state.domains || []).filter(function (d) { return d.kind === "primary"; });
+      var allDom = (state.overview && Array.isArray(state.overview.domains)) ? state.overview.domains : (state.domains || []);
+      var primary = allDom.filter(function (d) { return d.kind === "primary"; });
       var opts = '<option value="__all__">All Primary Domains (' + primary.length + ')</option>';
       primary.forEach(function (d) {
         opts += '<option value="' + esc(d.domain) + '">' + esc(d.domain) + '</option>';
