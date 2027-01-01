@@ -1,5 +1,5 @@
 (function () {
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/ai-app-scan";
+  var API = "https://scanner.solwhalelabs.com/ai-app-scan";
   var form = document.getElementById("ai-app-form");
   var input = document.getElementById("ai-app-url");
   var btn = document.getElementById("ai-app-btn");

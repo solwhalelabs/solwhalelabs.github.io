@@ -1,7 +1,7 @@
 /* Attack-Surface Shadow Map (/shadow-map/). Pure DOM + SVG only: no innerHTML, no inline styles. */
 (function () {
   "use strict";
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/shadow-map?domain=";
+  var API = "https://scanner.solwhalelabs.com/shadow-map?domain=";
   var SVGNS = "http://www.w3.org/2000/svg";
   var form = document.getElementById("sm-form");
   var input = document.getElementById("sm-domain");
@@ -286,7 +286,7 @@
         if (noAddr) {
           var probeCtrl = typeof AbortController === "function" ? new AbortController() : null;
           var probeTimer = setTimeout(function () { if (probeCtrl) probeCtrl.abort(); }, 8000);
-          return fetch("https://solwhale-site-scanner.solwhalelabs.workers.dev/scan?url=" + encodeURIComponent(res.j.domain || domain), { headers: { Accept: "application/json" }, credentials: "omit", signal: probeCtrl ? probeCtrl.signal : undefined })
+          return fetch("https://scanner.solwhalelabs.com/scan?url=" + encodeURIComponent(res.j.domain || domain), { headers: { Accept: "application/json" }, credentials: "omit", signal: probeCtrl ? probeCtrl.signal : undefined })
             .then(function (pr) { clearTimeout(probeTimer); return pr; }, function (err) { clearTimeout(probeTimer); throw err; })
             .then(function (pr) { return pr.json().then(function (pj) { return { ok: pr.ok, j: pj }; }); })
             .then(function (probe) {

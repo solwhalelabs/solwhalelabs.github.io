@@ -72,7 +72,7 @@ class Audit10(unittest.TestCase):
         priv = (ROOT / "privacy" / "index.html").read_text()
         sec = priv[priv.index('id="lookups"'):priv.index('<h2 id="accounts">')]
         self.assertIn("Wallet Drainer Check", sec)
-        self.assertIn("solwhale-site-scanner.solwhalelabs.workers.dev", sec)
+        self.assertIn("https://scanner.solwhalelabs.com", sec)
 
 
     def test_lookups_anchor_is_the_paragraph(self):

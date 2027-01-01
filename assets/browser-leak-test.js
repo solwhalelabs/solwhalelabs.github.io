@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev";
+  var API = "https://scanner.solwhalelabs.com";
   var byId = function (id) { return document.getElementById(id); };
   var list = byId("leak-results");
   if (!list) return;

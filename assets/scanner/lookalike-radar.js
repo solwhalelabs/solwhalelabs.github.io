@@ -1,5 +1,5 @@
 (function () {
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/lookalike-radar";
+  var API = "https://scanner.solwhalelabs.com/lookalike-radar";
   var form = document.getElementById("lr-form");
   var input = document.getElementById("lr-domain");
   var btn = document.getElementById("lr-btn");
@@ -90,7 +90,7 @@
           return;
         }
         var apex = res.body.apex || res.body.domain || val;
-        return window.SWLScanFetch("https://solwhale-site-scanner.solwhalelabs.workers.dev/scan?url=" + encodeURIComponent(apex))
+        return window.SWLScanFetch("https://scanner.solwhalelabs.com/scan?url=" + encodeURIComponent(apex))
           .then(function (probe) { return probe.json().then(function (pj) { return { ok: probe.ok, body: pj }; }); })
           .then(function (probe) {
             if (!probe.ok && probe.body && /did not resolve/i.test(String(probe.body.error || ""))) {

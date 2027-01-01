@@ -1,5 +1,5 @@
 (function () {
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/link-check";
+  var API = "https://scanner.solwhalelabs.com/link-check";
   var form = document.getElementById("link-form");
   var input = document.getElementById("link-url");
   var btn = document.getElementById("link-btn");

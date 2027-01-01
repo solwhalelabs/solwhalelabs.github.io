@@ -1,5 +1,5 @@
 (function () {
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/leak-check";
+  var API = "https://scanner.solwhalelabs.com/leak-check";
   var form = document.getElementById("leak-form");
   var input = document.getElementById("leak-url");
   var btn = document.getElementById("leak-btn");

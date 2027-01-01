@@ -2,7 +2,7 @@
 (function () {
   "use strict";
 
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev";
+  var API = "https://scanner.solwhalelabs.com";
   var SESSION_KEY = "swl_auth_session";
   var SCANS_KEY = "sw_recent_scans";
 

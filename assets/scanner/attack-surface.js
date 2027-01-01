@@ -1,5 +1,5 @@
 (function () {
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/attack-surface";
+  var API = "https://scanner.solwhalelabs.com/attack-surface";
   var form = document.getElementById("as-form");
   var input = document.getElementById("as-domain");
   var btn = document.getElementById("as-btn");
@@ -22,7 +22,7 @@
     });
   }
 
-  var FALLBACK_API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/shadow-map?domain=";
+  var FALLBACK_API = "https://scanner.solwhalelabs.com/shadow-map?domain=";
 
   function withFallback(data) {
     // crt.sh can return an empty successful response even when other sources know

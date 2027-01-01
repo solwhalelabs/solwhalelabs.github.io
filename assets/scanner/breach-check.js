@@ -3,7 +3,7 @@
 (function () {
   "use strict";
 
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev";
+  var API = "https://scanner.solwhalelabs.com";
   var TIMEOUT_MS = 25000;
   var PAGE = 25;
   var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

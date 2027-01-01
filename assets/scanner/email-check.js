@@ -1,5 +1,5 @@
 (function () {
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/email-check";
+  var API = "https://scanner.solwhalelabs.com/email-check";
   var form = document.getElementById("email-check-form");
   var input = document.getElementById("email-domain-input");
   var btn = document.getElementById("email-check-btn");
@@ -36,7 +36,7 @@
         var noMail = !(rec.mx && rec.mx.length) && !rec.spf && !rec.dmarc;
         if (noMail) {
           try {
-            var probe = await window.SWLScanFetch("https://solwhale-site-scanner.solwhalelabs.workers.dev/scan?url=" + encodeURIComponent(data.domain || d));
+            var probe = await window.SWLScanFetch("https://scanner.solwhalelabs.com/scan?url=" + encodeURIComponent(data.domain || d));
             var probeData = await probe.json();
             if (!probe.ok && probeData && /did not resolve/i.test(String(probeData.error || ""))) {
               if (resEl) resEl.hidden = true;

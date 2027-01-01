@@ -1,6 +1,6 @@
 (function () {
   "use strict";
-  var API = "https://solwhale-site-scanner.solwhalelabs.workers.dev/scan";
+  var API = "https://scanner.solwhalelabs.com/scan";
   var form = document.getElementById("wl-form");
   if (!form) return;
 

@@ -84,14 +84,14 @@
     <h2 id="scans">2. Scans and checks on the website</h2>
     <ul>
       <li>When you ask for a scan, the domain, URL, email address, link or wallet address you enter is sent to the service that runs that check, only to give you the result.</li>
-      <li>Website scans run through our scanner service at <code>solwhale-site-scanner.solwhalelabs.workers.dev</code> on Cloudflare, which requests the site you asked about.</li>
+      <li>Website scans run through our scanner service at <code>https://scanner.solwhalelabs.com</code> on Cloudflare, which requests the site you asked about.</li>
       <li>Some checks send your entry to outside providers that supply the data, such as breach databases or DNS resolvers. Like any web service, they can see the entry and an IP address.</li>
       <li>An entry you put in a check box can appear in the page URL, so it may be in your browser history.</li>
     </ul>
 
     <h2 id="lookups">3. Wallet security checks</h2>
     <ul>
-      <li>The read-only Wallet Drainer Check sends the wallet address you enter to our scanner service at <code>solwhale-site-scanner.solwhalelabs.workers.dev</code> on Cloudflare to look up on-chain records. It never asks you to connect a wallet, sign a transaction or share a key.</li>
+      <li>The read-only Wallet Drainer Check sends the wallet address you enter to our scanner service at <code>https://scanner.solwhalelabs.com</code> on Cloudflare to look up on-chain records. It never asks you to connect a wallet, sign a transaction or share a key.</li>
     </ul>
 
     <h2 id="investigations">4. Live cyberattack investigations</h2>
@@ -144,7 +144,7 @@
       <li><strong>Photo GPS X-Ray and Photo Cleaner.</strong> Works on your device using Android's document picker so you choose individual images. Photos and EXIF metadata are never uploaded.</li>
       <li><strong>Password generation and QR checks.</strong> The password generator creates passwords and tokens locally on your device. QR checks use the Google Play Services code scanner, so the app does not request camera permission.</li>
       <li><strong>Live Scam Shield.</strong> Optional opt-in Android notification listener that inspects incoming notifications locally on your device to flag likely scams. Message text never leaves your phone, and flagged snippets are stored encrypted on your device. The app does not request SMS permission.</li>
-      <li><strong>Online and third-party checks.</strong> Website, AI app, store, package, wallet, and breach checks send the entry you type to <code>solwhale-site-scanner.solwhalelabs.workers.dev</code> or the relevant outside provider (Have I Been Pwned k-anonymity range API sending only the first 5 SHA-1 hex characters of a password, XposedOrNot for email breach checks, Cloudflare DNS-over-HTTPS, crt.sh, Gravatar MD5, and social platforms for Username Ghost Hunter) solely to return the result. SolWhale does not log or store your scan entries on our servers.</li>
+      <li><strong>Online and third-party checks.</strong> Website, AI app, store, package, wallet, and breach checks send the entry you type to <code>https://scanner.solwhalelabs.com</code> or the relevant outside provider (Have I Been Pwned k-anonymity range API sending only the first 5 SHA-1 hex characters of a password, XposedOrNot for email breach checks, Cloudflare DNS-over-HTTPS, crt.sh, Gravatar MD5, and social platforms for Username Ghost Hunter) solely to return the result. SolWhale does not log or store your scan entries on our servers.</li>
       <li><strong>Subscriptions and account deletion.</strong> Shield (&euro;4.99/month), Command (&euro;9.99/month), and Apex (&euro;19.99/month) subscriptions bought inside SolWhale Android are handled by Google Play Billing. Personal subscriptions bought on our website are handled by Stripe, as described in Section 5. You can delete your account at any time in the app (<strong>Account &rarr; Delete account</strong>) or via our <a href="/account-deletion/">Account Deletion</a> page.</li>
       <li>The app contains no advertising or tracking code, and we never sell personal data.</li>
     </ul>
