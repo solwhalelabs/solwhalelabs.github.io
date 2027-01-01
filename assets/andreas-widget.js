@@ -7,9 +7,9 @@
   window.__swlAndreasInit = true;
 
   var API_URL = "https://api.solwhalelabs.com/api/andreas";
-  var CSS_HREF = "/assets/andreas-widget.css?v=20270101a1";
+  var CSS_HREF = "/assets/andreas-widget.css?v=20270101a2";
   var POSES = {
-    "thumbs-up": { webp: "/assets/mascot/andreas-thumbs-up.webp", jpg: "/assets/mascot/andreas-thumbs-up.jpg" },
+    "thumbs-up": { webp: "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", jpg: "/assets/mascot/andreas-thumbs-up.jpg?v=20270101a2" },
     "scanning": { webp: "/assets/mascot/andreas-scanning.webp", jpg: "/assets/mascot/andreas-scanning.jpg" },
     "thumbs-down": { webp: "/assets/mascot/andreas-thumbs-down.webp", jpg: "/assets/mascot/andreas-thumbs-down.jpg" },
     "facepalm": { webp: "/assets/mascot/andreas-facepalm.webp", jpg: "/assets/mascot/andreas-facepalm.jpg" }
