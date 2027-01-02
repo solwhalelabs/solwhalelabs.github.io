@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="color-scheme" content="dark">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://auth.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data: https://api.solwhalelabs.com; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://auth.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>SolWhale Business Workspace — Authenticated Console</title>
-<meta name="description" content="Authenticated 14-tool SolWhale Business Workspace for scheduled passive domain monitoring, subprocessor and shadow AI discovery, customer security questionnaire trust packs, lookalike radar, vendor scorecards, NIS2 readiness, and DDoS resilience.">
+<meta name="description" content="Authenticated 21-tool SolWhale Business Workspace for scheduled passive domain monitoring, subprocessor and shadow AI discovery, customer security questionnaire trust packs, lookalike radar, vendor scorecards, NIS2 readiness, and DDoS resilience.">
 <link rel="canonical" href="https://solwhalelabs.com/business/app/">
 <meta name="theme-color" content="#05070B">
 <meta property="og:type" content="website">
@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20270102w1a">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20270102w2a">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -66,7 +66,7 @@
       <div class="bw-card">
         <h3>Business Team &mdash; <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span></h3>
         <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
-        <p class="bw-sub">Up to 5 domains, daily automated passive monitoring, drift &amp; expiry alerts, and all 14 Business tools.</p>
+        <p class="bw-sub">Up to 5 domains, daily automated passive monitoring, drift &amp; expiry alerts, and all 21 Business tools.</p>
         <a class="bw-btn" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" data-biz-checkout="team" aria-label="Start 3-day trial — Business Team">Start 3-day trial</a>
         <p class="trial-note">&euro;0 today, then <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span> unless canceled</p>
       </div>
@@ -127,6 +127,10 @@
         <option value="sbom">15. SBOM &amp; Lockfile Risk Check</option>
         <option value="api-keys">16. API Keys</option>
         <option value="ai-soc">17. 24/7 Autonomous AI SOC</option>
+        <option value="fix-first">18. Fix First &amp; DNS Intel</option>
+        <option value="dmarc-xml">19. DMARC XML Analyzer</option>
+        <option value="brand-watch">20. Brand Lookalike Watchlist</option>
+        <option value="badge-ransomware">21. Posture Badge &amp; Ransomware Pack</option>
       </select>
     </div>
 
@@ -149,6 +153,9 @@
       <button type="button" class="bw-tab" data-tab="api-keys">16. API Keys</button>
       <button type="button" class="bw-tab" data-tab="ai-soc">17. 24/7 AI SOC</button>
       <button type="button" class="bw-tab" data-tab="fix-first">18. Fix First &amp; DNS Intel</button>
+      <button type="button" class="bw-tab" data-tab="dmarc-xml">19. DMARC XML</button>
+      <button type="button" class="bw-tab" data-tab="brand-watch">20. Brand Watchlist</button>
+      <button type="button" class="bw-tab" data-tab="badge-ransomware">21. Badge &amp; Ransomware</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -890,6 +897,80 @@
       </div>
     </div>
 
+    <!-- Tool 19 (B6): DMARC Aggregate XML Report Analyzer -->
+    <div id="panel-dmarc-xml" class="bw-panel">
+      <div class="bw-card">
+        <span class="bw-badge">Tool #19 &middot; Stateless DMARC RUA Parser</span>
+        <h2>DMARC Aggregate XML Report Analyzer</h2>
+        <p class="bw-sub">Upload or paste a DMARC RUA aggregate XML report (<code>&lt;feedback&gt;...&lt;/feedback&gt;</code>) to inspect SPF/DKIM alignment and isolate spoofing source IPs. Zero report contents or IP records are retained.</p>
+        <form id="dmarc-form" class="no-print">
+          <div class="bw-form-row bw-mb-12">
+            <input type="file" id="dmarc-file" class="bw-input" accept=".xml,application/xml,text/xml" aria-label="Upload DMARC RUA XML file">
+            <button type="button" class="bw-btn bw-btn-ghost" id="dmarc-load-sample">Load Sample XML</button>
+          </div>
+          <label for="dmarc-xml" class="bw-sr-only">DMARC Aggregate XML</label>
+          <textarea id="dmarc-xml" class="bw-input" rows="7" placeholder="Paste DMARC RUA XML (&lt;feedback&gt;...&lt;/feedback&gt;) here..."></textarea>
+          <div class="bw-form-row bw-mt-12">
+            <button type="submit" class="bw-btn" id="dmarc-run-btn">Analyze DMARC XML</button>
+          </div>
+        </form>
+        <p id="dmarc-msg" class="bw-msg" aria-live="polite"></p>
+        <div id="dmarc-results" class="bw-mt-18" hidden></div>
+      </div>
+    </div>
+
+    <!-- Tool 20 (B7): Brand Lookalike & Typosquat Watchlist -->
+    <div id="panel-brand-watch" class="bw-panel">
+      <div class="bw-card">
+        <span class="bw-badge">Tool #20 &middot; Passive DoH DNS Watchlist</span>
+        <h2>Brand Lookalike &amp; Typosquat Watchlist</h2>
+        <p class="bw-sub">Generate typosquat, homoglyph, hyphenation, and TLD-swap permutations for your brand domain and check live DNS registration and mail-ready MX records passively via DoH.</p>
+        <form id="brand-form" class="bw-form-row no-print">
+          <input type="text" id="brand-domain" class="bw-input" placeholder="example.com" aria-label="Brand domain to check" required>
+          <button type="submit" class="bw-btn" id="brand-run-btn">Run Lookalike Check</button>
+        </form>
+        <p id="brand-msg" class="bw-msg" aria-live="polite"></p>
+        <div id="brand-results" class="bw-mt-18" hidden></div>
+      </div>
+    </div>
+
+    <!-- Tool 21 (W3 + B11): Posture Badge & Ransomware Recovery Pack -->
+    <div id="panel-badge-ransomware" class="bw-panel">
+      <div class="bw-card">
+        <span class="bw-badge">Tool #21A &middot; Embeddable External Snapshot</span>
+        <h2>Category-Level External Posture Badge</h2>
+        <p class="bw-sub">Embed a live SVG snapshot badge showing your measured external posture grade (A&ndash;F) on status pages, trust portals, or repository READMEs. Reflects passive external checks only.</p>
+        <div class="bw-form-row no-print">
+          <input type="text" id="badge-domain-input" class="bw-input" value="solwhalelabs.com" placeholder="example.com" aria-label="Domain for posture badge">
+          <button type="button" class="bw-btn" id="badge-preview-btn">Refresh Live Badge</button>
+        </div>
+        <div class="w2a-badge-preview">
+          <img id="badge-preview-img" src="https://api.solwhalelabs.com/v1/badge/solwhalelabs.com" alt="SolWhale External Posture Snapshot" height="28">
+        </div>
+        <div class="bw-mb-12">
+          <div class="bw-form-row bw-between"><strong>HTML Embed</strong><button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="badge-copy-html">Copy HTML</button></div>
+          <code id="badge-snippet-html" class="w2a-code"></code>
+        </div>
+        <div>
+          <div class="bw-form-row bw-between"><strong>Markdown Embed</strong><button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="badge-copy-md">Copy Markdown</button></div>
+          <code id="badge-snippet-md" class="w2a-code"></code>
+        </div>
+      </div>
+
+      <div class="bw-card">
+        <span class="bw-badge">Tool #21B &middot; Recovery Planning Pack</span>
+        <h2>Ransomware Readiness &amp; Recovery Planning Pack</h2>
+        <p class="bw-sub">Track operational readiness across immutable backups, phishing-resistant MFA, network segmentation, out-of-band incident contacts, and NIS2 24-hour early-warning preparation. Saved locally in your browser.</p>
+        <p id="rw-progress-label" class="bw-msg"></p>
+        <div class="w2a-progress-track"><div id="rw-progress-fill" class="w2a-progress-fill"></div></div>
+        <div id="rw-checklist" class="w2a-checklist"></div>
+        <div class="w2a-export-bar no-print">
+          <button type="button" class="bw-btn bw-btn-sm" id="rw-export-json">Export Readiness JSON</button>
+          <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm" id="rw-print-btn">Print / Save Summary</button>
+        </div>
+      </div>
+    </div>
+
   </section>
 </main>
 
@@ -956,10 +1037,11 @@
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
 <script src="/assets/currency.js?v=20261230eur79" defer></script>
-<script src="/assets/business-workspace/workspace.js?v=20270101u5" defer></script>
+<script src="/assets/business-workspace/workspace.js?v=20270102w2a" defer></script>
 <script src="/assets/andreas-widget.js?v=20270102sb1" defer></script>
-<script src="/assets/business-workspace/ai-soc.js?v=20270102soc1" defer></script>
+<script src="/assets/business-workspace/ai-soc.js?v=20270102w2a" defer></script>
 <script src="/assets/business-workspace/api-keys.js?v=20270102v1" defer></script>
-<script src="/assets/business-workspace/fix-first.js?v=20270102w1a" defer></script>
+<script src="/assets/business-workspace/fix-first.js?v=20270102w2a" defer></script>
+<script src="/assets/business-workspace/wave2a.js?v=20270102w2a" defer></script>
 </body>
 </html>

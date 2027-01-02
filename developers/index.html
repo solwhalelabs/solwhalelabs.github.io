@@ -514,6 +514,42 @@ fi</pre>
         <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"answer":"DMARC p=reject instructs receiving mail servers...","actions":[...],"citations":[...]}</pre></div>
       </div>
     </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-get">GET</span>
+        <span class="dev-ep-path">/v1/badge/:domain</span>
+        <span class="dev-badge">No Key Required</span>
+      </div>
+      <p>Returns a live dark-glass SVG external posture badge (<code>image/svg+xml</code>, cached 300s) displaying the measured grade (A&ndash;F) for an external domain.</p>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/dmarc/analyze</span>
+        <span class="dev-badge dev-badge-auth">Sandbox &amp; Business Key</span>
+      </div>
+      <p>Stateless DMARC RUA aggregate XML analyzer. Accepts JSON <code>{"xml":"&lt;feedback&gt;..."}</code> or raw <code>application/xml</code> (up to 512 KB) and returns SPF/DKIM alignment rates and spoofing source IPs with zero retention.</p>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/brand/check</span>
+        <span class="dev-badge dev-badge-auth">Sandbox &amp; Business Key</span>
+      </div>
+      <p>Generates high-signal typosquat, homoglyph, hyphenation, and TLD-swap permutations for a brand domain and checks live passive DNS (A, NS, MX) via DoH.</p>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-get">GET</span>
+        <span class="dev-ep-path">/v1/alerts?format=cef</span>
+        <span class="dev-badge dev-badge-auth">Business Team &amp; Enterprise</span>
+      </div>
+      <p>Exports 24/7 Autonomous AI SOC alerts as JSON (default), Common Event Format (<code>?format=cef</code>, <code>text/plain</code>), or CSV (<code>?format=csv</code>) for direct SIEM ingestion.</p>
+    </article>
   </section>
 </main>
 

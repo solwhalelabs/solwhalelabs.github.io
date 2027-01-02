@@ -340,7 +340,7 @@
     "/v1/sbom/check": {
       "post": {
         "summary": "Check lockfiles, SBOMs, or structured package lists",
-        "description": "Evaluates dependencies against OSV.dev, CISA KEV, and FIRST EPSS with Fix Today, Fix This Week, and Monitor priority levels.",
+        "description": "Checks dependencies against OSV.dev, CISA KEV, FIRST EPSS, end-of-life runtimes (eol_warnings), and copyleft/unknown licenses (license_warnings).",
         "security": [
           {
             "ApiKeyHeader": []
@@ -891,7 +891,7 @@
     "/v1/alerts": {
       "get": {
         "summary": "List 24/7 Autonomous AI SOC posture alerts",
-        "description": "Returns open and resolved autonomous posture delta alerts for the authenticated Business Team or Enterprise workspace. Developer Sandbox keys receive HTTP 403 with upgrade_url.",
+        "description": "Returns 24/7 Autonomous AI SOC alerts in JSON (default), CEF (?format=cef), or CSV (?format=csv).",
         "security": [
           {
             "ApiKeyHeader": []
@@ -1090,6 +1090,81 @@
           },
           "429": {
             "description": "Rate limit or monthly quota exceeded"
+          }
+        }
+      }
+    },
+    "/v1/badge/{domain}": {
+      "get": {
+        "summary": "Embeddable External Posture SVG Badge",
+        "description": "Returns a live SVG badge reflecting measured external posture grade (A-F) for a domain. No API key required.",
+        "parameters": [
+          {
+            "name": "domain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "example": "example.com"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "SVG posture badge (image/svg+xml)"
+          },
+          "400": {
+            "description": "Invalid domain"
+          }
+        }
+      }
+    },
+    "/v1/dmarc/analyze": {
+      "post": {
+        "summary": "DMARC Aggregate XML Report Analyzer",
+        "description": "Stateless parser for DMARC RUA XML reports returning SPF/DKIM alignment rate and spoofing source IPs. Zero data retained.",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Parsed DMARC alignment summary and spoofing sources"
+          },
+          "400": {
+            "description": "Invalid DMARC XML"
+          },
+          "401": {
+            "description": "Unauthorized"
+          }
+        }
+      }
+    },
+    "/v1/brand/check": {
+      "post": {
+        "summary": "Brand Lookalike & Typosquat DNS Watchlist",
+        "description": "Generates lookalike domain permutations and checks live passive DNS registration and MX records via DoH.",
+        "security": [
+          {
+            "BearerAuth": []
+          },
+          {
+            "ApiKeyAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Lookalike candidates with registration, MX, and risk level"
+          },
+          "400": {
+            "description": "Invalid domain"
+          },
+          "401": {
+            "description": "Unauthorized"
           }
         }
       }

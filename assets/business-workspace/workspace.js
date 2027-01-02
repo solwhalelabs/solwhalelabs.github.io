@@ -2314,6 +2314,50 @@
           b.classList.toggle("is-active", b === btn);
         });
         renderSbomTable();
+        var exWrap = document.getElementById("sbom-eol-lic-wrap");
+        if (!exWrap && resWrap) {
+          exWrap = document.createElement("div");
+          exWrap.id = "sbom-eol-lic-wrap";
+          exWrap.className = "w2a-sbom-extras";
+          resWrap.appendChild(exWrap);
+        }
+        if (exWrap) {
+          exWrap.textContent = "";
+          var eols = Array.isArray(data.eol_warnings) ? data.eol_warnings : [];
+          var lics = Array.isArray(data.license_warnings) ? data.license_warnings : [];
+          if (eols.length) {
+            var eb = document.createElement("div");
+            eb.className = "w2a-warn-box";
+            var eh = document.createElement("h4");
+            eh.textContent = "End-of-Life & Deprecated Runtimes (" + eols.length + ")";
+            eb.appendChild(eh);
+            var eu = document.createElement("ul");
+            eu.className = "w2a-warn-list";
+            eols.forEach(function (w) {
+              var li = document.createElement("li");
+              li.textContent = w.package + "@" + w.version + " — " + w.rule + ". " + w.guidance;
+              eu.appendChild(li);
+            });
+            eb.appendChild(eu);
+            exWrap.appendChild(eb);
+          }
+          if (lics.length) {
+            var lb = document.createElement("div");
+            lb.className = "w2a-warn-box";
+            var lh = document.createElement("h4");
+            lh.textContent = "License Review Flags (" + lics.length + ")";
+            lb.appendChild(lh);
+            var lu = document.createElement("ul");
+            lu.className = "w2a-warn-list";
+            lics.forEach(function (w) {
+              var li = document.createElement("li");
+              li.textContent = w.package + "@" + w.version + " (" + w.license + ", " + w.risk + ") — " + w.note;
+              lu.appendChild(li);
+            });
+            lb.appendChild(lu);
+            exWrap.appendChild(lb);
+          }
+        }
       });
     });
 

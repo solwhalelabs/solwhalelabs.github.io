@@ -200,7 +200,9 @@
       packages: packages,
     }).then(function (data) {
       if (msg) msg.textContent = "Ranked " + (data.total_items || 0) + " items deterministically at " + (data.checked_at || "");
-      renderPlan(data);
+      window.__swWave2aData = window.__swWave2aData || { alerts: [], fixFirst: null };
+        window.__swWave2aData.fixFirst = data;
+        renderPlan(data);
     }).catch(function (err) {
       if (msg) msg.textContent = "Prioritization check could not complete: " + err.message;
     });
