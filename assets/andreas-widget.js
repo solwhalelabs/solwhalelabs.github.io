@@ -27,7 +27,7 @@
     });
   }
   warmApiConnection();
-  var CSS_HREF = "/assets/andreas-widget.css?v=20270102sb1";
+  var CSS_HREF = "/assets/andreas-widget.css?v=20270102andreas1";
   var POSES = {
     "thumbs-up": { webp: "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", jpg: "/assets/mascot/andreas-thumbs-up.jpg?v=20270101a2" },
     "scanning": { webp: "/assets/mascot/andreas-scanning.webp", jpg: "/assets/mascot/andreas-scanning.jpg" },
@@ -68,6 +68,7 @@
   function createAvatarStage(altText) {
     var stage = document.createElement("div");
     stage.className = "swl-andreas-avatar-stage";
+    stage.setAttribute("data-andreas-state", "idle");
     var pic = document.createElement("picture");
     var srcWebp = document.createElement("source");
     srcWebp.type = "image/webp";
@@ -187,6 +188,8 @@
     if (!el) return;
     setTimeout(function () {
       try { el.scrollIntoView({ block: "center", behavior: "smooth" }); } catch (_) { try { el.scrollIntoView(); } catch (__) {} }
+      var touch = !!((window.matchMedia && window.matchMedia("(pointer: coarse)").matches) || window.innerWidth <= 820);
+      if (touch && el.matches("input, textarea, select, [contenteditable='true']")) return;
       try { el.focus({ preventScroll: true }); } catch (_) { try { el.focus(); } catch (__) {} }
     }, 80);
   }
@@ -310,6 +313,7 @@
     var root = document.createElement("div");
     root.className = "swl-andreas-root";
     root.setAttribute("data-state", "idle");
+    root.setAttribute("data-andreas-state", "idle");
     root.setAttribute("data-mood", "thumbs-up");
 
     // Floating launcher button
@@ -339,11 +343,8 @@
     header.className = "swl-andreas-header";
     var hdrAvatarWrap = document.createElement("div");
     hdrAvatarWrap.className = "swl-andreas-header-avatar";
-    var hdrSonar = document.createElement("span");
-    hdrSonar.className = "swl-andreas-sonar";
-    hdrSonar.setAttribute("aria-hidden", "true");
     var hdrAvatar = createAvatarStage("Andreas");
-    hdrAvatarWrap.appendChild(hdrSonar);
+    hdrAvatarWrap.hidden = true;
     hdrAvatarWrap.appendChild(hdrAvatar.stage);
 
     var titleWrap = document.createElement("div");
@@ -357,7 +358,7 @@
     dot.className = "swl-andreas-dot";
     dot.setAttribute("aria-hidden", "true");
     var tierText = document.createElement("span");
-    tierText.textContent = "AI Cyber Intelligence · Online";
+    tierText.textContent = "AI Intelligence Officer · Online";
     subEl.appendChild(dot);
     subEl.appendChild(tierText);
     titleWrap.appendChild(titleEl);
@@ -369,8 +370,15 @@
     closeBtn.setAttribute("aria-label", "Close Andreas");
     closeBtn.textContent = "×";
 
+    var newChatBtn = document.createElement("button");
+    newChatBtn.type = "button";
+    newChatBtn.className = "swl-andreas-new-chat";
+    newChatBtn.textContent = "New chat";
+    newChatBtn.setAttribute("aria-label", "New chat");
+
     header.appendChild(hdrAvatarWrap);
     header.appendChild(titleWrap);
+    header.appendChild(newChatBtn);
     header.appendChild(closeBtn);
 
     // Messages
@@ -390,7 +398,7 @@
     var input = document.createElement("input");
     input.type = "text";
     input.className = "swl-andreas-input";
-    input.placeholder = "Ask Andreas anything about security...";
+    input.placeholder = "Ask Andreas about security...";
     input.maxLength = 600;
     input.setAttribute("aria-label", "Message Andreas");
     var sendBtn = document.createElement("button");
@@ -412,22 +420,93 @@
     var isOpen = false;
     var isSending = false;
     var typingTimer = null;
+    var talkTimer = null;
+    var CHAT_KEY = "swl_andreas_chat_v1";
+    var transcript = [];
+    var records = new Map();
+    var ready = false;
+    var generation = 0;
+    var controller = null;
+    var pending = false;
+    var currentPose = "thumbs-up";
+
+    var hero = document.createElement("div");
+    hero.className = "swl-andreas-hero";
+    var heroAvatarWrap = document.createElement("div");
+    heroAvatarWrap.className = "swl-andreas-hero-avatar";
+    var heroAvatar = createAvatarStage("");
+    heroAvatar.img.width = 88;
+    heroAvatar.img.height = 88;
+    heroAvatarWrap.appendChild(heroAvatar.stage);
+    var heroHeading = document.createElement("h2");
+    heroHeading.className = "swl-andreas-hero-heading";
+    heroHeading.textContent = "Hey, I'm Andreas";
+    var heroSubtitle = document.createElement("p");
+    heroSubtitle.className = "swl-andreas-hero-subtitle";
+    heroSubtitle.textContent = "Your AI Intelligence Officer — tell me what's going on and we'll investigate it together.";
+    hero.appendChild(heroAvatarWrap);
+    hero.appendChild(heroHeading);
+    hero.appendChild(heroSubtitle);
+    messagesEl.appendChild(hero);
+
+    function isMobileInput() {
+      return !!((window.matchMedia && (window.matchMedia("(pointer: coarse)").matches || window.matchMedia("(hover: none)").matches)) || window.innerWidth <= 820);
+    }
+
+    function syncView() {
+      var active = transcript.length > 0;
+      hero.hidden = active;
+      hdrAvatarWrap.hidden = !active;
+      startersEl.style.display = active ? "none" : "";
+      newChatBtn.disabled = !active && !isSending;
+    }
+
+    function saveSession() {
+      if (!ready) return;
+      try {
+        window.sessionStorage.setItem(CHAT_KEY, JSON.stringify({
+          version: 1,
+          open: isOpen,
+          messages: transcript,
+          history: history.slice(-6),
+          mood: currentPose,
+          pending: pending,
+          draft: input.value
+        }));
+      } catch (_) {}
+    }
 
     function setPose(mood) {
       var key = POSES[mood] ? mood : "thumbs-up";
+      currentPose = key;
       root.setAttribute("data-mood", key);
       var p = POSES[key];
-      fabAvatar.srcWebp.srcset = p.webp;
-      fabAvatar.img.src = p.jpg;
-      hdrAvatar.srcWebp.srcset = p.webp;
-      hdrAvatar.img.src = p.jpg;
+      [fabAvatar, hdrAvatar, heroAvatar].forEach(function (avatar) {
+        avatar.srcWebp.srcset = p.webp;
+        avatar.img.src = p.jpg;
+      });
     }
 
     function setState(st) {
+      if (talkTimer) {
+        clearTimeout(talkTimer);
+        talkTimer = null;
+      }
       root.setAttribute("data-state", st);
+      var visual = st === "scanning" || st === "thinking" ? "thinking" : (st === "talking" ? "talking" : "idle");
+      root.setAttribute("data-andreas-state", visual);
+      [fab, fabAvatar.stage, hdrAvatarWrap, hdrAvatar.stage, heroAvatarWrap, heroAvatar.stage].forEach(function (el) {
+        el.setAttribute("data-andreas-state", visual);
+      });
+      if (visual === "talking") {
+        talkTimer = setTimeout(function () {
+          talkTimer = null;
+          setState("idle");
+        }, 2800);
+      }
     }
 
-    function addMessage(role, text, links) {
+    function addMessage(role, text, links, transient) {
       var bubble = document.createElement("div");
       bubble.className = "swl-andreas-msg " + (role === "user" ? "is-user" : "is-bot");
       var body = document.createElement("div");
@@ -449,15 +528,25 @@
         if (row.childNodes.length) bubble.appendChild(row);
       }
       messagesEl.appendChild(bubble);
+      if (!transient) {
+        var record = {
+          role: role === "user" ? "user" : "assistant",
+          text: String(text == null ? "" : text),
+          links: Array.isArray(links) ? links.filter(function (item) {
+            return item && safeHttpUrl(item.url);
+          }).map(function (item) {
+            return { url: safeHttpUrl(item.url), label: String(item.label || "Open") };
+          }) : [],
+          actions: []
+        };
+        transcript.push(record);
+        records.set(bubble, record);
+        syncView();
+        saveSession();
+      }
       messagesEl.scrollTop = messagesEl.scrollHeight;
       return bubble;
     }
-
-    addMessage(
-      "assistant",
-      "Hey, I'm Andreas. Drop a suspicious link, domain, CVE, or security question — I'll check it with you right now.",
-      []
-    );
 
     STARTERS.forEach(function (label) {
       var btn = document.createElement("button");
@@ -470,22 +559,60 @@
       startersEl.appendChild(btn);
     });
 
-    function setOpen(open) {
-      isOpen = open;
-      root.classList.toggle("is-open", open);
-      fab.setAttribute("aria-expanded", open ? "true" : "false");
-      drawer.setAttribute("aria-hidden", open ? "false" : "true");
-      if (open) {
-        setTimeout(function () { input.focus(); }, 60);
-      } else {
-        fab.focus();
+    function setOpen(open, restore) {
+      isOpen = !!open;
+      root.classList.toggle("is-open", isOpen);
+      fab.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
+      drawer.inert = !isOpen;
+      fab.hidden = isOpen;
+      if (isOpen) {
+        messagesEl.scrollTop = messagesEl.scrollHeight;
+        if (!restore && !isMobileInput()) {
+          setTimeout(function () {
+            if (isOpen && !isMobileInput()) input.focus({ preventScroll: true });
+          }, 60);
+        }
+      } else if (!restore) {
+        if (input === document.activeElement) input.blur();
+        fab.focus({ preventScroll: true });
       }
+      saveSession();
     }
 
     fab.addEventListener("click", function () { setOpen(!isOpen); });
     closeBtn.addEventListener("click", function () { setOpen(false); });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && isOpen) setOpen(false);
+    });
+
+    function clearConversation() {
+      Array.from(messagesEl.children).forEach(function (child) {
+        if (child !== hero) messagesEl.removeChild(child);
+      });
+      transcript = [];
+      history = [];
+      records.clear();
+      pending = false;
+    }
+
+    newChatBtn.addEventListener("click", function () {
+      generation++;
+      if (controller) {
+        try { controller.abort(); } catch (_) {}
+        controller = null;
+      }
+      if (typingTimer) clearTimeout(typingTimer);
+      isSending = false;
+      sendBtn.disabled = false;
+      clearConversation();
+      input.value = "";
+      if (isMobileInput() && document.activeElement === input) input.blur();
+      setPose("thumbs-up");
+      setState("idle");
+      syncView();
+      saveSession();
+      messagesEl.scrollTop = 0;
     });
 
     // Motion & cursor/touch reactivity (respects prefers-reduced-motion)
@@ -497,8 +624,11 @@
       var t = "perspective(260px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
       fabAvatar.stage.style.transform = t;
       hdrAvatar.stage.style.transform = t;
+      heroAvatar.stage.style.transform = t;
       fabAvatar.glint.style.setProperty("--visor-x", vx.toFixed(1) + "%");
       fabAvatar.glint.style.setProperty("--visor-y", vy.toFixed(1) + "%");
+      heroAvatar.glint.style.setProperty("--visor-x", vx.toFixed(1) + "%");
+      heroAvatar.glint.style.setProperty("--visor-y", vy.toFixed(1) + "%");
       hdrAvatar.glint.style.setProperty("--visor-x", vx.toFixed(1) + "%");
       hdrAvatar.glint.style.setProperty("--visor-y", vy.toFixed(1) + "%");
     }
@@ -529,7 +659,7 @@
     if (!reducedMotion && finePointer) {
       window.addEventListener("pointermove", function (e) {
         if (root.getAttribute("data-state") === "typing") return;
-        var anchor = isOpen ? hdrAvatarWrap : fab;
+        var anchor = isOpen ? (hero.hidden ? hdrAvatarWrap : heroAvatarWrap) : fab;
         var rect = anchor.getBoundingClientRect();
         var cx = rect.left + rect.width / 2;
         var cy = rect.top + rect.height / 2;
@@ -555,43 +685,21 @@
       }, { passive: true });
     }
 
-    // Typing reaction: perk up and angle slightly downward toward input box
-    function triggerTypingPose() {
-      if (isSending) return;
-      setState("typing");
-      if (!reducedMotion) {
-        targetRx = -7;
-        targetRy = 2;
-        targetVx = 52;
-        targetVy = 54;
-        scheduleMotion();
-      }
-      if (typingTimer) clearTimeout(typingTimer);
-      typingTimer = setTimeout(function () {
-        if (!isSending) {
-          setState("idle");
-          targetRx = 0;
-          targetRy = 0;
-          targetVx = 50;
-          targetVy = 38;
-          scheduleMotion();
-        }
-      }, 1200);
-    }
-
-    input.addEventListener("focus", triggerTypingPose);
-    input.addEventListener("input", triggerTypingPose);
+    input.addEventListener("input", saveSession);
 
     async function sendMessage(text) {
       var clean = String(text || "").trim();
       if (!clean || isSending) return;
       isSending = true;
+      var currentGeneration = ++generation;
+      controller = typeof AbortController !== "undefined" ? new AbortController() : null;
       sendBtn.disabled = true;
       input.value = "";
-      startersEl.style.display = "none";
+      if (isMobileInput() && document.activeElement === input) input.blur();
+      pending = true;
 
       addMessage("user", clean, []);
-      var scanningBubble = addMessage("assistant", "Andreas is typing…", []);
+      var scanningBubble = addMessage("assistant", "Andreas is typing…", [], true);
       scanningBubble.setAttribute("role", "status");
       var typingBody = scanningBubble.firstChild;
       typingBody.textContent = "Andreas is typing";
@@ -625,9 +733,11 @@
             source: surfaceName(),
             surface: surfaceName(),
             page: window.location.pathname
-          })
+          }),
+          signal: controller ? controller.signal : undefined
         });
         var data = await res.json();
+        if (currentGeneration !== generation) return;
         if (scanningBubble && scanningBubble.parentNode) scanningBubble.parentNode.removeChild(scanningBubble);
 
         if (res.ok && data && data.ok) {
@@ -645,14 +755,21 @@
           addMessage("assistant", (data && data.message) || "Could not reach Andreas right now. Please try again shortly.", []);
         }
       } catch (_) {
+        if (currentGeneration !== generation) return;
         if (scanningBubble && scanningBubble.parentNode) scanningBubble.parentNode.removeChild(scanningBubble);
         setPose("thumbs-down");
         addMessage("assistant", "Network error reaching Andreas. Please check your connection and try again.", []);
       } finally {
-        isSending = false;
-        sendBtn.disabled = false;
-        setState("idle");
-        input.focus();
+        if (currentGeneration === generation) {
+          isSending = false;
+          controller = null;
+          pending = false;
+          sendBtn.disabled = false;
+          if (isMobileInput() && document.activeElement === input) input.blur();
+          setState("talking");
+          syncView();
+          saveSession();
+        }
       }
     }
 
@@ -716,6 +833,11 @@
 
     function renderActions(bubble, actions) {
       if (!bubble || !Array.isArray(actions) || !actions.length) return;
+      var stored = records.get(bubble);
+      if (stored) {
+        stored.actions = actions.slice(0, 12).filter(function (raw) { return !!normalizeAction(raw); });
+        saveSession();
+      }
       var row = document.createElement("div");
       row.className = "swl-andreas-actions";
       row.setAttribute("role", "group");
@@ -956,6 +1078,53 @@
     }
     handleWorkspaceHash(0);
     prefillToolFromQuery();
+
+    function restoreSession() {
+      var saved = null;
+      try { saved = JSON.parse(window.sessionStorage.getItem(CHAT_KEY) || "null"); } catch (_) {}
+      ready = false;
+      clearConversation();
+      input.value = "";
+      if (saved && saved.version === 1) {
+        if (Array.isArray(saved.messages)) {
+          saved.messages.forEach(function (m) {
+            if (!m || typeof m.text !== "string" || (m.role !== "user" && m.role !== "assistant")) return;
+            var b = addMessage(m.role, m.text, Array.isArray(m.links) ? m.links : []);
+            if (m.role === "assistant") renderActions(b, m.actions);
+          });
+        }
+        if (Array.isArray(saved.history)) {
+          history = saved.history.filter(function (h) {
+            return h && (h.role === "user" || h.role === "assistant") && typeof h.content === "string";
+          }).slice(-6).map(function (h) {
+            return { role: h.role, content: h.content.slice(0, 400) };
+          });
+        }
+        if (typeof saved.draft === "string") input.value = saved.draft.slice(0, 600);
+        setPose(typeof saved.mood === "string" ? saved.mood : "thumbs-up");
+        if (saved.pending) addMessage("assistant", "The previous reply was interrupted. Please send your message again.", []);
+      }
+      ready = true;
+      syncView();
+      setOpen(!!(saved && saved.version === 1 && saved.open === true), true);
+    }
+
+    setState("idle");
+    restoreSession();
+    window.addEventListener("pagehide", saveSession);
+    window.addEventListener("pageshow", function (e) {
+      if (e.persisted) {
+        generation++;
+        if (controller) {
+          try { controller.abort(); } catch (_) {}
+          controller = null;
+        }
+        isSending = false;
+        sendBtn.disabled = false;
+        setState("idle");
+        restoreSession();
+      }
+    });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();

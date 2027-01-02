@@ -607,3 +607,212 @@
   background: #34d399;
   box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.18), 0 0 10px rgba(52, 211, 153, 0.85);
 }
+
+
+/* ===== Andreas welcome view, persistent chat controls and expressive avatar states ===== */
+.swl-andreas-root [hidden],
+.swl-andreas-root .swl-andreas-fab[hidden] {
+  display: none !important;
+}
+.swl-andreas-fab {
+  animation: none;
+  overflow: visible;
+}
+.swl-andreas-sonar {
+  display: none;
+}
+.swl-andreas-drawer {
+  height: min(540px, calc(100vh - 110px));
+  max-height: min(540px, calc(100vh - 110px));
+  bottom: 18px;
+}
+.swl-andreas-header {
+  gap: 8px;
+}
+.swl-andreas-new-chat {
+  flex-shrink: 0;
+  min-height: 32px;
+  padding: 5px 9px;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  background: transparent;
+  color: #cbd5e1;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+}
+.swl-andreas-new-chat:hover:not(:disabled),
+.swl-andreas-new-chat:focus-visible {
+  color: #ffffff;
+  border-color: #22d3ee;
+  outline: none;
+}
+.swl-andreas-new-chat:disabled {
+  opacity: 0.48;
+  cursor: default;
+}
+.swl-andreas-hero {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 20px 12px 8px;
+  background: radial-gradient(ellipse at 50% 35%, rgba(34, 211, 238, 0.1), rgba(79, 70, 229, 0.04) 42%, transparent 72%);
+}
+.swl-andreas-hero-avatar {
+  position: relative;
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+  margin: 4px 0 24px;
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  border-radius: 28px;
+  padding: 3px;
+  background: #080d16;
+}
+.swl-andreas-hero-avatar .swl-andreas-avatar-stage {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+}
+.swl-andreas-hero-avatar .swl-andreas-avatar-img,
+.swl-andreas-hero-avatar .swl-andreas-visor-glint {
+  border-radius: 24px;
+}
+.swl-andreas-avatar-stage::before,
+.swl-andreas-avatar-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.swl-andreas-fab[data-andreas-state="idle"],
+.swl-andreas-hero-avatar[data-andreas-state="idle"],
+.swl-andreas-header-avatar[data-andreas-state="idle"] {
+  animation: swl-andreas-idle 4.5s ease-in-out infinite;
+}
+.swl-andreas-hero-heading {
+  margin: 0 0 10px;
+  color: #f4f9fc;
+  font-size: 25px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+.swl-andreas-hero-subtitle {
+  max-width: 290px;
+  margin: 0;
+  color: #b6c6d4;
+  font-size: 14px;
+  line-height: 1.55;
+}
+.swl-andreas-root .swl-andreas-fab[data-andreas-state="thinking"],
+.swl-andreas-root .swl-andreas-hero-avatar[data-andreas-state="thinking"],
+.swl-andreas-root .swl-andreas-header-avatar[data-andreas-state="thinking"] {
+  animation: none;
+  border-color: rgba(34, 211, 238, 0.65);
+  box-shadow: 0 0 18px rgba(34, 211, 238, 0.28), 0 0 24px rgba(139, 92, 246, 0.22);
+}
+.swl-andreas-fab[data-andreas-state="thinking"]::before,
+.swl-andreas-hero-avatar[data-andreas-state="thinking"]::before,
+.swl-andreas-header-avatar[data-andreas-state="thinking"]::before,
+.swl-andreas-fab[data-andreas-state="talking"]::before,
+.swl-andreas-hero-avatar[data-andreas-state="talking"]::before,
+.swl-andreas-header-avatar[data-andreas-state="talking"]::before {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.swl-andreas-fab[data-andreas-state="thinking"]::before,
+.swl-andreas-hero-avatar[data-andreas-state="thinking"]::before,
+.swl-andreas-header-avatar[data-andreas-state="thinking"]::before {
+  inset: -6px;
+  border-radius: 50%;
+  padding: 2.5px;
+  background: conic-gradient(from 0deg, transparent 0deg, #22d3ee 100deg, #8b5cf6 230deg, #22d3ee 330deg, transparent 360deg);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask-composite: exclude;
+  animation: swl-andreas-orbit 1.15s linear infinite;
+}
+.swl-andreas-fab[data-andreas-state="talking"]::before,
+.swl-andreas-hero-avatar[data-andreas-state="talking"]::before,
+.swl-andreas-header-avatar[data-andreas-state="talking"]::before {
+  border: 2px solid rgba(34, 211, 238, 0.9);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.55);
+  animation: swl-andreas-voice 0.7s ease-in-out infinite alternate;
+}
+.swl-andreas-root .swl-andreas-fab[data-andreas-state="talking"],
+.swl-andreas-root .swl-andreas-hero-avatar[data-andreas-state="talking"],
+.swl-andreas-root .swl-andreas-header-avatar[data-andreas-state="talking"] {
+  animation: swl-andreas-talk-glow 0.7s ease-in-out infinite alternate;
+}
+@keyframes swl-andreas-idle {
+  0%, 100% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 8px rgba(34, 211, 238, 0.14); }
+  50% { box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), 0 0 22px rgba(34, 211, 238, 0.38); }
+}
+@keyframes swl-andreas-orbit {
+  to { transform: rotate(360deg); }
+}
+@keyframes swl-andreas-voice {
+  0% { opacity: 0.45; transform: scale(0.96); }
+  35% { opacity: 1; transform: scale(1.07); }
+  65% { opacity: 0.7; transform: scale(1.02); }
+  100% { opacity: 1; transform: scale(1.12); }
+}
+@keyframes swl-andreas-talk-glow {
+  from { box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.2), 0 0 8px rgba(34, 211, 238, 0.25); }
+  to { box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.13), 0 0 18px rgba(34, 211, 238, 0.65); }
+}
+@media (max-width: 520px) {
+  .swl-andreas-drawer {
+    bottom: 12px;
+    height: min(78vh, 620px);
+    max-height: min(78vh, 620px);
+  }
+  .swl-andreas-header {
+    gap: 7px;
+    padding: 11px 12px;
+  }
+  .swl-andreas-subtitle {
+    font-size: 11px;
+    gap: 5px;
+  }
+  .swl-andreas-header-avatar {
+    width: 38px;
+    height: 38px;
+  }
+  .swl-andreas-input {
+    font-size: 16px;
+  }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 520px) {
+    .swl-andreas-drawer {
+      height: min(78dvh, 620px);
+      max-height: calc(100dvh - 24px);
+    }
+  }
+  @media (min-width: 521px) {
+    .swl-andreas-drawer {
+      height: min(540px, calc(100dvh - 36px));
+      max-height: calc(100dvh - 36px);
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .swl-andreas-root,
+  .swl-andreas-root *,
+  .swl-andreas-root *::before,
+  .swl-andreas-root *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
