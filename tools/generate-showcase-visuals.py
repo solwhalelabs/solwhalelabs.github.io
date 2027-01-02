@@ -247,8 +247,9 @@ def main():
         landscape.save(visual,"WEBP",quality=84,method=6)
 
         # Stack the same artwork for readable text and larger product screens on phones.
-        left_bottom = 400 if key == "home" else 465
-        text_layer = landscape.crop((48, 28, 688, left_bottom))
+        left_bottom = 510 if key in ("home", "business", "personal", "tools") else 540
+        text_layer = landscape.crop((0, 0, 695, left_bottom))
+        text_layer = text_layer.resize((720, round(left_bottom * 720 / 695)), Image.Resampling.LANCZOS)
         if PAGES[key][4] == "products":
             bounds = (700, 58, 1150, 580)
         else:
@@ -257,20 +258,19 @@ def main():
         mw = 600
         mh = round(right.height * mw / right.width)
         right = right.resize((mw, mh), Image.Resampling.LANCZOS)
+        bg = text_layer.getpixel((0, text_layer.height - 1))
+        # Use a nearly dark common background; only fade the final padding below the content.
+        bg = (5, 7, 11)
         top_h = text_layer.height + 28
-        total_h = 1110
-        mobile = Image.new("RGB", (720, total_h), (5, 7, 11))
-        # Feather the text artwork into the common dark background.
-        mask = Image.new("L", text_layer.size, 0)
-        ImageDraw.Draw(mask).rectangle((18, 18, text_layer.width-19, text_layer.height-19), fill=255)
-        mask = mask.filter(ImageFilter.GaussianBlur(12))
-        mobile.paste(text_layer, (40, 8), mask)
+        mobile = Image.new("RGB", (720, top_h + mh + 24), bg)
+        mask = Image.new("L", text_layer.size, 255)
+        md = ImageDraw.Draw(mask)
+        for j in range(40):
+            alpha = round(255 * j / 39)
+            md.line((0, text_layer.height - 1 - j, text_layer.width, text_layer.height - 1 - j), fill=alpha)
+        mobile.paste(text_layer, (0, 0), mask)
         panel = Image.new("L", right.size, 0)
         ImageDraw.Draw(panel).rounded_rectangle((0, 0, right.width-1, right.height-1), radius=30, fill=255)
-        mobile.paste(right, ((720-mw)//2, 1110-mh-24), panel)
-        # Keep consistent dimensions across pages by positioning each panel directly below its text.
-        mobile = Image.new("RGB", (720, top_h + mh + 24), (5, 7, 11))
-        mobile.paste(text_layer, (40, 8), mask)
         mobile.paste(right, ((720-mw)//2, top_h), panel)
         mobile.save(ROOT/"assets/visuals"/(key+"-mobile.webp"),"WEBP",quality=84,method=6)
         print(key,out.stat().st_size,visual.stat().st_size)
