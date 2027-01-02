@@ -1,0 +1,392 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "SolWhale Business API",
+    "version": "1.0.0",
+    "summary": "Programmatic external posture, URL inspection, SBOM/CVE triage, NIS2 readiness briefs, Andreas AI, and live telemetry status.",
+    "contact": {
+      "name": "SolWhale Labs",
+      "url": "https://solwhalelabs.com/developers/",
+      "email": "business@solwhalelabs.com"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://api.solwhalelabs.com",
+      "description": "Production API Gateway"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "ApiKeyHeader": {
+        "type": "apiKey",
+        "in": "header",
+        "name": "X-API-Key",
+        "description": "SolWhale Business API key (sw_live_...)"
+      },
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "SolWhale Business API key passed as Bearer token"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "required": [
+          "ok",
+          "error",
+          "message"
+        ],
+        "properties": {
+          "ok": {
+            "type": "boolean",
+            "const": false
+          },
+          "error": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/v1/health": {
+      "get": {
+        "summary": "API health check",
+        "description": "Open health endpoint returning service status, version, and available routes.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Operational health response"
+          }
+        }
+      }
+    },
+    "/v1/status": {
+      "get": {
+        "summary": "Live platform system status",
+        "description": "Open telemetry endpoint returning real measured latency, HTTP status, and recorded check history across all 8 SolWhale services.",
+        "security": [],
+        "responses": {
+          "200": {
+            "description": "Real measured status telemetry across 8 components"
+          }
+        }
+      }
+    },
+    "/v1/scan/domain": {
+      "post": {
+        "summary": "Passive external domain posture scan",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "example": "example.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured TLS, header, DNS, and exposure posture"
+          },
+          "400": {
+            "description": "Invalid domain"
+          },
+          "401": {
+            "description": "Missing, invalid, or revoked API key"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/v1/url/inspect": {
+      "post": {
+        "summary": "Inspect URL redirects and HTTP security headers",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "url"
+                ],
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "example": "https://example.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Final URL, redirect hops, status, content type, and security headers"
+          },
+          "400": {
+            "description": "Invalid or blocked URL"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/v1/sbom/check": {
+      "post": {
+        "summary": "Check lockfiles, SBOMs, or structured package lists",
+        "description": "Evaluates dependencies against OSV.dev, CISA KEV, and FIRST EPSS with Fix Today, Fix This Week, and Monitor priority levels.",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "filename": {
+                    "type": "string",
+                    "example": "package.json"
+                  },
+                  "content": {
+                    "type": "string",
+                    "description": "Raw lockfile, CycloneDX JSON, or SPDX JSON (up to 512 KB)"
+                  },
+                  "packages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "required": [
+                        "ecosystem",
+                        "name",
+                        "version"
+                      ],
+                      "properties": {
+                        "ecosystem": {
+                          "type": "string",
+                          "example": "npm"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "lodash"
+                        },
+                        "version": {
+                          "type": "string",
+                          "example": "4.17.20"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Prioritized vulnerability advisories and counts"
+          },
+          "400": {
+            "description": "Invalid manifest or package input"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "413": {
+            "description": "Payload exceeds 512 KB"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/v1/cve/{id}": {
+      "get": {
+        "summary": "Live CVE + CISA KEV + FIRST EPSS + OSV lookup",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^CVE-\\d{4}-\\d{4,}$"
+            },
+            "example": "CVE-2024-3094"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Enriched CVE intelligence with KEV, EPSS, CVSS, and Fix Today / Fix This Week / Monitor priority"
+          },
+          "400": {
+            "description": "Invalid CVE identifier"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/v1/nis2/brief": {
+      "post": {
+        "summary": "Generate NIS2 External Readiness Brief",
+        "description": "Maps passive external technical signals across 6 NIS2 Art. 21 hygiene themes with Observed, Needs Attention, and Outside External Scope labels.",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "domain"
+                ],
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "example": "example.com"
+                  },
+                  "organization": {
+                    "type": "string",
+                    "example": "Example Org"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Structured NIS2 External Readiness Brief with informational notice"
+          },
+          "400": {
+            "description": "Invalid domain"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/v1/andreas/ask": {
+      "post": {
+        "summary": "Query Andreas AI cybersecurity intelligence",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "question"
+                ],
+                "properties": {
+                  "question": {
+                    "type": "string",
+                    "maxLength": 600,
+                    "example": "What is DMARC p=reject?"
+                  },
+                  "domain": {
+                    "type": "string",
+                    "example": "example.com"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Andreas AI answer, optional actions, and citations"
+          },
+          "400": {
+            "description": "Invalid question"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    }
+  }
+}

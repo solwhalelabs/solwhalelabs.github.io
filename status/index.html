@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>SolWhale System Status — Live Service Telemetry</title>
+<meta name="description" content="Real measured system status, latency, and probe history across all 8 SolWhale Labs services.">
+<link rel="canonical" href="https://solwhalelabs.com/status/">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="SolWhale System Status">
+<meta property="og:description" content="Live measured service telemetry across SolWhale Website, Business API, Scanner, Andreas AI, Android Services, EU Privacy Relay, Reports Desk, and MCP Server.">
+<meta property="og:url" content="https://solwhalelabs.com/status/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
+<link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
+<link rel="stylesheet" href="/assets/status.css?v=20270102v1">
+</head>
+<body>
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/">Business</a>
+      <a class="swu-pill" href="/developers/">Developers</a>
+      <a class="swu-pill" href="/status/" aria-current="page">Status</a>
+    </nav>
+  </div>
+</header>
+
+<main class="st-wrap">
+  <section id="st-banner" class="st-banner" aria-live="polite">
+    <div class="st-banner-left">
+      <span id="st-overall-dot" class="st-dot"></span>
+      <div>
+        <h1 id="st-overall-title">Loading SolWhale System Status...</h1>
+        <p id="st-overall-sub" class="st-banner-sub">Fetching live measured telemetry from api.solwhalelabs.com/v1/status</p>
+      </div>
+    </div>
+    <button type="button" id="st-refresh" class="st-refresh-btn">Refresh Telemetry</button>
+  </section>
+
+  <section id="st-list" class="st-list" aria-label="Service components"></section>
+
+  <section class="st-incidents" aria-labelledby="st-inc-title">
+    <h2 id="st-inc-title">Incident &amp; Telemetry Log</h2>
+    <div id="st-incidents-body">
+      <p class="st-inc-empty">Loading recorded probe events...</p>
+    </div>
+  </section>
+
+  <div class="st-meta-note">
+    <span>All metrics above are calculated strictly from real HTTP probes stored in SolWhale telemetry storage.</span>
+    <span>JSON feed: <a href="https://api.solwhalelabs.com/v1/status">GET /v1/status</a> &middot; <a href="/developers/">Developer Docs</a></span>
+  </div>
+</main>
+
+<!-- swl:footer:start -->
+<footer class="swu-footer">
+  <div class="swu-footer-inner">
+    <nav class="swu-footer-links" aria-label="Footer navigation"><a href="/reports/">Reports</a><a href="/personal/">Personal</a><a href="/business/">Business</a><a href="/tools/">Tools</a><a href="/developers/">Developers</a><a href="/status/">Status</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/account/">Account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></nav>
+    <p class="swu-footer-copy">&copy; 2026 SolWhale Labs.</p>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+<script src="/assets/status.js?v=20270102v1" defer></script>
+</body>
+</html>

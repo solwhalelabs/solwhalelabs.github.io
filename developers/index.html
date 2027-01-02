@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://api.solwhalelabs.com https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<title>SolWhale Business API v1 — Developer Documentation</title>
+<meta name="description" content="Official SolWhale Business API v1 documentation, OpenAPI 3.1 specification, authentication, rate limits, and curl, Python, and JavaScript quickstarts.">
+<link rel="canonical" href="https://solwhalelabs.com/developers/">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="SolWhale Business API v1 — Developer Documentation">
+<meta property="og:description" content="Integrate passive domain posture, URL inspection, SBOM/CVE triage, NIS2 readiness briefs, and Andreas AI into your pipelines.">
+<meta property="og:url" content="https://solwhalelabs.com/developers/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og-business-2026.png">
+<link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
+<link rel="stylesheet" href="/assets/developers.css?v=20270102v1">
+</head>
+<body>
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/">Business</a>
+      <a class="swu-pill" href="/developers/" aria-current="page">Developers</a>
+      <a class="swu-pill" href="/status/">Status</a>
+    </nav>
+  </div>
+</header>
+
+<main class="dev-wrap">
+  <section class="dev-hero">
+    <span class="dev-kicker">SolWhale Business API v1</span>
+    <h1>Programmatic External Posture &amp; Threat Intelligence</h1>
+    <p>Integrate passive domain posture checks, redirect &amp; header inspection, SBOM/lockfile triage (OSV.dev + CISA KEV + FIRST EPSS), live CVE lookups, NIS2 External Readiness Briefs, and Andreas AI directly into CI/CD pipelines and security workflows.</p>
+    <div class="dev-base-bar">
+      <span class="dev-base-label">Base URL</span>
+      <code class="dev-base-url" id="dev-base-url">https://api.solwhalelabs.com/v1</code>
+      <button type="button" class="dev-copy-btn" data-copy-target="dev-base-url">Copy URL</button>
+    </div>
+    <div class="dev-actions">
+      <a class="swu-btn-primary" href="/business/app/#api-keys">Manage API Keys &rarr;</a>
+      <a class="swu-btn-secondary" href="/developers/openapi.json">Download OpenAPI 3.1 JSON</a>
+      <a class="swu-btn-secondary" href="/status/">Live System Status</a>
+    </div>
+  </section>
+
+  <section class="dev-grid-3" aria-label="API overview">
+    <article class="dev-card">
+      <h3>Authentication</h3>
+      <p>Create revocable <code>sw_live_...</code> keys inside <a href="/business/app/#api-keys">Business Workspace</a> (Team &amp; Enterprise). Pass your key in either header:</p>
+      <p><code>X-API-Key: sw_live_...</code><br><code>Authorization: Bearer sw_live_...</code></p>
+    </article>
+    <article class="dev-card">
+      <h3>Rate Limits</h3>
+      <p>Enforced per API key on a rolling 60-second window with standard headers (<code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>):</p>
+      <ul>
+        <li><strong>Business Team:</strong> 60 requests / min</li>
+        <li><strong>Business Enterprise:</strong> 240 requests / min</li>
+      </ul>
+    </article>
+    <article class="dev-card">
+      <h3>Security &amp; Payloads</h3>
+      <p>Every response uses JSON with <code>Cache-Control: no-store</code>. Request bodies are capped at <strong>16 KB</strong> (or <strong>512 KB</strong> for <code>/v1/sbom/check</code>). Missing, invalid, or revoked keys return <code>401</code>; exceeded limits return <code>429</code> + <code>Retry-After</code>.</p>
+    </article>
+  </section>
+
+  <section class="dev-section" aria-labelledby="quickstart-title">
+    <div class="dev-section-head">
+      <h2 id="quickstart-title">Quickstart Examples</h2>
+      <div class="dev-tabs" role="tablist" aria-label="Quickstart language">
+        <button type="button" class="dev-tab is-active" role="tab" aria-selected="true" data-lang="curl">curl</button>
+        <button type="button" class="dev-tab" role="tab" aria-selected="false" data-lang="python">Python</button>
+        <button type="button" class="dev-tab" role="tab" aria-selected="false" data-lang="js">JavaScript</button>
+      </div>
+    </div>
+
+    <div class="dev-panel is-active" data-panel="curl">
+      <div class="dev-code-wrap">
+        <div class="dev-code-bar">
+          <span class="dev-code-lang">bash / curl</span>
+          <button type="button" class="dev-copy-btn" data-copy-target="code-curl">Copy</button>
+        </div>
+        <pre class="dev-pre" id="code-curl">export SOLWHALE_API_KEY="sw_live_your_key_here"
+
+# 1. Passive domain posture scan
+curl -sS -X POST "https://api.solwhalelabs.com/v1/scan/domain"   -H "Content-Type: application/json"   -H "X-API-Key: $SOLWHALE_API_KEY"   -d '{"domain":"example.com"}'
+
+# 2. Live CVE + KEV + EPSS lookup
+curl -sS "https://api.solwhalelabs.com/v1/cve/CVE-2024-3094"   -H "Authorization: Bearer $SOLWHALE_API_KEY"
+
+# 3. Package vulnerability check (OSV + CISA KEV + EPSS)
+curl -sS -X POST "https://api.solwhalelabs.com/v1/sbom/check"   -H "Content-Type: application/json"   -H "X-API-Key: $SOLWHALE_API_KEY"   -d '{"packages":[{"ecosystem":"npm","name":"lodash","version":"4.17.20"}]}'</pre>
+      </div>
+    </div>
+
+    <div class="dev-panel" data-panel="python">
+      <div class="dev-code-wrap">
+        <div class="dev-code-bar">
+          <span class="dev-code-lang">Python 3 (requests)</span>
+          <button type="button" class="dev-copy-btn" data-copy-target="code-python">Copy</button>
+        </div>
+        <pre class="dev-pre" id="code-python">import os
+import requests
+
+API_KEY = os.environ["SOLWHALE_API_KEY"]
+BASE = "https://api.solwhalelabs.com/v1"
+HEADERS = {"X-API-Key": API_KEY, "Content-Type": "application/json"}
+
+# Check CVE intelligence (OSV + CISA KEV + FIRST EPSS)
+cve = requests.get(f"{BASE}/cve/CVE-2024-3094", headers=HEADERS, timeout=15).json()
+print(cve["cve"], cve["priority"], "KEV:", cve["in_cisa_kev"], "EPSS:", cve["epss"])
+
+# Run passive domain posture scan
+scan = requests.post(f"{BASE}/scan/domain", headers=HEADERS, json={"domain": "example.com"}, timeout=20).json()
+print(scan["domain"], "Grade:", scan["posture"]["grade"])</pre>
+      </div>
+    </div>
+
+    <div class="dev-panel" data-panel="js">
+      <div class="dev-code-wrap">
+        <div class="dev-code-bar">
+          <span class="dev-code-lang">JavaScript (fetch)</span>
+          <button type="button" class="dev-copy-btn" data-copy-target="code-js">Copy</button>
+        </div>
+        <pre class="dev-pre" id="code-js">const apiKey = process.env.SOLWHALE_API_KEY;
+const base = "https://api.solwhalelabs.com/v1";
+
+const res = await fetch(base + "/sbom/check", {
+  method: "POST",
+  headers: {
+    "Content-Type": "application/json",
+    "X-API-Key": apiKey,
+  },
+  body: JSON.stringify({
+    packages: [{ ecosystem: "npm", name: "lodash", version: "4.17.20" }],
+  }),
+});
+
+const data = await res.json();
+console.log("Priority counts:", data.counts);</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="dev-section" aria-labelledby="endpoints-title">
+    <div class="dev-section-head">
+      <h2 id="endpoints-title">Endpoint Reference</h2>
+    </div>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-get">GET</span>
+        <span class="dev-ep-path">/v1/health</span>
+        <span class="dev-badge">No Key Required</span>
+      </div>
+      <p>Returns API operational status, version, timestamp, and available endpoints.</p>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-get">GET</span>
+        <span class="dev-ep-path">/v1/status</span>
+        <span class="dev-badge">No Key Required</span>
+      </div>
+      <p>Returns real measured latency, HTTP codes, check counts, and recent probe history across all 8 SolWhale services. Powers <a href="/status/">solwhalelabs.com/status/</a>.</p>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/scan/domain</span>
+        <span class="dev-badge dev-badge-auth">API Key Required</span>
+      </div>
+      <p>Passive external attack surface posture check covering TLS, HTTP security headers, DNS signals, and perimeter exposure.</p>
+      <div class="dev-ep-grid">
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"domain": "example.com"}</pre></div>
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"domain":"example.com","posture":{"grade":"D","counts":{"fail":5,"warn":10,"pass":6}},"tls":[...],"headers":[...],"dns":[...]}</pre></div>
+      </div>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/url/inspect</span>
+        <span class="dev-badge dev-badge-auth">API Key Required</span>
+      </div>
+      <p>Inspects an <code>http://</code> or <code>https://</code> URL with hop-by-hop redirect tracking (up to 5 hops), final destination, status code, content type, and security headers.</p>
+      <div class="dev-ep-grid">
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"url": "https://example.com"}</pre></div>
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"final_url":"https://example.com/","status":200,"redirect_count":0,"security_headers":{"strict_transport_security":null}}</pre></div>
+      </div>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/sbom/check</span>
+        <span class="dev-badge dev-badge-auth">API Key Required</span>
+      </div>
+      <p>Checks either a structured <code>packages[]</code> list or a raw manifest (<code>package.json</code>, <code>requirements.txt</code>, <code>go.mod</code>, CycloneDX JSON, SPDX JSON, up to 512 KB) against OSV.dev, CISA KEV, and FIRST EPSS.</p>
+      <div class="dev-ep-grid">
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"packages":[{"ecosystem":"npm","name":"lodash","version":"4.17.20"}]}</pre></div>
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"packages_parsed":1,"counts":{"fix_today":1,"fix_this_week":2,"monitor":1,"clean_packages":0},"advisories":[...]}</pre></div>
+      </div>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-get">GET</span>
+        <span class="dev-ep-path">/v1/cve/:id</span>
+        <span class="dev-badge dev-badge-auth">API Key Required</span>
+      </div>
+      <p>Enriches a CVE identifier live with OSV.dev metadata, CVSS score, CISA Known Exploited Vulnerabilities (KEV) status, FIRST EPSS probability, and deterministic priority.</p>
+      <div class="dev-ep-grid">
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">GET /v1/cve/CVE-2024-3094</pre></div>
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"cve":"CVE-2024-3094","severity":"critical","cvss":10,"in_cisa_kev":false,"epss":0.909,"priority":"Fix Today"}</pre></div>
+      </div>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/nis2/brief</span>
+        <span class="dev-badge dev-badge-auth">API Key Required</span>
+      </div>
+      <p>Produces a structured NIS2 External Readiness Brief across 6 NIS2 Art. 21 technical hygiene themes using <strong>Observed</strong>, <strong>Needs Attention</strong>, and <strong>Outside External Scope</strong> labels plus the full informational notice.</p>
+      <div class="dev-ep-grid">
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"domain":"example.com","organization":"Example Org"}</pre></div>
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"brief_type":"NIS2 External Readiness Brief","summary":{"observed":2,"needs_attention":3,"outside_external_scope":1},"themes":[...]}</pre></div>
+      </div>
+    </article>
+
+    <article class="dev-ep">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/andreas/ask</span>
+        <span class="dev-badge dev-badge-auth">API Key Required</span>
+      </div>
+      <p>Queries Andreas AI cybersecurity intelligence with optional domain context and returns a concise answer, structured actions, and citations.</p>
+      <div class="dev-ep-grid">
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"question":"What is DMARC p=reject?","domain":"example.com"}</pre></div>
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"answer":"DMARC p=reject instructs receiving mail servers...","actions":[...],"citations":[...]}</pre></div>
+      </div>
+    </article>
+  </section>
+</main>
+
+<!-- swl:footer:start -->
+<footer class="swu-footer">
+  <div class="swu-footer-inner">
+    <nav class="swu-footer-links" aria-label="Footer navigation"><a href="/reports/">Reports</a><a href="/personal/">Personal</a><a href="/business/">Business</a><a href="/tools/">Tools</a><a href="/developers/">Developers</a><a href="/status/">Status</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/account/">Account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></nav>
+    <p class="swu-footer-copy">&copy; 2026 SolWhale Labs.</p>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+<script src="/assets/developers.js?v=20270102v1" defer></script>
+</body>
+</html>
