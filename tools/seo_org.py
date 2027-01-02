@@ -22,10 +22,6 @@ ORG_EXTRA = {
 SAME_AS = [
     "https://github.com/solwhalelabs",
     "https://x.com/solwhalelabs",
-    "https://t.me/solwhalelabs_news",
-    "https://www.youtube.com/@solwhalelabs",
-    "https://solwhalelabs.hashnode.dev",
-    "https://medium.com/@solwhalelabs",
 ]
 LD = re.compile(r'(<script type="application/ld\+json">)(.*?)(</script>)', re.S)
 
