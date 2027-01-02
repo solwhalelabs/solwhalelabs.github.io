@@ -33,12 +33,18 @@
   -webkit-tap-highlight-color: transparent;
 }
 
-.swl-andreas-fab:hover,
-.swl-andreas-fab:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-fab:hover {
   border-color: #22d3ee;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.75), 0 0 26px rgba(34, 211, 238, 0.5);
   outline: none;
 }
+}
+.swl-andreas-fab:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 
 .swl-andreas-fab:focus-visible {
   outline: 2px solid #22d3ee;
@@ -212,12 +218,18 @@
   flex-shrink: 0;
 }
 
-.swl-andreas-close:hover,
-.swl-andreas-close:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-close:hover {
   border-color: #22d3ee;
   color: #ffffff;
   outline: none;
 }
+}
+.swl-andreas-close:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 
 /* Messages area */
 .swl-andreas-messages {
@@ -277,12 +289,18 @@
   transition: background 140ms ease, color 140ms ease;
 }
 
-.swl-andreas-link:hover,
-.swl-andreas-link:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-link:hover {
   background: rgba(34, 211, 238, 0.22);
   color: #ffffff;
   outline: none;
 }
+}
+.swl-andreas-link:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 
 /* Quick starter prompts */
 .swl-andreas-starters {
@@ -305,13 +323,19 @@
   transition: border-color 140ms ease, background 140ms ease, color 140ms ease;
 }
 
-.swl-andreas-starter:hover,
-.swl-andreas-starter:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-starter:hover {
   border-color: #22d3ee;
   background: rgba(34, 211, 238, 0.14);
   color: #ffffff;
   outline: none;
 }
+}
+.swl-andreas-starter:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 
 /* Input bar */
 .swl-andreas-form {
@@ -359,11 +383,17 @@
   transition: background 140ms ease, opacity 140ms ease;
 }
 
-.swl-andreas-send:hover,
-.swl-andreas-send:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-send:hover {
   background: #67e8f9;
   outline: none;
 }
+}
+.swl-andreas-send:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 
 .swl-andreas-send:disabled {
   opacity: 0.55;
@@ -484,12 +514,18 @@
   overflow-wrap: anywhere;
   text-align: left;
 }
-.swl-andreas-action:hover,
-.swl-andreas-action:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-action:hover {
   background: rgba(34, 211, 238, 0.18);
   border-color: #22d3ee;
   outline: none;
 }
+}
+.swl-andreas-action:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 
 .swl-andreas-remediation {
   margin-top: 8px;
@@ -572,8 +608,14 @@
   cursor: pointer;
   text-align: left;
 }
-.swl-bw-signals-toggle:hover,
-.swl-bw-signals-toggle:focus-visible { border-color: #22d3ee; outline: none; }
+@media (hover: hover) and (pointer: fine) {
+  .swl-bw-signals-toggle:hover { border-color: #22d3ee; outline: none; }
+}
+.swl-bw-signals-toggle:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 .swl-bw-signals-dot {
   width: 8px;
   height: 8px;
@@ -642,12 +684,18 @@
   line-height: 1;
   cursor: pointer;
 }
-.swl-andreas-new-chat:hover:not(:disabled),
-.swl-andreas-new-chat:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-new-chat:hover:not(:disabled) {
   color: #ffffff;
   border-color: #22d3ee;
   outline: none;
 }
+}
+.swl-andreas-new-chat:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 .swl-andreas-new-chat:disabled {
   opacity: 0.48;
   cursor: default;
@@ -831,12 +879,18 @@
   overflow: visible;
   animation: none;
 }
-.swl-andreas-root .swl-andreas-fab:hover,
-.swl-andreas-root .swl-andreas-fab:focus-visible {
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-root .swl-andreas-fab:hover {
   border: 0;
   background: transparent;
   box-shadow: none;
 }
+}
+.swl-andreas-root .swl-andreas-fab:focus-visible {
+  outline: 2px solid #22d3ee;
+  outline-offset: 2px;
+}
+
 .swl-andreas-root .swl-andreas-fab:focus-visible {
   outline: 2px solid #22d3ee;
   outline-offset: 3px;
@@ -1025,4 +1079,86 @@
     box-shadow: none;
     animation: none;
   }
+}
+
+
+/* Mobile touch feedback and opaque, isolated chat panel */
+html body .swl-andreas-root {
+  z-index: 2147483000 !important;
+  isolation: isolate;
+}
+html body .swl-andreas-root:not(.is-open) {
+  z-index: 2147482999 !important;
+}
+html body .swl-andreas-root.is-open .swl-andreas-drawer {
+  background: #0A0F1C !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  z-index: 2147483000 !important;
+  isolation: isolate;
+  transform: translateZ(0);
+  overscroll-behavior: contain;
+  opacity: 1 !important;
+  filter: none;
+}
+html body .swl-andreas-root .swl-andreas-fab {
+  position: relative;
+  z-index: 2147482999;
+}
+html body .swl-andreas-root .swl-andreas-drawer .swl-andreas-header,
+html body .swl-andreas-root .swl-andreas-drawer .swl-andreas-messages,
+html body .swl-andreas-root .swl-andreas-drawer .swl-andreas-starters,
+html body .swl-andreas-root .swl-andreas-drawer .swl-andreas-form {
+  background: #0A0F1C !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+  overscroll-behavior: contain;
+}
+html body .swl-andreas-root .swl-andreas-drawer .swl-andreas-input,
+html body .swl-andreas-root .swl-andreas-drawer .swl-andreas-msg.is-bot {
+  background: #101827 !important;
+}
+.swl-andreas-root .swl-andreas-drawer {
+  overscroll-behavior: contain;
+}
+.swl-andreas-root .swl-andreas-link {
+  box-sizing: border-box;
+  min-height: 34px;
+  font-family: inherit;
+  cursor: pointer;
+}
+.swl-andreas-root :is(.swl-andreas-link, .swl-andreas-action, .swl-andreas-starter, .swl-andreas-step-link),
+.swl-andreas-root button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+html body .swl-andreas-root :is(.swl-andreas-link, .swl-andreas-action, .swl-andreas-starter) {
+  background: #10202e;
+  color: #a5f3fc;
+  transition: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  html body .swl-andreas-root :is(.swl-andreas-link, .swl-andreas-action, .swl-andreas-starter):hover {
+    background: #153448;
+    color: #ffffff;
+  }
+}
+html body .swl-andreas-root :is(.swl-andreas-link, .swl-andreas-action, .swl-andreas-starter):focus {
+  background: #10202e;
+  color: #a5f3fc;
+  outline: none;
+}
+html body .swl-andreas-root :is(.swl-andreas-link, .swl-andreas-action, .swl-andreas-starter):active {
+  background: #17445a;
+  color: #ffffff;
+  border-color: #22d3ee;
+}
+@media (hover: hover) and (pointer: fine) {
+  .swl-andreas-root :is(.swl-andreas-link, .swl-andreas-action, .swl-andreas-starter):focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+.swl-andreas-root .swl-andreas-hero {
+  isolation: isolate;
 }

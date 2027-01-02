@@ -27,7 +27,7 @@
     });
   }
   warmApiConnection();
-  var CSS_HREF = "/assets/andreas-widget.css?v=20270102droid1";
+  var CSS_HREF = "/assets/andreas-widget.css?v=20270102actions1";
   var POSES = {
     "thumbs-up": true,
     "scanning": true,
@@ -491,37 +491,91 @@
       }
     }
 
+    var KNOWN_NAVIGATION = {
+      "personal plans": "/personal/",
+      "view personal plans": "/personal/",
+      "business plans": "/business/",
+      "view business plans": "/business/",
+      "open breach check": "/breach-check/",
+      "breach check": "/breach-check/"
+    };
+
+    function cloneMetadata(value) {
+      try { return JSON.parse(JSON.stringify(value)); } catch (_) { return {}; }
+    }
+
+    function internalDestination(value) {
+      if (typeof value !== "string" || !value.trim()) return null;
+      try {
+        var u = new URL(value, window.location.origin);
+        if ((u.protocol !== "https:" && u.protocol !== "http:") || u.username || u.password) return null;
+        var ownHost = (u.hostname === "solwhalelabs.com" || u.hostname === "www.solwhalelabs.com") && u.protocol === "https:";
+        if (u.origin !== window.location.origin && !ownHost) return null;
+        return new URL(u.pathname + u.search + u.hash, window.location.origin).href;
+      } catch (_) { return null; }
+    }
+
+    function chipMetadata(item) {
+      if (typeof item === "string") item = { label: item, type: "prompt", prompt: item };
+      if (!item || typeof item !== "object" || Array.isArray(item)) return null;
+      var m = cloneMetadata(item);
+      var params = m.params && typeof m.params === "object" ? m.params : {};
+      var label = String(m.label || params.label || "");
+      var known = KNOWN_NAVIGATION[label.trim().toLowerCase()];
+      var target = m.url || m.href || params.url || params.href || known || "";
+      var prompt = m.prompt || m.message || params.prompt || "";
+      var type = String(m.type || "");
+      if (!type) type = target ? "navigate" : (prompt ? "prompt" : "");
+      if (target) {
+        var safe = safeHttpUrl(target);
+        if (!safe) return null;
+        m.url = safe;
+        m.href = safe;
+      }
+      if (prompt && typeof prompt === "string") m.prompt = prompt.slice(0, 600);
+      m.type = type;
+      m.label = label || (m.prompt ? String(m.prompt) : "Open");
+      return m;
+    }
+
+    function attachChip(el, metadata) {
+      el.setAttribute("data-andreas-chip", JSON.stringify(metadata));
+    }
+
     function addMessage(role, text, links, transient) {
       var bubble = document.createElement("div");
       bubble.className = "swl-andreas-msg " + (role === "user" ? "is-user" : "is-bot");
       var body = document.createElement("div");
       body.textContent = text;
       bubble.appendChild(body);
-      if (role === "assistant" && Array.isArray(links) && links.length) {
+      var normalizedLinks = Array.isArray(links) ? links.map(chipMetadata).filter(function (m) {
+        return m && (m.url || m.prompt);
+      }) : [];
+      if (role === "assistant" && normalizedLinks.length) {
         var row = document.createElement("div");
         row.className = "swl-andreas-links";
-        for (var i = 0; i < links.length; i++) {
-          var item = links[i];
-          var href = item && safeHttpUrl(item.url);
-          if (!href) continue;
-          var a = document.createElement("a");
+        normalizedLinks.forEach(function (item) {
+          var a;
+          if (item.url) {
+            a = document.createElement("a");
+            a.href = item.url;
+          } else {
+            a = document.createElement("button");
+            a.type = "button";
+          }
           a.className = "swl-andreas-link";
-          a.href = href;
           a.textContent = privacyCopy(item.label || "Open").slice(0, 48);
+          attachChip(a, item);
           row.appendChild(a);
-        }
-        if (row.childNodes.length) bubble.appendChild(row);
+        });
+        bubble.appendChild(row);
       }
       messagesEl.appendChild(bubble);
       if (!transient) {
         var record = {
           role: role === "user" ? "user" : "assistant",
           text: String(text == null ? "" : text),
-          links: Array.isArray(links) ? links.filter(function (item) {
-            return item && safeHttpUrl(item.url);
-          }).map(function (item) {
-            return { url: safeHttpUrl(item.url), label: String(item.label || "Open") };
-          }) : [],
+          links: normalizedLinks,
           actions: []
         };
         transcript.push(record);
@@ -538,9 +592,7 @@
       btn.type = "button";
       btn.className = "swl-andreas-starter";
       btn.textContent = label;
-      btn.addEventListener("click", function () {
-        if (!isSending) sendMessage(label);
-      });
+      attachChip(btn, { label: label, type: "prompt", prompt: label });
       startersEl.appendChild(btn);
     });
 
@@ -724,7 +776,16 @@
           var mood = data.mood || "thumbs-up";
           setPose(mood);
           var replyBubble = addMessage("assistant", privacyCopy(reply), data.links || []);
-          renderActions(replyBubble, data.actions);
+          var responseActions = Array.isArray(data.actions) ? data.actions.slice() : [];
+          ["quick_replies", "quickReplies", "suggestions", "follow_ups"].forEach(function (field) {
+            if (Array.isArray(data[field])) {
+              data[field].forEach(function (q) {
+                if (typeof q === "string") responseActions.push({ label: q, type: "prompt", prompt: q });
+                else if (q && typeof q === "object") responseActions.push(q);
+              });
+            }
+          });
+          renderActions(replyBubble, responseActions);
           messagesEl.scrollTop = messagesEl.scrollHeight;
           if (isWorkspacePath() && Array.isArray(data.proactive_alerts) && data.proactive_alerts.length) renderProactive(data.proactive_alerts);
           history.push({ role: "user", content: clean.slice(0, 400) });
@@ -810,11 +871,30 @@
       return false;
     }
 
+    function genericChip(raw) {
+      if (typeof raw === "string") return chipMetadata(raw);
+      if (!raw || typeof raw !== "object") return null;
+      var type = String(raw.type || "");
+      var allowed = ["", "navigate", "navigation", "link", "url", "open", "open_url", "open_page", "prompt", "send", "send_message", "quick_reply", "reply", "message", "personal_plans", "business_plans", "open_breach_check"];
+      if (allowed.indexOf(type) === -1) return null;
+      var copy = cloneMetadata(raw);
+      if (type === "personal_plans") copy.url = "/personal/";
+      if (type === "business_plans") copy.url = "/business/";
+      if (type === "open_breach_check") copy.url = "/breach-check/";
+      var m = chipMetadata(copy);
+      if (!m) return null;
+      if (m.url && !internalDestination(m.url)) return null;
+      return m.url || m.prompt ? m : null;
+    }
+
     function renderActions(bubble, actions) {
       if (!bubble || !Array.isArray(actions) || !actions.length) return;
       var stored = records.get(bubble);
       if (stored) {
-        stored.actions = actions.slice(0, 12).filter(function (raw) { return !!normalizeAction(raw); });
+        stored.actions = actions.slice(0, 24).map(function (raw) {
+          if (normalizeAction(raw)) return cloneMetadata(raw);
+          return genericChip(raw);
+        }).filter(Boolean);
         saveSession();
       }
       var row = document.createElement("div");
@@ -823,30 +903,36 @@
       row.setAttribute("aria-label", "Suggested actions");
       var seen = {};
       var rendered = 0;
-      actions.slice(0, 12).forEach(function (raw) {
-        if (rendered >= 3) return;
+      actions.slice(0, 24).forEach(function (raw) {
         var a = normalizeAction(raw);
-        if (!a) return;
-        var key = a.type + "|" + (a.domain || a.url || a.email || a.topic || "");
+        var generic = a ? null : genericChip(raw);
+        if (!a && !generic) return;
+        if (rendered >= (generic ? 6 : 3)) return;
+        var key = a ? a.type + "|" + (a.domain || a.url || a.email || a.topic || "") : "generic|" + (generic.url || "") + "|" + (generic.prompt || "") + "|" + generic.label;
         if (seen[key]) return;
         seen[key] = true;
         rendered++;
-        if (a.type === "open_guided_remediation") {
+        if (a && a.type === "open_guided_remediation") {
           bubble.appendChild(buildRemediation(a));
           return;
         }
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "swl-andreas-action";
-        btn.setAttribute("data-action-type", a.type);
-        var label = ACTION_LABELS[a.type];
-        if (a.domain) label += ": " + a.domain;
-        if (a.email) label += ": " + a.email;
-        if (a.url) {
-          try { label += ": " + new URL(a.url).hostname; } catch (_) {}
+        btn.setAttribute("data-action-type", a ? a.type : generic.type);
+        var label;
+        if (generic) {
+          label = privacyCopy(generic.label);
+        } else {
+          label = typeof raw.label === "string" && raw.label.trim() ? privacyCopy(raw.label) : ACTION_LABELS[a.type];
+          if (!raw.label && a.domain) label += ": " + a.domain;
+          if (!raw.label && a.email) label += ": " + a.email;
+          if (!raw.label && a.url) {
+            try { label += ": " + new URL(a.url).hostname; } catch (_) {}
+          }
         }
         btn.textContent = label;
-        btn.addEventListener("click", function () { executeAction(raw, bubble); });
+        attachChip(btn, a ? cloneMetadata(raw) : generic);
         row.appendChild(btn);
       });
       if (row.childNodes.length) bubble.appendChild(row);
@@ -905,19 +991,12 @@
       act.className = "swl-andreas-action swl-andreas-alert-action";
       var norm = normalizeAction(alert.recommended_action);
       act.textContent = norm ? ACTION_LABELS[norm.type] : "Ask Andreas";
-      act.addEventListener("click", function () {
-        if (!isOpen) setOpen(true);
-        if (norm) {
-          if (norm.type === "open_guided_remediation") {
-            var b = addMessage("assistant", privacyCopy(alert.title), []);
-            executeAction(alert.recommended_action, b);
-          } else {
-            executeAction(alert.recommended_action, null);
-          }
-        } else if (!isSending) {
-          sendMessage(("Explain and help me fix: " + String(alert.title)).slice(0, 600));
-        }
-      });
+      if (norm) {
+        attachChip(act, cloneMetadata(alert.recommended_action));
+      } else {
+        var alertPrompt = ("Explain and help me fix: " + String(alert.title)).slice(0, 600);
+        attachChip(act, { label: "Ask Andreas", type: "prompt", prompt: alertPrompt });
+      }
       item.appendChild(act);
       return item;
     }
@@ -1057,6 +1136,105 @@
     }
     handleWorkspaceHash(0);
     prefillToolFromQuery();
+
+    function navigateChip(value, allowExternal) {
+      var siteUrl = internalDestination(value);
+      if (!siteUrl) {
+        var external = allowExternal ? safeHttpUrl(value) : null;
+        if (external) {
+          saveSession();
+          window.location.assign(external);
+        }
+        return;
+      }
+      var targetUrl = new URL(siteUrl);
+      function pathKey(path) {
+        return path.replace(/\/index\.html$/, "/").replace(/\/+$/, "") || "/";
+      }
+      if (pathKey(targetUrl.pathname) === pathKey(window.location.pathname) &&
+          (!targetUrl.search || targetUrl.search === window.location.search)) {
+        var section = null;
+        if (targetUrl.hash) {
+          try { section = document.getElementById(decodeURIComponent(targetUrl.hash.slice(1))); } catch (_) {}
+        }
+        if (!section) section = document.querySelector("#plans, #pricing, #business-plans, #personal-plans, main form, main");
+        if (section) section.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        return;
+      }
+      saveSession();
+      window.location.assign(siteUrl);
+    }
+
+    function restoreChipMetadata(el) {
+      try {
+        var raw = el.getAttribute("data-andreas-chip");
+        if (raw) return JSON.parse(raw);
+      } catch (_) {}
+      var label = (el.textContent || "").trim();
+      var bubble = el.closest(".swl-andreas-msg");
+      var record = bubble && records.get(bubble);
+      if (record) {
+        var candidates = (record.links || []).concat(record.actions || []);
+        for (var i = 0; i < candidates.length; i++) {
+          var c = candidates[i];
+          if (c && typeof c === "object" && c.label && privacyCopy(c.label).slice(0, 48) === label) return c;
+        }
+      }
+      if (el.classList.contains("swl-andreas-starter")) return { label: label, type: "prompt", prompt: label };
+      var href = el.getAttribute("href");
+      if (href || KNOWN_NAVIGATION[label.toLowerCase()]) return chipMetadata({ label: label, url: href || KNOWN_NAVIGATION[label.toLowerCase()] });
+      return null;
+    }
+
+    function handleChipClick(e) {
+      var target = e.target;
+      if (target && target.nodeType !== 1) target = target.parentElement;
+      if (!target || !target.closest) return;
+      var el = target.closest(".swl-andreas-link, .swl-andreas-action, .swl-andreas-starter, .swl-andreas-step-link");
+      if (!el || (!root.contains(el) && !el.classList.contains("swl-andreas-alert-action"))) return;
+
+      if (el.tagName === "A" && (e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey)) {
+        el.blur();
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      el.blur();
+
+      if (el.classList.contains("swl-andreas-step-link")) {
+        navigateChip(el.getAttribute("href"), true);
+        return;
+      }
+      var m = restoreChipMetadata(el);
+      if (!m) return;
+      var isAlert = el.classList.contains("swl-andreas-alert-action");
+      if (isAlert && !isOpen) setOpen(true);
+      var bubble = el.closest(".swl-andreas-msg");
+      var action = normalizeAction(m);
+      if (action) {
+        saveSession();
+        executeAction(m, isAlert ? null : bubble);
+        return;
+      }
+      var chip = chipMetadata(m);
+      if (!chip) return;
+      var promptType = ["prompt", "send", "send_message", "quick_reply", "reply", "message"].indexOf(chip.type) !== -1;
+      if (promptType && chip.prompt) {
+        if (!isSending) sendMessage(chip.prompt);
+      } else if (chip.url || chip.href) {
+        navigateChip(chip.url || chip.href, el.classList.contains("swl-andreas-link"));
+      } else if (chip.prompt && !isSending) {
+        sendMessage(chip.prompt);
+      }
+      if (document.activeElement === input && isMobileInput()) input.blur();
+      el.blur();
+    }
+
+    root.addEventListener("click", handleChipClick);
+    document.addEventListener("click", function (e) {
+      var el = e.target && e.target.nodeType === 1 ? e.target.closest(".swl-andreas-alert-action") : null;
+      if (el && !root.contains(el)) handleChipClick(e);
+    });
 
     function restoreSession() {
       var saved = null;
