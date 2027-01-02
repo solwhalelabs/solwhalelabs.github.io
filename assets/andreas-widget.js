@@ -27,12 +27,12 @@
     });
   }
   warmApiConnection();
-  var CSS_HREF = "/assets/andreas-widget.css?v=20270102andreas1";
+  var CSS_HREF = "/assets/andreas-widget.css?v=20270102droid1";
   var POSES = {
-    "thumbs-up": { webp: "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", jpg: "/assets/mascot/andreas-thumbs-up.jpg?v=20270101a2" },
-    "scanning": { webp: "/assets/mascot/andreas-scanning.webp", jpg: "/assets/mascot/andreas-scanning.jpg" },
-    "thumbs-down": { webp: "/assets/mascot/andreas-thumbs-down.webp", jpg: "/assets/mascot/andreas-thumbs-down.jpg" },
-    "facepalm": { webp: "/assets/mascot/andreas-facepalm.webp", jpg: "/assets/mascot/andreas-facepalm.jpg" }
+    "thumbs-up": true,
+    "scanning": true,
+    "thumbs-down": true,
+    "facepalm": true
   };
   var STARTERS = [
     "Which plan fits me?",
@@ -65,30 +65,26 @@
     document.head.appendChild(link);
   }
 
-  function createAvatarStage(altText) {
+  var droidSequence = 0;
+  var DROID_SVG = "<svg xmlns=\"http://www.w3.org/2000/svg\" class=\"swl-andreas-droid\" viewBox=\"__VIEW__\" fill=\"none\" focusable=\"false\"><defs><linearGradient id=\"__ID__metal\" x1=\"35\" y1=\"16\" x2=\"126\" y2=\"108\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#66717f\"/><stop offset=\".18\" stop-color=\"#39414e\"/><stop offset=\".48\" stop-color=\"#1c222c\"/><stop offset=\".8\" stop-color=\"#10151d\"/><stop offset=\"1\" stop-color=\"#394552\"/></linearGradient><linearGradient id=\"__ID__side\" x1=\"18\" y1=\"45\" x2=\"142\" y2=\"90\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#536170\"/><stop offset=\".3\" stop-color=\"#202833\"/><stop offset=\".7\" stop-color=\"#151b24\"/><stop offset=\"1\" stop-color=\"#596573\"/></linearGradient><linearGradient id=\"__ID__visor\" x1=\"52\" y1=\"32\" x2=\"99\" y2=\"96\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#111d2b\"/><stop offset=\".5\" stop-color=\"#050a11\"/><stop offset=\"1\" stop-color=\"#020407\"/></linearGradient><linearGradient id=\"__ID__body\" x1=\"80\" y1=\"111\" x2=\"80\" y2=\"155\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#46515f\"/><stop offset=\".25\" stop-color=\"#252e3a\"/><stop offset=\".7\" stop-color=\"#151d27\"/><stop offset=\"1\" stop-color=\"#101720\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"__ID__bodyedge\" x1=\"80\" y1=\"111\" x2=\"80\" y2=\"154\" gradientUnits=\"userSpaceOnUse\"><stop stop-color=\"#71808e\" stop-opacity=\".75\"/><stop offset=\".55\" stop-color=\"#425363\" stop-opacity=\".45\"/><stop offset=\"1\" stop-color=\"#425363\" stop-opacity=\"0\"/></linearGradient><linearGradient id=\"__ID__eye\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop stop-color=\"#d5fdff\"/><stop offset=\".35\" stop-color=\"#67e8f9\"/><stop offset=\"1\" stop-color=\"#22d3ee\"/></linearGradient><linearGradient id=\"__ID__scan\" x1=\"0\" y1=\"0\" x2=\"1\" y2=\"0\"><stop stop-color=\"#22d3ee\" stop-opacity=\"0\"/><stop offset=\".5\" stop-color=\"#a5f3fc\" stop-opacity=\".85\"/><stop offset=\"1\" stop-color=\"#22d3ee\" stop-opacity=\"0\"/></linearGradient><radialGradient id=\"__ID__core\"><stop stop-color=\"#ecfeff\"/><stop offset=\".22\" stop-color=\"#67e8f9\"/><stop offset=\".55\" stop-color=\"#06b6d4\" stop-opacity=\".65\"/><stop offset=\"1\" stop-color=\"#0891b2\" stop-opacity=\"0\"/></radialGradient><clipPath id=\"__ID__clip\"><path d=\"M55 34H105C120 34 128 42 128 56V69C128 86 116 95 100 96H60C44 95 32 86 32 69V56C32 42 40 34 55 34Z\"/></clipPath></defs><g class=\"swl-droid-float\"><g class=\"swl-droid-body\"><path d=\"M65 97H95V119H65Z\" fill=\"#18212c\"/><path d=\"M66 109Q80 116 94 109M66 115Q80 121 94 115\" stroke=\"#475565\" stroke-width=\"2\"/><path d=\"M60 113C46 115 30 121 24 133L18 153H142L136 133C130 121 114 115 100 113L94 120H66Z\" fill=\"url(#__ID__body)\" stroke=\"url(#__ID__bodyedge)\" stroke-width=\"1.2\"/><path d=\"M43 121C36 128 34 139 34 151M117 121C124 128 126 139 126 151\" stroke=\"url(#__ID__bodyedge)\" stroke-width=\"1.5\" opacity=\".7\"/><path d=\"M55 120Q80 133 105 120\" stroke=\"#0b1119\" stroke-width=\"3\"/><g class=\"swl-droid-core\"><circle cx=\"80\" cy=\"137\" r=\"17\" fill=\"url(#__ID__core)\" opacity=\".28\"/><circle cx=\"80\" cy=\"137\" r=\"11.5\" fill=\"#07121b\" stroke=\"#164e5c\" stroke-width=\"1.5\"/><circle cx=\"80\" cy=\"137\" r=\"8\" stroke=\"#22d3ee\" stroke-width=\"1.3\" opacity=\".7\"/><circle cx=\"80\" cy=\"137\" r=\"4.5\" fill=\"url(#__ID__core)\"/><circle cx=\"80\" cy=\"137\" r=\"2\" fill=\"#cffafe\"/></g><path d=\"M47 137H60M100 137H113\" stroke=\"#22d3ee\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".45\"/></g><g class=\"swl-droid-head\"><path d=\"M80 18V10\" stroke=\"#697584\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle class=\"swl-droid-antenna\" cx=\"80\" cy=\"8\" r=\"3.5\" fill=\"#67e8f9\"/><path d=\"M25 45H19C14 45 12 49 12 54V76C12 82 15 85 20 85H28Z\" fill=\"url(#__ID__side)\"/><path d=\"M135 45H141C146 45 148 49 148 54V76C148 82 145 85 140 85H132Z\" fill=\"url(#__ID__side)\"/><path d=\"M16 55V75M144 55V75\" stroke=\"#22d3ee\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".85\"/><path d=\"M54 17H106C127 17 139 30 140 51V76C139 96 126 108 106 110H54C34 108 21 96 20 76V51C21 30 33 17 54 17Z\" fill=\"url(#__ID__metal)\" stroke=\"#657180\" stroke-width=\"1\"/><path d=\"M32 40C36 28 44 23 57 23H100C113 23 123 27 128 36\" stroke=\"#a8b5c3\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".48\"/><path d=\"M70 25H90\" stroke=\"#22d3ee\" stroke-width=\"2\" stroke-linecap=\"round\" opacity=\".8\"/><path d=\"M54 30H106C124 30 133 39 133 56V70C133 90 120 101 101 101H59C40 101 27 90 27 70V56C27 39 36 30 54 30Z\" fill=\"#0a0e14\" stroke=\"#080b10\" stroke-width=\"2\"/><path d=\"M55 34H105C120 34 128 42 128 56V69C128 86 116 95 100 96H60C44 95 32 86 32 69V56C32 42 40 34 55 34Z\" fill=\"url(#__ID__visor)\" stroke=\"#354553\" stroke-width=\".8\"/><g clip-path=\"url(#__ID__clip)\"><path d=\"M34 53C39 39 46 36 60 36H103C110 36 116 38 121 41L48 49Z\" fill=\"#bfefff\" opacity=\".055\"/><g class=\"swl-droid-gaze\"><g class=\"swl-droid-eye\"><rect x=\"49\" y=\"46\" width=\"20\" height=\"25\" rx=\"9.5\" fill=\"url(#__ID__eye)\"/></g><g class=\"swl-droid-eye\"><rect x=\"91\" y=\"46\" width=\"20\" height=\"25\" rx=\"9.5\" fill=\"url(#__ID__eye)\"/></g></g><path class=\"swl-droid-smile\" d=\"M70 80Q80 87 90 80\" stroke=\"#22d3ee\" stroke-width=\"2.6\" stroke-linecap=\"round\" opacity=\".8\"/><g class=\"swl-droid-think\"><circle class=\"swl-droid-dot\" cx=\"70\" cy=\"81\" r=\"2.5\" fill=\"#67e8f9\"/><circle class=\"swl-droid-dot\" cx=\"80\" cy=\"81\" r=\"2.5\" fill=\"#67e8f9\"/><circle class=\"swl-droid-dot\" cx=\"90\" cy=\"81\" r=\"2.5\" fill=\"#8b9cff\"/></g><rect class=\"swl-droid-scanner\" x=\"33\" y=\"34\" width=\"94\" height=\"4\" fill=\"url(#__ID__scan)\"/><g class=\"swl-droid-voice\" fill=\"#67e8f9\"><rect x=\"61\" y=\"79\" width=\"4\" height=\"6\" rx=\"2\"/><rect x=\"69\" y=\"77\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"78\" y=\"75\" width=\"4\" height=\"14\" rx=\"2\"/><rect x=\"87\" y=\"77\" width=\"4\" height=\"10\" rx=\"2\"/><rect x=\"95\" y=\"79\" width=\"4\" height=\"6\" rx=\"2\"/></g></g><path d=\"M66 105H94\" stroke=\"#526170\" stroke-width=\"1.5\" stroke-linecap=\"round\" opacity=\".65\"/></g></g></svg>";
+
+  function createAvatarStage(altText, compact) {
     var stage = document.createElement("div");
     stage.className = "swl-andreas-avatar-stage";
     stage.setAttribute("data-andreas-state", "idle");
-    var pic = document.createElement("picture");
-    var srcWebp = document.createElement("source");
-    srcWebp.type = "image/webp";
-    srcWebp.srcset = POSES["thumbs-up"].webp;
-    var img = document.createElement("img");
-    img.className = "swl-andreas-avatar-img";
-    img.src = POSES["thumbs-up"].jpg;
-    img.alt = altText;
-    img.width = 50;
-    img.height = 50;
-    img.decoding = "async";
-    img.loading = "eager";
-    pic.appendChild(srcWebp);
-    pic.appendChild(img);
-    var glint = document.createElement("span");
-    glint.className = "swl-andreas-visor-glint";
-    glint.setAttribute("aria-hidden", "true");
-    stage.appendChild(pic);
-    stage.appendChild(glint);
-    return { stage: stage, srcWebp: srcWebp, img: img, glint: glint };
+    var id = "swl-droid-" + (++droidSequence) + "-";
+    var markup = DROID_SVG.split("__ID__").join(id)
+      .replace("__VIEW__", compact ? "8 2 144 112" : "8 0 144 158");
+    var parsed = new DOMParser().parseFromString(markup, "image/svg+xml");
+    var droid = document.importNode(parsed.documentElement, true);
+    if (altText) {
+      droid.setAttribute("role", "img");
+      droid.setAttribute("aria-label", altText);
+    } else {
+      droid.setAttribute("aria-hidden", "true");
+    }
+    stage.appendChild(droid);
+    return { stage: stage, droid: droid };
   }
 
 
@@ -323,11 +319,7 @@
     fab.setAttribute("aria-label", "Ask Andreas");
     fab.setAttribute("aria-expanded", "false");
     fab.setAttribute("aria-controls", "swl-andreas-drawer");
-    var fabSonar = document.createElement("span");
-    fabSonar.className = "swl-andreas-sonar";
-    fabSonar.setAttribute("aria-hidden", "true");
-    var fabAvatar = createAvatarStage("Andreas, SolWhale Labs Assistant");
-    fab.appendChild(fabSonar);
+    var fabAvatar = createAvatarStage("Andreas, SolWhale Labs Assistant", true);
     fab.appendChild(fabAvatar.stage);
 
     // Drawer
@@ -343,7 +335,7 @@
     header.className = "swl-andreas-header";
     var hdrAvatarWrap = document.createElement("div");
     hdrAvatarWrap.className = "swl-andreas-header-avatar";
-    var hdrAvatar = createAvatarStage("Andreas");
+    var hdrAvatar = createAvatarStage("Andreas", true);
     hdrAvatarWrap.hidden = true;
     hdrAvatarWrap.appendChild(hdrAvatar.stage);
 
@@ -435,8 +427,6 @@
     var heroAvatarWrap = document.createElement("div");
     heroAvatarWrap.className = "swl-andreas-hero-avatar";
     var heroAvatar = createAvatarStage("");
-    heroAvatar.img.width = 88;
-    heroAvatar.img.height = 88;
     heroAvatarWrap.appendChild(heroAvatar.stage);
     var heroHeading = document.createElement("h2");
     heroHeading.className = "swl-andreas-hero-heading";
@@ -477,14 +467,9 @@
     }
 
     function setPose(mood) {
-      var key = POSES[mood] ? mood : "thumbs-up";
+      var key = typeof mood === "string" && Object.prototype.hasOwnProperty.call(POSES, mood) ? mood : "thumbs-up";
       currentPose = key;
       root.setAttribute("data-mood", key);
-      var p = POSES[key];
-      [fabAvatar, hdrAvatar, heroAvatar].forEach(function (avatar) {
-        avatar.srcWebp.srcset = p.webp;
-        avatar.img.src = p.jpg;
-      });
     }
 
     function setState(st) {
@@ -620,17 +605,11 @@
     var targetVx = 50, targetVy = 38, curVx = 50, curVy = 38;
     var rafId = null;
 
-    function applyTilt(rx, ry, vx, vy) {
+    function applyTilt(rx, ry) {
       var t = "perspective(260px) rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg)";
       fabAvatar.stage.style.transform = t;
       hdrAvatar.stage.style.transform = t;
       heroAvatar.stage.style.transform = t;
-      fabAvatar.glint.style.setProperty("--visor-x", vx.toFixed(1) + "%");
-      fabAvatar.glint.style.setProperty("--visor-y", vy.toFixed(1) + "%");
-      heroAvatar.glint.style.setProperty("--visor-x", vx.toFixed(1) + "%");
-      heroAvatar.glint.style.setProperty("--visor-y", vy.toFixed(1) + "%");
-      hdrAvatar.glint.style.setProperty("--visor-x", vx.toFixed(1) + "%");
-      hdrAvatar.glint.style.setProperty("--visor-y", vy.toFixed(1) + "%");
     }
 
     function tickMotion() {

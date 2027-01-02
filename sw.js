@@ -11,9 +11,9 @@
  *  - only complete, same-origin, non-redirected 200 responses are stored.
  * Activating deletes every other cache. Change VERSION whenever these rules change.
  */
-const VERSION = "2027-01-02-andreas1";
+const VERSION = "2027-01-02-droid1";
 const CACHE = "sw-20261228u2" + VERSION;
-const SHELL = ["/assets/andreas-widget.css?v=20270102andreas1", "/assets/andreas-widget.js?v=20270102andreas1", "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", "/", "/password-check/", "/assets/password-check.css?v=20270101pw1", "/assets/scanner/password-check.js?v=20270101pw1", "/assets/site.css?v=20261228purge", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa", "/assets/footer-unified.css?v=20261228u4", "/assets/unified.css?v=20270102gap1", "/icons/icon-192.png", "/assets/home-v4.css?v=20270101r2", "/assets/home-v5.css?v=20270101r2", "/assets/home-search.js?v=20270101r3", "/assets/services-plans.css?v=20261228purge", "/assets/currency.js?v=20261230eur79", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=20261230audit1-scanner1"];
+const SHELL = ["/assets/andreas-widget.css?v=20270102droid1", "/assets/andreas-widget.js?v=20270102droid1", "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", "/", "/password-check/", "/assets/password-check.css?v=20270101pw1", "/assets/scanner/password-check.js?v=20270101pw1", "/assets/site.css?v=20261228purge", "/assets/nav.js", "/assets/mark.svg", "/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa", "/assets/footer-unified.css?v=20261228u4", "/assets/unified.css?v=20270102gap1", "/icons/icon-192.png", "/assets/home-v4.css?v=20270101r2", "/assets/home-v5.css?v=20270101r2", "/assets/home-search.js?v=20270101r3", "/assets/services-plans.css?v=20261228purge", "/assets/currency.js?v=20261230eur79", "/shadow-map/", "/assets/shadow-map.css?v=sm1", "/assets/shadow-map.js?v=20261230audit1-scanner1"];
 const STATIC_FILE = /\.(?:js|css|png|svg|ico|webp|jpe?g|woff2?)$/i;
 const VERSIONED = /^\?v=[A-Za-z0-9._-]+$/;
 const PASS_THROUGH = ["/sw.js"];
