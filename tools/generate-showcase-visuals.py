@@ -219,6 +219,163 @@ def make(key, og=False):
         c.line([(0,546),(1200,546)],(255,255,255,28),1)
     return c.finish()
 
+
+def make_banner(key):
+    """Render a text-free, wide ambient optical-sonar banner."""
+    import math
+    import random
+    import numpy as np
+
+    w, h, scale = 1260, 300, 2
+    rng = random.Random(100 + list(PAGES).index(key))
+    index = list(PAGES).index(key)
+    accents = {
+        "home": (34, 211, 238),
+        "business": (56, 189, 248),
+        "personal": (34, 211, 238),
+        "tools": (45, 212, 191),
+        "reports": (56, 189, 248),
+        "developers": (99, 179, 237),
+        "status": (52, 211, 153),
+    }
+    accent = accents[key]
+    yy, xx = np.mgrid[0:h*scale, 0:w*scale].astype(np.float32)
+    x, y = xx / scale, yy / scale
+    base = np.zeros((h*scale, w*scale, 3), dtype=np.float32)
+    base[:] = (5, 7, 11)
+    central = np.exp(-(((x-630)/210)**2 + ((y-150)/145)**2))
+    left = np.exp(-(((x-230)/310)**2 + ((y-180)/190)**2))
+    right = np.exp(-(((x-1050)/320)**2 + ((y-110)/180)**2))
+    for c in range(3):
+        base[:,:,c] += central * (3, 40, 53)[c]
+        base[:,:,c] += left * (5, 15, 38)[c]
+        base[:,:,c] += right * ((8, 10, 36) if index % 2 else (2, 25, 35))[c]
+    im = Image.fromarray(np.clip(base,0,255).astype("uint8"),"RGB").convert("RGBA")
+
+    def layer():
+        return Image.new("RGBA", im.size, (0,0,0,0))
+    def pt(a,b):
+        return (a*scale,b*scale)
+    def ellipse(d,cx,cy,rx,ry=None,fill=None,outline=None,width=1):
+        ry = rx if ry is None else ry
+        d.ellipse((round((cx-rx)*scale),round((cy-ry)*scale),round((cx+rx)*scale),round((cy+ry)*scale)),
+                  fill=fill,outline=outline,width=max(1,round(width*scale)))
+    def line(d,pts,fill,width=1):
+        d.line([pt(a,b) for a,b in pts],fill=fill,width=max(1,round(width*scale)))
+
+    detail=layer()
+    d=ImageDraw.Draw(detail)
+    for gx in range(18,w,28):
+        for gy in range(10,h,28):
+            fade=max(0.15,1-abs(gx-630)/850)
+            ellipse(d,gx,gy,.75,fill=(125,190,210,round(48*fade)))
+
+    # Symmetrical telemetry waves flowing into the central aperture.
+    for side in (-1,1):
+        for band in range(7):
+            pts=[]
+            for step in range(0,531,3):
+                t=step/530
+                px=630+side*(75+step)
+                envelope=math.sin(math.pi*min(1,t*1.05))**.75
+                phase=t*math.pi*(2.2+index*.12)+band*.43+index*.37
+                py=150+math.sin(phase)*(18+band*5.2)*envelope
+                py+=(band-3)*5.5*(1-t*.45)
+                pts.append((px,py))
+            alpha=round(105-band*10)
+            color=accent if band<4 else (59,130,246)
+            line(d,pts,(*color,alpha),1.25 if band==0 else .8)
+
+        # Fine telemetry bars, deliberately abstract and without labels.
+        for j in range(43):
+            px=630+side*(245+j*8)
+            if px<12 or px>w-12: continue
+            t=j/42
+            amplitude=(8+30*abs(math.sin(j*.47+index*.8))*abs(math.cos(j*.19))) * math.sin(math.pi*(.12+.83*t))
+            alpha=round((95 if j%5==0 else 48)*(1-t*.65))
+            line(d,[(px,150-amplitude),(px,150+amplitude)],(*accent,alpha),2)
+
+        for j in range(8):
+            px=630+side*rng.uniform(190,590)
+            py=150+rng.choice((-1,1))*rng.uniform(45,103)
+            ellipse(d,px,py,1.8,fill=(*accent,150))
+            if j%3==0:
+                ellipse(d,px,py,6,outline=(*accent,65))
+
+    # Dark glass panels flank the aperture.
+    for side in (-1,1):
+        cx=630+side*350
+        x0,x1=cx-108,cx+108
+        d.rounded_rectangle((x0*scale,99*scale,x1*scale,201*scale),radius=18*scale,
+                            fill=(10,18,28,150),outline=(125,211,230,42),width=scale)
+        line(d,[(x0+20,100),(x1-20,100)],(180,240,250,62),.8)
+        for j in range(25):
+            px=x0+18+j*7.5
+            val=7+31*abs(math.sin((j+1)*.38+index*.6+(1 if side>0 else 0))) * math.sin(math.pi*(j+1)/26)
+            line(d,[(px,150-val),(px,150+val)],(*accent,round(90+90*(1-abs(j-12)/13))),2.5)
+
+    cx,cy=630,150
+    before_aperture = detail.copy()
+    detail = layer()
+    d = ImageDraw.Draw(detail)
+    # Perspective sonar rings extending horizontally.
+    for rx,ry,alpha in [(590,42,35),(460,65,43),(320,88,55),(235,112,62),(185,128,45)]:
+        ellipse(d,cx,cy,rx,ry,outline=(*accent,alpha))
+
+    sweep=layer()
+    sd=ImageDraw.Draw(sweep)
+    for j in range(65):
+        angle=-65+j
+        sd.pieslice(tuple(round(v*scale) for v in (cx-112,cy-112,cx+112,cy+112)),
+                    start=angle,end=angle+1.5,fill=(*accent,round(3+j*.8)))
+    detail=Image.alpha_composite(detail,sweep)
+    d=ImageDraw.Draw(detail)
+
+    ellipse(d,cx,cy,119,fill=(7,13,21,190),outline=(*accent,100),width=1)
+    ellipse(d,cx,cy,111,outline=(*accent,40))
+    for j in range(72):
+        a=math.radians(j*5)
+        r0=103 if j%6==0 else 107
+        line(d,[(cx+math.cos(a)*r0,cy+math.sin(a)*r0),
+                (cx+math.cos(a)*111,cy+math.sin(a)*111)],
+             (*accent,150 if j%6==0 else 65),1)
+    for r,alpha in [(91,110),(72,75),(55,145)]:
+        ellipse(d,cx,cy,r,outline=(*accent,alpha))
+    for start,end in [(-150,-65),(20,110),(130,165)]:
+        d.arc(tuple(round(v*scale) for v in (cx-82,cy-82,cx+82,cy+82)),
+              start=start+index*9,end=end+index*9,fill=(165,235,245,205),width=2*scale)
+
+    # Optical aperture iris.
+    ellipse(d,cx,cy,53,fill=(9,32,43,255),outline=(*accent,180))
+    inner=[]
+    for j in range(7):
+        a=math.radians(j*360/7-70)
+        inner.append((cx+math.cos(a)*25,cy+math.sin(a)*25))
+    for j in range(7):
+        a=math.radians(j*360/7-70)
+        b=math.radians((j+2)*360/7-70)
+        outer=(cx+math.cos(b)*51,cy+math.sin(b)*51)
+        nxt=(cx+math.cos(b+math.radians(360/7))*49,cy+math.sin(b+math.radians(360/7))*49)
+        pts=[inner[j],outer,nxt,inner[(j+1)%7]]
+        d.polygon([pt(*q) for q in pts],fill=(12+j*2,42+j*4,55+j*4,255))
+        line(d,[inner[j],outer],(34,211,238,155),1)
+    d.polygon([pt(*q) for q in inner],fill=(4,12,19,255))
+    line(d,inner+[inner[0]],(145,235,248,220),1.3)
+    ellipse(d,cx,cy,9,fill=(34,211,238,65))
+    ellipse(d,cx,cy,3.8,fill=(190,247,255,255))
+    ellipse(d,cx-13,cy-28,3,fill=(220,250,255,150))
+
+    aperture_size=(round(im.width*.76),round(im.height*.76))
+    smaller=detail.resize(aperture_size,Image.Resampling.LANCZOS)
+    centered=layer()
+    centered.paste(smaller,((im.width-aperture_size[0])//2,(im.height-aperture_size[1])//2))
+    detail=Image.alpha_composite(before_aperture,centered)
+
+    glow=detail.filter(ImageFilter.GaussianBlur(5*scale))
+    im=Image.alpha_composite(im,glow)
+    im=Image.alpha_composite(im,detail)
+    return im.convert("RGB").resize((w,h),Image.Resampling.LANCZOS)
+
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--android",default="/workspace/solwhale-app-play-pack/screenshot-1-home.png")
@@ -243,37 +400,11 @@ def main():
         if out.stat().st_size>=120000:
             og.quantize(colors=256,method=Image.Quantize.FASTOCTREE).save(out,optimize=True,pnginfo=meta)
         visual=ROOT/"assets/visuals"/(key+".webp")
-        landscape=make(key,False)
-        landscape.save(visual,"WEBP",quality=84,method=6)
-
-        # Stack the same artwork for readable text and larger product screens on phones.
-        left_bottom = 510 if key in ("home", "business", "personal", "tools") else 540
-        text_layer = landscape.crop((0, 0, 695, left_bottom))
-        text_layer = text_layer.resize((720, round(left_bottom * 720 / 695)), Image.Resampling.LANCZOS)
-        if PAGES[key][4] == "products":
-            bounds = (700, 58, 1150, 580)
+        if key in ("business", "personal"):
+            make_banner(key).save(visual,"WEBP",quality=84,method=6)
+            print(key,out.stat().st_size,visual.stat().st_size)
         else:
-            bounds = (710, 75, 1140, 565)
-        right = landscape.crop(bounds)
-        mw = 600
-        mh = round(right.height * mw / right.width)
-        right = right.resize((mw, mh), Image.Resampling.LANCZOS)
-        bg = text_layer.getpixel((0, text_layer.height - 1))
-        # Use a nearly dark common background; only fade the final padding below the content.
-        bg = (5, 7, 11)
-        top_h = text_layer.height + 28
-        mobile = Image.new("RGB", (720, top_h + mh + 24), bg)
-        mask = Image.new("L", text_layer.size, 255)
-        md = ImageDraw.Draw(mask)
-        for j in range(40):
-            alpha = round(255 * j / 39)
-            md.line((0, text_layer.height - 1 - j, text_layer.width, text_layer.height - 1 - j), fill=alpha)
-        mobile.paste(text_layer, (0, 0), mask)
-        panel = Image.new("L", right.size, 0)
-        ImageDraw.Draw(panel).rounded_rectangle((0, 0, right.width-1, right.height-1), radius=30, fill=255)
-        mobile.paste(right, ((720-mw)//2, top_h), panel)
-        mobile.save(ROOT/"assets/visuals"/(key+"-mobile.webp"),"WEBP",quality=84,method=6)
-        print(key,out.stat().st_size,visual.stat().st_size)
+            print(key,out.stat().st_size)
 
 if __name__=="__main__":
     main()

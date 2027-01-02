@@ -1,0 +1,134 @@
+html body main .sw-tool-tiles {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  margin: 32px 0;
+  padding: 0;
+  text-align: left;
+}
+html body main .sw-tool-tiles-home { max-width: 780px; margin: 36px 0 0; }
+html body main .sw-tool-tiles-home + .hs-bento-wrap { margin-top: 36px; }
+html body main .sw-tool-tiles-directory { margin: 28px 0 36px; }
+html body main .sw-tool-tiles-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+html body main .sw-tool-tiles-head h2 {
+  margin: 0;
+  color: #F1F5F9;
+  font-size: 18px;
+  line-height: 1.3;
+  font-weight: 650;
+  letter-spacing: -.015em;
+}
+html body main a.sw-tool-tiles-all,
+html body main a.sw-tool-tiles-all:visited {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  color: #22D3EE;
+  font-size: 13px;
+  text-decoration: none;
+}
+html body main a.sw-tool-tiles-all:hover { color: #A5F3FC; text-decoration: underline; }
+html body main .sw-tool-tiles-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html body main .sw-tool-tiles-grid > li { min-width: 0; margin: 0; padding: 0; }
+html body main a.sw-tool-tile,
+html body main a.sw-tool-tile:visited {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  color: #F1F5F9;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 16px;
+}
+html body main .sw-tool-tile-square {
+  --tile-accent: 34, 211, 238;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  box-sizing: border-box;
+  overflow: hidden;
+  border: 1px solid rgba(var(--tile-accent), .23);
+  border-radius: 16px;
+  background:
+    radial-gradient(ellipse at 50% 42%, rgba(var(--tile-accent), .16), transparent 68%),
+    linear-gradient(160deg, #101B2D, #0B1220 72%);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.06), 0 0 18px rgba(var(--tile-accent), .04);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .18s ease;
+}
+html body main .sw-tool-tile-email .sw-tool-tile-square,
+html body main .sw-tool-tile-device .sw-tool-tile-square { --tile-accent: 96, 165, 250; }
+html body main .sw-tool-tile-password .sw-tool-tile-square { --tile-accent: 167, 139, 250; }
+html body main .sw-tool-tile-wifi .sw-tool-tile-square,
+html body main .sw-tool-tile-package .sw-tool-tile-square { --tile-accent: 45, 212, 191; }
+html body main .sw-tool-tile-breach .sw-tool-tile-square { --tile-accent: 251, 191, 36; }
+html body main .sw-tool-tile-square svg.sw-tool-tile-art {
+  display: block;
+  flex: none;
+  width: 68%;
+  height: auto;
+  max-width: 180px;
+  max-height: 180px;
+  margin: auto;
+  filter: drop-shadow(0 8px 10px rgba(0,0,0,.28));
+}
+html body main .sw-tool-tile-label {
+  display: block;
+  color: #E2E8F0;
+  font-size: 15px;
+  line-height: 1.3;
+  font-weight: 600;
+  text-align: center;
+  overflow-wrap: normal;
+}
+html body main a.sw-tool-tile:hover .sw-tool-tile-square {
+  border-color: rgba(var(--tile-accent), .65);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 0 24px rgba(var(--tile-accent), .16);
+  transform: translateY(-2px);
+}
+html body main a.sw-tool-tile:hover .sw-tool-tile-label { color: #67E8F9; }
+html body main .sw-tool-tiles a:focus-visible {
+  outline: 2px solid #22D3EE;
+  outline-offset: 4px;
+}
+@media (max-width: 720px) {
+  html body main .sw-tool-tiles,
+  html body main .sw-tool-tiles-home,
+  html body main .sw-tool-tiles-directory { margin-top: 28px; }
+  html body main .sw-tool-tiles-directory { margin-bottom: 28px; }
+  html body main .sw-tool-tiles-home + .hs-bento-wrap { margin-top: 28px; }
+  html body main .sw-tool-tiles-head h2 { font-size: 16px; }
+  html body main a.sw-tool-tiles-all { min-height: 44px; }
+  html body main .sw-tool-tiles-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  html body main a.sw-tool-tile { gap: 7px; }
+  html body main .sw-tool-tile-label { font-size: 12px; line-height: 1.25; }
+  html body main .sw-tool-tile-square svg.sw-tool-tile-art { width: 76%; }
+  html body main a.sw-tool-tile:hover .sw-tool-tile-square { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body main .sw-tool-tile-square { transition: none; }
+}
+
+
+html body main .sw-tool-tiles-directory { max-width: 780px; margin-left: auto; margin-right: auto; }
