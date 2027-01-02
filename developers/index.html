@@ -407,9 +407,9 @@ fi</pre>
     <div class="sw-mcp-card">
       <div class="sw-mcp-head">
         <div>
-          <span class="sw-mcp-badge">MCP 2025-03-26 &middot; Read-Only JSON-RPC 2.0</span>
+          <span class="sw-mcp-badge">MCP 2025-03-26 &middot; Permissioned JSON-RPC 2.0</span>
           <h2 id="mcp-heading" class="sw-mcp-title">SolWhale MCP Server (AI Agent &amp; Developer Integration)</h2>
-          <p class="sw-mcp-sub">Connect MCP-compatible AI assistants and developer tools directly to SolWhale Labs&rsquo; passive external posture, CVE priority triage, and Threat DB intelligence. Zero API keys required; rate-limited to 30 requests/minute per IP.</p>
+          <p class="sw-mcp-sub">Connect MCP-compatible AI assistants and developer tools directly to SolWhale Labs&rsquo; passive external posture, CVE priority triage, Threat DB intelligence, and authenticated Business Workspace cases. Base queries require zero API keys; Business Workspace access requires a Business API key. Rate-limited to 30 requests/minute per IP.</p>
         </div>
         <button type="button" class="swu-btn-secondary" data-mcp-copy="mcp-json-snippet">Copy JSON Config</button>
       </div>
@@ -431,7 +431,11 @@ fi</pre>
         </div>
         <div class="sw-mcp-tool">
           <strong class="sw-mcp-tool-name"><code>solwhale_ask_andreas</code></strong>
-          <p class="sw-mcp-tool-desc">Read-only cybersecurity &amp; SolWhale Q&amp;A via Andreas.</p>
+          <p class="sw-mcp-tool-desc">Cybersecurity &amp; SolWhale Q&amp;A via Andreas, plus permissioned lawful passive domain investigation (<code>authorized: true</code> + <code>target_domain</code>). With <code>Authorization: Bearer sw_live_...</code>, access authenticated Business Workspace posture, cases, and timelines.</p>
+        </div>
+        <div class="sw-mcp-tool">
+          <strong class="sw-mcp-tool-name"><code>solwhale_investigate_system</code></strong>
+          <p class="sw-mcp-tool-desc">Permissioned lawful passive external investigation (<code>authorized: true</code> + <code>target_domain</code>) covering TLS, HTTP headers, DNS, and CVE triage, with prioritized remediation. With a Business API key, access authenticated tenant-isolated workspace posture, case management, and incident timelines.</p>
         </div>
       </div>
 
