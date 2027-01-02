@@ -19,8 +19,8 @@
 <link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
-<link rel="stylesheet" href="/assets/developers.css?v=20270102soc1">
+<link rel="stylesheet" href="/assets/unified.css?v=20270102w1a">
+<link rel="stylesheet" href="/assets/developers.css?v=20270102w1a">
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -28,11 +28,28 @@
     <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
     <nav class="swu-nav" aria-label="Primary">
       <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/tools/">Tools</a>
       <a class="swu-pill" href="/personal/">Personal</a>
       <a class="swu-pill" href="/business/">Business</a>
-      <a class="swu-pill" href="/developers/" aria-current="page">Developers</a>
+      <a class="swu-pill" href="/developers/" aria-current="page">API</a>
       <a class="swu-pill" href="/status/">Status</a>
+      <a class="swu-pill" href="/contact/">Contact</a>
     </nav>
+    <details class="swu-mnav">
+      <summary class="swu-mnav-btn" aria-label="Open navigation menu">
+        <span class="swu-mnav-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="swu-mnav-label">Menu</span>
+      </summary>
+      <nav class="swu-mnav-drawer" aria-label="Mobile primary">
+        <a class="swu-mnav-link" href="/reports/">Reports</a>
+        <a class="swu-mnav-link" href="/tools/">Tools</a>
+        <a class="swu-mnav-link" href="/personal/">Personal</a>
+        <a class="swu-mnav-link" href="/business/">Business</a>
+        <a class="swu-mnav-link" href="/developers/" aria-current="page">API</a>
+        <a class="swu-mnav-link" href="/status/">Status</a>
+        <a class="swu-mnav-link" href="/contact/">Contact</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -243,6 +260,138 @@ console.log("Priority counts:", data.counts);</pre>
     </div>
   </section>
 
+  
+  <section class="dev-section" id="ci-security-gate" aria-labelledby="ci-gate-title">
+    <div class="dev-section-head">
+      <h2 id="ci-gate-title">CI &amp; Pull-Request Security Gate</h2>
+      <p class="dev-sub">Block high-priority dependency and perimeter issues before merge. The local credential pattern check runs strictly inside your CI runner and never uploads source code or keys; only your lockfile manifest and target domain are sent to SolWhale Business API v1.</p>
+    </div>
+
+    <div class="dev-tabs" role="tablist" aria-label="CI Security Gate templates">
+      <button type="button" class="dev-ci-tab is-active" data-ci-lang="gha" role="tab" aria-selected="true">GitHub Actions</button>
+      <button type="button" class="dev-ci-tab" data-ci-lang="cli" role="tab" aria-selected="false">CLI Script (solwhale-gate.sh)</button>
+      <button type="button" class="dev-ci-tab" data-ci-lang="gitlab" role="tab" aria-selected="false">GitLab CI</button>
+    </div>
+
+    <div class="dev-ci-panel is-active" data-ci-panel="gha">
+      <div class="dev-code-wrap">
+        <div class="dev-code-bar"><span class="dev-code-lang">.github/workflows/solwhale-security-gate.yml</span><button type="button" class="dev-copy-btn" data-copy-target="code-ci-gha">Copy</button></div>
+        <pre class="dev-pre" id="code-ci-gha">name: SolWhale Security Gate
+on: [pull_request]
+
+jobs:
+  security-gate:
+    runs-on: ubuntu-latest
+    env:
+      SOLWHALE_API_KEY: ${{ secrets.SOLWHALE_API_KEY }}
+      SOLWHALE_DOMAIN: ${{ vars.SOLWHALE_DOMAIN || 'example.com' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Local-only credential pattern check (zero upload)
+        run: |
+          if grep -rnE '(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk_live_[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' --exclude-dir=.git --exclude-dir=node_modules .; then
+            echo "Fix Today: Potential hardcoded credential pattern detected locally in repository."
+            exit 1
+          fi
+
+      - name: SolWhale SBOM &amp; External Posture Gate
+        run: |
+          set -euo pipefail
+          SBOM_JSON=$(curl -fsS -X POST "https://api.solwhalelabs.com/v1/sbom/check" \
+            -H "Authorization: Bearer ${SOLWHALE_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "$(jq -n --rawfile c package-lock.json '{filename:"package-lock.json",content:$c}')")
+          FIX_TODAY=$(echo "$SBOM_JSON" | jq -r '.counts.fix_today // 0')
+          echo "SBOM Fix Today count: ${FIX_TODAY}"
+
+          SCAN_JSON=$(curl -fsS -X POST "https://api.solwhalelabs.com/v1/scan/domain" \
+            -H "Authorization: Bearer ${SOLWHALE_API_KEY}" \
+            -H "Content-Type: application/json" \
+            -d "{\"domain\":\"${SOLWHALE_DOMAIN}\"}")
+          DANGLING=$(echo "$SCAN_JSON" | jq -r '.dangling_dns.warnings | length // 0')
+          echo "Dangling DNS warnings: ${DANGLING}"
+
+          if [ "${FIX_TODAY}" -gt 0 ] || [ "${DANGLING}" -gt 0 ]; then
+            echo "SolWhale Security Gate blocked merge: Fix Today items or dangling DNS warnings detected."
+            exit 1
+          fi</pre>
+      </div>
+    </div>
+
+    <div class="dev-ci-panel" data-ci-panel="cli">
+      <div class="dev-code-wrap">
+        <div class="dev-code-bar"><span class="dev-code-lang">solwhale-gate.sh</span><button type="button" class="dev-copy-btn" data-copy-target="code-ci-cli">Copy</button></div>
+        <pre class="dev-pre" id="code-ci-cli">#!/usr/bin/env bash
+set -euo pipefail
+
+: "${SOLWHALE_API_KEY:?Set SOLWHALE_API_KEY before running solwhale-gate.sh}"
+LOCKFILE="${1:-package-lock.json}"
+DOMAIN="${2:-example.com}"
+
+# 1. Local-only credential pattern pre-check (never uploaded)
+if grep -rnE '(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk_live_[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' --exclude-dir=.git --exclude-dir=node_modules .; then
+  echo "Fix Today: Potential credential pattern matched locally."
+  exit 1
+fi
+
+# 2. SBOM dependency check via SolWhale Business API v1
+SBOM_FIX_TODAY=0
+if [ -f "${LOCKFILE}" ]; then
+  SBOM_FIX_TODAY=$(curl -fsS -X POST "https://api.solwhalelabs.com/v1/sbom/check" \
+    -H "Authorization: Bearer ${SOLWHALE_API_KEY}" \
+    -H "Content-Type: application/json" \
+    -d "$(jq -n --arg f "${LOCKFILE}" --rawfile c "${LOCKFILE}" '{filename:$f,content:$c}')" \
+    | jq -r '.counts.fix_today // 0')
+fi
+
+# 3. External domain posture + extended email auth + dangling DNS check
+DANGLING=$(curl -fsS -X POST "https://api.solwhalelabs.com/v1/scan/domain" \
+  -H "Authorization: Bearer ${SOLWHALE_API_KEY}" \
+  -H "Content-Type: application/json" \
+  -d "{\"domain\":\"${DOMAIN}\"}" \
+  | jq -r '.dangling_dns.warnings | length // 0')
+
+echo "SolWhale Gate — SBOM Fix Today: ${SBOM_FIX_TODAY}, Dangling DNS: ${DANGLING}"
+if [ "${SBOM_FIX_TODAY}" -gt 0 ] || [ "${DANGLING}" -gt 0 ]; then
+  exit 1
+fi</pre>
+      </div>
+    </div>
+
+    <div class="dev-ci-panel" data-ci-panel="gitlab">
+      <div class="dev-code-wrap">
+        <div class="dev-code-bar"><span class="dev-code-lang">.gitlab-ci.yml</span><button type="button" class="dev-copy-btn" data-copy-target="code-ci-gitlab">Copy</button></div>
+        <pre class="dev-pre" id="code-ci-gitlab">solwhale_security_gate:
+  stage: test
+  image: alpine:3.20
+  variables:
+    SOLWHALE_DOMAIN: "example.com"
+  before_script:
+    - apk add --no-cache curl jq grep
+  script:
+    - |
+      if grep -rnE '(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk_live_[A-Za-z0-9]{20,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)' --exclude-dir=.git --exclude-dir=node_modules .; then
+        echo "Fix Today: Potential credential pattern matched locally."
+        exit 1
+      fi
+    - |
+      FIX_TODAY=$(curl -fsS -X POST "https://api.solwhalelabs.com/v1/sbom/check" \
+        -H "Authorization: Bearer ${SOLWHALE_API_KEY}" \
+        -H "Content-Type: application/json" \
+        -d "$(jq -n --rawfile c package-lock.json '{filename:"package-lock.json",content:$c}')" \
+        | jq -r '.counts.fix_today // 0')
+      DANGLING=$(curl -fsS -X POST "https://api.solwhalelabs.com/v1/scan/domain" \
+        -H "Authorization: Bearer ${SOLWHALE_API_KEY}" \
+        -H "Content-Type: application/json" \
+        -d "{\"domain\":\"${SOLWHALE_DOMAIN}\"}" \
+        | jq -r '.dangling_dns.warnings | length // 0')
+      echo "SBOM Fix Today: ${FIX_TODAY} | Dangling DNS: ${DANGLING}"
+      test "${FIX_TODAY}" -eq 0 && test "${DANGLING}" -eq 0</pre>
+      </div>
+    </div>
+  </section>
+
   <section class="dev-section" aria-labelledby="endpoints-title">
     <div class="dev-section-head">
       <h2 id="endpoints-title">Endpoint Reference</h2>
@@ -272,7 +421,7 @@ console.log("Priority counts:", data.counts);</pre>
         <span class="dev-ep-path">/v1/scan/domain</span>
         <span class="dev-badge dev-badge-auth">API Key Required</span>
       </div>
-      <p>Passive external attack surface posture check covering TLS, HTTP security headers, DNS signals, and perimeter exposure.</p>
+      <p>Passive external attack surface posture check covering TLS, HTTP security headers, DNS signals, extended email authentication (<strong>BIMI</strong>, <strong>MTA-STS</strong>, <strong>TLS-RPT</strong>, and <strong>Null-MX</strong> parked-domain hardening via <code>email_auth_extended</code>), and passive CNAME/NS subdomain takeover detection (<code>dangling_dns</code>).</p>
       <div class="dev-ep-grid">
         <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"domain": "example.com"}</pre></div>
         <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"domain":"example.com","posture":{"grade":"D","counts":{"fail":5,"warn":10,"pass":6}},"tls":[...],"headers":[...],"dns":[...]}</pre></div>
@@ -285,6 +434,20 @@ console.log("Priority counts:", data.counts);</pre>
         <p>Send an SSRF-guarded test ping to a supplied <code>https://</code> webhook or Slack Incoming Webhook URL (or your saved workspace webhook). Requires Business Team or Enterprise.</p>
       </article>
     </div>
+    </article>
+
+    
+    <article class="dev-ep" id="ep-prioritize">
+      <div class="dev-ep-head">
+        <span class="dev-method dev-method-post">POST</span>
+        <span class="dev-ep-path">/v1/prioritize</span>
+        <span class="dev-badge dev-badge-auth">API Key Required (Sandbox, Team, Enterprise)</span>
+      </div>
+      <p>Unified Fix-First prioritization engine that ranks external posture issues, CVEs, and package lists deterministically by live CISA KEV presence, CVSS, FIRST EPSS probability, and asset criticality — returning ordered <code>Fix Today</code>, <code>Fix This Week</code>, and <code>Monitor</code> items with live recheck endpoints.</p>
+      <div class="dev-ep-grid">
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"domain":"example.com","asset_criticality":"high","posture_issues":[{"id":"dmarc","title":"DMARC missing","severity":"high"}],"cves":["CVE-2024-3094"],"packages":[{"ecosystem":"npm","name":"lodash","version":"4.17.20"}]}</pre></div>
+        <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"total_items":3,"summary":{"fix_today":1,"fix_this_week":2,"monitor":0},"items":[{"rank":1,"id":"CVE-2024-3094","priority_band":"Fix Today","kev":false,"cvss":10,"recheck_endpoint":"/v1/cve/CVE-2024-3094"}]}</pre></div>
+      </div>
     </article>
 
     <article class="dev-ep">
@@ -365,6 +528,6 @@ console.log("Priority counts:", data.counts);</pre>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
-<script src="/assets/developers.js?v=20270102sb1" defer></script>
+<script src="/assets/developers.js?v=20270102w1a" defer></script>
 </body>
 </html>

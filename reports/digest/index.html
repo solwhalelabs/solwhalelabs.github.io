@@ -1,0 +1,125 @@
+<!doctype html>
+<!-- Copyright (c) 2026 SolWhale Labs. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Weekly Executive Threat Digest | SolWhale Labs</title>
+<meta name="description" content="Automated weekly executive threat digest generated live from SolWhale Labs cyberattack investigation dossiers: top incidents, external posture grade distribution, and defender priorities.">
+<link rel="canonical" href="https://solwhalelabs.com/reports/digest/">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="Weekly Executive Threat Digest | SolWhale Labs">
+<meta property="og:description" content="Live weekly executive brief built directly from SolWhale Labs incident dossiers, posture grade distribution, and defender priorities.">
+<meta property="og:url" content="https://solwhalelabs.com/reports/digest/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og-reports-2026.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og-reports-2026.png">
+<link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
+<link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/unified.css?v=20270102w1a">
+<link rel="stylesheet" href="/assets/reports-digest.css?v=20270102w1a">
+</head>
+<body>
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/" aria-current="page">Reports</a>
+      <a class="swu-pill" href="/tools/">Tools</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/">Business</a>
+      <a class="swu-pill" href="/developers/">API</a>
+      <a class="swu-pill" href="/status/">Status</a>
+      <a class="swu-pill" href="/contact/">Contact</a>
+    </nav>
+    <details class="swu-mnav">
+      <summary class="swu-mnav-btn" aria-label="Open navigation menu">
+        <span class="swu-mnav-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="swu-mnav-label">Menu</span>
+      </summary>
+      <nav class="swu-mnav-drawer" aria-label="Mobile primary">
+        <a class="swu-mnav-link" href="/reports/" aria-current="page">Reports</a>
+        <a class="swu-mnav-link" href="/tools/">Tools</a>
+        <a class="swu-mnav-link" href="/personal/">Personal</a>
+        <a class="swu-mnav-link" href="/business/">Business</a>
+        <a class="swu-mnav-link" href="/developers/">API</a>
+        <a class="swu-mnav-link" href="/status/">Status</a>
+        <a class="swu-mnav-link" href="/contact/">Contact</a>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<main class="dg-wrap">
+  <section class="dg-hero">
+    <span class="dg-eyebrow">Automated Executive Brief &middot; Live Dossier Telemetry</span>
+    <h1>Weekly Executive Threat Digest</h1>
+    <p class="dg-sub">Generated live from the SolWhale Labs cyberattack investigation archive. Summarizes this week&rsquo;s newest incidents, external posture grade distribution across all tracked organizations, and immediate defender priorities.</p>
+    <p class="dg-sub" id="dg-updated">Loading live dossier telemetry&hellip;</p>
+    <div class="dg-hero-actions">
+      <a class="swu-btn-primary" href="/reports/">Open Interactive Investigation Map</a>
+      <a class="swu-btn-ghost" href="/business/">24/7 Autonomous AI SOC</a>
+      <a class="swu-btn-ghost" href="/developers/">Business API v1 &amp; CI Gate</a>
+    </div>
+  </section>
+
+  <section class="dg-kpis" aria-label="Weekly digest summary metrics">
+    <div class="dg-kpi"><div class="dg-kpi-label">Tracked Dossiers</div><div class="dg-kpi-val dg-kpi-accent" id="dg-kpi-total">&mdash;</div></div>
+    <div class="dg-kpi"><div class="dg-kpi-label">Updated Last 7 Days</div><div class="dg-kpi-val" id="dg-kpi-week">&mdash;</div></div>
+    <div class="dg-kpi"><div class="dg-kpi-label">Grade D &amp; F Exposure</div><div class="dg-kpi-val" id="dg-kpi-df">&mdash;</div></div>
+    <div class="dg-kpi"><div class="dg-kpi-label">Most Affected Sector</div><div class="dg-kpi-val" id="dg-kpi-sector">&mdash;</div></div>
+  </section>
+
+  <div class="dg-grid-2">
+    <section class="dg-card" aria-labelledby="dg-grades-title">
+      <h2 id="dg-grades-title">External Posture Grade Distribution</h2>
+      <p class="dg-sub">Passive TLS, HTTP header, DNS, and email-authentication posture across all tracked investigation dossiers.</p>
+      <div class="dg-grade-list" id="dg-grades"></div>
+    </section>
+
+    <section class="dg-card" aria-labelledby="dg-prio-title">
+      <h2 id="dg-prio-title">Defender Priorities This Week</h2>
+      <p class="dg-sub">Actionable controls derived dynamically from recurring gaps across active dossiers.</p>
+      <ul class="dg-prio-list" id="dg-priorities"></ul>
+    </section>
+  </div>
+
+  <section class="dg-card" aria-labelledby="dg-inc-title">
+    <h2 id="dg-inc-title">Top Recent Incidents</h2>
+    <p class="dg-sub">Click any incident card to open the full SolWhale Labs dossier with timeline, external posture observations, and NIS2 readiness context.</p>
+    <div class="dg-incidents" id="dg-incidents"></div>
+  </section>
+
+  <section class="dg-cta">
+    <div>
+      <h2>Automate Continuous Posture &amp; CI Security Checks</h2>
+      <p class="dg-sub">Monitor your own domains 24/7 with Autonomous AI SOC or wire SolWhale Business API v1 directly into GitHub Actions and GitLab CI.</p>
+    </div>
+    <div class="dg-cta-btns">
+      <a class="swu-btn-primary" href="/business/">Explore Business Suite</a>
+      <a class="swu-btn-ghost" href="/developers/#ci-security-gate">Copy CI Security Gate</a>
+    </div>
+  </section>
+</main>
+
+<!-- swl:footer:start -->
+<footer class="swu-footer">
+  <div class="swu-footer-inner">
+    <nav class="swu-footer-links" aria-label="Footer navigation"><a href="/reports/">Reports</a><a href="/personal/">Personal</a><a href="/business/">Business</a><a href="/tools/">Tools</a><a href="/developers/">API</a><a href="/status/">Status</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/account/">Account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></nav>
+    <p class="swu-footer-copy">&copy; 2026 SolWhale Labs.</p>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<!-- swl:analytics:start -->
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
+<!-- swl:analytics:end -->
+<script src="/assets/reports-digest.js?v=20270102w1a" defer></script>
+</body>
+</html>

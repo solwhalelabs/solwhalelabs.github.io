@@ -204,7 +204,8 @@
               }
             }
           }
-        }
+        },
+        "description": "Runs a passive external attack surface check covering TLS, HTTP security headers, DNS records, extended email authentication (BIMI, MTA-STS, TLS-RPT, Null-MX parked-domain controls in email_auth_extended), and passive CNAME/NS dangling DNS takeover detection (dangling_dns)."
       }
     },
     "/v1/url/inspect": {
@@ -1000,6 +1001,95 @@
           },
           "429": {
             "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/v1/prioritize": {
+      "post": {
+        "summary": "Unified Fix-First prioritization",
+        "description": "Ranks external posture items, CVEs, and software packages deterministically using live CISA KEV presence, CVSS, FIRST EPSS probability, and asset criticality. Available on Developer Sandbox, Business Team, and Business Enterprise keys.",
+        "security": [
+          {
+            "bearerAuth": []
+          },
+          {
+            "apiKeyHeader": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "domain": {
+                    "type": "string",
+                    "example": "example.com"
+                  },
+                  "asset_criticality": {
+                    "type": "string",
+                    "enum": [
+                      "high",
+                      "medium",
+                      "low"
+                    ],
+                    "default": "medium"
+                  },
+                  "posture_issues": {
+                    "type": "array",
+                    "items": {
+                      "type": "object"
+                    }
+                  },
+                  "cves": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "example": "CVE-2024-3094"
+                    }
+                  },
+                  "packages": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "ecosystem": {
+                          "type": "string",
+                          "example": "npm"
+                        },
+                        "name": {
+                          "type": "string",
+                          "example": "lodash"
+                        },
+                        "version": {
+                          "type": "string",
+                          "example": "4.17.20"
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Deterministically ranked Fix Today, Fix This Week, and Monitor items with recheck endpoints."
+          },
+          "400": {
+            "description": "Invalid payload"
+          },
+          "401": {
+            "description": "Unauthorized"
+          },
+          "413": {
+            "description": "Payload exceeds 128 KB limit"
+          },
+          "429": {
+            "description": "Rate limit or monthly quota exceeded"
           }
         }
       }

@@ -15,6 +15,20 @@
     });
   });
 
+  
+  document.querySelectorAll(".dev-ci-tab").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var target = btn.getAttribute("data-ci-lang");
+      document.querySelectorAll(".dev-ci-tab").forEach(function (b) {
+        b.classList.toggle("is-active", b === btn);
+        b.setAttribute("aria-selected", b === btn ? "true" : "false");
+      });
+      document.querySelectorAll(".dev-ci-panel").forEach(function (p) {
+        p.classList.toggle("is-active", p.getAttribute("data-ci-panel") === target);
+      });
+    });
+  });
+
   document.querySelectorAll(".dev-copy-btn").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var id = btn.getAttribute("data-copy-target");

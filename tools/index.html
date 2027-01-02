@@ -30,7 +30,7 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
-<link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
+<link rel="stylesheet" href="/assets/unified.css?v=20270102w1a">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://solwhalelabs.com/#org","name":"SolWhale Labs","url":"https://solwhalelabs.com/","logo":"https://solwhalelabs.com/favicon.png","email":"hello@solwhalelabs.com","sameAs":["https://github.com/solwhalelabs","https://x.com/solwhalelabs"]},{"@type":"CollectionPage","@id":"https://solwhalelabs.com/tools/#page","name":"Security Tools & Instant Checks","url":"https://solwhalelabs.com/tools/","description":"SolWhale Labs security tools and apps for checking websites, email, links, breaches, devices, Wi-Fi, and external attack surfaces.","isPartOf":{"@id":"https://solwhalelabs.com/#org"},"mainEntity":{"@id":"https://solwhalelabs.com/tools/#list"}},{"@type":"ItemList","@id":"https://solwhalelabs.com/tools/#list","name":"SolWhale Labs security tools and apps","numberOfItems":18,"itemListElement":[{"@type":"ListItem","position":1,"name":"Link & QR Check","url":"https://solwhalelabs.com/link-check/","description":"Inspect suspicious URLs, redirects, and QR destinations before opening them."},{"@type":"ListItem","position":2,"name":"Spyware Check","url":"https://solwhalelabs.com/spyware-check/","description":"Review Android and iOS device indicators locally without uploading personal data."},{"@type":"ListItem","position":3,"name":"Breach Check","url":"https://solwhalelabs.com/breach-check/","description":"Check whether an email address or domain appears in documented breach records."},{"@type":"ListItem","name":"Password Breach Check","url":"https://solwhalelabs.com/password-check/","description":"Check whether a password appears in known breaches. The password is hashed in your browser and never leaves your device.","position":4},{"@type":"ListItem","position":5,"name":"Wi-Fi & Router Check","url":"https://solwhalelabs.com/wifi-check/","description":"Assess home network exposure, DNS posture, and router hardening priorities."},{"@type":"ListItem","position":6,"name":"Device Check","url":"https://solwhalelabs.com/device-check/","description":"Check browser headers, WebRTC leakage, and local device security signals."},{"@type":"ListItem","position":7,"name":"SolWhale Android","url":"https://solwhalelabs.com/app/","description":"Install SolWhale Android for continuous on-device protection."},{"@type":"ListItem","name":"AI-Built App Check","url":"https://solwhalelabs.com/ai-app-check/","description":"Check Lovable, Bolt, v0, Replit and Base44 apps for leaked API keys, exposed database tables, open .env files and source maps.","position":8},{"@type":"ListItem","name":"Store Hack Check","url":"https://solwhalelabs.com/store-check/","description":"Check WordPress, WooCommerce and Shopify stores for checkout card skimmer risks, exposed users and XML-RPC exposure.","position":9},{"@type":"ListItem","name":"Crypto Wallet Drainer Check","url":"https://solwhalelabs.com/wallet-check/","description":"Review a Solana, Ethereum or Base wallet address for drainer signs such as delegations, ownership changes and token approvals.","position":10},{"@type":"ListItem","name":"Poisoned Package Check","url":"https://solwhalelabs.com/package-check/","description":"Paste a package.json or GitHub repo link to catch typosquatted dependencies, hidden install scripts and hijacked npm packages.","position":11},{"@type":"ListItem","position":12,"name":"SolWhale Browser","url":"https://solwhalelabs.com/browser/","description":"Install SolWhale Browser for Android with Always-On EU Privacy Relay, add-ons, and a custom homepage."},{"@type":"ListItem","position":13,"name":"Website Security Scanner","url":"https://solwhalelabs.com/website-scanner/","description":"Grade TLS, CSP, HSTS, DNSSEC, and exposed perimeter headers."},{"@type":"ListItem","position":14,"name":"Email & DMARC Check","url":"https://solwhalelabs.com/email-check/","description":"Inspect SPF, DKIM, DMARC, MTA-STS, and spoofing resilience."},{"@type":"ListItem","position":15,"name":"Attack Surface Snapshot","url":"https://solwhalelabs.com/attack-surface/","description":"Review externally observable subdomains, certificates, and edge configuration."},{"@type":"ListItem","position":16,"name":"Shadow Map","url":"https://solwhalelabs.com/shadow-map/","description":"Discover forgotten hostnames and certificate transparency assets tied to a domain."},{"@type":"ListItem","position":17,"name":"Lookalike Radar","url":"https://solwhalelabs.com/lookalike-radar/","description":"Spot typosquatting and brand impersonation domains."},{"@type":"ListItem","position":18,"name":"Leak & Exposure Check","url":"https://solwhalelabs.com/leak-check/","description":"Check for exposed configuration endpoints, keys, and misconfigured web files."}]}]}</script>
 <link rel="stylesheet" href="/assets/mcp-card.css?v=20270101u4">
 </head>
@@ -40,10 +40,28 @@
     <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
     <nav class="swu-nav" aria-label="Primary">
       <a class="swu-pill" href="/reports/">Reports</a>
+      <a class="swu-pill" href="/tools/" aria-current="page">Tools</a>
       <a class="swu-pill" href="/personal/">Personal</a>
       <a class="swu-pill" href="/business/">Business</a>
+      <a class="swu-pill" href="/developers/">API</a>
+      <a class="swu-pill" href="/status/">Status</a>
       <a class="swu-pill" href="/contact/">Contact</a>
     </nav>
+    <details class="swu-mnav">
+      <summary class="swu-mnav-btn" aria-label="Open navigation menu">
+        <span class="swu-mnav-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+        <span class="swu-mnav-label">Menu</span>
+      </summary>
+      <nav class="swu-mnav-drawer" aria-label="Mobile primary">
+        <a class="swu-mnav-link" href="/reports/">Reports</a>
+        <a class="swu-mnav-link" href="/tools/" aria-current="page">Tools</a>
+        <a class="swu-mnav-link" href="/personal/">Personal</a>
+        <a class="swu-mnav-link" href="/business/">Business</a>
+        <a class="swu-mnav-link" href="/developers/">API</a>
+        <a class="swu-mnav-link" href="/status/">Status</a>
+        <a class="swu-mnav-link" href="/contact/">Contact</a>
+      </nav>
+    </details>
   </div>
 </header>
 

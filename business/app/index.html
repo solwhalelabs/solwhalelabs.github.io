@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20270102soc1">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20270102w1a">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -148,6 +148,7 @@
       <button type="button" class="bw-tab" data-tab="sbom">15. SBOM &amp; Lockfile</button>
       <button type="button" class="bw-tab" data-tab="api-keys">16. API Keys</button>
       <button type="button" class="bw-tab" data-tab="ai-soc">17. 24/7 AI SOC</button>
+      <button type="button" class="bw-tab" data-tab="fix-first">18. Fix First &amp; DNS Intel</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -826,6 +827,69 @@
       </div>
     </div>
 
+
+    <!-- Tool 18: Unified Fix-First Prioritization (B2), Extended Email-Auth (B3) & Dangling DNS (B4) -->
+    <div id="panel-fix-first" class="bw-panel">
+      <div class="bw-card">
+        <span class="bw-badge">Tool #18 &middot; CISA KEV + CVSS + EPSS + Asset Criticality</span>
+        <h2>Unified Fix-First Prioritization</h2>
+        <p class="bw-sub">Combine external posture issues, CVEs, and package versions into one ranked remediation queue ordered by active exploitation (CISA KEV), CVSS, FIRST EPSS probability, and asset criticality.</p>
+
+        <div class="bw-grid-4 bw-mb-18 bw-mt-12">
+          <div class="bw-stat"><div class="bw-stat-label">Fix Today</div><div class="bw-stat-val bw-val-bad" id="ff-stat-today">0</div></div>
+          <div class="bw-stat"><div class="bw-stat-label">Fix This Week</div><div class="bw-stat-val" id="ff-stat-week">0</div></div>
+          <div class="bw-stat"><div class="bw-stat-label">Monitor</div><div class="bw-stat-val bw-val-ok" id="ff-stat-monitor">0</div></div>
+          <div class="bw-stat"><div class="bw-stat-label">Total Ranked</div><div class="bw-stat-val" id="ff-stat-total">0</div></div>
+        </div>
+
+        <form id="ff-form" class="no-print">
+          <div class="bw-grid-2">
+            <div class="bw-form-row">
+              <input id="ff-domain" class="bw-input" type="text" placeholder="Target domain (e.g. example.com)" aria-label="Target domain">
+            </div>
+            <div class="bw-form-row">
+              <select id="ff-criticality" class="bw-select" aria-label="Asset criticality">
+                <option value="high">High Asset Criticality</option>
+                <option value="medium">Medium Asset Criticality</option>
+                <option value="low">Low Asset Criticality</option>
+              </select>
+            </div>
+          </div>
+          <div class="bw-grid-2">
+            <div class="bw-form-row">
+              <textarea id="ff-posture" class="bw-input" rows="3" placeholder="Posture items (one per line, e.g. high|DMARC policy missing)" aria-label="Posture issues"></textarea>
+            </div>
+            <div class="bw-form-row">
+              <textarea id="ff-packages" class="bw-input" rows="3" placeholder="Packages (one per line, e.g. npm:lodash@4.17.20)" aria-label="Software packages"></textarea>
+            </div>
+          </div>
+          <div class="bw-form-row">
+            <input id="ff-cves" class="bw-input" type="text" placeholder="CVEs (comma-separated, e.g. CVE-2024-3094, CVE-2021-44228)" aria-label="CVE identifiers">
+            <button type="submit" class="bw-btn" id="ff-submit">Build Fix-First Queue</button>
+          </div>
+          <p id="ff-msg" class="bw-msg"></p>
+        </form>
+
+        <div class="bw-table-wrap bw-mt-12">
+          <table class="bw-table bw-stack">
+            <thead><tr><th>Rank</th><th>Priority</th><th>Item &amp; Rationale</th><th>Signals</th><th>Next Action</th><th class="no-print">Recheck</th></tr></thead>
+            <tbody id="ff-results-tbody"><tr><td colspan="6">Submit posture items, CVEs, or packages above to generate a deterministic Fix-First queue.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="bw-card">
+        <div class="bw-form-row bw-between">
+          <div>
+            <h3>Extended Email Auth (BIMI / MTA-STS / TLS-RPT / Null-MX) &amp; Dangling DNS Warnings</h3>
+            <p class="bw-sub">Passive DNS checks across your monitored workspace domains for modern email transport authentication, parked-domain spoofing resistance, and unallocated cloud CNAME/NS takeover targets.</p>
+          </div>
+          <button type="button" class="bw-btn bw-btn-ghost bw-btn-sm no-print" id="ff-refresh-intel">Refresh Domain Intel</button>
+        </div>
+        <div id="ff-dns-email-list" class="bw-mt-12"></div>
+      </div>
+    </div>
+
   </section>
 </main>
 
@@ -896,5 +960,6 @@
 <script src="/assets/andreas-widget.js?v=20270102sb1" defer></script>
 <script src="/assets/business-workspace/ai-soc.js?v=20270102soc1" defer></script>
 <script src="/assets/business-workspace/api-keys.js?v=20270102v1" defer></script>
+<script src="/assets/business-workspace/fix-first.js?v=20270102w1a" defer></script>
 </body>
 </html>
