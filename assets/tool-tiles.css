@@ -132,3 +132,97 @@ html body main .sw-tool-tiles a:focus-visible {
 
 
 html body main .sw-tool-tiles-directory { max-width: 780px; margin-left: auto; margin-right: auto; }
+
+html body main ul.sw-tool-tiles.sw-tool-tiles-catalog {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 0;
+  margin-bottom: 36px;
+}
+html body main ul.sw-tool-tiles.sw-tool-tiles-business { margin-top: 20px; margin-bottom: 12px; }
+html body main .sw-tool-tiles-catalog > li { display: block; list-style: none; }
+html body main .sw-tool-tiles-catalog .sw-tool-tile,
+html body main .sw-tool-tiles-catalog .sw-tool-tile:visited,
+html body main .sw-tool-tiles-catalog .sw-tool-tile:hover {
+  background: transparent;
+  border: 0;
+  text-decoration: none;
+}
+html body main .sw-tool-tiles-catalog .sw-tool-tile-label {
+  min-height: 2.6em;
+  text-wrap: balance;
+}
+html body main #personal, html body main #business { scroll-margin-top: 100px; }
+html body main .swt-tabs { margin-top: 0; }
+html body main .sw-tool-tiles.sw-tool-tiles-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+html body main .sw-tool-tiles-links a,
+html body main .sw-tool-tiles-links a:visited {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #22D3EE;
+  font-size: 13px;
+  text-decoration: none;
+}
+html body main .sw-tool-tiles-links a:hover { color: #A5F3FC; text-decoration: underline; }
+@media (max-width: 720px) {
+  html body main ul.sw-tool-tiles.sw-tool-tiles-catalog { margin-top: 0; margin-bottom: 28px; gap: 12px; }
+  html body main ul.sw-tool-tiles.sw-tool-tiles-business { margin-top: 20px; margin-bottom: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html body main .sw-tool-tiles-catalog { scroll-behavior: auto; }
+}
+html body main .sw-tool-tiles .sw-art-spyware .sw-tool-tile-square { --tile-accent: 167, 139, 250; }
+html body main .sw-tool-tiles .sw-art-android .sw-tool-tile-square { --tile-accent: 52, 211, 153; }
+html body main .sw-tool-tiles .sw-art-aiapp .sw-tool-tile-square { --tile-accent: 167, 139, 250; }
+html body main .sw-tool-tiles .sw-art-store .sw-tool-tile-square { --tile-accent: 251, 191, 36; }
+html body main .sw-tool-tiles .sw-art-wallet .sw-tool-tile-square { --tile-accent: 251, 191, 36; }
+html body main .sw-tool-tiles .sw-art-browser .sw-tool-tile-square { --tile-accent: 96, 165, 250; }
+html body main .sw-tool-tiles .sw-art-api .sw-tool-tile-square { --tile-accent: 96, 165, 250; }
+html body main .sw-tool-tiles .sw-art-shadow .sw-tool-tile-square { --tile-accent: 167, 139, 250; }
+html body main .sw-tool-tiles .sw-art-lookalike .sw-tool-tile-square { --tile-accent: 244, 114, 182; }
+html body main .sw-tool-tiles .sw-art-leak .sw-tool-tile-square { --tile-accent: 34, 211, 238; }
+html body main .sw-tool-tiles .sw-art-monitor .sw-tool-tile-square { --tile-accent: 34, 211, 238; }
+html body main .sw-tool-tiles .sw-art-backup .sw-tool-tile-square { --tile-accent: 96, 165, 250; }
+html body main .sw-tool-tiles .sw-art-impersonate .sw-tool-tile-square { --tile-accent: 244, 114, 182; }
+html body main .sw-tool-tiles .sw-art-vendors .sw-tool-tile-square { --tile-accent: 45, 212, 191; }
+html body main .sw-tool-tiles .sw-art-expiry .sw-tool-tile-square { --tile-accent: 251, 191, 36; }
+html body main .sw-tool-tiles .sw-art-phishing .sw-tool-tile-square { --tile-accent: 244, 114, 182; }
+html body main .sw-tool-tiles .sw-art-exposure .sw-tool-tile-square { --tile-accent: 251, 191, 36; }
+html body main .sw-tool-tiles .sw-art-readiness .sw-tool-tile-square { --tile-accent: 52, 211, 153; }
+html body main .sw-tool-tiles .sw-art-ddos .sw-tool-tile-square { --tile-accent: 96, 165, 250; }
+html body main .sw-tool-tiles .sw-art-leaks .sw-tool-tile-square { --tile-accent: 251, 191, 36; }
+html body main .sw-tool-tiles .sw-art-clock .sw-tool-tile-square { --tile-accent: 244, 114, 182; }
+html body main .sw-tool-tiles .sw-art-hardening .sw-tool-tile-square { --tile-accent: 45, 212, 191; }
+html body main .sw-tool-tiles .sw-art-saas .sw-tool-tile-square { --tile-accent: 96, 165, 250; }
+html body main .sw-tool-tiles .sw-art-trust .sw-tool-tile-square { --tile-accent: 167, 139, 250; }
+html body main .sw-tool-tiles .sw-art-sbom .sw-tool-tile-square { --tile-accent: 52, 211, 153; }
+html body main .sw-tool-tiles .sw-art-keys .sw-tool-tile-square { --tile-accent: 251, 191, 36; }
+html body main .sw-tool-tiles .sw-art-soc .sw-tool-tile-square { --tile-accent: 34, 211, 238; }
+html body main .sw-tool-tiles .sw-art-queue .sw-tool-tile-square { --tile-accent: 167, 139, 250; }
+html body main .sw-tool-tiles .sw-art-dmarc .sw-tool-tile-square { --tile-accent: 96, 165, 250; }
+html body main .sw-tool-tiles .sw-art-watch .sw-tool-tile-square { --tile-accent: 45, 212, 191; }
+html body main .sw-tool-tiles .sw-art-badge .sw-tool-tile-square { --tile-accent: 244, 114, 182; }
+
+html body main ul.sw-tool-tiles-catalog > li > a.sw-tool-tile,
+html body main ul.sw-tool-tiles-catalog > li > a.sw-tool-tile:link,
+html body main ul.sw-tool-tiles-catalog > li > a.sw-tool-tile:visited,
+html body main ul.sw-tool-tiles-catalog > li > a.sw-tool-tile:hover,
+html body main ul.sw-tool-tiles-catalog > li > a.sw-tool-tile .sw-tool-tile-label {
+  color: #F1F5F9;
+  text-decoration: none;
+}
+html body main ul.sw-tool-tiles-catalog > li > a.sw-tool-tile:hover .sw-tool-tile-label { color: #67E8F9; }
+html body main ul.sw-tool-tiles-catalog a.sw-tool-tile,
+html body main ul.sw-tool-tiles-catalog a.sw-tool-tile:visited,
+html body main ul.sw-tool-tiles-catalog a.sw-tool-tile:hover {
+  color: #F1F5F9 !important;
+  text-decoration: none !important;
+}
