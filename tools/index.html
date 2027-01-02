@@ -32,10 +32,10 @@
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20270102gap1">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://solwhalelabs.com/#org", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/", "logo": "https://solwhalelabs.com/favicon.png", "email": "hello@solwhalelabs.com", "sameAs": ["https://github.com/solwhalelabs", "https://x.com/solwhalelabs"]}, {"@type": "CollectionPage", "@id": "https://solwhalelabs.com/tools/#page", "name": "Security Tools & Instant Checks", "url": "https://solwhalelabs.com/tools/", "description": "SolWhale Labs security tools and apps for checking websites, email, links, breaches, devices, Wi-Fi, and external attack surfaces.", "isPartOf": {"@id": "https://solwhalelabs.com/#org"}, "mainEntity": {"@id": "https://solwhalelabs.com/tools/#list"}, "image": {"@id": "https://solwhalelabs.com/tools/#primaryimage"}, "primaryImageOfPage": {"@id": "https://solwhalelabs.com/tools/#primaryimage"}}, {"@type": "ItemList", "@id": "https://solwhalelabs.com/tools/#list", "name": "SolWhale Labs security tools and apps", "numberOfItems": 18, "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Link & QR Check", "url": "https://solwhalelabs.com/link-check/", "description": "Inspect suspicious URLs, redirects, and QR destinations before opening them."}, {"@type": "ListItem", "position": 2, "name": "Spyware Check", "url": "https://solwhalelabs.com/spyware-check/", "description": "Review Android and iOS device indicators locally without uploading personal data."}, {"@type": "ListItem", "position": 3, "name": "Breach Check", "url": "https://solwhalelabs.com/breach-check/", "description": "Check whether an email address or domain appears in documented breach records."}, {"@type": "ListItem", "name": "Password Breach Check", "url": "https://solwhalelabs.com/password-check/", "description": "Check whether a password appears in known breaches. The password is hashed in your browser and never leaves your device.", "position": 4}, {"@type": "ListItem", "position": 5, "name": "Wi-Fi & Router Check", "url": "https://solwhalelabs.com/wifi-check/", "description": "Assess home network exposure, DNS posture, and router hardening priorities."}, {"@type": "ListItem", "position": 6, "name": "Device Check", "url": "https://solwhalelabs.com/device-check/", "description": "Check browser headers, WebRTC leakage, and local device security signals."}, {"@type": "ListItem", "position": 7, "name": "SolWhale Android", "url": "https://solwhalelabs.com/app/", "description": "Install SolWhale Android for continuous on-device protection."}, {"@type": "ListItem", "name": "AI-Built App Check", "url": "https://solwhalelabs.com/ai-app-check/", "description": "Check Lovable, Bolt, v0, Replit and Base44 apps for leaked API keys, exposed database tables, open .env files and source maps.", "position": 8}, {"@type": "ListItem", "name": "Store Hack Check", "url": "https://solwhalelabs.com/store-check/", "description": "Check WordPress, WooCommerce and Shopify stores for checkout card skimmer risks, exposed users and XML-RPC exposure.", "position": 9}, {"@type": "ListItem", "name": "Crypto Wallet Drainer Check", "url": "https://solwhalelabs.com/wallet-check/", "description": "Review a Solana, Ethereum or Base wallet address for drainer signs such as delegations, ownership changes and token approvals.", "position": 10}, {"@type": "ListItem", "name": "Poisoned Package Check", "url": "https://solwhalelabs.com/package-check/", "description": "Paste a package.json or GitHub repo link to catch typosquatted dependencies, hidden install scripts and hijacked npm packages.", "position": 11}, {"@type": "ListItem", "position": 12, "name": "SolWhale Browser", "url": "https://solwhalelabs.com/browser/", "description": "Install SolWhale Browser for Android with Always-On EU Privacy Relay, add-ons, and a custom homepage."}, {"@type": "ListItem", "position": 13, "name": "Website Security Scanner", "url": "https://solwhalelabs.com/website-scanner/", "description": "Grade TLS, CSP, HSTS, DNSSEC, and exposed perimeter headers."}, {"@type": "ListItem", "position": 14, "name": "Email & DMARC Check", "url": "https://solwhalelabs.com/email-check/", "description": "Inspect SPF, DKIM, DMARC, MTA-STS, and spoofing resilience."}, {"@type": "ListItem", "position": 15, "name": "Attack Surface Snapshot", "url": "https://solwhalelabs.com/attack-surface/", "description": "Review externally observable subdomains, certificates, and edge configuration."}, {"@type": "ListItem", "position": 16, "name": "Shadow Map", "url": "https://solwhalelabs.com/shadow-map/", "description": "Discover forgotten hostnames and certificate transparency assets tied to a domain."}, {"@type": "ListItem", "position": 17, "name": "Lookalike Radar", "url": "https://solwhalelabs.com/lookalike-radar/", "description": "Spot typosquatting and brand impersonation domains."}, {"@type": "ListItem", "position": 18, "name": "Leak & Exposure Check", "url": "https://solwhalelabs.com/leak-check/", "description": "Check for exposed configuration endpoints, keys, and misconfigured web files."}]}, {"@type": "ImageObject", "@id": "https://solwhalelabs.com/tools/#primaryimage", "url": "https://solwhalelabs.com/assets/og/tools.png", "contentUrl": "https://solwhalelabs.com/assets/og/tools.png", "width": 1200, "height": 630, "caption": "SolWhale security tools overview showing website, email, link, device and software package checks", "description": "SolWhale security tools overview showing website, email, link, device and software package checks"}]}</script>
-<link rel="stylesheet" href="/assets/mcp-card.css?v=20270101u4">
 <link rel="stylesheet" href="/assets/tool-tiles.css?v=20270102tiles2">
+<link rel="stylesheet" href="/assets/pages-polish.css?v=20270102polish1">
 </head>
-<body>
+<body class="sw-polish sw-polish-tools">
 <header class="swu-header" id="top">
   <div class="swu-header-inner">
     <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
@@ -73,10 +73,12 @@
     <p>Inspect links, devices, domains, and email posture in seconds. Every check runs passively and is included in SolWhale Personal or Business.</p>
   </section>
 
-  <nav class="swt-tabs" aria-label="Tool categories">
-    <a class="swt-tab is-active" href="#personal">Personal</a>
-    <a class="swt-tab" href="#business">Business</a>
-  </nav>
+  <div class="swt-tabs" role="group" aria-label="Filter tool categories">
+    <button type="button" class="swt-tab is-active" data-filter="all" aria-pressed="true" aria-controls="personal business">All</button>
+    <button type="button" class="swt-tab" data-filter="personal" aria-pressed="false" aria-controls="personal">Personal</button>
+    <button type="button" class="swt-tab" data-filter="business" aria-pressed="false" aria-controls="business">Business</button>
+  </div>
+  <span class="swm-sr" id="tool-filter-status" role="status" aria-live="polite"></span>
 
   <section id="personal" aria-labelledby="h-personal">
     <div class="swt-section-head">
@@ -115,48 +117,8 @@
     </ul>
   </section>
 
-
-  <section id="solwhale-mcp" class="swu-section" aria-labelledby="mcp-heading">
-    <div class="sw-mcp-card">
-      <div class="sw-mcp-head">
-        <div>
-          <span class="sw-mcp-badge">MCP 2025-03-26 &middot; Read-Only JSON-RPC 2.0</span>
-          <h2 id="mcp-heading" class="sw-mcp-title">SolWhale MCP Server (AI Agent &amp; Developer Integration)</h2>
-          <p class="sw-mcp-sub">Connect MCP-compatible AI assistants and developer tools directly to SolWhale Labs&rsquo; passive external posture, CVE priority triage, and Threat DB intelligence. Zero API keys required; rate-limited to 30 requests/minute per IP.</p>
-        </div>
-        <button type="button" class="swu-btn-secondary" data-mcp-copy="mcp-json-snippet">Copy JSON Config</button>
-      </div>
-
-      <p class="sw-mcp-endpoints"><strong>Endpoint:</strong> <code>https://api.solwhalelabs.com/mcp</code> &middot; <strong>Discovery:</strong> <code>https://api.solwhalelabs.com/.well-known/mcp.json</code></p>
-
-      <div class="sw-mcp-grid">
-        <div class="sw-mcp-tool">
-          <strong class="sw-mcp-tool-name"><code>solwhale_scan_domain</code></strong>
-          <p class="sw-mcp-tool-desc">Passive domain posture &amp; AI/MCP exposure summary.</p>
-        </div>
-        <div class="sw-mcp-tool">
-          <strong class="sw-mcp-tool-name"><code>solwhale_check_cve</code></strong>
-          <p class="sw-mcp-tool-desc">Live OSV.dev + CISA KEV + FIRST EPSS triage (Fix Today / Fix This Week / Monitor).</p>
-        </div>
-        <div class="sw-mcp-tool">
-          <strong class="sw-mcp-tool-name"><code>solwhale_threat_db_status</code></strong>
-          <p class="sw-mcp-tool-desc">Live Threat DB manifest version and indicator counts.</p>
-        </div>
-        <div class="sw-mcp-tool">
-          <strong class="sw-mcp-tool-name"><code>solwhale_ask_andreas</code></strong>
-          <p class="sw-mcp-tool-desc">Read-only cybersecurity &amp; SolWhale Q&amp;A via Andreas.</p>
-        </div>
-      </div>
-
-      <pre id="mcp-json-snippet" class="sw-mcp-pre">{
-  "mcpServers": {
-    "solwhale": {
-      "url": "https://api.solwhalelabs.com/mcp",
-      "transport": "streamable-http"
-    }
-  }
-}</pre>
-    </div>
+  <section id="solwhale-mcp" class="swm-dev" aria-label="Developer integrations">
+    <a class="swm-dev-link" href="/developers/#solwhale-mcp"><span class="swm-dev-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-14-2 16"/></svg></span><span>Building with AI agents or CI? Connect the SolWhale MCP Server &amp; Business API <span aria-hidden="true">→</span></span></a>
   </section>
 
   <p class="swt-guides-link">Plain-English fixes: <a href="/guides/">security guides</a> for HTTP security headers, SPF and DMARC email spoofing, and offline Android and iPhone spyware checks.</p>
@@ -181,8 +143,7 @@
   </div>
 </footer>
 <!-- swl:footer:end -->
-<script src="/assets/tool-category-nav.js?v=20270102tiles2" defer></script>
-<script src="/assets/mcp-copy.js?v=20270101u4" defer></script>
+<script src="/assets/tool-category-nav.js?v=20270102polish1" defer></script>
 <script src="/assets/andreas-widget.js?v=20270102sb1" defer></script>
 </body>
 </html>

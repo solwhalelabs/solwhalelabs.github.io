@@ -51,3 +51,8 @@
   overflow-x: auto;
   line-height: 1.5;
 }
+
+#solwhale-mcp.dev-section { scroll-margin-top: 100px; min-width: 0; }
+#solwhale-mcp .sw-mcp-card { box-sizing: border-box; }
+#solwhale-mcp .sw-mcp-card a:visited { color: #22D3EE; }
+@media (max-width:720px) { .sw-mcp-card { padding:16px; } .sw-mcp-grid { grid-template-columns:minmax(0,1fr); } .sw-mcp-pre { white-space:pre-wrap; overflow-wrap:anywhere; } }

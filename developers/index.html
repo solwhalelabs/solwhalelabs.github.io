@@ -30,6 +30,8 @@
 <link rel="stylesheet" href="/assets/unified.css?v=20270102gap1">
 <link rel="stylesheet" href="/assets/developers.css?v=20270102w1a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://solwhalelabs.com/developers/#webpage", "url": "https://solwhalelabs.com/developers/", "name": "SolWhale Business API v1 — Developer Documentation", "description": "Official SolWhale Business API v1 documentation, OpenAPI 3.1 specification, authentication, rate limits, and curl, Python, and JavaScript quickstarts.", "image": {"@id": "https://solwhalelabs.com/developers/#primaryimage"}, "primaryImageOfPage": {"@id": "https://solwhalelabs.com/developers/#primaryimage"}}, {"@type": "ImageObject", "@id": "https://solwhalelabs.com/developers/#primaryimage", "url": "https://solwhalelabs.com/assets/og/developers.png", "contentUrl": "https://solwhalelabs.com/assets/og/developers.png", "width": 1200, "height": 630, "caption": "SolWhale API v1 overview showing domain scanning, SBOM checks, prioritization and alerts endpoints", "description": "SolWhale API v1 overview showing domain scanning, SBOM checks, prioritization and alerts endpoints"}]}</script>
+<link rel="stylesheet" href="/assets/mcp-card.css?v=20270102polish1">
+<script src="/assets/mcp-copy.js?v=20270101u4" defer></script>
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -398,6 +400,49 @@ fi</pre>
       echo "SBOM Fix Today: ${FIX_TODAY} | Dangling DNS: ${DANGLING}"
       test "${FIX_TODAY}" -eq 0 && test "${DANGLING}" -eq 0</pre>
       </div>
+    </div>
+  </section>
+
+  <section id="solwhale-mcp" class="dev-section" aria-labelledby="mcp-heading">
+    <div class="sw-mcp-card">
+      <div class="sw-mcp-head">
+        <div>
+          <span class="sw-mcp-badge">MCP 2025-03-26 &middot; Read-Only JSON-RPC 2.0</span>
+          <h2 id="mcp-heading" class="sw-mcp-title">SolWhale MCP Server (AI Agent &amp; Developer Integration)</h2>
+          <p class="sw-mcp-sub">Connect MCP-compatible AI assistants and developer tools directly to SolWhale Labs&rsquo; passive external posture, CVE priority triage, and Threat DB intelligence. Zero API keys required; rate-limited to 30 requests/minute per IP.</p>
+        </div>
+        <button type="button" class="swu-btn-secondary" data-mcp-copy="mcp-json-snippet">Copy JSON Config</button>
+      </div>
+
+      <p class="sw-mcp-endpoints"><strong>Endpoint:</strong> <code>https://api.solwhalelabs.com/mcp</code> &middot; <strong>Discovery:</strong> <code>https://api.solwhalelabs.com/.well-known/mcp.json</code></p>
+
+      <div class="sw-mcp-grid">
+        <div class="sw-mcp-tool">
+          <strong class="sw-mcp-tool-name"><code>solwhale_scan_domain</code></strong>
+          <p class="sw-mcp-tool-desc">Passive domain posture &amp; AI/MCP exposure summary.</p>
+        </div>
+        <div class="sw-mcp-tool">
+          <strong class="sw-mcp-tool-name"><code>solwhale_check_cve</code></strong>
+          <p class="sw-mcp-tool-desc">Live OSV.dev + CISA KEV + FIRST EPSS triage (Fix Today / Fix This Week / Monitor).</p>
+        </div>
+        <div class="sw-mcp-tool">
+          <strong class="sw-mcp-tool-name"><code>solwhale_threat_db_status</code></strong>
+          <p class="sw-mcp-tool-desc">Live Threat DB manifest version and indicator counts.</p>
+        </div>
+        <div class="sw-mcp-tool">
+          <strong class="sw-mcp-tool-name"><code>solwhale_ask_andreas</code></strong>
+          <p class="sw-mcp-tool-desc">Read-only cybersecurity &amp; SolWhale Q&amp;A via Andreas.</p>
+        </div>
+      </div>
+
+      <pre id="mcp-json-snippet" class="sw-mcp-pre">{
+  "mcpServers": {
+    "solwhale": {
+      "url": "https://api.solwhalelabs.com/mcp",
+      "transport": "streamable-http"
+    }
+  }
+}</pre>
     </div>
   </section>
 

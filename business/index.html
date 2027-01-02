@@ -36,8 +36,9 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://solwhalelabs.com/#org", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/", "email": "hello@solwhalelabs.com"}, {"@type": "WebPage", "@id": "https://solwhalelabs.com/business/#webpage", "url": "https://solwhalelabs.com/business/", "name": "SolWhale Business: External Attack Surface Monitoring", "description": "Passive external attack surface monitoring for business domains: leak mention monitoring, DDoS posture and NIS2 readiness. Team €79/mo, Enterprise €299/mo.", "isPartOf": {"@id": "https://solwhalelabs.com/#website"}, "about": {"@id": "https://solwhalelabs.com/#org"}, "publisher": {"@id": "https://solwhalelabs.com/#org"}, "breadcrumb": {"@id": "https://solwhalelabs.com/business/#breadcrumb"}, "image": {"@id": "https://solwhalelabs.com/business/#primaryimage"}, "primaryImageOfPage": {"@id": "https://solwhalelabs.com/business/#primaryimage"}}, {"@type": "SoftwareApplication", "@id": "https://solwhalelabs.com/business/#workspace", "name": "SolWhale Business Workspace", "url": "https://solwhalelabs.com/business/", "applicationCategory": "SecurityApplication", "operatingSystem": "Web", "description": "Authenticated 21-tool Business Workspace for passive external attack surface monitoring, leak mention monitoring, DDoS posture and NIS2 readiness packs.", "publisher": {"@id": "https://solwhalelabs.com/#org"}, "offers": [{"@type": "Offer", "name": "Business Team", "price": "79", "priceCurrency": "EUR", "url": "https://solwhalelabs.com/business/#business-plans", "description": "Monthly subscription, up to 5 monitored primary domains, daily automated passive checks."}, {"@type": "Offer", "name": "Business Enterprise", "price": "299", "priceCurrency": "EUR", "url": "https://solwhalelabs.com/business/#business-plans", "description": "Monthly subscription, up to 25 monitored primary domains, hourly automated passive re-checks."}, {"@type": "Offer", "name": "Single Full Incident Dossier", "price": "199", "priceCurrency": "EUR", "url": "https://solwhalelabs.com/business/#business-plans", "description": "One-time purchase, no subscription."}]}, {"@type": "BreadcrumbList", "@id": "https://solwhalelabs.com/business/#breadcrumb", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "SolWhale Labs", "item": "https://solwhalelabs.com/"}, {"@type": "ListItem", "position": 2, "name": "SolWhale Business", "item": "https://solwhalelabs.com/business/"}]}, {"@type": "FAQPage", "@id": "https://solwhalelabs.com/business/#faq", "url": "https://solwhalelabs.com/business/", "mainEntity": [{"@type": "Question", "name": "What is an affordable external attack surface monitoring (EASM) option for mid-market companies?", "acceptedAnswer": {"@type": "Answer", "text": "SolWhale Business is a passive external attack surface monitoring workspace. Business Team is €79/mo for up to 5 monitored primary domains with daily automated passive checks, and Business Enterprise is €299/mo for up to 25 monitored primary domains with hourly automated passive re-checks. Both include all 21 Business Workspace tools."}}, {"@type": "Question", "name": "How can a company monitor dark web and breach leak mentions legally?", "acceptedAnswer": {"@type": "Answer", "text": "SolWhale Business includes Early Leak & Breach Mention Monitoring, which uses metadata only: ransomware-claim tracker listings, aggregate stealer-log domain counts, code exposure signals, certificate signals and official disclosures. SolWhale Labs never downloads, views or stores leaked files, credentials or personal data, and tracker entries are labelled as unconfirmed third-party claims."}}, {"@type": "Question", "name": "Does SolWhale Business help with NIS2 and GDPR breach readiness?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The Business Workspace includes a Cyber Insurance & NIS2 Readiness Pack that generates a boardroom PDF and structured JSON evidence bundle from workspace telemetry, and an NIS2 / GDPR / SEC Incident Clock & Breach Response Kit with UTC deadlines, countdowns and notification templates. It is informational and does not replace incident response or regulatory notification assessment."}}, {"@type": "Question", "name": "Is there a trial, and what does SolWhale Business cost?", "acceptedAnswer": {"@type": "Answer", "text": "Business Team is €79/mo and Business Enterprise is €299/mo, billed monthly through Stripe. Web subscriptions start with a 3-day trial (€0 today); cancel before the trial ends to avoid being billed. A Single Full Incident Dossier is available for €199 as a one-time purchase."}}]}, {"@type": "ImageObject", "@id": "https://solwhalelabs.com/business/#primaryimage", "url": "https://solwhalelabs.com/assets/og/business.png", "contentUrl": "https://solwhalelabs.com/assets/og/business.png", "width": 1200, "height": 630, "caption": "SolWhale Business Workspace overview showing domain monitoring, prioritized findings, Andreas AI triage and board briefs", "description": "SolWhale Business Workspace overview showing domain monitoring, prioritized findings, Andreas AI triage and board briefs"}]}</script>
 <link rel="stylesheet" href="/assets/product-showcase.css?v=20270102banner1">
 <link rel="stylesheet" href="/assets/tool-tiles.css?v=20270102tiles2">
+<link rel="stylesheet" href="/assets/pages-polish.css?v=20270102polish1">
 </head>
-<body>
+<body class="sw-polish sw-polish-business">
 <header class="swu-header" id="top">
   <div class="swu-header-inner">
     <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
@@ -73,6 +74,11 @@
     <span class="swt-kicker">SolWhale Business</span>
     <h1>Authenticated Business Workspace &amp; continuous attack surface monitoring.</h1>
     <p>Monitor your domains automatically, track TLS and registration expiries, score third-party vendors, inspect suspicious email headers, and export NIS2 &amp; cyber-insurance readiness packs in one workspace&mdash;with zero per-tool charges.</p>
+    <ul class="swm-highlights" aria-label="Business highlights">
+      <li>21 Workspace Tools</li>
+      <li>24/7 AI SOC</li>
+      <li>€0 Developer Sandbox</li>
+    </ul>
     <div class="swp-hero-actions">
       <a class="swu-btn-primary" href="/business/app/">Open Business Workspace &rarr;</a>
       <a class="swu-btn-secondary" href="#business-plans">Compare Plans</a>
@@ -240,7 +246,7 @@
     <h2 id="business-plans">Simple, transparent business pricing</h2>
     <p class="swp-section-sub">EUR base pricing with automatic local-currency checkout via Stripe (29 fixed currencies + Adaptive Pricing). Manage, upgrade, or cancel anytime in the Stripe Customer Portal.</p>
     <div class="swp-grid-3-plans">
-      <article class="swp-card">
+      <article class="swp-card swm-subscription">
         <span class="swp-badge">Monthly Subscription</span>
         <h3>Business Team</h3>
         <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
@@ -258,7 +264,7 @@
         <p class="trial-note">&euro;0 today, then <span data-eur="79" data-eur-suffix="/mo">&euro;79/mo</span> unless canceled</p>
       </article>
 
-      <article class="swp-card is-featured">
+      <article class="swp-card is-featured swm-subscription">
         <span class="swp-badge">Most Comprehensive</span>
         <h3>Business Enterprise</h3>
         <div class="trial-badge-wrap"><span class="trial-badge">3-day trial · €0 today</span></div>
@@ -276,7 +282,7 @@
         <p class="trial-note">&euro;0 today, then <span data-eur="299" data-eur-suffix="/mo">&euro;299/mo</span> unless canceled</p>
       </article>
 
-      <article class="swp-card">
+      <article class="swp-card swm-dossier">
         <span class="swp-badge">Standalone Report</span>
         <h3>Single Full Incident Dossier</h3>
         <div class="swp-price"><span data-eur="199">&euro;199</span> <small>one-time</small></div>
@@ -320,14 +326,14 @@
       <li><a class="sw-tool-tile sw-art-watch" href="/business/app/#tool-brand-watch" title="Watch lookalike, typosquat, and homoglyph domains for new registrations and active mail records."><span class="sw-tool-tile-square"><svg class="sw-tool-tile-art" width="112" height="112" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><defs><linearGradient id="business-watch-main" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5EEAD4"/><stop offset="1" stop-color="#0D9488"/></linearGradient></defs><ellipse cx="80" cy="145" rx="44" ry="4" fill="#000000" opacity=".3"/><path d="M39 24h82a7 7 0 0 1 7 7v105l-48-29-48 29V31a7 7 0 0 1 7-7z" fill="url(#business-watch-main)"/><circle cx="78" cy="65" r="23" fill="#0B1220" stroke="none" stroke-width="4"/><circle cx="78" cy="65" r="14" fill="none" stroke="#5EEAD4" stroke-width="5"/><path d="m90 77 15 15" fill="none" stroke="#0B1220" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sw-tool-tile-label">Brand Watchlist</span></a></li>
       <li><a class="sw-tool-tile sw-art-badge" href="/business/app/#tool-badge-ransomware" title="Create embeddable security posture badges and prepare a ransomware readiness and recovery checklist."><span class="sw-tool-tile-square"><svg class="sw-tool-tile-art" width="112" height="112" viewBox="0 0 160 160" aria-hidden="true" focusable="false"><defs><linearGradient id="business-badge-main" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F9A8D4"/><stop offset="1" stop-color="#A855F7"/></linearGradient></defs><ellipse cx="80" cy="145" rx="44" ry="4" fill="#000000" opacity=".3"/><path d="M45 91h31l-12 47-17-17-21 7z" fill="#818CF8"/><path d="m84 91 31 0 19 37-21-7-17 17z" fill="#818CF8"/><circle cx="80" cy="64" r="43" fill="url(#business-badge-main)" stroke="none" stroke-width="4"/><path d="m61 64 13 13 26-28" fill="none" stroke="#0B1220" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="sw-tool-tile-label">Badge &amp; Recovery</span></a></li>
     </ul>
-    <div class="sw-tool-tiles-directory sw-tool-tiles sw-tool-tiles-links"><a href="/developers/">Developer docs</a><a href="/tools/#solwhale-mcp">MCP server setup</a></div>
+    <div class="sw-tool-tiles-directory sw-tool-tiles sw-tool-tiles-links"><a href="/developers/">Developer docs</a><a href="/developers/#solwhale-mcp">MCP server setup</a></div>
   </section>
 
   <section class="sp-section soc-showcase" id="autonomous-ai-soc" aria-labelledby="ai-soc-heading">
     <div class="soc-showcase-card">
       <p class="soc-showcase-kicker">Autonomous Continuous Defense &middot; Powered by Andreas</p>
       <h2 id="ai-soc-heading" class="soc-showcase-title">24/7, 365 Days a Year Autonomous AI SOC</h2>
-      <p class="soc-showcase-lead">Automated software monitoring watches your external domains around the clock &mdash; daily on Business Team (up to 5 domains) and hourly on Business Enterprise (up to 25 domains). Operated entirely by autonomous AI monitoring and triage software, never human shift staffing.</p>
+      <p class="soc-showcase-lead">Autonomous AI monitoring and triage software automatically detects, prioritizes, and alerts on changes to your external domains around the clock &mdash; daily on Business Team (up to 5 domains) and hourly on Business Enterprise (up to 25 domains). The service runs entirely as software.</p>
       <div class="soc-showcase-grid">
         <div class="soc-showcase-item">
           <h3>Continuous Posture Delta Detection</h3>
