@@ -1,0 +1,387 @@
+<!doctype html>
+<!-- Copyright (c) 2026 SolWhale Labs. All rights reserved. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="dark">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'sha256-tVhy/vD0SXrXF90ovWsmsu1plYf2816McaB4waTe6Hw='; img-src 'self' data:; font-src 'none'; connect-src 'self' https://cloudflareinsights.com; frame-src 'none'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="copyright" content="Copyright 2026 SolWhale Labs. All rights reserved.">
+<title>AlmaLinux Bug Tracker Compromise via Suspected MantisBT Zero-Day: Live Investigation | SolWhale Labs</title>
+<meta name="description" content="Live passive threat intelligence dossier on the confirmed AlmaLinux bug tracker breach, suspected MantisBT zero-day exploitation, and external posture of almalinux.org.">
+<link rel="canonical" href="https://solwhalelabs.com/reports/almalinux-2027-01-02/">
+<meta name="theme-color" content="#05070B">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="SolWhale Labs">
+<meta property="og:title" content="AlmaLinux Bug Tracker Compromise via Suspected MantisBT Zero-Day: Live Investigation | SolWhale Labs">
+<meta property="og:description" content="Live passive threat intelligence dossier on the confirmed AlmaLinux bug tracker breach, suspected MantisBT zero-day exploitation, and external posture of almalinux.org.">
+<meta property="og:url" content="https://solwhalelabs.com/reports/almalinux-2027-01-02/">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og-reports-2026.png">
+<meta property="og:image:secure_url" content="https://solwhalelabs.com/assets/og-reports-2026.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SolWhale Labs — Live Cyberattack Investigations, External Attack Surface Dossiers &amp; SolWhale Score">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og-reports-2026.png">
+<meta name="twitter:image:alt" content="SolWhale Labs — Live Cyberattack Investigations, External Attack Surface Dossiers &amp; SolWhale Score">
+<meta name="twitter:creator" content="@solwhalelabs">
+<meta name="twitter:site" content="@solwhalelabs">
+<meta name="twitter:title" content="AlmaLinux Bug Tracker Compromise via Suspected MantisBT Zero-Day: Live Investigation | SolWhale Labs">
+<meta name="twitter:description" content="Live passive threat intelligence dossier on the confirmed AlmaLinux bug tracker breach, suspected MantisBT zero-day exploitation, and external posture of almalinux.org.">
+<link rel="icon" href="/favicon.ico?v=20261228osa" sizes="16x16 32x32 48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=20261228osa">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png?v=20261228osa">
+<link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="stylesheet" href="/assets/overhaul.css?v=2">
+<link rel="stylesheet" href="/assets/reports-live.css?v=20261228j">
+<link rel="stylesheet" href="/assets/session-resistance.css?v=1">
+<meta property="article:published_time" content="2027-01-02T13:52:00Z">
+<meta property="article:modified_time" content="2027-01-02T13:52:00Z">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "NewsArticle", "headline": "AlmaLinux Bug Tracker Compromise via Suspected MantisBT Zero-Day: Live Investigation", "description": "Live passive threat intelligence dossier on the confirmed AlmaLinux bug tracker breach, suspected MantisBT zero-day exploitation, and external posture of almalinux.org.", "url": "https://solwhalelabs.com/reports/almalinux-2027-01-02/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://solwhalelabs.com/reports/almalinux-2027-01-02/"}, "datePublished": "2027-01-02T13:52:00Z", "dateModified": "2027-01-02T13:52:00Z", "author": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/", "logo": {"@type": "ImageObject", "url": "https://solwhalelabs.com/icons/icon-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "name": "SolWhale Labs", "url": "https://solwhalelabs.com/", "logo": {"@type": "ImageObject", "url": "https://solwhalelabs.com/icons/icon-512.png", "width": 512, "height": 512}}, "image": ["https://solwhalelabs.com/assets/og-reports-2026.png"], "articleSection": "Security Incident Investigations", "keywords": ["AlmaLinux", "MantisBT", "zero-day", "bug tracker breach", "accounts.almalinux.org", "almalinux.org", "Linux supply chain"]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://solwhalelabs.com/"}, {"@type": "ListItem", "position": 2, "name": "Reports", "item": "https://solwhalelabs.com/reports/"}, {"@type": "ListItem", "position": 3, "name": "AlmaLinux Bug Tracker Compromise via Suspected MantisBT Zero-Day: Live Investigation", "item": "https://solwhalelabs.com/reports/almalinux-2027-01-02/"}]}]}</script>
+<link rel="stylesheet" href="/assets/reports-intelligence.css?v=20261228a">
+<link rel="stylesheet" href="/assets/reports-visuals.css?v=20261228a">
+<link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u4">
+<link rel="stylesheet" href="/assets/reports-pricing.css?v=20261228p2">
+<link rel="stylesheet" href="/assets/reports-dossier-top.css?v=20261228strip1">
+<link rel="stylesheet" href="/assets/unified.css?v=20261229btn2">
+<style id="dossier-v2">
+.dv-flush{border:0;padding:0;margin:16px 0 20px;gap:16px}
+.dv-stack{display:grid;gap:16px}
+.dv-badges{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.dv-badges .ix-tag{white-space:normal;max-width:100%}
+.dv-claimed{color:#f0d58e;border-color:#514522;background:#231e10}
+.dv-inferred{color:#d8c8ff;border-color:#463967;background:#1a1429}
+.dv-admiralty{color:#b9d8ff;border-color:#2b4260;background:#101927;font-weight:700}
+.dv-list>li{margin-bottom:12px}
+.dv-list>.dv-item>span{display:inline-flex;margin:3px 4px 0 0}
+.dv-matrix{min-width:900px}
+.dv-matrix th:nth-child(1),.dv-matrix th:nth-child(4),.dv-matrix th:nth-child(5){white-space:normal}
+.live-table tr.dv-locked td{background:#13131b;color:#aeb0bd;border-top:1px dashed #454554;border-bottom:1px dashed #454554}
+.dv-locked-card{border-style:dashed;border-color:#414553}
+.dv-locked-label{display:inline-flex;align-items:center;gap:4px;color:#f0d58e;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
+.dv-cell+.dv-cell{margin-top:12px;padding-top:12px;border-top:1px solid #25262e}
+.dv-evidence p{color:#b8b8c0}
+.dv-scorebar{display:block;width:100%;height:8px;margin:22px 0 24px;border-radius:8px;overflow:hidden}
+.dv-cta a{text-underline-offset:4px}
+.dv-tier{display:flex;flex-direction:column;border-radius:14px}
+.dv-featured{border-color:rgba(34,211,238,.55)}
+.dv-tier h3{margin:0 0 12px;font-size:19px}
+.dv-tier p{color:#b8b8c3}
+.dv-tier .dv-price{font-size:36px;line-height:1.2;color:#f8fafc;font-weight:500;letter-spacing:-.03em}
+.dv-price small{font-size:13px;letter-spacing:0;color:#a7b0bc;font-weight:400}
+.dv-tier ul{padding-left:20px;margin:8px 0 16px}
+.dv-tier li{font-size:14px;color:#d4d4dc;margin-bottom:6px;line-height:1.5}
+.dv-tier-actions{display:flex;flex-direction:column;gap:12px;margin-top:auto;padding-top:16px;text-align:center}
+.dv-link{color:#d4d4dc;font-size:13px}
+.dv-subtier{border-top:1px solid var(--swu-border);padding-top:14px;margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.dv-subtier h4{font-size:15px;color:#f5f5f7;margin:0}
+.dv-subtier p{margin:0 0 4px!important}
+.dv-tier a.swu-btn-primary,.dv-tier a.swu-btn-secondary{display:flex;justify-content:center;align-items:center;text-align:center;box-sizing:border-box;width:100%;min-height:44px;text-decoration:none;white-space:normal}
+.dv-sample{margin:12px 0 0;padding:9px 12px;border:1px solid #514522;border-radius:9px;color:#f0d58e;font-size:12px}
+@media(max-width:760px){
+ .dossier-monitor .dossier-monitor-strip>div{white-space:normal}
+ .dossier-monitor .dossier-monitor-strip{grid-template-columns:minmax(0,1fr) auto;gap:4px 8px;padding:8px 11px}
+ .dossier-monitor .dossier-monitor-status{grid-column:1;grid-row:1}
+ .dossier-monitor .dossier-monitor-alert{grid-column:2;grid-row:1}
+ .dossier-monitor .dossier-monitor-checked{grid-column:1;grid-row:2;flex-wrap:wrap}
+ .dossier-monitor .dossier-monitor-cadence{grid-column:2;grid-row:2;justify-content:flex-end;text-align:right}
+ .dossier-monitor .dossier-monitor-cadence::before{display:none}
+ .dossier-disclosures{grid-template-columns:minmax(0,1fr)}
+ .ix-tablist{gap:2px;padding:3px}
+ .ix-tablist button{padding:7px 4px;font-size:11.5px}
+ #one-minute-summary .ix-tabpanel .ix-card{padding:12px}
+ html body main.sw-main.sw-test:has(.dossier-hero)>#one-minute-summary{padding-top:12px}
+ .live-table-wrap:has(.dv-matrix){overflow:visible;border:0;background:transparent}
+ .live-table.dv-matrix,.dv-matrix tbody{display:block;width:100%;min-width:0}
+ .dv-matrix thead{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+ .dv-matrix tr{display:block;margin-bottom:12px;border:1px solid #26272f;border-radius:14px;background:#0e0f14;padding:6px 4px}
+ .live-table tr.dv-locked{border-style:dashed;border-color:#454554;background:#13131b}
+ .dv-matrix td{display:block;border:0;padding:7px 12px}
+ .dv-matrix td::before{content:attr(data-label);display:block;color:#92929e;font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:3px}
+ .dv-matrix td:first-child{font-size:15px}
+ .dv-tier{padding:18px}
+}
+@media(max-width:760px){.dv-desktop{display:none}}
+
+.dv-matrix th{white-space:normal;overflow-wrap:normal;word-break:normal;letter-spacing:.02em;vertical-align:bottom}
+.dv-matrix th:nth-child(1){width:18%}
+.dv-matrix th:nth-child(2){width:23%}
+.dv-matrix th:nth-child(3){width:16%}
+.dv-matrix th:nth-child(4){width:12%}
+.dv-matrix th:nth-child(5){width:12%}
+.dv-matrix th:nth-child(6){width:19%}
+.dv-tier{container-type:inline-size}
+.dv-tier a{padding-left:10px;padding-right:10px}
+@media(max-width:760px){
+ .dossier-monitor .dossier-monitor-utc{display:none}
+ .dossier-monitor .dossier-monitor-checked{flex-wrap:wrap;column-gap:4px}
+}
+</style>
+</head>
+<body>
+<a class="sw-skip" href="#main">Skip to content</a>
+<header class="swu-header" id="top">
+  <div class="swu-header-inner">
+    <a class="swu-brand osa-brand" href="/" aria-label="SolWhale Labs home"><img class="osa-lockup" src="/assets/brand/lockup-horizontal-dark-transparent.svg?v=20261228osa" width="934" height="204" alt=""></a>
+    <nav class="swu-nav" aria-label="Primary">
+      <a class="swu-pill" href="/reports/" aria-current="page">Reports</a>
+      <a class="swu-pill" href="/personal/">Personal</a>
+      <a class="swu-pill" href="/business/">Business</a>
+      <a class="swu-pill" href="/contact/">Contact</a>
+    </nav>
+  </div>
+</header>
+<main id="main" class="sw-main sw-test">
+<section class="sw-hero live-hero dossier-hero" aria-labelledby="report-title">
+<h1 id="report-title">AlmaLinux Bug Tracker Compromise via Suspected MantisBT Zero-Day: Live Investigation</h1>
+<p class="dossier-hero-score"><a href="#posture-score" aria-label="SolWhale Score 83/100, grade B">SolWhale Score <strong>83 / 100 · B</strong></a></p>
+</section>
+
+<section id="continuous-monitoring" class="ix ix-monitor dossier-monitor" aria-label="Continuous monitoring">
+<div class="dossier-monitor-strip">
+<div class="dossier-monitor-status"><strong><span class="live-dot" aria-hidden="true"></span> Continuous Monitoring · Open · Coordinated patch pending</strong></div>
+<div class="dossier-monitor-cadence"><strong>Checked every 4 hours pending MantisBT advisory and tracker restoration</strong></div>
+<div class="dossier-monitor-checked"><span>Last checked</span> <strong><span><time datetime="2027-01-02T13:52:00Z">2 Jan 2027, 15:52 EET</time><span class="dossier-monitor-utc"> (13:52 UTC, 2 Jan 2027)</span></span></strong></div>
+<div class="dossier-monitor-alert"><strong title="Alert status">Suspected MantisBT zero-day &amp; central account password resets</strong></div>
+</div>
+<div class="dossier-disclosures">
+<details class="dossier-disclosure dossier-collection-details">
+<summary>Collection details</summary>
+<div class="dossier-collection-body">
+<p class="ix-small"><strong>Continuous Monitoring:</strong> Open · Coordinated patch pending · <strong>Last Checked:</strong> <time datetime="2027-01-02T13:52:00Z">2 Jan 2027, 15:52 EET</time> · <strong>Cadence:</strong> Checked every 4 hours pending MantisBT advisory and tracker restoration</p>
+<p class="ix-small"><strong>Alert Status:</strong> Suspected MantisBT zero-day &amp; central account password resets — AlmaLinux isolated four systems and reset accounts.almalinux.org passwords for all bug tracker users after Anthropic alerted the project to systematic lateral-movement attempts.</p>
+<p class="ix-small">Passive DNS-over-HTTPS queries, standard TLS handshake inspection, root HTTP HEAD headers, and PGP-signed security.txt retrieval on almalinux.org.</p>
+<p class="ix-small">Zero interaction with bugs.almalinux.org or any isolated AlmaLinux infrastructure.</p>
+</div>
+</details>
+<details class="dossier-disclosure dossier-background-details">
+<summary>Incident background</summary>
+<div class="dossier-background-body">
+<p>AlmaLinux OS is a community-governed enterprise Linux distribution widely deployed in server and cloud environments.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a> <a href="#source-2" title="AlmaLinux PGP-signed security.txt">[2]</a></span></div>
+<p class="live-meta">Target: AlmaLinux · Domain: almalinux.org · Sector: Enterprise Software &amp; Linux · Last updated: <time datetime="2027-01-02T13:52:00Z">2 Jan 2027, 15:52 EET (13:52 UTC, 2 Jan 2027)</time></p>
+<p class="ix-platform">SolWhale Labs · An AI-powered External Attack Surface Intelligence Platform</p>
+</div>
+</details>
+</div>
+</section>
+
+
+<section id="one-minute-summary" class="live-section ix">
+<h2>1-Minute Executive Summary</h2>
+<div class="ix-tabs" data-tabs>
+<div class="ix-tablist" role="tablist" aria-label="Analysis level" hidden>
+<button type="button" role="tab" id="layers-tab-0" aria-controls="layers-panel-0" aria-selected="true" tabindex="0">Executive Summary</button>
+<button type="button" role="tab" id="layers-tab-1" aria-controls="layers-panel-1" aria-selected="false" tabindex="-1">Technical Summary</button>
+<button type="button" role="tab" id="layers-tab-2" aria-controls="layers-panel-2" aria-selected="false" tabindex="-1">Plain-English Explanation</button>
+</div>
+<div class="ix-tabpanel" id="layers-panel-0" role="tabpanel" aria-labelledby="layers-tab-0"><div class="ix-card"><h3>Layer 1 — Executive Summary</h3><p>AlmaLinux confirmed that attackers compromised its bug tracker server by exploiting a suspected zero-day vulnerability in MantisBT.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div>
+<p>Anthropic alerted the AlmaLinux security team on 1 January 2027 with detailed evidence of systematic attempts to compromise additional systems from the tracker server.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div>
+<p>AlmaLinux temporarily blocked external access to four systems and reset accounts.almalinux.org passwords for every user who had ever signed in to the tracker, while reporting no evidence of lateral movement beyond that server.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></div></div>
+<div class="ix-tabpanel" id="layers-panel-1" role="tabpanel" aria-labelledby="layers-tab-1"><div class="ix-card"><h3>Layer 2 — Technical Summary</h3><p>AlmaLinux confidentially disclosed the suspected zero-day flaw to the MantisBT maintainers and is withholding technical exploit details until an upstream patch is available.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div>
+<p>Passive external inspection of almalinux.org confirms strong baseline hardening: Cloudflare edge, DNSSEC enabled, SPF -all, DMARC p=quarantine, DKIM (google, s1, s2), HSTS with preload, X-Frame-Options DENY, X-Content-Type-Options nosniff, and a PGP-signed security.txt expiring in 2030.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-2" title="AlmaLinux PGP-signed security.txt">[2]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></div></div>
+<div class="ix-tabpanel" id="layers-panel-2" role="tabpanel" aria-labelledby="layers-tab-2"><div class="ix-card"><h3>Layer 3 — Plain-English Explanation for the General Reader</h3><p>Hackers broke into AlmaLinux&#x27;s bug reporting website using a previously unknown flaw in MantisBT software and tried to move into other servers.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div>
+<p>Anyone who ever logged into the AlmaLinux bug tracker must set a new password on accounts.almalinux.org and rotate that password anywhere else it was reused.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></div></div>
+</div>
+<h3>Top defensive priorities</h3>
+<ol class="ix-priorities dv-list"><li>AlmaLinux contributors and bug-tracker users must reset accounts.almalinux.org passwords and rotate any reused credentials on build, Git, or SSH infrastructure.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li><li>Organisations running internet-facing MantisBT instances should restrict external access, monitor web-server logs for post-exploitation pivoting, and prepare for an urgent upstream patch.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li><li>AlmaLinux infrastructure maintainers can further strengthen almalinux.org by upgrading DMARC from p=quarantine to p=reject and adding CAA records.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></li></ol>
+</section>
+
+<section id="defender-priorities" class="live-section ix">
+<h2>Defender Prioritisation Matrix</h2>
+<p>Two priority issues are shown below. CISA Known Exploited Vulnerabilities (KEV), EPSS and CVSS v4 inform the order of defensive work. Priorities are analyst assessments.</p>
+<div class="live-table-wrap" role="region" aria-label="Defender Prioritisation Matrix" tabindex="0">
+<table class="live-table dv-matrix">
+<thead><tr><th scope="col">Issue</th><th scope="col">Evidence &amp; Admiralty Grade</th><th scope="col">CVSS v4 / EPSS / KEV</th><th scope="col">Exposure</th><th scope="col">Priority</th><th scope="col">Defensive Action</th></tr></thead>
+<tbody><tr role="row"><td role="cell" data-label="Issue"><strong>Unpatched suspected zero-day in MantisBT software</strong></td><td role="cell" data-label="Evidence &amp; Admiralty Grade"><div class="dv-cell"><a href="#evidence-E1">E1</a>: AlmaLinux confirmed bug tracker breach via MantisBT flaw, Anthropic notification, temporary isolation of four systems, and central password resets.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></div></td><td role="cell" data-label="CVSS v4 / EPSS / KEV">CVSS v4: Not assigned<br>EPSS: N/A<br>CISA KEV: Not listed</td><td role="cell" data-label="Exposure">Internet-facing MantisBT bug-tracking deployments globally</td><td role="cell" data-label="Priority"><span class="ix-rate ix-critical">Critical</span><div class="dv-badges"><span class="ix-tag dv-inferred">Inferred</span></div></td><td role="cell" data-label="Defensive Action">Restrict MantisBT exposure behind VPN/SSO where possible, hunt for anomalous outbound connections, and apply the upstream patch immediately on release.</td></tr>
+<tr role="row"><td role="cell" data-label="Issue"><strong>DMARC at p=quarantine (without RUA) and missing CAA on almalinux.org</strong></td><td role="cell" data-label="Evidence &amp; Admiralty Grade"><div class="dv-cell"><a href="#evidence-E2">E2</a>: Cloudflare authoritative NS, DNSSEC DS record enabled, Google Workspace MX, SPF -all (ip4:136.243.31.171, sendgrid.net, _spf.google.com, relay.mailchannels.net), DKIM google/s1/s2, DMARC p=quarantine, no CAA.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></div></td><td role="cell" data-label="CVSS v4 / EPSS / KEV">CVSS v4: Not assigned<br>EPSS: N/A<br>CISA KEV: N/A</td><td role="cell" data-label="Exposure">Email spoofing and certificate issuance hygiene</td><td role="cell" data-label="Priority"><span class="ix-rate ix-low">Low</span><div class="dv-badges"><span class="ix-tag dv-inferred">Inferred</span></div></td><td role="cell" data-label="Defensive Action">Add RUA reporting, advance DMARC to p=reject, and publish CAA records for authorized CAs.</td></tr>
+<tr class="dv-locked" role="row"><td role="cell" data-label="Issue"><span class="dv-locked-label">Locked preview</span><br><strong>Enterprise Linux contributor &amp; build-pipeline isolation checklist</strong><br>Segmenting community bug trackers from package signing, KOJI/build systems, and central SSO directories.<br><a href="https://buy.stripe.com/28E28jeza1cEeS68SF1wY02" target="_blank" rel="noopener">Unlock with €199 Single Full Incident Dossier PDF</a></td><td role="cell" data-label="Evidence &amp; Admiralty Grade"><span class="dv-locked-label">Locked</span><br>Complete evidence annex</td><td role="cell" data-label="CVSS v4 / EPSS / KEV"><span class="dv-locked-label">Locked</span><br>Prioritized remediation playbook</td><td role="cell" data-label="Exposure"><span class="dv-locked-label">Locked</span><br>Full exposure assessment</td><td role="cell" data-label="Priority"><span class="dv-locked-label">Locked</span><br>Full priority ranking</td><td role="cell" data-label="Defensive Action"><span class="dv-locked-label">Locked</span><br>Step-by-step defensive actions for 7 and 30 days</td></tr>
+<tr class="dv-locked" role="row"><td role="cell" data-label="Issue"><span class="dv-locked-label">Locked preview</span><br><strong>MantisBT CVE &amp; patch-release tracking alerts</strong><br>Continuous monitoring for upstream MantisBT advisory publication, CVE assignment, and CISA KEV inclusion.<br><a href="#dossier-options">Unlock with Continuous Drift Monitoring: Business Team €79/mo or Enterprise €299/mo</a></td><td role="cell" data-label="Evidence &amp; Admiralty Grade"><span class="dv-locked-label">Locked</span><br>Ongoing posture evidence</td><td role="cell" data-label="CVSS v4 / EPSS / KEV"><span class="dv-locked-label">Locked</span><br>Recurring vulnerability signal review</td><td role="cell" data-label="Exposure"><span class="dv-locked-label">Locked</span><br>Multi-domain tracking</td><td role="cell" data-label="Priority"><span class="dv-locked-label">Locked</span><br>Updated priorities after drift</td><td role="cell" data-label="Defensive Action"><span class="dv-locked-label">Locked</span><br>Automated 24/7 drift alerts and score recovery verification</td></tr></tbody>
+</table>
+</div>
+<div class="ix-grid-2 dv-flush">
+<article class="ix-card dv-locked-card"><h3><span aria-hidden="true">&#128274;</span> Unlocks in the €199 Single Full Incident Dossier PDF</h3><p>Full prioritized remediation playbook, boardroom executive deck, and complete evidence annex.</p></article>
+<article class="ix-card dv-locked-card"><h3><span aria-hidden="true">&#128274;</span> Unlocks in Continuous Drift Monitoring</h3><p><strong>Business Team €79/mo</strong> / <strong>Enterprise €299/mo</strong>: automated 24/7 posture drift alerts, score recovery verification, and multi-domain tracking.</p></article>
+</div>
+<div class="swu-dossier-cta-actions"><a class="swu-btn-primary" href="https://buy.stripe.com/28E28jeza1cEeS68SF1wY02" target="_blank" rel="noopener">Get the Full Incident Dossier — €199</a><a class="swu-btn-secondary" href="#dossier-options">Compare all options</a></div>
+</section>
+
+<section id="professional" class="live-section ix">
+<h2>Key Observations</h2>
+<p>Configuration observations do not establish how an incident occurred. SolWhale Labs does not attribute an incident to an actor without supporting evidence.</p>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Observation</th><th scope="col">Confidence</th><th scope="col">Evidence and classification</th></tr></thead><tbody><tr><td><strong>Suspected zero-day exploitation in MantisBT bug tracker</strong></td><td>High</td><td>Attackers compromised the AlmaLinux bug tracker via an unpatched MantisBT vulnerability that AlmaLinux has reported to upstream maintainers.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td></tr><tr><td><strong>Systematic lateral-movement attempts detected by Anthropic</strong></td><td>High</td><td>Anthropic provided AlmaLinux with forensic detail showing systematic attempts to pivot from the bug tracker server to additional systems; AlmaLinux states no lateral movement succeeded.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td></tr><tr><td><strong>Precautionary password resets across central AlmaLinux SSO</strong></td><td>High</td><td>Every account that ever signed in to the bug tracker had its accounts.almalinux.org password reset, covering credentials used across project infrastructure.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td></tr><tr><td><strong>Strong external web and email hardening on almalinux.org</strong></td><td>High</td><td>Passive checks confirmed DNSSEC, HSTS preload, X-Frame-Options DENY, nosniff, DMARC p=quarantine, and a valid PGP-signed security.txt (security@almalinux.org).<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-2" title="AlmaLinux PGP-signed security.txt">[2]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td></tr></tbody></table></div>
+<details class="ix-details"><summary>Admiralty Code and evidence classes</summary>
+<p><strong>Observed:</strong> SolWhale Labs directly recorded the information from a passive source. <strong>Claimed:</strong> a third party stated it. <strong>Inferred:</strong> an analyst reached a reasoned assessment.</p>
+<p><strong>Source reliability:</strong> A completely reliable; B usually reliable; C fairly reliable; D not usually reliable; E unreliable; F cannot be judged.</p>
+<p><strong>Information credibility:</strong> 1 confirmed by other sources; 2 probably true; 3 possibly true; 4 doubtful; 5 improbable; 6 cannot be judged.</p>
+<p><a href="/reports/methodology/">Read the SolWhale Labs methodology</a></p>
+</details>
+</section>
+
+<section id="threat-intelligence" class="live-section ix">
+<h2>Threat Intelligence Context</h2>
+<p>Linux distribution infrastructure—including bug trackers and identity portals—is a prime supply-chain stepping stone for threat actors seeking package-signing or mirror access.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div>
+<p>Third-party collaboration applications such as MantisBT frequently lag behind core build infrastructure in network segmentation unless strictly isolated.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div>
+<div class="ix-grid-2 dv-flush"><article class="ix-card"><h3>Adversary</h3><p>Unattributed threat actor employing systematic post-exploitation pivoting techniques against Linux infrastructure.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></article><article class="ix-card"><h3>Capability</h3><p>Exploitation of a suspected MantisBT zero-day followed by automated or systematic lateral-movement probing.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></article><article class="ix-card"><h3>Infrastructure</h3><p>External attack infrastructure undisclosed pending MantisBT coordinated disclosure.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability C: fairly reliable; information credibility 3: possibly true">Admiralty C3</span> <span class="ix-tag dv-claimed">Claimed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></article><article class="ix-card"><h3>Victim</h3><p>AlmaLinux bug tracker server and accounts.almalinux.org user base (precautionary password reset).</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></article></div>
+</section>
+
+<section id="posture-score" class="posture-card" aria-labelledby="posture-title">
+<div class="posture-head posture-top">
+<div>
+<p class="posture-eyebrow">Security Trust Score · <a class="ix-inline" href="/reports/methodology/#scoring">Methodology</a></p>
+<h2 id="posture-title"><a class="ix-score-link" href="/reports/methodology/#scoring">SolWhale Score</a></h2>
+<p class="posture-sub">Internet-Facing DNS, Email, TLS &amp; Domain Telemetry</p>
+</div>
+<div class="posture-metric">
+<p class="posture-score"><span class="posture-number posture-num">83</span><span class="posture-den"> / 100</span></p>
+<a class="ix-top-grade" href="/reports/methodology/#scoring">Grade B</a> <span class="posture-band">Strong Hardening</span>
+</div>
+</div>
+<svg class="dv-scorebar" role="img" aria-label="Overall score 83 of 100"><rect width="100%" height="8" fill="#1d1e23"/><rect width="83%" height="8" fill="#e5e5ea"/></svg>
+<div id="trust-profile" class="ix-trust">
+<div class="ix-trust-head"><div><p class="ix-eyebrow">Organisation Trust Profile</p><h3>SolWhale Score <span>83 / 100</span></h3></div><div class="ix-grade" aria-label="Overall security grade B"><span>B</span><small>Grade</small></div></div>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Pillar</th><th scope="col">Score</th></tr></thead><tbody><tr><td>Email &amp; Domain Auth</td><td>20 / 25</td></tr><tr><td>Transport &amp; Web</td><td>23 / 25</td></tr><tr><td>Infrastructure</td><td>18 / 25</td></tr><tr><td>Containment</td><td>22 / 25</td></tr></tbody></table></div>
+<p>The SolWhale Score measures externally observable security posture. It does not measure the severity of the incident, the organisation’s response or the cause of the incident. <a href="/reports/methodology/#scoring">How the score and A–F grades are calculated</a></p>
+</div>
+</section>
+
+<section id="threat-forecast" class="live-section ix">
+<h2>7-Vector Threat Forecast</h2>
+<p>Forward-looking analyst assessments describe possible future risk, not confirmed events. MITRE ATT&amp;CK entries are defensive mappings only.</p>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Vector</th><th scope="col">Risk</th><th scope="col">Confidence</th><th scope="col">Basis</th><th scope="col">Recommended defence</th><th scope="col">MITRE ATT&amp;CK</th></tr></thead><tbody><tr><td>Broader MantisBT Zero-Day Exploitation</td><td><span class="ix-rate ix-critical">Critical</span></td><td>High</td><td>Until MantisBT ships a patch, other internet-facing trackers remain vulnerable to the same exploit.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>Isolate MantisBT instances behind authentication proxies and monitor for shell execution.</td><td>T1190</td></tr><tr><td>Credential Reuse Against Contributor Accounts</td><td><span class="ix-rate ix-high">High</span></td><td>Medium</td><td>If tracker credentials or hashes were accessed, attackers may test them against Git or SSH accounts.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>Enforce hardware MFA on accounts.almalinux.org and rotate reused passwords.</td><td>T1110.004</td></tr><tr><td>Supply-Chain Package Tampering Attempts</td><td><span class="ix-rate ix-high">High</span></td><td>Medium</td><td>Systematic pivoting from the tracker aligns with attempts to reach build or signing hosts.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>Verify strict network segmentation and cryptographic attestation of all RPM build pipelines.</td><td>T1195.002</td></tr><tr><td>Password-Reset Phishing Campaigns</td><td><span class="ix-rate ix-medium">Medium</span></td><td>Medium</td><td>Forced password resets create an opportunity for spoofed reset notices.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td><td>Upgrade DMARC to p=reject with RUA and direct users only to accounts.almalinux.org.</td><td>T1566.002</td></tr><tr><td>Automated N-Day Scanning Post-Patch</td><td><span class="ix-rate ix-medium">Medium</span></td><td>High</td><td>Once MantisBT releases a fix, rapid exploit reverse-engineering will drive mass scanning.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>Patch within 24 hours of upstream release and verify WAF virtual patching.</td><td>T1595.002</td></tr><tr><td>Exposure of Embargoed Bug Reports</td><td><span class="ix-rate ix-medium">Medium</span></td><td>Medium</td><td>AlmaLinux has not yet confirmed whether tracker database records were viewed or copied.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 3: possibly true">Admiralty B3</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>Review sensitive embargoed bug reports for potential disclosure impact.</td><td>T1213</td></tr><tr><td>Certificate Issuance Drift</td><td><span class="ix-rate ix-low">Low</span></td><td>Low</td><td>almalinux.org lacks CAA records constraining certificate authorities.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td><td>Publish CAA records aligned with Google Trust Services / Cloudflare.</td><td>T1588.004</td></tr></tbody></table></div>
+</section>
+
+<section id="defensive-path" class="live-section ix">
+<h2>Defensive Attack Path Diagram</h2>
+<figure class="ix-figure"><div class="dv-desktop"><svg class="ix-diagram" role="img" aria-labelledby="ix-diagram-title ix-diagram-desc" viewBox="0 0 960 381"><title id="ix-diagram-title">Defensive hardening diagram for AlmaLinux</title><desc id="ix-diagram-desc">Signals, associated risks and defensive controls.</desc><g class="ix-svg-label"><text text-anchor="middle" x="143" y="26">REPORTED FACT / OBSERVED GAP</text><text text-anchor="middle" x="471" y="26">RISK AREA</text><text text-anchor="middle" x="808" y="26">DEFENSIVE CONTROL</text></g><g><rect x="8" y="48" width="270" height="81" rx="12" fill="#15161c" stroke="#343640"/><text text-anchor="middle" x="143" y="84.0">Exploitation of suspected zero-day</text><text text-anchor="middle" x="143" y="103.0">flaw in MantisBT web application</text><rect x="336" y="48" width="270" height="81" rx="12" fill="#15161c" stroke="#343640"/><text text-anchor="middle" x="471" y="84.0">Code execution on the AlmaLinux</text><text text-anchor="middle" x="471" y="103.0">bug tracker host</text><rect x="664" y="48" width="288" height="81" rx="12" fill="#12201b" stroke="#2d5a48"/><text text-anchor="middle" x="808" y="74.5">Isolate bug tracker host, apply</text><text text-anchor="middle" x="808" y="93.5">WAF rules, and coordinate upstream</text><text text-anchor="middle" x="808" y="112.5">MantisBT patch</text><path d="M286 88.5h42m-7 -6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/><path d="M614 88.5h42m-7 -6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/></g><g><rect x="8" y="159" width="270" height="81" rx="12" fill="#15161c" stroke="#343640"/><text text-anchor="middle" x="143" y="185.5">Systematic lateral-movement</text><text text-anchor="middle" x="143" y="204.5">attempts detected via Anthropic</text><text text-anchor="middle" x="143" y="223.5">telemetry</text><rect x="336" y="159" width="270" height="81" rx="12" fill="#15161c" stroke="#343640"/><text text-anchor="middle" x="471" y="185.5">Potential pivot toward central</text><text text-anchor="middle" x="471" y="204.5">identity or package-build</text><text text-anchor="middle" x="471" y="223.5">infrastructure</text><rect x="664" y="159" width="288" height="81" rx="12" fill="#12201b" stroke="#2d5a48"/><text text-anchor="middle" x="808" y="185.5">Block external access to four</text><text text-anchor="middle" x="808" y="204.5">systems, segment tracker VLAN, and</text><text text-anchor="middle" x="808" y="223.5">review host telemetry</text><path d="M286 199.5h42m-7 -6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/><path d="M614 199.5h42m-7 -6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/></g><g><rect x="8" y="270" width="270" height="81" rx="12" fill="#15161c" stroke="#343640"/><text text-anchor="middle" x="143" y="306.0">Shared accounts.almalinux.org</text><text text-anchor="middle" x="143" y="325.0">identity across project services</text><rect x="336" y="270" width="270" height="81" rx="12" fill="#15161c" stroke="#343640"/><text text-anchor="middle" x="471" y="296.5">Credential reuse or account</text><text text-anchor="middle" x="471" y="315.5">takeover if tracker session/auth</text><text text-anchor="middle" x="471" y="334.5">material was exposed</text><rect x="664" y="270" width="288" height="81" rx="12" fill="#12201b" stroke="#2d5a48"/><text text-anchor="middle" x="808" y="296.5">Forced password reset for all</text><text text-anchor="middle" x="808" y="315.5">historical tracker users and</text><text text-anchor="middle" x="808" y="334.5">mandatory MFA</text><path d="M286 310.5h42m-7 -6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/><path d="M614 310.5h42m-7 -6 7 6-7 6" fill="none" stroke="#777985" stroke-width="1.5"/></g></svg><ul class="ix-small"><li>Exploitation of suspected zero-day flaw in MantisBT web application <span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></li><li>Systematic lateral-movement attempts detected via Anthropic telemetry <span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></li><li>Shared accounts.almalinux.org identity across project services <span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></li></ul></div><ol class="ix-diagram-mobile"><li><span>Exploitation of suspected zero-day flaw in MantisBT web application</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Code execution on the AlmaLinux bug tracker host</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Isolate bug tracker host, apply WAF rules, and coordinate upstream MantisBT patch</strong><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li><li><span>Systematic lateral-movement attempts detected via Anthropic telemetry</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Potential pivot toward central identity or package-build infrastructure</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Block external access to four systems, segment tracker VLAN, and review host telemetry</strong><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li><li><span>Shared accounts.almalinux.org identity across project services</span><span class="ix-arrow" aria-hidden="true">↓</span><span>Credential reuse or account takeover if tracker session/auth material was exposed</span><span class="ix-arrow" aria-hidden="true">↓</span><strong>Forced password reset for all historical tracker users and mandatory MFA</strong><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li></ol>
+<figcaption>Defensive containment path from MantisBT exploitation to central identity protection.</figcaption></figure>
+</section>
+
+<section id="proof-captures" class="live-section ix">
+<h2>Evidence Panels</h2>
+<div class="dv-stack"><article class="ix-evidence dv-evidence" id="evidence-E1"><div class="ix-evidence-title">Evidence Panel · E1 · AlmaLinux security update &amp; The Hacker News reporting</div><p>AlmaLinux confirmed bug tracker breach via MantisBT flaw, Anthropic notification, temporary isolation of four systems, and central password resets.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div><dl><div><dt>Collected</dt><dd><time datetime="2027-01-02T13:46:00Z">2 Jan 2027, 15:46 EET (13:46 UTC, 2 Jan 2027)</time></dd></div><div><dt>Source</dt><dd><a href="https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html" rel="noopener noreferrer">The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software</a></dd></div><div><dt>Method</dt><dd>Corroborated security reporting</dd></div></dl><details class="vp-raw"><summary>View evidence excerpt</summary><pre>Their analysis included significant detail of a systematic attempt to compromise more systems from that server.</pre></details></article>
+<article class="ix-evidence dv-evidence" id="evidence-E2"><div class="ix-evidence-title">Evidence Panel · E2 · Passive DNS &amp; email authentication records for almalinux.org</div><p>Cloudflare authoritative NS, DNSSEC DS record enabled, Google Workspace MX, SPF -all (ip4:136.243.31.171, sendgrid.net, _spf.google.com, relay.mailchannels.net), DKIM google/s1/s2, DMARC p=quarantine, no CAA.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div><dl><div><dt>Collected</dt><dd><time datetime="2027-01-02T13:48:00Z">2 Jan 2027, 15:48 EET (13:48 UTC, 2 Jan 2027)</time></dd></div><div><dt>Source</dt><dd><a href="https://solwhalelabs.com/reports/methodology/" rel="noopener noreferrer">SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org</a></dd></div><div><dt>Method</dt><dd>Passive DNS-over-HTTPS resolution</dd></div></dl><details class="vp-raw"><summary>View evidence excerpt</summary><pre>v=DMARC1; p=quarantine;</pre></details></article>
+<article class="ix-evidence dv-evidence" id="evidence-E3"><div class="ix-evidence-title">Evidence Panel · E3 · Passive TLS, HTTP headers, and PGP-signed security.txt on almalinux.org</div><p>HTTP/2 200 via Cloudflare, Google Trust Services WE6 cert, HSTS max-age=31536000; includeSubDomains; preload, X-Frame-Options DENY, X-Content-Type-Options nosniff, PGP-signed security.txt listing security@almalinux.org.</p><div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-2" title="AlmaLinux PGP-signed security.txt">[2]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div><dl><div><dt>Collected</dt><dd><time datetime="2027-01-02T13:48:00Z">2 Jan 2027, 15:48 EET (13:48 UTC, 2 Jan 2027)</time></dd></div><div><dt>Source</dt><dd><a href="https://almalinux.org/.well-known/security.txt" rel="noopener noreferrer">AlmaLinux PGP-signed security.txt</a> <a href="https://solwhalelabs.com/reports/methodology/" rel="noopener noreferrer">SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org</a></dd></div><div><dt>Method</dt><dd>Standard passive TLS handshake and HTTPS HEAD/GET</dd></div></dl><details class="vp-raw"><summary>View evidence excerpt</summary><pre>Contact: security@almalinux.org | Expires: 2030-03-21T15:42:25.000Z</pre></details></article></div>
+</section>
+
+<section id="timeline" class="live-section ix">
+<h2>Incident Timeline</h2>
+<ol class="ix-timeline"><li><strong><time datetime="2027-01-01T12:00:00Z">1 Jan 2027, 14:00 EET (12:00 UTC, 1 Jan 2027)</time></strong>Anthropic alerts the AlmaLinux security team with evidence of bug tracker compromise and systematic lateral-movement attempts.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li><li><strong><time datetime="2027-01-01T18:00:00Z">1 Jan 2027, 20:00 EET (18:00 UTC, 1 Jan 2027)</time></strong>AlmaLinux blocks external access to four systems, resets accounts.almalinux.org passwords for all tracker users, and confidentially reports the suspected zero-day to MantisBT.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li><li><strong><time datetime="2027-01-02T12:00:00Z">2 Jan 2027, 14:00 EET (12:00 UTC, 2 Jan 2027)</time></strong>The Hacker News reports the confirmed breach and coordinated disclosure status.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></li><li><strong><time datetime="2027-01-02T13:48:00Z">2 Jan 2027, 15:48 EET (13:48 UTC, 2 Jan 2027)</time></strong>SolWhale Labs passive telemetry records baseline DNS, TLS, HSTS preload, and PGP-signed security.txt for almalinux.org.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-2" title="AlmaLinux PGP-signed security.txt">[2]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></li></ol>
+</section>
+
+<section id="third-party-exposure" class="live-section ix">
+<h2>Exposure History &amp; Cloud/SaaS Attribution</h2>
+<h3>Cloud and SaaS attribution</h3>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Provider</th><th scope="col">Service association</th><th scope="col">Basis</th></tr></thead><tbody><tr><td>Cloudflare</td><td>Authoritative DNS &amp; Edge Proxy</td><td>NS records (chan/arvind.ns.cloudflare.com), Cloudflare A/AAAA IPs, and server header.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td></tr><tr><td>Google Workspace</td><td>Corporate &amp; Project Email</td><td>MX records (aspmx.l.google.com), SPF _spf.google.com, and google DKIM selector.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td></tr><tr><td>SendGrid &amp; MailChannels</td><td>Transactional Email Relay</td><td>SPF includes sendgrid.net and relay.mailchannels.net plus DKIM selectors s1/s2.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td></tr></tbody></table></div>
+<h3>Exposure history</h3>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Date</th><th scope="col">Exposure event</th></tr></thead><tbody><tr><td><time datetime="2027-01-02T13:48:00Z">2 Jan 2027, 15:48 EET (13:48 UTC, 2 Jan 2027)</time></td><td>Baseline passive snapshot recorded: Cloudflare edge, DNSSEC enabled, HSTS preload, DMARC p=quarantine, PGP-signed security.txt.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-2" title="AlmaLinux PGP-signed security.txt">[2]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td></tr></tbody></table></div>
+<p class="ix-small">First baseline passive snapshot for almalinux.org; subsequent checks will track MantisBT patch confirmation and DMARC/CAA updates.</p>
+</section>
+
+<section id="standards-risk" class="live-section ix">
+<h2>Risk Modelling &amp; Competing Hypotheses</h2>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Scenario and basis</th><th scope="col">Likelihood</th><th scope="col">Impact</th><th scope="col">Overall risk</th><th scope="col">MITRE ATT&amp;CK</th><th scope="col">Defensive control</th></tr></thead><tbody><tr><td>Widespread exploitation of MantisBT zero-day across third-party organisations<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-rate ix-high">High</span></td><td>T1190</td><td>Restrict MantisBT access and deploy upstream patch immediately upon release.</td></tr><tr><td>Residual credential abuse against contributor accounts<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td><td><span class="ix-rate ix-medium">Medium</span></td><td><span class="ix-rate ix-high">High</span></td><td><span class="ix-rate ix-high">High</span></td><td>T1078</td><td>Enforce password resets and hardware-backed MFA across accounts.almalinux.org.</td></tr></tbody></table></div>
+<h3>Analysis of Competing Hypotheses</h3>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Hypothesis</th><th scope="col">Supporting information</th><th scope="col">Contradicting information or gaps</th><th scope="col">Confidence</th></tr></thead><tbody><tr><td>Containment succeeded before attackers reached AlmaLinux package-signing or build systems.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 2: probably true">Admiralty B2</span> <span class="ix-tag dv-claimed">Claimed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>AlmaLinux stated no tracker accounts showed compromise and attackers did not appear to move beyond the tracker server.</td><td>Full forensic review of the four isolated systems and potential data access on the tracker remains ongoing.</td><td>Medium</td></tr><tr><td>The same threat actor may have targeted other MantisBT deployments using the same unpatched flaw.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability B: usually reliable; information credibility 3: possibly true">Admiralty B3</span> <span class="ix-tag dv-inferred">Inferred</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>Anthropic&#x27;s external detection of systematic pivoting suggests repeatable tooling rather than a one-off misconfiguration.</td><td>No additional MantisBT victims have been formally confirmed yet.</td><td>Medium</td></tr></tbody></table></div>
+<p>AlmaLinux demonstrates strong baseline web and DNS hardening (83/100, Grade B) and decisive containment; the primary industry-wide urgency is the unpatched suspected MantisBT zero-day.</p>
+</section>
+
+<section id="score-history" class="live-section ix">
+<h2>Remediation Progress / Continuous Monitoring Change Log</h2>
+<h3>Remediation progress</h3>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Action</th><th scope="col">Owner</th><th scope="col">Status</th><th scope="col">Updated</th></tr></thead><tbody><tr><td>Block external access to four systems including the bug tracker server<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>AlmaLinux Infrastructure</td><td>Completed</td><td><time datetime="2027-01-01T18:00:00Z">1 Jan 2027, 20:00 EET (18:00 UTC, 1 Jan 2027)</time></td></tr><tr><td>Reset accounts.almalinux.org passwords for all bug tracker users<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>AlmaLinux Security</td><td>Completed</td><td><time datetime="2027-01-01T18:00:00Z">1 Jan 2027, 20:00 EET (18:00 UTC, 1 Jan 2027)</time></td></tr><tr><td>Coordinate upstream patch with MantisBT maintainers<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a></span></div></td><td>AlmaLinux &amp; MantisBT</td><td>In progress</td><td><time datetime="2027-01-02T13:52:00Z">2 Jan 2027, 15:52 EET (13:52 UTC, 2 Jan 2027)</time></td></tr></tbody></table></div>
+<h3>Continuous Monitoring Change Log</h3>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Time</th><th scope="col">Item</th><th scope="col">Previous</th><th scope="col">Current</th><th scope="col">Significance</th></tr></thead><tbody><tr><td><time datetime="2027-01-02T13:52:00Z">2 Jan 2027, 15:52 EET (13:52 UTC, 2 Jan 2027)</time></td><td>Initial v2 dossier published</td><td>Not tracked</td><td>SolWhale Score 83/100 (Grade B) · Coordinated patch pending</td><td>Captures confirmed MantisBT zero-day breach and strong baseline posture of almalinux.org.<div class="dv-badges"><span class="ix-tag dv-admiralty" title="Source reliability A: completely reliable; information credibility 1: confirmed by other sources">Admiralty A1</span> <span class="ix-tag ix-direct">Observed</span> <span><a href="#source-1" title="The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software">[1]</a> <a href="#source-2" title="AlmaLinux PGP-signed security.txt">[2]</a> <a href="#source-3" title="SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org">[3]</a></span></div></td></tr></tbody></table></div>
+<p class="ix-small">No projected score is presented as a measured result.</p>
+</section>
+
+<section id="enterprise-monitoring" class="live-section ix">
+<h2>Enterprise Monitoring Signals</h2>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Monitoring signal</th><th scope="col">What to look for</th><th scope="col">Suggested owner</th></tr></thead><tbody><tr><td>Upstream MantisBT advisory and CVE assignment</td><td>Official patch release, affected version range, and CISA KEV listing</td><td>SolWhale Investigations</td></tr><tr><td>DMARC and CAA posture on almalinux.org</td><td>Upgrade from p=quarantine to p=reject and CAA publication</td><td>SolWhale Investigations</td></tr></tbody></table></div>
+</section>
+
+<section id="benchmarking" class="live-section ix">
+<h2>Peer Benchmarking</h2>
+<div class="live-table-wrap"><table class="live-table"><thead><tr><th scope="col">Organisation</th><th scope="col">Sector</th><th scope="col">Score</th><th scope="col">Grade</th><th scope="col">Comparison notes</th></tr></thead><tbody><tr><td>AlmaLinux</td><td>Enterprise Software &amp; Linux</td><td>83</td><td>B</td><td>This dossier.</td></tr><tr><td><a href="/reports/apache-software-foundation-2026-12-30/">Apache Software Foundation</a></td><td>Enterprise Software &amp; Linux</td><td>84</td><td>B</td><td>Peer open-ecosystem software foundation tracked under SolWhale methodology.</td></tr><tr><td><a href="/reports/zerotier-2027-01-01/">ZeroTier</a></td><td>Enterprise Software &amp; Linux</td><td>78</td><td>C</td><td>Peer infrastructure software vendor investigating suspected zero-day compromise.</td></tr></tbody></table></div>
+<p>Peer scores reflect passive external posture only and do not evaluate build-pipeline isolation.</p>
+</section>
+
+<section class="swu-dossier-cta dv-cta" id="dossier-options" aria-labelledby="dossier-upgrade-h">
+<span class="swu-dossier-cta-kicker">SolWhale Intelligence</span>
+<h2 id="dossier-upgrade-h">Choose How to Defend and Monitor</h2>
+<p class="swu-dossier-cta-sub">Start with a passive baseline check, get the complete dossier for this investigation, or track changes over time.</p>
+<div class="ix-grid-3 dv-tiers">
+<article class="ix-card dv-tier">
+<p class="ix-eyebrow">Tier 1</p>
+<h3>Passive Baseline Check</h3>
+<p class="dv-price">€0 <small>no payment required</small></p>
+<p>Check the openly observable DNS, email and website security configuration of a domain, or browse the SolWhale Labs tools.</p>
+<div class="dv-tier-actions"><a class="swu-btn-secondary" href="/website-scanner/">Run Passive Baseline Check</a><a class="dv-link" href="/tools/">Browse all tools</a></div>
+</article>
+<article class="ix-card dv-tier dv-featured">
+<p class="ix-eyebrow">Tier 2</p>
+<h3>Single Full Incident Dossier</h3>
+<p class="dv-price">€199 <small>one-time</small></p>
+<ul><li>Full prioritized remediation playbook</li><li>Boardroom executive deck</li><li>Complete evidence annex</li><li>Delivered as a PDF</li></ul>
+<div class="dv-tier-actions"><a class="swu-btn-primary" href="https://buy.stripe.com/28E28jeza1cEeS68SF1wY02" target="_blank" rel="noopener">Buy Full Dossier — €199</a></div>
+</article>
+<article class="ix-card dv-tier">
+<p class="ix-eyebrow">Tier 3</p>
+<h3>Continuous Drift Monitoring</h3>
+<p>Automated 24/7 posture drift alerts, score recovery verification, and multi-domain tracking.</p>
+<div class="dv-subtier"><h4>Business Team — €79/mo</h4><p>Up to 5 monitored primary domains, with daily automated passive checks.</p><a class="swu-btn-primary" href="https://buy.stripe.com/aFaeV5ezag7y4ds7OB1wY0J" target="_blank" rel="noopener">Subscribe to Team — €79/mo</a></div>
+<div class="dv-subtier"><h4>Enterprise — €299/mo</h4><p>Up to 25 monitored primary domains, with hourly automated passive re-checks.</p><a class="swu-btn-primary" href="https://buy.stripe.com/cNi14f4YAaNe25k2uh1wY0I" target="_blank" rel="noopener">Enterprise — €299/mo</a></div>
+</article>
+</div>
+<div class="swu-dossier-cta-meta"><a href="/business/">Compare Business plans →</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></div>
+<p class="ix-small">All tiers use lawful passive methods only: no active scanning, no exploitation, and no access to restricted systems.</p>
+</section>
+
+<section id="sources" class="live-section ix">
+<h2>Sources &amp; Methodology</h2>
+<ol><li id="source-1"><a href="https://thehackernews.com/2027/01/hackers-breach-almalinux-bug-tracker.html" rel="noopener noreferrer">The Hacker News — Hackers Breach AlmaLinux Bug Tracker via Suspected Zero-Day in MantisBT Software</a><br>Retrieved: <time datetime="2027-01-02T13:46:00Z">2 Jan 2027, 15:46 EET (13:46 UTC, 2 Jan 2027)</time></li><li id="source-2"><a href="https://almalinux.org/.well-known/security.txt" rel="noopener noreferrer">AlmaLinux PGP-signed security.txt</a><br>Retrieved: <time datetime="2027-01-02T13:47:00Z">2 Jan 2027, 15:47 EET (13:47 UTC, 2 Jan 2027)</time></li><li id="source-3"><a href="https://solwhalelabs.com/reports/methodology/" rel="noopener noreferrer">SolWhale Labs passive DNS, TLS, and HTTP header observations for almalinux.org</a><br>Retrieved: <time datetime="2027-01-02T13:48:00Z">2 Jan 2027, 15:48 EET (13:48 UTC, 2 Jan 2027)</time></li></ol>
+<p><a href="/reports/methodology/">SolWhale Labs methodology</a></p>
+</section>
+
+<section id="legal-compliance" class="live-section ix">
+<h2>Legal &amp; Compliance</h2>
+<p>This dossier is based only on openly observable telemetry and attributed reporting. SolWhale Labs carried out no active scanning or probing, no port or vulnerability scanning, no brute force, no authentication bypass, no exploitation and no collection of customer, user or employee records.</p>
+<ul>
+<li>UK Computer Misuse Act 1990: we did not access or attempt to access any computer or data without authorisation, and we did not impair any system.</li>
+<li>US Computer Fraud and Abuse Act (CFAA): we did not bypass authentication or access controls, and we did not access any AlmaLinux account, customer or employee data, business system, website administration or other restricted system.</li>
+<li>EU NIS2 Directive: this notice is referenced as a benchmark for responsible disclosure and is not intended to interfere with AlmaLinux’s incident response, with law enforcement, or with any regulatory notification.</li>
+<li>GDPR: with regard to the EU and UK GDPR, we collected and publish no customer, user or employee records, no personal data, no tokens or credentials, and no leaked data. This dossier makes no observation about AlmaLinux’s compliance.</li>
+</ul>
+<p>The configuration observations do not establish the cause of the reported incident. This dossier is informational and is not legal advice. Sensitive hostnames and exploitation details are withheld during an ongoing investigation.</p>
+<h3>Right of reply</h3>
+<p>SolWhale Labs has prepared a factual, non-commercial right-of-reply notice for the AlmaLinux Security Team via its PGP-signed security.txt contact (security@almalinux.org). Any corrections or patch updates supplied will be recorded verbatim.</p>
+<p>AlmaLinux is invited to send official statements, corrections, redaction requests or additional context to <a href="mailto:hello@solwhalelabs.com">hello@solwhalelabs.com</a>. SolWhale Labs provides immediate notice and will update this dossier rapidly when supported corrections arrive, including responses received within 24–48 hours or later.</p>
+</section>
+
+<section id="update-log" class="live-section ix">
+<h2>Live Update Log</h2>
+<ul><li><time datetime="2027-01-02T13:52:00Z">2 Jan 2027, 15:52 EET (13:52 UTC, 2 Jan 2027)</time> · Initial live dossier published following AlmaLinux&#x27;s confirmation of its bug tracker compromise and central account password resets.</li></ul>
+</section>
+
+<section id="related-investigations" class="live-section ix" aria-labelledby="related-investigations-title"><h2 id="related-investigations-title">Related investigations and security tools</h2>
+<div class="ix-grid-3"><article class="ix-card"><h3><a href="/reports/methodology/">SolWhale Investigations Methodology</a></h3></article><article class="ix-card"><h3><a href="/reports/">All Live Cyberattack Dossiers</a></h3></article></div>
+</section>
+
+</main>
+<!-- swl:footer:start -->
+<footer class="swu-footer">
+  <div class="swu-footer-inner">
+    <nav class="swu-footer-links" aria-label="Footer navigation"><a href="/reports/">Reports</a><a href="/personal/">Personal</a><a href="/business/">Business</a><a href="/tools/">Tools</a><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/account/">Account</a><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/refunds/">Refunds</a></nav>
+    <p class="swu-footer-copy">&copy; 2026 SolWhale Labs.</p>
+  </div>
+</footer>
+<!-- swl:footer:end -->
+<script src="/assets/reports-enterprise.js?v=1" defer></script>
+<script src="/assets/sw-register.js?v=1" defer></script>
+<script src="/assets/reports-intelligence.js?v=20261228a" defer></script>
+<script src="/assets/reports-pricing.js?v=20261228eur1" defer></script>
+</body>
+</html>

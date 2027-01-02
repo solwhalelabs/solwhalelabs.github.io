@@ -1,5 +1,85 @@
 [
   {
+    "id": "alby-2027-01-02",
+    "org": "Alby",
+    "city": "Berlin",
+    "country": "Germany",
+    "lat": 52.52,
+    "lon": 13.405,
+    "score": 66,
+    "grade": "D",
+    "status": "Open · Active containment",
+    "updated": "2027-01-02T15:52:00+02:00",
+    "url": "/reports/alby-2027-01-02/",
+    "summary": "Alby confirmed attackers breached Alby Cloud systems and drained customer bitcoin wallets (~3.23 BTC across 449 transactions), shutting down services and urging linked self-hosted Alby Hub operators to power down. — Cloudflare edge; DNSSEC enabled; DMARC p=none; no CAA.",
+    "domain": "getalby.com",
+    "domains": [
+      "getalby.com"
+    ],
+    "sector": "Cryptocurrency & Financial Services",
+    "keywords": "Alby Alby Hub Alby Cloud Bitcoin Lightning Nostr Wallet Connect getalby.com cryptocurrency theft wallet breach confirmed attackers breached systems and drained customer wallets (~3.23 BTC across 449 transactions), shutting down services urging linked self-hosted operators to power down."
+  },
+  {
+    "id": "almalinux-2027-01-02",
+    "org": "AlmaLinux",
+    "city": "Fort Myers",
+    "country": "United States",
+    "lat": 26.6406,
+    "lon": -81.8723,
+    "score": 83,
+    "grade": "B",
+    "status": "Open · Coordinated patch pending",
+    "updated": "2027-01-02T15:52:00+02:00",
+    "url": "/reports/almalinux-2027-01-02/",
+    "summary": "AlmaLinux confirmed its bug tracker was breached via a suspected MantisBT zero-day after Anthropic detected systematic lateral-movement attempts, prompting isolation of four systems and central password resets. — Cloudflare edge; DNSSEC enabled; HSTS preload; DMARC p=quarantine.",
+    "domain": "almalinux.org",
+    "domains": [
+      "almalinux.org"
+    ],
+    "sector": "Enterprise Software & Linux",
+    "keywords": "AlmaLinux MantisBT zero-day bug tracker breach accounts.almalinux.org almalinux.org Linux supply chain confirmed its was breached via a suspected after Anthropic detected systematic lateral-movement attempts, prompting isolation of four systems and central password resets."
+  },
+  {
+    "id": "brunello-cucinelli-2027-01-02",
+    "org": "Brunello Cucinelli",
+    "city": "Solomeo",
+    "country": "Italy",
+    "lat": 43.0772,
+    "lon": 12.2756,
+    "score": 63,
+    "grade": "D",
+    "status": "Open · Extortion investigation",
+    "updated": "2027-01-02T15:52:00+02:00",
+    "url": "/reports/brunello-cucinelli-2027-01-02/",
+    "summary": "Italian luxury house Brunello Cucinelli confirmed corporate data theft and a 30 December ransom demand likely involving customer and employee personal data, following an earlier 16 December investor-relations breach. — Akamai edge; Proofpoint MX; DMARC p=none; no DNSSEC or CAA.",
+    "domain": "brunellocucinelli.com",
+    "domains": [
+      "brunellocucinelli.com"
+    ],
+    "sector": "Retail & Luxury Goods",
+    "keywords": "Brunello Cucinelli brunellocucinelli.com data theft ransom demand Italian luxury extortion GDPR house confirmed corporate and a 30 December likely involving customer employee personal data, following an earlier 16 investor-relations breach."
+  },
+  {
+    "id": "oscar-health-2027-01-02",
+    "org": "Oscar Health",
+    "city": "New York",
+    "country": "United States",
+    "lat": 40.7259,
+    "lon": -74.0063,
+    "score": 77,
+    "grade": "C",
+    "status": "Open · Regulatory notification",
+    "updated": "2027-01-02T15:52:00+02:00",
+    "url": "/reports/oscar-health-2027-01-02/",
+    "summary": "Oscar Health disclosed three unauthorised-access portal breaches affecting 8,103,237 individuals (1,584,789 Texans), exposing clinical diagnoses, claims, and SSNs across compromised employee, provider, broker, and member accounts. — AWS Route 53; DMARC p=reject; active WAF; no DNSSEC or CAA.",
+    "domain": "hioscar.com",
+    "domains": [
+      "hioscar.com"
+    ],
+    "sector": "Healthcare & Insurance",
+    "keywords": "Oscar Health hioscar.com healthcare data breach HIPAA Texas Attorney General 8.1 million credential compromise disclosed three unauthorised-access portal breaches affecting 8,103,237 individuals (1,584,789 Texans), exposing clinical diagnoses, claims, and SSNs across employee, provider, broker, member portals."
+  },
+  {
     "id": "foxit-2027-01-01",
     "org": "Foxit",
     "city": "Fremont",
