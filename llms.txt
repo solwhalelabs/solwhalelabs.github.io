@@ -12,6 +12,7 @@ SolWhale Labs uses passive, read-only observation of externally accessible infor
 - [SolWhale Business](https://solwhalelabs.com/business/): authenticated Business Workspace and continuous passive attack surface monitoring.
 - [SolWhale Personal](https://solwhalelabs.com/personal/): personal security membership for SolWhale Android, SolWhale Browser and personal web checks.
 - [Security tools](https://solwhalelabs.com/tools/): instant passive checks for personal devices and business domains.
+- [Security guides](https://solwhalelabs.com/guides/): plain-English guides to HTTP security headers, SPF and DMARC email spoofing fixes, and offline Android and iPhone spyware checks.
 - [About](https://solwhalelabs.com/about/): about SolWhale Labs.
 - [Contact](https://solwhalelabs.com/contact/): customer support, business, legal, press, partnerships and corrections.
 
@@ -56,6 +57,11 @@ All tools are part of the authenticated Business Workspace at https://solwhalela
 
 ## Web tools
 
+- [Link & QR Check](https://solwhalelabs.com/link-check/): inspect suspicious URLs, redirects and QR destinations before opening them.
+- [Spyware Check](https://solwhalelabs.com/spyware-check/): review Android and iOS device indicators locally without uploading personal data.
+- [Wi-Fi & Router Check](https://solwhalelabs.com/wifi-check/): assess home network exposure, DNS posture and router hardening priorities.
+- [Device Check](https://solwhalelabs.com/device-check/): check browser headers, WebRTC leakage and local device security signals.
+- [Leak & Exposure Check](https://solwhalelabs.com/leak-check/): check for exposed configuration endpoints, keys and misconfigured web files.
 - [Website Scanner](https://solwhalelabs.com/website-scanner/): passive website checks for HTTPS, security headers, SPF and DMARC, plus AI and MCP endpoint exposure.
 - [Attack Surface](https://solwhalelabs.com/attack-surface/): passive Certificate Transparency subdomain discovery, staging and admin hostname highlights, HTTPS and header gaps, and AI and MCP endpoint exposure.
 - [Email Check](https://solwhalelabs.com/email-check/): SPF, DKIM, DMARC and MTA-STS checks.
@@ -67,6 +73,12 @@ All tools are part of the authenticated Business Workspace at https://solwhalela
 - [Store Hack Check](https://solwhalelabs.com/store-check/): passive check for WordPress, WooCommerce and Shopify stores.
 - [Crypto Wallet Drainer Check](https://solwhalelabs.com/wallet-check/): read-only check of a Solana, Ethereum or Base wallet address for drainer signs.
 - [Poisoned Package Check](https://solwhalelabs.com/package-check/): typosquatted dependencies, hidden install scripts and hijacked npm packages.
+
+## Guides
+
+- [Website Security Headers Check & Fix Guide](https://solwhalelabs.com/guides/website-security-headers-check/): how to check and fix HTTP security headers.
+- [Fix DMARC and SPF Email Spoofing](https://solwhalelabs.com/guides/fix-dmarc-spf-email-spoofing/): how to stop email spoofing with SPF and DMARC.
+- [Offline Android & iPhone Spyware Check Guide](https://solwhalelabs.com/guides/android-spyware-check-offline/): how to check a phone for spyware without uploading personal data.
 
 ## Optional
 
