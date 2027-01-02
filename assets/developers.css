@@ -39,3 +39,28 @@
   .dev-grid-3, .dev-ep-grid { grid-template-columns: 1fr; }
   .dev-hero { padding: 22px; }
 }
+
+/* Developer Sandbox tier */
+.dev-tiers { align-items: stretch; }
+.dev-tier { display: flex; flex-direction: column; gap: 10px; }
+.dev-tier-sandbox { border-color: rgba(34,211,238,0.45); background: linear-gradient(180deg, rgba(34,211,238,0.10), rgba(11,16,28,0.88)); }
+.dev-tier-price { font-size: 28px; font-weight: 700; color: #F8FAFC !important; margin: 0; }
+.dev-tier ul { margin: 0; padding-left: 18px; }
+.dev-tier li { margin: 3px 0; }
+.dev-tier-label { font-size: 12px !important; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #94A3B8 !important; margin: 4px 0 0; }
+.dev-tier .swu-btn-primary, .dev-tier .swu-btn-secondary { margin-top: auto; align-self: flex-start; }
+.dev-tier code { font-size: 12.5px; }
+.dev-sandbox-panel { display: flex; flex-direction: column; gap: 12px; }
+.dev-sandbox-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.dev-sandbox-label { font-size: 13px; color: #CBD5E1; }
+.dev-sandbox-form input { flex: 1 1 220px; min-width: 0; background: #05070B; color: #F8FAFC; border: 1px solid rgba(148,163,184,0.28); border-radius: 10px; padding: 9px 12px; font: inherit; font-size: 14px; }
+.dev-sandbox-form input:focus { outline: 2px solid rgba(34,211,238,0.6); outline-offset: 1px; }
+.dev-sandbox-meta { color: #22D3EE !important; font-weight: 600; }
+.dev-sandbox-once { background: #05070B; border: 1px solid rgba(34,211,238,0.35); border-radius: 12px; padding: 14px; }
+.dev-sandbox-once code { display: block; word-break: break-all; color: #22D3EE; margin: 6px 0 10px; font-size: 13px; }
+.dev-sandbox-once-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.dev-sandbox-msg { min-height: 1.2em; margin: 0; }
+.dev-sandbox-msg.is-err { color: #FDA4AF !important; }
+.dev-sandbox-key { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(148,163,184,0.16); padding-top: 10px; }
+.dev-sandbox-key code { color: #E2E8F0; }
+#sandbox-key { scroll-margin-top: 90px; }

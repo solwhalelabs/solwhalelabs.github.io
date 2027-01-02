@@ -27,7 +27,7 @@
     });
   }
   warmApiConnection();
-  var CSS_HREF = "/assets/andreas-widget.css?v=20270101v2b";
+  var CSS_HREF = "/assets/andreas-widget.css?v=20270102sb1";
   var POSES = {
     "thumbs-up": { webp: "/assets/mascot/andreas-thumbs-up.webp?v=20270101a2", jpg: "/assets/mascot/andreas-thumbs-up.jpg?v=20270101a2" },
     "scanning": { webp: "/assets/mascot/andreas-scanning.webp", jpg: "/assets/mascot/andreas-scanning.jpg" },
@@ -350,14 +350,14 @@
     titleWrap.className = "swl-andreas-title-wrap";
     var titleEl = document.createElement("p");
     titleEl.className = "swl-andreas-title";
-    titleEl.textContent = "Andreas · SolWhale Assistant";
+    titleEl.textContent = "Andreas";
     var subEl = document.createElement("p");
     subEl.className = "swl-andreas-subtitle";
     var dot = document.createElement("span");
     dot.className = "swl-andreas-dot";
     dot.setAttribute("aria-hidden", "true");
     var tierText = document.createElement("span");
-    tierText.textContent = "Andreas v1 Essentials";
+    tierText.textContent = "AI Cyber Intelligence · Online";
     subEl.appendChild(dot);
     subEl.appendChild(tierText);
     titleWrap.appendChild(titleEl);
@@ -390,7 +390,7 @@
     var input = document.createElement("input");
     input.type = "text";
     input.className = "swl-andreas-input";
-    input.placeholder = "Ask about plans, apps, or tools…";
+    input.placeholder = "Ask Andreas anything about security...";
     input.maxLength = 600;
     input.setAttribute("aria-label", "Message Andreas");
     var sendBtn = document.createElement("button");
@@ -455,7 +455,7 @@
 
     addMessage(
       "assistant",
-      "Hey, I'm Andreas 👋 Good to see you. What's going on today? Ask me anything about your phone, browser, accounts, or a link that looks dodgy.",
+      "Hey, I'm Andreas. Drop a suspicious link, domain, CVE, or security question — I'll check it with you right now.",
       []
     );
 
@@ -633,12 +633,11 @@
         if (res.ok && data && data.ok) {
           var reply = String(data.reply || "");
           var mood = data.mood || "thumbs-up";
-          if (data.tier_label) tierText.textContent = String(data.tier_label);
           setPose(mood);
           var replyBubble = addMessage("assistant", privacyCopy(reply), data.links || []);
           renderActions(replyBubble, data.actions);
           messagesEl.scrollTop = messagesEl.scrollHeight;
-          if (Array.isArray(data.proactive_alerts) && data.proactive_alerts.length) renderProactive(data.proactive_alerts);
+          if (isWorkspacePath() && Array.isArray(data.proactive_alerts) && data.proactive_alerts.length) renderProactive(data.proactive_alerts);
           history.push({ role: "user", content: clean.slice(0, 400) });
           history.push({ role: "assistant", content: reply.slice(0, 400) });
         } else {
@@ -753,17 +752,7 @@
     }
 
     /* ---- Andreas v2 proactive signals ---- */
-    var proactiveStrip = document.createElement("section");
-    proactiveStrip.className = "swl-andreas-proactive";
-    proactiveStrip.hidden = true;
-    proactiveStrip.setAttribute("aria-label", "Proactive security signals");
-    drawer.insertBefore(proactiveStrip, messagesEl);
-
-    var fabBadge = document.createElement("span");
-    fabBadge.className = "swl-andreas-badge";
-    fabBadge.hidden = true;
-    fabBadge.setAttribute("aria-hidden", "true");
-    fab.appendChild(fabBadge);
+    // Website widget: proactive signals drawer and launcher badge removed.
 
     var wsBar = null;
     var wsPanel = null;
@@ -834,28 +823,6 @@
 
     function renderProactive(alerts) {
       alerts = cleanAlerts(alerts);
-      var urgent = alerts.filter(function (a) { return a.severity !== "monitor"; }).length;
-      fabBadge.hidden = urgent === 0;
-      fabBadge.textContent = urgent > 9 ? "9+" : String(urgent);
-      fab.setAttribute("aria-label", urgent ? "Ask Andreas, " + urgent + " proactive security signal" + (urgent === 1 ? "" : "s") : "Ask Andreas");
-
-      proactiveStrip.textContent = "";
-      if (alerts.length) {
-        var det = document.createElement("details");
-        det.className = "swl-andreas-proactive-details";
-        var sum = document.createElement("summary");
-        sum.textContent = "Proactive signals (" + alerts.length + ")";
-        det.appendChild(sum);
-        var list = document.createElement("div");
-        list.className = "swl-andreas-alert-list";
-        alerts.slice(0, 5).forEach(function (a) { list.appendChild(buildAlertItem(a, true)); });
-        det.appendChild(list);
-        proactiveStrip.appendChild(det);
-        proactiveStrip.hidden = false;
-      } else {
-        proactiveStrip.hidden = true;
-      }
-
       if (isWorkspacePath()) renderWorkspaceBar(alerts);
     }
 
@@ -916,6 +883,7 @@
     }
 
     function loadProactive() {
+      if (!isWorkspacePath()) return;
       var domains = workspaceDomains();
       var surface = isWorkspacePath() ? "business" : "web";
       var key = "swl_andreas_proactive_v2:" + surface + ":" + domains.join(",");

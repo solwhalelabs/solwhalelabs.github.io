@@ -20,7 +20,7 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
-<link rel="stylesheet" href="/assets/developers.css?v=20270102v1">
+<link rel="stylesheet" href="/assets/developers.css?v=20270102sb1">
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -47,7 +47,8 @@
       <button type="button" class="dev-copy-btn" data-copy-target="dev-base-url">Copy URL</button>
     </div>
     <div class="dev-actions">
-      <a class="swu-btn-primary" href="/business/app/#api-keys">Manage API Keys &rarr;</a>
+      <a class="swu-btn-primary" href="#sandbox-key">Get Sandbox Key &rarr;</a>
+      <a class="swu-btn-secondary" href="/business/app/#api-keys">Manage Business API Keys</a>
       <a class="swu-btn-secondary" href="/developers/openapi.json">Download OpenAPI 3.1 JSON</a>
       <a class="swu-btn-secondary" href="/status/">Live System Status</a>
     </div>
@@ -56,13 +57,14 @@
   <section class="dev-grid-3" aria-label="API overview">
     <article class="dev-card">
       <h3>Authentication</h3>
-      <p>Create revocable <code>sw_live_...</code> keys inside <a href="/business/app/#api-keys">Business Workspace</a> (Team &amp; Enterprise). Pass your key in either header:</p>
+      <p>Create a revocable <code>sw_live_...</code> Developer Sandbox key below, or Business Team &amp; Enterprise keys inside <a href="/business/app/#api-keys">Business Workspace</a>. Pass your key in either header:</p>
       <p><code>X-API-Key: sw_live_...</code><br><code>Authorization: Bearer sw_live_...</code></p>
     </article>
     <article class="dev-card">
       <h3>Rate Limits</h3>
       <p>Enforced per API key on a rolling 60-second window with standard headers (<code>X-RateLimit-Limit</code>, <code>X-RateLimit-Remaining</code>, <code>X-RateLimit-Reset</code>):</p>
       <ul>
+        <li><strong>Developer Sandbox:</strong> 10 requests / min burst, 100 API requests / month</li>
         <li><strong>Business Team:</strong> 60 requests / min</li>
         <li><strong>Business Enterprise:</strong> 240 requests / min</li>
       </ul>
@@ -71,6 +73,96 @@
       <h3>Security &amp; Payloads</h3>
       <p>Every response uses JSON with <code>Cache-Control: no-store</code>. Request bodies are capped at <strong>16 KB</strong> (or <strong>512 KB</strong> for <code>/v1/sbom/check</code>). Missing, invalid, or revoked keys return <code>401</code>; exceeded limits return <code>429</code> + <code>Retry-After</code>.</p>
     </article>
+  </section>
+
+
+  <section class="dev-section" aria-labelledby="tiers-title">
+    <div class="dev-section-head">
+      <h2 id="tiers-title">API Tiers</h2>
+    </div>
+    <div class="dev-grid-3 dev-tiers">
+      <article class="dev-card dev-tier dev-tier-sandbox">
+        <span class="dev-kicker">Developer Sandbox</span>
+        <p class="dev-tier-price">&euro;0/mo</p>
+        <ul>
+          <li>100 API requests / month</li>
+          <li>10 req/min burst</li>
+          <li>No credit card required</li>
+          <li>1 active API key</li>
+        </ul>
+        <p class="dev-tier-label">Included endpoints</p>
+        <ul class="dev-tier-eps">
+          <li><code>GET /v1/health</code></li>
+          <li><code>GET /v1/status</code></li>
+          <li><code>POST /v1/scan/domain</code></li>
+          <li><code>POST /v1/url/inspect</code></li>
+          <li><code>POST /v1/sbom/check</code></li>
+          <li><code>GET /v1/cve/:id</code></li>
+        </ul>
+        <a class="swu-btn-primary" href="#sandbox-key">Get Sandbox Key</a>
+      </article>
+      <article class="dev-card dev-tier">
+        <span class="dev-kicker">Business Team</span>
+        <p class="dev-tier-price">&euro;79/mo</p>
+        <ul>
+          <li>60 req/min</li>
+          <li>Up to 10 active API keys</li>
+          <li>Every Business API v1 endpoint</li>
+        </ul>
+        <p class="dev-tier-label">Adds</p>
+        <ul class="dev-tier-eps">
+          <li><code>POST /v1/nis2/brief</code></li>
+          <li><code>POST /v1/andreas/ask</code></li>
+        </ul>
+        <a class="swu-btn-secondary" href="/business/">View Business Team</a>
+      </article>
+      <article class="dev-card dev-tier">
+        <span class="dev-kicker">Business Enterprise</span>
+        <p class="dev-tier-price">&euro;299/mo</p>
+        <ul>
+          <li>240 req/min</li>
+          <li>Up to 10 active API keys</li>
+          <li>Every Business API v1 endpoint</li>
+        </ul>
+        <p class="dev-tier-label">Adds</p>
+        <ul class="dev-tier-eps">
+          <li><code>POST /v1/nis2/brief</code></li>
+          <li><code>POST /v1/andreas/ask</code></li>
+        </ul>
+        <a class="swu-btn-secondary" href="/business/">View Business Enterprise</a>
+      </article>
+    </div>
+  </section>
+
+  <section class="dev-section" id="sandbox-key" aria-labelledby="sandbox-key-title">
+    <div class="dev-section-head">
+      <h2 id="sandbox-key-title">Sandbox API Key</h2>
+    </div>
+    <div class="dev-card dev-sandbox-panel">
+      <p>Sign in with your email code to create your Developer Sandbox key. &euro;0/mo &middot; 100 API requests / month &middot; No credit card required.</p>
+      <div id="sbx-signedout">
+        <a class="swu-btn-primary" id="sbx-signin" href="/account/?next=%2Fdevelopers%2F%23sandbox-key">Sign in to get a Sandbox key</a>
+      </div>
+      <div id="sbx-signedin" hidden>
+        <p class="dev-sandbox-meta" id="sbx-meta"></p>
+        <form id="sbx-create-form" class="dev-sandbox-form">
+          <label class="dev-sandbox-label" for="sbx-label">Key label</label>
+          <input id="sbx-label" name="label" type="text" maxlength="64" placeholder="Developer Sandbox Key" autocomplete="off">
+          <button type="submit" class="swu-btn-primary" id="sbx-create">Create Sandbox Key</button>
+        </form>
+        <div id="sbx-once" class="dev-sandbox-once" hidden>
+          <p>Copy this API key now. It will not be shown again.</p>
+          <code id="sbx-once-value"></code>
+          <div class="dev-sandbox-once-actions">
+            <button type="button" class="dev-copy-btn" id="sbx-once-copy">Copy Key</button>
+            <button type="button" class="dev-copy-btn" id="sbx-once-dismiss">Dismiss</button>
+          </div>
+        </div>
+        <div id="sbx-keys"></div>
+        <p id="sbx-business" hidden>This account has a Business plan. Manage Business API keys in <a href="/business/app/#api-keys">Business Workspace</a>.</p>
+      </div>
+      <p id="sbx-msg" class="dev-sandbox-msg" role="status"></p>
+    </div>
   </section>
 
   <section class="dev-section" aria-labelledby="quickstart-title">
@@ -265,6 +357,6 @@ console.log("Priority counts:", data.counts);</pre>
 <!-- swl:analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "abfbe31427bf488f8acc1ed5c4eddf85"}'></script><!-- End Cloudflare Web Analytics -->
 <!-- swl:analytics:end -->
-<script src="/assets/developers.js?v=20270102v1" defer></script>
+<script src="/assets/developers.js?v=20270102sb1" defer></script>
 </body>
 </html>

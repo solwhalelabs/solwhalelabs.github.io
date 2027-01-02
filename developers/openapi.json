@@ -8,7 +8,8 @@
       "name": "SolWhale Labs",
       "url": "https://solwhalelabs.com/developers/",
       "email": "business@solwhalelabs.com"
-    }
+    },
+    "description": "SolWhale Business API v1. Three tiers: Developer Sandbox (EUR 0/mo, 100 API requests / month, 10 req/min burst, no credit card required; deterministic endpoints GET /v1/health, GET /v1/status, POST /v1/scan/domain, POST /v1/url/inspect, POST /v1/sbom/check, GET /v1/cve/{id}), Business Team (EUR 79/mo, 60 req/min, every endpoint), and Business Enterprise (EUR 299/mo, 240 req/min, every endpoint). Sandbox keys calling POST /v1/nis2/brief or POST /v1/andreas/ask receive HTTP 403 with upgrade_url https://solwhalelabs.com/business/. Sandbox responses include X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset and monthly quota headers X-Quota-Limit, X-Quota-Remaining, X-Quota-Reset (Unix timestamp of the first day of the next UTC month). Create a Developer Sandbox key at https://solwhalelabs.com/developers/#sandbox-key."
   },
   "servers": [
     {
@@ -110,7 +111,45 @@
         },
         "responses": {
           "200": {
-            "description": "Structured TLS, header, DNS, and exposure posture"
+            "description": "Structured TLS, header, DNS, and exposure posture",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid domain"
@@ -119,7 +158,51 @@
             "description": "Missing, invalid, or revoked API key"
           },
           "429": {
-            "description": "Rate limit exceeded"
+            "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the limit resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           }
         }
       }
@@ -157,7 +240,45 @@
         },
         "responses": {
           "200": {
-            "description": "Final URL, redirect hops, status, content type, and security headers"
+            "description": "Final URL, redirect hops, status, content type, and security headers",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid or blocked URL"
@@ -166,7 +287,51 @@
             "description": "Unauthorized"
           },
           "429": {
-            "description": "Rate limit exceeded"
+            "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the limit resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           }
         }
       }
@@ -230,7 +395,45 @@
         },
         "responses": {
           "200": {
-            "description": "Prioritized vulnerability advisories and counts"
+            "description": "Prioritized vulnerability advisories and counts",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid manifest or package input"
@@ -242,7 +445,51 @@
             "description": "Payload exceeds 512 KB"
           },
           "429": {
-            "description": "Rate limit exceeded"
+            "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the limit resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           }
         }
       }
@@ -272,7 +519,45 @@
         ],
         "responses": {
           "200": {
-            "description": "Enriched CVE intelligence with KEV, EPSS, CVSS, and Fix Today / Fix This Week / Monitor priority"
+            "description": "Enriched CVE intelligence with KEV, EPSS, CVSS, and Fix Today / Fix This Week / Monitor priority",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid CVE identifier"
@@ -281,7 +566,51 @@
             "description": "Unauthorized"
           },
           "429": {
-            "description": "Rate limit exceeded"
+            "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the limit resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           }
         }
       }
@@ -323,7 +652,45 @@
         },
         "responses": {
           "200": {
-            "description": "Structured NIS2 External Readiness Brief with informational notice"
+            "description": "Structured NIS2 External Readiness Brief with informational notice",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid domain"
@@ -332,7 +699,54 @@
             "description": "Unauthorized"
           },
           "429": {
-            "description": "Rate limit exceeded"
+            "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the limit resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Developer Sandbox key used on a Business Team or Enterprise endpoint. Body: {\"ok\": false, \"error\": \"Business Team or Enterprise plan required for this endpoint.\", \"upgrade_url\": \"https://solwhalelabs.com/business/\"}."
           }
         }
       }
@@ -374,7 +788,45 @@
         },
         "responses": {
           "200": {
-            "description": "Andreas AI answer, optional actions, and citations"
+            "description": "Andreas AI answer, optional actions, and citations",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
           },
           "400": {
             "description": "Invalid question"
@@ -383,10 +835,95 @@
             "description": "Unauthorized"
           },
           "429": {
-            "description": "Rate limit exceeded"
+            "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
+            "headers": {
+              "X-RateLimit-Limit": {
+                "description": "Requests allowed per minute for this key (Sandbox 10, Team 60, Enterprise 240).",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Remaining": {
+                "description": "Requests remaining in the current minute window.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-RateLimit-Reset": {
+                "description": "Unix timestamp when the minute window resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Limit": {
+                "description": "Developer Sandbox monthly quota (100). Present on Sandbox keys.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Remaining": {
+                "description": "Developer Sandbox requests remaining in the current UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "X-Quota-Reset": {
+                "description": "Unix timestamp of the first day of the next UTC month.",
+                "schema": {
+                  "type": "integer"
+                }
+              },
+              "Retry-After": {
+                "description": "Seconds until the limit resets.",
+                "schema": {
+                  "type": "integer"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Developer Sandbox key used on a Business Team or Enterprise endpoint. Body: {\"ok\": false, \"error\": \"Business Team or Enterprise plan required for this endpoint.\", \"upgrade_url\": \"https://solwhalelabs.com/business/\"}."
           }
         }
       }
     }
-  }
+  },
+  "x-tiers": [
+    {
+      "name": "Developer Sandbox",
+      "price": "EUR 0/mo",
+      "monthly_quota": 100,
+      "rate_limit_per_min": 10,
+      "credit_card_required": false,
+      "max_active_keys": 1,
+      "endpoints": [
+        "GET /v1/health",
+        "GET /v1/status",
+        "POST /v1/scan/domain",
+        "POST /v1/url/inspect",
+        "POST /v1/sbom/check",
+        "GET /v1/cve/{id}"
+      ],
+      "paid_only_endpoints": [
+        "POST /v1/nis2/brief",
+        "POST /v1/andreas/ask"
+      ]
+    },
+    {
+      "name": "Business Team",
+      "price": "EUR 79/mo",
+      "monthly_quota": null,
+      "rate_limit_per_min": 60,
+      "max_active_keys": 10,
+      "endpoints": "all"
+    },
+    {
+      "name": "Business Enterprise",
+      "price": "EUR 299/mo",
+      "monthly_quota": null,
+      "rate_limit_per_min": 240,
+      "max_active_keys": 10,
+      "endpoints": "all"
+    }
+  ]
 }
