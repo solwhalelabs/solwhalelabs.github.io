@@ -64,3 +64,9 @@
 .dev-sandbox-key { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; border-top: 1px solid rgba(148,163,184,0.16); padding-top: 10px; }
 .dev-sandbox-key code { color: #E2E8F0; }
 #sandbox-key { scroll-margin-top: 90px; }
+
+@media (max-width: 560px) {
+  .swu-header-inner { gap: 8px; flex-wrap: wrap; }
+  .swu-nav { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; justify-content: flex-start; }
+  .swu-pill { padding: 6px 10px; font-size: 12.5px; white-space: nowrap; }
+}

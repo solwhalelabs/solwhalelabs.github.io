@@ -698,6 +698,9 @@
           "401": {
             "description": "Unauthorized"
           },
+          "403": {
+            "description": "Developer Sandbox key used on a Business Team or Enterprise endpoint. Body: {\"ok\": false, \"error\": \"Business Team or Enterprise plan required for this endpoint.\", \"upgrade_url\": \"https://solwhalelabs.com/business/\"}."
+          },
           "429": {
             "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
             "headers": {
@@ -744,9 +747,6 @@
                 }
               }
             }
-          },
-          "403": {
-            "description": "Developer Sandbox key used on a Business Team or Enterprise endpoint. Body: {\"ok\": false, \"error\": \"Business Team or Enterprise plan required for this endpoint.\", \"upgrade_url\": \"https://solwhalelabs.com/business/\"}."
           }
         }
       }
@@ -834,6 +834,9 @@
           "401": {
             "description": "Unauthorized"
           },
+          "403": {
+            "description": "Developer Sandbox key used on a Business Team or Enterprise endpoint. Body: {\"ok\": false, \"error\": \"Business Team or Enterprise plan required for this endpoint.\", \"upgrade_url\": \"https://solwhalelabs.com/business/\"}."
+          },
           "429": {
             "description": "Rate limit or Developer Sandbox monthly quota exceeded. Includes Retry-After; Sandbox responses include upgrade_url https://solwhalelabs.com/business/.",
             "headers": {
@@ -880,9 +883,123 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/v1/alerts": {
+      "get": {
+        "summary": "List 24/7 Autonomous AI SOC posture alerts",
+        "description": "Returns open and resolved autonomous posture delta alerts for the authenticated Business Team or Enterprise workspace. Developer Sandbox keys receive HTTP 403 with upgrade_url.",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "status",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "open",
+                "resolved"
+              ]
+            }
+          },
+          {
+            "name": "domain",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "example": "example.com"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100,
+              "default": 50
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Alert feed returned"
+          },
+          "401": {
+            "description": "Missing, invalid, or revoked API key"
           },
           "403": {
-            "description": "Developer Sandbox key used on a Business Team or Enterprise endpoint. Body: {\"ok\": false, \"error\": \"Business Team or Enterprise plan required for this endpoint.\", \"upgrade_url\": \"https://solwhalelabs.com/business/\"}."
+            "description": "Business Team or Enterprise plan required"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
+          }
+        }
+      }
+    },
+    "/v1/webhooks/test": {
+      "post": {
+        "summary": "Send an SSRF-guarded test ping to an HTTPS or Slack webhook",
+        "description": "Validates that the target URL uses https:// on port 443 and resolves exclusively to routable addresses, then delivers a structured JSON or Slack Block Kit test event. Requires Business Team or Enterprise.",
+        "security": [
+          {
+            "ApiKeyHeader": []
+          },
+          {
+            "BearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": false,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "url": {
+                    "type": "string",
+                    "format": "uri",
+                    "example": "https://hooks.slack.com/services/T000/B000/XXXX"
+                  },
+                  "channel_type": {
+                    "type": "string",
+                    "enum": [
+                      "webhook",
+                      "slack"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Test ping executed with delivery status"
+          },
+          "400": {
+            "description": "Invalid URL, plain HTTP rejected, or SSRF-blocked target"
+          },
+          "401": {
+            "description": "Missing, invalid, or revoked API key"
+          },
+          "403": {
+            "description": "Business Team or Enterprise plan required"
+          },
+          "429": {
+            "description": "Rate limit exceeded"
           }
         }
       }

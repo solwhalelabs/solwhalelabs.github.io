@@ -20,7 +20,7 @@
 <link rel="icon" href="/assets/brand/mark-dark-bg.svg?v=20261228osa" type="image/svg+xml">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
-<link rel="stylesheet" href="/assets/developers.css?v=20270102sb1">
+<link rel="stylesheet" href="/assets/developers.css?v=20270102soc1">
 </head>
 <body>
 <header class="swu-header" id="top">
@@ -276,7 +276,15 @@ console.log("Priority counts:", data.counts);</pre>
       <div class="dev-ep-grid">
         <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Request</span></div><pre class="dev-pre">{"domain": "example.com"}</pre></div>
         <div class="dev-code-wrap"><div class="dev-code-bar"><span class="dev-code-lang">Response (200)</span></div><pre class="dev-pre">{"ok":true,"domain":"example.com","posture":{"grade":"D","counts":{"fail":5,"warn":10,"pass":6}},"tls":[...],"headers":[...],"dns":[...]}</pre></div>
-      </div>
+        <article class="dev-card">
+        <div class="dev-ep-head"><span class="dev-method dev-get">GET</span><code>/v1/alerts</code></div>
+        <p>List 24/7 Autonomous AI SOC posture alerts for your workspace (filter by <code>status=open|resolved</code> and <code>domain</code>). Requires Business Team or Enterprise.</p>
+      </article>
+      <article class="dev-card">
+        <div class="dev-ep-head"><span class="dev-method dev-post">POST</span><code>/v1/webhooks/test</code></div>
+        <p>Send an SSRF-guarded test ping to a supplied <code>https://</code> webhook or Slack Incoming Webhook URL (or your saved workspace webhook). Requires Business Team or Enterprise.</p>
+      </article>
+    </div>
     </article>
 
     <article class="dev-ep">

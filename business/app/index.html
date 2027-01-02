@@ -22,7 +22,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=20261228osa" sizes="180x180">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="stylesheet" href="/assets/unified.css?v=20270101r2b">
-<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20270101u4">
+<link rel="stylesheet" href="/assets/business-workspace/workspace.css?v=20270102soc1">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
 </head>
 <body>
@@ -125,6 +125,8 @@
         <option value="subprocessors">13. Subprocessor &amp; Shadow AI Radar</option>
         <option value="trust-pack">14. Security Questionnaire &amp; Trust Pack</option>
         <option value="sbom">15. SBOM &amp; Lockfile Risk Check</option>
+        <option value="api-keys">16. API Keys</option>
+        <option value="ai-soc">17. 24/7 Autonomous AI SOC</option>
       </select>
     </div>
 
@@ -145,6 +147,7 @@
       <button type="button" class="bw-tab" data-tab="trust-pack">14. Trust Pack &amp; Q&amp;A</button>
       <button type="button" class="bw-tab" data-tab="sbom">15. SBOM &amp; Lockfile</button>
       <button type="button" class="bw-tab" data-tab="api-keys">16. API Keys</button>
+      <button type="button" class="bw-tab" data-tab="ai-soc">17. 24/7 AI SOC</button>
     </nav>
 
     <!-- TAB 1: Domain Monitor -->
@@ -778,6 +781,51 @@
         <div id="ak-table-wrap" class="bw-mt-18"></div>
       </div>
     </div>
+
+    <!-- Tool 17: 24/7 Autonomous AI SOC (Powered by Andreas) -->
+    <div id="panel-ai-soc" class="bw-panel">
+      <div class="bw-card">
+        <div class="bw-form-row bw-between">
+          <div>
+            <span class="bw-badge">Tool #17 &middot; 24/7/365 Autonomous AI Monitoring</span>
+            <h2>24/7 Autonomous AI SOC (Powered by Andreas)</h2>
+            <p class="bw-sub">Continuous automated external posture delta detection, instant Slack and HTTPS webhook alerts, exact Andreas AI remediation diffs, and one-click live re-checks. Operated entirely by autonomous software monitors.</p>
+          </div>
+        </div>
+
+        <div class="bw-grid-4 bw-mb-18 bw-mt-12">
+          <div class="bw-stat"><div class="bw-stat-label">Open Alerts</div><div class="bw-stat-val bw-val-bad" id="soc-stat-open">0</div></div>
+          <div class="bw-stat"><div class="bw-stat-label">Resolved</div><div class="bw-stat-val bw-val-ok" id="soc-stat-resolved">0</div></div>
+          <div class="bw-stat"><div class="bw-stat-label">Sweep Cadence</div><div class="bw-stat-val" id="soc-stat-cadence">24/7</div></div>
+          <div class="bw-stat"><div class="bw-stat-label">Alert Webhooks</div><div class="bw-stat-val" id="soc-stat-hooks">0</div></div>
+        </div>
+
+        <form id="soc-scan-form" class="bw-form-row no-print">
+          <input id="soc-domain-input" class="bw-input" type="text" placeholder="example.com" aria-label="Domain for live AI SOC posture check" required>
+          <button type="submit" class="bw-btn" id="soc-scan-btn">Run Live Posture Check</button>
+        </form>
+        <p id="soc-scan-msg" class="bw-msg"></p>
+      </div>
+
+      <div class="bw-card no-print">
+        <h3>Instant Slack &amp; HTTPS Webhook Alerting</h3>
+        <p class="bw-sub">Receive real-time JSON or Slack Block Kit alerts whenever autonomous monitoring detects a grade drop, TLS issue, HSTS/CSP header regression, DMARC policy regression, or CISA KEV package match. HTTPS-only with strict SSRF protection.</p>
+        <form id="soc-hook-form" class="bw-form-row">
+          <input id="soc-hook-url" class="bw-input" type="url" placeholder="https://hooks.slack.com/services/... or https://alerts.company.com/webhook" aria-label="HTTPS or Slack Incoming Webhook URL" required>
+          <button type="submit" class="bw-btn" id="soc-hook-save">Save Webhook</button>
+          <button type="button" class="bw-btn bw-btn-ghost" id="soc-hook-test-url">Test Webhook</button>
+        </form>
+        <p id="soc-hook-msg" class="bw-msg"></p>
+        <div id="soc-webhooks-list" class="soc-webhooks-list bw-mt-12"></div>
+      </div>
+
+      <div class="bw-card">
+        <h3>Live Autonomous Alert Feed</h3>
+        <p class="bw-sub">Click <strong>Triage with Andreas</strong> for exact before/after DNS, header, or package fix snippets, then click <strong>Re-verify Fix</strong> after deploying your change.</p>
+        <div id="soc-alerts-list" class="soc-alerts-list bw-mt-12"></div>
+      </div>
+    </div>
+
   </section>
 </main>
 
@@ -846,6 +894,7 @@
 <script src="/assets/currency.js?v=20261230eur79" defer></script>
 <script src="/assets/business-workspace/workspace.js?v=20270101u5" defer></script>
 <script src="/assets/andreas-widget.js?v=20270102sb1" defer></script>
+<script src="/assets/business-workspace/ai-soc.js?v=20270102soc1" defer></script>
 <script src="/assets/business-workspace/api-keys.js?v=20270102v1" defer></script>
 </body>
 </html>
