@@ -7,7 +7,7 @@
     "contact": {
       "name": "SolWhale Labs",
       "url": "https://solwhalelabs.com/developers/",
-      "email": "business@solwhalelabs.com"
+      "email": "hello@solwhalelabs.com"
     },
     "description": "SolWhale Business API v1. Three tiers: Developer Sandbox (EUR 0/mo, 100 API requests / month, 10 req/min burst, no credit card required; deterministic endpoints GET /v1/health, GET /v1/status, POST /v1/scan/domain, POST /v1/url/inspect, POST /v1/sbom/check, GET /v1/cve/{id}), Business Team (EUR 79/mo, 60 req/min, every endpoint), and Business Enterprise (EUR 299/mo, 240 req/min, every endpoint). Sandbox keys calling POST /v1/nis2/brief or POST /v1/andreas/ask receive HTTP 403 with upgrade_url https://solwhalelabs.com/business/. Sandbox responses include X-RateLimit-Limit, X-RateLimit-Remaining, X-RateLimit-Reset and monthly quota headers X-Quota-Limit, X-Quota-Remaining, X-Quota-Reset (Unix timestamp of the first day of the next UTC month). Create a Developer Sandbox key at https://solwhalelabs.com/developers/#sandbox-key."
   },

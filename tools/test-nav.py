@@ -10,7 +10,8 @@ FOOTER = (ROOT / "_partials" / "footer.html").read_text(encoding="utf-8")
 class Navigation(unittest.TestCase):
     def test_header(self):
         links = re.findall(r'<a class="swu-pill" href="([^"]+)"(?: aria-current="page")?>([^<]+)</a>', HEADER)
-        self.assertEqual(links, [("/reports/", "Reports"), ("/personal/", "Personal"), ("/business/", "Business"), ("/contact/", "Contact")])
+        self.assertEqual(links, [("/reports/", "Reports"), ("/tools/", "Tools"), ("/personal/", "Personal"), ("/business/", "Business"), ("/developers/", "API"), ("/status/", "Status"), ("/contact/", "Contact")])
+        self.assertIn('details class="swu-mnav"', HEADER)
 
     def test_every_page_carries_shared_header(self):
         checked = 0
@@ -22,8 +23,10 @@ class Navigation(unittest.TestCase):
             if 'name="swl-page" content="redirect"' in html:
                 continue
             checked += 1
-            links = re.findall(r'<a class="swu-pill" href="([^"]+)"(?: aria-current="page")?>([^<]+)</a>', html)
-            self.assertEqual(links, [("/reports/", "Reports"), ("/personal/", "Personal"), ("/business/", "Business"), ("/contact/", "Contact")], rel)
+            header = re.search(r'<header class="swu-header"[\s\S]*?</header>', html).group(0)
+            links = re.findall(r'<a class="swu-pill" href="([^"]+)"(?: aria-current="page")?>([^<]+)</a>', header)
+            self.assertEqual(links, [("/reports/", "Reports"), ("/tools/", "Tools"), ("/personal/", "Personal"), ("/business/", "Business"), ("/developers/", "API"), ("/status/", "Status"), ("/contact/", "Contact")], rel)
+            self.assertIn('details class="swu-mnav"', html, rel)
         self.assertGreaterEqual(checked, 40)
 
     def test_footer(self):

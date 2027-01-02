@@ -18,8 +18,8 @@ SolWhale Labs uses passive, read-only observation of externally accessible infor
 
 ## SolWhale Business plans
 
-- Business Team: €79/mo. Up to 5 monitored primary domains, daily automated passive checks, all 14 Business Workspace tools.
-- Business Enterprise: €299/mo. Up to 25 monitored primary domains, hourly automated passive re-checks, multi-domain executive rollups, all 14 Business Workspace tools.
+- Business Team: €79/mo. Up to 5 monitored primary domains, daily automated passive checks, all 21 Business Workspace tools.
+- Business Enterprise: €299/mo. Up to 25 monitored primary domains, hourly automated passive re-checks, multi-domain executive rollups, all 21 Business Workspace tools.
 - Single Full Incident Dossier: €199 one-time purchase.
 - Web subscriptions start with a 3-day trial (€0 today). Cancel before the trial ends to avoid being billed. Prices are in euros (EUR) and billed through Stripe.
 
@@ -41,6 +41,13 @@ All tools are part of the authenticated Business Workspace at https://solwhalela
 12. Instant DNS & Email Hardening Generator: copy-paste SPF, staged DMARC, MTA-STS, TLS-RPT, CAA, HSTS, starter CSP and security.txt configurations.
 13. SaaS Subprocessor & Shadow AI Discovery: passively maps third-party SaaS vendors, email senders, cloud providers, and AI platforms from DNS TXT domain-claim records, SPF includes, MX, NS, CAA, robots.txt AI crawler rules, and AI/MCP discovery endpoints, for GDPR Art. 28 and NIS2 supply-chain registers.
 14. Customer Security Questionnaire & Trust Pack: answers 25 core enterprise vendor security questions (SIG Lite, CAIQ, NIS2 supply-chain, GDPR Art. 32) using live externally observed posture and clearly labeled organization self-attestations, with CSV, JSON, and Print / Save-as-PDF Trust Brief exports.
+15. SBOM & Lockfile Vulnerability Check: checks package manifests and CycloneDX or SPDX files against OSV.dev, CISA KEV and FIRST EPSS with Fix Today, Fix This Week and Monitor priorities.
+16. Business API v1 & Self-Serve Keys: revocable sw_live_ keys for passive domain scans, URL inspection, SBOM/CVE triage, NIS2 briefs and Andreas AI.
+17. 24/7 Autonomous AI SOC (Powered by Andreas): posture delta alerts, Slack and HTTPS webhooks, remediation diffs, live re-checks and SIEM exports.
+18. Unified Fix-First Queue & Extended DNS Intel: ranks posture, email controls, dangling DNS and CVE/KEV items into Fix Today, Fix This Week and Monitor.
+19. DMARC Aggregate XML Report Analyzer: SPF/DKIM alignment tables and spoofing-source isolation from DMARC RUA XML, with zero report retention.
+20. Brand Lookalike & Typosquat Watchlist: typosquat, homoglyph and TLD permutations checked passively for live DNS and mail-ready MX records.
+21. Posture Badge & Ransomware Recovery Pack: embeddable external posture SVG badges and a ransomware readiness and NIS2 recovery planning checklist.
 
 ## SolWhale Personal plans
 

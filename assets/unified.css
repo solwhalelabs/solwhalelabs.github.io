@@ -1470,3 +1470,8 @@ html body header.swu-header a.swu-mnav-link[aria-current="page"] {
     display: block !important;
   }
 }
+
+/* 11. SITE-WIDE QA 2027-01-02: keep the floating Andreas launcher clear of footer links and actions */
+html body {
+  padding-bottom: 104px !important;
+}
