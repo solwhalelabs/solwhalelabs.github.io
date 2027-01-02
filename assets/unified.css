@@ -1475,3 +1475,48 @@ html body header.swu-header a.swu-mnav-link[aria-current="page"] {
 html body {
   padding-bottom: 104px !important;
 }
+
+/* 12. Reduce oversized spacing between content sections. */
+html body main .section { padding-top: 48px; padding-bottom: 48px; }
+html body.home-v4 main .hv4-section { padding-top: 44px; padding-bottom: 44px; }
+html body main .page-hero + .section { padding-top: 44px; }
+html body .contact-page main .contact-ticket-section,
+html body.contact-page main .contact-ticket-section { padding-top: 44px; padding-bottom: 44px; }
+html body main .sw-pricing { padding-top: 48px; }
+html body.ad-body main.ad-main { padding-top: 44px; padding-bottom: 48px; }
+html body footer.swu-footer { margin-top: 28px !important; padding-top: 26px !important; padding-bottom: 24px !important; }
+
+@media (max-width: 720px) {
+  html body main .section { padding-top: 36px; padding-bottom: 36px; }
+  html body.home-v4 main .hv4-section { padding-top: 36px; padding-bottom: 36px; }
+  html body main .page-hero + .section { padding-top: 32px; }
+
+  /* Stack wide portal telemetry rows so every observation is readable on phones. */
+  html body main #portal-telemetry .live-table-wrap { overflow-x: hidden; }
+  html body main #portal-telemetry table.live-table { display: block; min-width: 0; width: 100%; }
+  html body main #portal-telemetry table.live-table thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+  }
+  html body main #portal-telemetry table.live-table tbody { display: block; }
+  html body main #portal-telemetry table.live-table tr {
+    display: block; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.12);
+  }
+  html body main #portal-telemetry table.live-table tr:last-child { border-bottom: 0; }
+  html body main #portal-telemetry table.live-table td {
+    display: block; width: auto; padding: 8px 14px; border: 0;
+    white-space: normal; overflow-wrap: anywhere;
+  }
+  html body main #portal-telemetry table.live-table td:first-child { font-weight: 700; }
+  html body main #portal-telemetry table.live-table td:not(:first-child)::before {
+    display: block; margin-bottom: 4px; color: #94A3B8;
+    font: 600 11px/1.4 Inter, sans-serif; text-transform: uppercase; letter-spacing: .05em;
+  }
+  html body main #portal-telemetry table.live-table td:nth-child(2)::before { content: "Status"; }
+  html body main #portal-telemetry table.live-table td:nth-child(3)::before { content: "TLS & Certificate"; }
+  html body main #portal-telemetry table.live-table td:nth-child(4)::before { content: "Security headers & cookies"; }
+}
+
+html body main .br-membership { margin: 40px 0; padding-top: 32px; padding-bottom: 32px; }
+html body main .ad-join { margin-top: 40px; }
+html body main .swp-wrap { padding-bottom: 40px; }

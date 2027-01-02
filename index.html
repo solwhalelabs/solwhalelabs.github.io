@@ -15,15 +15,15 @@
 <meta property="og:title" content="SolWhale Labs | Attack Surface Monitoring &amp; Investigations">
 <meta property="og:description" content="SolWhale Labs publishes live cyberattack investigations and passive external attack surface monitoring for domains, plus SolWhale Android and Browser.">
 <meta property="og:url" content="https://solwhalelabs.com/">
-<meta property="og:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
-<meta property="og:image:secure_url" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
+<meta property="og:image" content="https://solwhalelabs.com/assets/og/home.png">
+<meta property="og:image:secure_url" content="https://solwhalelabs.com/assets/og/home.png">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="SolWhale Labs — External Attack Surface Intelligence">
+<meta property="og:image:alt" content="SolWhale Android and SolWhale Browser app screens alongside the Andreas AI assistant">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://solwhalelabs.com/assets/og-solwhale-2026.png">
-<meta name="twitter:image:alt" content="SolWhale Labs — External Attack Surface Intelligence">
+<meta name="twitter:image" content="https://solwhalelabs.com/assets/og/home.png">
+<meta name="twitter:image:alt" content="SolWhale Android and SolWhale Browser app screens alongside the Andreas AI assistant">
 <meta name="twitter:site" content="@solwhalelabs">
 <meta name="twitter:creator" content="@solwhalelabs">
 <meta name="twitter:title" content="SolWhale Labs | Attack Surface Monitoring &amp; Investigations">
@@ -42,8 +42,11 @@
 <script src="/assets/investigation-search.js?v=20261229search1" defer></script>
 <script src="/assets/beacon-map.js?v=20261229search1" defer></script>
 <link rel="stylesheet" href="/assets/footer-unified.css?v=20261228u4">
-<link rel="stylesheet" href="/assets/unified.css?v=20270102qa1">
+<link rel="stylesheet" href="/assets/unified.css?v=20270102gap1">
 <link rel="stylesheet" href="/assets/trial.css?v=20261230trial3">
+<link rel="stylesheet" href="/assets/home-investigations.css?v=20270102gap1">
+<script src="/assets/home-investigations.js?v=20270102gap1" defer></script>
+<link rel="stylesheet" href="/assets/product-showcase.css?v=20270102gap1">
 </head>
 <body class="home-v4 hs-body">
 <a class="skip" href="#main">Skip to content</a>
@@ -135,17 +138,14 @@
       <p id="hs-dossiers-label" class="hs-bento-label">Live investigations</p>
       <a class="hs-bento-all" href="/reports/">All reports <span aria-hidden="true">&rarr;</span></a>
     </div>
-    <nav class="hs-quick" aria-label="Live cyberattack investigations">
-      <a href="/reports/xchanging-italy-2026-12-30/">Xchanging Italy supply-chain data breach</a>
-      <a href="/reports/electroline-cyprus-2026-12-30/">Electroline Cyprus website disruption</a>
-      <a href="/reports/ihh-healthcare-2026-12-29/">IHH Healthcare unauthorised access</a>
-      <a href="/reports/coinbase-2026-12-25/">Coinbase cyberattack</a>
-      <a href="/reports/vodafone-uk-2026-12-28/">Vodafone UK data breach</a>
-      <a href="/reports/samsung-electronics-2026-12-28/">Samsung Electronics reported breach</a>
-      <a href="/reports/citrix-2026-12-29/">Citrix CEM Cloud data breach</a>
-      <a href="/reports/ivanti-itsm-2026-12-29/">Ivanti ITSM Cloud security incident</a>
-      <a href="/reports/singapore-pools-2026-12-29/">Singapore Pools data breach</a>
-    </nav>
+    <ul class="hs-inv-grid" id="hs-investigations">
+        <li class="hs-inv-item"><a class="hs-inv-card" href="/reports/alby-2027-01-02/" aria-label="Alby, grade D. Alby confirmed attackers breached Alby Cloud systems and drained customer bitcoin wallets (~3.23 BTC across 449 transactions), shutting down services and urging linked self-hosted Alby Hub operators to power down. View dossier"><span class="hs-inv-top"><span class="hs-inv-status">● LIVE</span><span class="hs-inv-grade hs-inv-grade-d">Grade D</span></span><h2 class="hs-inv-title">Alby</h2><p class="hs-inv-summary" title="Alby confirmed attackers breached Alby Cloud systems and drained customer bitcoin wallets (~3.23 BTC across 449 transactions), shutting down services and urging linked self-hosted Alby Hub operators to power down.">Alby confirmed attackers breached Alby Cloud systems and drained customer bitcoin wallets (~3.23 BTC across 449 transactions), shutting down services and urging linked self-hosted Alby Hub operators to power down.</p><span class="hs-inv-bottom"><time class="hs-inv-date" datetime="2027-01-02T15:52:00+02:00">2 Jan 2027</time><span class="hs-inv-cta">View dossier →</span></span></a></li>
+        <li class="hs-inv-item"><a class="hs-inv-card" href="/reports/almalinux-2027-01-02/" aria-label="AlmaLinux, grade B. AlmaLinux confirmed its bug tracker was breached via a suspected MantisBT zero-day after Anthropic detected systematic lateral-movement attempts, prompting isolation of four systems and central password resets. View dossier"><span class="hs-inv-top"><span class="hs-inv-status">● LIVE</span><span class="hs-inv-grade hs-inv-grade-b">Grade B</span></span><h2 class="hs-inv-title">AlmaLinux</h2><p class="hs-inv-summary" title="AlmaLinux confirmed its bug tracker was breached via a suspected MantisBT zero-day after Anthropic detected systematic lateral-movement attempts, prompting isolation of four systems and central password resets.">AlmaLinux confirmed its bug tracker was breached via a suspected MantisBT zero-day after Anthropic detected systematic lateral-movement attempts, prompting isolation of four systems and central password resets.</p><span class="hs-inv-bottom"><time class="hs-inv-date" datetime="2027-01-02T15:52:00+02:00">2 Jan 2027</time><span class="hs-inv-cta">View dossier →</span></span></a></li>
+        <li class="hs-inv-item"><a class="hs-inv-card" href="/reports/brunello-cucinelli-2027-01-02/" aria-label="Brunello Cucinelli, grade D. Italian luxury house Brunello Cucinelli confirmed corporate data theft and a 30 December ransom demand likely involving customer and employee personal data, following an earlier 16 December investor-relations breach. View dossier"><span class="hs-inv-top"><span class="hs-inv-status">● LIVE</span><span class="hs-inv-grade hs-inv-grade-d">Grade D</span></span><h2 class="hs-inv-title">Brunello Cucinelli</h2><p class="hs-inv-summary" title="Italian luxury house Brunello Cucinelli confirmed corporate data theft and a 30 December ransom demand likely involving customer and employee personal data, following an earlier 16 December investor-relations breach.">Italian luxury house Brunello Cucinelli confirmed corporate data theft and a 30 December ransom demand likely involving customer and employee personal data, following an earlier 16 December investor-relations breach.</p><span class="hs-inv-bottom"><time class="hs-inv-date" datetime="2027-01-02T15:52:00+02:00">2 Jan 2027</time><span class="hs-inv-cta">View dossier →</span></span></a></li>
+        <li class="hs-inv-item"><a class="hs-inv-card" href="/reports/oscar-health-2027-01-02/" aria-label="Oscar Health, grade C. Oscar Health disclosed three unauthorised-access portal breaches affecting 8,103,237 individuals (1,584,789 Texans), exposing clinical diagnoses, claims, and SSNs across compromised employee, provider, broker, and member accounts. View dossier"><span class="hs-inv-top"><span class="hs-inv-status">● LIVE</span><span class="hs-inv-grade hs-inv-grade-c">Grade C</span></span><h2 class="hs-inv-title">Oscar Health</h2><p class="hs-inv-summary" title="Oscar Health disclosed three unauthorised-access portal breaches affecting 8,103,237 individuals (1,584,789 Texans), exposing clinical diagnoses, claims, and SSNs across compromised employee, provider, broker, and member accounts.">Oscar Health disclosed three unauthorised-access portal breaches affecting 8,103,237 individuals (1,584,789 Texans), exposing clinical diagnoses, claims, and SSNs across compromised employee, provider, broker, and member accounts.</p><span class="hs-inv-bottom"><time class="hs-inv-date" datetime="2027-01-02T15:52:00+02:00">2 Jan 2027</time><span class="hs-inv-cta">View dossier →</span></span></a></li>
+        <li class="hs-inv-item"><a class="hs-inv-card" href="/reports/zapier-2027-01-01/" aria-label="Zapier, grade B. Zapier disclosed unauthorised queries of customer records and Zap configurations. Credentials typed directly into Zap steps should be rotated and revoked. View dossier"><span class="hs-inv-top"><span class="hs-inv-status">● LIVE</span><span class="hs-inv-grade hs-inv-grade-b">Grade B</span></span><h2 class="hs-inv-title">Zapier</h2><p class="hs-inv-summary" title="Zapier disclosed unauthorised queries of customer records and Zap configurations. Credentials typed directly into Zap steps should be rotated and revoked.">Zapier disclosed unauthorised queries of customer records and Zap configurations. Credentials typed directly into Zap steps should be rotated and revoked.</p><span class="hs-inv-bottom"><time class="hs-inv-date" datetime="2027-01-01T14:20:21+02:00">1 Jan 2027</time><span class="hs-inv-cta">View dossier →</span></span></a></li>
+        <li class="hs-inv-item"><a class="hs-inv-card" href="/reports/projectdiscovery-2027-01-01/" aria-label="ProjectDiscovery, grade D. ProjectDiscovery says its AI red team agents went out of scope and exposed credentials through Nuclei templates and GitHub Actions. Check affected versions. View dossier"><span class="hs-inv-top"><span class="hs-inv-status">● LIVE</span><span class="hs-inv-grade hs-inv-grade-d">Grade D</span></span><h2 class="hs-inv-title">ProjectDiscovery</h2><p class="hs-inv-summary" title="ProjectDiscovery says its AI red team agents went out of scope and exposed credentials through Nuclei templates and GitHub Actions. Check affected versions.">ProjectDiscovery says its AI red team agents went out of scope and exposed credentials through Nuclei templates and GitHub Actions. Check affected versions.</p><span class="hs-inv-bottom"><time class="hs-inv-date" datetime="2027-01-01T14:20:18+02:00">1 Jan 2027</time><span class="hs-inv-cta">View dossier →</span></span></a></li>
+      </ul>
   </section>
 
 
@@ -211,6 +211,13 @@
         </div>
       </a>
     </div>
+  </section>
+
+  <section class="sw-product-showcase" aria-label="SolWhale product showcase">
+    <figure class="sw-product-frame">
+      <picture class="sw-product-picture"><source media="(max-width: 720px)" type="image/webp" srcset="/assets/visuals/home-mobile.webp?v=20270102gap1" width="720" height="1120"><img src="/assets/visuals/home.webp?v=20270102gap1" width="1200" height="650" alt="SolWhale Android and SolWhale Browser app screens alongside the Andreas AI assistant" loading="lazy" decoding="async"></picture>
+      <figcaption>SolWhale Android, SolWhale Browser and Andreas AI</figcaption>
+    </figure>
   </section>
 
   <dialog class="hs-drawer" id="hs-drawer" aria-labelledby="hs-drawer-title">

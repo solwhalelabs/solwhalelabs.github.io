@@ -9,6 +9,13 @@ ROOT = Path(__file__).resolve().parent.parent
 CARDS = {
     "assets/og-solwhale-2026.png": "SolWhale Labs — External Attack Surface Intelligence",
     "assets/og-reports-2026.png": "Live Cyberattack Investigations & SolWhale Score",
+    "assets/og/home.png": 'SolWhale Android and SolWhale Browser app screens alongside the Andreas AI assistant',
+    "assets/og/business.png": 'SolWhale Business Workspace overview showing domain monitoring, prioritized findings, Andreas AI triage and board briefs',
+    "assets/og/personal.png": 'SolWhale Personal with the SolWhale Android and SolWhale Browser apps and Andreas AI assistant',
+    "assets/og/tools.png": 'SolWhale security tools overview showing website, email, link, device and software package checks',
+    "assets/og/reports.png": 'SolWhale investigation dossier overview showing incident details, timelines, external posture and defender priorities',
+    "assets/og/developers.png": 'SolWhale API v1 overview showing domain scanning, SBOM checks, prioritization and alerts endpoints',
+    "assets/og/status.png": 'SolWhale service monitoring overview showing website, API, scanner and Andreas AI telemetry and event history',
 }
 
 class OgImages(unittest.TestCase):
@@ -44,7 +51,7 @@ class OgImages(unittest.TestCase):
             self.assertLess(len(data), 300_000)
             self.assertIn(b"Author\x00SolWhale Labs", data)
             self.assertIn(b"Creator\x00SolWhale Labs", data)
-        self.assertFalse((ROOT / "assets" / "og").exists())
+        self.assertTrue((ROOT / "assets" / "og").is_dir())
 
 if __name__ == "__main__":
     unittest.main()

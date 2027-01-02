@@ -94,4 +94,42 @@ for name in ("index.html", "reports/index.html"):
     s, n = re.subn(r'(<span[^>]* data-swm-count[^>]*>).*?(</span>)', lambda m: m.group(1) + label + m.group(2), s)
     assert n == 1, name
     p.write_text(s)
+
+# Keep the homepage's first-paint investigation cards aligned with the feed.
+from datetime import datetime
+from zoneinfo import ZoneInfo
+
+def latest_investigations():
+    valid = [b for b in data if re.fullmatch(r"/reports/[a-zA-Z0-9_-]+/", b["url"])]
+    return sorted(valid, key=lambda b: datetime.fromisoformat(b["updated"].replace("Z", "+00:00")), reverse=True)[:6]
+
+def investigation_card(b):
+    e = lambda value: html.escape(str(value), quote=True)
+    summary = str(b.get("summary") or "").split(" — ")[0].strip()
+    grade = b["grade"]
+    closed = bool(re.match(r"\s*closed\b", str(b.get("status") or ""), re.I))
+    status_class = "hs-inv-status hs-inv-status-closed" if closed else "hs-inv-status"
+    status = "CLOSED" if closed else "● LIVE"
+    dt = datetime.fromisoformat(b["updated"].replace("Z", "+00:00")).astimezone(ZoneInfo("Asia/Nicosia"))
+    months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']
+    date = f"{dt.day} {months[dt.month-1]} {dt.year}"
+    label = f'{b["org"]}, grade {grade}. {summary} View dossier'
+    return (
+        f'        <li class="hs-inv-item"><a class="hs-inv-card" href="{e(b["url"])}" aria-label="{e(label)}">'
+        f'<span class="hs-inv-top"><span class="{status_class}">{status}</span>'
+        f'<span class="hs-inv-grade hs-inv-grade-{grade.lower()}">Grade {grade}</span></span>'
+        f'<h2 class="hs-inv-title">{e(b["org"])}</h2>'
+        f'<p class="hs-inv-summary" title="{e(summary)}">{e(summary)}</p>'
+        f'<span class="hs-inv-bottom"><time class="hs-inv-date" datetime="{e(b["updated"])}">{date}</time>'
+        f'<span class="hs-inv-cta">View dossier →</span></span></a></li>'
+    )
+
+home = ROOT / "index.html"
+home_html = home.read_text()
+cards = '<ul class="hs-inv-grid" id="hs-investigations">\n' + "\n".join(investigation_card(b) for b in latest_investigations()) + '\n      </ul>'
+home_html, count = re.subn(r'<nav class="hs-quick" aria-label="Live cyberattack investigations">.*?</nav>|<ul class="hs-inv-grid" id="hs-investigations">.*?</ul>',
+                           lambda m: cards, home_html, flags=re.S)
+assert count == 1, "Homepage investigation grid not found"
+home.write_text(home_html)
+
 print(f"Synced {len(active)} active beacons to homepage and reports hub.")
