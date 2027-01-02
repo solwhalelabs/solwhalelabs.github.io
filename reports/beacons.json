@@ -89,15 +89,15 @@
     "score": 80,
     "grade": "B",
     "status": "Open · Live investigation",
-    "updated": "2027-01-01T14:20:15+02:00",
+    "updated": "2027-01-02T20:19:27+02:00",
     "url": "/reports/foxit-2027-01-01/",
-    "summary": "Foxit confirmed attackers accessed customer integration credentials. Entra customers must delete Foxit app secrets because the hotfix does not revoke them. — Amazon Web Services and Cloudflare; DMARC p=reject; no DNSSEC or CAA.",
+    "summary": "Updated 2 Jan 2027: Foxit says the breach extends to Foxit eSign, Foxit Account and some of its own corporate systems and is not fully contained. Revoke exposed credentials, tokens and API keys. — Amazon Web Services and Cloudflare; DMARC p=reject; no DNSSEC or CAA.",
     "domain": "foxit.com",
     "domains": [
       "foxit.com"
     ],
     "sector": "Document software",
-    "keywords": "Foxit Foxit Admin Console Microsoft Entra ID client secrets directory synchronization supply chain foxit.com Foxit confirmed attackers accessed customer integration credentials. Entra customers must delete Foxit app secrets because the hotfix does not revoke them."
+    "keywords": "Foxit Foxit Admin Console Microsoft Entra ID client secrets directory synchronization supply chain foxit.com Foxit confirmed attackers accessed customer integration credentials. Entra customers must delete Foxit app secrets because the hotfix does not revoke them. Foxit eSign Foxit Account identity provider credentials eSign Genie Updated 2 Jan 2027: says breach extends to eSign, and some of its own corporate systems is fully contained. exposed credentials, tokens API keys."
   },
   {
     "id": "zapier-2027-01-01",
